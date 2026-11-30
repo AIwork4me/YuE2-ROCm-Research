@@ -135,6 +135,15 @@ def resolve_default_lock() -> Path:
     if explicit:
         return Path(explicit)
     gpu = resolve_physical_gpu()
+    # RC7 fix (CI-found, pre-existing on the RC6.1 head): an EXPLICIT
+    # YUE2_GPU_LOCK_ROOT is documented as resolution order #2 but was only
+    # honored when a GPU was resolvable — GPU-less hosts (CI) silently fell
+    # through to the workspace lock, so different roots resolved to the same
+    # file. Honor the explicit root unconditionally (BDF-keyed name when the
+    # GPU resolves, the domain-unresolved name otherwise).
+    root_env = os.environ.get("YUE2_GPU_LOCK_ROOT")
+    if root_env and _shared_root_usable(Path(root_env)):
+        return Path(root_env) / f"{lock_domain_name(gpu)}.lock"
     if gpu is not None:
         root = _shared_root()
         if _shared_root_usable(root):
