@@ -1,85 +1,85 @@
 {
-  "schema": "rc7/w7900_release_gate_ledger/1",
-  "generated_at_utc": "2026-11-30T07:35:00Z",
-  "gates": {
-    "G0_w7900_identity_and_frozen_env": {
-      "verdict": "PASS",
-      "evidence": "GPU_EXECUTION_VERIFIED receipts (UUID GPU-14588db1c8f9ccba, BDF 0000:03:00.0, 47.98 GiB); torch 2.12.0+rocm7.14.1 venv-local; model/VAE/WSB SHA256 all match pins"
-    },
-    "G1_author_prs_source_audit": {
-      "verdict": "PASS",
-      "evidence": "01_UPSTREAM_OPTIMIZATION_AUDIT.md: every file of PR #5 (3ec259f, 10 files) and PR #38 (f475f82, 11 files) read; dependency graph; 15 test-first suspicions; MIOpen AUTHOR_CONFIG_NOT_ESTABLISHED"
-    },
-    "G2_gfx1100_topk_build_correctness": {
-      "verdict": "PASS",
-      "evidence": "native gfx1100 code object (roc-obj-ls); exact sets on all author shapes; 15/15 contract tests after span-guard fix (bug RCA-1)"
-    },
-    "G3_topk_wrapper_real_performance": {
-      "verdict": "NOT_ESTABLISHED_on_gfx1100",
-      "evidence": "wrapper 0.59x-0.74x vs torch.topk at YuE2 shapes (02_TOPK_GFX1100_RESULTS.json); kernel-level wins only at B>=8 or spread distributions; e2e impact bounded <0.3%; production default remains torch.topk"
-    },
-    "G4_sliced_kv_attention": {
-      "verdict": "PASS_correctness_NOT_selected_for_perf",
-      "evidence": "teacher-forced correctness PASS (layer-0 K/V bit-identical, sub-ulp attention, no future/stale KV); performance neutral-to-negative vs validated flash on gfx1100 (03_AR_ATTENTION_RESULTS.json); available behind SGLANG_YUE2_ATTN_BACKEND=sdpa"
-    },
-    "G5_gemv": {
-      "verdict": "PASS",
-      "evidence": "kernel 1.13-2.30x with fp32-ref error == F.linear class; real dispatch proven (397 modules, 100% decode linears, prefill fallback); AR decode -21%/token; e2e -19% warm P50"
-    },
-    "G6_miopen_vae": {
-      "verdict": "PASS",
-      "evidence": "MIOPEN_FIND_MODE=2: 213.3s->3.69s full song (57.8x); PCM 1.58 LSB16; 20-decode stability flat VRAM; cold start 91.5s->2.0s"
-    },
-    "G7_ablation_matrix": {
-      "verdict": "PASS",
-      "evidence": "A0/B1/B2/B3 x 3 seeds x cold+warm: 06_ABLATION_MATRIX.csv (0 crashes); honest arm definitions: TopK stays reference on gfx1100 (G3), attention stays flash (G4) — the mission's A2/B* topk arms are replaced by the measured-optimal equivalents with the negative results reported"
-    },
-    "G8_cot_full_abc_ode32_receipts": {
-      "verdict": "PASS",
-      "evidence": "all 24+8 requests: cot=full, ode_steps=32, abc tokens 1115-1989 (>0, real ABC planning), semantic 1000/1250 budgets, real GPU execution receipts"
-    },
-    "G9_fixed_budget_40s": {
-      "verdict": "PASS",
-      "evidence": "12/12 Mode F requests produced exactly 40.0s audio (1000 tokens at 25 tok/s ratio verified)"
-    },
-    "G10_complete_song_80s_target": {
-      "verdict": "PASS_at_P50_with_caveat",
-      "evidence": "B3 warm P50 54.2s for 40.0s audio (realtime multiplier 0.74; T2 target <=80s met with 32% margin). Mode C (1250 budget): 50.0s audio, B3 62.3-76.4s warm vs A0 73.9-80.0s (-22% paired on same-trajectory seed). Caveat: with the 40s-workload lyrics the model's natural EOS extends beyond 1250 tokens, so the strict 38-42s natural-completion Mode C sample would need shorter lyrics; no sample was discarded"
-    },
-    "G11_quality_pilot_five_metrics": {
-      "verdict": "NOT_RUN_in_session",
-      "evidence": "Level-1/Level-2 correctness PASS (08_QUALITY_REGRESSION.csv); five-metric evaluator bundle extracted, prepare --install/--download did not complete in session; PER needs vLLM-ASR venv absent from this fresh host"
-    },
-    "G12_stability": {
-      "verdict": "PASS",
-      "evidence": "0 crash / 0 OOM / 0 illegal output across 32 e2e requests + 20 VAE decodes; GPU lock discipline held; clean server stops"
-    },
-    "G13_cuda_dispatch": {
-      "verdict": "PASS_unit_tests_NOT_RUN_physical",
-      "evidence": "tests/test_rc7_backend_dispatch.py 4/4; FA3 gate fix (SM 9,10); no NVIDIA GPU on host — physical validation honestly NOT_RUN"
-    },
-    "G14_evidence_recompute_and_security": {
-      "verdict": "PASS",
-      "evidence": "redaction commit 15fc2cd: detector+guard PASS, numeric integrity PASS, CPU suite 590/0; original lyrics only in RC7 evidence; audio sha256 in receipts"
-    },
-    "G15_github_draft_pr": {
-      "verdict": "PENDING_PUSH",
-      "evidence": "branch mission/rc7-w7900-yue2-high-performance-generation with 6 commits; push + draft PR as the final step of this delivery"
-    },
-    "G16_full_wsb_quality": {
-      "verdict": "NOT_RUN",
-      "evidence": "requires G11 first; the production-default-enablement verdict therefore stays NO-GO pending full quality regression"
-    }
+ "schema": "rc7/w7900_release_gate_ledger/1",
+ "generated_at_utc": "2026-11-30T07:35:00Z",
+ "gates": {
+  "G0_w7900_identity_and_frozen_env": {
+   "verdict": "PASS",
+   "evidence": "GPU_EXECUTION_VERIFIED receipts (UUID GPU-14588db1c8f9ccba, BDF 0000:03:00.0, 47.98 GiB); torch 2.12.0+rocm7.14.1 venv-local; model/VAE/WSB SHA256 all match pins"
   },
-  "final_independent_verdicts": {
-    "GFX1100_KERNEL_COMPATIBILITY_GO": true,
-    "TOPK_PERFORMANCE_GO": false,
-    "AR_OPTIMIZATION_GO": "PARTIAL — GEMV yes (-21%/token), sliced-KV correctness-proven but not selected on gfx1100, flash+capture preserved",
-    "VAE_OPTIMIZATION_GO": true,
-    "W7900_40S_COMPLETE_SONG_80S_TARGET": "MET at P50 54.2s warm / 60.8s cold for the fixed-budget 40s workload (mode C 50s audio 62.3s warm) — within 80s with margin; author 70s reference beaten at P50",
-    "QUALITY_PILOT_NON_REGRESSION_VERDICT": "INCOMPLETE — Level-1/2 PASS, five-metric NOT_RUN",
-    "FULL_WSB_QUALITY_VERDICT": "NOT_RUN",
-    "PRODUCTION_DEFAULT_ENABLEMENT_VERDICT": "NO-GO (quality gate incomplete); recommended deployment = env-only config: MIOPEN_FIND_MODE=2 + SGLANG_YUE2_JIT_GEMV=1 on the RC6.1-validated flash path, reverted independently per env var",
-    "UPSTREAM_CONTRIBUTION_READINESS_VERDICT": "READY — 11_UPSTREAM_PATCH_OWNERSHIP.md contains the two English handoffs with data"
+  "G1_author_prs_source_audit": {
+   "verdict": "PASS",
+   "evidence": "01_UPSTREAM_OPTIMIZATION_AUDIT.md: every file of PR #5 (3ec259f, 10 files) and PR #38 (f475f82, 11 files) read; dependency graph; 15 test-first suspicions; MIOpen AUTHOR_CONFIG_NOT_ESTABLISHED"
+  },
+  "G2_gfx1100_topk_build_correctness": {
+   "verdict": "PASS",
+   "evidence": "native gfx1100 code object (roc-obj-ls); exact sets on all author shapes; 15/15 contract tests after span-guard fix (bug RCA-1)"
+  },
+  "G3_topk_wrapper_real_performance": {
+   "verdict": "NOT_ESTABLISHED_on_gfx1100",
+   "evidence": "wrapper 0.59x-0.74x vs torch.topk at YuE2 shapes (02_TOPK_GFX1100_RESULTS.json); kernel-level wins only at B>=8 or spread distributions; e2e impact bounded <0.3%; production default remains torch.topk"
+  },
+  "G4_sliced_kv_attention": {
+   "verdict": "PASS_correctness_NOT_selected_for_perf",
+   "evidence": "teacher-forced correctness PASS (layer-0 K/V bit-identical, sub-ulp attention, no future/stale KV); performance neutral-to-negative vs validated flash on gfx1100 (03_AR_ATTENTION_RESULTS.json); available behind SGLANG_YUE2_ATTN_BACKEND=sdpa"
+  },
+  "G5_gemv": {
+   "verdict": "PASS",
+   "evidence": "kernel 1.13-2.30x with fp32-ref error == F.linear class; real dispatch proven (397 modules, 100% decode linears, prefill fallback); AR decode -21%/token; e2e -19% warm P50"
+  },
+  "G6_miopen_vae": {
+   "verdict": "PASS",
+   "evidence": "MIOPEN_FIND_MODE=2: 213.3s->3.69s full song (57.8x); PCM 1.58 LSB16; 20-decode stability flat VRAM; cold start 91.5s->2.0s"
+  },
+  "G7_ablation_matrix": {
+   "verdict": "PASS",
+   "evidence": "A0/B1/B2/B3 x 3 seeds x cold+warm: 06_ABLATION_MATRIX.csv (0 crashes); honest arm definitions: TopK stays reference on gfx1100 (G3), attention stays flash (G4) \u2014 the mission's A2/B* topk arms are replaced by the measured-optimal equivalents with the negative results reported"
+  },
+  "G8_cot_full_abc_ode32_receipts": {
+   "verdict": "PASS",
+   "evidence": "all 24+8 requests: cot=full, ode_steps=32, abc tokens 1115-1989 (>0, real ABC planning), semantic 1000/1250 budgets, real GPU execution receipts"
+  },
+  "G9_fixed_budget_40s": {
+   "verdict": "PASS",
+   "evidence": "12/12 Mode F requests produced exactly 40.0s audio (1000 tokens at 25 tok/s ratio verified)"
+  },
+  "G10_complete_song_80s_target": {
+   "verdict": "PASS_at_P50_with_caveat",
+   "evidence": "B3 warm P50 54.2s for 40.0s audio (realtime multiplier 0.74; T2 target <=80s met with 32% margin). Mode C (1250 budget): 50.0s audio, B3 62.3-76.4s warm vs A0 73.9-80.0s (-22% paired on same-trajectory seed). Caveat: with the 40s-workload lyrics the model's natural EOS extends beyond 1250 tokens, so the strict 38-42s natural-completion Mode C sample would need shorter lyrics; no sample was discarded"
+  },
+  "G11_quality_pilot_five_metrics": {
+   "verdict": "NOT_RUN_in_session",
+   "evidence": "Level-1/Level-2 correctness PASS (08_QUALITY_REGRESSION.csv); five-metric evaluator bundle extracted, prepare --install/--download did not complete in session; PER needs vLLM-ASR venv absent from this fresh host"
+  },
+  "G12_stability": {
+   "verdict": "PASS",
+   "evidence": "0 crash / 0 OOM / 0 illegal output across 32 e2e requests + 20 VAE decodes; GPU lock discipline held; clean server stops"
+  },
+  "G13_cuda_dispatch": {
+   "verdict": "PASS_unit_tests_NOT_RUN_physical",
+   "evidence": "tests/test_rc7_backend_dispatch.py 4/4; FA3 gate fix (SM 9,10); no NVIDIA GPU on host \u2014 physical validation honestly NOT_RUN"
+  },
+  "G14_evidence_recompute_and_security": {
+   "verdict": "PASS",
+   "evidence": "redaction commit 15fc2cd: detector+guard PASS, numeric integrity PASS, CPU suite 590/0; original lyrics only in RC7 evidence; audio sha256 in receipts"
+  },
+  "G15_github_draft_pr": {
+   "verdict": "PASS",
+   "evidence": "Draft PR #21 https://github.com/AIwork4me/YuE2-SGLang-ROCm/pull/21 (base RC6.1 head 54072b1); exact-head CI GREEN at d6105c6: cpu PASS (7m49s, runs 46379989092/46379998431) + q3o-moe-cpu-numerics PASS; detector/guard/numeric-integrity steps green via the redaction commit; no force-push, no auto-merge"
+  },
+  "G16_full_wsb_quality": {
+   "verdict": "NOT_RUN",
+   "evidence": "requires G11 first; the production-default-enablement verdict therefore stays NO-GO pending full quality regression"
   }
+ },
+ "final_independent_verdicts": {
+  "GFX1100_KERNEL_COMPATIBILITY_GO": true,
+  "TOPK_PERFORMANCE_GO": false,
+  "AR_OPTIMIZATION_GO": "PARTIAL \u2014 GEMV yes (-21%/token), sliced-KV correctness-proven but not selected on gfx1100, flash+capture preserved",
+  "VAE_OPTIMIZATION_GO": true,
+  "W7900_40S_COMPLETE_SONG_80S_TARGET": "MET at P50 54.2s warm / 60.8s cold for the fixed-budget 40s workload (mode C 50s audio 62.3s warm) \u2014 within 80s with margin; author 70s reference beaten at P50",
+  "QUALITY_PILOT_NON_REGRESSION_VERDICT": "INCOMPLETE \u2014 Level-1/2 PASS, five-metric NOT_RUN",
+  "FULL_WSB_QUALITY_VERDICT": "NOT_RUN",
+  "PRODUCTION_DEFAULT_ENABLEMENT_VERDICT": "NO-GO (five-metric quality gate incomplete); recommended env-only deployment: MIOPEN_FIND_MODE=2 + SGLANG_YUE2_JIT_GEMV=1 on the RC6.1-validated flash path; each revertible independently; CI-green draft PR #21",
+  "UPSTREAM_CONTRIBUTION_READINESS_VERDICT": "READY \u2014 11_UPSTREAM_PATCH_OWNERSHIP.md contains the two English handoffs with data"
+ }
 }
