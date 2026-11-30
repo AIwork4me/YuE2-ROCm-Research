@@ -1,117 +1,145 @@
 {
-  "schema": "rc7/runtime-patch-series/1",
-  "generated_at_utc": "2026-11-30T11:05:00Z",
-  "purpose": "Reproducible RC7 performance runtime for YuE2 on gfx1100 (W7900/W7900D): published as an explicit patch series on top of the frozen SGLang YuE2 upstream head.",
-  "base_upstream": {
-    "repo": "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git",
-    "branch": "add_yue2",
-    "frozen_commit": "c67d541a40f8bf851e9fc1e925f5316638838cd6",
-    "provenance": "SGLang YuE2 PR #42106 head (unmerged snapshot)"
+ "schema": "rc7/runtime-patch-series/1",
+ "generated_at_utc": "2026-11-30T11:05:00Z",
+ "purpose": "Reproducible RC7 performance runtime for YuE2 on gfx1100 (W7900/W7900D): published as an explicit patch series on top of the frozen SGLang YuE2 upstream head.",
+ "base_upstream": {
+  "repo": "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git",
+  "branch": "add_yue2",
+  "frozen_commit": "c67d541a40f8bf851e9fc1e925f5316638838cd6",
+  "provenance": "SGLang YuE2 PR #42106 head (unmerged snapshot)"
+ },
+ "result_tree_hashes": {
+  "after_0005_commits_only": "84155037d042aa090711fd82063c2f75a2da7a72",
+  "after_0006_full_series": "9bcf5c04e970a7ebf648358f94cc65f23510c03b",
+  "after_0007_full_series": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
+  "physical_rc7_runtime_tree": "RC7 freeze = 84155037 (committed) + uncommitted fa3.py (0006); RC7.1 M2 adds telemetry-only 0007 (eos/termination_reason/ode_steps_executed receipts) BEFORE any formal RC7.1 generation. Current runtime tree HEAD e14af062f2 == series 0001-0007 exactly (verified by git write-tree comparison on a fresh checkout)"
+ },
+ "patches": [
+  {
+   "file": "0001-rc7-runtime-apply-RC6.1-ROCm-import-guards-rc5-0001-.patch",
+   "sha256": "a4b77776ca7ee7c15fe8cfce34960304089af4a617ef8163fb681be042c52919",
+   "original_commit": "8fcd58a0a31a6882705035d2fd4dbeeea82dbfd1",
+   "author": "AIwork4me (engineering wrapper of upstream import-guard fixes, identical in content to the RC6.1 reference tree state rc5-0001-0003-0008)",
+   "base": "c67d541a40f8bf851e9fc1e925f5316638838cd6",
+   "dependencies": [],
+   "changes_model_numerics": false,
+   "summary": "ROCm import guards for the sglang yue2 model files (torch/flash_attn optional-import hardening) so the tree imports on ROCm without CUDA-only packages.",
+   "hardware_software": "any ROCm stack importing sglang.srt.models.yue2; required for gfx1100",
+   "regression_tests": "reference install import proof (rc5_install_sglang.sh) + RC6.1 pinned-installation tests"
   },
-  "result_tree_hashes": {
-    "after_0005_commits_only": "84155037d042aa090711fd82063c2f75a2da7a72",
-    "after_0006_full_series": "9bcf5c04e970a7ebf648358f94cc65f23510c03b",
-    "after_0007_full_series": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
-    "physical_rc7_runtime_tree": "RC7 freeze = 84155037 (committed) + uncommitted fa3.py (0006); RC7.1 M2 adds telemetry-only 0007 (eos/termination_reason/ode_steps_executed receipts) BEFORE any formal RC7.1 generation. Current runtime tree HEAD e14af062f2 == series 0001-0007 exactly (verified by git write-tree comparison on a fresh checkout)"
+  {
+   "file": "0002-optimize-amd-performance.patch",
+   "sha256": "a2cdbb3aef7ab56fd4fc1054d869de9ce7437a251995909f4766e1ca7ebe6a2f",
+   "original_commit": "4a7d1cfa6c33db6dbbb5197e27a12d4464a68efd",
+   "author": "yiakwy-xpu-framework-team (author PR #5, commit 3ec259fc297582d343d5791060aa64b9441e6c51, cherry-picked; original authorship preserved in the patch header)",
+   "base": "after 0001",
+   "dependencies": [
+    "0001"
+   ],
+   "changes_model_numerics": "conditional: only when SGLANG_YUE2_JIT_GEMV=1 (bf16 decode linears take the JIT GEMV kernel with fp32 accumulation; sampling trajectories can change for some seeds \u2014 RC7 measured ABC token-count changes 1989 vs 1115 on a fixed seed). Default (env unset) keeps F.linear numerics. Also initially forces sdpa attention on HIP \u2014 reverted to ATen varlen flash default by patch 0005.",
+   "summary": "Author AMD performance PR #5: fast_topk_amdgpu wrapper, bf16 JIT GEMV dispatch (SGLANG_YUE2_JIT_GEMV), sdpa attention routing and telemetry.",
+   "hardware_software": "gfx1100/gfx1151 with torch rocm and hipcc JIT toolchain (thrust + hip link required at server build)",
+   "regression_tests": "tests/test_rc7_topk_contract.py (15 cases), tests/test_rc7_gemv_contract.py, tests/test_rc7_backend_dispatch.py"
   },
-  "patches": [
-    {
-      "file": "0001-rc7-runtime-apply-RC6.1-ROCm-import-guards-rc5-0001-.patch",
-      "sha256": "a4b77776ca7ee7c15fe8cfce34960304089af4a617ef8163fb681be042c52919",
-      "original_commit": "8fcd58a0a31a6882705035d2fd4dbeeea82dbfd1",
-      "author": "AIwork4me (engineering wrapper of upstream import-guard fixes, identical in content to the RC6.1 reference tree state rc5-0001-0003-0008)",
-      "base": "c67d541a40f8bf851e9fc1e925f5316638838cd6",
-      "dependencies": [],
-      "changes_model_numerics": false,
-      "summary": "ROCm import guards for the sglang yue2 model files (torch/flash_attn optional-import hardening) so the tree imports on ROCm without CUDA-only packages.",
-      "hardware_software": "any ROCm stack importing sglang.srt.models.yue2; required for gfx1100",
-      "regression_tests": "reference install import proof (rc5_install_sglang.sh) + RC6.1 pinned-installation tests"
-    },
-    {
-      "file": "0002-optimize-amd-performance.patch",
-      "sha256": "a2cdbb3aef7ab56fd4fc1054d869de9ce7437a251995909f4766e1ca7ebe6a2f",
-      "original_commit": "4a7d1cfa6c33db6dbbb5197e27a12d4464a68efd",
-      "author": "yiakwy-xpu-framework-team (author PR #5, commit 3ec259fc297582d343d5791060aa64b9441e6c51, cherry-picked; original authorship preserved in the patch header)",
-      "base": "after 0001",
-      "dependencies": ["0001"],
-      "changes_model_numerics": "conditional: only when SGLANG_YUE2_JIT_GEMV=1 (bf16 decode linears take the JIT GEMV kernel with fp32 accumulation; sampling trajectories can change for some seeds — RC7 measured ABC token-count changes 1989 vs 1115 on a fixed seed). Default (env unset) keeps F.linear numerics. Also initially forces sdpa attention on HIP — reverted to ATen varlen flash default by patch 0005.",
-      "summary": "Author AMD performance PR #5: fast_topk_amdgpu wrapper, bf16 JIT GEMV dispatch (SGLANG_YUE2_JIT_GEMV), sdpa attention routing and telemetry.",
-      "hardware_software": "gfx1100/gfx1151 with torch rocm and hipcc JIT toolchain (thrust + hip link required at server build)",
-      "regression_tests": "tests/test_rc7_topk_contract.py (15 cases), tests/test_rc7_gemv_contract.py, tests/test_rc7_backend_dispatch.py"
-    },
-    {
-      "file": "0003-rc7-M2-fix-fast_topk_amdgpu-span-255-silent-wrong-to.patch",
-      "sha256": "d0643de6ce8b545efb2857b2717a862ca645bc120b5f45e479af058a16031531",
-      "original_commit": "6110fa33910acd3fb5799af487b9ae543f4156b1",
-      "author": "AIwork4me",
-      "base": "after 0002",
-      "dependencies": ["0002"],
-      "changes_model_numerics": "only when the AMD TopK path is enabled: fixes a silent wrong-topk ORDER bug (span>255 rows returned wrong element order). Default sampler (torch.topk reference) unchanged. opt-out: SGLANG_YUE2_AMD_TOPK_GUARD=trust.",
-      "summary": "Correctness guard for fast_topk_amdgpu: falls back to torch.topk for non-finite or span>255 rows; reproducer randn*500 k=64.",
-      "hardware_software": "gfx1100/gfx1151; affects only the optional AMD TopK wrapper",
-      "regression_tests": "tests/test_rc7_topk_contract.py span>255 reproducer (red-before/green-after)"
-    },
-    {
-      "file": "0004-rc7-M3-independent-SGLANG_YUE2_SDPA_SLICE-ablation-s.patch",
-      "sha256": "81a625ff33f81e8312e8f9c89c314bddbe13971a1e86f01ece34ea4bb354e5bf",
-      "original_commit": "17b68802b865abe2e5c3dbbd22f0db870c6143ad",
-      "author": "AIwork4me",
-      "base": "after 0003",
-      "dependencies": ["0003"],
-      "changes_model_numerics": "no, when SGLANG_YUE2_SDPA_SLICE / SGLANG_YUE2_ATTN_BACKEND env unset (default): ablation switches only. Telemetry fixes are labels only.",
-      "summary": "Independent SDPA slice ablation switch (mask vs slice, decoupled from graph/eager) + telemetry corrections: execution label 'eager' when no graph; sampler label names the actual backend module (was always 'deepselect').",
-      "hardware_software": "gfx1100; ablation-only feature",
-      "regression_tests": "tests/test_rc7_backend_dispatch.py dispatch labels"
-    },
-    {
-      "file": "0005-rc7-M6-keep-RC6.1-validated-ATen-varlen-flash-as-HIP.patch",
-      "sha256": "35d850c1c40ba60a9a72460c551a39d4c91f5cfd2e01c2e5faceaa5926f3d09a",
-      "original_commit": "d1fea72cc2563688b6f5e907a7ad0725db4982ca",
-      "author": "AIwork4me",
-      "base": "after 0004",
-      "dependencies": ["0004"],
-      "changes_model_numerics": "yes-by-selection: restores the RC6.1-validated ATen varlen flash + HIP graph capture attention path as the HIP default (the author's gfx1151-targeted sdpa forcing measured as a regression on gfx1100). SGLANG_YUE2_ATTN_BACKEND=sdpa keeps the ablation path available.",
-      "summary": "Attention backend selection: ATen varlen flash default on HIP; sdpa opt-in. Includes the yue2 GEMV kernel source (gemv_amdgpu.py) wiring adjustments for JIT build under the flash default.",
-      "hardware_software": "gfx1100 (validated); gfx1151 may prefer sdpa (author environment)",
-      "regression_tests": "tests/test_rc7_backend_dispatch.py 4/4; RC7 teacher-forced attention correctness (layer-0 KV bit-identical, sub-ulp vs FP32)"
-    },
-    {
-      "file": "0006-fa3-shared-wrapper-SM100-capability-gate.patch",
-      "sha256": "ff43966f0f044abf43f4cda35c749e6da1667e94a8b73f38d041a821f158c82b",
-      "original_commit": "uncommitted working-tree edit in /data/yue2/upstream/sglang-rc7 at RC7 freeze (captured verbatim by RC7.1 M1; RC7 report section I item 8; committed as 8d1ad6e3f6 by RC7.1 with identical content)",
-      "author": "AIwork4me",
-      "base": "after 0005",
-      "dependencies": ["0005"],
-      "changes_model_numerics": "none on ROCm (torch.cuda.get_device_capability() reports major 11 on gfx1100, so the gate result is unchanged); enables the shared FA3 wrapper on CUDA SM100 (Blackwell) hosts only.",
-      "summary": "fa3.py _shared_fa3_usable(): major in (9) -> major in (9, 10).",
-      "hardware_software": "CUDA SM100 GPUs; no ROCm effect (disclosed for exact tree-hash reproduction)",
-      "regression_tests": "tests/test_rc7_backend_dispatch.py FA3 gate unit test"
-    },
-    {
-      "file": "0007-rc7-1-telemetry-real-eos-and-ode-steps-receipts.patch",
-      "sha256": "ca88bede453df6ee040426c0abccdd0a2e6ad817f78e5aba6832edc6b0419b34",
-      "original_commit": "e14af062f2 (runtime tree; RC7.1 M2)",
-      "author": "AIwork4me",
-      "base": "after 0006",
-      "dependencies": ["0006"],
-      "changes_model_numerics": false,
-      "summary": "Telemetry-only receipts: per-phase eos + termination_reason in AR timing (both graph and non-graph paths, external-abc case labeled), ode_steps_executed + nar seconds + fast_path in the exported plan.json timing. Closes benchmark evidence defects D01 (truncation inference from token counts) and D08 (requested-vs-executed ODE steps). No sampling, solver, or numeric path touched.",
-      "hardware_software": "any; evidence layer for the RC7.1 fail-closed benchmark driver",
-      "regression_tests": "tests/test_rc71_benchmark_fail_closed.py (telemetry schema fixtures)"
-    }
-  ],
-  "runtime_env_whitelist_for_performance_profile": {
-    "MIOPEN_FIND_MODE": "2 (MIOpen FAST solver: VAE full-song 213.3s -> 3.69s on gfx1100; solver-level FP32, deterministic per config)",
-    "SGLANG_YUE2_JIT_GEMV": "1 (bf16 decode linears through JIT GEMV; fp32 accumulation; changes sampling trajectories for some seeds — quality gate M6/M9 mandatory before any production default)",
-    "SGLANG_YUE2_ATTN_BACKEND": "unset => ATen varlen flash + HIP graph capture (RC6.1-validated reference path)",
-    "SGLANG_YUE2_AMD_TOPK_GUARD": "unset => guarded (torch.topk fallback for unsafe rows); the AMD TopK wrapper itself is NOT selected for production on gfx1100 (0.59-0.74x wrapper regression)",
-    "SGLANG_YUE2_JIT_GEMV_VERBOSE": "optional telemetry"
+  {
+   "file": "0003-rc7-M2-fix-fast_topk_amdgpu-span-255-silent-wrong-to.patch",
+   "sha256": "d0643de6ce8b545efb2857b2717a862ca645bc120b5f45e479af058a16031531",
+   "original_commit": "6110fa33910acd3fb5799af487b9ae543f4156b1",
+   "author": "AIwork4me",
+   "base": "after 0002",
+   "dependencies": [
+    "0002"
+   ],
+   "changes_model_numerics": "only when the AMD TopK path is enabled: fixes a silent wrong-topk ORDER bug (span>255 rows returned wrong element order). Default sampler (torch.topk reference) unchanged. opt-out: SGLANG_YUE2_AMD_TOPK_GUARD=trust.",
+   "summary": "Correctness guard for fast_topk_amdgpu: falls back to torch.topk for non-finite or span>255 rows; reproducer randn*500 k=64.",
+   "hardware_software": "gfx1100/gfx1151; affects only the optional AMD TopK wrapper",
+   "regression_tests": "tests/test_rc7_topk_contract.py span>255 reproducer (red-before/green-after)"
   },
-  "verification": {
-    "series_applies_cleanly_on_fresh_c67d541a_checkout": true,
-    "tree_hash_after_0001_0005": "84155037d042aa090711fd82063c2f75a2da7a72 == physical RC7 runtime HEAD tree (bit-identical)",
-    "tree_hash_after_0006": "9bcf5c04e970a7ebf648358f94cc65f23510c03b == physical RC7 runtime tree including the uncommitted fa3.py state",
-    "tree_hash_after_0007": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4 == current runtime tree HEAD e14af062f2 (0001-0007 series applied to a fresh c67d541a checkout; verified 2026-11-30 by RC7.1 M1/M2)",
-    "method": "git worktree at c67d541a + git apply 0001..000N + git write-tree; compared against git rev-parse HEAD^{tree} of /data/yue2/upstream/sglang-rc7"
+  {
+   "file": "0004-rc7-M3-independent-SGLANG_YUE2_SDPA_SLICE-ablation-s.patch",
+   "sha256": "81a625ff33f81e8312e8f9c89c314bddbe13971a1e86f01ece34ea4bb354e5bf",
+   "original_commit": "17b68802b865abe2e5c3dbbd22f0db870c6143ad",
+   "author": "AIwork4me",
+   "base": "after 0003",
+   "dependencies": [
+    "0003"
+   ],
+   "changes_model_numerics": "no, when SGLANG_YUE2_SDPA_SLICE / SGLANG_YUE2_ATTN_BACKEND env unset (default): ablation switches only. Telemetry fixes are labels only.",
+   "summary": "Independent SDPA slice ablation switch (mask vs slice, decoupled from graph/eager) + telemetry corrections: execution label 'eager' when no graph; sampler label names the actual backend module (was always 'deepselect').",
+   "hardware_software": "gfx1100; ablation-only feature",
+   "regression_tests": "tests/test_rc7_backend_dispatch.py dispatch labels"
+  },
+  {
+   "file": "0005-rc7-M6-keep-RC6.1-validated-ATen-varlen-flash-as-HIP.patch",
+   "sha256": "35d850c1c40ba60a9a72460c551a39d4c91f5cfd2e01c2e5faceaa5926f3d09a",
+   "original_commit": "d1fea72cc2563688b6f5e907a7ad0725db4982ca",
+   "author": "AIwork4me",
+   "base": "after 0004",
+   "dependencies": [
+    "0004"
+   ],
+   "changes_model_numerics": "yes-by-selection: restores the RC6.1-validated ATen varlen flash + HIP graph capture attention path as the HIP default (the author's gfx1151-targeted sdpa forcing measured as a regression on gfx1100). SGLANG_YUE2_ATTN_BACKEND=sdpa keeps the ablation path available.",
+   "summary": "Attention backend selection: ATen varlen flash default on HIP; sdpa opt-in. Includes the yue2 GEMV kernel source (gemv_amdgpu.py) wiring adjustments for JIT build under the flash default.",
+   "hardware_software": "gfx1100 (validated); gfx1151 may prefer sdpa (author environment)",
+   "regression_tests": "tests/test_rc7_backend_dispatch.py 4/4; RC7 teacher-forced attention correctness (layer-0 KV bit-identical, sub-ulp vs FP32)"
+  },
+  {
+   "file": "0006-fa3-shared-wrapper-SM100-capability-gate.patch",
+   "sha256": "ff43966f0f044abf43f4cda35c749e6da1667e94a8b73f38d041a821f158c82b",
+   "original_commit": "uncommitted working-tree edit in /data/yue2/upstream/sglang-rc7 at RC7 freeze (captured verbatim by RC7.1 M1; RC7 report section I item 8; committed as 8d1ad6e3f6 by RC7.1 with identical content)",
+   "author": "AIwork4me",
+   "base": "after 0005",
+   "dependencies": [
+    "0005"
+   ],
+   "changes_model_numerics": "none on ROCm (torch.cuda.get_device_capability() reports major 11 on gfx1100, so the gate result is unchanged); enables the shared FA3 wrapper on CUDA SM100 (Blackwell) hosts only.",
+   "summary": "fa3.py _shared_fa3_usable(): major in (9) -> major in (9, 10).",
+   "hardware_software": "CUDA SM100 GPUs; no ROCm effect (disclosed for exact tree-hash reproduction)",
+   "regression_tests": "tests/test_rc7_backend_dispatch.py FA3 gate unit test"
+  },
+  {
+   "file": "0007-rc7-1-telemetry-real-eos-and-ode-steps-receipts.patch",
+   "sha256": "ca88bede453df6ee040426c0abccdd0a2e6ad817f78e5aba6832edc6b0419b34",
+   "original_commit": "e14af062f2 (runtime tree; RC7.1 M2)",
+   "author": "AIwork4me",
+   "base": "after 0006",
+   "dependencies": [
+    "0006"
+   ],
+   "changes_model_numerics": false,
+   "summary": "Telemetry-only receipts: per-phase eos + termination_reason in AR timing (both graph and non-graph paths, external-abc case labeled), ode_steps_executed + nar seconds + fast_path in the exported plan.json timing. Closes benchmark evidence defects D01 (truncation inference from token counts) and D08 (requested-vs-executed ODE steps). No sampling, solver, or numeric path touched.",
+   "hardware_software": "any; evidence layer for the RC7.1 fail-closed benchmark driver",
+   "regression_tests": "tests/test_rc71_benchmark_fail_closed.py (telemetry schema fixtures)"
   }
+ ],
+ "runtime_env_whitelist_for_performance_profile": {
+  "MIOPEN_FIND_MODE": "2 (MIOpen FAST solver: VAE full-song 213.3s -> 3.69s on gfx1100; solver-level FP32, deterministic per config)",
+  "SGLANG_YUE2_JIT_GEMV": "1 (bf16 decode linears through JIT GEMV; fp32 accumulation; changes sampling trajectories for some seeds \u2014 quality gate M6/M9 mandatory before any production default)",
+  "SGLANG_YUE2_ATTN_BACKEND": "unset => ATen varlen flash + HIP graph capture (RC6.1-validated reference path)",
+  "SGLANG_YUE2_AMD_TOPK_GUARD": "unset => guarded (torch.topk fallback for unsafe rows); the AMD TopK wrapper itself is NOT selected for production on gfx1100 (0.59-0.74x wrapper regression)",
+  "SGLANG_YUE2_JIT_GEMV_VERBOSE": "optional telemetry"
+ },
+ "verification": {
+  "series_applies_cleanly_on_fresh_c67d541a_checkout": true,
+  "tree_hash_after_0001_0005": "84155037d042aa090711fd82063c2f75a2da7a72 == physical RC7 runtime HEAD tree (bit-identical)",
+  "tree_hash_after_0006": "9bcf5c04e970a7ebf648358f94cc65f23510c03b == physical RC7 runtime tree including the uncommitted fa3.py state",
+  "tree_hash_after_0007": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4 == current runtime tree HEAD e14af062f2 (0001-0007 series applied to a fresh c67d541a checkout; verified 2026-11-30 by RC7.1 M1/M2)",
+  "method": "git worktree at c67d541a + git apply 0001..000N + git write-tree; compared against git rev-parse HEAD^{tree} of /data/yue2/upstream/sglang-rc7"
+ },
+ "auxiliary_patches": [
+  {
+   "file": "ref-telemetry-0007-reference-tree.patch",
+   "sha256": "b234a8578c1c8d04492e1893f2774d1664220bd3feb0dc65b147c577defc0849",
+   "original_commit": "applied as working-tree edit on /data/yue2/upstream/sglang-latest (RC6.1 reference tree, guards already applied) by RC7.1 M3",
+   "author": "AIwork4me",
+   "base": "RC6.1 reference tree state (c67d541a + import guards)",
+   "dependencies": [
+    "reference tree only \u2014 NOT part of the performance-rc7 series"
+   ],
+   "changes_model_numerics": false,
+   "summary": "Same telemetry content as 0007, adapted to the RC6.1 reference tree so the A0 baseline arm also emits real EOS/ode_steps evidence. Numerics-neutral (timing-dict keys only). Applied for honest A0/B3 paired comparison in M3/M6.",
+   "hardware_software": "gfx1100 reference arm",
+   "regression_tests": "A0 arm receipts carry termination_reason/ode_steps_executed"
+  }
+ ]
 }

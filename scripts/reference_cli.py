@@ -147,6 +147,10 @@ def apply_patch_series(sgl: Path, frozen: str, remote: str,
         if len(series) != len(man["patches"]):
             return EXIT_FATAL, (f"series length {len(series)} != manifest "
                                 f"entries {len(man['patches'])}")
+        for entry in man.get("auxiliary_patches", []):
+            f = RC7_PATCHES_DIR / entry["file"]
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != entry["sha256"]:
+                return EXIT_FATAL, f"auxiliary patch verification failed: {entry['file']}"
     except (FileNotFoundError, ValueError) as e:
         return EXIT_FATAL, f"patch series verification failed: {e}"
 
