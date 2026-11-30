@@ -34,6 +34,7 @@ def main() -> int:
     ap.add_argument("--campaign", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--repeats", type=int, default=4)
+    ap.add_argument("--expected", type=int, default=384)
     ap.add_argument("--evaluator-root", type=Path,
                     default=Path("/data/yue2/benchmark/WildSongBench/"
                                  "evaluation/wsb_metrics"))
@@ -59,7 +60,7 @@ def main() -> int:
             "import wsb_eval as W\n"
             "from mot_infer import extended_eval\n"
             f"rows = W.prepare_inputs({str(a.campaign / 'evaluation_inputs.jsonl')!r},"
-            f" {str(report)!r}, ('standard' if _n_rows(campaign) == 384 else 'shard'))\n"
+            f" {str(report)!r}, ('standard' if a.expected == 384 else 'shard'))\n"
             "out = [{k: r[k] for k in ('id','prompt_index','candidate_index','lang')}"
             " | {'audio_path': str(r['audio_path']), 'audio_sha256': r['audio_sha256']}"
             " for r in rows if r['status'] == 'pending']\n"
@@ -77,8 +78,8 @@ def main() -> int:
     else:
         print("[per] prepared manifest cached")
     rows = [json.loads(l) for l in manifest.read_text().splitlines() if l.strip()]
-    if len(rows) != 384:
-        print(f"FATAL: prepared rows {len(rows)} != 384")
+    if len(rows) != a.expected:
+        print(f"FATAL: prepared rows {len(rows)} != {a.expected}")
         return 1
 
     # --- 3: vLLM-native ASR over 384 x repeats ------------------------------
