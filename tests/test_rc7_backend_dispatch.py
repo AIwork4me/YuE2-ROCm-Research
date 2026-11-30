@@ -16,6 +16,7 @@ import pytest
 
 
 def test_fa3_gate_includes_sm10_and_excludes_sm8():
+    pytest.importorskip("sglang")
     from sglang.srt.models.yue2 import fa3
 
     fake_props = types.SimpleNamespace(major=10, minor=0)
@@ -48,6 +49,7 @@ def test_fastpath_amdgpu_replaces_deepselect_only_on_hip():
 
     if torch.version.hip is None:
         pytest.skip("HIP required for the amdgpu selection contract")
+    pytest.importorskip("sglang")
     from sglang.srt.models.yue2 import fastpath
 
     backend = fastpath._load_topk_backend()
@@ -61,6 +63,7 @@ def test_gemv_disabled_by_default():
 
     if torch.version.hip is None:
         pytest.skip("HIP required")
+    pytest.importorskip("sglang")
     import os
 
     from sglang.srt.models.yue2 import gemv_amdgpu
@@ -80,6 +83,7 @@ def test_gemv_enabled_with_env():
 
     if torch.version.hip is None:
         pytest.skip("HIP required")
+    pytest.importorskip("sglang")
     from sglang.srt.models.yue2 import gemv_amdgpu
 
     os.environ["SGLANG_YUE2_JIT_GEMV"] = "1"

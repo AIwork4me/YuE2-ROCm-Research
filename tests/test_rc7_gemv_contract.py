@@ -12,7 +12,8 @@ from __future__ import annotations
 import os
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 import torch.nn.functional as F
 
 pytestmark = pytest.mark.skipif(
@@ -23,6 +24,7 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture(scope="module")
 def gemv():
+    pytest.importorskip("sglang")
     os.environ["SGLANG_YUE2_JIT_GEMV"] = "1"
     from sglang.srt.models.yue2 import gemv_amdgpu as g
 

@@ -19,7 +19,8 @@ import os
 import sys
 
 import pytest
-import torch
+
+torch = pytest.importorskip("torch")
 
 pytestmark = pytest.mark.skipif(
     torch.version.hip is None or not torch.cuda.is_available(),
@@ -31,6 +32,7 @@ K = 64
 
 
 def _wrapper():
+    pytest.importorskip("sglang")
     from sglang.kernels.ops import fast_topk_amdgpu as w
 
     if not w.is_deepselect_supported():
