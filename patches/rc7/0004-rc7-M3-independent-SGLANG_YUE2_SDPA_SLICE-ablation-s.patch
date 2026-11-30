@@ -1,0 +1,96 @@
+From 17b68802b865abe2e5c3dbbd22f0db870c6143ad Mon Sep 17 00:00:00 2001
+From: AIwork4me <AIwork4me@qq.com>
+Date: Mon, 30 Nov 2026 04:23:00 +0000
+Subject: [PATCH 4/5] =?UTF-8?q?rc7=20M3:=20independent=20SGLANG=5FYUE2=5FS?=
+ =?UTF-8?q?DPA=5FSLICE=20ablation=20switch=20(mask=20vs=20slice=20decouple?=
+ =?UTF-8?q?d=20from=20graph/eager);=20telemetry=20corrections=20=E2=80=94?=
+ =?UTF-8?q?=20execution=20label=20now=20eager=20when=20no=20graph,=20sampl?=
+ =?UTF-8?q?er=20label=20names=20the=20actual=20backend=20module=20(was=20a?=
+ =?UTF-8?q?lways=20'deepselect')?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ python/sglang/srt/models/yue2/cuda_graph.py | 11 ++++++++++-
+ python/sglang/srt/models/yue2/sampling.py   |  4 +++-
+ python/sglang/srt/models/yue2/song.py       |  6 ++++--
+ 3 files changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+index 6768e9ca56..c0268fde9b 100644
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -135,13 +135,20 @@ class GraphAR:
+         self.attention_backend = attention_backend
+         # The capacity-wide SDPA mask costs ~30x an unmasked call on ROCm's
+         # math fallback, so the HIP/sdpa decode slices KV to the used length
+-        # instead and skips capture (replay is worth ~0 there anyway).
++        # instead and skip capture (replay is worth ~0 there anyway).
+         eager_mode = os.environ.get("SGLANG_YUE2_EAGER_DECODE", "auto")
+         self.eager_decode = eager_mode == "1" or (
+             eager_mode == "auto" and torch.version.hip is not None
+             and self.attention_backend == "sdpa")
+         if self.eager_decode:
+             self.capture = False
++        # RC7 ablation switch: KV length slicing is independent of the
++        # graph/eager choice. SGLANG_YUE2_SDPA_SLICE=0 forces the
++        # capacity-wide masked SDPA (the RC6.1 baseline semantics) even in
++        # eager mode, so A/B arms can isolate the slicing effect from the
++        # graph-capture effect. Graph capture always uses the capacity-wide
++        # mask (a baked shape cannot follow per-step lengths).
++        self.sdpa_slice = os.environ.get("SGLANG_YUE2_SDPA_SLICE", "1") != "0"
+         self.ready, self.closed, self.steps = False, False, 0
+         # Sequence-major layout makes the packed FA view contiguous without
+         # copying all cached keys at each decode step.
+@@ -181,6 +188,8 @@ class GraphAR:
+ 
+     def _decode_used(self):
+         """KV slice lengths for the next eager decode, or None for the mask."""
++        if not self.sdpa_slice:
++            return None
+         if self.attention_backend == "flash":
+             return None
+         return [length + self.steps + 1 for length in self.prefix_lengths]
+diff --git a/python/sglang/srt/models/yue2/sampling.py b/python/sglang/srt/models/yue2/sampling.py
+index 14df329af2..de03cc3454 100644
+--- a/python/sglang/srt/models/yue2/sampling.py
++++ b/python/sglang/srt/models/yue2/sampling.py
+@@ -124,7 +124,9 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+               "output_tps": count / seconds, "prefix_tokens": prefix_tokens,
+               "cfg_branches": cfg_branches,
+               "execution": execution, "attention": attention,
+-              "sampler": "deepselect" if sampler is not None else "reference"}
++              "sampler": (getattr(getattr(sampler, "backend", None), "__name__",
++                                  "fast_sampler").rsplit(".", 1)[-1]
++                          if sampler is not None else "reference")}
+ 
+     fed = len(history) - (0 if eos else 1)
+     if step_log:
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index 01a1c91a97..2e4c437773 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -110,7 +110,8 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+     synchronize(device)
+     start = time.perf_counter()
+     logits = session.prefill()
+-    execution, attention = "cuda_graph", session.attention_backend
++    execution = "cuda_graph" if session.graph is not None else "eager"
++    attention = session.attention_backend
+ 
+     def sample_phase(phase, sampling, end, eager_logits):
+         """One sampling phase: optional eager first sample, then replay loop.
+@@ -229,7 +230,8 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+     synchronize(device)
+     start = time.perf_counter()
+     logits = session.prefill()
+-    execution, attention = "cuda_graph", session.attention_backend
++    execution = "cuda_graph" if session.graph is not None else "eager"
++    attention = session.attention_backend
+     if os.environ.get("SGLANG_YUE2_STEP_LOG", "0") == "1":
+         import logging
+ 
+-- 
+2.43.0
+

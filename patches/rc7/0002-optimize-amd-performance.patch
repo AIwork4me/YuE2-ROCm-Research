@@ -1,0 +1,881 @@
+From 4a7d1cfa6c33db6dbbb5197e27a12d4464a68efd Mon Sep 17 00:00:00 2001
+From: yiakwy-xpu-framework-team <961186938@qq.com>
+Date: Sat, 28 Nov 2026 20:02:44 +0800
+Subject: [PATCH 2/5] optimize amd performance
+
+---
+ python/sglang/kernels/ops/fast_topk_amdgpu.py | 139 +++++++++++++++++
+ .../stages/model_specific_stages/yue2/ar.py   |  25 ++-
+ .../runtime/platforms/__init__.py             |  11 +-
+ python/sglang/srt/model_loader/yue2_loader.py |  12 ++
+ .../srt/models/yue2/csrc/gemv_amdgpu.cu       | 143 ++++++++++++++++++
+ python/sglang/srt/models/yue2/cuda_graph.py   | 124 ++++++++++-----
+ python/sglang/srt/models/yue2/fastpath.py     |  21 ++-
+ python/sglang/srt/models/yue2/gemv_amdgpu.py  |  96 ++++++++++++
+ python/sglang/srt/models/yue2/sampling.py     |  13 ++
+ python/sglang/srt/models/yue2/song.py         |  20 ++-
+ 10 files changed, 558 insertions(+), 46 deletions(-)
+ create mode 100644 python/sglang/kernels/ops/fast_topk_amdgpu.py
+ create mode 100644 python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+ create mode 100644 python/sglang/srt/models/yue2/gemv_amdgpu.py
+
+diff --git a/python/sglang/kernels/ops/fast_topk_amdgpu.py b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+new file mode 100644
+index 0000000000..7e33043738
+--- /dev/null
++++ b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+@@ -0,0 +1,139 @@
++# SPDX-License-Identifier: Apache-2.0
++"""DeepSelect-compatible TopK over the AMDGPU radix topk (flash-float-jit-kernels).
++
++YuE2's sampler needs ``topk(scores, k, sorted=True, indices_type=int64,
++return_value=True)`` with ``k <= 100`` and shapes ``[B, V_pad]``. The AMDGPU
++kernel supports k in {512, 1024, 2048}, so calls are padded to the next bucket
++and sliced afterwards.
++
++Key mapping: the kernel bins ``int(x)`` into 256 buckets, so scores are shifted
++by ``hi - 255`` and clamped to [0, 255] (no rescaling). That keeps the
++fractional part of every logit, and the kernel's 3 residual rounds resolve the
++ordering inside the boundary bucket at 32-bit precision. ``-inf`` mask entries
++land in bucket 0 and are never selected unless fewer than ``k`` tokens are
++allowed. Values are gathered from the raw scores, so softmax is exact.
++
++Every buffer is preallocated and keyed by shape; the call is HIP-graph
++capturable (the kernel build must happen before capture, which
++``is_deepselect_supported`` guarantees).
++"""
++from __future__ import annotations
++
++import os
++import sys
++from typing import Optional
++
++import torch
++
++_K_BUCKETS = (512, 1024, 2048)
++_BUFFERS: dict[tuple, dict[str, torch.Tensor]] = {}
++
++
++def _kernel():
++    root = os.environ.get(
++        "FLASH_FLOAT_JIT_ROOT", "/home/yiakwy/workspace/Github/flash-float-jit-kernels"
++    )
++    if root not in sys.path:
++        sys.path.insert(0, root)
++    from jit_kernel import topk_indexer  # noqa: PLC0415
++
++    topk_indexer._jit_fast_topk_v3_module()  # build/load now, never in capture
++    return topk_indexer.fast_topk_v3
++
++
++def is_deepselect_supported(device: Optional[int] = None) -> bool:
++    if torch.version.hip is None or not torch.cuda.is_available():
++        return False
++    try:
++        arch = torch.cuda.get_device_properties(device or 0).gcnArchName.split(":")[0]
++        if not arch.startswith("gfx"):
++            return False
++        _kernel()
++        return True
++    except Exception as exc:  # pragma: no cover - host dependent
++        import logging
++
++        logging.getLogger(__name__).warning("amdgpu topk unavailable: %s", exc)
++        return False
++
++
++def _k_pad(k: int) -> int:
++    for bucket in _K_BUCKETS:
++        if k <= bucket:
++            return bucket
++    raise RuntimeError(f"topk {k} exceeds the AMDGPU kernel's 2048 limit")
++
++
++def _slots(rows: int, width: int, k_pad: int, device: torch.device) -> dict[str, torch.Tensor]:
++    key = (rows, width, k_pad, device.index, device.type)
++    slots = _BUFFERS.get(key)
++    if slots is None:
++        i64, f32 = torch.int64, torch.float32
++        slots = dict(
++            out32=torch.full((rows, k_pad), -1, dtype=torch.int32, device=device),
++            idx64=torch.empty((rows, k_pad), dtype=i64, device=device),
++            vals=torch.empty((rows, k_pad), dtype=f32, device=device),
++            vals_sorted=torch.empty((rows, k_pad), dtype=f32, device=device),
++            perm=torch.empty((rows, k_pad), dtype=i64, device=device),
++            idx_sorted=torch.empty((rows, k_pad), dtype=i64, device=device),
++            norm=torch.empty((rows, width), dtype=f32, device=device),
++            hi=torch.empty((rows, 1), dtype=f32, device=device),
++            hi_idx=torch.empty((rows, 1), dtype=i64, device=device),
++            lengths=torch.full((rows,), width, dtype=torch.int32, device=device),
++        )
++        _BUFFERS[key] = slots
++    return slots
++
++
++def topk(
++    input: torch.Tensor,
++    topk: int,
++    sorted: bool = False,
++    begin=None,
++    end=None,
++    indices_type: torch.dtype = torch.int32,
++    sorted_index: bool = False,
++    hint=None,
++    output_idx=None,
++    output_idx_offset=None,
++    idx_oob_fill_value: int = 2147483647,
++    value_oob_fill_value: float = float("-inf"),
++    return_value: bool = True,
++    abort_when_nan_found: bool = True,
++):
++    if begin is not None or end is not None or hint is not None:
++        raise ValueError("begin/end/hint are not supported by the AMDGPU backend")
++    if input.dtype is not torch.float32 or input.ndim != 2 or input.stride(1) != 1:
++        raise RuntimeError("input must be a [B, L] float32 tensor with stride(1) == 1")
++    if sorted and sorted_index:
++        raise RuntimeError("sorted and sorted_index cannot both be True")
++
++    rows, width = input.shape
++    k = int(topk)
++    k_pad = _k_pad(k)
++    b = _slots(rows, width, k_pad, input.device)
++
++    # Shift-only normalization: hi -> 255, fractional parts preserved, -inf -> 0.
++    torch.max(input, dim=-1, keepdim=True, out=(b["hi"], b["hi_idx"]))
++    torch.sub(input, b["hi"], out=b["norm"])
++    b["norm"].add_(255.0).clamp_(0.0, 255.0)
++
++    _kernel()(b["norm"], b["lengths"], k_pad, out=b["out32"])
++    b["idx64"].copy_(b["out32"])
++    torch.gather(input, 1, b["idx64"], out=b["vals"])
++
++    indices = b["idx64"]
++    values = b["vals"]
++    if sorted and return_value:
++        torch.sort(b["vals"], dim=-1, descending=True, out=(b["vals_sorted"], b["perm"]))
++        torch.gather(b["idx64"], 1, b["perm"], out=b["idx_sorted"])
++        values, indices = b["vals_sorted"], b["idx_sorted"]
++
++    values = values[:, :k] if return_value else None
++    indices = indices[:, :k]
++    if indices_type is torch.int32:
++        indices = indices.to(torch.int32)
++    if output_idx is not None:
++        output_idx.copy_(indices)
++        indices = output_idx
++    return (values, indices) if return_value else (None, indices)
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+index 62992893db..57965c1318 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ from __future__ import annotations
+ 
++import os
+ import time
+ 
+ from sglang.multimodal_gen.runtime.pipelines_core.schedule_batch import Req
+@@ -51,12 +52,32 @@ class Yue2ARStage(PipelineStage):
+                 model, [token_prefixes(request, tokenizer)] if cfg_scale == 1
+                 else [token_prefixes(request, tokenizer), negative],
+                 song_token_budget(generation_config.abc, generation_config.semantic))
+-            try:
+-                abc_ids, semantic_ids, timing, fed_codec = generate_song_tokens(
++            def _generate():
++                return generate_song_tokens(
+                     model, session, tokenizer, request,
+                     abc_sampling=generation_config.abc,
+                     semantic_sampling=generation_config.semantic,
+                     cfg_scale=cfg_scale, negative_prefix_ids=negative)
++
++            # SGLANG_YUE2_PROFILE=/path/trace.json dumps a CPU+CUDA chrome trace
++            # of the whole AR stage (debug only, never set in production).
++            profile_path = os.environ.get("SGLANG_YUE2_PROFILE", "")
++            try:
++                if profile_path:
++                    from torch.profiler import (
++                        ProfilerActivity,
++                        profile as torch_profile,
++                    )
++
++                    with torch_profile(
++                        activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
++                        record_shapes=True,
++                    ) as prof:
++                        abc_ids, semantic_ids, timing, fed_codec = _generate()
++                    prof.export_chrome_trace(profile_path)
++                    logger.info("YuE2 AR profile written to %s", profile_path)
++                else:
++                    abc_ids, semantic_ids, timing, fed_codec = _generate()
+             except Exception:
+                 default_session_pool.release(session)
+                 raise
+diff --git a/python/sglang/multimodal_gen/runtime/platforms/__init__.py b/python/sglang/multimodal_gen/runtime/platforms/__init__.py
+index 12fb2309a1..89102e0450 100644
+--- a/python/sglang/multimodal_gen/runtime/platforms/__init__.py
++++ b/python/sglang/multimodal_gen/runtime/platforms/__init__.py
+@@ -129,7 +129,16 @@ def rocm_platform_plugin() -> str | None:
+         finally:
+             amdsmi.amdsmi_shut_down()
+     except Exception as e:
+-        logger.debug("ROCm platform is unavailable: %s", e)
++        logger.debug("ROCm platform is unavailable via amdsmi: %s", e)
++        # amdsmi needs the amdgpu kernel driver. Paravirtualized setups (WSL's
++        # /dev/dxg passthrough) have no amdgpu module while ROCm torch still
++        # sees the device, so fall back to torch's own HIP probe.
++        try:
++            import torch
++
++            is_rocm = torch.version.hip is not None and torch.cuda.is_available()
++        except Exception:
++            is_rocm = False
+ 
+     return _BUILTIN_PLATFORM_QUALNAMES["rocm"] if is_rocm else None
+ 
+diff --git a/python/sglang/srt/model_loader/yue2_loader.py b/python/sglang/srt/model_loader/yue2_loader.py
+index b1890181d7..06e0889da0 100644
+--- a/python/sglang/srt/model_loader/yue2_loader.py
++++ b/python/sglang/srt/model_loader/yue2_loader.py
+@@ -39,6 +39,18 @@ class Yue2Runtime:
+         ).to(device)
+         model.eval()
+ 
++        # ROCm: route batch-1 bf16 decode linears through the JIT GEMV
++        # (SGLANG_YUE2_JIT_GEMV=1). No-op on CUDA or when disabled.
++        from sglang.srt.models.yue2.gemv_amdgpu import patch_linear_modules
++
++        patched = patch_linear_modules(model)
++        if patched:
++            import logging
++
++            logging.getLogger(__name__).info(
++                "YuE2 JIT GEMV enabled on %d bf16 linear layers", patched
++            )
++
+         vae_config = YuE2VAEConfig.from_pretrained(str(vae_dir), local_files_only=True)
+         vae = YuE2VAE(vae_config)
+         from safetensors.torch import load_file
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+new file mode 100644
+index 0000000000..8eec3b9946
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+@@ -0,0 +1,143 @@
++// SPDX-License-Identifier: Apache-2.0
++// Decode-time bf16 GEMV for the YuE2 AR model on ROCm (gfx9/RDNA).
++//
++//   y[1, N] = x[1, K] @ W[N, K]^T      bf16 in/out, fp32 accumulation
++//
++// Design (batch 1 is the only regime this kernel is used in):
++//   * the operator is memory bound: arithmetic intensity is 1 FLOP/byte, so
++//     the kernel is written to stream W at the highest sustainable rate and
++//     to keep everything else out of the critical path;
++//   * one warp produces kRowsPerWarp rows, so the x vector is fetched once per
++//     group instead of once per row;
++//   * x is staged in shared memory once per block (K * 2 bytes, <= 12 KiB for
++//     this model) and reused by all warps;
++//   * W is read with 16-byte vector loads (8 bf16) coalesced across the 32
++//     lanes, and every row gets a single warp reduction with fp32 accumulators;
++//   * N is rounded up per block, rows past N exit immediately.
++//
++// The kernel intentionally owns no allocation: the caller passes `out`.
++#include <torch/extension.h>
++
++#include <c10/cuda/CUDAStream.h>
++#include <hip/hip_bf16.h>
++#include <hip/hip_runtime.h>
++
++#include <cstdint>
++
++namespace {
++
++constexpr int kThreads = 128;              // 4 warps per block
++constexpr int kWarps = kThreads / 32;
++constexpr int kRowsPerWarp = 4;            // x reuse x4, 4 fp32 accumulators
++constexpr int kRowsPerBlock = kWarps * kRowsPerWarp;
++constexpr int kVecElems = 8;               // 8 bf16 == 16 bytes
++
++__device__ __forceinline__ float warp_sum(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) {
++    v += __shfl_down(v, off);
++  }
++  return v;
++}
++
++__device__ __forceinline__ void fma8(const float4& w, const float4& x, float* acc) {
++  const __hip_bfloat162* w2 = reinterpret_cast<const __hip_bfloat162*>(&w);
++  const __hip_bfloat162* x2 = reinterpret_cast<const __hip_bfloat162*>(&x);
++#pragma unroll
++  for (int i = 0; i < 4; ++i) {
++    const float2 wf = __bfloat1622float2(w2[i]);
++    const float2 xf = __bfloat1622float2(x2[i]);
++    acc[0] += wf.x * xf.x + wf.y * xf.y;
++  }
++}
++
++__global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
++    const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
++    __hip_bfloat16* __restrict__ y, int N, int K) {
++  extern __shared__ __align__(16) __hip_bfloat16 s_x[];
++
++  for (int i = threadIdx.x; i < K; i += kThreads) {
++    s_x[i] = x[i];
++  }
++  __syncthreads();
++
++  const int warp = threadIdx.x >> 5;
++  const int lane = threadIdx.x & 31;
++  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  if (row0 >= N) {
++    return;
++  }
++  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int nvec = K / kVecElems;
++  const int tail = K - nvec * kVecElems;
++
++  float acc[kRowsPerWarp] = {0.0f, 0.0f, 0.0f, 0.0f};
++  const float4* x4 = reinterpret_cast<const float4*>(s_x);
++
++  for (int i = lane; i < nvec; i += 32) {
++    const float4 xv = x4[i];
++#pragma unroll
++    for (int r = 0; r < kRowsPerWarp; ++r) {
++      if (r < rows) {
++        const float4* w4 =
++            reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
++        fma8(w4[i], xv, &acc[r]);
++      }
++    }
++  }
++
++  // K not divisible by 8 (not the case for this checkpoint, kept for safety).
++  if (tail != 0 && lane < tail) {
++    const int base = nvec * kVecElems + lane;
++    const float xv = static_cast<float>(s_x[base]);
++#pragma unroll
++    for (int r = 0; r < kRowsPerWarp; ++r) {
++      if (r < rows) {
++        acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
++      }
++    }
++  }
++
++#pragma unroll
++  for (int r = 0; r < kRowsPerWarp; ++r) {
++    if (r < rows) {
++      const float total = warp_sum(acc[r]);
++      if (lane == 0) {
++        y[row0 + r] = static_cast<__hip_bfloat16>(total);
++      }
++    }
++  }
++}
++
++// y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
++  TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
++                  y.scalar_type() == at::kBFloat16,
++              "bf16 tensors expected");
++  TORCH_CHECK(x.is_contiguous() && w.is_contiguous() && y.is_contiguous(),
++              "contiguous tensors expected");
++  TORCH_CHECK(w.dim() == 2 && x.dim() == 2 && x.size(0) == 1,
++              "expect x[1, K] and w[N, K]");
++
++  const int N = w.size(0);
++  const int K = w.size(1);
++  TORCH_CHECK(x.size(1) == K, "x/w K mismatch");
++  TORCH_CHECK(y.numel() >= N, "output too small");
++
++  hipStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
++  const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
++  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
++  gemv_bf16_kernel<<<blocks, kThreads, smem, stream>>>(
++      reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
++      reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
++      reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
++  const auto rc = hipGetLastError();
++  TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
++}
++
++}  // namespace
++
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++  m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++}
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+index ba34203d9d..6768e9ca56 100644
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -78,7 +78,8 @@ class GraphAR:
+     ``prefill()`` predicts the first token. At most ``max_tokens-1`` calls to
+     ``step(token)`` predict the remaining tokens. Returned graph logits share
+     output storage and remain valid until the next step. ``capture=False`` is
+-    an eager diagnostic path for CPU/tiny-model correctness checks.
++    an eager diagnostic path on CUDA and the default sliced-attention path on
++    ROCm (see ``eager_decode``).
+     """
+     def __init__(self, model, prefixes, max_tokens, *, capture=True, attention_backend="auto",
+                  fuse_projections=False, sampler=None):
+@@ -107,6 +108,7 @@ class GraphAR:
+         if capture and self.device.type != "cuda":
+             raise ValueError("CUDA graphs require a CUDA model; capture=False is for diagnostics")
+         self.prefixes = [[int(token) for token in prefix] for prefix in prefixes]
++        self.prefix_lengths = [len(prefix) for prefix in self.prefixes]
+         self.max_tokens, self.branches = int(max_tokens), len(prefixes)
+         self.capacity = max(map(len, prefixes)) + self.max_tokens
+         self.capture, self.graph, self.output = capture, None, None
+@@ -119,12 +121,27 @@ class GraphAR:
+         # accepts GPU effective lengths; the public masked SDPA can select a
+         # much slower math kernel. Keep a cuDNN/public-SDPA fallback explicit.
+         if attention_backend == "auto":
+-            attention_backend = "flash" if flash else "cudnn" if fused and torch.backends.cudnn.is_available() else "sdpa"
++            if torch.version.hip is not None:
++                # gfx1151: variable-length flash/cuDNN paths are not validated;
++                # the AMDGPU port uses the masked SDPA fallback only for graph
++                # capture and runs the length-sliced eager path elsewhere.
++                attention_backend = "sdpa"
++            else:
++                attention_backend = "flash" if flash else "cudnn" if fused and torch.backends.cudnn.is_available() else "sdpa"
+         if attention_backend == "flash" and not flash:
+             raise ValueError("Pinned PyTorch variable-length CUDA FlashAttention is unavailable")
+         if attention_backend == "cudnn" and not (fused and torch.backends.cudnn.is_available()):
+             raise ValueError("cuDNN attention requires a supported CUDA dtype/head dimension")
+         self.attention_backend = attention_backend
++        # The capacity-wide SDPA mask costs ~30x an unmasked call on ROCm's
++        # math fallback, so the HIP/sdpa decode slices KV to the used length
++        # instead and skips capture (replay is worth ~0 there anyway).
++        eager_mode = os.environ.get("SGLANG_YUE2_EAGER_DECODE", "auto")
++        self.eager_decode = eager_mode == "1" or (
++            eager_mode == "auto" and torch.version.hip is not None
++            and self.attention_backend == "sdpa")
++        if self.eager_decode:
++            self.capture = False
+         self.ready, self.closed, self.steps = False, False, 0
+         # Sequence-major layout makes the packed FA view contiguous without
+         # copying all cached keys at each decode step.
+@@ -162,17 +179,52 @@ class GraphAR:
+         self.sampler = sampler
+         self.step_mode = sampler is not None
+ 
++    def _decode_used(self):
++        """KV slice lengths for the next eager decode, or None for the mask."""
++        if self.attention_backend == "flash":
++            return None
++        return [length + self.steps + 1 for length in self.prefix_lengths]
++
++    def _sdpa_decode(self, q, keys, values, visible, used):
++        """Decode attention over exactly the visible KV slots.
++
++        ``used`` is one length per branch (CFG prefixes can differ) or None to
++        fall back to the capacity-wide mask. The per-branch loop only runs for
++        CFG when the two prefixes have different lengths.
++        """
++        enable_gqa = self.model.config.num_attention_heads != self.model.config.num_key_value_heads
++        if used is None:
++            return F.scaled_dot_product_attention(
++                q.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2),
++                attn_mask=visible, is_causal=False, enable_gqa=enable_gqa).transpose(1, 2)
++        lengths = list(used) if isinstance(used, (list, tuple)) else [used] * q.shape[0]
++        if min(lengths) == max(lengths):
++            return F.scaled_dot_product_attention(
++                q.transpose(1, 2), keys[:, : lengths[0]].transpose(1, 2),
++                values[:, : lengths[0]].transpose(1, 2),
++                is_causal=False, enable_gqa=enable_gqa).transpose(1, 2)
++        out = [
++            F.scaled_dot_product_attention(
++                q[b:b + 1].transpose(1, 2), keys[b:b + 1, :u].transpose(1, 2),
++                values[b:b + 1, :u].transpose(1, 2),
++                is_causal=False, enable_gqa=enable_gqa)
++            for b, u in enumerate(lengths)
++        ]
++        return torch.cat(out, dim=0).transpose(1, 2)
++
+     @torch.inference_mode()
+-    def _decode(self):
++    def _decode(self, used=None):
+         if self.use_fused_kernels:
+-            return self._decode_fused()
++            return self._decode_fused(used=used)
+         backbone = self.model.model
+         cos, sin = backbone.rotary_emb(self.positions[:, None])
+         x = backbone.embed_tokens(self.tokens)
+         visible = None
+-        if self.attention_backend != "flash":
++        if used is None and self.attention_backend != "flash":
+             visible = (self.key_positions[None, :] <= self.positions[:, None])[:, None, None, :]
+-        used_lengths = (self.positions + 1).to(torch.int32)
++        used_lengths = None
++        if self.attention_backend == "flash":
++            used_lengths = (self.positions + 1).to(torch.int32)
+         config = self.model.config
+         slots = self.positions[:, None, None, None].expand(
+             self.branches, 1, config.num_key_value_heads, config.head_dim)
+@@ -194,6 +246,8 @@ class GraphAR:
+             values.scatter_(1, slots, v)
+             # All allocated slots are present, but only each branch's completed
+             # prefix and the current token are visible. Future slots never leak.
++            # When the host knows that length, slice it away instead of masking:
++            # the capacity-wide mask is the slowest op in the whole decode.
+             if self.attention_backend == "flash":
+                 # seqused_k hides each branch's unfilled slots; FA3's varlen
+                 # entrypoint honours it too (no custom mask needed).
+@@ -205,13 +259,9 @@ class GraphAR:
+             elif self.attention_backend == "cudnn":
+                 from torch.nn.attention import SDPBackend, sdpa_kernel
+                 with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
+-                    h = F.scaled_dot_product_attention(q.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2),
+-                            attn_mask=visible, is_causal=False,
+-                            enable_gqa=config.num_attention_heads != config.num_key_value_heads).transpose(1, 2)
++                    h = self._sdpa_decode(q, keys, values, visible, used)
+             else:
+-                h = F.scaled_dot_product_attention(q.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2),
+-                            attn_mask=visible, is_causal=False,
+-                            enable_gqa=config.num_attention_heads != config.num_key_value_heads).transpose(1, 2)
++                h = self._sdpa_decode(q, keys, values, visible, used)
+             x = x + layer.self_attn.o_proj(h.reshape(self.branches, 1, -1))
+             normalized = layer.post_attention_layernorm(x)
+             if self.fused_weights:
+@@ -224,7 +274,7 @@ class GraphAR:
+         return output
+ 
+     @torch.inference_mode()
+-    def _decode_fused(self):
++    def _decode_fused(self, used=None):
+         """Decode with SGLang fused kernels: fused_add_rmsnorm, fused QKV +
+         gate/up GEMMs, fused per-head q/k RMSNorm + NeoX RoPE, fused SiLU-mul.
+ 
+@@ -244,9 +294,11 @@ class GraphAR:
+             residual.view(B, H), backbone.layers[0].input_layernorm.weight, eps
+         ).view(B, 1, H)
+         visible = None
+-        if self.attention_backend != "flash":
++        if used is None and self.attention_backend != "flash":
+             visible = (self.key_positions[None, :] <= self.positions[:, None])[:, None, None, :]
+-        used_lengths = (self.positions + 1).to(torch.int32)
++        used_lengths = None
++        if self.attention_backend == "flash":
++            used_lengths = (self.positions + 1).to(torch.int32)
+         slots = self.positions[:, None, None, None].expand(B, 1, HKV, HD)
+         last = len(backbone.layers) - 1
+         for index, (layer, keys, values) in enumerate(zip(backbone.layers, self.keys, self.values)):
+@@ -270,15 +322,9 @@ class GraphAR:
+             elif self.attention_backend == "cudnn":
+                 from torch.nn.attention import SDPBackend, sdpa_kernel
+                 with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
+-                    h = F.scaled_dot_product_attention(
+-                        q.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2),
+-                        attn_mask=visible, is_causal=False, enable_gqa=HQ != HKV,
+-                    ).transpose(1, 2)
++                    h = self._sdpa_decode(q, keys, values, visible, used)
+             else:
+-                h = F.scaled_dot_product_attention(
+-                    q.transpose(1, 2), keys.transpose(1, 2), values.transpose(1, 2),
+-                    attn_mask=visible, is_causal=False, enable_gqa=HQ != HKV,
+-                ).transpose(1, 2)
++                h = self._sdpa_decode(q, keys, values, visible, used)
+             attn = layer.self_attn.o_proj(h.reshape(B, 1, -1)).view(B, H)
+             sgl_kernel.fused_add_rmsnorm(
+                 attn, residual.view(B, H), layer.post_attention_layernorm.weight, eps)
+@@ -366,7 +412,7 @@ class GraphAR:
+         else:
+             self.tokens.copy_(torch.tensor([[int(token)]], device=self.device,
+                                            dtype=torch.long))
+-        result = self._decode()
++        result = self._decode(used=self._decode_used())
+         self.steps += 1
+         return result
+ 
+@@ -412,7 +458,7 @@ class GraphAR:
+             self.graph.replay()
+             result = self.output
+         else:
+-            result = self._decode()
++            result = self._decode(used=self._decode_used())
+         self.steps += 1
+         return result
+ 
+@@ -428,15 +474,15 @@ class GraphAR:
+         self.closed = True
+ 
+     def reopen(self, prefixes, max_tokens):
+-        """Reset a pooled session for a new request without recapturing.
+-
+-        The captured graph topology only depends on (branches, capacity), so
+-        reusing a session only needs fresh buffers: the prefix tail token,
+-        RoPE positions, and the per-request step budget. Stale KV slots beyond
+-        the new prefix are never read: flash honours ``seqused_k`` and the
+-        masked backends apply the ``visible`` mask, and prefill overwrites
+-        slots ``0..len(prefix)-1`` while the first decode overwrites the next
+-        slot before it becomes visible.
++        """Reset a pooled session for a new request without reallocating.
++
++        Buffers only depend on (branches, capacity), so reusing a session only
++        needs fresh prefix state: the prefix tail token, RoPE positions, the
++        per-request step budget, and the per-branch visible lengths.
++        Stale KV slots beyond the new prefix are never read: flash honours
++        ``seqused_k`` and the sliced/masked backends stop at the visible
++        length. Prefill overwrites slots ``0..len(prefix)-1`` while the first
++        decode overwrites the next slot before it becomes visible.
+         """
+         if self.closed:
+             raise RuntimeError("reopen requires an open session")
+@@ -446,6 +492,7 @@ class GraphAR:
+         if needed > self.capacity:
+             raise ValueError("Pooled session capacity exceeded")
+         self.prefixes = [[int(token) for token in prefix] for prefix in prefixes]
++        self.prefix_lengths = [len(prefix) for prefix in self.prefixes]
+         self.max_tokens = int(max_tokens)
+         self.steps = 0
+         self.ready = False
+@@ -459,11 +506,12 @@ class GraphAR:
+ 
+ 
+ class GraphSessionPool:
+-    """Process-wide pool of captured AR decode graphs, keyed by (branches, capacity).
++    """Process-wide pool of AR decode sessions, keyed by (branches, capacity).
+ 
+-    Capturing one decode graph costs ~35 ms; the pool amortizes it across
+-    requests. Sessions are borrowed for the whole request (AR phases and the
+-    NAR stage's KV reuse) and returned via :meth:`release`.
++    On CUDA a session caches a captured decode graph (~35 ms to build) across
++    requests; on ROCm's sliced eager path it caches the KV buffers instead.
++    Sessions are borrowed for the whole request (AR phases and the NAR stage's
++    KV reuse) and returned via :meth:`release`.
+     """
+ 
+     def __init__(self, bucket: int = 256, max_sessions_per_key: int = 4):
+diff --git a/python/sglang/srt/models/yue2/fastpath.py b/python/sglang/srt/models/yue2/fastpath.py
+index f4f2ecc59d..f3d7ccac47 100644
+--- a/python/sglang/srt/models/yue2/fastpath.py
++++ b/python/sglang/srt/models/yue2/fastpath.py
+@@ -24,12 +24,27 @@ from .protocol import ABC_END, CODEC_OFFSET, CODEC_SIZE, EOD, MUSIC_END
+ 
+ _IN_TREE = None
+ _PIP = None
++_AMDGPU = None
+ 
+ 
+-# NOTE (yiakwy) : deepseek-select is slightly fast than extended flash-float-jit-kernel in this workload
+ def _load_topk_backend():
+-    """Prefer the in-tree JIT DeepSelect wrapper, fall back to the pip package."""
+-    global _IN_TREE, _PIP
++    """Prefer the in-tree JIT wrapper for the current device.
++
++    On ROCm the flash-float radix topk (``fast_topk_amdgpu``) replaces
++    DeepSelect: DeepSelect's JIT only builds for SM 9.0/10.0/10.3. CUDA keeps
++    the original DeepSelect preference order.
++    """
++    global _IN_TREE, _PIP, _AMDGPU
++    if torch.version.hip is not None:
++        if _AMDGPU is None:
++            try:
++                from sglang.kernels.ops import fast_topk_amdgpu as module
++
++                _AMDGPU = module if module.is_deepselect_supported() else False
++            except Exception:
++                _AMDGPU = False
++        if _AMDGPU is not False:
++            return _AMDGPU
+     if _IN_TREE is None:
+         try:
+             from sglang.kernels.ops import deep_select as module
+diff --git a/python/sglang/srt/models/yue2/gemv_amdgpu.py b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+new file mode 100644
+index 0000000000..fab89648fc
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+@@ -0,0 +1,96 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Decode-time bf16 GEMV for the YuE2 AR model on ROCm.
++
++YuE2's AR decode is a batch-1 GEMV stream: every token reads the whole 3B
++checkpoint, so the only thing that matters is how fast the weights can be
++streamed. The custom kernel keeps x in shared memory, produces four rows per
++warp and uses 16-byte vector loads; on gfx1151 it reaches ~180 GB/s on the
++184704x2048 lm_head versus ~117 GB/s for rocBLAS.
++
++Enabled with ``SGLANG_YUE2_JIT_GEMV=1``. Numerics are fp32 accumulation with a
++bf16 output, i.e. within one bf16 ulp of ``F.linear`` (not bit-identical).
++"""
++from __future__ import annotations
++
++import os
++from pathlib import Path
++
++import torch
++import torch.nn.functional as F
++
++_CSRC = Path(__file__).resolve().parent / "csrc" / "gemv_amdgpu.cu"
++_MODULE = None
++
++
++def enabled() -> bool:
++    return (
++        os.environ.get("SGLANG_YUE2_JIT_GEMV", "0") == "1"
++        and torch.version.hip is not None
++        and torch.cuda.is_available()
++    )
++
++
++def _module():
++    """Build/load the extension once (never inside graph capture)."""
++    global _MODULE
++    if _MODULE is None:
++        from torch.utils.cpp_extension import load
++
++        _MODULE = load(
++            name="yue2_gemv_amdgpu",
++            sources=[str(_CSRC)],
++            extra_cflags=["-O2"],
++            extra_cuda_cflags=[
++                "-O3",
++                "-D__HIP_PLATFORM_AMD__=1",
++                *([f"--offload-arch={torch.cuda.get_device_properties(0).gcnArchName.split(':')[0]}"]
++                  if torch.version.hip else []),
++            ],
++            verbose=os.environ.get("SGLANG_YUE2_JIT_GEMV_VERBOSE", "0") == "1",
++        )
++    return _MODULE
++
++
++def linear(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
++    """y = x @ weight^T for x[1, K], weight[N, K], bf16; falls back to F.linear."""
++    if (
++        x.dim() == 2
++        and x.shape[0] == 1
++        and x.dtype is torch.bfloat16
++        and weight.dtype is torch.bfloat16
++        and x.is_contiguous()
++        and weight.is_contiguous()
++        and weight.shape[1] == x.shape[1]
++        and weight.shape[1] % 8 == 0
++    ):
++        out = torch.empty((1, weight.shape[0]), dtype=torch.bfloat16, device=x.device)
++        _module().linear(out, x, weight)
++        return out
++    return F.linear(x, weight)
++
++
++class GEMVLinear(torch.nn.Linear):
++    """``nn.Linear`` subclass that routes batch-1 bf16 decode through the GEMV."""
++
++    def forward(self, x: torch.Tensor) -> torch.Tensor:
++        # Decode is a single token, whatever the leading rank: [1, H],
++        # [B=1, 1, H], ... Flatten it to one row for the GEMV.
++        if self.bias is None and x.numel() == x.shape[-1]:
++            flat = x.reshape(1, self.in_features)
++            out = linear(flat, self.weight)
++            return out.reshape(*x.shape[:-1], self.out_features)
++        return super().forward(x)
++
++
++def patch_linear_modules(model: torch.nn.Module) -> int:
++    """Swap eligible bf16 linears to the GEMV class in place; returns the count."""
++    if not enabled():
++        return 0
++    # Build before any graph capture so the first call never compiles in-graph.
++    _module()
++    patched = 0
++    for module in model.modules():
++        if type(module) is torch.nn.Linear and module.weight.dtype is torch.bfloat16:
++            module.__class__ = GEMVLinear
++            patched += 1
++    return patched
+diff --git a/python/sglang/srt/models/yue2/sampling.py b/python/sglang/srt/models/yue2/sampling.py
+index 12c01f9af4..14df329af2 100644
+--- a/python/sglang/srt/models/yue2/sampling.py
++++ b/python/sglang/srt/models/yue2/sampling.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ """Request-local sampling, preserving mode-specific historical arithmetic."""
+ from __future__ import annotations
++import logging
+ import os
+ import time
+ import torch
+@@ -84,6 +85,8 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+     conditional, unconditional = logits_pair
+     history, first, eos = [], None, False
+     end = ABC_END if phase == "abc" else MUSIC_END
++    step_log = os.environ.get("SGLANG_YUE2_STEP_LOG", "0") == "1"
++    t_prev = None
+     for step in range(sampling.max_tokens):
+         if cancelled is not None and cancelled():
+             raise InterruptedError(f"Cancelled during {phase}")
+@@ -92,6 +95,12 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+         next_id = _sample_next(sampler, logits, sampling, phase, history, history_buf, step,
+                                generator, device, legacy_off)
+         token = int(next_id.item())
++        if step_log:
++            now = time.perf_counter()
++            if t_prev is not None:
++                logging.getLogger(__name__).info(
++                    "YuE2 %s step %d wall %.1f ms", phase, step, (now - t_prev) * 1e3)
++            t_prev = now
+         if sampler is not None:
+             history_buf[len(history)] = next_id.reshape(-1)[0]
+         if first is None:
+@@ -118,6 +127,10 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+               "sampler": "deepselect" if sampler is not None else "reference"}
+ 
+     fed = len(history) - (0 if eos else 1)
++    if step_log:
++        logging.getLogger(__name__).info(
++            "YuE2 %s timing %s", phase,
++            {k: (round(v, 3) if isinstance(v, float) else v) for k, v in timing.items()})
+     return history, timing, (not eos), max(fed, 0)
+ 
+ 
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index c97440fe4e..01a1c91a97 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -34,17 +34,23 @@ def generate_song_tokens(model, session, tokenizer, request: SongRequest, *,
+     feeds the remainder plus ``MUSIC_END``. The session is left open with the
+     full AR KV (prefix + codec + MUSIC_END) resident.
+     """
++    import logging
++
+     if (cfg_scale == 1.0 and request.cot != "off"
+             and os.environ.get("SGLANG_YUE2_STEP_GRAPH", "1") == "1"
++            and not getattr(session, "eager_decode", False)
+             and session.device.type == "cuda"):
+         try:
+             return _generate_song_tokens_step_graph(
+                 model, session, tokenizer, request,
+                 abc_sampling=abc_sampling, semantic_sampling=semantic_sampling,
+                 cancelled=cancelled, on_token=on_token)
+-        except _StepGraphUnavailable:
+-            pass
++        except _StepGraphUnavailable as exc:
++            logging.getLogger(__name__).info("YuE2 step graph unavailable: %s", exc)
+ 
++    logging.getLogger(__name__).info(
++        "YuE2 AR path=looped fast_sampler=%s available=%s",
++        use_fast_sampler, fast_sampler_available())
+     return _generate_song_tokens_looped(
+         model, session, tokenizer, request,
+         abc_sampling=abc_sampling, semantic_sampling=semantic_sampling,
+@@ -224,6 +230,16 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+     start = time.perf_counter()
+     logits = session.prefill()
+     execution, attention = "cuda_graph", session.attention_backend
++    if os.environ.get("SGLANG_YUE2_STEP_LOG", "0") == "1":
++        import logging
++
++        logging.getLogger(__name__).info(
++            "YuE2 session backend=%s eager=%s slices=%s graph=%s branches=%d capacity=%d "
++            "prefix_tokens=%d semantic_sampler=%s",
++            session.attention_backend, getattr(session, "eager_decode", None),
++            session.prefix_lengths, session.graph is not None, session.branches,
++            session.capacity, len(prefix),
++            "reference" if (request.cot == "off" or not fast) else "amdgpu")
+ 
+     def branch(logits):
+         return logits[:1], logits[1:] if cfg_scale != 1 else None
+-- 
+2.43.0
+
