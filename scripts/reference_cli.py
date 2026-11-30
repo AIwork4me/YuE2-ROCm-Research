@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -301,7 +302,9 @@ def cmd_install(a) -> int:
     sgl = W / "upstream/sglang-latest"
     patch = REPO / "patches/rc5-0001-0003-0008-rocm-import-guards.patch"
     frozen = "c67d541a40f8bf851e9fc1e925f5316638838cd6"
-    remote = "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git"
+    remote = os.environ.get(
+        "YUE2_SGLANG_CLONE_URL",
+        "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git")
 
     print("\n=== 3/5 upstream sglang c67d541a checkout (frozen PR #42106 head) ===")
     rc, summary = ensure_frozen_upstream(sgl, patch, frozen, remote, a.dry_run, print)
@@ -349,7 +352,9 @@ def cmd_install_performance_rc7(a) -> int:
     sgl = W / "upstream/sglang-rc7"
     venv = W / "environments/generation-rc7"
     frozen = "c67d541a40f8bf851e9fc1e925f5316638838cd6"
-    remote = "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git"
+    remote = os.environ.get(
+        "YUE2_SGLANG_CLONE_URL",
+        "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git")
 
     print("\n=== 1/6 upstream sglang c67d541a + RC7 series (tree-hash gated) ===")
     rc, summary = apply_patch_series(sgl, frozen, remote, a.dry_run, print)
