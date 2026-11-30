@@ -1,0 +1,237 @@
+{
+ "meta": {
+  "gpu": "AMD Radeon Pro W7900D",
+  "arch": "gfx1100",
+  "model": "YuE2-3B bf16",
+  "vocab": 184704,
+  "arms_desc": {
+   "mask_eager": "capacity mask, eager",
+   "slice_eager": "length-sliced (author)",
+   "mask_graph": "capacity mask, HIP graph capture"
+  }
+ },
+ "results": {
+  "abc_phase_like": {
+   "prefix_len": 400,
+   "steps": 256,
+   "capacity": 664,
+   "arms": {
+    "mask_eager": {
+     "step_ms": {
+      "mean": 25.8,
+      "p50": 23.919,
+      "p95": 24.074,
+      "min": 23.711,
+      "max": 501.521
+     },
+     "wall_s": 7.17
+    },
+    "slice_eager": {
+     "step_ms": {
+      "mean": 19.356,
+      "p50": 19.315,
+      "p95": 19.477,
+      "min": 19.116,
+      "max": 26.781
+     },
+     "wall_s": 5.03,
+     "logits_max_abs_diff_vs_mask_eager": 0.21337890625
+    },
+    "mask_graph": {
+     "step_ms": {
+      "mean": 21.273,
+      "p50": 21.274,
+      "p95": 21.335,
+      "min": 21.151,
+      "max": 21.478
+     },
+     "wall_s": 5.63,
+     "logits_max_abs_diff_vs_mask_eager": 0.0
+    }
+   },
+   "slice_eager_growth_ms": [
+    19.441,
+    19.285,
+    19.263,
+    19.316,
+    19.215,
+    19.212,
+    19.21,
+    19.262,
+    19.252,
+    19.253,
+    19.215,
+    19.211,
+    19.219,
+    19.159,
+    19.299,
+    19.136,
+    19.224,
+    19.192,
+    19.266,
+    19.242,
+    19.214,
+    19.269,
+    19.269,
+    19.232,
+    19.214,
+    19.219,
+    19.199,
+    19.261,
+    19.251,
+    19.305,
+    19.262,
+    19.254,
+    19.188,
+    19.314,
+    19.282,
+    19.303,
+    19.263,
+    19.233,
+    19.335,
+    19.252,
+    19.245,
+    19.225,
+    19.215,
+    19.3,
+    19.193,
+    19.301,
+    19.235,
+    19.263,
+    19.279,
+    19.227,
+    19.285,
+    19.319,
+    19.295,
+    19.252,
+    19.325,
+    19.225,
+    19.317,
+    19.31,
+    19.315,
+    19.248,
+    19.364,
+    19.32,
+    19.301,
+    19.369
+   ]
+  },
+  "semantic_phase_like": {
+   "prefix_len": 700,
+   "steps": 300,
+   "capacity": 1008,
+   "arms": {
+    "mask_eager": {
+     "step_ms": {
+      "mean": 25.147,
+      "p50": 25.127,
+      "p95": 25.276,
+      "min": 25.006,
+      "max": 25.782
+     },
+     "wall_s": 7.7
+    },
+    "slice_eager": {
+     "step_ms": {
+      "mean": 19.789,
+      "p50": 19.792,
+      "p95": 19.973,
+      "min": 19.536,
+      "max": 20.061
+     },
+     "wall_s": 6.06,
+     "logits_max_abs_diff_vs_mask_eager": 0.15087890625
+    },
+    "mask_graph": {
+     "step_ms": {
+      "mean": 22.453,
+      "p50": 22.453,
+      "p95": 22.503,
+      "min": 22.338,
+      "max": 22.773
+     },
+     "wall_s": 7.02,
+     "logits_max_abs_diff_vs_mask_eager": 0.0
+    }
+   },
+   "slice_eager_growth_ms": [
+    20.135,
+    19.568,
+    19.588,
+    19.573,
+    19.595,
+    19.605,
+    19.592,
+    19.584,
+    19.658,
+    19.649,
+    19.575,
+    19.598,
+    19.606,
+    19.623,
+    19.614,
+    19.65,
+    19.582,
+    19.573,
+    19.561,
+    19.577,
+    19.655,
+    19.611,
+    19.56,
+    19.539,
+    19.618,
+    19.594,
+    19.603,
+    19.667,
+    19.668,
+    19.645,
+    19.711,
+    19.583,
+    19.62,
+    19.614,
+    19.614,
+    19.672,
+    19.659,
+    19.642,
+    19.712,
+    19.712,
+    19.574,
+    19.669,
+    19.64,
+    19.659,
+    19.695,
+    19.624,
+    19.657,
+    19.682,
+    19.616,
+    19.656,
+    19.669,
+    19.681,
+    19.629,
+    19.759,
+    19.655,
+    19.602,
+    19.62,
+    20.088,
+    19.673,
+    19.666,
+    19.639,
+    19.682,
+    19.67,
+    19.619
+   ]
+  }
+ },
+ "rc7_findings": {
+  "true_baseline_note": "RC6.1 reference runs ATen varlen flash + HIP graph capture (serve script: SGLANG_YUE2_SESSION=1, FA3=0 validated); the PR#5 sdpa-forcing was a gfx1151-targeted regression on gfx1100 \u2014 fixed in the RC7 tree (flash restored as HIP default, SGLANG_YUE2_ATTN_BACKEND override added)",
+  "step_time_ms_at_real_prefix_1374": {
+   "flash_capture_baseline": 21.1,
+   "flash_capture_gemv": 18.95,
+   "sdpa_sliced_eager": 19.8,
+   "sdpa_sliced_eager_gemv": 19.81
+  },
+  "correctness": "teacher-forced: layer-0 first-step K/V bit-identical; step-1 logits |slice-mask| 9.8e-4 < 1 bf16 ulp, both within 8.2e-4 of fp32 reference; argmax agrees; trajectory max 0.34 after 24 steps = AR noise amplification class",
+  "used_formula": "prefix_length + steps + 1 verified correct (no future/stale KV reads)",
+  "telemetry_fixes": "execution label now reports eager when no graph; sampler label names the actual backend module (was always deepselect)"
+ }
+}

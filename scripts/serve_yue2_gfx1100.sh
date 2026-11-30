@@ -29,6 +29,8 @@ assert torch.__version__ == "2.12.0+rocm7.14.1", torch.__version__
 assert torch.version.cuda is None and torch.version.hip is not None
 assert "gfx1100" in torch.cuda.get_device_properties(0).gcnArchName
 print("torch stack OK:", torch.__version__, "| device:", torch.cuda.get_device_name(0))
+import sglang, sys
+print("SGLOUD sglang origin:", sglang.__file__, "| python:", sys.executable)
 PY
 
 export ROCR_VISIBLE_DEVICES="$GPU_ID"
