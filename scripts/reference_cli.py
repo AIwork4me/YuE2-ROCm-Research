@@ -183,35 +183,55 @@ def apply_patch_series(sgl: Path, frozen: str, remote: str,
             return EXIT_FATAL, f"HEAD {head.strip()[:12]} != frozen {frozen[:12]}"
     log(f"[reference] upstream verified at frozen head {frozen}")
 
-    applied = skipped = 0
+    def current_tree() -> str | None:
+        run_silent(["git", "-C", str(sgl), "add", "-A"])
+        rc, t = run_silent(["git", "-C", str(sgl), "write-tree"])
+        return t.strip() if rc == 0 else None
+
+    rc, base_tree = run_silent(["git", "-C", str(sgl), "rev-parse",
+                                f"{frozen}^{{tree}}"])
+    base_tree = base_tree.strip()
+    cur = current_tree()
+    if cur == RC7_SERIES_EXPECTED_TREE:
+        return EXIT_OK, ("RC7 series already applied; tree hash "
+                         f"{cur} == RC7 physical runtime tree (idempotent)")
+    if cur != base_tree:
+        # partially-applied tree: fall back to per-patch reconciliation
+        applied = skipped = 0
+        for patch in series:
+            rc_rev, _ = run_silent(["git", "-C", str(sgl), "apply", "--reverse",
+                                    "--check", str(patch)])
+            if rc_rev == 0:
+                skipped += 1
+                continue
+            rc_fwd, out = run_silent(["git", "-C", str(sgl), "apply", "--check",
+                                      str(patch)])
+            if rc_fwd != 0:
+                return EXIT_REJECT, (f"patch {patch.name} neither applies "
+                                     f"cleanly nor fits the partially-applied "
+                                     f"tree; resolve manually: {out[:300]}")
+            rc, out = run_silent(["git", "-C", str(sgl), "apply", str(patch)])
+            if rc != 0:
+                return EXIT_FATAL, f"patch {patch.name} apply failed: {out[:300]}"
+            applied += 1
+        cur = current_tree()
+        if cur != RC7_SERIES_EXPECTED_TREE:
+            return EXIT_FATAL, (f"tree hash {cur} != expected RC7 series tree "
+                                f"{RC7_SERIES_EXPECTED_TREE}")
+        return EXIT_OK, (f"RC7 series reconciled ({applied} applied, {skipped} "
+                         f"skipped); tree hash {cur} == expected")
+
+    # clean base: apply the whole series in order
     for patch in series:
-        rc_rev, _ = run_silent(["git", "-C", str(sgl), "apply", "--reverse",
-                                "--check", str(patch)])
-        if rc_rev == 0:
-            skipped += 1
-            continue
-        rc_fwd, out = run_silent(["git", "-C", str(sgl), "apply", "--check",
-                                  str(patch)])
-        if rc_fwd != 0:
-            return EXIT_REJECT, (f"patch {patch.name} neither applies cleanly nor "
-                                 f"reverses cleanly (partially-applied or diverged "
-                                 f"tree); resolve manually: {out[:300]}")
         rc, out = run_silent(["git", "-C", str(sgl), "apply", str(patch)])
         if rc != 0:
             return EXIT_FATAL, f"patch {patch.name} apply failed: {out[:300]}"
-        applied += 1
-    # Tree-hash gate: index the full tree and compare with the RC7 physical
-    # runtime tree (commits + the fa3.py working-tree edit, patch 0006).
-    run_silent(["git", "-C", str(sgl), "add", "-A"])
-    rc, tree = run_silent(["git", "-C", str(sgl), "write-tree"])
-    if rc != 0:
-        return EXIT_FATAL, "git write-tree failed"
-    tree = tree.strip()
-    if tree != RC7_SERIES_EXPECTED_TREE:
-        return EXIT_FATAL, (f"tree hash {tree} != expected RC7 series tree "
+    cur = current_tree()
+    if cur != RC7_SERIES_EXPECTED_TREE:
+        return EXIT_FATAL, (f"tree hash {cur} != expected RC7 series tree "
                             f"{RC7_SERIES_EXPECTED_TREE}")
-    return EXIT_OK, (f"RC7 series applied ({applied} applied, {skipped} already "
-                     f"applied); tree hash {tree} == RC7 physical runtime tree")
+    return EXIT_OK, (f"RC7 series applied ({len(series)} patches); tree hash "
+                     f"{cur} == RC7 physical runtime tree")
 
 
 def ensure_frozen_upstream(sgl: Path, patch: Path, frozen: str, remote: str,
