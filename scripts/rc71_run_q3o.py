@@ -22,6 +22,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
+def _n_rows(campaign) -> int:
+    m = campaign / "evaluation_inputs.jsonl"
+    return sum(1 for l in m.read_text().splitlines() if l.strip()) if m.is_file() else 0
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaign", type=Path, required=True)
@@ -50,7 +56,7 @@ def main() -> int:
         "sys.path[:0] = [root + '/src', root + '/vendor', root]\n"
         "import wsb_eval as W\n"
         f"rows = W.prepare_inputs({str(a.campaign / 'evaluation_inputs.jsonl')!r},"
-        f" {str(report)!r}, 'standard')\n"
+        f" {str(report)!r}, ('standard' if _n_rows(campaign) == 384 else 'shard'))\n"
         f"sv = json.load(open({str(sv)!r}))\n"
         "ids = {c['id'] for c in sv['candidates']}\n"
         "sel = [r for r in rows if r['id'] in ids and r['status'] == 'pending']\n"

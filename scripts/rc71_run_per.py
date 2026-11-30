@@ -23,6 +23,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
+def _n_rows(campaign) -> int:
+    m = campaign / "evaluation_inputs.jsonl"
+    return sum(1 for l in m.read_text().splitlines() if l.strip()) if m.is_file() else 0
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaign", type=Path, required=True)
@@ -53,7 +59,7 @@ def main() -> int:
             "import wsb_eval as W\n"
             "from mot_infer import extended_eval\n"
             f"rows = W.prepare_inputs({str(a.campaign / 'evaluation_inputs.jsonl')!r},"
-            f" {str(report)!r}, 'standard')\n"
+            f" {str(report)!r}, ('standard' if _n_rows(campaign) == 384 else 'shard'))\n"
             "out = [{k: r[k] for k in ('id','prompt_index','candidate_index','lang')}"
             " | {'audio_path': str(r['audio_path']), 'audio_sha256': r['audio_sha256']}"
             " for r in rows if r['status'] == 'pending']\n"

@@ -22,6 +22,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
+def _n_rows(campaign) -> int:
+    m = campaign / "evaluation_inputs.jsonl"
+    return sum(1 for l in m.read_text().splitlines() if l.strip()) if m.is_file() else 0
+
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaign", type=Path, required=True)
