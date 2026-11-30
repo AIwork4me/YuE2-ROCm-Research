@@ -1,0 +1,106 @@
+{
+  "schema": "rc7/w7900_topk_gfx1100_results/1",
+  "generated_at_utc": "2026-11-30T05:40:00Z",
+  "gpu": "AMD Radeon PRO W7900D gfx1100 (96 CU, 48 GiB)",
+  "runtime": "torch 2.12.0+rocm7.14.1 (venv-local), host hipcc 7.2.4",
+  "kernel_provenance": {
+    "repo": "yiakwy-xpu-ml-framework-team/flash-float-jit-kernels",
+    "pr": 38,
+    "head": "f475f82c27c120d11f1f58e0123a5bce030246e7",
+    "build_path": "TVM-FFI load_inline (apache-tvm-ffi 0.1.11) -> topk_indexer_radix_tvmffi.so",
+    "code_object_proof": "roc-obj-ls: 1 device object 'hipv4-amdgcn-amd-amdhsa--gfx1100' (103648 B); host object x86_64",
+    "arch_source": "helper_rocm reads rocminfo -> gfx1100; NO HSA_OVERRIDE_GFX_VERSION used",
+    "cache_isolation": "/data/yue2/rc7/jit-cache/tvm-ffi (RC7-dedicated)"
+  },
+  "first_physical_run": {
+    "case": "B1 L65536 K512 uniform[0,255]",
+    "result": "top-512 set exact (512/512), gathered values max abs diff 0.0"
+  },
+  "author_benchmark_reproduction": {
+    "script": "benchmark/bench_strix_halo_topk.py (author's own)",
+    "correctness": "24 config x 4 dist PASS, overlap 1.0000, neg=0",
+    "perf_note": "torch.topk baseline on this gfx1100 is ~6x faster than the author's gfx1151 baseline (0.066 vs 0.401 ms @ B1/65536), so the author's 4.25x does not transfer; measured speedups 0.90x-3.14x depending on shape/dist",
+    "rows_ms": [
+      {"dist": "residual", "B": 1, "L": 65536, "k": 512, "torch": 0.0657, "jit": 0.0727, "strix_halo_batched": 0.0677},
+      {"dist": "residual", "B": 1, "L": 131072, "k": 512, "torch": 0.0992, "jit": 0.0847, "strix_halo_batched": 0.0801},
+      {"dist": "residual", "B": 8, "L": 65536, "k": 512, "torch": 0.1082, "jit": 0.0829, "strix_halo_batched": 0.0776},
+      {"dist": "residual", "B": 8, "L": 131072, "k": 512, "torch": 0.1293, "jit": 0.0968, "strix_halo_batched": 0.0934},
+      {"dist": "residual", "B": 128, "L": 65536, "k": 512, "torch": 0.3406, "jit": 0.1419, "strix_halo_batched": 0.1403},
+      {"dist": "residual", "B": 128, "L": 131072, "k": 512, "torch": 0.5542, "jit": 0.1995, "strix_halo_batched": 0.1963},
+      {"dist": "gaussian", "B": 1, "L": 65536, "k": 512, "torch": 0.0662, "jit": 0.0578},
+      {"dist": "gaussian", "B": 1, "L": 131072, "k": 512, "torch": 0.0992, "jit": 0.0667},
+      {"dist": "gaussian", "B": 128, "L": 131072, "k": 512, "torch": 0.5769, "jit": 0.1837},
+      {"dist": "logits", "B": 1, "L": 65536, "k": 512, "torch": 0.0660, "jit": 0.0462},
+      {"dist": "logits", "B": 1, "L": 131072, "k": 512, "torch": 0.0995, "jit": 0.0448},
+      {"dist": "logits", "B": 128, "L": 131072, "k": 512, "torch": 0.5398, "jit": 0.2132},
+      {"dist": "skewed", "B": 1, "L": 65536, "k": 512, "torch": 0.0649, "jit": 0.0575},
+      {"dist": "skewed", "B": 1, "L": 131072, "k": 512, "torch": 0.0992, "jit": 0.0489},
+      {"dist": "skewed", "B": 128, "L": 131072, "k": 512, "torch": 0.5065, "jit": 0.2453}
+    ]
+  },
+  "author_harness_ab": {
+    "script": "benchmark/bench_amdgpu_harness.py",
+    "result": "6/6 cases PASS verification; best splits/hist configs within 1.00x-1.02x of the in-tree CUDA-fallback path on gfx1100 (config knobs are a gfx1151/WSL concern, not here)"
+  },
+  "raw_kernel_yue2_vocab": {
+    "vocab": 184704,
+    "note": "raw kernel returns the exact top-k_pad SET but bucket-ordered (not value-sorted); the SGLang wrapper adds gather+sort. Kernel time is data-dependent (peaked post-normalization distributions refine 8192 boundary candidates: ~0.114 ms vs ~0.066 ms for spread data).",
+    "rows": [
+      {"B": 1, "dist": "logits", "k": 100, "torch_ms": 0.1248, "kernel_ms": 0.0656, "speedup": 1.90},
+      {"B": 1, "dist": "gaussian", "k": 100, "torch_ms": 0.1252, "kernel_ms": 0.0680, "speedup": 1.84},
+      {"B": 2, "dist": "logits", "k": 100, "torch_ms": 0.1187, "kernel_ms": 0.0504, "speedup": 2.35},
+      {"B": 2, "dist": "gaussian", "k": 100, "torch_ms": 0.1193, "kernel_ms": 0.0718, "speedup": 1.66}
+    ]
+  },
+  "full_wrapper_yue2_workload": {
+    "definition": "fast_topk_amdgpu.topk: norm(max/sub/add/clamp) + kernel + gather + sort + slice, vocab 184704, B in {1,2}, k in {10,20,50,100}",
+    "pre_guard": {
+      "torch_ms_range": [0.1120, 0.1258],
+      "wrapper_ms_range": [0.1675, 0.1917],
+      "speedup_range": [0.59, 0.74],
+      "verdict": "wrapper REGRESSION vs torch.topk at YuE2 shapes on gfx1100"
+    },
+    "post_guard": {
+      "torch_ms_range": [0.1129, 0.1252],
+      "wrapper_ms_range": [0.3321, 0.3618],
+      "speedup_range": [0.32, 0.38],
+      "note": "sync guard adds ~0.15 ms host sync per call; correctness first. SGLANG_YUE2_AMD_TOPK_GUARD=trust recovers the pre-guard latency for callers that have proven span <= 255."
+    },
+    "decomposition_ms": {
+      "max": 0.0181, "sub": 0.0057, "add_255_clamp": 0.0087, "kernel": 0.1142,
+      "copy_i64": 0.0055, "gather": 0.0045, "sort_512": 0.0282, "gather_perm": 0.0074,
+      "torch_topk_100": 0.1247
+    }
+  },
+  "correctness_contract": {
+    "suite": "tests/test_rc7_topk_contract.py",
+    "result": "15/15 PASS after fix",
+    "bug_found_and_fixed": {
+      "id": "RC7-M2-B1",
+      "title": "silent wrong topk for value spans > 255 (shift+clamp normalization)",
+      "reproducer": "test_negative_and_wide_dynamic_range: randn*500 at V=4096 k=64 returns e.g. 1380.0686 where reference 64th value is 1384.9561 (ordering among values clamped into bucket 0 is destroyed)",
+      "root_cause": "wrapper maps x -> clamp(x - hi + 255, 0, 255); every value below hi-255 collapses to radix bucket 0 with residual 0; the 3 residual rounds cannot separate them",
+      "fix": "sync span guard (hi - lo over finite rows; non-finite or > 255 rows take the torch.topk reference path), env SGLANG_YUE2_AMD_TOPK_GUARD=trust to opt out",
+      "impact_on_yue2": "normal AR logit spans (< 255) were never hit by this bug, but -inf EOS-masked rows now take the reference path by design (span = inf)"
+    },
+    "documented_constraints": [
+      "returned tensors are views into per-shape shared buffers: a second same-shape call invalidates the first result (pinned by test_shared_buffer_reuse_hazard_documented)",
+      "kernel scratch is one process-global grow-only buffer: concurrent topk launches on different streams are unsupported (upstream design; YuE2 serving is request-serial)",
+      "k limited to {512,1024,2048} by kernel; k>2048 raises",
+      "raw kernel output is bucket-ordered, NOT value-sorted; the wrapper's sort provides the sorted contract",
+      "capability probe builds but does not run (audit note); the RC7 benchmark runs the kernel before trusting it"
+    ]
+  },
+  "end_to_end_stakes": {
+    "ar_tokens_per_song_approx": 1400,
+    "torch_topk_total_s": 0.175,
+    "best_case_jit_total_s": 0.092,
+    "max_saving_s": 0.083,
+    "conclusion": "TopK is < 0.3% of the AR phase on gfx1100; the production default stays torch.topk (A0 behavior); the AMD kernel path is opt-in with exact correctness"
+  },
+  "verdicts": {
+    "G2_gfx1100_kernel_build_and_correctness": "PASS (native gfx1100 code object; exact sets/values in supported domain; 15/15 contract tests)",
+    "G3_wrapper_real_performance_benefit": "NOT_ESTABLISHED_on_gfx1100 (0.59x-0.74x pre-guard at YuE2 shapes; author's 4.25x was measured against a 6x slower baseline on gfx1151/WSL; kernel-level wins exist at B>=8 and spread distributions)",
+    "AUTHOR_CONFIG_NOT_ESTABLISHED_items": []
+  }
+}
