@@ -60,6 +60,16 @@ ARM_ENV_B3 = {
 }
 
 
+def arm_env(arm: str) -> dict:
+    """B3 = the RC7.1 performance candidate; A0 = the reference baseline
+    (reference venv, NO optimization env — used by the M6 pilot pairing)."""
+    if arm == "B3":
+        return dict(ARM_ENV_B3), "environments/generation-rc7"
+    if arm == "A0":
+        return {}, "environments/generation"
+    raise ValueError(f"unknown arm {arm}")
+
+
 def sha256_file(p: Path) -> str:
     import hashlib
     h = hashlib.sha256()
@@ -176,7 +186,8 @@ def inner(a) -> int:
 
     fresh = resumed = failed = 0
     t_campaign = time.perf_counter()
-    venv = str(WS / "environments/generation-rc7")
+    _env_map, venv_rel = arm_env(a.arm)
+    venv = str(WS / venv_rel)
     for (i, j, seed) in expected:
         if STOP.is_set():
             break
@@ -374,6 +385,7 @@ def main() -> int:
     ap.add_argument("--indices", type=int, nargs="*", default=None)
     ap.add_argument("--inner", action="store_true",
                     help="internal: request loop inside the lifecycle")
+    ap.add_argument("--arm", default="B3", choices=["A0", "B3"])
     a = ap.parse_args()
 
     if a.inner:
@@ -397,18 +409,19 @@ def main() -> int:
     else:
         atomic_write(rc_file, json.dumps(want, indent=1))
 
+    arm_envs, venv_rel = arm_env(a.arm)
     env = {k: os.environ[k] for k in ENV_WHITELIST_BASE if k in os.environ}
-    env.update(ARM_ENV_B3)
+    env.update(arm_envs)
     env.update({
         "YUE2_WORKSPACE": str(Path(a.workspace)),
-        "YUE2_VENV": f"{Path(a.workspace)}/environments/generation-rc7",
+        "YUE2_VENV": f"{Path(a.workspace)}/{venv_rel}",
         "YUE2_REPO": str(REPO),
         "RWS_PORT": str(a.port),
         "no_proxy": "127.0.0.1,localhost," + os.environ.get("no_proxy", ""),
         "NO_PROXY": "127.0.0.1,localhost," + os.environ.get("NO_PROXY", ""),
     })
     inner_cmd = [sys.executable, str(Path(__file__).resolve()), "--inner",
-                 "--runs", str(runs), "--run-id", a.run_id,
+                 "--runs", str(runs), "--run-id", a.run_id, "--arm", a.arm,
                  "--generation-identity", str(Path(a.generation_identity).resolve()),
                  "--workspace", str(Path(a.workspace)),
                  "--port", str(a.port), "--timeout", str(a.timeout),
