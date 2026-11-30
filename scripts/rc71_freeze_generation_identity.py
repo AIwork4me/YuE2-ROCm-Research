@@ -39,17 +39,32 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def _diff_sha(sgl: Path) -> str | None:
+    """sha256 of `git diff HEAD` — captures uncommitted edits (guards,
+    reference telemetry) so a dirty reference tree is fully identified."""
+    import hashlib
+    r = subprocess.run(["git", "-C", str(sgl), "diff", "HEAD"],
+                       capture_output=True, timeout=60)
+    if r.returncode != 0 or not r.stdout:
+        return None
+    return hashlib.sha256(r.stdout).hexdigest()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workspace", default="/data/yue2")
     ap.add_argument("--profile", default="performance-rc7")
-    ap.add_argument("--arm", default="B3")
+    ap.add_argument("--arm", default="B3", choices=["A0", "B3"])
+    ap.add_argument("--runtime-tree", default=None,
+                    help="default: sglang-rc7 for B3, sglang-latest for A0")
     ap.add_argument("--allow-same", action="store_true")
     a = ap.parse_args()
 
     WS = Path(a.workspace)
-    sgl = WS / "upstream/sglang-rc7"
+    sgl = (Path(a.runtime_tree) if a.runtime_tree
+           else WS / ("upstream/sglang-rc7" if a.arm == "B3"
+                      else "upstream/sglang-latest"))
 
     def git_out(*argv):
         r = subprocess.run(["git", "-C", str(sgl), *argv], capture_output=True,
@@ -71,16 +86,19 @@ def main() -> int:
     man = json.loads((REPO / "patches/rc7/manifest.json").read_text())
     series = {e["file"]: e["sha256"] for e in man["patches"]}
 
-    # GEMV JIT code object (must exist + be gfx1100)
+    # GEMV JIT code object (must exist + be gfx1100) — B3 only
     jit = WS / "rc71/jit-cache/torch-ext/yue2_gemv_amdgpu/yue2_gemv_amdgpu.so"
-    if not jit.is_file():
-        print(f"FATAL: GEMV JIT object missing: {jit} (run the perf profile "
-              "install / a warmup generation first)")
-        return 2
-    jit_sha = sha256_file(jit)
-    if b"gfx1100" not in jit.read_bytes()[:200000]:
-        print("FATAL: GEMV JIT object is not a gfx1100 build")
-        return 2
+    if a.arm == "B3":
+        if not jit.is_file():
+            print(f"FATAL: GEMV JIT object missing: {jit} (run the perf profile "
+                  "install / a warmup generation first)")
+            return 2
+        jit_sha = sha256_file(jit)
+        if b"gfx1100" not in jit.read_bytes()[:200000]:
+            print("FATAL: GEMV JIT object is not a gfx1100 build")
+            return 2
+    else:
+        jit_sha = None
 
     # GPU identity receipt
     r = subprocess.run([sys.executable, str(REPO / "scripts/gpu_identity.py"),
@@ -98,6 +116,7 @@ def main() -> int:
         "runtime": {
             "upstream_commit": git_out("rev-parse", "HEAD"),
             "upstream_tree": git_out("rev-parse", "HEAD^{tree}"),
+            "working_tree_diff_sha256": _diff_sha(sgl),
             "patch_series": series,
             "series_expected_tree": man["result_tree_hashes"]["after_0007_full_series"],
             "sglang_import_path": str(Path(sglang.__file__).resolve()),
@@ -110,11 +129,13 @@ def main() -> int:
             "hip": torch.version.hip,
             "venv": sys.prefix,
         },
-        "jit": {"yue2_gemv_amdgpu_sha256": jit_sha,
-                "code_object_arch": "gfx1100"},
+        "jit": ({"yue2_gemv_amdgpu_sha256": jit_sha,
+                 "code_object_arch": "gfx1100"} if jit_sha
+                else {"yue2_gemv_amdgpu_sha256": None,
+                      "note": "reference arm: GEMV not enabled"}),
         "engine_env": {
-            "MIOPEN_FIND_MODE": "2",
-            "SGLANG_YUE2_JIT_GEMV": "1",
+            "MIOPEN_FIND_MODE": "2" if a.arm == "B3" else "unset (default MIOpen)",
+            "SGLANG_YUE2_JIT_GEMV": "1" if a.arm == "B3" else "unset",
             "SGLANG_YUE2_ATTN_BACKEND": "default=aten-varlen-flash+hip-graph",
             "SGLANG_YUE2_AMD_TOPK_GUARD": "default=guarded; torch.topk sampler",
             "SGLANG_YUE2_SDPA_SLICE": "unset",
