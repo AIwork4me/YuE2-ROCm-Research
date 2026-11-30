@@ -24,11 +24,13 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True,
                     help="evaluation root (the manifest is ALSO written into "
                          "the campaign dir; --out receives a copy)")
+    ap.add_argument("--expected", type=int, default=384,
+                    help="384 = formal campaign; 40 = one M6 pilot arm")
     a = ap.parse_args()
 
     receipts = sorted((a.campaign / "receipts").glob("wsb_*.json"))
-    if len(receipts) != 384:
-        print(f"FATAL: expected 384 receipts, found {len(receipts)}")
+    if len(receipts) != a.expected:
+        print(f"FATAL: expected {a.expected} receipts, found {len(receipts)}")
         return 1
     entries = []
     bad = []
