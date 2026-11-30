@@ -24,7 +24,7 @@ def test_fa3_gate_includes_sm10_and_excludes_sm8():
                            create=True) if False else _noop():
         pass
     # exercise the pure logic by calling with patched torch functions
-    import torch
+    torch = pytest.importorskip("torch")
 
     with mock.patch.object(torch, "version", types.SimpleNamespace(hip=None)), \
          mock.patch.object(torch.cuda, "is_available", lambda: True), \
@@ -45,7 +45,7 @@ def _noop():
 
 
 def test_fastpath_amdgpu_replaces_deepselect_only_on_hip():
-    import torch
+    torch = pytest.importorskip("torch")
 
     if torch.version.hip is None:
         pytest.skip("HIP required for the amdgpu selection contract")
@@ -59,7 +59,7 @@ def test_fastpath_amdgpu_replaces_deepselect_only_on_hip():
 
 
 def test_gemv_disabled_by_default():
-    import torch
+    torch = pytest.importorskip("torch")
 
     if torch.version.hip is None:
         pytest.skip("HIP required")
@@ -79,7 +79,7 @@ def test_gemv_disabled_by_default():
 def test_gemv_enabled_with_env():
     import os
 
-    import torch
+    torch = pytest.importorskip("torch")
 
     if torch.version.hip is None:
         pytest.skip("HIP required")
