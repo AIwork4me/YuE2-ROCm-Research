@@ -30,6 +30,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parent.parent
+
 
 def sha256_file(p: Path) -> str:
     h = hashlib.sha256()
@@ -101,6 +103,31 @@ def validate_audio(wav: Path, t_start: float) -> tuple[bool, dict]:
     return ok, info
 
 
+def run_finalize(finalize_python: str, cand: Path, wav: Path, model_dir: Path,
+                 vae_dir: Path, log_path: Path,
+                 script: Path | None = None) -> tuple[bool, str]:
+    """Official Candidate Bundle completion (finalize_candidate.py): writes
+    score.abc / audio.flac / config.json / result.json with full identity.
+    Runs in the GENERATION venv (imports sglang), fail-closed."""
+    import subprocess
+    final_script = script or (REPO / "scripts/finalize_candidate.py")
+    cmd = [finalize_python, str(final_script),
+           str(cand), str(wav), str(model_dir), str(vae_dir)]
+    env = {k: os.environ.get(k, "") for k in ("PATH", "HOME", "LANG", "LC_ALL",
+                                              "TMPDIR", "YUE2_WORKSPACE",
+                                              "YUE2_SGLANG_PYTHON_PATH")}
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600,
+                           env=env)
+    except subprocess.TimeoutExpired:
+        return False, "finalize timeout 600s"
+    if r.returncode != 0:
+        return False, f"finalize rc={r.returncode}: {(r.stderr or r.stdout)[-400:]}"
+    if log_path.is_file():
+        log_path.unlink()
+    return True, (r.stdout or "").strip()[-300:]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, required=True)
@@ -110,6 +137,13 @@ def main() -> int:
     ap.add_argument("--runtime-identity", type=Path, required=True)
     ap.add_argument("--arm", required=True)
     ap.add_argument("--timeout-s", type=float, default=3600.0)
+    ap.add_argument("--finalize-python", required=True,
+                    help="generation venv python (imports sglang)")
+    ap.add_argument("--finalize-override", default=None,
+                    help="test hook: path to a stub executable replacing "
+                         "finalize_candidate.py (never used in production)")
+    ap.add_argument("--model-dir", required=True)
+    ap.add_argument("--vae-dir", required=True)
     a = ap.parse_args()
 
     requests = json.loads(a.requests.read_text())
@@ -168,8 +202,20 @@ def main() -> int:
         receipt["audio_sha256"] = sha256_file(wav) if wav.is_file() else None
         receipt["audio_seconds"] = audio_info.get("audio_seconds")
 
-        # Stage 3: candidate bundle + server-side termination evidence
+        # Stage 2b: official candidate bundle finalization (result.json etc.)
         cand = Path(req.get("artifacts_dir", ""))
+        if audio_ok:
+            fin_ok, fin_msg = run_finalize(
+                a.finalize_python, cand, wav, Path(a.model_dir), Path(a.vae_dir),
+                cand / "finalize.log",
+                script=Path(a.finalize_override) if a.finalize_override else None)
+            receipt["validation"]["finalize"] = {"ok": fin_ok, "tail": fin_msg}
+        else:
+            fin_ok = False
+            receipt["validation"]["finalize"] = {"ok": False,
+                                                 "skipped": "audio invalid"}
+
+        # Stage 3: candidate bundle + server-side termination evidence
         bundle_ok, bundle = True, {}
         required = ["abc_tokens.npy", "semantic.npy", "prefix.npy", "result.json",
                     "request.json", "plan.json"]
@@ -244,7 +290,7 @@ def main() -> int:
         if receipt.get("audio_seconds"):
             receipt["rtf"] = round(wall / receipt["audio_seconds"], 3)
 
-        overall = ok_stage1 and audio_ok and bundle_ok
+        overall = ok_stage1 and audio_ok and bundle_ok and fin_ok
         receipt["status"] = "PASS" if overall else "FAIL"
         all_ok = all_ok and overall
         out = a.receipt_dir / f"receipt_{idx}.json"

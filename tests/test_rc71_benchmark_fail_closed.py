@@ -94,10 +94,17 @@ def run_executor(tmp_path, port, payload, handler, arm="B3",
                                "series_expected_tree": "z" * 40,
                                "patch_series_sha256": "w" * 64,
                                "venv": "/venv", "env_whitelist": ["MIOPEN_FIND_MODE"]}))
+    # stub finalize (the real finalize_candidate.py imports sglang + torch;
+    # CPU CI tests exercise the executor contract, not the finalizer itself)
+    stub = tmp_path / "finalize_stub.py"
+    stub.write_text("import sys; sys.exit(0)\n")
     receipts_dir = tmp_path / "receipts"
     argv = ["--port", str(port), "--requests", str(reqs),
             "--receipt-dir", str(receipts_dir), "--runtime-identity", str(rid),
-            "--arm", arm, "--timeout-s", "30"]
+            "--arm", arm, "--timeout-s", "30",
+            "--finalize-python", sys.executable,
+            "--finalize-override", str(stub),
+            "--model-dir", str(tmp_path), "--vae-dir", str(tmp_path)]
     old = sys.argv
     sys.argv = ["prog"] + argv
     try:

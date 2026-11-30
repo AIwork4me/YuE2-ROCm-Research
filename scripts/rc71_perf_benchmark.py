@@ -153,6 +153,9 @@ def run_arm(arm: str, seed: int, out_root: Path, run_id: str, port: int = 31100,
         "--runtime-identity", str(ident_path),
         "--arm", arm,
         "--timeout-s", str(timeout_s),
+        "--finalize-python", f"{venv}/bin/python",
+        "--model-dir", "/data/yue2/models/YuE2-3B",
+        "--vae-dir", "/data/yue2/models/YuE2-Vae-legacy",
     ]
     cmd = [
         "bash", str(REPO / "scripts/campaign_ops/run_with_server.sh"),
