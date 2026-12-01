@@ -56,8 +56,9 @@ def main() -> int:
     hashes = W.verify_assets(metrics)
     config = json.loads((root / "configs/evaluation.json").read_text())
 
+    n_rows = _n_rows(a.campaign)
     rows = W.prepare_inputs(a.campaign / "evaluation_inputs.jsonl", report,
-                            "standard")
+                            'standard' if n_rows == 384 else 'shard')
     failed = [r["id"] for r in rows if r["status"] != "pending"]
     if failed:
         print(f"FATAL: {len(failed)} rows failed official preparation: {failed[:5]}")
