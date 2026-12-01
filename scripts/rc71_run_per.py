@@ -82,7 +82,12 @@ def main() -> int:
         print(f"FATAL: prepared rows {len(rows)} != {a.expected}")
         return 1
 
-    # --- 3: vLLM-native ASR over 384 x repeats ------------------------------
+    # --- 3: vLLM-native ASR (needs amdsmi importable for the engine's
+    # subprocess platform probe; propagated via PYTHONPATH) ------------------
+    amdsmi = Path(sys.prefix) / "lib/python3.12/site-packages/_rocm_sdk_core/share/amd_smi"
+    if amdsmi.is_dir():
+        os.environ["PYTHONPATH"] = str(amdsmi) + (
+            ":" + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
     transcripts = report / "per_full" / "transcripts.jsonl"
     transcripts.parent.mkdir(parents=True, exist_ok=True)
     t1 = time.time()
