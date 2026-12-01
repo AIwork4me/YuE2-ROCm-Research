@@ -50,13 +50,16 @@ def main() -> int:
 
     # rows.jsonl: the official prepared rows for the selected-192
     rows_path = report / "q3o_rows.jsonl"
+    mode = 'standard' if _n_rows(a.campaign) == 384 else 'shard'
+    inputs_path = (a.campaign / "evaluation_inputs.jsonl").resolve()
     code = (
         "import sys, json\n"
+        "from pathlib import Path\n"
         f"root = {str(a.evaluator_root)!r}\n"
         "sys.path[:0] = [root + '/src', root + '/vendor', root]\n"
         "import wsb_eval as W\n"
-        f"rows = W.prepare_inputs({str(a.campaign / 'evaluation_inputs.jsonl')!r},"
-        f" {str(report)!r}, ('standard' if _n_rows(campaign) == 384 else 'shard'))\n"
+        f"rows = W.prepare_inputs(Path({str(inputs_path)!r}),"
+        f" Path({str(report)!r}), {mode!r})\n"
         f"sv = json.load(open({str(sv)!r}))\n"
         "ids = {c['id'] for c in sv['candidates']}\n"
         "sel = [r for r in rows if r['id'] in ids and r['status'] == 'pending']\n"
