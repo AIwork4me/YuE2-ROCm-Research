@@ -2,6 +2,53 @@
 
 ## Generate music with the official YuE2 model on AMD GPUs — native PyTorch and SGLang
 
+**Status (2026-12-01, RC7.1 — High-Performance Developer Reproduction
+Reference, this branch `mission/rc7-1-performance-quality-closure`):**
+performance closure + quality closure on the RC7 optimized runtime.
+
+- **Published runtime**: the RC7 performance runtime is now reproducible
+  from this repository alone — `patches/rc7/` (7 patches, sha256-gated
+  manifest, tree-hash gated to the physical RC7 tree) +
+  `reference install --profile performance-rc7` (fresh-clone double-install
+  and a real W7900 generation verified this session).
+- **Performance (W7900, full quality contract cot=full + ODE32)**: fixed
+  40 s budget warm P50 57.8 s; a 39.9 s NATURALLY-COMPLETED song in 35.9 s
+  server inference (51.4 s client incl. official artifact finalization);
+  naturally-completed songs are faster-than-realtime (server RTF P50 0.83);
+  VAE full-song decode P95 1.1 s vs baseline 90.6 s (MIOpen FAST).
+- **Five-metric quality closure**: fresh 384-candidate WildSongBench
+  campaign + all five metrics re-run on this round's audio (PER 384/384
+  with the vLLM-native ROCm engine, official best-of-2, SongBench/MuLan/
+  AllMusicCaps/Q3O 192/192 each) — see
+  [RC7.1 reports](reports/w7900_rc7_1/) and the scoreboard/comparison
+  tables therein.
+- **Honest boundaries**: Q3O ROCm judge ≠ official CUDA judge (not
+  established); the 38-42 s duration hit-rate of natural completion is a
+  model-behavior lottery (~2.5-7.5%, root-caused); GEMV changes sampling
+  trajectories at near-tie logits (quality gates passed at the full
+  campaign level, with the wsb_120-class knife-edge candidates disclosed).
+
+See [RC7.1 reports](reports/w7900_rc7_1/) (00-16 + FINAL_REPORT_ZH.md),
+[RC7 reports](reports/w7900_rc7/) (performance work) and the RC6.1/RC5.1
+statuses below for the lineage.
+
+**Quickstart (performance profile, gfx1100):**
+
+```bash
+# 1. build the frozen optimized runtime (idempotent, tree-hash gated)
+python3 scripts/reference_cli.py install --profile performance-rc7 --workspace /data/yue2
+# 2. generate one song (GPU lock supervised, fail-closed receipts)
+python3 scripts/reference_cli.py generate --lyrics my.txt --out-dir /tmp/song
+# 3. enable the two documented optimization envs (already the profile default):
+export MIOPEN_FIND_MODE=2        # VAE: full-song 213s -> 3.7s on gfx1100
+export SGLANG_YUE2_JIT_GEMV=1    # AR decode: -10-20%/token (quality-gated)
+# 4. WildSongBench full campaign (384 candidates, official protocol)
+python3 scripts/rc71_campaign_driver.py --runs runs/<run_id> --run-id <run_id> \
+    --generation-identity <identity.json> --arm B3
+# 5. five-metric evaluation (PER vLLM-ROCm + official scorer + 4 metrics + Q3O)
+python3 scripts/rc71_eval_orchestrate.py --campaign runs/<run_id> --out eval/
+```
+
 **Status (2026-11-28, RC6.1 — v1.0-rc2, this branch):** Developer Trust +
 Five-Metric Scientific Closure. Scoreboard B (corrected vLLM selection S_V)
 now has ALL FIVE metrics — Q3O(S_V) evaluated 192/192 with 132
