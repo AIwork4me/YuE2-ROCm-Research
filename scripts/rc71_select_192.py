@@ -24,17 +24,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--campaign", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--expected", type=int, default=384)
     a = ap.parse_args()
 
     rows_path = a.out / "per_full" / "rows.jsonl"
     rows = [json.loads(l) for l in rows_path.read_text().splitlines() if l.strip()]
-    if len(rows) != 384:
-        print(f"FATAL: expected 384 PER rows, found {len(rows)}")
+    if len(rows) != a.expected:
+        print(f"FATAL: expected {a.expected} PER rows, found {len(rows)}")
         return 1
 
     run_cfg = json.loads((a.campaign / "run_config.json").read_text())
     inputs = [json.loads(l) for l in
-              (a.out / "evaluation_inputs.jsonl").read_text().splitlines()
+              (a.out / "per_manifest.jsonl").read_text().splitlines()
               if l.strip()]
     by_id = {r["id"]: r for r in inputs}
 
@@ -42,8 +43,9 @@ def main() -> int:
     groups = {}
     for r in rows:
         groups.setdefault(r["prompt_index"], []).append(r)
-    if len(groups) != 192:
-        print(f"FATAL: expected 192 prompt groups, found {len(groups)}")
+    n_groups = a.expected // 2
+    if len(groups) != n_groups:
+        print(f"FATAL: expected {n_groups} prompt groups, found {len(groups)}")
         return 1
 
     selected = []
@@ -62,14 +64,14 @@ def main() -> int:
             "id": win["id"],
             "prompt_index": win["prompt_index"],
             "candidate_index": win["candidate_index"],
-            "seed": win.get("seed") or by_id[win["id"]]["request"]["seed"],
+            "seed": win.get("seed") or by_id[win["id"]].get("seed"),
             "per": win["per"],
             "edits": win["edits"],
             "reference_phonemes": win.get("reference_phonemes"),
             "runner_up_id": [g["id"] for g in grp if g["id"] != win["id"]][0],
             "runner_up_per": [g["per"] for g in grp if g["id"] != win["id"]][0],
             "audio_sha256": by_id[win["id"]]["audio_sha256"],
-            "source_audio_sha256": by_id[win["id"]]["source_audio_sha256"],
+            "source_audio_sha256": by_id[win["id"]].get("source_audio_sha256"),
         }
         selected.append(cand)
 
@@ -85,8 +87,8 @@ def main() -> int:
         "candidates": selected,
         "count": len(selected),
     }
-    if len(selected) != 192:
-        print(f"FATAL: selected {len(selected)} != 192")
+    if len(selected) != n_groups:
+        print(f"FATAL: selected {len(selected)} != {n_groups}")
         return 1
     out = a.out / "rc7_1_selected_192_manifest.json"
     out.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
