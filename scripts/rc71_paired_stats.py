@@ -151,14 +151,23 @@ def main() -> int:
     def metric_vals(d, ids, metric, key):
         vals = []
         for cid in ids:
+            if metric == "q3o":
+                p = d / "q3o" / "receipts" / cid / "q3o.json"
+                if not p.is_file():
+                    vals.append(None)
+                    continue
+                v = json.loads(p.read_text())
+                vals.append((v.get("q3o") or {}).get("overall_0_5"))
+                continue
             p = d / "receipts" / cid / (metric + ".json")
             if not p.is_file():
                 vals.append(None)
                 continue
             v = json.loads(p.read_text())
+            scores = (v.get("result") or {}).get("scores") or v.get(metric)
             if metric == "songbench":
-                sb = v.get("songbench", v)
-                if not isinstance(sb, dict) or "Melody" not in sb:
+                sb = scores if isinstance(scores, dict) else None
+                if not sb or "Melody" not in sb:
                     vals.append(None)
                     continue
                 vals.append(sum(sb[k] for k in ("Melody", "Arrangement",
@@ -166,7 +175,7 @@ def main() -> int:
                                                 "Instrumental", "Mixing",
                                                 "Structure")) / 7)
             else:
-                vals.append(v.get(metric, v.get("similarity", v.get("score"))))
+                vals.append(scores.get(metric) if isinstance(scores, dict) else None)
         return vals
 
     for metric, tol, hb in (("songbench", 0.10, True),
