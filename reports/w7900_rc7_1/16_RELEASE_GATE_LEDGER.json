@@ -95,8 +95,8 @@
    "evidence": "14: detector (797 files tier1+tier2), guard, numeric integrity PASS; WSB title leak caught+removed; original-content allowlist tamper-evident"
   },
   "G23_github_exact_head_ci": {
-   "verdict": "PENDING_FINAL_PUSH",
-   "evidence": "branch pushed, CI green at CI-fix head (run 46622048490); final exact-head CI after the last commit"
+   "verdict": "PASS",
+   "evidence": "Draft PR #22 (head 3cce99e, base PR #21 branch): exact-head CI GREEN \u2014 push run 46889173929 (cpu-tests, 7m53s, success) + pull_request run 46890934874 (8m1s, success); mergeable; draft until owner review"
   },
   "G24_developer_reference": {
    "verdict": "PASS",
@@ -118,8 +118,14 @@
   "OFFICIAL_REFERENCE_COMPARISON_VERDICT": "COMPLETE (numeric deltas + caliber disclosures; no fabricated cross-caliber CIs)",
   "OFFICIAL_EVALUATOR_EQUIVALENCE_VERDICT": "NOT_ESTABLISHED (ROCm judge/evaluator substitutions receipt-recorded; Q3O CUDA gap unchanged at -0.32)",
   "FULL_WSB_PERFORMANCE_VERDICT": "PASS (RTF mean 1.007 / P50 0.99, faster-than-realtime AR, VAE -96%, +15.7% candidates/hour)",
-  "PRODUCTION_DEFAULT_ENABLEMENT_VERDICT": "CONDITIONAL_GO (on W7900/gfx1100 with this stack: reproducible runtime, quality non-regression passed, performance real; remains env-level opt-in pending owner review; off-host reproduction not yet demonstrated)",
+  "PRODUCTION_DEFAULT_ENABLEMENT_VERDICT": "CONDITIONAL_GO (W7900/gfx1100 with this stack: reproducible runtime, 384/384 fresh generation, five-metric non-regression passed, real performance gains, independent audit, security gates, exact-head CI; remains env-level opt-in pending owner review; off-host third-party reproduction not yet demonstrated)",
   "UPSTREAM_CONTRIBUTION_READINESS_VERDICT": "READY (three data-bound letters)",
   "DEVELOPER_REFERENCE_RELEASE_VERDICT": "READY (README quickstart, install profile, campaign/eval drivers, all from real executions)"
+ },
+ "pr": {
+  "number": 22,
+  "head": "3cce99e024a93d34d93466a128fbb6408a512c98",
+  "url": "https://github.com/AIwork4me/YuE2-SGLang-ROCm/pull/22",
+  "is_draft": true
  }
 }
