@@ -1,0 +1,193 @@
+{
+ "schema": "rc71/independent_audit/1",
+ "campaign": {
+  "receipts": 384,
+  "unique_prompts": 192,
+  "unique_candidate_ids": 384,
+  "seeds_official": true,
+  "audio_rehash_failures": [],
+  "runtime_identity_count": 1,
+  "problems": [],
+  "verdict": "PASS"
+ },
+ "per": {
+  "rows": 384,
+  "micro_per": 0.13535145798815043,
+  "macro_per": 0.13390314366924624,
+  "problems": [],
+  "verdict": "PASS"
+ },
+ "selection": {
+  "selected": 192,
+  "unique_prompts": 192,
+  "problems": [],
+  "verdict": "PASS"
+ },
+ "metrics": {
+  "recomputed": {
+   "songbench_dimensions": {
+    "Melody": 6.674694,
+    "Arrangement": 6.976257,
+    "Musicality": 5.939648,
+    "Vocal": 7.135863,
+    "Instrumental": 7.027131,
+    "Mixing": 6.840763,
+    "Structure": 6.592576,
+    "Global Avg": 6.74099
+   },
+   "songbench_mean": 6.74099,
+   "mulan_mean": 0.507012,
+   "allmusiccaps_mean": 0.407567
+  },
+  "problems": [],
+  "verdict": "PASS"
+ },
+ "q3o": {
+  "q3o_mean": 4.363322,
+  "n": 192,
+  "problems": [],
+  "verdict": "PASS"
+ },
+ "cross_join": {
+  "problems": [],
+  "bindings_checked": 384,
+  "verdict": "PASS"
+ },
+ "mutation_results": {
+  "schema": "rc71/mutation_results/1",
+  "mutations": {
+   "M01_inject_historical_audio": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M02_inject_historical_score": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: TypeError(\"unsupported operand type(s) for /: 'PosixPath' and 'dict'\")"
+    ]
+   },
+   "M03_modify_runtime_sha": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M04_modify_evaluator_identity": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: TypeError('list indices must be integers or slices, not str')"
+    ]
+   },
+   "M05_delete_candidate": {
+    "detected": true,
+    "evidence": [
+     "campaign: receipt count 383 != 384",
+     "campaign: prompt coverage broken: 192 prompts",
+     "cross_join: wsb_000_r0_s831001: no campaign receipt for PER row"
+    ]
+   },
+   "M06_duplicate_candidate": {
+    "detected": true,
+    "evidence": [
+     "campaign: DUPLICATE receipts: 385 files vs 384 unique candidate ids",
+     "cross_join: wsb_000_r0_s831001: encoding receipt missing",
+     "cross_join: wsb_000_r1_s831019: encoding receipt missing"
+    ]
+   },
+   "M07_swap_two_audios": {
+    "detected": true,
+    "evidence": [
+     "cross_join: wsb_000_r0_s831001: encoding receipt missing",
+     "cross_join: wsb_000_r1_s831019: encoding receipt missing",
+     "cross_join: wsb_001_r0_s831002: encoding receipt missing"
+    ]
+   },
+   "M08_modify_seed": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M09_ode_steps_16": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M10_cot_off": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M11_truncated_false": {
+    "detected": true,
+    "evidence": [
+     "campaign: wsb_085_r0_s831086: semantic termination mismatch receipt vs result.json",
+     "campaign: wsb_085_r0_s831086: truncated flag mismatch",
+     "cross_join: wsb_000_r0_s831001: encoding receipt missing"
+    ]
+   },
+   "M12_modify_per_edits": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: TypeError('list indices must be integers or slices, not str')"
+    ]
+   },
+   "M13_tamper_selected_192": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M14_mix_selection_metrics": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: TypeError(\"unsupported operand type(s) for /: 'PosixPath' and 'dict'\")"
+    ]
+   },
+   "M15_modify_q3o_weights": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: OSError(36, 'File name too long')"
+    ]
+   },
+   "M16_modify_final_score": {
+    "detected": true,
+    "evidence": [
+     "metrics: summary_selected.json mulan: stored means missing key mulan (tampered/malformed)",
+     "metrics: summary_selected.json allmusiccaps: stored means missing key allmusiccaps (tampered/malformed)",
+     "cross_join: wsb_000_r0_s831001: encoding receipt missing"
+    ]
+   },
+   "M17_mix_campaigns": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   },
+   "M18_incomplete_asr_repeats": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: TypeError('list indices must be integers or slices, not str')"
+    ]
+   },
+   "M19_drop_judge_model_identity": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: OSError(36, 'File name too long')"
+    ]
+   },
+   "M20_missing_gpu_receipt": {
+    "detected": true,
+    "evidence": [
+     "mutation raised: FileNotFoundError(2, 'No such file or directory')"
+    ]
+   }
+  },
+  "killed": 20,
+  "total": 20
+ }
+}

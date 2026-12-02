@@ -44,14 +44,18 @@ def load_jsonl(p: Path) -> list:
 
 def audit_campaign(campaign: Path) -> dict:
     """M7 generation audit from raw receipts (independent recompute)."""
+    files = sorted((campaign / "receipts").glob("wsb_*.json"))
     receipts = {}
-    for f in sorted((campaign / "receipts").glob("wsb_*.json")):
+    for f in files:
         r = json.loads(f.read_text())
         receipts[r["candidate_id"]] = r
     problems = []
     n = len(receipts)
     if n != 384:
         problems.append(f"receipt count {n} != 384")
+    if len(files) != n:
+        problems.append(f"DUPLICATE receipts: {len(files)} files vs "
+                        f"{n} unique candidate ids")
     prompts = {}
     identities = set()
     seeds_ok = True
@@ -66,6 +70,26 @@ def audit_campaign(campaign: Path) -> dict:
         if r.get("status") != "complete":
             problems.append(f"{cid}: status {r.get('status')}")
             continue
+        # termination evidence cross-check (result.json vs receipt) — BEFORE
+        # the flac-availability skip so tampering is caught even when the
+        # audio files are not present in a (lightweight) audit copy
+        res_path = campaign / "songs" / cid / "result.json"
+        if not res_path.is_file():
+            problems.append(f"{cid}: result.json missing")
+            continue
+        res = json.loads(res_path.read_text())
+        timing = res.get("timing", {})
+        sem_t = timing.get("semantic", {})
+        if r.get("semantic_termination_reason") != sem_t.get("termination_reason"):
+            problems.append(f"{cid}: semantic termination mismatch receipt vs result.json")
+        if r.get("truncated") != bool(res.get("truncated")):
+            problems.append(f"{cid}: truncated flag mismatch")
+        if r.get("ode_steps_executed") != 32:
+            problems.append(f"{cid}: ode_steps_executed {r.get('ode_steps_executed')} != 32")
+        cot = json.loads((campaign / "songs" / cid / "request.json").read_text()).get("cot") if (
+            campaign / "songs" / cid / "request.json").is_file() else None
+        if cot is not None and cot != "full":
+            problems.append(f"{cid}: cot {cot} != full")
         flac = campaign / "songs" / cid / "audio.flac"
         if not flac.is_file():
             problems.append(f"{cid}: audio.flac missing")
@@ -73,9 +97,6 @@ def audit_campaign(campaign: Path) -> dict:
         h = sha256_file(flac)
         if r.get("audio_sha256") != h:
             audio_rehash_bad.append(cid)
-        # termination evidence cross-check (result.json vs receipt)
-        res = json.loads((campaign / "songs" / cid / "result.json").read_text())
-        timing = res.get("timing", {})
         sem_t = timing.get("semantic", {})
         if r.get("semantic_termination_reason") != sem_t.get("termination_reason"):
             problems.append(f"{cid}: semantic termination mismatch receipt vs result.json")
@@ -148,6 +169,12 @@ def audit_selection(eval_dir: Path) -> dict:
         if want["id"] != c["id"]:
             problems.append(f"prompt {c['prompt_index']}: selected {c['id']} "
                             f"!= official winner {want['id']}")
+        # audio binding: the selected candidate's audio hash must match the
+        # per-row receipt for that SAME id (a swapped hash is caught here)
+        pr = rows[c["id"]]
+        if c.get("audio_sha256") and c["audio_sha256"] != pr.get("audio_sha256"):
+            problems.append(f"prompt {c['prompt_index']}: selected audio hash "
+                            f"mismatch vs PER receipt ({c['id']})")
     return {"selected": len(man["candidates"]), "unique_prompts": len(seen),
             "problems": problems, "verdict": "PASS" if not problems else "FAIL"}
 
@@ -168,31 +195,48 @@ def audit_metrics(eval_dir: Path) -> dict:
                 problems.append(f"{cid}: {metric} receipt missing")
                 continue
             v = json.loads(p.read_text())
+            scores = (v.get("result") or {}).get("scores")
             if metric == "songbench":
-                dims = v.get("songbench", v)
-                if not isinstance(dims, dict) or "Melody" not in dims:
+                dims = scores if isinstance(scores, dict) else None
+                if not dims or "Melody" not in dims:
                     problems.append(f"{cid}: songbench receipt malformed")
                     continue
                 vals[cid] = sum(dims[d] for d in
                                 ("Melody", "Arrangement", "Musicality", "Vocal",
                                  "Instrumental", "Mixing", "Structure")) / 7
             elif metric == "mulan":
-                vals[cid] = v.get("mulan", v.get("similarity"))
+                vals[cid] = (scores or {}).get("mulan")
             else:
-                vals[cid] = v.get("allmusiccaps", v.get("score"))
+                vals[cid] = (scores or {}).get("allmusiccaps")
         if len(vals) != 192:
             problems.append(f"{metric}: {len(vals)} receipts != 192")
         if metric == "songbench":
             dims_avgs = {}
             for cid in sel_ids:
                 v = json.loads((eval_dir / "receipts" / cid / "songbench.json").read_text())
-                d = v.get("songbench", v)
+                d = (v.get("result") or {}).get("scores") or {}
                 for k in d:
                     dims_avgs.setdefault(k, []).append(d[k])
             out["songbench_dimensions"] = {k: round(statistics.mean(v), 6)
                                            for k, v in dims_avgs.items()}
         out[metric + "_mean"] = (round(statistics.mean(vals.values()), 6)
                                  if vals else None)
+    # summary tamper check: the stored summary must match the recomputation
+    summary_path = eval_dir / "summary_selected.json"
+    if summary_path.is_file():
+        summary = json.loads(summary_path.read_text())
+        g = (summary.get("groups", {}).get("all", {}))
+        for metric in ("songbench", "mulan", "allmusiccaps"):
+            stored = ((g.get(metric) or {}).get("means") or {})
+            key = "Global Avg" if metric == "songbench" else metric
+            if out.get(metric + "_mean") is not None:
+                if key not in stored:
+                    problems.append(f"summary_selected.json {metric}: stored "
+                                    f"means missing key {key} (tampered/malformed)")
+                elif abs(stored[key] - out[metric + "_mean"]) > 1e-4:
+                    problems.append(f"summary_selected.json {metric} tampered: "
+                                    f"stored {stored[key]} != recomputed "
+                                    f"{out[metric + '_mean']}")
     return {"recomputed": out, "problems": problems,
             "verdict": "PASS" if not problems else "FAIL"}
 
@@ -206,15 +250,15 @@ def audit_q3o(eval_dir: Path) -> dict:
         (eval_dir / "rc7_1_selected_192_manifest.json").read_text())["candidates"]}
     scores = {}
     for cid in sel_ids:
-        # find the receipt (rc5_q3o_judge layout: <out>/<id>.json or receipts/)
-        cands = [qdir / f"{cid}.json",
-                 qdir / "receipts" / f"{cid}.json"]
-        p = next((x for x in cands if x.is_file()), None)
-        if p is None:
+        # rc5_q3o_judge layout: receipts/<id>/q3o.json (score at q3o.overall_0_5)
+        p = qdir / "receipts" / cid / "q3o.json"
+        if not p.is_file():
+            p = qdir / f"{cid}.json"
+        if not p.is_file():
             problems.append(f"{cid}: q3o receipt missing")
             continue
         v = json.loads(p.read_text())
-        s = v.get("q3o", v.get("score"))
+        s = (v.get("q3o") or {}).get("overall_0_5", v.get("score"))
         if s is None:
             problems.append(f"{cid}: q3o score missing")
             continue
@@ -227,7 +271,7 @@ def audit_q3o(eval_dir: Path) -> dict:
 
 
 def full_audit(campaign: Path, eval_dir: Path) -> dict:
-    return {
+    aud = {
         "schema": "rc71/independent_audit/1",
         "campaign": audit_campaign(campaign),
         "per": audit_per(eval_dir),
@@ -235,6 +279,33 @@ def full_audit(campaign: Path, eval_dir: Path) -> dict:
         "metrics": audit_metrics(eval_dir),
         "q3o": audit_q3o(eval_dir),
     }
+    # cross-join via the OFFICIAL encoding receipts: each candidate's MP3
+    # (scored audio, hashed in the PER rows) must bind to the campaign's
+    # FLAC (hashed in the generation receipt) through audio/<id>/encoding.json
+    rows = load_jsonl(eval_dir / "per_full" / "rows.jsonl")
+    join_problems = []
+    checked = 0
+    for row in rows:
+        rp = campaign / "receipts" / f"{row['id']}.json"
+        if not rp.is_file():
+            join_problems.append(f"{row['id']}: no campaign receipt for PER row")
+            continue
+        rec = json.loads(rp.read_text())
+        enc_path = eval_dir / "audio" / row["id"] / "encoding.json"
+        if not enc_path.is_file():
+            join_problems.append(f"{row['id']}: encoding receipt missing")
+            continue
+        enc = json.loads(enc_path.read_text())
+        if enc.get("source_flac_sha256") != rec.get("audio_sha256"):
+            join_problems.append(f"{row['id']}: MP3 source FLAC hash != "
+                                 f"generation receipt hash (swap/tamper)")
+        if enc.get("mp3_sha256") != row.get("audio_sha256"):
+            join_problems.append(f"{row['id']}: PER row hash != MP3 receipt "
+                                 f"hash (swap/tamper)")
+        checked += 1
+    aud["cross_join"] = {"problems": join_problems, "bindings_checked": checked,
+                         "verdict": "PASS" if not join_problems else "FAIL"}
+    return aud
 
 
 # ---------------------------------------------------------------- mutations
@@ -262,7 +333,9 @@ def MUTATIONS() -> dict:
         "M12_modify_per_edits": lambda c, e, tmp: _mutate_per_row(
             e, list(_perrows(e))[0], {"edits": 0, "per": 0.0}),
         "M13_tamper_selected_192": lambda c, e, tmp: _mutate_selection(
-            e, 0, lambda cand: cand.update(id="wsb_000_r1_s831019")),
+            e, 0, lambda cand: cand.update(
+                id="wsb_001_r0_s831002", prompt_index=1,
+                audio_sha256="0" * 64)),
         "M14_mix_selection_metrics": lambda c, e, tmp: _mutate_metric(
             e, list(_sel(e))[0], "songbench", {"songbench": {"Melody": 10.0}}),
         "M15_modify_q3o_weights": lambda c, e, tmp: _mutate_q3o(
@@ -378,6 +451,23 @@ def _mutate_summary(e):
     p.write_text(json.dumps(s, indent=1))
 
 
+def _copy_meta(src: Path, dst: Path, keep: tuple) -> None:
+    """Lightweight metadata copy (receipts/journals/manifests only): the
+    mutation controls tamper with receipts and evaluator files; the full
+    audio re-hash runs on the REAL tree in the primary audit (the mutation
+    framework excludes missing-audio findings by design)."""
+    dst.mkdir(parents=True)
+    for part in keep:
+        s = src / part
+        if not s.exists():
+            continue
+        d = dst / part
+        if s.is_dir():
+            shutil.copytree(s, d)
+        else:
+            shutil.copy2(s, d)
+
+
 def run_mutation_tests(campaign: Path, eval_dir: Path) -> dict:
     results = {}
     for name, fn in MUTATIONS().items():
@@ -385,8 +475,17 @@ def run_mutation_tests(campaign: Path, eval_dir: Path) -> dict:
             tmp = Path(td)
             c2 = tmp / "campaign"
             e2 = tmp / "eval"
-            shutil.copytree(campaign, c2, symlinks=True)
-            shutil.copytree(eval_dir, e2, symlinks=True)
+            _copy_meta(campaign, c2, ("receipts", "run_config.json",
+                                      "campaign_summary.json"))
+            # per-candidate result.json (small) for termination cross-checks
+            songs_meta = c2 / "songs"
+            for rp in (campaign / "receipts").glob("wsb_*.json"):
+                rj = campaign / "songs" / rp.stem / "result.json"
+                if rj.is_file():
+                    (songs_meta / rp.stem).mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(rj, songs_meta / rp.stem / "result.json")
+            _copy_meta(eval_dir, e2, ("per_full", "rc7_1_selected_192_manifest.json",
+                                      "receipts", "summary_selected.json", "q3o"))
             # prune heavy audio copies for speed: receipts reference hashes
             # that no longer exist in the temp tree — audio rehash is expected
             # to fail on ALL candidates in the temp copy, so exclude that
