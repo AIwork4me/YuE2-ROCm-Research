@@ -57,6 +57,7 @@ def main() -> int:
         mode = 'standard' if a.expected == 384 else 'shard'
         code = (
             "import sys, json\n"
+            "from pathlib import Path\n"
             f"root = {str(a.evaluator_root)!r}\n"
             "sys.path[:0] = [root + '/src', root + '/vendor', root]\n"
             "import wsb_eval as W\n"
