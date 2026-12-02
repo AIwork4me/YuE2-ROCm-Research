@@ -54,14 +54,15 @@ def main() -> int:
 
     # --- 1+2: official prepare_inputs + prepared-row extraction ------------
     if not manifest.is_file():
+        mode = 'standard' if a.expected == 384 else 'shard'
         code = (
             "import sys, json\n"
             f"root = {str(a.evaluator_root)!r}\n"
             "sys.path[:0] = [root + '/src', root + '/vendor', root]\n"
             "import wsb_eval as W\n"
             "from mot_infer import extended_eval\n"
-            f"rows = W.prepare_inputs({str(a.campaign / 'evaluation_inputs.jsonl')!r},"
-            f" {str(report)!r}, ('standard' if a.expected == 384 else 'shard'))\n"
+            f"rows = W.prepare_inputs(Path({str(a.campaign / 'evaluation_inputs.jsonl')!r}),"
+            f" Path({str(report)!r}), {mode!r})\n"
             "out = [{k: r[k] for k in ('id','prompt_index','candidate_index','lang')}"
             " | {'audio_path': str(r['audio_path']), 'audio_sha256': r['audio_sha256']}"
             " for r in rows if r['status'] == 'pending']\n"
