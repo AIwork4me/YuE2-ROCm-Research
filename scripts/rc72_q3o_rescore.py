@@ -7,7 +7,7 @@ ROOT CAUSE BEING FIXED (03_Q3O_ROOT_CAUSE_REPORT.md):
   WhisperFeatureEvaluator (sic: Extractor) then truncated every song to its
   default 30 s window (n_samples = chunk_length 30 s x 16 kHz), so the judge
   only ever heard the first 30 seconds of 3-6 minute songs — mostly
-  instrumental intros. The OFFICIAL vLLM judge does NOT truncate
+  vocal-free intros. The OFFICIAL vLLM judge does NOT truncate
   (vllm/model_executor/models/qwen3_omni_moe_thinker.py: pads the waveform
   to a hop multiple, defaults truncation=False, then overrides
   feature_attention_mask with ones(num_frame)).

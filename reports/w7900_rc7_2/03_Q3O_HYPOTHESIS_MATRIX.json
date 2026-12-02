@@ -4,111 +4,111 @@
  "hypotheses": [
   {
    "id": "QH01",
-   "hypothesis": "metric definition differs",
    "verdict": "REFUTED",
-   "evidence": "official code replayed exactly; paper 4.6819 is this protocol"
+   "evidence": "official code replayed exactly; paper 4.6819 is this protocol",
+   "claim": "metric definition differs"
   },
   {
    "id": "QH02",
-   "hypothesis": "missing-dim handling differs",
    "verdict": "REFUTED",
-   "evidence": "0 invalid; zero-vs-skip counterfactuals identical"
+   "evidence": "0 invalid; zero-vs-skip counterfactuals identical",
+   "claim": "missing-dim handling differs"
   },
   {
    "id": "QH03",
-   "hypothesis": "candidate set differs",
    "verdict": "REFUTED",
-   "evidence": "same selected-192 contract, seed/target binding enforced"
+   "evidence": "same selected-192 contract, seed/target binding enforced",
+   "claim": "candidate set differs"
   },
   {
    "id": "QH04",
-   "hypothesis": "audio encoding/chunking/truncation",
    "verdict": "CONFIRMED",
-   "evidence": "30 s WhisperFE truncation vs vLLM full-length; source + reproduction + live fix experiment"
+   "evidence": "30 s WhisperFE truncation vs vLLM full-length; source + reproduction + live fix experiment",
+   "claim": "audio encoding/chunking/truncation"
   },
   {
    "id": "QH05",
-   "hypothesis": "system/user prompt differs",
    "verdict": "REFUTED",
-   "evidence": "byte-identical official prompt (sha-pinned)"
+   "evidence": "byte-identical official prompt (sha-pinned)",
+   "claim": "system/user prompt differs"
   },
   {
    "id": "QH06",
-   "hypothesis": "tokenizer/processor differs",
    "verdict": "REFUTED",
-   "evidence": "same processor class + files (hash-verified)"
+   "evidence": "same processor class + files (hash-verified)",
+   "claim": "tokenizer/processor differs"
   },
   {
    "id": "QH07",
-   "hypothesis": "weights/revision differ",
    "verdict": "REFUTED",
-   "evidence": "26291f79, 15 shards content-hashed"
+   "evidence": "26291f79, 15 shards content-hashed",
+   "claim": "weights/revision differ"
   },
   {
    "id": "QH08",
-   "hypothesis": "thinker-only semantics",
    "verdict": "SUPPORTED_EQUIVALENCE",
-   "evidence": "talker/vision unused in text judgement; source-argued"
+   "evidence": "talker/vision unused in text judgement; source-argued",
+   "claim": "thinker-only semantics"
   },
   {
    "id": "QH09",
-   "hypothesis": "greedy/stop differs",
    "verdict": "REFUTED",
-   "evidence": "identical params; 192/192 finish stop"
+   "evidence": "identical params; 192/192 finish stop",
+   "claim": "greedy/stop differs"
   },
   {
    "id": "QH10",
-   "hypothesis": "attention/KV/positioning",
    "verdict": "UNRESOLVED",
-   "evidence": "sdpa vs vLLM kernels; no CUDA host"
+   "evidence": "sdpa vs vLLM kernels; no CUDA host",
+   "claim": "attention/KV/positioning"
   },
   {
    "id": "QH11",
-   "hypothesis": "MoE routing tie-break",
    "verdict": "PARTIALLY",
-   "evidence": "stable-sort lowest-index policy; official vLLM tie-break unverified; tie stats collected"
+   "evidence": "stable-sort lowest-index policy; official vLLM tie-break unverified; tie stats collected",
+   "claim": "MoE routing tie-break"
   },
   {
    "id": "QH12",
-   "hypothesis": "routing weight precision",
    "verdict": "UNRESOLVED",
-   "evidence": "same as QH10/11"
+   "evidence": "same as QH10/11",
+   "claim": "routing weight precision"
   },
   {
    "id": "QH13",
-   "hypothesis": "CPU/GPU placement rounding",
    "verdict": "UNRESOLVED",
-   "evidence": "placement ablation queued"
+   "evidence": "placement ablation queued",
+   "claim": "CPU/GPU placement rounding"
   },
   {
    "id": "QH14",
-   "hypothesis": "expert accumulation order",
    "verdict": "UNRESOLVED",
-   "evidence": "MoE numerics probe queued"
+   "evidence": "MoE numerics probe queued",
+   "claim": "expert accumulation order"
   },
   {
    "id": "QH15",
-   "hypothesis": "parser differences",
    "verdict": "REFUTED",
-   "evidence": "CPU replay identical"
+   "evidence": "CPU replay identical",
+   "claim": "parser differences"
   },
   {
    "id": "QH16",
-   "hypothesis": "aggregation differences",
    "verdict": "REFUTED",
-   "evidence": "arithmetic replay exact"
+   "evidence": "arithmetic replay exact",
+   "claim": "aggregation differences"
   },
   {
    "id": "QH17",
-   "hypothesis": "audio quality difference",
    "verdict": "IN_PROGRESS",
-   "evidence": "worst-20 concentration + full-audio rescore will quantify"
+   "evidence": "worst-20 concentration + full-audio rescore will quantify",
+   "claim": "audio quality difference"
   },
   {
    "id": "QH18",
-   "hypothesis": "input-dependent judge bias",
    "verdict": "IN_PROGRESS",
-   "evidence": "flips under full audio observed"
+   "evidence": "flips under full audio observed",
+   "claim": "input-dependent judge bias"
   }
  ]
 }

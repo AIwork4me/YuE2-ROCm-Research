@@ -65,7 +65,7 @@ Measured on wsb_112_r1 (355.0 s song):
 | `truncation=False` (vLLM parity) | 35,496 | 4,614 | full song |
 
 Official MP3s run 154-355 s (full songs). **The ROCm judge only ever
-heard the first 30 seconds — typically the instrumental intro.**
+heard the first 30 seconds — typically an intro without vocals.**
 Corroborating evidence: 13/192 selected candidates received
 vocal score 0 with the reason "the audio contains no vocals" while the
 ASR transcripts of the SAME audio are near-perfect (e.g. wsb_112_r1

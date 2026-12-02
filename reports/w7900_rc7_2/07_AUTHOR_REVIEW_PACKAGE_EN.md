@@ -32,7 +32,7 @@ the same round's audio):
 30 s window (`n_samples = chunk_length(30 s) × 16 kHz`; the checkpoint's
 preprocessor_config intends 300 s but `chunk_length` is absent so the
 property falls back to 30 s). Our songs are 154–355 s. **The judge only
-ever heard the first 30 seconds** — typically an instrumental intro.
+ever heard the first 30 seconds** — typically an intro without vocals.
 
 Measured (wsb_112_r1, 355.0 s): 3,000 frames / 390 audio tokens (30 s)
 vs 35,496 frames / 4,614 tokens with `truncation=False`.

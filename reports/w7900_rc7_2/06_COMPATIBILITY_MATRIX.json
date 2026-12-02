@@ -1,0 +1,19 @@
+{
+ "schema": "rc72/compatibility_matrix/1",
+ "generated_at_utc": "2026-12-02T23:53:16Z",
+ "validated": {
+  "gpu": "AMD Radeon PRO W7900D 48GB (gfx1100, DID 0x744b)",
+  "rocm": "host 7.2.4 (JIT); runtime venv ROCm 7.14.1 (torch 2.12/2.10 +rocm7.14.1)",
+  "memory": "48 GiB tested configuration (judge 34/14 layer split, peak ~44.6 GiB)"
+ },
+ "not_validated_this_release": {
+  "gfx1151": "historical validation exists in older missions but is NOT inherited by the RC7.1/RC7.2 performance profile",
+  "other_radeon": "no physical evidence; not claimed"
+ },
+ "operational_limits": {
+  "OOM": "judge peak VRAM 44.6 GiB; per-asr gpu_mem 0.85; generation server + evaluator must not run concurrently (single-GPU lock)",
+  "JIT": "wrong-arch binaries rejected (isolated TORCH_EXTENSIONS_DIR)",
+  "GEMV fallback": "batch>1 / K%8 / bias shapes fall back to ATen",
+  "evaluator": "Q3O judge needs ~18 GiB host RAM for CPU-resident MoE layers"
+ }
+}
