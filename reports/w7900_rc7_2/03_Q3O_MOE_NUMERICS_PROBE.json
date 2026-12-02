@@ -1,0 +1,24 @@
+{
+ "schema": "rc72/moe_topk_probe/1",
+ "device": "AMD Radeon Pro W7900D",
+ "torch": "2.10.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "generated_at_utc": "2026-12-02T22:39:42Z",
+ "torch_topk_repeatability": {
+  "calls": 20,
+  "tokens": 4096,
+  "tokens_with_any_changed_expert_set": 1519,
+  "rate": 0.018542
+ },
+ "expert_set_difference": {
+  "tokens": 4096,
+  "topk": 8,
+  "experts": 128,
+  "routed_slots": 32768,
+  "tokens_with_different_expert_set": 86,
+  "token_rate": 0.020996,
+  "boundary_tie_tokens": 469,
+  "boundary_tie_token_rate": 0.114502,
+  "note": "boundary ties at the k-th rank score; a tie does NOT imply the selected SET differs once the stable policy is applied \u2014 the difference rate is the actionable number"
+ }
+}

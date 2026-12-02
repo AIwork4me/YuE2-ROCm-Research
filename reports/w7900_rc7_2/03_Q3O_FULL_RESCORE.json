@@ -1,0 +1,39 @@
+{
+ "schema": "rc72/q3o_full_rescore/1",
+ "generated_at_utc": "2026-12-02T22:00:21Z",
+ "arm": "Q3O_RC72_CORRECTED (rc72_hf_transformers_rocm_fullaudio)",
+ "judge_identity_sha256": "fb0dc1c44453350e754d1330ac9046309e8590f00bb91b8da1e19ddad38c9e3d",
+ "rows": 192,
+ "complete": 192,
+ "failed": 0,
+ "scored": 192,
+ "q3o_mean_0_5": 4.699324,
+ "legacy_mean_0_5": 4.363322,
+ "same_audio_evaluator_effect (ONLY audio input length changed)": 0.336001,
+ "paired_bootstrap_10k": {
+  "mean_delta": 0.336001,
+  "ci95": [
+   0.188308,
+   0.460358
+  ],
+  "flips": {
+   "up": 73,
+   "down": 14,
+   "unchanged": 105
+  }
+ },
+ "references": {
+  "paper": 4.6819,
+  "official_cuda_original_audio": 4.69,
+  "official_cuda_fresh_h800": 4.71,
+  "rc71_legacy_truncated": 4.363322
+ },
+ "delta_vs_paper": 0.017424,
+ "delta_vs_official_cuda_band": {
+  "vs_4.69": 0.009324,
+  "vs_4.71": -0.010676
+ },
+ "legacy_arm_retained": "Q3O_RC71_LEGACY = 4.363322 published alongside",
+ "audio_bytes": "identical MP3s (sha-verified at row intake); same weights, prompts, decoding, placement, tie-break; ONLY truncation=False + hop pad + feature_attention_mask override",
+ "repeatability": "inter-process 4/4 identical token streams (03_Q3O_REPEATABILITY.json)"
+}
