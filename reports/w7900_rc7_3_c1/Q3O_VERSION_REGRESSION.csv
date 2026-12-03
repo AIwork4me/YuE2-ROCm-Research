@@ -1,0 +1,15 @@
+case,arm_L_4.57.6_frames,arm_L_effective_s,arm_L_truncated,arm_M_5.17.0_frames,arm_M_effective_s,arm_M_truncated,arm_C_5.24.0_frames,arm_C_5.24.0_effective_s,arm_C_truncated,verdict
+duration_1s,100,1.0,False,100,1.0,False,100,1.0,False,equivalent
+duration_29s,2900,29.0,False,2900,29.0,False,2900,29.0,False,equivalent
+duration_30s,3000,30.0,False,3000,30.0,False,3000,30.0,False,equivalent
+duration_31s,3000,30.0,True,3100,31.0,False,3100,31.0,False,LEGACY_TRUNCATES_CURRENT_RETAINS
+duration_60s,3000,30.0,True,6000,60.0,False,6000,60.0,False,LEGACY_TRUNCATES_CURRENT_RETAINS
+duration_180s,3000,30.0,True,18000,180.0,False,18000,180.0,False,LEGACY_TRUNCATES_CURRENT_RETAINS
+duration_300s,3000,30.0,True,30000,300.0,False,30000,300.0,False,LEGACY_TRUNCATES_CURRENT_RETAINS
+duration_355s,3000,30.0,True,35500,355.0,False,35500,355.0,False,LEGACY_TRUNCATES_CURRENT_RETAINS
+hop_exact_multiple,3000,30.0,False,3000,30.0,False,3000,30.0,False,equivalent
+hop_one_below,2999,29.99,True,2999,29.99,True,2999,29.99,True,equivalent_drop_last_partial_frame
+hop_one_above,3000,30.0,True,3000,30.0,True,3000,30.0,True,equivalent
+empty_input,exception,,-,exception,,-,exception,,-,fail_closed_all_arms
+unsupported_rate_48k_passed_as_16k,3000,30.0,False,3000,30.0,False,3000,30.0,False,NO_RATE_VALIDATION_any_version_caveat
+multiple_audios_2x30s,6000,60.0,False,6000,60.0,False,6000,60.0,False,equivalent

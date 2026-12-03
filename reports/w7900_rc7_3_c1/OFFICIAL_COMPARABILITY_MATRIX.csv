@@ -1,0 +1,26 @@
+metric,arm,value,delta_vs_paper,coverage,statistical_interval_this_session,interval_kind
+songbench,paper,6.7316,0.0,192,,
+songbench,author,6.7146,-0.017,192,,
+songbench,rc61,6.742109,0.010509,192,,
+songbench,rc71,6.740990,0.009390,192,none possible: per-prompt receipts not retained,aggregate only
+songbench,rc72,6.740990,0.009390,192,none possible: per-prompt receipts not retained,aggregate only
+per,paper,8.44,0.0,192,,
+per,author,8.1471,-0.2929,192,,
+per,rc61,8.448788,0.008788,192,,
+per,rc71,8.702155,0.262155,192,"paired macro delta -0.001223, corrected 95% CI [-0.015426, +0.010002] (includes 0)",paired bootstrap (corrected)
+per,rc72,8.702155,0.262155,192,same analysis; micro PER unchanged by Q3O arm,paired bootstrap (corrected)
+mulan,paper,0.5068,0.0,192,,
+mulan,author,0.4996,-0.0072,192,,
+mulan,rc61,0.504299,-0.002501,192,,
+mulan,rc71,0.507012,0.000212,192,none possible: per-prompt receipts not retained,aggregate only
+mulan,rc72,0.507012,0.000212,192,none possible: per-prompt receipts not retained,aggregate only
+allmusiccaps,paper,0.4054,0.0,192,,
+allmusiccaps,author,0.40825,0.00285,192,,
+allmusiccaps,rc61,0.403000,-0.002400,192,,
+allmusiccaps,rc71,0.407567,0.002167,192,none possible: per-prompt receipts not retained,aggregate only
+allmusiccaps,rc72,0.407567,0.002167,192,none possible: per-prompt receipts not retained,aggregate only
+q3o,paper,4.6819,0.0,192,,
+q3o,author,,,0,,
+q3o,rc61,4.342293,-0.339607,192,,
+q3o,rc71 (legacy 30 s arm),4.363322,-0.318578,192,"paired same-audio delta +0.336001, corrected 95% CI [+0.221627, +0.460358] (excludes 0)",paired bootstrap (corrected)
+q3o,rc72 (corrected full-audio arm),4.699324,0.017424,192,"historical asymmetric interval replayed [+0.188308, +0.460358] = ~97% central, mislabelled as 95%",paired bootstrap (corrected)
