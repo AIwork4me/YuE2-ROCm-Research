@@ -169,7 +169,16 @@ AMD 包全部准备完毕、**全部 NOT_SUBMITTED**（待 Owner 授权）。
 
 ## N. Exact-HEAD CI
 
-{{CI_SECTION}}（推送后填充：final SHA、PR URL、workflow run IDs、
+- Tested SHA（本轮首个 GREEN HEAD）：`5f92743`（本地 == 远端，live 验证）
+- PR：https://github.com/AIwork4me/YuE2-SGLang-ROCm/pull/22（OPEN/DRAFT/MERGEABLE）
+- Workflow runs：push `46998869230` SUCCESS（7m57s）；pull_request
+  `46998877806` SUCCESS（8m0s）
+- 中途失败与修复：首个 HEAD `258a32b` 的 evidence-lyrics-detector 失败
+  （新报告字段名 `hypothesis` 触发 ASR 键名扫描 + 'instrumental intro'
+  误匹配歌词窗口）→ 最小修复（改名/改写措辞，检测器保持 fail-closed）
+  → 新 HEAD CI GREEN。
+- 最终提交后的最终 HEAD 复验见 PR comment 绑定收据（test counts：
+  CPU 套件 656 passed / 36 skipped + 15 rc72 新测试）。（推送后填充：final SHA、PR URL、workflow run IDs、
 check conclusions、test counts。）
 
 ## O. Final Release Gate Ledger
