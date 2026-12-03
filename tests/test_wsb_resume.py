@@ -67,7 +67,8 @@ def test_candidate_complete_requires_official_verify(tmp_path, monkeypatch):
     assert run_wsb.candidate_complete(cand) is True
 
 
-def test_driver_quarantines_partial_and_journals_failure(tmp_path, monkeypatch):
+@pytest.mark.parametrize("arch", ["gfx1100", "gfx1151"])
+def test_driver_quarantines_partial_and_journals_failure(tmp_path, arch):
     """End-to-end driver behavior against a dead server: quarantine, journal, summary."""
     ws = tmp_path / "ws"
     for sub in ("benchmark/WildSongBench/benchmark", "benchmark/wsb_metrics",
@@ -85,7 +86,19 @@ def test_driver_quarantines_partial_and_journals_failure(tmp_path, monkeypatch):
     (cand / "partial.bin").write_bytes(b"\x00" * 16)
     (cand / "result.json").write_text('{"status": "complete"}')  # but stub always fails -> partial
 
-    env = dict(os.environ, YUE2_WORKSPACE=str(ws), YUE2_PLATFORM="gfx1100-test",
+    # The crash-recovery integration test needs a deterministic detected identity.
+    # A machine's real ROCm device must not change the expected run metadata.
+    probe_fixture = tmp_path / "probe_fixture"
+    probe_fixture.mkdir()
+    (probe_fixture / "torch.py").write_text(
+        "from types import SimpleNamespace\n"
+        "__version__ = 'wsb-test'\n"
+        "cuda = SimpleNamespace(is_available=lambda: True,\n"
+        f"    get_device_properties=lambda _: SimpleNamespace(gcnArchName={arch!r}))\n",
+        encoding="utf-8",
+    )
+    env = dict(os.environ, YUE2_WORKSPACE=str(ws), YUE2_PLATFORM="environment-fallback",
+               PYTHONPATH=str(probe_fixture),
                YUE2_GPU="test", YUE2_TORCH="test", YUE2_MIN_FREE_GB="0")
     r = subprocess.run(
         [sys.executable, str(RUN_WSB), "--runs", str(runs),
@@ -110,7 +123,8 @@ def test_driver_quarantines_partial_and_journals_failure(tmp_path, monkeypatch):
     assert summary["complete"] == 0 and summary["pending"] == 0
     # run identity recorded and immutable
     cfg = json.loads((runs / "run_config.json").read_text())
-    assert cfg["platform"] in ("gfx1100", "gfx1100-test"), cfg["platform"]
+    assert cfg["platform"] == arch
+    assert cfg["torch"] == "wsb-test"
     assert cfg["config"]["ode_steps"] == 32
     assert cfg["config"]["semantic_max_tokens"] == 9000
 

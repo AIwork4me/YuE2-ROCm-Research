@@ -1,0 +1,60 @@
+{
+  "mission_id": "YR-PERF-1.2",
+  "tasks": [
+    {
+      "id": "W12-00",
+      "status": "PARTIAL",
+      "evidence": "历史证据与 P0–P9 的同步完成研究，ETW 受限"
+    },
+    {
+      "id": "W12-01",
+      "status": "PARTIAL",
+      "evidence": "六工作集、四种矩阵精度、逻辑流量，资源压力与指令上限待建"
+    },
+    {
+      "id": "W12-02",
+      "status": "PARTIAL",
+      "evidence": "实际 layer 0 两种精度，真实 embedding 和 KV"
+    },
+    {
+      "id": "W12-03",
+      "status": "PARTIAL",
+      "evidence": "QKV view 正确性通过、收益拒绝；Native MatVec 待做"
+    },
+    {
+      "id": "W12-04",
+      "status": "PARTIAL",
+      "evidence": "真实 NAR 既有 MMQ/BLAS 形状重新整理，等精度切换待测"
+    },
+    {
+      "id": "W12-05",
+      "status": "PARTIAL",
+      "evidence": "布局 cast 性能拒绝，Flash Attention 独立路线待测"
+    },
+    {
+      "id": "W12-06",
+      "status": "PARTIAL",
+      "evidence": "固定 Q8 32 步与 64 速度经过独立数值重算，未达加速"
+    },
+    {
+      "id": "W12-07",
+      "status": "PARTIAL",
+      "evidence": "原始 RED 和 F16 Tensile 形状证据；整图确定性未完成"
+    },
+    {
+      "id": "W12-08",
+      "status": "PARTIAL",
+      "evidence": "全 HIP 整窗探针、内存估算、长度拒绝和长音频重复；独立准入仍待评审"
+    },
+    {
+      "id": "W12-09",
+      "status": "PARTIAL",
+      "evidence": "两首冻结曲目、Windows WSB 回归；无候选、质量等待"
+    },
+    {
+      "id": "W12-10",
+      "status": "PARTIAL",
+      "evidence": "独立审阅、12 变异、PR 证据、租约释放；总体未关闭"
+    }
+  ]
+}

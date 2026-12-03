@@ -1,0 +1,43 @@
+{
+  "mission_id": "YR-PERF-1.2",
+  "source": "e8aec77ca7f5f36fc81d8ac367f764ff212bb7f8",
+  "wave_0": {
+    "timing": "Use device synchronization before sample start. Measure main stream and device completion separately. Compare explicit cross-stream dependencies and independent streams. Validate all result words after device completion.",
+    "warmup": 5,
+    "samples_per_case_per_process": 20,
+    "process_repeats": 3,
+    "bandwidth": "Use checked logical bytes over synchronized HIP events. Report DRAM counters independently if available.",
+    "worksets_mib": [
+      1,
+      32,
+      256,
+      1024,
+      2048,
+      4096
+    ],
+    "no_profiler_competition": true
+  },
+  "nar_kv_layout_cast": {
+    "fixture": "1872 latent frames, one variation, 132 tokens of native AR KV conditioning, identical deterministic initial noise, 32 midpoint steps",
+    "acceptance": "All 64 velocity vectors and 32 states must be bitwise equal with confirmed GPU placement. At least 5% median synchronized velocity reduction across paired processes and no 3% or greater P95 regression.",
+    "range": "Windows native ROCm on Radeon 8060S, Flash Attention, no pre-cast clamp. Probe-only opt-in."
+  },
+  "vae": {
+    "original_latent_frames": 525,
+    "tiled_core": 512,
+    "halo": 16,
+    "strict_pcm": "bitwise equality",
+    "engineering_tolerance": "REVIEW_PENDING"
+  },
+  "ar_qkv_views": {
+    "fixture": "132 deterministic prefix IDs, 96 fixed Semantic IDs, 28 layers, F16 KV, 32769 logits per token",
+    "acceptance": "Bitwise prefill, decode logits and both KV buffers at every layer. Three paired clean processes. At least 5% pooled warmed median host-latency reduction and no warmed P95 regression above 3%.",
+    "range": "Single sequence, real Q8_0 packed projection on Windows ROCm. Probe-only opt-in."
+  },
+  "performance": {
+    "formal_workload": "identical weight identities, precision, inputs, token work and context",
+    "nar_steps": 32,
+    "velocity_per_full_chunk": 64,
+    "solver": "midpoint"
+  }
+}

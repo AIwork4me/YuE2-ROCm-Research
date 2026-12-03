@@ -1,0 +1,29 @@
+name: yr-perf-1.2-cpu
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/yr-perf-1-2-cpu.yml'
+      - 'scripts/yr_perf_1_2/**'
+      - 'tests/yr_perf_1_2/**'
+      - 'tests/test_wsb_resume.py'
+      - 'patches/yr_perf_1_2/**'
+      - 'reports/windows_gfx1151_yr_perf_1_2/**'
+      - 'research/windows_gfx1151/yr_perf_1_2/**'
+
+jobs:
+  cpu-evidence:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      - run: python -m compileall -q scripts/yr_perf_1_2
+      - run: python -m pytest -q tests/yr_perf_1_0 tests/yr_perf_1_1 tests/yr_perf_1_2
+      - run: python -m pytest -q tests/test_wsb_resume.py
+      - run: python scripts/public_evidence_guard.py
