@@ -1,0 +1,10 @@
+[
+  {"finding": "Author radix wrapper", "status": "FAIL", "scope": "Unmodified synthetic TopK output differs from deterministic reference on 40 of 84 configurations."},
+  {"finding": "Guarded author radix wrapper", "status": "PARTIAL", "scope": "All synthetic configurations match, with 175 fallbacks. Guard has a host synchronization cost and is downstream of the author gather."},
+  {"finding": "First WSL AR comparator", "status": "FAIL", "scope": "Frozen CPU backend module was not discoverable from the comparison executable directory. AMD HIP module loaded and the device enumerated."},
+  {"finding": "WSL rocprofv3", "status": "BLOCKED", "scope": "Missing KFD device under ROCDXG; SIGABRT at profiler initialization."},
+  {"finding": "Windows WPR full GPU profile", "status": "PARTIAL", "scope": "Trace saved with 27176853 events dropped; unsuitable for exact GPU launch, idle, or synchronization accounting."},
+  {"finding": "Frozen 1872-latent NAR allocation reuse", "status": "FAIL", "scope": "Numeric payloads identical; no measured improvement against rebuild and restore."},
+  {"finding": "Historical VAE strict tiling", "status": "FAIL", "scope": "Full decode versus tile numerical closure remains open."},
+  {"finding": "Official 96-slot evaluation", "status": "NOT_RUN", "scope": "No qualified integrated candidate or official receipts."}
+]

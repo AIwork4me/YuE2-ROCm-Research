@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -12,7 +13,7 @@ from scripts.yr_perf_1_4.audit_song import file_sha256, require
 
 def csv_rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream))
+        return list(csv.DictReader(line for line in stream if not line.startswith("HIP Library Path:")))
 
 
 def p95(values):
@@ -20,14 +21,16 @@ def p95(values):
 
 
 def ar_rows(work):
-    for name, directory in (("Windows Native HIP", "native-ar"), ("WSL2", "wsl-ar")):
+    for name, directory, attempt in (("Windows Native HIP", "native-ar", 1),
+                                     ("WSL2", "wsl-ar", 1), ("WSL2", "wsl-ar-retry", 2)):
         for arm in ("natural", "teacher", "natural_graph_off", "natural_restore"):
             folder = work / directory / arm
             summary = folder / "exit.txt"
             if not summary.exists() or not summary.stat().st_size:
                 continue
             result = json.loads(summary.read_text(encoding="utf-8-sig"))
-            row = {"environment": name, "arm": arm, "process_seconds": result["process_seconds"],
+            row = {"environment": name, "arm": arm, "attempt": attempt,
+                   "process_seconds": result["process_seconds"],
                    "return_code": result["return_code"]}
             if result["return_code"]:
                 yield dict(row, status="FAILED")
@@ -80,7 +83,6 @@ def nar_rows(work):
             f"velocity-{i}.bin" for i in range(64)]
         require(all((folder / n).stat().st_size == frames * 64 * 4 for n in names if n != "prefill.bin"),
                 "Incomplete NAR payload")
-        import hashlib
         digests = "".join(file_sha256(folder / filename) for filename in names)
         yield {"frames": frames, "arm": arm, "status": "OBSERVED", "steps": 32, "velocity_evaluations": 64,
                "prefix_frames": 132, "unsupported_ops": unsupported,

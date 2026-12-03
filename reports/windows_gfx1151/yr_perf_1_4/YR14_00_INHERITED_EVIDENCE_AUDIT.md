@@ -25,3 +25,5 @@
 本轮在租约内分别执行 Windows HIP 和 WSL2 的物理探针。每侧验证 32 个读回值，Windows 识别 gfx1151 Wave32，WSL2 的 gfx1151 由设备枚举和指定代码对象共同确认。对应标记为 PHYSICALLY_VERIFIED。六条原始冷态复跑均输出完整 WAV，并进入本目录的基线分数表。
 
 RC805 报告所列旧 #25 CPU CI、RC7/RC7.3 分数与权利审计继续作为历史证据使用。 [RC805 固定报告](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/18f4f8e12976f9d08b94cc0907256a5eac4cfadc/docs/RC805_INTEGRATION.md)
+
+精确的宿主和固件枚举记录保存在私有环境锁。物理 HIP 可用地址空间分别约为 83.95 GB（Windows）和 110.51 GB（WSL2）。固件 UMA 预留、功率、温度和频率遥测尚未取得统一动载证据。

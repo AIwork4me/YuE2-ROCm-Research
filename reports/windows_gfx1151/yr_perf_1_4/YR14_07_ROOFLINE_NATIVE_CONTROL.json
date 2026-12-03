@@ -1,0 +1,78 @@
+{
+  "working_set_bytes": 4294967296,
+  "logical_gb_per_sec": {
+    "read": 111.92348905742566,
+    "write": 108.58154257907506,
+    "copy": 124.50317164413877,
+    "update": 148.57648535281777,
+    "strided131": 5.545632617218148
+  },
+  "matrix_wall_tops_by_shape": [
+    {
+      "precision": "fp32_fp32",
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "samples": 20,
+      "logical_tops": 2.297081071600128
+    },
+    {
+      "precision": "fp32_fp32",
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "samples": 20,
+      "logical_tops": 2.22679405816662
+    },
+    {
+      "precision": "fp16_fp32",
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "samples": 20,
+      "logical_tops": 4.415812419706164
+    },
+    {
+      "precision": "fp16_fp32",
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "samples": 20,
+      "logical_tops": 2.508409120066194
+    },
+    {
+      "precision": "bf16_fp32",
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "samples": 20,
+      "logical_tops": 3.45826718117468
+    },
+    {
+      "precision": "bf16_fp32",
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "samples": 20,
+      "logical_tops": 2.321333810195854
+    },
+    {
+      "precision": "int8_int32",
+      "m": 2048,
+      "n": 2048,
+      "k": 2048,
+      "samples": 20,
+      "logical_tops": 14.949604838806206
+    },
+    {
+      "precision": "int8_int32",
+      "m": 4096,
+      "n": 4096,
+      "k": 4096,
+      "samples": 20,
+      "logical_tops": 20.62215015949105
+    }
+  ],
+  "bandwidth_trace_sha256": "eb582e3ab93016056fea3851e50333a91b6af81aaf96f227c9ce072da4d81871",
+  "matrix_trace_sha256": "d236d951d2a59bfaaa013091830fae36c7d7d077fab3ac30bbba791bc128abec"
+}
