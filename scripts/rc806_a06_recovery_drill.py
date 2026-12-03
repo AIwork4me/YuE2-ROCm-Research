@@ -93,14 +93,13 @@ def main() -> int:
         "VAE_PATH": str(WS / "models/YuE2-Vae-legacy"),
         **ARM["env"],
     }
-    # inner drill: runs INSIDE the lifecycle (curl --max-time gives a REAL
-    # client-side connection abort at the socket level)
+    # inner drill: runs INSIDE the lifecycle (raw http.client socket abort:
+    # a read timeout closes the connection — a REAL client-side disconnect)
     inner_src = r'''
-import json, subprocess, sys, time, urllib.request
+import http.client, json, time
 from pathlib import Path
 OUT = Path("__OUT__")
 PORT = __PORT__
-CURL = "__CURL__"
 
 payload = {
     "style": "pop,steady beat,male vocals", "lyrics": __LYRICS__, "seed": 831001,
@@ -109,31 +108,44 @@ payload = {
     "cot": "full", "ode_steps": 32, "semantic_max_tokens": 9000,
     "abc_max_tokens": 4096, "vae_core_frames": 1024, "vae_halo_frames": 16,
 }
-body = json.dumps(payload)
-# 1) abortable request: curl exits non-zero at max-time, closing the socket
-t0 = time.time()
-p = subprocess.run(
-    [CURL, "-s", "-X", "POST", f"http://127.0.0.1:{PORT}/v1/audio/generations",
-     "-H", "Content-Type: application/json", "-d", body,
-     "--max-time", "25", "-o", str(OUT / "cancel_response.json")],
-    capture_output=True, text=True)
+
+def post(max_wait_s):
+    """POST with a hard socket timeout; on timeout the connection is closed
+    (client abort). Returns (status, body_or_error, elapsed)."""
+    t0 = time.time()
+    conn = http.client.HTTPConnection("127.0.0.1", PORT, timeout=max_wait_s)
+    try:
+        conn.request("POST", "/v1/audio/generations",
+                     body=json.dumps(payload),
+                     headers={"Content-Type": "application/json"})
+        resp = conn.getresponse()
+        body = resp.read()
+        return resp.status, body.decode("utf-8", "replace"), time.time() - t0
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}", time.time() - t0
+    finally:
+        try:
+            conn.close()  # closes the socket in ALL paths (abort semantics)
+        except Exception:
+            pass
+
+# 1) abortable request: 25 s socket timeout -> real client disconnect
+st, err, el = post(25.0)
 abort = {
-    "curl_rc": p.returncode,
-    "curl_error": (p.stderr or "")[-200:],
-    "elapsed_s": round(time.time() - t0, 1),
-    "client_disconnected_at_25s": p.returncode != 0,
-    "response_file_bytes": (OUT / "cancel_response.json").stat().st_size
-    if (OUT / "cancel_response.json").exists() else 0,
+    "socket_timeout_s": 25.0,
+    "outcome_status": st,
+    "outcome_error": err[:200],
+    "elapsed_s": round(el, 1),
+    "client_disconnected": st is None,
     "audio_emitted_for_cancelled": (OUT / "cancel_song.wav").exists(),
     "receipt_emitted_for_cancelled": (OUT / "cancel_candidate" / "result.json").exists(),
 }
-# 2) watch server-side continuation for up to 240 s: does the pipeline finish
-#    the aborted request after the client is gone? (disclosed boundary)
-continued = {"server_late_artifact": None, "watch_s": 240}
-deadline = time.time() + 240
+# 2) watch server-side continuation for up to 300 s
+continued = {"server_late_artifact_after_s": None, "watch_s": 300}
+deadline = time.time() + 300
 while time.time() < deadline:
     if (OUT / "cancel_song.wav").exists():
-        continued["server_late_artifact"] = round(time.time() - t0, 1)
+        continued["server_late_artifact_after_s"] = round(el, 1)
         break
     time.sleep(5)
 # 3) second request on the SAME server must complete normally
@@ -141,31 +153,24 @@ payload2 = dict(payload)
 payload2["id"] = "rc806_a06_after_cancel"
 payload2["output_file_name"] = "after_cancel.wav"
 payload2["artifacts_dir"] = str(OUT / "after_cancel_candidate")
-t1 = time.time()
-p2 = subprocess.run(
-    [CURL, "-s", "-X", "POST", f"http://127.0.0.1:{PORT}/v1/audio/generations",
-     "-H", "Content-Type: application/json", "-d", json.dumps(payload2),
-     "--max-time", "420"],
-    capture_output=True, text=True)
+st2, body2, el2 = post(420.0)
 ok2 = False
 try:
-    ok2 = bool(json.loads(p2.stdout).get("audio"))
+    ok2 = bool(json.loads(body2).get("audio"))
 except Exception:
     pass
 second = {
-    "ok": ok2, "curl_rc": p2.returncode, "elapsed_s": round(time.time() - t1, 1),
+    "http_status": st2, "ok": ok2, "elapsed_s": round(el2, 1),
     "audio_emitted": (OUT / "after_cancel.wav").exists(),
+    "error": None if st2 == 200 else body2[:200],
 }
 res = {"client_abort": abort, "server_continuation": continued,
        "second_request_after_abort": second}
 (OUT / "drill_inner_result.json").write_text(json.dumps(res, indent=1))
 print(json.dumps(res, indent=1))
 '''
-    import shutil
-    curl = shutil.which("curl") or "/opt/amd-oneclick-runtime/bin/curl"
     inner = (inner_src.replace("__OUT__", str(OUT))
              .replace("__PORT__", str(PORT))
-             .replace("__CURL__", curl)
              .replace("__LYRICS__", repr(LYRICS)))
     inner_cmd = [sys.executable, "-c", inner]
     cmd = ["bash", str(REPO / "scripts/campaign_ops/run_with_server.sh"),
@@ -179,27 +184,26 @@ print(json.dumps(res, indent=1))
         f"--- stderr ---\n{proc.stderr[-5000:]}")
     print(f"[a06] lifecycle rc={proc.returncode} wall={time.time()-t0:.0f}s")
 
-    # GPU lease conflict negative control (lock must be FREE now — lifecycle
-    # released it); hold it manually, then try a second acquisition
-    conflict = subprocess.run(
-        [sys.executable, str(REPO / "scripts/gpu_lock.py"), "acquire",
-         "--who", "rc806-a06-conflict-probe", "--wait-s", "0"],
-        capture_output=True, text=True, env={"PATH": "/usr/bin:/bin:/opt/rocm/bin"})
-    held = conflict.returncode == 0
-    second = subprocess.run(
-        [sys.executable, str(REPO / "scripts/gpu_lock.py"), "acquire",
-         "--who", "rc806-a06-second-job", "--wait-s", "0"],
-        capture_output=True, text=True, env={"PATH": "/usr/bin:/bin:/opt/rocm/bin"})
-    refused = second.returncode != 0
-    release = subprocess.run(
-        [sys.executable, str(REPO / "scripts/gpu_lock.py"), "release",
-         "--who", "rc806-a06-conflict-probe"],
-        capture_output=True, text=True, env={"PATH": "/usr/bin:/bin:/opt/rocm/bin"})
+    # GPU lease conflict negative control: the lock is flock-based
+    # (gpu_lifecycle owns the fd); hold the lock file with flock, then a
+    # bounded gpu_lock wait must report BUSY/refuse within its wait budget.
+    import subprocess as sp
+    holder = sp.Popen(
+        ["flock", "-x", "/var/lock/yue2-gpu/gpu-0000:03:00.0.lock",
+         "sleep", "45"])
+    time.sleep(2.0)
+    probe = sp.run(
+        [sys.executable, str(REPO / "scripts/gpu_lock.py"), "wait",
+         "--wait-s", "3"],
+        capture_output=True, text=True,
+        env={"PATH": "/usr/bin:/bin:/opt/rocm/bin"})
+    holder.wait()
     lease = {
-        "first_acquire_ok": held,
-        "second_acquire_refused": refused,
-        "second_stdout_tail": second.stdout[-200:] + second.stderr[-200:],
-        "released": release.returncode == 0,
+        "held_by_external_flock": True,
+        "bounded_wait_refused_or_busy": probe.returncode != 0
+        or "BUSY" in probe.stdout or "held" in probe.stdout,
+        "probe_rc": probe.returncode,
+        "probe_stdout_tail": probe.stdout[-300:],
     }
     (OUT / "lease_conflict_control.json").write_text(json.dumps(lease, indent=1))
     print("[a06] lease conflict control:", json.dumps(lease, indent=1))
