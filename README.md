@@ -2,35 +2,13 @@
 
 ## Generate music with the official YuE2 model on AMD GPUs — native PyTorch and SGLang
 
-**Status (2026-12-01, RC7.1 — High-Performance Developer Reproduction
-Reference, this branch `mission/rc7-1-performance-quality-closure`):**
-performance closure + quality closure on the RC7 optimized runtime.
+**Status (RC7.2 / RC7.3-A — conditional single-host developer reference):** RC7.1's 384-candidate campaign and performance profile remain the historical baseline. RC7.2 withdrew the invalid 20/20 mutation verdict and reported 31/31 expected-code controls with a clean pristine control. The same selected 192 audio files scored Q3O 4.699324 after fixing the local HF judge's 30-second truncation (legacy 4.363322 retained). PER stays 8.702155%; SongBench 6.74099, MuLan 0.507012 and AllMusicCaps 0.407567 are unchanged. Four RC7.2 point estimates exceed the paper references; full statistical non-inferiority and CUDA equivalence are not established.
 
-- **Published runtime**: the RC7 performance runtime is now reproducible
-  from this repository alone — `patches/rc7/` (7 patches, sha256-gated
-  manifest, tree-hash gated to the physical RC7 tree) +
-  `reference install --profile performance-rc7` (fresh-clone double-install
-  and a real W7900 generation verified this session).
-- **Performance (W7900, full quality contract cot=full + ODE32)**: fixed
-  40 s budget warm P50 57.8 s; a 39.9 s NATURALLY-COMPLETED song in 35.9 s
-  server inference (51.4 s client incl. official artifact finalization);
-  naturally-completed songs are faster-than-realtime (server RTF P50 0.83);
-  VAE full-song decode P95 1.1 s vs baseline 90.6 s (MIOpen FAST).
-- **Five-metric quality closure**: fresh 384-candidate WildSongBench
-  campaign + all five metrics re-run on this round's audio (PER 384/384
-  with the vLLM-native ROCm engine, official best-of-2, SongBench/MuLan/
-  AllMusicCaps/Q3O 192/192 each) — see
-  [RC7.1 reports](reports/w7900_rc7_1/) and the scoreboard/comparison
-  tables therein.
-- **Honest boundaries**: Q3O ROCm judge ≠ official CUDA judge (not
-  established); the 38-42 s duration hit-rate of natural completion is a
-  model-behavior lottery (~2.5-7.5%, root-caused); GEMV changes sampling
-  trajectories at near-tie logits (quality gates passed at the full
-  campaign level, with the wsb_120-class knife-edge candidates disclosed).
+- **Performance reference:** 384 candidates in 26.26 h; per-candidate RTF mean 1.007, P50 0.99. A 39.9 s naturally ended sample took 35.9 s server / 51.4 s client, not a reliable 40 s duration guarantee (1/40 duration hits). 374/384 both-stage EOS; 10 truncations retained.
+- **Reproduction:** seven source-pinned patches and opt-in `performance-rc7` profile; historical same-host fresh-clone generation PASS. Fresh-workspace evaluator installation, independent host/human reproduction and author/AMD acceptance remain incomplete.
+- **Evidence boundaries:** 83,390 protected entries located in the previous recheck, 80,074 rehashed; full rehash pending. Five historical restricted-content blobs require owner/rights disposition. No publication or independent release approval claimed.
 
-See [RC7.1 reports](reports/w7900_rc7_1/) (00-16 + FINAL_REPORT_ZH.md),
-[RC7 reports](reports/w7900_rc7/) (performance work) and the RC6.1/RC5.1
-statuses below for the lineage.
+See [RC7.3-A reconciliation](reports/w7900_rc7_3_a/RC73_A_REPORT.md), [successor gate ledger](reports/w7900_rc7_3_a/01_RECONCILED_GATE_LEDGER.json), and [historical RC7.2 reports](reports/w7900_rc7_2/). The older RC7.1 and RC7 records below are retained for lineage, not current release authority.
 
 **Quickstart (performance profile, gfx1100):**
 
@@ -45,7 +23,7 @@ export SGLANG_YUE2_JIT_GEMV=1    # AR decode: -10-20%/token (quality-gated)
 # 4. WildSongBench full campaign (384 candidates, official protocol)
 python3 scripts/rc71_campaign_driver.py --runs runs/<run_id> --run-id <run_id> \
     --generation-identity <identity.json> --arm B3
-# 5. five-metric evaluation (PER vLLM-ROCm + official scorer + 4 metrics + Q3O)
+# 5. historical RC7.1 five-metric workflow (legacy Q3O; corrected Q3O uses rc72_q3o_rescore.py)
 python3 scripts/rc71_eval_orchestrate.py --campaign runs/<run_id> --out eval/
 ```
 
