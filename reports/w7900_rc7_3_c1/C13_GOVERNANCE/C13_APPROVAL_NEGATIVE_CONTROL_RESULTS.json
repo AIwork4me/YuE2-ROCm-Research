@@ -1,0 +1,78 @@
+{
+  "schema": "rc73c1/approval_negative_control_results/1",
+  "generated_at_utc": "2026-12-03T13:30:00Z",
+  "battery": "tests/test_rc73c1_approvals.py (14 cases)",
+  "attack_classes_covered": [
+    "forged approver (not in allowlist)",
+    "local self-declaration (accepted=true without external record)",
+    "example/placeholder URLs",
+    "wrong commit SHA binding",
+    "external record body missing the bound SHA",
+    "author identity mismatch (login without stable id match)",
+    "revoked approval",
+    "expired approval",
+    "unreachable external system (BLOCKED_EXTERNAL, never PASS)",
+    "owner attempting a third-party approval class",
+    "positive control: valid live owner record VERIFIES",
+    "approval state: all third-party classes PENDING with no authorized identities"
+  ],
+  "results": [
+    {
+      "case": "test_trust_store_loads_and_pins_stable_ids",
+      "result": "PASS"
+    },
+    {
+      "case": "test_self_declared_local_json_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_example_url_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_placeholder_url_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_forged_approver_not_in_allowlist",
+      "result": "PASS"
+    },
+    {
+      "case": "test_owner_cannot_approve_third_party_class",
+      "result": "PASS"
+    },
+    {
+      "case": "test_wrong_commit_sha_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_body_missing_bound_sha_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_author_identity_mismatch_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_revoked_approval_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_expired_approval_rejected",
+      "result": "PASS"
+    },
+    {
+      "case": "test_external_system_unreachable_is_blocked_not_passed",
+      "result": "PASS"
+    },
+    {
+      "case": "test_valid_owner_record_verifies",
+      "result": "PASS"
+    },
+    {
+      "case": "test_approval_state_pending_for_all_third_party_classes",
+      "result": "PASS"
+    }
+  ],
+  "verdict": "ALL_NEGATIVE_CONTROLS_PASS"
+}
