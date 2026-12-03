@@ -81,8 +81,11 @@ def export(run_file):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("roots", nargs="+", type=Path)
+    parser.add_argument("--graph-root", action="append", type=Path, default=[],
+                        help="Mark attempts from this root as the explicitly paired Graph comparison")
     args = parser.parse_args()
-    directories = {path.parent.resolve() for root in args.roots for name in ("receipt.json", "started.json")
+    graph_roots = [path.resolve() for path in args.graph_root]
+    directories = {path.parent.resolve() for root in args.roots + graph_roots for name in ("receipt.json", "started.json")
                    for path in root.rglob(name)}
     attempts = set()
     for directory in sorted(directories):
@@ -90,6 +93,8 @@ def main():
         record = export(path if path.exists() else directory / "started.json")
         if record is None:
             continue
+        if any(directory.is_relative_to(root) for root in graph_roots):
+            record["comparison"] = "WP05-graph-toggle"
         attempt = record["attempt_id"]
         if attempt in attempts:
             raise ValueError(f"Duplicate attempt ID: {attempt}")

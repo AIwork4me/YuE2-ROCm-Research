@@ -1,0 +1,32 @@
+{
+  "mission_id": "YR-PERF-1.0",
+  "scope": "Windows 11 26H2, Radeon 8060S gfx1151 and exact pinned engine/model/runtime identities",
+  "gates": {
+    "YP-G01": {"status": "PARTIAL", "basis": "Pinned source, SDK, physical adapter, runtime and model files. The publisher's exact original conversion invocation is unverified."},
+    "YP-G02": {"status": "PASS", "basis": "Physical native HIP AOT readback, exact GGML gfx1151 code object, independent traces of BF16 and Q8 complete Chinese pipeline runs."},
+    "YP-G03": {"status": "PASS", "basis": "BF16 Chinese and English cold outputs, real ABC and Semantic EOS, 32 completed steps, VAE and checked PCM. One matched-profile Chinese native scheduler trace."},
+    "YP-G04": {"status": "PASS", "basis": "Q8_0 Chinese and English cold outputs, real ABC and Semantic EOS, 32 completed steps, VAE and checked PCM. A matched-profile Chinese native scheduler trace."},
+    "YP-G05": {"status": "PARTIAL", "basis": "Stage wall times, scheduler splits and sampled Windows GPU memory counters. Full device-side operator, sync, allocation, transfer and idle-gap traces remain missing."},
+    "YP-G06": {"status": "PARTIAL", "basis": "Original author standalone AOT BF16 core compared to rounded FP64 on six fixed synthetic shapes. No GGML integration or fixed-token-prefix parity."},
+    "YP-G07": {"status": "NOT_ESTABLISHED", "basis": "No matched Windows GGML/F.linear/GEMV performance experiment."},
+    "YP-G08": {"status": "NOT_RUN", "basis": "Existing Q8_0 dispatch audited at source level. Packed independent operator correctness not fully tested."},
+    "YP-G09": {"status": "NOT_ESTABLISHED", "basis": "Quantized song baseline is an independent precision arm, without a matched Q8 kernel change."},
+    "YP-G10": {"status": "PARTIAL", "basis": "HIP Graph build option and GGML environment switch verified, with fixed-latent VAE graph/eager equality. Full KV lifecycle suite pending."},
+    "YP-G11": {"status": "NOT_ESTABLISHED", "basis": "Flash Attention kept in baseline. Backend alternatives and teacher-forced mask/KV comparison pending."},
+    "YP-G12": {"status": "PARTIAL", "basis": "Author TopK input/ordering audit and Linux span history scoped. No Windows author-wrapper parity qualification."},
+    "YP-G13": {"status": "PASS", "basis": "Independent check of 32 actual step callbacks and 64 midpoint evaluations per completed NAR chunk in each complete baseline."},
+    "YP-G14": {"status": "FAIL", "basis": "Strict bitwise tiled/untiled equality fails on fixed 525-frame input. Full-context crop control matches. No toleranced audio qualification."},
+    "YP-G15": {"status": "PARTIAL", "basis": "Full-song cold/warm measured for both precisions within 68–75s audio. Warm G1/G2/G3 not reached in observed runs; duration coverage incomplete."},
+    "YP-G16": {"status": "PARTIAL", "basis": "Ablation scaffolding and VAE controls. No balanced envelope of fixed workloads across all optimization arms."},
+    "YP-G17": {"status": "NOT_RUN", "basis": "96 slots frozen. C0 and C1 have no qualified profile and no independent listening panel was run."},
+    "YP-G18": {"status": "BLOCKED", "basis": "Candidate eligibility, official dataset rights, evaluator admission and full-length reporting pending."},
+    "YP-G19": {"status": "PARTIAL", "basis": "Limited full-song repeats; no 30-success campaign or long-song stress qualification."},
+    "YP-G20": {"status": "NOT_RUN", "basis": "No stage-specific cancellation/recovery campaign."},
+    "YP-G21": {"status": "NOT_ESTABLISHED", "basis": "Built native runtime uses an SDK DLL search path in experiments; clean-room, offline, path and redistribution verification pending."},
+    "YP-G22": {"status": "PARTIAL", "basis": "Independent trace and audio revalidation with CPU synthetic controls. Complete roster, mutation and chain-of-custody suite pending."},
+    "YP-G23": {"status": "PARTIAL", "basis": "Mission public-tree scan, scoped CI and rights disposition. Historical all-ref rights and redistribution clearance remain pending."},
+    "YP-G24": {"status": "NOT_ESTABLISHED", "basis": "Use exact PR head and Actions evidence after publication. This source ledger precedes CI."},
+    "YP-G25": {"status": "NOT_ESTABLISHED", "basis": "Source audit, bounded reproducible fixes and research-only candidates. No independent engineering qualification."},
+    "YP-G26": {"status": "BLOCKED", "basis": "Independent scientific acceptance and human blinded listening require independent reviewers."}
+  }
+}

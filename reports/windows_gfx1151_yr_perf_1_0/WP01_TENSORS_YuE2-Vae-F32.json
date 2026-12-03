@@ -1,0 +1,3845 @@
+{
+  "input_bytes": 530497344,
+  "header_bytes": 32796,
+  "metadata": {
+    "general.architecture": "yue2-vae",
+    "general.name": "YuE2 Oobleck VAE"
+  },
+  "type_counts": {
+    "0": 435
+  },
+  "tensors": [
+    {
+      "name": "decoder.conv1.bias",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 0
+    },
+    {
+      "name": "decoder.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 8192
+    },
+    {
+      "name": "decoder.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 16384
+    },
+    {
+      "name": "decoder.block.0.snake1.alpha",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 3686400
+    },
+    {
+      "name": "decoder.block.0.snake1.beta",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 3694592
+    },
+    {
+      "name": "decoder.block.0.conv_t1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 3702784
+    },
+    {
+      "name": "decoder.block.0.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 3706880
+    },
+    {
+      "name": "decoder.block.0.conv_t1.weight_v",
+      "shape_ggml_order": [
+        12,
+        1024,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 3715072
+    },
+    {
+      "name": "decoder.block.0.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 104378368
+    },
+    {
+      "name": "decoder.block.0.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 104382464
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 104386560
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 104390656
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 104394752
+    },
+    {
+      "name": "decoder.block.0.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 133754880
+    },
+    {
+      "name": "decoder.block.0.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 133758976
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 133763072
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 133767168
+    },
+    {
+      "name": "decoder.block.0.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 133771264
+    },
+    {
+      "name": "decoder.block.0.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 137965568
+    },
+    {
+      "name": "decoder.block.0.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 137969664
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 137973760
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 137977856
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 137981952
+    },
+    {
+      "name": "decoder.block.0.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 167342080
+    },
+    {
+      "name": "decoder.block.0.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 167346176
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 167350272
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 167354368
+    },
+    {
+      "name": "decoder.block.0.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 167358464
+    },
+    {
+      "name": "decoder.block.0.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 171552768
+    },
+    {
+      "name": "decoder.block.0.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 171556864
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 171560960
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 171565056
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 171569152
+    },
+    {
+      "name": "decoder.block.0.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 200929280
+    },
+    {
+      "name": "decoder.block.0.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 200933376
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 200937472
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 200941568
+    },
+    {
+      "name": "decoder.block.0.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 200945664
+    },
+    {
+      "name": "decoder.block.1.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 205139968
+    },
+    {
+      "name": "decoder.block.1.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 205144064
+    },
+    {
+      "name": "decoder.block.1.conv_t1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 205148160
+    },
+    {
+      "name": "decoder.block.1.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 205150208
+    },
+    {
+      "name": "decoder.block.1.conv_t1.weight_v",
+      "shape_ggml_order": [
+        10,
+        512,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 205154304
+    },
+    {
+      "name": "decoder.block.1.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 226125824
+    },
+    {
+      "name": "decoder.block.1.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 226127872
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 226129920
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 226131968
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 226134016
+    },
+    {
+      "name": "decoder.block.1.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 233474048
+    },
+    {
+      "name": "decoder.block.1.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 233476096
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 233478144
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 233480192
+    },
+    {
+      "name": "decoder.block.1.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 233482240
+    },
+    {
+      "name": "decoder.block.1.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 234530816
+    },
+    {
+      "name": "decoder.block.1.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 234532864
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 234534912
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 234536960
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 234539008
+    },
+    {
+      "name": "decoder.block.1.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 241879040
+    },
+    {
+      "name": "decoder.block.1.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 241881088
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 241883136
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 241885184
+    },
+    {
+      "name": "decoder.block.1.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 241887232
+    },
+    {
+      "name": "decoder.block.1.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 242935808
+    },
+    {
+      "name": "decoder.block.1.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 242937856
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 242939904
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 242941952
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 242944000
+    },
+    {
+      "name": "decoder.block.1.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 250284032
+    },
+    {
+      "name": "decoder.block.1.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 250286080
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 250288128
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 250290176
+    },
+    {
+      "name": "decoder.block.1.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 250292224
+    },
+    {
+      "name": "decoder.block.2.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 251340800
+    },
+    {
+      "name": "decoder.block.2.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 251342848
+    },
+    {
+      "name": "decoder.block.2.conv_t1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 251344896
+    },
+    {
+      "name": "decoder.block.2.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 251345920
+    },
+    {
+      "name": "decoder.block.2.conv_t1.weight_v",
+      "shape_ggml_order": [
+        8,
+        256,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 251347968
+    },
+    {
+      "name": "decoder.block.2.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 255542272
+    },
+    {
+      "name": "decoder.block.2.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 255543296
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 255544320
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 255545344
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 255546368
+    },
+    {
+      "name": "decoder.block.2.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257381376
+    },
+    {
+      "name": "decoder.block.2.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257382400
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257383424
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257384448
+    },
+    {
+      "name": "decoder.block.2.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257385472
+    },
+    {
+      "name": "decoder.block.2.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257647616
+    },
+    {
+      "name": "decoder.block.2.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257648640
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257649664
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257650688
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 257651712
+    },
+    {
+      "name": "decoder.block.2.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259486720
+    },
+    {
+      "name": "decoder.block.2.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259487744
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259488768
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259489792
+    },
+    {
+      "name": "decoder.block.2.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259490816
+    },
+    {
+      "name": "decoder.block.2.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259752960
+    },
+    {
+      "name": "decoder.block.2.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259753984
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259755008
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259756032
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 259757056
+    },
+    {
+      "name": "decoder.block.2.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261592064
+    },
+    {
+      "name": "decoder.block.2.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261593088
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261594112
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261595136
+    },
+    {
+      "name": "decoder.block.2.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261596160
+    },
+    {
+      "name": "decoder.block.3.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261858304
+    },
+    {
+      "name": "decoder.block.3.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261859328
+    },
+    {
+      "name": "decoder.block.3.conv_t1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 261860352
+    },
+    {
+      "name": "decoder.block.3.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261860864
+    },
+    {
+      "name": "decoder.block.3.conv_t1.weight_v",
+      "shape_ggml_order": [
+        8,
+        128,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 261861888
+    },
+    {
+      "name": "decoder.block.3.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 262910464
+    },
+    {
+      "name": "decoder.block.3.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 262910976
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 262911488
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 262912000
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 262912512
+    },
+    {
+      "name": "decoder.block.3.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263371264
+    },
+    {
+      "name": "decoder.block.3.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263371776
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263372288
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263372800
+    },
+    {
+      "name": "decoder.block.3.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263373312
+    },
+    {
+      "name": "decoder.block.3.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263438848
+    },
+    {
+      "name": "decoder.block.3.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263439360
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263439872
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263440384
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263440896
+    },
+    {
+      "name": "decoder.block.3.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263899648
+    },
+    {
+      "name": "decoder.block.3.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263900160
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263900672
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263901184
+    },
+    {
+      "name": "decoder.block.3.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263901696
+    },
+    {
+      "name": "decoder.block.3.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263967232
+    },
+    {
+      "name": "decoder.block.3.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263967744
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263968256
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263968768
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 263969280
+    },
+    {
+      "name": "decoder.block.3.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264428032
+    },
+    {
+      "name": "decoder.block.3.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264428544
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264429056
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264429568
+    },
+    {
+      "name": "decoder.block.3.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264430080
+    },
+    {
+      "name": "decoder.block.4.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264495616
+    },
+    {
+      "name": "decoder.block.4.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264496128
+    },
+    {
+      "name": "decoder.block.4.conv_t1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264496640
+    },
+    {
+      "name": "decoder.block.4.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264496896
+    },
+    {
+      "name": "decoder.block.4.conv_t1.weight_v",
+      "shape_ggml_order": [
+        4,
+        64,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 264497408
+    },
+    {
+      "name": "decoder.block.4.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264628480
+    },
+    {
+      "name": "decoder.block.4.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264628736
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264628992
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264629248
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264629504
+    },
+    {
+      "name": "decoder.block.4.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264744192
+    },
+    {
+      "name": "decoder.block.4.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264744448
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264744704
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264744960
+    },
+    {
+      "name": "decoder.block.4.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264745216
+    },
+    {
+      "name": "decoder.block.4.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264761600
+    },
+    {
+      "name": "decoder.block.4.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264761856
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264762112
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264762368
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264762624
+    },
+    {
+      "name": "decoder.block.4.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264877312
+    },
+    {
+      "name": "decoder.block.4.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264877568
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264877824
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264878080
+    },
+    {
+      "name": "decoder.block.4.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264878336
+    },
+    {
+      "name": "decoder.block.4.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264894720
+    },
+    {
+      "name": "decoder.block.4.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264894976
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264895232
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264895488
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 264895744
+    },
+    {
+      "name": "decoder.block.4.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265010432
+    },
+    {
+      "name": "decoder.block.4.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265010688
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265010944
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265011200
+    },
+    {
+      "name": "decoder.block.4.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265011456
+    },
+    {
+      "name": "decoder.block.5.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265027840
+    },
+    {
+      "name": "decoder.block.5.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265028096
+    },
+    {
+      "name": "decoder.block.5.conv_t1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265028352
+    },
+    {
+      "name": "decoder.block.5.conv_t1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265028608
+    },
+    {
+      "name": "decoder.block.5.conv_t1.weight_v",
+      "shape_ggml_order": [
+        4,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265028864
+    },
+    {
+      "name": "decoder.block.5.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265094400
+    },
+    {
+      "name": "decoder.block.5.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265094656
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265094912
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265095168
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265095424
+    },
+    {
+      "name": "decoder.block.5.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265210112
+    },
+    {
+      "name": "decoder.block.5.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265210368
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265210624
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265210880
+    },
+    {
+      "name": "decoder.block.5.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265211136
+    },
+    {
+      "name": "decoder.block.5.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265227520
+    },
+    {
+      "name": "decoder.block.5.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265227776
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265228032
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265228288
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265228544
+    },
+    {
+      "name": "decoder.block.5.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265343232
+    },
+    {
+      "name": "decoder.block.5.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265343488
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265343744
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265344000
+    },
+    {
+      "name": "decoder.block.5.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265344256
+    },
+    {
+      "name": "decoder.block.5.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265360640
+    },
+    {
+      "name": "decoder.block.5.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265360896
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265361152
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265361408
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265361664
+    },
+    {
+      "name": "decoder.block.5.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265476352
+    },
+    {
+      "name": "decoder.block.5.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265476608
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265476864
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265477120
+    },
+    {
+      "name": "decoder.block.5.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265477376
+    },
+    {
+      "name": "decoder.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265493760
+    },
+    {
+      "name": "decoder.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265494016
+    },
+    {
+      "name": "decoder.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        2
+      ],
+      "ggml_type": 0,
+      "offset": 265494272
+    },
+    {
+      "name": "decoder.conv2.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        2
+      ],
+      "ggml_type": 0,
+      "offset": 265494304
+    },
+    {
+      "name": "encoder.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265497888
+    },
+    {
+      "name": "encoder.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265498144
+    },
+    {
+      "name": "encoder.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        2,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265498400
+    },
+    {
+      "name": "encoder.block.0.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265501984
+    },
+    {
+      "name": "encoder.block.0.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265502240
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265502496
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265502752
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265503008
+    },
+    {
+      "name": "encoder.block.0.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265617696
+    },
+    {
+      "name": "encoder.block.0.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265617952
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265618208
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265618464
+    },
+    {
+      "name": "encoder.block.0.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265618720
+    },
+    {
+      "name": "encoder.block.0.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265635104
+    },
+    {
+      "name": "encoder.block.0.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265635360
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265635616
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265635872
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265636128
+    },
+    {
+      "name": "encoder.block.0.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265750816
+    },
+    {
+      "name": "encoder.block.0.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265751072
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265751328
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265751584
+    },
+    {
+      "name": "encoder.block.0.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265751840
+    },
+    {
+      "name": "encoder.block.0.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265768224
+    },
+    {
+      "name": "encoder.block.0.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265768480
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265768736
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265768992
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265769248
+    },
+    {
+      "name": "encoder.block.0.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265883936
+    },
+    {
+      "name": "encoder.block.0.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265884192
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265884448
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265884704
+    },
+    {
+      "name": "encoder.block.0.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265884960
+    },
+    {
+      "name": "encoder.block.0.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265901344
+    },
+    {
+      "name": "encoder.block.0.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265901600
+    },
+    {
+      "name": "encoder.block.0.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265901856
+    },
+    {
+      "name": "encoder.block.0.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265902112
+    },
+    {
+      "name": "encoder.block.0.conv1.weight_v",
+      "shape_ggml_order": [
+        4,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265902368
+    },
+    {
+      "name": "encoder.block.1.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265967904
+    },
+    {
+      "name": "encoder.block.1.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265968160
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265968416
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265968672
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 265968928
+    },
+    {
+      "name": "encoder.block.1.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266083616
+    },
+    {
+      "name": "encoder.block.1.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266083872
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266084128
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266084384
+    },
+    {
+      "name": "encoder.block.1.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266084640
+    },
+    {
+      "name": "encoder.block.1.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266101024
+    },
+    {
+      "name": "encoder.block.1.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266101280
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266101536
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266101792
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266102048
+    },
+    {
+      "name": "encoder.block.1.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266216736
+    },
+    {
+      "name": "encoder.block.1.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266216992
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266217248
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266217504
+    },
+    {
+      "name": "encoder.block.1.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266217760
+    },
+    {
+      "name": "encoder.block.1.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266234144
+    },
+    {
+      "name": "encoder.block.1.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266234400
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266234656
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266234912
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266235168
+    },
+    {
+      "name": "encoder.block.1.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266349856
+    },
+    {
+      "name": "encoder.block.1.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266350112
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266350368
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266350624
+    },
+    {
+      "name": "encoder.block.1.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        64,
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266350880
+    },
+    {
+      "name": "encoder.block.1.snake1.alpha",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266367264
+    },
+    {
+      "name": "encoder.block.1.snake1.beta",
+      "shape_ggml_order": [
+        64
+      ],
+      "ggml_type": 0,
+      "offset": 266367520
+    },
+    {
+      "name": "encoder.block.1.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266367776
+    },
+    {
+      "name": "encoder.block.1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266368288
+    },
+    {
+      "name": "encoder.block.1.conv1.weight_v",
+      "shape_ggml_order": [
+        4,
+        64,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266368800
+    },
+    {
+      "name": "encoder.block.2.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266499872
+    },
+    {
+      "name": "encoder.block.2.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266500384
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266500896
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266501408
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266501920
+    },
+    {
+      "name": "encoder.block.2.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266960672
+    },
+    {
+      "name": "encoder.block.2.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266961184
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266961696
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266962208
+    },
+    {
+      "name": "encoder.block.2.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 266962720
+    },
+    {
+      "name": "encoder.block.2.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267028256
+    },
+    {
+      "name": "encoder.block.2.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267028768
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267029280
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267029792
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267030304
+    },
+    {
+      "name": "encoder.block.2.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267489056
+    },
+    {
+      "name": "encoder.block.2.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267489568
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267490080
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267490592
+    },
+    {
+      "name": "encoder.block.2.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267491104
+    },
+    {
+      "name": "encoder.block.2.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267556640
+    },
+    {
+      "name": "encoder.block.2.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267557152
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267557664
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267558176
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 267558688
+    },
+    {
+      "name": "encoder.block.2.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268017440
+    },
+    {
+      "name": "encoder.block.2.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268017952
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268018464
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268018976
+    },
+    {
+      "name": "encoder.block.2.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        128,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268019488
+    },
+    {
+      "name": "encoder.block.2.snake1.alpha",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268085024
+    },
+    {
+      "name": "encoder.block.2.snake1.beta",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 268085536
+    },
+    {
+      "name": "encoder.block.2.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 268086048
+    },
+    {
+      "name": "encoder.block.2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 268087072
+    },
+    {
+      "name": "encoder.block.2.conv1.weight_v",
+      "shape_ggml_order": [
+        8,
+        128,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 268088096
+    },
+    {
+      "name": "encoder.block.3.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 269136672
+    },
+    {
+      "name": "encoder.block.3.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 269137696
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 269138720
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 269139744
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 269140768
+    },
+    {
+      "name": "encoder.block.3.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 270975776
+    },
+    {
+      "name": "encoder.block.3.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 270976800
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 270977824
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 270978848
+    },
+    {
+      "name": "encoder.block.3.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 270979872
+    },
+    {
+      "name": "encoder.block.3.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 271242016
+    },
+    {
+      "name": "encoder.block.3.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 271243040
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 271244064
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 271245088
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 271246112
+    },
+    {
+      "name": "encoder.block.3.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273081120
+    },
+    {
+      "name": "encoder.block.3.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273082144
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273083168
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273084192
+    },
+    {
+      "name": "encoder.block.3.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273085216
+    },
+    {
+      "name": "encoder.block.3.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273347360
+    },
+    {
+      "name": "encoder.block.3.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273348384
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273349408
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273350432
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 273351456
+    },
+    {
+      "name": "encoder.block.3.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275186464
+    },
+    {
+      "name": "encoder.block.3.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275187488
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275188512
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275189536
+    },
+    {
+      "name": "encoder.block.3.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        256,
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275190560
+    },
+    {
+      "name": "encoder.block.3.snake1.alpha",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275452704
+    },
+    {
+      "name": "encoder.block.3.snake1.beta",
+      "shape_ggml_order": [
+        256
+      ],
+      "ggml_type": 0,
+      "offset": 275453728
+    },
+    {
+      "name": "encoder.block.3.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 275454752
+    },
+    {
+      "name": "encoder.block.3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 275456800
+    },
+    {
+      "name": "encoder.block.3.conv1.weight_v",
+      "shape_ggml_order": [
+        8,
+        256,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 275458848
+    },
+    {
+      "name": "encoder.block.4.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 279653152
+    },
+    {
+      "name": "encoder.block.4.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 279655200
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 279657248
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 279659296
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 279661344
+    },
+    {
+      "name": "encoder.block.4.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 287001376
+    },
+    {
+      "name": "encoder.block.4.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 287003424
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 287005472
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 287007520
+    },
+    {
+      "name": "encoder.block.4.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 287009568
+    },
+    {
+      "name": "encoder.block.4.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 288058144
+    },
+    {
+      "name": "encoder.block.4.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 288060192
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 288062240
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 288064288
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 288066336
+    },
+    {
+      "name": "encoder.block.4.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 295406368
+    },
+    {
+      "name": "encoder.block.4.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 295408416
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 295410464
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 295412512
+    },
+    {
+      "name": "encoder.block.4.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 295414560
+    },
+    {
+      "name": "encoder.block.4.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 296463136
+    },
+    {
+      "name": "encoder.block.4.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 296465184
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 296467232
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 296469280
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 296471328
+    },
+    {
+      "name": "encoder.block.4.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 303811360
+    },
+    {
+      "name": "encoder.block.4.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 303813408
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 303815456
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 303817504
+    },
+    {
+      "name": "encoder.block.4.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        512,
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 303819552
+    },
+    {
+      "name": "encoder.block.4.snake1.alpha",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 304868128
+    },
+    {
+      "name": "encoder.block.4.snake1.beta",
+      "shape_ggml_order": [
+        512
+      ],
+      "ggml_type": 0,
+      "offset": 304870176
+    },
+    {
+      "name": "encoder.block.4.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 304872224
+    },
+    {
+      "name": "encoder.block.4.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 304876320
+    },
+    {
+      "name": "encoder.block.4.conv1.weight_v",
+      "shape_ggml_order": [
+        10,
+        512,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 304880416
+    },
+    {
+      "name": "encoder.block.5.res_unit1.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 325851936
+    },
+    {
+      "name": "encoder.block.5.res_unit1.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 325856032
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 325860128
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 325864224
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 325868320
+    },
+    {
+      "name": "encoder.block.5.res_unit1.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 355228448
+    },
+    {
+      "name": "encoder.block.5.res_unit1.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 355232544
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 355236640
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 355240736
+    },
+    {
+      "name": "encoder.block.5.res_unit1.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 355244832
+    },
+    {
+      "name": "encoder.block.5.res_unit2.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 359439136
+    },
+    {
+      "name": "encoder.block.5.res_unit2.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 359443232
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 359447328
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 359451424
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 359455520
+    },
+    {
+      "name": "encoder.block.5.res_unit2.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 388815648
+    },
+    {
+      "name": "encoder.block.5.res_unit2.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 388819744
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 388823840
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 388827936
+    },
+    {
+      "name": "encoder.block.5.res_unit2.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 388832032
+    },
+    {
+      "name": "encoder.block.5.res_unit3.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 393026336
+    },
+    {
+      "name": "encoder.block.5.res_unit3.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 393030432
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv1.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 393034528
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 393038624
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv1.weight_v",
+      "shape_ggml_order": [
+        7,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 393042720
+    },
+    {
+      "name": "encoder.block.5.res_unit3.snake2.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 422402848
+    },
+    {
+      "name": "encoder.block.5.res_unit3.snake2.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 422406944
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv2.bias",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 422411040
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 422415136
+    },
+    {
+      "name": "encoder.block.5.res_unit3.conv2.weight_v",
+      "shape_ggml_order": [
+        1,
+        1024,
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 422419232
+    },
+    {
+      "name": "encoder.block.5.snake1.alpha",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 426613536
+    },
+    {
+      "name": "encoder.block.5.snake1.beta",
+      "shape_ggml_order": [
+        1024
+      ],
+      "ggml_type": 0,
+      "offset": 426617632
+    },
+    {
+      "name": "encoder.block.5.conv1.bias",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 426621728
+    },
+    {
+      "name": "encoder.block.5.conv1.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 426629920
+    },
+    {
+      "name": "encoder.block.5.conv1.weight_v",
+      "shape_ggml_order": [
+        12,
+        1024,
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 426638112
+    },
+    {
+      "name": "encoder.snake1.alpha",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 527301408
+    },
+    {
+      "name": "encoder.snake1.beta",
+      "shape_ggml_order": [
+        2048
+      ],
+      "ggml_type": 0,
+      "offset": 527309600
+    },
+    {
+      "name": "encoder.conv2.bias",
+      "shape_ggml_order": [
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 527317792
+    },
+    {
+      "name": "encoder.conv2.weight_g",
+      "shape_ggml_order": [
+        1,
+        1,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 527318304
+    },
+    {
+      "name": "encoder.conv2.weight_v",
+      "shape_ggml_order": [
+        3,
+        2048,
+        128
+      ],
+      "ggml_type": 0,
+      "offset": 527318816
+    }
+  ]
+}

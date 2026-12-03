@@ -10,7 +10,7 @@ rows = [json.loads(line) for line in (report / "WP01_NATIVE_HIP_BASELINE_RECEIPT
 
 with (report / "WP01_BASELINE_PERFORMANCE.csv").open("w", encoding="utf-8", newline="") as stream:
     writer = csv.writer(stream, lineterminator="\n")
-    writer.writerow(("experiment", "slot", "attempt", "thermal", "generation_seconds", "audio_seconds", "rtf",
+    writer.writerow(("experiment", "comparison", "slot", "attempt", "thermal", "generation_seconds", "audio_seconds", "rtf",
                      "realtime_multiplier", "abc_tokens", "semantic_tokens", "ode_per_chunk", "natural_eos_both", "violations"))
     for row in rows:
         audit = row.get("audit", {})
@@ -19,7 +19,8 @@ with (report / "WP01_BASELINE_PERFORMANCE.csv").open("w", encoding="utf-8", newl
             "ABC_EOS_MISSING", "SEMANTIC_EOS_MISSING", "ABC_TRUNCATED", "SEMANTIC_TRUNCATED",
             "ABC_MISSING", "SEMANTIC_MISSING"
         )) if audit else None
-        writer.writerow([row[key] for key in ("experiment_id", "roster_slot_id", "attempt_id", "thermals")]
+        writer.writerow([row["experiment_id"], row.get("comparison")]
+                        + [row[key] for key in ("roster_slot_id", "attempt_id", "thermals")]
                         + [row.get("client_generation_seconds"), audit.get("audio_seconds"), rtf,
                            1 / rtf if rtf else None, audit.get("abc_tokens"), audit.get("semantic_tokens"),
                            ";".join(map(str, audit.get("actual_steps_per_chunk", ()))), has_eos,
@@ -29,7 +30,7 @@ with (report / "WP02_STAGE_PROFILE.csv").open("w", encoding="utf-8", newline="")
     writer = csv.writer(stream, lineterminator="\n")
     writer.writerow(("slot", "attempt", "thermal", "stage", "seconds", "boundary"))
     for row in rows:
-        if row["experiment_id"] != "WP01-cold-cli" or row["thermals"] != "fresh_process":
+        if row.get("comparison") or row["experiment_id"] != "WP01-cold-cli" or row["thermals"] != "fresh_process":
             continue
         p = row.get("stage_wall", {})
         samples = []
@@ -50,7 +51,7 @@ with (report / "WP02_STAGE_PROFILE.csv").open("w", encoding="utf-8", newline="")
 
 for arm in ("A0", "A1"):
     for regime in ("fresh_process", "server_first_request", "server_warm_process"):
-        group = [r for r in rows if r["experiment_id"].startswith("WP01") and r["roster_slot_id"].startswith(arm)
+        group = [r for r in rows if not r.get("comparison") and r["experiment_id"].startswith("WP01") and r["roster_slot_id"].startswith(arm)
                  and r["thermals"] == regime]
         completed = sorted(r["client_generation_seconds"] for r in group if r["status"] == "OUTPUT_OBSERVED")
         if completed:

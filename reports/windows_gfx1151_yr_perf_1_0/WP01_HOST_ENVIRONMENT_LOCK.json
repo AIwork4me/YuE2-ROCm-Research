@@ -1,0 +1,34 @@
+{
+  "observed_2026_12_03_asia_shanghai": true,
+  "os": {"product": "Windows 11 Home 64-bit", "display_version": "26H2", "build": "26300.9974"},
+  "cpu_reported": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "gpu": {
+    "name": "AMD Radeon(TM) 8060S Graphics",
+    "arch": "gfx1151",
+    "pcie_vendor_device_subsystem_revision": "1002:1586:17141043:c1",
+    "hip_pci": "0000:c4:00",
+    "driver": "32.0.22032.6002",
+    "hip_multiprocessor_count": 20,
+    "amd_spec_graphics_cores": 40,
+    "wave_size_reported": 32,
+    "integrated": true,
+    "dxgi_performance_counter_luid_observed": "0x00000000:0x0001109d",
+    "dxgi_adapter_luid_binding": "IDXGIAdapter1::GetDesc1 matched vendor 1002, device 1586, subsystem 17141043 and revision c1",
+    "dxgi_local_budget_bytes_at_probe": 109512147763,
+    "dxgi_nonlocal_budget_bytes_at_probe": 0,
+    "reported_hip_total_bytes": 83954728960,
+    "reported_hip_free_bytes_probe": 83786764288,
+    "display_dedicated_mb": 4096,
+    "display_shared_mb": 101292
+  },
+  "memory": {"installed_mb_reported_by_dxdiag": 131072, "global_physical_bytes": 132766306304, "global_available_bytes_at_sample": 92545269760, "global_load_percent_at_sample": 30, "bios_uma_carveout": "NOT_ESTABLISHED"},
+  "power_plan": "Performance",
+  "sampled_activity": "Windows GPU Engine counters recorded display and copy activity during intake. No exclusivity claim for that snapshot.",
+  "compiler": {"reported_hipcc": "7.14.60850-2b22ab01", "clang": "23.0.0git 46fcb339fb61119b337f973c7ca9e710a319fdd0 + 1efe4605317a40d2170d33617075bd5675d0d558", "msvc_tools": "14.44.35207", "windows_sdk": "10.0.26100.0", "cmake": "4.4.4", "ninja": "1.12.1"},
+  "loaded_runtime_native_aot": {"scope": "32-value standalone AOT and GGML fixed-latent VAE startup", "path": "C:/Windows/System32/amdhip64_7.dll", "runtime_reported_integer": 70051384, "file_version": "10.0.3661.0", "sha256": "80adba60ca14464e8e4e336ba60a315a175ef516b9e08b41f0dabbc483991165"},
+  "torch": {"version": "2.12.0+rocm7.14.0", "reported_hip": "7.14.60850", "hip_visible": true, "default_loaded_dll": "<conda>/Lib/site-packages/_rocm_sdk_core/bin/amdhip64_7.dll", "default_dll_sha256": "b4b4799f5deafb81ff735e077b0efe95fb98abe728a2a98efa713b1c6f8bd1a2", "first_kernel": "hipErrorInvalidImage", "system_dll_preload_control": "0xc0000005 in hipLaunchKernel after allocation", "miopen_build_version": "3.5.2", "miopen_dll_present": true, "miopen_actual_vae_execution": "NOT_ESTABLISHED"},
+  "amd_references": [
+    "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html",
+    "https://rocm.docs.amd.com/en/docs-7.14.0/install/rocm.html?i=tar"
+  ]
+}
