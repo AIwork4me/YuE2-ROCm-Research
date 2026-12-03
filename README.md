@@ -1,5 +1,11 @@
-# YuE2 on AMD ROCm
-## Verified SGLang & SGLang-Omni Reproduction
+# YuE2-ROCm-Research
+## Scientific evaluation, runtime optimization and reproducible engineering for YuE2 on AMD ROCm
+
+**Research repository — not a stable end-user release.** This repository preserves experimental code, benchmark methodology, negative results and evidence. The former names were YuE2-SGLang-ROCm and YuE2-ROCm; use the current repository URL for new clones and links. Historical commit identities remain unchanged.
+
+**Current research closure (2026-12-03):** [RC7.2 evidence / PR #22](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/22), [RC7.3-A CPU reconciliation / PR #23](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/23), and [RC800–RC803 governance audit](docs/RESEARCH_CLOSURE_RC800_803.md). These draft research branches have not been merged into main. The RC7.3-A source head is `5d59f5b3d969eb57ea74da7d949dd088d6755836`; RC7.3-B physical/evidence closure remains pending remote verification. No stable product release, independent qualification or publication approval is claimed.
+
+The reproduction overview below is the historical 2026-10-17 snapshot, not the latest runtime or evaluator claim.
 
 Independent, evidence-first reproduction of YuE2 (`m-a-p/YuE2-3B`) song generation on
 AMD GPUs under Linux-native ROCm, using the SGLang and SGLang-Omni `yue2` branches from
@@ -67,9 +73,9 @@ patch commit, and no upstream merge — official upstream support remains pendin
 | gfx1151 full 384-candidate generation | **VERIFIED** — strict audit `FULL` (384/384, 13 truncated-but-valid included) | [`evidence/final_generation_audit.json`](evidence/final_generation_audit.json) |
 | gfx1151 official WSB scoring (PER, SongBench, MuLan, AllMusicCaps) | **VERIFIED** — complete, frozen evaluator, PER-based best-of-2 selection | [`evidence/official_scores.json`](evidence/official_scores.json), [`evidence/official_scores_additional.json`](evidence/official_scores_additional.json) |
 | gfx1100 (SGLang) full 384-candidate run + scoring | **VERIFIED** — strict audit `FULL`, official scoring | [`evidence/gfx1100/scoring_snapshot.json`](evidence/gfx1100/scoring_snapshot.json), [`reports/upstream/YUE2_FINAL_MERGE_AND_WSB_HANDOFF.md`](reports/upstream/YUE2_FINAL_MERGE_AND_WSB_HANDOFF.md) |
-| gfx1100 (SGLang-Omni) full 384-candidate run + scoring | **VERIFIED** — strict audit `FULL`, official scoring, author-acceptance report | [`validation/gfx1100-rocm7141` @ `137ce40d`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md) |
-| gfx1100 serving performance (BS=1, C=1/2/4/8) | **VERIFIED** — with published RTF-labeling erratum | [`OMNI_BS1_CONCURRENCY_GFX1100.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_BS1_CONCURRENCY_GFX1100.md) |
-| Evidence integrity (pilot/full artifact mix-up closure) | **VERIFIED** — 2026-10-16 reorganization, all sha256 anchors matched | [`EVIDENCE_INTEGRITY_CLOSURE.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/EVIDENCE_INTEGRITY_CLOSURE.md) |
+| gfx1100 (SGLang-Omni) full 384-candidate run + scoring | **VERIFIED** — strict audit `FULL`, official scoring, author-acceptance report | [`validation/gfx1100-rocm7141` @ `137ce40d`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md) |
+| gfx1100 serving performance (BS=1, C=1/2/4/8) | **VERIFIED** — with published RTF-labeling erratum | [`OMNI_BS1_CONCURRENCY_GFX1100.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_BS1_CONCURRENCY_GFX1100.md) |
+| Evidence integrity (pilot/full artifact mix-up closure) | **VERIFIED** — 2026-10-16 reorganization, all sha256 anchors matched | [`EVIDENCE_INTEGRITY_CLOSURE.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/EVIDENCE_INTEGRITY_CLOSURE.md) |
 | Q3O metric | **NOT TESTED** — flash-attn 2.8.3 is CUDA-only; 80 GB judge requirement | [`reports/PHASE7_METRICS.md`](reports/PHASE7_METRICS.md) §3 |
 | NVIDIA H800 regression on final combined patch | **NOT TESTED by us** — hardware not available; handoff instructions prepared | [`H800_HANDOFF_CORRECTED.md`](reports/merge_closure/H800_HANDOFF_CORRECTED.md) |
 | Official upstream merge (SGLang / SGLang-Omni) | **PENDING UPSTREAM** — all PRs open | [§10](#10-upstream-merge-status) |
@@ -84,7 +90,7 @@ predate completion and are superseded by the machine-readable final artifacts ab
 |---|---|---|---|---|---|
 | AMD Radeon 8060S 32 GB (Strix Halo iGPU, Ryzen AI MAX+ PRO 395) | gfx1151 | SGLang (PR #42106 + ROCm patches 0001–0005) | **VERIFIED** (384/384, audit `FULL`) | SongBench 6.683 · PER 17.22% · MuLan 0.505 · AMC 0.412 | `main`: [`official_scores.json`](evidence/official_scores.json), [`environment.json`](evidence/environment.json) |
 | AMD Radeon PRO W7900 48 GB | gfx1100 | SGLang (PR #42106 @ `ced0ef7d`) | **VERIFIED** (384/384, audit `FULL`) | SongBench 6.736 · PER 17.01% · MuLan 0.510 · AMC 0.405 | `main`: [`evidence/gfx1100/scoring_snapshot.json`](evidence/gfx1100/scoring_snapshot.json) |
-| AMD Radeon PRO W7900/W7900D 48 GB | gfx1100 | SGLang-Omni (`bench/omni-wsb` @ `c4841f0c`; ROCm PR #1 development revision) | **VERIFIED** (384/384, audit `FULL`) | SongBench 6.732 · PER 17.61% · MuLan 0.508 · AMC 0.406 | [`validation/gfx1100-rocm7141` @ `137ce40d`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/scores_summary.json) |
+| AMD Radeon PRO W7900/W7900D 48 GB | gfx1100 | SGLang-Omni (`bench/omni-wsb` @ `c4841f0c`; ROCm PR #1 development revision) | **VERIFIED** (384/384, audit `FULL`) | SongBench 6.732 · PER 17.61% · MuLan 0.508 · AMC 0.406 | [`validation/gfx1100-rocm7141` @ `137ce40d`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/scores_summary.json) |
 | NVIDIA H800 (upstream reference) | — | SGLang (author's run) | not run by us | author-published values only (different evaluator revisions) | [sgl-project/sglang#42106](https://github.com/sgl-project/sglang/pull/42106) |
 
 Notes: rows are independent campaigns — metrics are **not** merged or interpolated
@@ -139,8 +145,8 @@ the unselected-384 arm (selected-arm GA differs by 0.004).
 Sources: [`evidence/official_scores.json`](evidence/official_scores.json) +
 [`evidence/official_scores_additional.json`](evidence/official_scores_additional.json)
 (gfx1151); [`evidence/gfx1100/scoring_snapshot.json`](evidence/gfx1100/scoring_snapshot.json)
-(gfx1100 SGLang); [`scores_summary.json` @ `137ce40d`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/scores_summary.json)
-+ [`OMNI_WILDSOGNBENCH_GFX1100.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md) (gfx1100 Omni).
+(gfx1100 SGLang); [`scores_summary.json` @ `137ce40d`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/scores_summary.json)
++ [`OMNI_WILDSOGNBENCH_GFX1100.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md) (gfx1100 Omni).
 
 ### 4.2 Serving performance (W7900, SGLang-Omni, real `/v1/audio/speech`)
 
@@ -157,15 +163,15 @@ Sources: [`evidence/official_scores.json`](evidence/official_scores.json) +
 - A metric-labeling **erratum** was published (2026-10-16): historical "RTF mean"
   columns were actually the real-time speed multiplier (audio_s/wall_s). Values are
   unchanged; labels corrected in
-  [`SERVING_PERFORMANCE_CORRECTION.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/SERVING_PERFORMANCE_CORRECTION.md)
+  [`SERVING_PERFORMANCE_CORRECTION.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/SERVING_PERFORMANCE_CORRECTION.md)
   and recomputed in
-  [`CORRECTED_METRICS.json`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/serving/CORRECTED_METRICS.json).
+  [`CORRECTED_METRICS.json`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/serving/CORRECTED_METRICS.json).
   Audio workload duration matters: these numbers are full-song WSB requests (~223 s
   audio), not short demos. No W7900-vs-H800 speedup ratio is claimed (the published
   H800 "7 s full-song" figure cannot be the same workload without clarification —
   open questions are listed in the serving report).
 
-Source: [`OMNI_BS1_CONCURRENCY_GFX1100.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_BS1_CONCURRENCY_GFX1100.md).
+Source: [`OMNI_BS1_CONCURRENCY_GFX1100.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_BS1_CONCURRENCY_GFX1100.md).
 
 ## 5. Existing upstream contributions
 
@@ -232,13 +238,13 @@ Everything is linked with provenance in [`docs/EVIDENCE_INDEX.md`](docs/EVIDENCE
 Quick pointers:
 
 - **W7900 (gfx1100) SGLang-Omni full WildSongBench report** —
-  [`OMNI_WILDSOGNBENCH_GFX1100.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md)
+  [`OMNI_WILDSOGNBENCH_GFX1100.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/author_acceptance/OMNI_WILDSOGNBENCH_GFX1100.md)
   (branch `validation/gfx1100-rocm7141`, pinned `137ce40d`)
 - **W7900 corrected serving benchmark** —
-  [`SERVING_PERFORMANCE_CORRECTION.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/SERVING_PERFORMANCE_CORRECTION.md)
-  and [`CORRECTED_METRICS.json`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/serving/CORRECTED_METRICS.json)
+  [`SERVING_PERFORMANCE_CORRECTION.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/SERVING_PERFORMANCE_CORRECTION.md)
+  and [`CORRECTED_METRICS.json`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/evidence/omni_wsb/serving/CORRECTED_METRICS.json)
 - **W7900 evidence integrity audit** —
-  [`EVIDENCE_INTEGRITY_CLOSURE.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/EVIDENCE_INTEGRITY_CLOSURE.md)
+  [`EVIDENCE_INTEGRITY_CLOSURE.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/EVIDENCE_INTEGRITY_CLOSURE.md)
 - **gfx1151 final generation audit + official scores** —
   [`evidence/final_generation_audit.json`](evidence/final_generation_audit.json),
   [`evidence/official_scores.json`](evidence/official_scores.json),
@@ -247,7 +253,7 @@ Quick pointers:
 - **ROCm compatibility matrices** — [`docs/COMPATIBILITY_MATRIX.md`](docs/COMPATIBILITY_MATRIX.md),
   [`evidence/compatibility_tests.json`](evidence/compatibility_tests.json)
 - **Final author merge handoff** —
-  [`10_FINAL_MERGE_HANDOFF.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/40bd59f94079345917b526a3e2ee49c8a9f1f867/reports/final_merge_closure/10_FINAL_MERGE_HANDOFF.md)
+  [`10_FINAL_MERGE_HANDOFF.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/40bd59f94079345917b526a3e2ee49c8a9f1f867/reports/final_merge_closure/10_FINAL_MERGE_HANDOFF.md)
   (branch `handoff/yue2-upstream-merge-readiness`, pinned `40bd59f9`)
 - **Model & dataset references** — [m-a-p/YuE2-3B](https://huggingface.co/m-a-p/YuE2-3B),
   [m-a-p/YuE2-Vae-legacy](https://huggingface.co/m-a-p/YuE2-Vae-legacy),
@@ -255,7 +261,7 @@ Quick pointers:
   [YuE2 WSB benchmark evaluator](https://huggingface.co/datasets/m-a-p/WildSongBench)
   (frozen bundle hashes in [`evidence/protocol_lock.json`](evidence/protocol_lock.json))
 - **Independent review verdicts** — [`reviews/`](reviews) (per-phase),
-  [`FINAL_INDEPENDENT_REVIEWS.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/FINAL_INDEPENDENT_REVIEWS.md)
+  [`FINAL_INDEPENDENT_REVIEWS.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/FINAL_INDEPENDENT_REVIEWS.md)
 
 ## 8. Known limitations
 
@@ -290,11 +296,7 @@ More in [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
   custom category/entropy sweep; Actions logs sampled). **No credentials or true
   secrets were found.** Methodology, scope and limitations:
   [`docs/PUBLIC_SECURITY_REVIEW.md`](docs/PUBLIC_SECURITY_REVIEW.md).
-- **Provenance**: benchmark evidence files contain WildSongBench prompt text
-  (song lyrics) and ASR transcriptions of model-generated audio, reproduced for
-  scientific reproducibility. The WildSongBench dataset card currently declares
-  **no license**; third-party rights in that content are reserved by its authors
-  and no redistribution license is claimed beyond referencing it here.
+- **Provenance and rights**: PR #7 redacted known restricted benchmark text from the current tree. Historical objects can still carry such text; RC7.2 reported five historical findings, and full current all-ref rights/security clearance has not been established. Do not redistribute WildSongBench lyrics, transcriptions, raw audio or model weights on the basis of this repository's MIT license. See the [current governance audit](docs/RESEARCH_CLOSURE_RC800_803.md) and preserve historical security reports as dated snapshots.
 - Environment receipts intentionally record internal host details (paths, GPU
   device names) for reproducibility; no credentials appear in them (the one
   `gh auth status` capture is token-masked by the tool itself).
@@ -319,11 +321,8 @@ Verified live 2026-10-17 via the GitHub API:
 
 ## 11. Licensing and acknowledgments
 
-- Code and documentation in this repository: **MIT** ([`LICENSE`](LICENSE)).
-- Evidence artifacts reproduce third-party content where noted: WildSongBench
-  prompts/lyrics and the frozen evaluator bundle are owned by their authors
-  (m-a-p / YuE2 team); model weights follow their own Hugging Face licenses.
-  See §9 and [`docs/PUBLIC_SECURITY_REVIEW.md`](docs/PUBLIC_SECURITY_REVIEW.md).
+- Original repository code: **MIT** ([`LICENSE`](LICENSE)); third-party code, patches, models, datasets and evidence retain their applicable terms and attribution.
+- [YuE2 weights](https://huggingface.co/m-a-p/YuE2-3B) use CC BY-NC 4.0; the [upstream MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE) includes a limited individual-creator permission. Do not infer corporate commercial-use permission or rights in benchmark lyrics or generated audio from the code license. See the [current governance audit](docs/RESEARCH_CLOSURE_RC800_803.md).
 - Thanks to the YuE2 authors (`m-a-p`) for publishing the model, the WildSongBench
   benchmark and the frozen evaluator; to `yiakwy-xpu-ml-framework-team` for the
   `yue2` SGLang/Omni integration work these experiments build on and for hosting
@@ -331,4 +330,4 @@ Verified live 2026-10-17 via the GitHub API:
 - Independent verification of the work above was performed by separate reviewer
   agents; their verbatim verdicts are preserved under
   [`reviews/`](reviews) and
-  [`INDEPENDENT_REVIEWS_VERBATIM.md`](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/40bd59f94079345917b526a3e2ee49c8a9f1f867/reports/final_merge_closure/INDEPENDENT_REVIEWS_VERBATIM.md).
+  [`INDEPENDENT_REVIEWS_VERBATIM.md`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/40bd59f94079345917b526a3e2ee49c8a9f1f867/reports/final_merge_closure/INDEPENDENT_REVIEWS_VERBATIM.md).
