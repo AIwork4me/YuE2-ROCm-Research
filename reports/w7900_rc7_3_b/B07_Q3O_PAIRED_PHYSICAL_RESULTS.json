@@ -1,0 +1,753 @@
+{
+  "schema": "rc73/b07_q3o_paired_physical_results/1",
+  "generated_at_utc": "2026-12-03T05:05:00Z",
+  "arms": {
+    "Q0": "HISTORICAL legacy 30 s-truncated path (identity e1f61650...), frozen receipts",
+    "Q1": "HISTORICAL corrected full-audio path (identity fb0dc1c4...), frozen receipts",
+    "Q2": "FRESH-workspace corrected implementation (identity ed29a97e...), this session"
+  },
+  "identical_contract": "audio bytes (sha-bound), model weights (hash-verified), scoring prompts, dimension weights (frozen WSB), decode parameters (greedy), MoE placement (34 GPU layers + CPU-resident MoE), tie-break policy, context settings, evaluator aggregation — only the environment/venv differs between Q1 and Q2 (fresh installation)",
+  "roster_size": 12,
+  "cases": [
+    {
+      "id": "wsb_015_r0_s831016",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 224.8,
+      "frames_full": 22480,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 2922,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "c61dea1a2132246894e544b0df92732f00465445bb9d6eed180cd6a4a50964d8",
+      "Q2_input_ids_sha256": "c61dea1a2132246894e544b0df92732f00465445bb9d6eed180cd6a4a50964d8",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "126fe61225ac1468ac20d0990de20c8987c69286094980b998bce139b696d131",
+      "Q2_generated_token_ids_sha256": "126fe61225ac1468ac20d0990de20c8987c69286094980b998bce139b696d131",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 343,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45576606720,
+      "Q2_seconds": 123.1,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_030_r1_s831049",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 146.2,
+      "frames_full": 14620,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 1901,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "af31728ccba43b5351fee640f3317857bcf1083f58a7fb1d5544fc7add18251a",
+      "Q2_input_ids_sha256": "af31728ccba43b5351fee640f3317857bcf1083f58a7fb1d5544fc7add18251a",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "210eba539c813e97f3edccadba1c0427f19d35ce82ba1f244909fd5283bdc969",
+      "Q2_generated_token_ids_sha256": "210eba539c813e97f3edccadba1c0427f19d35ce82ba1f244909fd5283bdc969",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 231,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45574533120,
+      "Q2_seconds": 90.72,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_076_r1_s831095",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 175.88,
+      "frames_full": 17588,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 2286,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "57c2f40f81584c35d1967820aaef819b139563f9fea5dfbdee0ec9c3d8cf49a5",
+      "Q2_input_ids_sha256": "57c2f40f81584c35d1967820aaef819b139563f9fea5dfbdee0ec9c3d8cf49a5",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "e2d0f86b6aff3f682ba72e7d6c8f2b144a169158edd978a50e694462740a6f48",
+      "Q2_generated_token_ids_sha256": "e2d0f86b6aff3f682ba72e7d6c8f2b144a169158edd978a50e694462740a6f48",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 133,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45575307264,
+      "Q2_seconds": 72.5,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_112_r1_s831131",
+      "classes": [
+        "long_gt30s",
+        "score_increased",
+        "b06_reused"
+      ],
+      "audio_seconds": 354.96,
+      "frames_full": 35496,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 4614,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 3.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "7466d95711b33cf18bd62175db2cac67b3e599e27049c64cd91cd73ad6a5647e",
+      "Q2_input_ids_sha256": "7466d95711b33cf18bd62175db2cac67b3e599e27049c64cd91cd73ad6a5647e",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "9a06a47d073e6d4edb658de472e13d82398aed40e8369cd3d6c9de3ee9e3764d",
+      "Q2_generated_token_ids_sha256": "9a06a47d073e6d4edb658de472e13d82398aed40e8369cd3d6c9de3ee9e3764d",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 422,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45580036608,
+      "Q2_seconds": 151.88,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 0,
+        "vocal_gender": 0,
+        "genre": 4,
+        "mood": 5,
+        "inst": 4,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_115_r0_s831116",
+      "classes": [
+        "b06_reused",
+        "long_gt30s",
+        "short_control_68s"
+      ],
+      "audio_seconds": 68.04,
+      "frames_full": 6804,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 885,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "a7b25a4f15018f1a1e1b63fbe2929e240c847f79f80ffea579a48c68b7abe6ab",
+      "Q2_input_ids_sha256": "a7b25a4f15018f1a1e1b63fbe2929e240c847f79f80ffea579a48c68b7abe6ab",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "649dac1c0129d3326de1a222f823593680fdf8c267a68781977182df8faee39e",
+      "Q2_generated_token_ids_sha256": "649dac1c0129d3326de1a222f823593680fdf8c267a68781977182df8faee39e",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 307,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45572477440,
+      "Q2_seconds": 98.9,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_176_r0_s831177",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 333.16,
+      "frames_full": 33316,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 4331,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 4.264705882352941,
+      "Q1_hist_corrected_score": 4.117647058823529,
+      "Q2_fresh_corrected_score": 4.117647058823529,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "3ad3371ac338f9547cd6c54b472d04c9e2fc96add24aaf83e69e268864ac4c08",
+      "Q2_input_ids_sha256": "3ad3371ac338f9547cd6c54b472d04c9e2fc96add24aaf83e69e268864ac4c08",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "f240684f87b36f2698dc1bfc149736111c686c136e32f04c56f1bd251bf60d70",
+      "Q2_generated_token_ids_sha256": "f240684f87b36f2698dc1bfc149736111c686c136e32f04c56f1bd251bf60d70",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 343,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45579461120,
+      "Q2_seconds": 139.06,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": 0.0
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 4,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": 0.0
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 4,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": 0.0
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_179_r1_s831198",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 312.92,
+      "frames_full": 31292,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 4068,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "a0f54cbc8604486d881c8a02c768a6cf2cbf5e7fca2345c6e56ea30a69269c78",
+      "Q2_input_ids_sha256": "a0f54cbc8604486d881c8a02c768a6cf2cbf5e7fca2345c6e56ea30a69269c78",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "e13a83d86c4d74f3e53f52a68b0c450fbb1019fc0e4ab2f2ea09f9baea7b05b6",
+      "Q2_generated_token_ids_sha256": "e13a83d86c4d74f3e53f52a68b0c450fbb1019fc0e4ab2f2ea09f9baea7b05b6",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 328,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45578925568,
+      "Q2_seconds": 132.01,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_191_r0_s831192",
+      "classes": [
+        "score_unchanged",
+        "b06_reused"
+      ],
+      "audio_seconds": 246.88,
+      "frames_full": 24688,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 3209,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 3.6,
+      "Q1_hist_corrected_score": 3.6,
+      "Q2_fresh_corrected_score": 3.6,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "0b0dc74cd4751fb318f6f04d1f2802d1721db074f249c42653dfa7202f9f081d",
+      "Q2_input_ids_sha256": "0b0dc74cd4751fb318f6f04d1f2802d1721db074f249c42653dfa7202f9f081d",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "3d938fe95c8292dc6a4aed34698711a55bcab3545b9a997b2ee06d1067e54f27",
+      "Q2_generated_token_ids_sha256": "3d938fe95c8292dc6a4aed34698711a55bcab3545b9a997b2ee06d1067e54f27",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 294,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45577192448,
+      "Q2_seconds": 114.5,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 3,
+        "mood": 5,
+        "inst": 4,
+        "tempo": 1,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 3,
+        "mood": 5,
+        "inst": 4,
+        "tempo": 1,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 3,
+        "mood": 5,
+        "inst": 4,
+        "tempo": 1,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_071_r1_s831090",
+      "classes": [
+        "score_decreased"
+      ],
+      "audio_seconds": 232.12,
+      "frames_full": 23212,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 3018,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 5.0,
+      "Q1_hist_corrected_score": 3.0,
+      "Q2_fresh_corrected_score": 3.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "cecab362f40a1d1ea89487e019c5032d2868e4e9d9907a948fd2d760c587eb6c",
+      "Q2_input_ids_sha256": "cecab362f40a1d1ea89487e019c5032d2868e4e9d9907a948fd2d760c587eb6c",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "67c0830b30ec6a44e087f09073df4adbc28821290640548bf8fb04f2257a3c9c",
+      "Q2_generated_token_ids_sha256": "67c0830b30ec6a44e087f09073df4adbc28821290640548bf8fb04f2257a3c9c",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 250,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45576792064,
+      "Q2_seconds": 99.33,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 3,
+        "mood": 4,
+        "inst": 2,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 3,
+        "mood": 4,
+        "inst": 2,
+        "tempo": null,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_014_r0_s831015",
+      "classes": [
+        "score_decreased"
+      ],
+      "audio_seconds": 214.92,
+      "frames_full": 21492,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 2794,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 2.6,
+      "Q1_hist_corrected_score": 1.6,
+      "Q2_fresh_corrected_score": 1.6,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "f8b8fd2e1c33c445950310787a3fdc80fc75e4b8c0846b1b034def841703b743",
+      "Q2_input_ids_sha256": "f8b8fd2e1c33c445950310787a3fdc80fc75e4b8c0846b1b034def841703b743",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "7ff01cd3e654922a0fc9152edf5e79737cdc7a4b0799f0dd7f1ef15201f9d13c",
+      "Q2_generated_token_ids_sha256": "7ff01cd3e654922a0fc9152edf5e79737cdc7a4b0799f0dd7f1ef15201f9d13c",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 339,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45576346624,
+      "Q2_seconds": 122.39,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 2,
+        "mood": 1,
+        "inst": 1,
+        "tempo": 4,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 0,
+        "mood": 0,
+        "inst": 0,
+        "tempo": 3,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": 5,
+        "genre": 0,
+        "mood": 0,
+        "inst": 0,
+        "tempo": 3,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_035_r1_s831054",
+      "classes": [
+        "zero_vocal_legacy"
+      ],
+      "audio_seconds": 295.04,
+      "frames_full": 29504,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 3836,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 3.1666666666666665,
+      "Q1_hist_corrected_score": 5.0,
+      "Q2_fresh_corrected_score": 5.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "bc150b0fa75ff3783322f354c7459b22dda3205cd14d99ef2474eacabfcc1aea",
+      "Q2_input_ids_sha256": "bc150b0fa75ff3783322f354c7459b22dda3205cd14d99ef2474eacabfcc1aea",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "6503aad3ef271d722eb037f81640f13d7788ad1025d93f33d06919b688cd0864",
+      "Q2_generated_token_ids_sha256": "6503aad3ef271d722eb037f81640f13d7788ad1025d93f33d06919b688cd0864",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 391,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45578461184,
+      "Q2_seconds": 140.13,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": 0,
+        "vocal_gender": 0,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 4,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": 5,
+        "vocal_gender": 5,
+        "genre": 5,
+        "mood": 5,
+        "inst": 5,
+        "tempo": 5,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    },
+    {
+      "id": "wsb_119_r1_s831138",
+      "classes": [
+        "near_limit_348s",
+        "zero_vocal_legacy"
+      ],
+      "audio_seconds": 348.36,
+      "frames_full": 34836,
+      "frames_legacy_truncation": 3000,
+      "audio_tokens_full": 4529,
+      "audio_tokens_legacy": 390,
+      "Q0_legacy_score": 1.5,
+      "Q1_hist_corrected_score": 3.0,
+      "Q2_fresh_corrected_score": 3.0,
+      "Q2_equals_Q1": true,
+      "Q1_input_ids_sha256": "49bf1baefd705d38d60631ec1092d8b0573e79e159f3ce2e12b1e850a7619f45",
+      "Q2_input_ids_sha256": "49bf1baefd705d38d60631ec1092d8b0573e79e159f3ce2e12b1e850a7619f45",
+      "Q1_Q2_input_ids_equal": true,
+      "Q1_generated_token_ids_sha256": "f3f8df5ca967bf67bf37f54e16bd9b7c3f202f222a454a9c96b5c3c0fa6db25d",
+      "Q2_generated_token_ids_sha256": "f3f8df5ca967bf67bf37f54e16bd9b7c3f202f222a454a9c96b5c3c0fa6db25d",
+      "Q1_Q2_token_streams_equal": true,
+      "Q2_generated_tokens": 142,
+      "Q2_finish_reason": "stop",
+      "Q2_peak_vram_bytes": 45579850240,
+      "Q2_seconds": 113.75,
+      "Q2_invalid_score_count": 0,
+      "dims_Q0": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 1,
+        "mood": 2,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q1": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 1,
+        "mood": 5,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "dims_Q2": {
+        "vocal_timbre": null,
+        "vocal_gender": null,
+        "genre": 1,
+        "mood": 5,
+        "inst": null,
+        "tempo": null,
+        "key": null
+      },
+      "placement_Q2": "34 GPU layers + CPU-resident MoE (accelerate), sdpa, bf16"
+    }
+  ],
+  "aggregate": {
+    "Q2_equals_Q1_scores": "12/12",
+    "Q1_Q2_input_ids_identical": "12/12",
+    "Q1_Q2_generated_token_streams_identical": "12/12",
+    "mean_Q0": 4.010948,
+    "mean_Q1": 4.193137,
+    "mean_Q2": 4.193137,
+    "paired_delta_Q2_vs_Q1": 0.0
+  },
+  "synthetic_late_audio_diagnostic": {
+    "schema": "rc73/b07_synthetic_late_audio_diagnostic/1",
+    "generated_at_utc": "2026-12-03T04:57:27Z",
+    "audio": {
+      "path": "/data/yue2/rc73/b07_synth/synthetic_late_tone_60s.wav",
+      "duration_s": 60.0,
+      "design": "0-30 s near-silence (~-66 dB 440 Hz), 30-60 s loud 880 Hz tone",
+      "content": "fully synthetic, no lyrics, no dataset audio"
+    },
+    "judge": {
+      "evaluator_root": "/data/yue2/rc73/fresh_ws/evaluator",
+      "gpu_layers": 34,
+      "attn": "sdpa",
+      "same_instance_for_both_paths": true,
+      "identity": [
+        "4.57.6",
+        "2.10.0+rocm7.14.1"
+      ]
+    },
+    "expected": "legacy: no clearly audible sound (tone inaudible — beyond the 30 s truncation); corrected: a tone starting around 30 s",
+    "results": {
+      "legacy": {
+        "text": "(1) Yes  \n(2) The sound starts at approximately 00:28 and stops at approximately 00:30.  \n(3) It is a short, low-pitched, electronic buzz or hum.",
+        "prompt_tokens": 460,
+        "generated_tokens": 49,
+        "finish_reason": "stop",
+        "input_ids_sha256": "167ef3ee28094337ca3dea25b03ede845cca36e347cdbc14d8fa285733e1f6fb",
+        "generated_token_ids_sha256": "3e2f7d8ff7f130f523a34cd20d9c4446b057d72526fb6b1b2f1474f59dd58a19",
+        "frames_reachable": 3000,
+        "audio_seconds_effective": 30.0
+      },
+      "corrected": {
+        "text": "(1) Yes\n(2) The sound starts at approximately 00:29 and stops at approximately 00:59.\n(3) It is a continuous, high-pitched, electronic tone, similar to a sine wave or a test signal.",
+        "prompt_tokens": 850,
+        "generated_tokens": 56,
+        "finish_reason": "stop",
+        "input_ids_sha256": "b1f788dafaba048f678aac0f3b3265a1fe4b000abda09617fb76143170dad41c",
+        "generated_token_ids_sha256": "183d41e55af7d969d47748906070bd21b1ab5b8199394d4b1651b95e1f3a68f2",
+        "audio_frames": 6000,
+        "audio_seconds_full": 60.0,
+        "audio_tokens": 780,
+        "frames_reachable": 6000,
+        "audio_seconds_effective": 60.0
+      }
+    },
+    "frames_math": {
+      "full_audio_frames": 6000,
+      "legacy_truncation_frames": 3000
+    },
+    "verdict": {
+      "legacy_reported_sound_window_s": [
+        28.0,
+        30.0
+      ],
+      "corrected_reported_sound_window_s": [
+        29.0,
+        59.0
+      ],
+      "legacy_heard_late_tone": false,
+      "corrected_heard_late_tone": true,
+      "information_beyond_30s_reaches_model": {
+        "legacy": false,
+        "corrected": true
+      },
+      "derivation": "from the saved model responses: the legacy path reports the sound ending by ~30 s (the WhisperFE truncation boundary; the \"buzz\" it describes is the faint 440 Hz noise floor), while the corrected path reports a continuous high-pitched tone through ~59 s — the 880 Hz tone that starts at 30.0 s. Initial strict-keyword verdict derivation was a regex bug (the model answered \"00:29\" rather than \"30\"); re-derived from the saved evidence without rerunning inference."
+    }
+  },
+  "long_audio_consumption_proof": {
+    "input_identity": "Q1/Q2 input_ids_sha256 equality on every case (where present) proves the fresh corrected execution consumes the SAME full-length audio-derived input as the historical corrected arm; frames_full grows with duration (e.g. wsb_112_r1 355 s -> 35500 frames -> 4615 audio tokens)",
+    "model_behavior": "the synthetic late-audio diagnostic proves information beyond 30 s reaches the model ONLY under the corrected path (legacy reports sound ending ~30 s; corrected reports the tone through ~59 s)"
+  },
+  "verdict": "Q3O_PHYSICAL_REPRODUCIBILITY_PASS"
+}
