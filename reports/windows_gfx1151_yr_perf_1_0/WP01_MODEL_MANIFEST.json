@@ -1,0 +1,19 @@
+{
+  "gguf_repository": "https://huggingface.co/Serveurperso/YuE2-GGUF",
+  "gguf_revision": "e630f2b8f6aedf8254c3186438633c1b5eeaf80a",
+  "license_metadata": "CC-BY-NC-4.0, upstream model license terms apply. Research use only in these experiments.",
+  "official_references_observed": {
+    "m-a-p/YuE2-3B": "8f24312f187763b9854adeec87e437e2b03bbff1",
+    "m-a-p/YuE2-Vae": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+    "m-a-p/YuE2-Vae-legacy": "d0585a9cdbb36e8b6930046974500ad7078317ca"
+  },
+  "observed_converter_source": "https://github.com/AIwork4me/yue2.cpp/blob/81f3200e8b138b9a20077422d40bcfaaf204b353/convert.py",
+  "converter_provenance_limit": "Published GGUF bytes match LFS identities. The publisher's exact conversion executable, command-line invocation and original input revision were not reconstructed byte-for-byte in this experiment.",
+  "vae_variant": "Publisher/source recipe identifies non-legacy YuE2-Vae. Historical W7900 reference uses YuE2-Vae-legacy. Loaded engine converts several convolution weights from stored F32 to F16 and uses F32 graph activations.",
+  "tokenizer_metadata_sha256": "a7a6f845ba1bce5c16619d920ddb05bdf55aad347153b097cc31fa4242ba2832",
+  "files": [
+    {"name": "YuE2-3B-BF16.gguf", "bytes": 7166072352, "sha256": "668ca9ffa4622449916aae5068b5737363e7ec186a824cd3d7a1a8a95269f166", "whole_file_hash_verified": true, "tensor_counts": {"BF16": 627}, "inventory": "WP01_TENSORS_YuE2-3B-BF16.json"},
+    {"name": "YuE2-3B-Q8_0.gguf", "bytes": 3810232064, "sha256": "41121ce97786d7795a325bcf123ca196956c03bb252c9e75384cfc1f2fc19e6b", "whole_file_hash_verified": true, "tensor_counts": {"F32": 229, "Q8_0": 398}, "inventory": "WP01_TENSORS_YuE2-3B-Q8_0.json"},
+    {"name": "YuE2-Vae-F32.gguf", "bytes": 530497344, "sha256": "93e49dfb1970e89ad64cacb17cf13b5d05f6bb30ef7ed3adae3050bcb728638a", "whole_file_hash_verified": true, "tensor_counts": {"F32": 435}, "inventory": "WP01_TENSORS_YuE2-Vae-F32.json"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mission_id": "YR-PERF-1.0",
+  "baseline_arms": {"A0": "BF16", "A1": "Q8_0"},
+  "workload": {"cot": "full", "solver": "midpoint", "steps": 32, "duration_ceiling_s": 360, "output": "wav16 48000 Hz stereo", "lm_batch_size": 1, "synth_batch_size": 1, "adapters": false},
+  "sampling": {"abc": {"temperature": 0.7, "top_p": 0.9, "top_k": 30, "repetition_penalty": 1.005, "penalty_window": 100, "min_tokens": 32, "max_tokens": 4096}, "semantic": {"temperature": 1.0, "top_p": 0.95, "top_k": 100, "repetition_penalty": 1.2, "penalty_window": 50, "min_tokens": 200, "max_tokens": 9000}},
+  "roster": [
+    {"slots": ["A0-en", "A1-en"], "lang": "en", "seeds": [831001, 831001], "request_sha256": "d7b1be8910fc0e8030c9360527b3f269cda3dddd38c3bba29f71eceefda3c4c3"},
+    {"slots": ["A0-zh", "A1-zh"], "lang": "zh", "seeds": [831002, 831002], "request_sha256": "c869f8e0c9a855418e0857fb1f30b8a1c835a34b6ee190338ff0ea3f9088baec"}
+  ],
+  "end_to_end_boundary": "Fresh CLI process launch through successful process exit and file write. Model hashing is outside generation timing. WAV validation is recorded separately.",
+  "completion": "Both stages must log real EOS; budget termination or missing steps remains visible. Host stage backend labels alone do not qualify the learned-compute placement.",
+  "goals": {"realtime": 1, "preferred_realtime": 2, "exploratory_realtime": 3}
+}

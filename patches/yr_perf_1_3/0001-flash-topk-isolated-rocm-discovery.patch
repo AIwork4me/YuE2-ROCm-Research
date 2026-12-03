@@ -1,0 +1,12 @@
+diff --git a/jit_kernel/helper_rocm.py b/jit_kernel/helper_rocm.py
+--- a/jit_kernel/helper_rocm.py
++++ b/jit_kernel/helper_rocm.py
+@@ -26,7 +26,7 @@ except:
+     )
+ 
+ HIP_VERSION_PAT = r"HIP version: (\S+)"
+-HIP_SDK_ROOT = "/opt/rocm"
++HIP_SDK_ROOT = os.environ.get("FLASH_FLOAT_HIP_SDK_ROOT", "/opt/rocm")
+ 
+ 
+ def is_hip(hip_sdk_root=None) -> bool:

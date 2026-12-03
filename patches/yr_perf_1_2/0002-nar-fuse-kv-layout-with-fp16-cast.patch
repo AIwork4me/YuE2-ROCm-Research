@@ -1,0 +1,55 @@
+--- a/src/nar.h
++++ b/src/nar.h
+@@ -253,7 +253,8 @@
+                                            int                   N,
+                                            int                   M,
+                                            bool                  use_flash_attn,
+-                                           bool                  clamp_fp16) {
++                                           bool                  clamp_fp16,
++                                           bool                  fuse_kv_layout_cast) {
+     int D   = c.head_dim;
+     int Nh  = c.n_heads;
+     int Nkv = c.n_kv_heads;
+@@ -286,13 +287,17 @@
+     k = ggml_rope_ext(ctx, k, positions, NULL, D, 2, 0, c.rope_theta, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);
+
+     q = ggml_cont(ctx, ggml_permute(ctx, q, 0, 2, 1, 3));  // [D, N, Nh, M]
+-    k = ggml_cont(ctx, ggml_permute(ctx, k, 0, 2, 1, 3));  // [D, N, Nkv, M]
+-    v = ggml_cont(ctx, ggml_permute(ctx, v, 0, 2, 1, 3));
+-
+-    // Clamp V before the F16 cast: the clamp kernels walk contiguous memory
++    k = ggml_permute(ctx, k, 0, 2, 1, 3);  // [D, N, Nkv, M]
++    v = ggml_permute(ctx, v, 0, 2, 1, 3);
++    if (!fuse_kv_layout_cast || clamp_fp16) {
++        k = ggml_cont(ctx, k);
++        v = ggml_cont(ctx, v);
++    }
++    // Clamp V before the F16 cast: the clamp kernels walk contiguous memory.
+     if (clamp_fp16) {
+         v = ggml_clamp(ctx, v, -65504.0f, 65504.0f);
+     }
++    // GGML's F32 to F16 copy accepts byte strides and emits a contiguous result.
+     k = ggml_cast(ctx, k, GGML_TYPE_F16);
+     v = ggml_cast(ctx, v, GGML_TYPE_F16);
+
+@@ -411,11 +416,19 @@
+     ggml_set_output(hidden);
+
+     const int probes[] = YUE2_NAR_PROBE_LAYERS;
++#if defined(_WIN32)
++    const char * layout_trial = std::getenv("YUE2_EXPERIMENT_NAR_KV_LAYOUT_CAST");
++    const bool fuse_kv_layout_cast = layout_trial && std::strcmp(layout_trial, "1") == 0 &&
++        n->use_flash_attn && std::strcmp(ggml_backend_name(n->backend), "ROCm0") == 0 &&
++        std::strstr(ggml_backend_dev_description(ggml_backend_get_device(n->backend)), "8060S");
++#else
++    const bool fuse_kv_layout_cast = false;
++#endif
+     for (int l = 0; l < c.n_layers; l++) {
+         Qwen3Layer *         ly   = &n->layers[l];
+         struct ggml_tensor * norm = qwen3_rms_norm(ctx, hidden, ly->input_layernorm, c.rms_norm_eps);
+         struct ggml_tensor * attn = nar_build_attn(ctx, c, ly, norm, n->in_pos, n->in_mask, n->in_kv_zero, kv->k[kv_set][l],
+-                                                   kv->v[kv_set][l], ar_len, N, M, n->use_flash_attn, n->clamp_fp16);
++                                                   kv->v[kv_set][l], ar_len, N, M, n->use_flash_attn, n->clamp_fp16, fuse_kv_layout_cast);
+         if (l == 0) {
+             ggml_set_name(attn, "layer0_sa_output");
+             ggml_set_output(attn);

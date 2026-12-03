@@ -1,0 +1,245 @@
+{
+  "mission_id": "YR-PERF-1.2",
+  "gates": [
+    {
+      "id": "YP12-G01",
+      "predicate": "历史证据完整性",
+      "status": "PASS",
+      "evidence": "203 原始项和 62 个 1.1 Git blob 复核"
+    },
+    {
+      "id": "YP12-G02",
+      "predicate": "固定源码及环境身份",
+      "status": "PARTIAL",
+      "evidence": "固定 Git、GPU、SDK、模型、二进制哈希；动态模块全面枚举未取得"
+    },
+    {
+      "id": "YP12-G03",
+      "predicate": "算子和 Block 计时",
+      "status": "PARTIAL",
+      "evidence": "同步宿主 Block 合格，Event 观察存在负值"
+    },
+    {
+      "id": "YP12-G04",
+      "predicate": "多流和 Graph 计时",
+      "status": "PARTIAL",
+      "evidence": "P0–P7 合成完成证据，设备关键路径留空"
+    },
+    {
+      "id": "YP12-G05",
+      "predicate": "带宽",
+      "status": "PARTIAL",
+      "evidence": "六工作集逻辑带宽，无 DRAM counter、时钟或压力矩阵"
+    },
+    {
+      "id": "YP12-G06",
+      "predicate": "矩阵计算上限",
+      "status": "PARTIAL",
+      "evidence": "四类 hipBLAS 吞吐，无通用硬件上限"
+    },
+    {
+      "id": "YP12-G07",
+      "predicate": "Roofline 可行性",
+      "status": "PARTIAL",
+      "evidence": "真实权重形状与预算，未证明可实现上限"
+    },
+    {
+      "id": "YP12-G08",
+      "predicate": "完整 Block Benchmark",
+      "status": "PARTIAL",
+      "evidence": "真实 layer 0 前缀和层图，缺跨层／长上下文及独立 reference"
+    },
+    {
+      "id": "YP12-G09",
+      "predicate": "Q8_0/Q8_1 契约",
+      "status": "PARTIAL",
+      "evidence": "固定源码与现有拼接，缺 packed 独立误差参考"
+    },
+    {
+      "id": "YP12-G10",
+      "predicate": "Activation Reuse",
+      "status": "PARTIAL",
+      "evidence": "固定源码和真实路径证实已有复用，新增收益未建立"
+    },
+    {
+      "id": "YP12-G11",
+      "predicate": "QKV/FFN Fusion",
+      "status": "FAIL",
+      "evidence": "单列 QKV 候选未过性能门槛；Gate/Up 原路径保留"
+    },
+    {
+      "id": "YP12-G12",
+      "predicate": "Native Q8 MatVec",
+      "status": "NOT_RUN",
+      "evidence": "本轮无独立新 MatVec kernel 试验"
+    },
+    {
+      "id": "YP12-G13",
+      "predicate": "Transformer 加速",
+      "status": "FAIL",
+      "evidence": "匹配 AR P50 和 P95 回归"
+    },
+    {
+      "id": "YP12-G14",
+      "predicate": "Prefix/KV 正确性",
+      "status": "PARTIAL",
+      "evidence": "96 token 和 28 层已写入 KV 逐位一致，长上下文和多 Job 待覆盖"
+    },
+    {
+      "id": "YP12-G15",
+      "predicate": "NAR 矩阵形状与路由",
+      "status": "PARTIAL",
+      "evidence": "保留历史同场景诊断形状，按 1.1 证据标注；新 route 证据待补"
+    },
+    {
+      "id": "YP12-G16",
+      "predicate": "NAR MMQ/BLAS",
+      "status": "NOT_RUN",
+      "evidence": "没有同有效精度受控 backend A/B"
+    },
+    {
+      "id": "YP12-G17",
+      "predicate": "NAR Attention",
+      "status": "NOT_RUN",
+      "evidence": "没有 backend 独立资格"
+    },
+    {
+      "id": "YP12-G18",
+      "predicate": "NAR Layout",
+      "status": "FAIL",
+      "evidence": "减少 56 节点且逐位一致，收益低于 5%"
+    },
+    {
+      "id": "YP12-G19",
+      "predicate": "32 步和 64 次求值",
+      "status": "PASS",
+      "evidence": "固定样本和两首自然完成歌曲均独立验证"
+    },
+    {
+      "id": "YP12-G20",
+      "predicate": "NAR 逐步数值",
+      "status": "PARTIAL",
+      "evidence": "固定 Q8 形状所有 64 次 Velocity、32 状态逐位一致，其他变体待测"
+    },
+    {
+      "id": "YP12-G21",
+      "predicate": "NAR 完整加速",
+      "status": "FAIL",
+      "evidence": "匹配对照未过门槛"
+    },
+    {
+      "id": "YP12-G22",
+      "predicate": "VAE RED 复现",
+      "status": "PASS",
+      "evidence": "525 帧、core 512、halo 16，严格失败并匹配历史哈希"
+    },
+    {
+      "id": "YP12-G23",
+      "predicate": "VAE RCA",
+      "status": "PARTIAL",
+      "evidence": "首层定位 Tensile F16，大小对照确立，具体 solution 与全部残差待查"
+    },
+    {
+      "id": "YP12-G24",
+      "predicate": "VAE 原严格门禁",
+      "status": "FAIL",
+      "evidence": "首差 983040，最大差 0.0118560791"
+    },
+    {
+      "id": "YP12-G25",
+      "predicate": "确定性 VAE",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "独立首 GEMM canonical 通过，完整 Tiled 实现未取得"
+    },
+    {
+      "id": "YP12-G26",
+      "predicate": "整窗独立数值",
+      "status": "PARTIAL",
+      "evidence": "525 帧匹配现有 Native HIP 整窗，独立参考容差未批准"
+    },
+    {
+      "id": "YP12-G27",
+      "predicate": "整窗长音频及准入",
+      "status": "PARTIAL",
+      "evidence": "成功至 7500 帧，7501 帧拒绝，实际压力及恢复未验证"
+    },
+    {
+      "id": "YP12-G28",
+      "predicate": "BF16 C0",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "无合格候选"
+    },
+    {
+      "id": "YP12-G29",
+      "predicate": "Q8 C1",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "无合格候选"
+    },
+    {
+      "id": "YP12-G30",
+      "predicate": "自然结束音乐",
+      "status": "PARTIAL",
+      "evidence": "两首固定英语基线均双 EOS，请求范围未扩展"
+    },
+    {
+      "id": "YP12-G31",
+      "predicate": "G1",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "本轮单首最高 0.645× 实时"
+    },
+    {
+      "id": "YP12-G32",
+      "predicate": "G2",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "未达样本目标"
+    },
+    {
+      "id": "YP12-G33",
+      "predicate": "G3",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "未达样本目标"
+    },
+    {
+      "id": "YP12-G34",
+      "predicate": "音乐质量",
+      "status": "NOT_RUN",
+      "evidence": "缺合格候选"
+    },
+    {
+      "id": "YP12-G35",
+      "predicate": "运行可靠性",
+      "status": "PARTIAL",
+      "evidence": "整窗双次、拒绝控制及 WSB 恢复 CPU 回归"
+    },
+    {
+      "id": "YP12-G36",
+      "predicate": "独立证据审计",
+      "status": "PARTIAL",
+      "evidence": "独立审阅者复算物理测量、候选与音频"
+    },
+    {
+      "id": "YP12-G37",
+      "predicate": "Mutation",
+      "status": "PARTIAL",
+      "evidence": "12/30 实际杀死，干净控制通过"
+    },
+    {
+      "id": "YP12-G38",
+      "predicate": "Security & License",
+      "status": "PARTIAL",
+      "evidence": "新增源码、合成输入结构、脱敏汇总及哈希，通过当前工作树扫描；历史针对性限制继承"
+    },
+    {
+      "id": "YP12-G39",
+      "predicate": "Exact-head CI",
+      "status": "REVIEW_PENDING",
+      "evidence": "以 Draft PR 当前 HEAD 的 GitHub Actions 外部回执为准"
+    },
+    {
+      "id": "YP12-G40",
+      "predicate": "Independent Engineering Promotion",
+      "status": "REVIEW_PENDING",
+      "evidence": "没有工程晋级签批"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "research_repository": {
+    "name": "AIwork4me/YuE2-ROCm-Research",
+    "id": 1414197760,
+    "main": "4276f5c3743458add99cfe6f35f6298899ecdbb5",
+    "rc73_a": "5d59f5b3d969eb57ea74da7d949dd088d6755836",
+    "rc73_b_read_only_live_ref": "2f0b0b9b2bfa92e04ac425b7afba72ae75159be8"
+  },
+  "author_refs": {
+    "AMD-sglang-benchmark-fork#5": {
+      "owner": "yiakwy-xpu-ml-framework-team",
+      "commit_author": "yiakwy-xpu-framework-team",
+      "head": "3ec259fc297582d343d5791060aa64b9441e6c51",
+      "tree": "e6b953837313bca8ad9500082f6fe3a98ec34640",
+      "source_blobs": {
+        "python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu": "8eec3b99469b7eb75bf23fbe79e98818389a4a95",
+        "python/sglang/srt/models/yue2/gemv_amdgpu.py": "fab89648fca4cbc2c722aebacb21e36c695b26b0",
+        "python/sglang/kernels/ops/fast_topk_amdgpu.py": "7e330437389422ce4ef5746f8692d4a24bef8a7f"
+      }
+    },
+    "flash-float-jit-kernels#38": {
+      "owner": "yiakwy-xpu-ml-framework-team",
+      "license": "Apache-2.0",
+      "head": "f475f82c27c120d11f1f58e0123a5bce030246e7",
+      "source_blobs": {
+        "jit_kernel/csrc/topk_indexer/strix_halo/topk_fb_harnessed.cuh": "8eba779aca5d229cb5f9419099457105e1cb6258",
+        "jit_kernel/csrc/sched/strix_halo/batch_ring.cuh": "1b7429493f4bc5157cd0752902828203276527cf",
+        "benchmark/bench_strix_halo_topk.py": "6442c81c313479fd0dbbe83a6882a91bec96a9a5"
+      }
+    }
+  },
+  "windows_refs": {
+    "AIwork4me/YuE2-Studio": {
+      "feat/windows-native-hip-gfx1100": "2107ef6602355a7e97d806f4347ab0e9ad0c6063",
+      "fix/native-hip-pr-readiness": "4a8186eb1008b96b229f3cd640a9d4080aba8c86",
+      "qa/hip-final-hardening-reports": "e0cac12bcbdaf6624f6e6118d2291e846a9386c4"
+    },
+    "AIwork4me/yue2.cpp": {
+      "feat/windows-rocm101-hip-gfx1100": "d9500629ab43c5d2eb66c032d874e7e5a26662cb",
+      "fix/native-hip-build-portability": "81f3200e8b138b9a20077422d40bcfaaf204b353"
+    },
+    "AIwork4me/ggml": {"fix/hip-windows-fa-quants-stringify": "39927eae359a6a57118c179e63287d699627fb20"},
+    "timoncool/ggml": {"gitlink_at_yue2_cpp_81f3200": "f3fbd7a8c89157ff376d44638f60c4bef792d0a2"},
+    "ServeurpersoCom/yue2.cpp": {"remote_head_at_intake": "e646d5228911ae1b81ac2a261115a255848ce85f"}
+  },
+  "rc73_a_git_blobs": {
+    "patches/rc7/manifest.json": "c10b9bc3ab0786590770635282de8e1d2d8da279",
+    "reports/w7900_rc7/FINAL_REPORT_ZH.md": "2451605c100d541622104bc81d1df2e3c748b57a",
+    "reports/w7900_rc7/04_GEMV_RESULTS.json": "3c3c665958d07370f281c174c15beaf3c60429dd",
+    "reports/w7900_rc7/05_MIOPEN_VAE_RESULTS.json": "caa4225f123e3dd1591f0cc36596575039d709c5",
+    "reports/w7900_rc7/06_ABLATION_MATRIX.csv": "f9094bf7582d4361d8ff40aed94259164d2ffffb",
+    "reports/w7900_rc7/07_END_TO_END_PERFORMANCE.csv": "c09730520b144bfc121cb3f10f31ba13a7cf3d89",
+    "reports/w7900_rc7/09_FAILURE_RCA.md": "3304e62309ae01a00a3995f410ef9858090d2daa",
+    "reports/w7900_rc7_2/FINAL_REPORT_ZH.md": "24c143acb224168fa10e052e4b7896a2c7e7ca4c",
+    "reports/w7900_rc7_3_a/RC73_A_REPORT.md": "2cd5a26316cf365c21b43679162d51902f5af9f0"
+  }
+}

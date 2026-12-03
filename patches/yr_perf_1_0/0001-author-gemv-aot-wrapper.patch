@@ -1,0 +1,36 @@
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+index 8eec3b9..8d1e6c1 100644
+--- a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+@@ -16,9 +16,11 @@
+ //   * N is rounded up per block, rows past N exit immediately.
+ //
+ // The kernel intentionally owns no allocation: the caller passes `out`.
++#ifndef YR_PERF_AOT
+ #include <torch/extension.h>
+ 
+ #include <c10/cuda/CUDAStream.h>
++#endif
+ #include <hip/hip_bf16.h>
+ #include <hip/hip_runtime.h>
+ 
+@@ -109,6 +111,9 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+   }
+ }
+ 
++}  // namespace
++
++#ifndef YR_PERF_AOT
+ // y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
+ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
+@@ -136,8 +141,7 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
+ }
+ 
+-}  // namespace
+-
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
+ }
++#endif

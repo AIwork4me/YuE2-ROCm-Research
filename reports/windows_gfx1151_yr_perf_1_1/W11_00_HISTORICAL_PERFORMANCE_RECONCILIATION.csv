@@ -1,0 +1,20 @@
+dimension,historical_fast_path,a1_en_current_basis
+GPU,AMD Radeon RX 7900 XTX gfx1100,AMD Radeon 8060S gfx1151
+Engine,df4b193755d4dc5648807763dfc6e27b56458ab1,81f3200e8b138b9a20077422d40bcfaaf204b353
+GGML original gitlink,f3fbd7a8c89157ff376d44638f60c4bef792d0a2,f3fbd7a8c89157ff376d44638f60c4bef792d0a2
+GGML built,Historical docs identify 39927eae359a6a57118c179e63287d699627fb20; binary linkage for C6/C7 unavailable,39927eae359a6a57118c179e63287d699627fb20
+Driver and HIP,App-local TheRock ROCm 10.1 documented for gfx1100; exact C6/C7 driver and DLL hashes unavailable,AMD driver 32.0.22032.6002 and HIP runtime 70051384 with TheRock 7.14.0rc3
+Model and quantization,Q8_0 profile reported; revision/hash unlinked,Q8_0 e630f2b8f6aedf8254c3186438633c1b5eeaf80a
+ABC Planning,Whole-pipeline EN/ZH reported; fixed ABC separate,Full
+ABC tokens,NOT_ESTABLISHED,768
+Semantic tokens,NOT_ESTABLISHED,1872
+NAR steps per chunk,NOT_ESTABLISHED,32
+Velocity evaluations per chunk,NOT_ESTABLISHED,64
+Solver,NOT_ESTABLISHED,midpoint
+NAR effective precision,NOT_ESTABLISHED,Mixed stored Q8_0/F32; per-op compute mode requires dispatch traces
+VAE variant,NOT_ESTABLISHED,Non-legacy F32 GGUF with selected F16 runtime conv weights
+Graph and Attention,NOT_ESTABLISHED,HIP Graph and flash attention
+Audio duration,30 s EN and 60 s ZH reported; local matching-name MP3s decode to 30.000 and 60.000 s,74.878667 s
+EOS or truncation,NOT_ESTABLISHED,Both EOS with no truncation
+Timing boundary,Submitted server job to result; EN median n=5 and cold ZH,Fresh CLI through file write and process exit at 125.224388 s
+Audio verification,Local 48 kHz stereo MP3s fully decoded and hashed; experiment linkage incomplete,Independent log and WAV audit tied to exact attempt

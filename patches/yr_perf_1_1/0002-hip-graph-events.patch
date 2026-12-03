@@ -1,0 +1,85 @@
+diff --git a/src/ggml-cuda/ggml-cuda.cu b/src/ggml-cuda/ggml-cuda.cu
+index 55447fc..b3244cf 100644
+--- a/src/ggml-cuda/ggml-cuda.cu
++++ b/src/ggml-cuda/ggml-cuda.cu
+@@ -5099,6 +5099,50 @@ static bool ggml_cuda_graph_set_enabled(ggml_backend_cuda_context * cuda_ctx, co
+ }
+ #endif // USE_CUDA_GRAPH
+ 
++#if defined(GGML_USE_HIP)
++struct ggml_hip_graph_timer {
++    hipEvent_t begin = nullptr;
++    hipEvent_t end = nullptr;
++    hipError_t status = hipSuccess;
++
++    void start(hipStream_t stream) {
++        status = hipEventCreate(&begin);
++        if (status == hipSuccess) {
++            status = hipEventCreate(&end);
++        }
++        if (status == hipSuccess) {
++            status = hipEventRecord(begin, stream);
++        }
++    }
++
++    void finish(hipStream_t stream, const ggml_cgraph * graph, const char * mode) {
++        if (status == hipSuccess) {
++            status = hipEventRecord(end, stream);
++        }
++        if (status == hipSuccess) {
++            status = hipEventSynchronize(end);
++        }
++        float ms = 0;
++        if (status == hipSuccess) {
++            status = hipEventElapsedTime(&ms, begin, end);
++        }
++        const ggml_tensor * output = graph->nodes[graph->n_nodes - 1];
++        fprintf(stderr, "[YR11-HIP-GRAPH] %s,%s,%d,%lld,%lld,%.6f,%d\n", output->name, mode,
++                graph->n_nodes, (long long) output->ne[0], (long long) output->ne[1],
++                (double) ms, (int) status);
++    }
++
++    ~ggml_hip_graph_timer() {
++        if (end) {
++            hipEventDestroy(end);
++        }
++        if (begin) {
++            hipEventDestroy(begin);
++        }
++    }
++};
++#endif
++
+ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend, ggml_cgraph * cgraph) {
+     ggml_backend_cuda_context * cuda_ctx = (ggml_backend_cuda_context *) backend->context;
+ 
+@@ -5147,6 +5191,15 @@ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend,
+     }
+ #endif // USE_CUDA_GRAPH
+ 
++#if defined(GGML_USE_HIP)
++    static const bool profile_graph = ggml_cuda_env_flag("YUE2_HIP_PROFILE_GRAPH");
++    ggml_hip_graph_timer timing;
++    const bool profile = profile_graph && cgraph->n_nodes > 0;
++    if (profile) {
++        timing.start(cuda_ctx->stream(cuda_ctx->device, 0));
++    }
++#endif
++
+     if (use_cuda_graph && cuda_graph_update_required) {
+         // Start CUDA graph capture
+         {
+@@ -5159,6 +5212,13 @@ static enum ggml_status ggml_backend_cuda_graph_compute(ggml_backend_t backend,
+ 
+     ggml_cuda_graph_evaluate_and_capture(cuda_ctx, cgraph, use_cuda_graph, cuda_graph_update_required, graph_key);
+ 
++#if defined(GGML_USE_HIP)
++    if (profile) {
++        const char * mode = !use_cuda_graph ? "eager" : cuda_graph_update_required ? "capture" : "replay";
++        timing.finish(cuda_ctx->stream(cuda_ctx->device, 0), cgraph, mode);
++    }
++#endif
++
+     return GGML_STATUS_SUCCESS;
+ }
+ 

@@ -1,0 +1,8 @@
+{
+  "historical_anchor": "ec66da413de62142a63d6743cee68f9dccfe850e",
+  "generation_protocol": "../yr_perf_1_0/EXPERIMENT_PROTOCOL.json",
+  "native_song_test_scope": "Frozen natural requests, no generation changes. Profile and off arms compared only within same build when applicable.",
+  "operator_sampler": "Two eager graphs per logits phase, one eager velocity graph; per-group synchronization, representative shapes, no overlap attribution.",
+  "bf16_head": "Real ABC/Semantic model slices and synthetic FP32 activation. 20 warmups, 100 samples, three processes per arm per phase.",
+  "vae": "Fixed original 525x64 input, FLOAT32 PCM bitwise. Compare common-context positions 499–524 separately from padding."
+}

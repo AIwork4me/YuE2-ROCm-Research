@@ -1,0 +1,20 @@
+{
+  "repository_id": 1414197760,
+  "research_base": "e8aec77ca7f5f36fc81d8ac367f764ff212bb7f8",
+  "pr_base": "main",
+  "pr_head": "mission/yr-perf-1.0-windows-gfx1151-native-hip",
+  "engine": {
+    "repo": "https://github.com/AIwork4me/yue2.cpp",
+    "commit": "81f3200e8b138b9a20077422d40bcfaaf204b353"
+  },
+  "ggml": {
+    "repo": "https://github.com/AIwork4me/ggml",
+    "commit": "39927eae359a6a57118c179e63287d699627fb20",
+    "baseline_hip_dll_sha256": "6d6cd8c103a3f97acec90d6c7039fdd0bfc4f813d3e0be925f5e150f9"
+  },
+  "notes": [
+    "Clean archives for new probes and candidate patch A/B; early probes also used a pre-existing source checkout with a diagnostic-only backend logging delta.",
+    "Import libraries were taken from the prior pinned HIP build. Physical probes used the independently hashed frozen baseline DLL copies.",
+    "Standalone AOT control contains a gfx1151 code object. Matrix sample program calls the pinned Windows hipBLAS."
+  ]
+}

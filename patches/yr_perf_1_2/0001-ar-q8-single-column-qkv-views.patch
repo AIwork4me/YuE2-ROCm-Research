@@ -1,0 +1,32 @@
+--- a/src/qwen3-lm.h
++++ b/src/qwen3-lm.h
+@@ -769,10 +769,25 @@
+             int                 kv_dim = Nkv * D;
+             if (ly->qkv) {
+                 struct ggml_tensor * qkv = qwen3_linear(ctx, ly->qkv, norm);
+-                q                        = ggml_cont(ctx, ggml_view_2d(ctx, qkv, q_dim, N, qkv->nb[1], 0));
+-                k = ggml_cont(ctx, ggml_view_2d(ctx, qkv, kv_dim, N, qkv->nb[1], (size_t) q_dim * qkv->nb[0]));
+-                v = ggml_cont(ctx,
+-                              ggml_view_2d(ctx, qkv, kv_dim, N, qkv->nb[1], (size_t) (q_dim + kv_dim) * qkv->nb[0]));
++                q = ggml_view_2d(ctx, qkv, q_dim, N, qkv->nb[1], 0);
++                k = ggml_view_2d(ctx, qkv, kv_dim, N, qkv->nb[1], (size_t) q_dim * qkv->nb[0]);
++                v = ggml_view_2d(ctx, qkv, kv_dim, N, qkv->nb[1], (size_t) (q_dim + kv_dim) * qkv->nb[0]);
++#if defined(_WIN32)
++                // One column has no inter-row padding to materialize.
++                const char * trial = std::getenv("YUE2_EXPERIMENT_Q8_QKV_VIEWS");
++                const bool direct_views = N == 1 && ly->qkv->type == GGML_TYPE_Q8_0 &&
++                    trial && std::strcmp(trial, "1") == 0 &&
++                    std::strcmp(ggml_backend_name(m->backend), "ROCm0") == 0 &&
++                    std::strstr(ggml_backend_dev_description(ggml_backend_get_device(m->backend)), "8060S") &&
++                    ggml_is_contiguous(q) && ggml_is_contiguous(k) && ggml_is_contiguous(v);
++#else
++                const bool direct_views = false;
++#endif
++                if (!direct_views) {
++                    q = ggml_cont(ctx, q);
++                    k = ggml_cont(ctx, k);
++                    v = ggml_cont(ctx, v);
++                }
+             } else if (ly->qk) {
+                 struct ggml_tensor * qk = qwen3_linear(ctx, ly->qk, norm);
+                 q                       = ggml_cont(ctx, ggml_view_2d(ctx, qk, q_dim, N, qk->nb[1], 0));

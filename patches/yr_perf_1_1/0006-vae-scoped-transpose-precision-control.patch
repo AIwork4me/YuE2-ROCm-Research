@@ -1,0 +1,17 @@
+diff --git a/src/vae.h b/src/vae.h
+index dde0943..9bbb622 100644
+--- a/src/vae.h
++++ b/src/vae.h
+@@ -315,6 +315,12 @@ static struct ggml_tensor * vae_conv_t1d(struct ggml_context * ctx,
+     // w: [IC, K*OC]  xt: [IC, T_in]  ->  col: [K*OC, T_in]
+     struct ggml_tensor * col = ggml_mul_mat(ctx, w, xt);
+ 
++    // VAE-specific causal control, without changing the process-wide BLAS mode.
++    const char * precision = std::getenv("YUE2_VAE_TRANSPOSE_F32");
++    if (precision && strcmp(precision, "1") == 0) {
++        ggml_mul_mat_set_prec(col, GGML_PREC_F32);
++    }
++
+     // Step 3: col2im_1d scatter-add (F32 path, no BF16 casts)
+     struct ggml_tensor * y = ggml_col2im_1d(ctx, col, stride, oc, padding);
+ 

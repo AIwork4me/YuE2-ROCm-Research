@@ -1,0 +1,1414 @@
+[
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831001,
+      "seed": 831001,
+      "cfg_scale": null,
+      "abc_sampling": null,
+      "semantic_sampling": null
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 768,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 768,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 1872,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 1872,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 1872,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 3594176
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "Windows Native HIP",
+    "slot": "A1-en"
+  },
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831001,
+      "seed": 831001,
+      "cfg_scale": null,
+      "abc_sampling": null,
+      "semantic_sampling": null
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 682,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 682,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 1705,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 1705,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 1705,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 3273536
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "Windows Native HIP",
+    "slot": "A0-en"
+  },
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831302,
+      "seed": 831302,
+      "cfg_scale": 1.0,
+      "abc_sampling": {
+        "max_tokens": 4096,
+        "min_tokens": 32,
+        "penalty_window": 100,
+        "repetition_penalty": 1.005,
+        "temperature": 0.7,
+        "top_k": 30,
+        "top_p": 0.9
+      },
+      "semantic_sampling": {
+        "max_tokens": 9000,
+        "min_tokens": 200,
+        "penalty_window": 50,
+        "repetition_penalty": 1.2,
+        "temperature": 1.0,
+        "top_k": 100,
+        "top_p": 0.95
+      }
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 1169,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 1169,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 4166,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 4166,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 4166,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 7998656
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "Windows Native HIP",
+    "slot": "C-Q8-zh"
+  },
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831301,
+      "seed": 831301,
+      "cfg_scale": 1.0,
+      "abc_sampling": {
+        "max_tokens": 4096,
+        "min_tokens": 32,
+        "penalty_window": 100,
+        "repetition_penalty": 1.005,
+        "temperature": 0.7,
+        "top_k": 30,
+        "top_p": 0.9
+      },
+      "semantic_sampling": {
+        "max_tokens": 9000,
+        "min_tokens": 200,
+        "penalty_window": 50,
+        "repetition_penalty": 1.2,
+        "temperature": 1.0,
+        "top_k": 100,
+        "top_p": 0.95
+      }
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 2461,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 2461,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 5574,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 5574,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 5574,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 10702016
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "Windows Native HIP",
+    "slot": "C-Q8-en"
+  },
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831001,
+      "seed": 831001,
+      "cfg_scale": null,
+      "abc_sampling": null,
+      "semantic_sampling": null
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 682,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 682,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 1705,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 1705,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 1705,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 3273536
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "WSL2",
+    "slot": "A0-en"
+  },
+  {
+    "schema": "yr-perf-1.3/ggml-effective-contract/1",
+    "engine_revision_required": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+    "requested": {
+      "cot": "full",
+      "steps": 32,
+      "solver": "midpoint",
+      "output_format": "wav16",
+      "lm_batch_size": 1,
+      "synth_batch_size": 1,
+      "duration": 360,
+      "lm_seed": 831001,
+      "seed": 831001,
+      "cfg_scale": null,
+      "abc_sampling": null,
+      "semantic_sampling": null
+    },
+    "parsed_source_projection": {
+      "abc_sampling": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32,
+        "max_tokens": 4096
+      },
+      "semantic_sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200,
+        "max_tokens": 9000
+      },
+      "cfg_scale": 1.0
+    },
+    "effective_observed": {
+      "abc": [
+        {
+          "cfg": 1.0,
+          "top_k": 30,
+          "max_tokens": 4096,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "semantic": [
+        {
+          "cfg": 1.0,
+          "top_k": 100,
+          "max_tokens": 9000,
+          "songs": 1,
+          "branches": 1
+        }
+      ],
+      "budget_clamps": []
+    },
+    "actual": {
+      "abc": {
+        "tokens": 768,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 768,
+            "natural_eos": true
+          }
+        ]
+      },
+      "semantic": {
+        "tokens": 1872,
+        "natural_eos": true,
+        "attempts": [
+          {
+            "tokens": 1872,
+            "natural_eos": true
+          }
+        ]
+      },
+      "nar": {
+        "semantic_frames": 1872,
+        "declared_chunks": 1,
+        "step_callbacks": [
+          [
+            [
+              1,
+              32
+            ],
+            [
+              2,
+              32
+            ],
+            [
+              3,
+              32
+            ],
+            [
+              4,
+              32
+            ],
+            [
+              5,
+              32
+            ],
+            [
+              6,
+              32
+            ],
+            [
+              7,
+              32
+            ],
+            [
+              8,
+              32
+            ],
+            [
+              9,
+              32
+            ],
+            [
+              10,
+              32
+            ],
+            [
+              11,
+              32
+            ],
+            [
+              12,
+              32
+            ],
+            [
+              13,
+              32
+            ],
+            [
+              14,
+              32
+            ],
+            [
+              15,
+              32
+            ],
+            [
+              16,
+              32
+            ],
+            [
+              17,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              19,
+              32
+            ],
+            [
+              20,
+              32
+            ],
+            [
+              21,
+              32
+            ],
+            [
+              22,
+              32
+            ],
+            [
+              23,
+              32
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              25,
+              32
+            ],
+            [
+              26,
+              32
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              28,
+              32
+            ],
+            [
+              29,
+              32
+            ],
+            [
+              30,
+              32
+            ],
+            [
+              31,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ]
+        ],
+        "complete_32_step_chunks": true,
+        "velocity_evaluations_observed": null
+      },
+      "vae_audio_frames_observed": 3594176
+    },
+    "qualification": "PARTIAL",
+    "unobserved": [
+      "parsed configuration telemetry",
+      "per-chunk velocity evaluations",
+      "all effective sampling fields"
+    ],
+    "violations": [],
+    "environment": "WSL2",
+    "slot": "A1-en"
+  }
+]

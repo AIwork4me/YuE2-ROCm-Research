@@ -1,0 +1,33 @@
+{
+  "device": "AMD Radeon 8060S (gfx1151)",
+  "status": "PARTIAL",
+  "streaming_4_GiB_logical_wall_gb_s": {
+    "read": 117.18,
+    "write": 118.17,
+    "copy_both_sides": 139.06,
+    "read_modify_write": 157.25,
+    "strided131": 5.58
+  },
+  "hipblas_peak_shape_p50_tops": {
+    "FP32": 2.3464,
+    "FP16_FP32": 4.4263,
+    "BF16_FP32": 3.9249,
+    "INT8_INT32": 20.0949
+  },
+  "assumptions": {
+    "dram_counter": "NOT_ESTABLISHED",
+    "umapressure": "NOT_RUN",
+    "rating": "measured scope only"
+  },
+  "historical_q8": {
+    "audio_seconds": 74.87866666666666,
+    "semantic_s": 51.5,
+    "nar_s": 41.119,
+    "other_s": 20.678,
+    "common_hotspot_speedup_for_g1_g2_g3": [
+      1.70882,
+      5.52575,
+      21.63209
+    ]
+  }
+}

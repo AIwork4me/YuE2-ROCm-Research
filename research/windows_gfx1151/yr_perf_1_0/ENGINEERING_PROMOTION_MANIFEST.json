@@ -1,0 +1,9 @@
+{
+  "scope": "Prequalification review, no promotion approvals",
+  "entries": [
+    {"id": "ggml-windows-build", "source": "AIwork4me/ggml@39927eae359a6a57118c179e63287d699627fb20", "original_author": "AIwork4me", "license": "MIT", "device": "gfx1151", "precision": ["BF16", "Q8_0"], "evidence": "WP01_BUILD_MANIFEST.json and native receipts", "dependencies": "Exact AMD SDK/driver DLL closure", "rollback": "Revert downstream patch selection and restore the original submodule pin", "independent_review": "PENDING", "verdict": "RESEARCH_ONLY"},
+    {"id": "author-bf16-aot", "source": "yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork@3ec259fc297582d343d5791060aa64b9441e6c51", "original_author": "yiakwy-xpu-framework-team", "license": "Apache-2.0", "device": "gfx1151", "precision": ["BF16"], "evidence": "WP03_AUTHOR_AOT_REPORT.md", "dependencies": "AOT HIP, no Torch JIT in prototype", "rollback": "Omit the research-only probe and its wrapper patch", "independent_review": "PENDING", "verdict": "RESEARCH_ONLY"},
+    {"id": "yue2-scheduler-receipts", "source": "AIwork4me/yue2.cpp@81f3200e8b138b9a20077422d40bcfaaf204b353", "license": "MIT upstream", "device": "gfx1151", "precision": ["BF16", "Q8_0"], "evidence": "Trace variants complete and audit; byte-identical outputs compared to same-arm cold Chinese runs", "dependencies": "Opt-in diagnostic binary and GGML debug facilities", "rollback": "Do not apply 0004 or leave its opt-in flags unset", "independent_review": "PENDING", "verdict": "RESEARCH_ONLY"},
+    {"id": "portable-runtime", "source": "WP01_BUILD_MANIFEST.json", "device": "gfx1151", "precision": ["BF16", "Q8_0"], "dependencies": "SDK path at experiment time; HIP runtime and model rights review pending", "independent_review": "PENDING", "verdict": "NOT_ESTABLISHED"}
+  ]
+}

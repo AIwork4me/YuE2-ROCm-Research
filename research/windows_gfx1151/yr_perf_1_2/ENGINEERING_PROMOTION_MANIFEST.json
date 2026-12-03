@@ -1,0 +1,54 @@
+{
+  "assets": [
+    {
+      "id": "0001-ar-q8-single-column-qkv-views",
+      "status": "REJECTED",
+      "numeric": "bitwise fixed AR prefill/logits/KV",
+      "performance": "matched median +0.997% latency and P95 +5.05%",
+      "scope": "Radeon 8060S Native HIP, Q8_0 weights, F32 activations, one decode sequence",
+      "guard": "YUE2_EXPERIMENT_Q8_QKV_VIEWS=1, compatible contiguous views",
+      "rollback": "Unset the process flag",
+      "engineering_review": "REVIEW_PENDING"
+    },
+    {
+      "id": "0002-nar-fuse-kv-layout-with-fp16-cast",
+      "status": "REJECTED",
+      "numeric": "bitwise 64 velocities and 32 states",
+      "performance": "median -0.076% latency",
+      "scope": "Radeon 8060S Native HIP Flash Attention, 1872-frame, one variation, Q8_0 weights, F16 KV",
+      "guard": "YUE2_EXPERIMENT_NAR_KV_LAYOUT_CAST=1, clamp path retained",
+      "rollback": "Unset the process flag",
+      "engineering_review": "REVIEW_PENDING"
+    },
+    {
+      "id": "full-context-hip-probe",
+      "status": "RESEARCH_ONLY",
+      "numeric": "matches native untiled at 525; CPU tolerance not qualified",
+      "performance": "300-second repeated latent, 45.833s and 29.002s decode",
+      "scope": "F32 VAE GGUF, 525–7500 latent frames checked",
+      "guard": "explicit size, planned buffer, device support and free-memory admission; no fallback",
+      "rollback": "Do not select experimental tool",
+      "engineering_review": "REVIEW_PENDING"
+    },
+    {
+      "id": "synchronized-host-control-suite",
+      "status": "RESEARCH_ONLY",
+      "numeric": "verified per sample",
+      "performance": "independent synchronization control",
+      "scope": "physical gfx1151 measurements under this suite",
+      "guard": "device identity, known sample roster and checked outputs",
+      "rollback": "Standalone diagnostics",
+      "engineering_review": "REVIEW_PENDING"
+    },
+    {
+      "id": "historical-bf16-author-semantic-head",
+      "status": "REJECTED",
+      "numeric": "historical independent reference passed",
+      "performance": "historical median 0.73105 to 1.3949 ms",
+      "scope": "Semantic LM head 32769 × 2048",
+      "guard": "historical opt-in",
+      "rollback": "retain baseline MMVF",
+      "engineering_review": "REVIEW_PENDING"
+    }
+  ]
+}

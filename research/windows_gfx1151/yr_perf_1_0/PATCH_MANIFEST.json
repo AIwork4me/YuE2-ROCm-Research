@@ -1,0 +1,8 @@
+{
+  "patches": [
+    {"file": "0001-author-gemv-aot-wrapper.patch", "base": "3ec259fc297582d343d5791060aa64b9441e6c51", "sha256": "3136d89bef5b758eb024650b9d87be60e06116885001ec9c8fd100f5c227b137", "scope": "Independent AOT GEMV only", "original_algorithm_author": "yiakwy-xpu-framework-team", "license": "Apache-2.0"},
+    {"file": "0002-cmake-carry-FA-quant-combinations-without-quoted-D.patch", "base": "f3fbd7a8c89157ff376d44638f60c4bef792d0a2", "upstream_commit": "3772a4110b88e3daceb3221c28d8bbb839c8805a", "sha256": "df0dff92043530ca4f0540293f1d47a05b86bed91c633bd225f286ab20623042", "scope": "Preserve FA kernels and correct the Windows feature macro"},
+    {"file": "0003-dl-drop-unused-winevt.h-include.patch", "base": "3772a4110b88e3daceb3221c28d8bbb839c8805a", "upstream_commit": "39927eae359a6a57118c179e63287d699627fb20", "sha256": "8c1f049443a2094f2340102231ce87e74005c86c02a8eaf48b86e812056bb774", "scope": "Preserve the existing Windows portability head"},
+    {"file": "0004-yue2-opt-in-ggml-debug-receipts.patch", "base": "81f3200e8b138b9a20077422d40bcfaaf204b353", "sha256": "73d3403f3cb36951cafde007bca1b6e98bce90195e3eaf6e8c1b9840b08daadd", "scope": "Opt-in diagnostic binary for scheduler traces"}
+  ]
+}

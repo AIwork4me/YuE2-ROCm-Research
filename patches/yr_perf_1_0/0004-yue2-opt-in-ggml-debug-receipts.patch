@@ -1,0 +1,19 @@
+diff --git a/src/backend.h b/src/backend.h
+index 7783cab..aaae481 100644
+--- a/src/backend.h
++++ b/src/backend.h
+@@ -66,8 +66,13 @@ static ggml_backend_t cpu_backend_new(int n_threads) {
+ // count when the run ends (tames the CUDA graph capture "reused" flood).
+ static void yue2_ggml_log(enum ggml_log_level level, const char * text, void * user_data) {
+     (void) user_data;
+-    // Debug chatter (CUDA graph reuse and friends) stays silent
++    // Leave debug logs off unless explicitly requested for a diagnostic run.
+     if (level == GGML_LOG_LEVEL_DEBUG) {
++        const char * debug = std::getenv("YUE2_GGML_DEBUG");
++        if (!debug || strcmp(debug, "1") != 0) {
++            return;
++        }
++        fputs(text, stderr);
+         return;
+     }
+     static char last[256] = { 0 };

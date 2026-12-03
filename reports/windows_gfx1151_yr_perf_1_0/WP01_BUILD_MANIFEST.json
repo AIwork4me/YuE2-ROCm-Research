@@ -1,0 +1,30 @@
+{
+  "target": "gfx1151",
+  "source": "81f3200e8b138b9a20077422d40bcfaaf204b353",
+  "ggml_original": "f3fbd7a8c89157ff376d44638f60c4bef792d0a2",
+  "ggml_built": "39927eae359a6a57118c179e63287d699627fb20",
+  "ggml_applied_upstream_commits": ["3772a4110b88e3daceb3221c28d8bbb839c8805a", "39927eae359a6a57118c179e63287d699627fb20"],
+  "sdk": {"url": "https://repo.amd.com/rocm/tarball-multi-arch/therock-dist-windows-gfx1151-7.14.0.tar.gz", "archive_bytes": 2046301239, "archive_sha256": "6d962c8868388e3d81a504c3b58caada49d40fd7a67b52da73319159f1479fe7", "internal_directory": "therock-dist-windows-gfx1151-7.14.0rc3"},
+  "build_entry": "buildhip.cmd with HIP_ARCHS=gfx1151, ROCM_PATH pointing at extracted SDK, VCVARS64 pointing to Visual Studio x64 initialization, and CMAKE_EXPORT_COMPILE_COMMANDS=ON",
+  "features": {"GGML_HIP": true, "GGML_CUDA": false, "GGML_VULKAN": false, "GGML_CUDA_FA": true, "GGML_HIP_GRAPHS": true, "GGML_OPENMP": false},
+  "artifacts_sha256": {
+    "yue-synth.exe": "59d7e1894f3d4a84e7f31671241bf5aec27ce2941b286463f1795c7263a36000",
+    "yue-server.exe": "5a0d2392b688319136a1c88220e0faec411c4fbc14547b4843fe222985b5260b",
+    "neural-codec.exe": "b0950a22b4baf97c0b329cd68c0887fa06d885795254191a09b587859ef10194",
+    "ggml-hip.dll": "6d6cd8c103a3f97acec90d6c7039fdd0bfc4f813d3e0be925e509ac7f5e150f9",
+    "ggml-base.dll": "1bf54a4bec7228f9ece259112d34bbfc6543c1cb2ccb3468521e22f466be0b67",
+    "ggml-cpu.dll": "3570922c0309b5997367bb06cdc1c6bd5fee86d4764d5f82da6061294744206c",
+    "ggml.dll": "3a32c9cbad48713543d989e6e3cfd403d3cf66cad41a7ab5fece248e1f5cf627",
+    "CMakeCache.txt": "ec5b4dd83c00ddaf51975120f5d73ab4a4220dac5cb3cff70b7ce4d71bfbc9ea",
+    "compile_commands.json": "9a066dedb9cfa2a3203401efa4b38e6e6326cd230727236836e21a00216592df",
+    "ggml-hip.dll:.hip_fat": "545f2c4953ea697f1f89a578d49d3eaa4b6fb685ecf2856758fd90cd18adfacf",
+    "native_hip_probe.exe": "1263d85838be441d1eca953db789d190e8926d19ac626664a1c5623cf3ebfd34",
+    "native_hip_probe.hsaco": "bc2414455be0fb0776169aa4e2d779165edf454032b6bec2f167d7cb3fd29519",
+    "author_gemv_single_event.exe": "f4821fc00c06d1dcef3cadd6bbe227c818ae980da87439fdb0054eaa1c001e3e",
+    "author_gemv_batched.exe": "61a99b947d8e2290f0ca01b278d6623ee188168eb34d3f7fad4c5881ff338271",
+    "diagnostic/yue-synth.exe": "508f1cae632e612098c78938ef89b5d71a2e1199ba673a2fc8515a63274fbcef",
+    "diagnostic/neural-codec.exe": "f763f5fa96d9aabe409ee00ad966418e2b554bc92409e3ca479a64fb381ff482"
+  },
+  "ggml_code_object_ids_observed": ["hipv4-amdgcn-amd-amdhsa--gfx1151"],
+  "compiler_logs_and_absolute_paths": "Retained locally under mission scratch. No binaries or SDK DLLs in the research repository."
+}

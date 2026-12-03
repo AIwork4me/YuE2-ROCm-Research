@@ -1,0 +1,10 @@
+stage,source_and_function,measured_boundary,current_path,missing_device_evidence,discriminator
+ABC prefill,generate.h yue2_generate,host wall prefill,GGML Qwen3 prefill and phase row slicing,operator kernel list and GPU timestamps,teacher-forced prefix and separate launches
+ABC decode and sampling,generate.h yue2_generate and sampling.h yue2_distribution,host aggregate AR time including prefill,GGML logits plus host partial_sort and Philox,per-token copy and sync breakdown,fixed logits sampler replay and device transfer trace
+Semantic prefill,generate.h yue2_generate,host wall prefill,frozen ABC context and phase row slicing,device activity per kernel,same prefix with attention shape controls
+Semantic decode,generate.h yue2_generate and qwen3-lm.h,host aggregate AR time including prefill,GGML native decode + host sample,matvec vs attention vs barrier contribution,teacher-forced per-token layer/dispatch events
+KV Cache,qwen3-lm.h qw3lm_kv_sets,allocation logs only,stable arena and F16 KV default,peak cache and mutation chronology,fixed prefix rollover and repeated-request capture
+NAR,nar.h nar_solve,host solve time with 32 callbacks,midpoint 64 velocity evals per chunk,numerical retry and per-op device time,fixed latent rerun with equivalent solver work
+VAE,vae.h vae_ggml_decode_tiled,host decode time and scheduler splits,GEMM and col2im,convolution kernel and conversions,held-constant latent and validated PCM boundary
+Load/model init,model-store.cpp and backend.h,model-store wall times,GGUF read backend select and self-test,allocation/copy overhead and memory traffic,split model I/O initialization and residency measurements
+Audio encode/write,tools/yue-synth.cpp,client timer includes output write,WAV PCM16 host encode,separate encoding and file IO timers,add instrumentation with unchanged format

@@ -1,0 +1,5048 @@
+{
+  "BF16": {
+    "weight_file_bytes": 7166072352,
+    "tokenizer_metadata_sha256": "a7a6f845ba1bce5c16619d920ddb05bdf55aad347153b097cc31fa4242ba2832",
+    "weight_traffic_scope": "unique logical weight rows per token without assuming DRAM misses; projections and norms",
+    "excluded_traffic": [
+      "F32 intermediates and copies",
+      "Q8_1 activation writes/reads",
+      "KV traffic, attention math and temporary workspace",
+      "dispatch and graph overhead"
+    ],
+    "per_layer": [
+      {
+        "layer": 0,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 1,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 2,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 3,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 4,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 5,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 6,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 8,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 9,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 10,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 11,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 12,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 13,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 14,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 16,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 17,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 18,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 19,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 20,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 21,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 22,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 24,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 25,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 26,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      },
+      {
+        "layer": 27,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4194304
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 8388608
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 25165824
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 4096
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 30,
+            "logical_weight_bytes": 256
+          }
+        }
+      }
+    ],
+    "phases": {
+      "abc": {
+        "head_first_row": 0,
+        "head_rows": 151849,
+        "head_weight_bytes": 621973504,
+        "unique_logical_weight_bytes_per_token": 3440797696,
+        "matrix_ops_per_token": 3440545792,
+        "matrix_ops_per_logical_weight_byte": 0.9999267890697867
+      },
+      "semantic": {
+        "head_first_row": 151852,
+        "head_rows": 32769,
+        "head_weight_bytes": 134221824,
+        "unique_logical_weight_bytes_per_token": 2953046016,
+        "matrix_ops_per_token": 2952794112,
+        "matrix_ops_per_logical_weight_byte": 0.9999146968930944
+      }
+    }
+  },
+  "Q8_0": {
+    "weight_file_bytes": 3810232064,
+    "tokenizer_metadata_sha256": "a7a6f845ba1bce5c16619d920ddb05bdf55aad347153b097cc31fa4242ba2832",
+    "weight_traffic_scope": "unique logical weight rows per token without assuming DRAM misses; projections and norms",
+    "excluded_traffic": [
+      "F32 intermediates and copies",
+      "Q8_1 activation writes/reads",
+      "KV traffic, attention math and temporary workspace",
+      "dispatch and graph overhead"
+    ],
+    "per_layer": [
+      {
+        "layer": 0,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 1,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 2,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 3,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 4,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 5,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 6,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 7,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 8,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 9,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 10,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 11,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 12,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 13,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 14,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 15,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 16,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 17,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 18,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 19,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 20,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 21,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 22,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 23,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 24,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 25,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 26,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      },
+      {
+        "layer": 27,
+        "tensors": {
+          "self_attn.q_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "self_attn.k_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.v_proj": {
+            "shape_ggml_order": [
+              2048,
+              1024
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 2228224
+          },
+          "self_attn.o_proj": {
+            "shape_ggml_order": [
+              2048,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 4456448
+          },
+          "mlp.gate_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.up_proj": {
+            "shape_ggml_order": [
+              2048,
+              6144
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "mlp.down_proj": {
+            "shape_ggml_order": [
+              6144,
+              2048
+            ],
+            "ggml_type": 8,
+            "logical_weight_bytes": 13369344
+          },
+          "input_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "post_attention_layernorm": {
+            "shape_ggml_order": [
+              2048
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 8192
+          },
+          "self_attn.q_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          },
+          "self_attn.k_norm": {
+            "shape_ggml_order": [
+              128
+            ],
+            "ggml_type": 0,
+            "logical_weight_bytes": 512
+          }
+        }
+      }
+    ],
+    "phases": {
+      "abc": {
+        "head_first_row": 0,
+        "head_rows": 151849,
+        "head_weight_bytes": 330423424,
+        "unique_logical_weight_bytes_per_token": 1828287744,
+        "matrix_ops_per_token": 3440545792,
+        "matrix_ops_per_logical_weight_byte": 1.8818404287241122
+      },
+      "semantic": {
+        "head_first_row": 151852,
+        "head_rows": 32769,
+        "head_weight_bytes": 71305344,
+        "unique_logical_weight_bytes_per_token": 1569169664,
+        "matrix_ops_per_token": 2952794112,
+        "matrix_ops_per_logical_weight_byte": 1.8817557971857402
+      }
+    }
+  }
+}
