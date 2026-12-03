@@ -60,7 +60,8 @@ def live_json(url):
 def decide(rows):
     # Strict release policy: no implicit waiver of any unverified gate.
     # A separately authorized, authenticated scope policy is future work.
-    blockers=[g for g in sorted(rows) if rows[g]["status"]!="PASS"]
+    required={f"G{i:02d}" for i in range(1,57)}
+    blockers=sorted((required-set(rows)) | {g for g in required & set(rows) if rows[g].get("status")!="PASS"})
     return {"status":"BLOCKED" if blockers else "READY","blocking_gates":blockers}
 
 def build(root, head, live=False):

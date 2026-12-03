@@ -62,3 +62,33 @@ def test_ci_contract():
     jobs[0]["head_sha"]=h
     run["head_sha"]="b"*40
     assert G.ci_check(h,getter)=="PENDING"
+
+def test_empty_or_incomplete_ledger_never_ready():
+    assert G.decide({})["status"]=="BLOCKED"
+    all_pass={f"G{i:02d}":{"status":"PASS"} for i in range(1,57)}
+    assert G.decide(all_pass)["status"]=="READY"
+    for gid in all_pass:
+        reduced={k:v for k,v in all_pass.items() if k!=gid}
+        assert gid in G.decide(reduced)["blocking_gates"]
+
+def test_each_pinned_gate_rejects_missing_or_modified_evidence(tmp_path):
+    import shutil
+    lock=json.loads(G.LOCK.read_text())
+    for path in lock["blobs"]:
+        dest=tmp_path/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(G.REPO/path,dest)
+    for gate, paths in lock["gate_files"].items():
+        if gate in {"49","50","53","54","55","56"}:
+            continue
+        path=tmp_path/paths[0]
+        original=path.read_bytes()
+        for tampered in (None,b"{}"):
+            if tampered is None:
+                path.unlink()
+            else:
+                path.write_bytes(tampered)
+            result=G.build(tmp_path,G.BASELINE)
+            assert result["gates"]["G"+gate]["status"]=="BLOCKED_EVIDENCE"
+            assert result["G57"]["status"]=="BLOCKED"
+            path.write_bytes(original)

@@ -7,7 +7,7 @@ Baseline: 59c349d8fde27bc715b280fcd18a43b1061a3783 (PR #26). All prior reports a
 - C02/C03: conservative successor ledger distinguishes historical attestation from fresh PASS. Evidence is pinned to the frozen Git tree. Local approval JSON never confers PASS. Exact-HEAD CI can be checked against live GitHub workflow/job records, requiring both named jobs. All unresolved gates block READY. No owner scope waiver is inferred. This is deliberately conservative: fine-grained physical semantic revalidation and authenticated approval ingestion remain follow-up work.
 - C04: public repository rights clearance BLOCKED; owner/legal review must resolve five historical blobs and historical report window. No content reproduced here; no history rewrite or visibility changes. 
 - C05: fixed checkout and prerequisite boundary below. Independent from-scratch installation remains blocked on a distributable bundle and dependency locks/wheels; copied-cache install is not independent.
-- C06: B04 issue draft retained, not submitted; current upstream behavior and expected contract require verification.
+- C06: upstream source comparison completed: v4.57.6 lacks the explicit audio truncation override, while v5.23.0 and main set truncation=False. Old issue not submitted to avoid duplicate reporting. Current-version CPU runtime regression remains NOT_RUN; see C06_UPSTREAM_SOURCE_REVIEW.md.
 - C07/C08: second host/independent operator and official CUDA comparison NOT_RUN; existing RC7.2 reproduction package remains the starting point.
 - C09: no merge or tag. Candidate PR only; exact-HEAD CI and rights/approval gates still required.
 
