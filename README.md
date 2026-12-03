@@ -2,13 +2,24 @@
 
 ## Generate music with the official YuE2 model on AMD GPUs — native PyTorch and SGLang
 
-**Status (RC7.2 / RC7.3-A — conditional single-host developer reference):** RC7.1's 384-candidate campaign and performance profile remain the historical baseline. RC7.2 withdrew the invalid 20/20 mutation verdict and reported 31/31 expected-code controls with a clean pristine control. The same selected 192 audio files scored Q3O 4.699324 after fixing the local HF judge's 30-second truncation (legacy 4.363322 retained). PER stays 8.702155%; SongBench 6.74099, MuLan 0.507012 and AllMusicCaps 0.407567 are unchanged. Four RC7.2 point estimates exceed the paper references; full statistical non-inferiority and CUDA equivalence are not established.
+**Status (RC7.3-B — conditional single-host developer reference):** RC7.3-B closed the remaining evidence legs on the original W7900D host: **83,390/83,390 frozen entries fully re-hashed** (0 modified/missing/error, re-verified again after all experiments); the hardened raw-evidence audit and five-metric recomputation re-executed ALL-PASS with every published value reproduced exactly; mutation assurance re-executed 31/31 KILLED with expected codes; the Q3O processor boundary regression reproduced the 30 s truncation defect and its fix at source level (upstream reproducer included); a **genuinely fresh evaluator workspace** (4 new venvs, freeze-pinned, model hashes verified) physically re-ran all five metrics on frozen audio — SongBench/MuLan/AMC 24/24 receipts byte-equal, Q3O corrected 8/8 token-identical, PER with 8/8 selection identity; the PER anomalies were reproduced to 4 decimals with mechanisms adjudicated (audio-level attractors + batch-context sensitivity); active cancellation + unfinished-slot resume now proven for both generation and evaluator. Historical RC7.1/RC7.2 results (Q3O legacy 4.363322 / corrected 4.699324, PER 8.702155%, SongBench 6.74099, MuLan 0.507012, AMC 0.407567) are unchanged — RC7.3-B is verification, not rescoring.
 
-- **Performance reference:** 384 candidates in 26.26 h; per-candidate RTF mean 1.007, P50 0.99. A 39.9 s naturally ended sample took 35.9 s server / 51.4 s client, not a reliable 40 s duration guarantee (1/40 duration hits). 374/384 both-stage EOS; 10 truncations retained.
-- **Reproduction:** seven source-pinned patches and opt-in `performance-rc7` profile; historical same-host fresh-clone generation PASS. Fresh-workspace evaluator installation, independent host/human reproduction and author/AMD acceptance remain incomplete.
-- **Evidence boundaries:** 83,390 protected entries located in the previous recheck, 80,074 rehashed; full rehash pending. Five historical restricted-content blobs require owner/rights disposition. No publication or independent release approval claimed.
+- **Performance reference:** 384 candidates in 26.26 h; per-candidate RTF mean 1.007, P50 0.99. A 39.9 s naturally ended sample took 35.9 s server / 51.4 s client, not a reliable 40 s duration guarantee (1/40 duration hits — duration control is EXCLUDED from the developer-reference scope). 374/384 both-stage EOS; 10 truncations retained. The historical "+15.7% throughput" was a mixed-denominator comparison; the same-denominator (request-occupied) figure is +23.93%.
+- **Reproduction:** seven source-pinned patches and opt-in `performance-rc7` profile; fresh-workspace evaluator installation + physical five-metric pilot now PASS (same-host); independent host/human reproduction and author/AMD acceptance remain open.
+- **Evidence boundaries:** 83,390/83,390 protected entries fully verified (symlink entries verified at resolved target, disclosed). Five historical restricted-content blobs + one text-bearing window in the historical RC7.2 final report require owner/rights disposition. No publication or independent release approval claimed.
 
-See [RC7.3-A reconciliation](reports/w7900_rc7_3_a/RC73_A_REPORT.md), [successor gate ledger](reports/w7900_rc7_3_a/01_RECONCILED_GATE_LEDGER.json), and [historical RC7.2 reports](reports/w7900_rc7_2/). The older RC7.1 and RC7 records below are retained for lineage, not current release authority.
+See the [RC7.3-B final report](reports/w7900_rc7_3_b/FINAL_REPORT_ZH.md), the [evidence-derived gate ledger](reports/w7900_rc7_3_b/B10_RECONCILED_GATE_LEDGER.json), [RC7.3-A reconciliation](reports/w7900_rc7_3_a/RC73_A_REPORT.md), and [historical RC7.2 reports](reports/w7900_rc7_2/). The older RC7.1 and RC7 records below are retained for lineage, not current release authority.
+
+**Evaluator arms (EXPLICIT selection — the legacy command never silently runs the corrected metric):**
+
+```bash
+# corrected full-audio Q3O (the RC7.2 fix; arm identity fb0dc1c4…/fresh ed29a97e…):
+python3 scripts/rc73_eval_profile.py --profile all-corrected \
+    --repo <repo> --evaluator-root <wsb_metrics> --per-venv <per-asr python> \
+    --campaign <campaign_dir> --out <eval_out> --exec
+# legacy 30 s-truncated Q3O (RC7.1 numerical reproducibility; arm identity e1f61650…):
+python3 scripts/rc73_eval_profile.py --profile all-legacy ... --exec
+```
 
 **Quickstart (performance profile, gfx1100):**
 
@@ -23,8 +34,9 @@ export SGLANG_YUE2_JIT_GEMV=1    # AR decode: -10-20%/token (quality-gated)
 # 4. WildSongBench full campaign (384 candidates, official protocol)
 python3 scripts/rc71_campaign_driver.py --runs runs/<run_id> --run-id <run_id> \
     --generation-identity <identity.json> --arm B3
-# 5. historical RC7.1 five-metric workflow (legacy Q3O; corrected Q3O uses rc72_q3o_rescore.py)
-python3 scripts/rc71_eval_orchestrate.py --campaign runs/<run_id> --out eval/
+# 5. five-metric evaluation with EXPLICIT arm selection (see rc73_eval_profile.py):
+#    all-corrected = full-audio Q3O (RC7.2 fix); all-legacy = RC7.1 semantics
+python3 scripts/rc73_eval_profile.py --profile all-corrected --campaign runs/<run_id> --out eval/ --exec
 ```
 
 **Status (2026-11-28, RC6.1 — v1.0-rc2, this branch):** Developer Trust +
