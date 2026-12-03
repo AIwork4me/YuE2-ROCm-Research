@@ -1,0 +1,117 @@
+diff --git a/src/ggml-cuda/ggml-cuda.cu b/src/ggml-cuda/ggml-cuda.cu
+index ec48bfb..a013189 100644
+--- a/src/ggml-cuda/ggml-cuda.cu
++++ b/src/ggml-cuda/ggml-cuda.cu
+@@ -2308,7 +2308,16 @@ static void ggml_hip_record_route(const char * label) {
+ static void ggml_hip_record_route(const char *) {}
+ #endif
+ 
++#include "yr-head-bf16.cuh"
++
+ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst) {
++
++#if defined(GGML_USE_HIP) && defined(_WIN32)
++    if (ggml_hip_try_bf16_head(ctx, src0, src1, dst)) {
++        ggml_hip_record_route("author-adapter");
++        return;
++    }
++#endif
+     GGML_TENSOR_BINARY_OP_LOCALS
+ 
+     if (ggml_cuda_op_mul_mat_use_fwht(dst) && ggml_cuda_op_fwht(ctx, src1, dst)) {
+diff --git a/src/ggml-cuda/yr-head-bf16.cuh b/src/ggml-cuda/yr-head-bf16.cuh
+new file mode 100644
+index 0000000..27a4d2f
+--- /dev/null
++++ b/src/ggml-cuda/yr-head-bf16.cuh
+@@ -0,0 +1,90 @@
++// SPDX-License-Identifier: Apache-2.0
++// Adapted from the wave/LDS design in yiakwy-xpu-ml-framework-team's
++// AMD-sglang-benchmark-fork, PR #5 at 3ec259fc297582d343d5791060aa64b9441e6c51.
++// The F32 input/output, gfx1151 dispatch guards and addressing are new here.
++#pragma once
++
++#if defined(GGML_USE_HIP) && defined(_WIN32)
++static __global__ __launch_bounds__(128) void ggml_hip_bf16_head(
++        const uint16_t * __restrict__ weight, const float * __restrict__ input,
++        float * __restrict__ output, int rows) {
++    constexpr int k = 2048;
++    __shared__ float activation[k];
++
++    for (int i = threadIdx.x; i < k; i += blockDim.x) {
++        activation[i] = input[i];
++    }
++    __syncthreads();
++
++    const int lane = threadIdx.x % 32;
++    const int row_base = int(blockIdx.x) * 16 + (threadIdx.x / 32) * 4;
++    float sums[4] = {};
++    for (int column = 8 * lane; column < k; column += 256) {
++        float values[8];
++#pragma unroll
++        for (int i = 0; i < 8; ++i) {
++            values[i] = activation[column + i];
++        }
++#pragma unroll
++        for (int r = 0; r < 4; ++r) {
++            const int row = row_base + r;
++            if (row < rows) {
++                const auto * aligned = reinterpret_cast<const uint4 *>(weight + size_t(row) * k + column);
++                const uint4 packed = *aligned;
++                const uint32_t pairs[] = {packed.x, packed.y, packed.z, packed.w};
++#pragma unroll
++                for (int j = 0; j < 4; ++j) {
++                    sums[r] = fmaf(__uint_as_float(pairs[j] << 16), values[j * 2], sums[r]);
++                    sums[r] = fmaf(__uint_as_float(pairs[j] & 0xffff0000u), values[j * 2 + 1], sums[r]);
++                }
++            }
++        }
++    }
++#pragma unroll
++    for (int r = 0; r < 4; ++r) {
++#pragma unroll
++        for (int offset = 16; offset > 0; offset /= 2) {
++            sums[r] += __shfl_down(sums[r], offset, 32);
++        }
++        if (lane == 0 && row_base + r < rows) {
++            output[row_base + r] = sums[r];
++        }
++    }
++}
++
++static bool ggml_hip_try_bf16_head(
++        ggml_backend_cuda_context & ctx, const ggml_tensor * w, const ggml_tensor * x, ggml_tensor * y) {
++    static const bool enabled = ggml_cuda_env_flag("YUE2_HIP_EXPERIMENT_BF16_HEAD");
++    if (!enabled || w->type != GGML_TYPE_BF16 || x->type != GGML_TYPE_F32 || y->type != GGML_TYPE_F32 ||
++            strcmp(y->name, "logits") != 0 || w->ne[0] != 2048 || x->ne[0] != 2048 ||
++            (w->ne[1] != 32769 && w->ne[1] != 151849) || y->ne[0] != w->ne[1] ||
++            ggml_nrows(x) != 1 || ggml_nrows(y) != 1 || w->ne[2] != 1 || w->ne[3] != 1) {
++        return false;
++    }
++    const auto & device = ggml_cuda_info().devices[ctx.device];
++    if (device.cc != GGML_CUDA_CC_OFFSET_AMD + 0x1151 || device.warp_size != 32 ||
++            !ggml_is_contiguous(w) || !ggml_is_contiguous(x) || !ggml_is_contiguous(y) ||
++            reinterpret_cast<uintptr_t>(w->data) % 16 || reinterpret_cast<uintptr_t>(x->data) % sizeof(float) ||
++            reinterpret_cast<uintptr_t>(y->data) % sizeof(float)) {
++        return false;
++    }
++    const auto type = ggml_backend_cuda_buffer_type(ctx.device);
++    if (!w->buffer || !x->buffer || !y->buffer ||
++            w->buffer->buft != type || x->buffer->buft != type || y->buffer->buft != type) {
++        return false;
++    }
++    const int rows = int(w->ne[1]);
++    static thread_local bool logged_abc = false;
++    static thread_local bool logged_semantic = false;
++    bool & logged = rows == 151849 ? logged_abc : logged_semantic;
++    if (!logged) {
++        fprintf(stderr, "[YR11-BF16-HEAD] gfx1151,BF16,F32,F32,K=2048,rows=%d\n", rows);
++        logged = true;
++    }
++    ggml_hip_bf16_head<<<(rows + 15) / 16, 128, 0, ctx.stream()>>>(
++        static_cast<const uint16_t *>(w->data), static_cast<const float *>(x->data),
++        static_cast<float *>(y->data), rows);
++    CUDA_CHECK(hipGetLastError());
++    return true;
++}
++#endif

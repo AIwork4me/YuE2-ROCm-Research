@@ -1,0 +1,29 @@
+{
+  "disposition": "NOT_ESTABLISHED",
+  "assets": [
+    {
+      "id": "host/hip/vae instrumentation",
+      "status": "RESEARCH_ONLY",
+      "license": "MIT",
+      "rollback": "omit patches 0001–0004"
+    },
+    {
+      "id": "gfx1151 BF16 head adapter",
+      "status": "REJECTED",
+      "license": "Apache-2.0",
+      "supported_architecture": "gfx1151",
+      "contract": "BF16 weights, F32 activation/output, batch 1, phase head",
+      "numeric_scope": "real weight and synthetic activation fixture",
+      "semantic_fixed_workload_speedup": 0.5240877482256793,
+      "e2e_benefit": "NOT_RUN",
+      "rollback": "leave YUE2_HIP_EXPERIMENT_BF16_HEAD unset or omit patch 0005"
+    },
+    {
+      "id": "scoped VAE transpose precision",
+      "status": "REJECTED",
+      "license": "MIT",
+      "numeric_scope": "strict 525-frame control remains FAIL",
+      "rollback": "omit patch 0006"
+    }
+  ]
+}

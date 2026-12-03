@@ -1,0 +1,203 @@
+diff --git a/src/generate.h b/src/generate.h
+index 6d11ab0..a5bba59 100644
+--- a/src/generate.h
++++ b/src/generate.h
+@@ -177,6 +177,7 @@ static bool yue2_generate(Qwen3LM *                             lm,
+     const bool                    steered = harmony && phase == YUE2_PHASE_ABC && harmony->cfg.active();
+     std::vector<Yue2HarmonyState> chords(steered ? (size_t) B : 0);
+     std::vector<float>            steered_logits;
++    const bool profile = std::getenv("YUE2_PROFILE_HOST") != nullptr;
+     int                        step = carried_n;
+     for (;; step++) {
+         if (cancelled && cancelled(cancel_data)) {
+@@ -205,8 +206,16 @@ static bool yue2_generate(Qwen3LM *                             lm,
+                         logits = steered_logits.data();
+                     }
+                 }
++                const Timer distribution_timer;
+                 yue2_distribution(logits, s, g.tokens, step, phase, candidates);
++                const double distribution_ms = profile ? distribution_timer.ms() : 0;
++                const Timer draw_timer;
+                 int token = yue2_draw(candidates, seed + i, step);
++                if (profile) {
++                    const double draw_ms = draw_timer.ms();
++                    fprintf(stderr, "[YR11-SAMPLE] %s,%d,%d,%zu,%.6f,%.6f\n",
++                            label, step, i, candidates.size(), distribution_ms, draw_ms);
++                }
+                 tokens[i] = token;
+                 if (token == end) {
+                     g.truncated = false;
+diff --git a/src/nar.h b/src/nar.h
+index 347a575..c8dfcc8 100644
+--- a/src/nar.h
++++ b/src/nar.h
+@@ -499,10 +499,14 @@ static bool nar_velocity(Yue2NAR *            n,
+                          int                  kv_set,
+                          float                raw_t,
+                          float *              v_out) {
++    const bool profile = std::getenv("YUE2_PROFILE_HOST") != nullptr;
++    const Timer build_timer;
+     if (!nar_build_graph(n, kv, T_lat, M, ar_len, kv_set)) {
+         return false;
+     }
+ 
++    const double build_ms = profile ? build_timer.ms() : 0;
++    const Timer alloc_timer;
+     // Every evaluation allocates the graph before uploading and computing:
+     // the topology is identical so the allocation is stable and the backend
+     // graph cache stays hot.
+@@ -512,6 +516,8 @@ static bool nar_velocity(Yue2NAR *            n,
+         return false;
+     }
+ 
++    const double alloc_ms = profile ? alloc_timer.ms() : 0;
++    const Timer input_timer;
+     // LATENT_START and LATENT_END are zero rows around every variation
+     int    N     = T_lat + 2;
+     size_t block = (size_t) n->latent_dim * T_lat;
+@@ -526,12 +532,21 @@ static bool nar_velocity(Yue2NAR *            n,
+     nar_time_features(nar_shift_t(n, raw_t), feats);
+     ggml_backend_tensor_set(n->in_time, feats, 0, sizeof(feats));
+ 
++    const double input_ms = profile ? input_timer.ms() : 0;
++    const Timer compute_timer;
+     const enum ggml_status status = ggml_backend_sched_graph_compute(n->sched, n->graph);
++    const double compute_ms = profile ? compute_timer.ms() : 0;
+     if (status != GGML_STATUS_SUCCESS) {
+         fprintf(stderr, "[NAR] FATAL: graph compute failed (status %d) for T_lat=%d\n", (int) status, T_lat);
+         return false;
+     }
++    const Timer read_timer;
+     ggml_backend_tensor_get(n->out_v, v_out, 0, block * M * sizeof(float));
++    if (profile) {
++        const double read_ms = read_timer.ms();
++        fprintf(stderr, "[YR11-NAR] %d,%d,%d,%.9g,%.6f,%.6f,%.6f,%.6f,%.6f\n",
++                T_lat, M, ar_len, (double) raw_t, build_ms, alloc_ms, input_ms, compute_ms, read_ms);
++    }
+     return true;
+ }
+ 
+diff --git a/src/qwen3-lm.h b/src/qwen3-lm.h
+index b57c3e6..2f80232 100644
+--- a/src/qwen3-lm.h
++++ b/src/qwen3-lm.h
+@@ -4,6 +4,7 @@
+ // static graph, untied lm_head
+ // The AR half of the MoT backbone: the nar_* weight set is read by nar.h
+ #pragma once
++#include "timer.h"
+ 
+ #include "adapter.h"
+ #include "graph-arena.h"
+@@ -904,6 +905,8 @@ static void qw3lm_forward_batch(Qwen3LM *      m,
+         lgt         = m->batch_graph.lgt;
+     }
+ 
++    const bool profile = std::getenv("YUE2_PROFILE_HOST") != nullptr;
++    const Timer input_timer;
+     // Set token IDs
+     ggml_backend_tensor_set(token_ids_t, token_ids, 0, N * sizeof(int));
+ 
+@@ -935,10 +938,20 @@ static void qw3lm_forward_batch(Qwen3LM *      m,
+     }
+     ggml_backend_tensor_set(attn_mask, m->batch_graph.mask_data.data(), 0,
+                             m->batch_graph.mask_data.size() * sizeof(uint16_t));
++    const double input_ms = profile ? input_timer.ms() : 0;
++    const Timer compute_timer;
+     static_graph_compute(&m->batch_graph.graph, m->backend, m->sched, gf);
++    const double compute_ms = profile ? compute_timer.ms() : 0;
+ 
+     // Read logits [rows, N]
+-    ggml_backend_tensor_get(lgt, logits, 0, (size_t) rows * N * sizeof(float));
++    const Timer read_timer;
++    const size_t logits_bytes = (size_t) rows * N * sizeof(float);
++    ggml_backend_tensor_get(lgt, logits, 0, logits_bytes);
++    if (profile) {
++        const double read_ms = read_timer.ms();
++        fprintf(stderr, "[YR11-LM] %d,%d,%d,%d,%zu,%.6f,%.6f,%.6f\n",
++                kv->pos[kv_sets[0]], N, row0, rows, logits_bytes, input_ms, compute_ms, read_ms);
++    }
+ 
+     // Advance all KV positions. The arena and the sched allocation
+     // persist into the next forward.
+diff --git a/src/vae.h b/src/vae.h
+index 7fbcfc4..6c685f4 100644
+--- a/src/vae.h
++++ b/src/vae.h
+@@ -371,6 +371,46 @@ static struct ggml_tensor * vae_ggml_build_graph(struct ggml_context * ctx,
+     return x;  // [T_audio, 2]
+ }
+ 
++// Research-only readback of the first convolution. A scheduler tap splits
++// execution at the observed nodes, so these dumps are not performance runs.
++struct VaeFirstConvTrace {
++    ggml_tensor * nodes[4] = {};
++    const char * directory;
++    int window;
++    int start;
++    bool failed = false;
++};
++
++static bool vae_trace_first_conv(ggml_tensor * tensor, bool ask, void * opaque) {
++    auto & trace = *static_cast<VaeFirstConvTrace *>(opaque);
++    for (int i = 0; i < 4; ++i) {
++        if (trace.nodes[i] != tensor) {
++            continue;
++        }
++        if (ask) {
++            return true;
++        }
++        const size_t bytes = ggml_nbytes(tensor);
++        std::vector<uint8_t> data(bytes);
++        ggml_backend_tensor_get(tensor, data.data(), 0, bytes);
++        const std::string path = std::string(trace.directory) + "/vae-" + std::to_string(trace.window) +
++                                 "-" + std::to_string(trace.start) + "-" + std::to_string(i) + ".bin";
++        FILE * file = fopen(path.c_str(), "wb");
++        if (file) {
++            const bool wrote = fwrite(data.data(), 1, bytes, file) == bytes;
++            const bool closed = fclose(file) == 0;
++            trace.failed |= !wrote || !closed;
++        } else {
++            trace.failed = true;
++        }
++        fprintf(stderr, "[VAE-tap] window=%d offset=%d tensor=%d op=%s type=%s ne0=%lld ne1=%lld bytes=%zu\n",
++                trace.window, trace.start, i, ggml_op_name(tensor->op), ggml_type_name(tensor->type),
++                (long long) tensor->ne[0], (long long) tensor->ne[1], bytes);
++        return true;
++    }
++    return false;
++}
++
+ // Core compute: ensure graph cached, set input, run. Returns T_audio or -1.
+ // Output remains in m->graph_output for caller to read as needed.
+ static int vae_ggml_compute(VAEGGML *     m,
+@@ -435,7 +475,29 @@ static int vae_ggml_compute(VAEGGML *     m,
+     }
+     ggml_backend_tensor_set(m->graph_input, m->scratch_in.data(), 0, in_size * sizeof(float));
+ 
++    const char * trace_dir = std::getenv("YUE2_VAE_FIRST_CONV_TRACE");
++    VaeFirstConvTrace trace = {{}, trace_dir, T_latent, win_start};
++    if (trace_dir) {
++        const ggml_op wanted[] = { GGML_OP_IM2COL, GGML_OP_MUL_MAT, GGML_OP_CONT, GGML_OP_ADD };
++        int found = 0;
++        for (int i = 0; i < ggml_graph_n_nodes(m->graph) && found < 4; ++i) {
++            ggml_tensor * node = ggml_graph_node(m->graph, i);
++            if (node->op == wanted[found]) {
++                trace.nodes[found++] = node;
++            }
++        }
++        if (found != 4) {
++            return -1;
++        }
++        ggml_backend_sched_set_eval_callback(m->sched, vae_trace_first_conv, &trace);
++    }
+     const enum ggml_status status = ggml_backend_sched_graph_compute(m->sched, m->graph);
++    if (trace_dir) {
++        ggml_backend_sched_set_eval_callback(m->sched, nullptr, nullptr);
++        if (trace.failed) {
++            return -1;
++        }
++    }
+     if (status != GGML_STATUS_SUCCESS) {
+         fprintf(stderr, "[VAE] FATAL: graph compute failed (status %d) for T=%d at %d\n", (int) status, T_latent, win_start);
+         return -1;

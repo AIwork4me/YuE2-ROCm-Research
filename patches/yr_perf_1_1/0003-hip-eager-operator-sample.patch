@@ -1,0 +1,191 @@
+diff --git a/src/ggml-cuda/ggml-cuda.cu b/src/ggml-cuda/ggml-cuda.cu
+index b3244cf..ec48bfb 100644
+--- a/src/ggml-cuda/ggml-cuda.cu
++++ b/src/ggml-cuda/ggml-cuda.cu
+@@ -1,3 +1,5 @@
++#include <chrono>
++
+ #include "ggml-cuda.h"
+ #include "ggml-impl.h"
+ #include "ggml-backend-impl.h"
+@@ -2212,6 +2214,100 @@ static bool ggml_cuda_should_fuse_mul_mat_q(const ggml_tensor * up, const ggml_t
+     return ggml_cuda_mmq_fusion_is_efficient(x_up->type, x_up->ne[1], ncols, nchannels, device);
+ }
+ 
++#if defined(GGML_USE_HIP)
++static thread_local const char * ggml_hip_operator_route = nullptr;
++
++// One NAR graph and the first two eager logits graphs of each phase.
++// Synchronizing each dispatch deliberately serializes this diagnostic.
++static bool ggml_hip_sample_operators(const ggml_cgraph * graph, bool use_graph) {
++    static const bool enabled = ggml_cuda_env_flag("YUE2_HIP_SAMPLE_OPERATORS");
++    if (!enabled || use_graph || graph->n_nodes < 100) {
++        return false;
++    }
++    static thread_local int abc = 0;
++    static thread_local int semantic = 0;
++    static thread_local int nar = 0;
++    const auto * out = graph->nodes[graph->n_nodes - 1];
++    if (strcmp(out->name, "nar_velocity") == 0) {
++        return nar++ == 0;
++    }
++    if (strcmp(out->name, "logits") == 0) {
++        return out->ne[0] == 151849 ? abc++ < 2 : out->ne[0] == 32769 && semantic++ < 2;
++    }
++    return false;
++}
++
++struct ggml_hip_operator_span {
++    bool enabled;
++    hipStream_t stream = nullptr;
++    hipEvent_t start = nullptr;
++    hipEvent_t end = nullptr;
++    hipError_t status = hipSuccess;
++    std::chrono::steady_clock::time_point start_wall;
++
++    ggml_hip_operator_span(bool sample, ggml_backend_cuda_context * ctx) : enabled(sample) {
++        if (!enabled) {
++            return;
++        }
++        stream = ctx->stream();
++        status = hipEventCreate(&start);
++        if (status == hipSuccess) {
++            status = hipEventCreate(&end);
++        }
++        if (status == hipSuccess) {
++            status = hipEventRecord(start, stream);
++        }
++        ggml_hip_operator_route = "dispatch";
++        start_wall = std::chrono::steady_clock::now();
++    }
++
++    void finish(const ggml_tensor * node, const ggml_tensor * graph_out, int consumed) {
++        if (!enabled) {
++            return;
++        }
++        if (status == hipSuccess) {
++            status = hipEventRecord(end, stream);
++        }
++        if (status == hipSuccess) {
++            status = hipEventSynchronize(end);
++        }
++        const double wall = std::chrono::duration<double, std::milli>(
++            std::chrono::steady_clock::now() - start_wall).count();
++        float elapsed = 0;
++        if (status == hipSuccess) {
++            status = hipEventElapsedTime(&elapsed, start, end);
++        }
++        const auto * a = node->src[0];
++        const auto * b = node->src[1];
++        fprintf(stderr, "[YR11-OP]\t%s\t%lld\t%s\t%d\t%s\t%s\t%s\t%lld\t%lld\t%lld\t%lld\t%lld\t%.6f\t%.6f\t%d\n",
++                graph_out->name, (long long) graph_out->ne[0], ggml_op_name(node->op), consumed,
++                consumed > 1 ? "fused" : ggml_hip_operator_route,
++                a ? ggml_type_name(a->type) : "", b ? ggml_type_name(b->type) : "",
++                (long long) (a ? a->ne[0] : 0), (long long) (a ? a->ne[1] : 0),
++                (long long) (b ? b->ne[1] : 0), (long long) node->ne[0], (long long) node->ne[1],
++                (double) elapsed, wall, (int) status);
++        ggml_hip_operator_route = nullptr;
++    }
++
++    ~ggml_hip_operator_span() {
++        if (end) {
++            hipEventDestroy(end);
++        }
++        if (start) {
++            hipEventDestroy(start);
++        }
++    }
++};
++
++static void ggml_hip_record_route(const char * label) {
++    if (ggml_hip_operator_route) {
++        ggml_hip_operator_route = label;
++    }
++}
++#else
++static void ggml_hip_record_route(const char *) {}
++#endif
++
+ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst) {
+     GGML_TENSOR_BINARY_OP_LOCALS
+ 
+@@ -2225,6 +2321,7 @@ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor
+     const bool bad_padding_clear = ggml_backend_buffer_get_usage(src0->buffer) == GGML_BACKEND_BUFFER_USAGE_COMPUTE
+         && ggml_nbytes(src0) != ggml_backend_buffer_get_alloc_size(src0->buffer, src0) && src0->view_src;
+     if (bad_padding_clear || src1->type != GGML_TYPE_F32 || dst->type != GGML_TYPE_F32) {
++        ggml_hip_record_route("BLAS");
+         ggml_cuda_mul_mat_cublas(ctx, src0, src1, dst);
+         return;
+     }
+@@ -2235,6 +2332,7 @@ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor
+     if (ggml_cuda_should_use_mmvf(src0->type, cc, warp_size, src0->ne, src0->nb, ne11)) {
+         // The custom F16 vector kernel can be used over batched cuBLAS GEMM.
+         // But this is only faster for GPUs without tensor cores or with a thin src0 matrix (particularly KQV in attention)
++        ggml_hip_record_route("MMVF");
+         ggml_cuda_mul_mat_vec_f(ctx, src0, src1, nullptr, dst);
+         return;
+     }
+@@ -2249,21 +2347,26 @@ static void ggml_cuda_mul_mat(ggml_backend_cuda_context & ctx, const ggml_tensor
+         dst_vec.nb[1] = dst_vec.nb[0]*ne11;
+         dst_vec.nb[2] = dst_vec.nb[1];
+         dst_vec.nb[3] = dst_vec.nb[1];
++        ggml_hip_record_route("MMVF");
+         ggml_cuda_mul_mat_vec_f(ctx, src1, src0, nullptr, &dst_vec);
+         return;
+     }
+     if (ggml_cuda_should_use_mmf(src0->type, cc, warp_size, src0->ne, src0->nb, ne11, /*mul_mat_id =*/ false)) {
++        ggml_hip_record_route("MMF");
+         ggml_cuda_mul_mat_f(ctx, src0, src1, nullptr, dst);
+         return;
+     }
+     if (ggml_cuda_should_use_mmvq(src0->type, cc, ne11)) {
++        ggml_hip_record_route("MMVQ");
+         ggml_cuda_mul_mat_vec_q(ctx, src0, src1, nullptr, dst);
+         return;
+     }
+     if (ggml_cuda_should_use_mmq(src0->type, cc, ne11, /*n_experts =*/ 0)) {
++        ggml_hip_record_route("MMQ");
+         ggml_cuda_mul_mat_q(ctx, src0, src1, nullptr, dst);
+         return;
+     }
++    ggml_hip_record_route("BLAS");
+     ggml_cuda_mul_mat_cublas(ctx, src0, src1, dst);
+ }
+ 
+@@ -4958,6 +5061,10 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
+                 stream_ctx.concurrent_events.clear();
+             }
+ 
++#if defined(GGML_USE_HIP)
++            const bool sample_operators = ggml_hip_sample_operators(cgraph, use_cuda_graph);
++            const auto * graph_output = cgraph->n_nodes ? cgraph->nodes[cgraph->n_nodes - 1] : nullptr;
++#endif
+             for (int i = 0; i < cgraph->n_nodes; i++) {
+                 ggml_tensor * node = cgraph->nodes[i];
+ #ifdef USE_CUDA_GRAPH
+@@ -5009,9 +5116,15 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
+                     continue;
+                 }
+ 
++#if defined(GGML_USE_HIP)
++                ggml_hip_operator_span operator_span(sample_operators, cuda_ctx);
++#endif
+                 int nodes_to_skip = ggml_cuda_try_fuse(cuda_ctx, cgraph, i);
+ 
+                 if (nodes_to_skip != 0) {
++#if defined(GGML_USE_HIP)
++                    operator_span.finish(node, graph_output, nodes_to_skip + 1);
++#endif
+ #ifdef GGML_CUDA_DEBUG
+                     const int last_fused = i + nodes_to_skip;
+                     GGML_LOG_INFO("nodes_fused: %d, first: %s (%s), last: %s (%s)\n",
+@@ -5039,6 +5152,9 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
+ #endif  // NDEBUG
+ 
+                 bool ok = ggml_cuda_compute_forward(*cuda_ctx, node);
++#if defined(GGML_USE_HIP)
++                operator_span.finish(node, graph_output, 1);
++#endif
+                 if (!ok) {
+                     GGML_LOG_ERROR("%s: op not supported %s (%s)\n", __func__, node->name, ggml_op_name(node->op));
+                 }

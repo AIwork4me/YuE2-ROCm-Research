@@ -8,6 +8,10 @@ on:
       - 'tests/yr_perf_1_0/**'
       - 'patches/yr_perf_1_0/**'
       - 'reports/windows_gfx1151_yr_perf_1_0/**'
+      - 'scripts/yr_perf_1_1/**'
+      - 'tests/yr_perf_1_1/**'
+      - 'patches/yr_perf_1_1/**'
+      - 'reports/windows_gfx1151_yr_perf_1_1/**'
 
 jobs:
   observation-tests:
@@ -21,6 +25,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pytest
-      - run: python -m compileall -q scripts/yr_perf_1_0
-      - run: python -m pytest -q tests/yr_perf_1_0
+      - run: python -m compileall -q scripts/yr_perf_1_0 scripts/yr_perf_1_1
+      - run: python -m pytest -q tests/yr_perf_1_0 tests/yr_perf_1_1
       - run: python scripts/public_evidence_guard.py

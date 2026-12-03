@@ -1,0 +1,41 @@
+diff --git a/src/vae.h b/src/vae.h
+index 6c685f4..dde0943 100644
+--- a/src/vae.h
++++ b/src/vae.h
+@@ -374,7 +374,7 @@ static struct ggml_tensor * vae_ggml_build_graph(struct ggml_context * ctx,
+ // Research-only readback of the first convolution. A scheduler tap splits
+ // execution at the observed nodes, so these dumps are not performance runs.
+ struct VaeFirstConvTrace {
+-    ggml_tensor * nodes[4] = {};
++    ggml_tensor * nodes[7] = {};
+     const char * directory;
+     int window;
+     int start;
+@@ -383,7 +383,7 @@ struct VaeFirstConvTrace {
+ 
+ static bool vae_trace_first_conv(ggml_tensor * tensor, bool ask, void * opaque) {
+     auto & trace = *static_cast<VaeFirstConvTrace *>(opaque);
+-    for (int i = 0; i < 4; ++i) {
++    for (int i = 0; i < 7; ++i) {
+         if (trace.nodes[i] != tensor) {
+             continue;
+         }
+@@ -478,15 +478,15 @@ static int vae_ggml_compute(VAEGGML *     m,
+     const char * trace_dir = std::getenv("YUE2_VAE_FIRST_CONV_TRACE");
+     VaeFirstConvTrace trace = {{}, trace_dir, T_latent, win_start};
+     if (trace_dir) {
+-        const ggml_op wanted[] = { GGML_OP_IM2COL, GGML_OP_MUL_MAT, GGML_OP_CONT, GGML_OP_ADD };
++        const ggml_op wanted[] = { GGML_OP_IM2COL, GGML_OP_MUL_MAT, GGML_OP_CONT, GGML_OP_ADD, GGML_OP_ADD, GGML_OP_CONT, GGML_OP_MUL_MAT };
+         int found = 0;
+-        for (int i = 0; i < ggml_graph_n_nodes(m->graph) && found < 4; ++i) {
++        for (int i = 0; i < ggml_graph_n_nodes(m->graph) && found < 7; ++i) {
+             ggml_tensor * node = ggml_graph_node(m->graph, i);
+             if (node->op == wanted[found]) {
+                 trace.nodes[found++] = node;
+             }
+         }
+-        if (found != 4) {
++        if (found != 7) {
+             return -1;
+         }
+         ggml_backend_sched_set_eval_callback(m->sched, vae_trace_first_conv, &trace);

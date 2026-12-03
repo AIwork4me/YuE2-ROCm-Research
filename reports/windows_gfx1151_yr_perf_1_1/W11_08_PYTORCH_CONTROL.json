@@ -1,0 +1,57 @@
+[
+  {
+    "mode": "default",
+    "serialize_kernel": null,
+    "torch": "2.12.0+rocm7.14.0",
+    "compiled_hip": "7.14.60850",
+    "device_count": 1,
+    "hip_runtime": {
+      "origin": "app/SDK wheel",
+      "sha256": "b4b4799f5deafb81ff735e077b0efe95fb98abe728a2a98efa713b1c6f8bd1a2"
+    },
+    "gfx": "gfx1151",
+    "allocation": true,
+    "fill": "PASS",
+    "error": "miopenStatusInternalError",
+    "failed_stage": "conv1d"
+  },
+  {
+    "mode": "serialize-3",
+    "serialize_kernel": "3",
+    "torch": "2.12.0+rocm7.14.0",
+    "compiled_hip": "7.14.60850",
+    "device_count": 1,
+    "hip_runtime": {
+      "origin": "app/SDK wheel",
+      "sha256": "b4b4799f5deafb81ff735e077b0efe95fb98abe728a2a98efa713b1c6f8bd1a2"
+    },
+    "gfx": "gfx1151",
+    "allocation": true,
+    "fill": "PASS",
+    "error": "miopenStatusInternalError",
+    "failed_stage": "conv1d"
+  },
+  {
+    "mode": "serialize-1",
+    "serialize_kernel": "1",
+    "torch": "2.12.0+rocm7.14.0",
+    "compiled_hip": "7.14.60850",
+    "device_count": 1,
+    "hip_runtime": {
+      "origin": "app/SDK wheel",
+      "sha256": "b4b4799f5deafb81ff735e077b0efe95fb98abe728a2a98efa713b1c6f8bd1a2"
+    },
+    "gfx": "gfx1151",
+    "allocation": true,
+    "fill": "PASS",
+    "error": "miopenStatusInternalError",
+    "failed_stage": "conv1d"
+  },
+  {
+    "mode": "system32",
+    "exit": -1073741819,
+    "hex": "0xc0000005",
+    "status": "FAIL",
+    "reported_preloaded_runtime": "System32/amdhip64_7.dll"
+  }
+]
