@@ -1,0 +1,70 @@
+{
+ "schema": "rc74_f02_kernel_numerics/1",
+ "gpu": "AMD Radeon Pro W7900D",
+ "arch": "gfx1100",
+ "torch": "2.12.0+rocm7.14.1",
+ "lm_head_key": "lm_head.weight",
+ "lm_head_shape": [
+  184704,
+  2048
+ ],
+ "logits_decision": {
+  "same_argmax": true,
+  "top1_ref": 355,
+  "top1_gemv": 355,
+  "top1_top2_margin_ref": 1.15625,
+  "max_abs_diff_vs_margin": 0.013513513840734959,
+  "topk_analysis": [
+   {
+    "k": 1,
+    "set_overlap": 1,
+    "same_set": true
+   },
+   {
+    "k": 5,
+    "set_overlap": 5,
+    "same_set": true
+   },
+   {
+    "k": 32,
+    "set_overlap": 32,
+    "same_set": true
+   },
+   {
+    "k": 128,
+    "set_overlap": 128,
+    "same_set": true
+   },
+   {
+    "k": 512,
+    "set_overlap": 512,
+    "same_set": true
+   }
+  ]
+ },
+ "gemv_ab": [
+  {
+   "trial": 0,
+   "max_abs_diff": 0.015625,
+   "mean_abs_diff": 5.936096840741811e-07,
+   "max_rel_diff": 0.1325301229953766,
+   "bitwise_identical": false
+  },
+  {
+   "trial": 1,
+   "max_abs_diff": 0.015625,
+   "mean_abs_diff": 1.5058908502396662e-06,
+   "max_rel_diff": 0.03125,
+   "bitwise_identical": false
+  },
+  {
+   "trial": 2,
+   "max_abs_diff": 0.015625,
+   "mean_abs_diff": 9.83745053417806e-07,
+   "max_rel_diff": 0.1387283205986023,
+   "bitwise_identical": false
+  }
+ ],
+ "elapsed_s": 4.3,
+ "verdict": "NUMERIC_ONLY_NO_DECISION_FLIP"
+}

@@ -63,13 +63,9 @@ def main() -> int:
     N, D = W.shape
     V, H = N, D
 
-    from sglang.srt.models.yue2.fastpath import _load_jit_gemv  # type: ignore
-    try:
-        gemv = _load_jit_gemv()
-    except Exception:
-        # fall back to the documented import path
-        from sglang.srt.models.yue2 import fastpath  # type: ignore
-        gemv = getattr(fastpath, "_jit_gemv", None) or fastpath._load_jit_gemv()
+    from sglang.srt.models.yue2 import gemv_amdgpu  # type: ignore
+    os.environ["SGLANG_YUE2_JIT_GEMV"] = "1"
+    assert gemv_amdgpu.enabled(), "JIT GEMV must be enabled (fail-closed)"
 
     g = torch.Generator(device="cpu").manual_seed(20261203)
     results = []
@@ -77,13 +73,8 @@ def main() -> int:
         x = torch.randn(1, H, generator=g).to(dev, dtype=torch.bfloat16)
         # reference: ATen linear (rocBLAS path)
         y_ref = torch.nn.functional.linear(x, W).float()
-        # candidate: JIT gemv (row-major weight, fp32 accum)
-        y_gemv = gemv(x, W).float() if not isinstance(
-            gemv, torch.nn.Module) else None
-        if y_gemv is None:
-            y2 = torch.nn.functional.linear(x, W).float()  # placeholder
-        else:
-            y2 = y_gemv
+        # candidate: JIT gemv (fp32 accum, bf16 out)
+        y2 = gemv_amdgpu.linear(x, W).float()
         d = (y2 - y_ref).abs()
         rel = d / y_ref.abs().clamp_min(1e-6)
         results.append({
@@ -99,15 +90,15 @@ def main() -> int:
             top1_gemv = int(y2.argmax())
             margins = []
             for k in (1, 5, 32, 128, 512):
-                tk_ref = torch.topk(y_ref, k).indices
-                tk_gemv = torch.topk(y2, k).indices
-                overlap = len(set(tk_ref.tolist()) & set(tk_gemv.tolist()))
+                tk_ref = torch.topk(y_ref.reshape(-1), k).indices.tolist()
+                tk_gemv = torch.topk(y2.reshape(-1), k).indices.tolist()
+                overlap = len(set(tk_ref) & set(tk_gemv))
                 margins.append({
                     "k": k, "set_overlap": overlap,
                     "same_set": overlap == k,
                 })
-            srt = y_ref.sort(descending=True).values
-            top12_margin = float(srt[0] - srt[1])
+            srt = y_ref.reshape(-1).sort(descending=True).values
+            top12_margin = float(srt[0] - srt[1]) if srt.numel() > 1 else 1.0
             decision = {
                 "same_argmax": top1_ref == top1_gemv,
                 "top1_ref": top1_ref, "top1_gemv": top1_gemv,
