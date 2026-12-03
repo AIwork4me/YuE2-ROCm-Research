@@ -1,0 +1,24 @@
+From 39927eae359a6a57118c179e63287d699627fb20 Mon Sep 17 00:00:00 2001
+From: AIwork4me <261514469+AIwork4me@users.noreply.github.com>
+Date: Fri, 13 Nov 2026 23:54:46 +0800
+Subject: [PATCH 3/3] dl: drop unused winevt.h include
+
+Nothing in ggml-backend-dl.h (or anything including it) touches the
+Windows Event Log API; the include is dead weight that only demands a
+header minimal SDK layouts do not carry.
+---
+ src/ggml-backend-dl.h | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/ggml-backend-dl.h b/src/ggml-backend-dl.h
+index f74b7c9..2491a4b 100644
+--- a/src/ggml-backend-dl.h
++++ b/src/ggml-backend-dl.h
+@@ -6,7 +6,6 @@
+ #       define NOMINMAX
+ #   endif
+ #   include <windows.h>
+-#   include <winevt.h>
+ #else
+ #    include <dlfcn.h>
+ #    include <unistd.h>

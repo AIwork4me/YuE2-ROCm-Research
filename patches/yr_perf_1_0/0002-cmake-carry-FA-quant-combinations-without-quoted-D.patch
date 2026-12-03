@@ -1,0 +1,45 @@
+From 3772a4110b88e3daceb3221c28d8bbb839c8805a Mon Sep 17 00:00:00 2001
+From: AIwork4me <261514469+AIwork4me@users.noreply.github.com>
+Date: Fri, 13 Nov 2026 23:34:46 +0800
+Subject: [PATCH 2/3] cmake: carry FA quant combinations without quoted -D
+
+hipcc on Windows drops the inner quotes when it forwards a quoted
+-DGGML_CUDA_FA_QUANTS="..." to clang, so the comma list reached the
+compiler as bare identifiers and the build failed with 'use of undeclared
+identifier q4_0/q8_0/f16/bf16' in ggml_backend_cuda_get_features.
+
+Pass the define unquoted - the way nvcc already receives
+__CUDA_ARCH_LIST__ - and stringify it in the source with the variadic
+STRINGIFY the file already uses for that list. Identical output on
+CUDA; fixes the Windows HIP build.
+---
+ cmake/common.cmake         | 2 +-
+ src/ggml-cuda/ggml-cuda.cu | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/cmake/common.cmake b/cmake/common.cmake
+index 42b65a5..f0b754b 100644
+--- a/cmake/common.cmake
++++ b/cmake/common.cmake
+@@ -100,7 +100,7 @@ function(ggml_cuda_fattn_vec_instances DIR OUT_SRCS)
+     list(REMOVE_DUPLICATES FA_COMBINATIONS)
+ 
+     string(REPLACE ";" "," FA_QUANTS_DEFINE "${FA_QUANTS}")
+-    add_compile_definitions(GGML_CUDA_FA_QUANTS="${FA_QUANTS_DEFINE}")
++    add_compile_definitions(GGML_CUDA_FA_QUANTS=${FA_QUANTS_DEFINE})
+     foreach (TYPE_V IN LISTS FA_TYPES)
+         foreach (TYPE_K IN LISTS FA_TYPES)
+             if ("${TYPE_K}-${TYPE_V}" IN_LIST FA_COMBINATIONS)
+diff --git a/src/ggml-cuda/ggml-cuda.cu b/src/ggml-cuda/ggml-cuda.cu
+index ee28955..55447fc 100644
+--- a/src/ggml-cuda/ggml-cuda.cu
++++ b/src/ggml-cuda/ggml-cuda.cu
+@@ -6450,7 +6450,7 @@ static ggml_backend_feature * ggml_backend_cuda_get_features(ggml_backend_reg_t
+     #endif
+ 
+     #ifdef GGML_CUDA_FA_QUANTS
+-        features.push_back({ "FA_QUANTS", GGML_CUDA_FA_QUANTS });
++        features.push_back({ "FA_QUANTS", STRINGIFY(GGML_CUDA_FA_QUANTS) });
+     #endif
+ 
+     {
