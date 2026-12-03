@@ -1,6 +1,6 @@
 {
   "schema": "rc73c1/gate_mutation_matrix/1",
-  "generated_at_utc": "2026-12-03T12:27:36Z",
+  "generated_at_utc": "2026-12-03T12:29:58Z",
   "engine": "scripts/rc73c1_semantic_gates.py",
   "attack_classes": [
     "per-gate: MISSING_EVIDENCE, CORRUPTED_EVIDENCE, SCHEMA_MISMATCH, WRONG_VALUE, FAKE_PASS, PARTIAL_COVERAGE, DUPLICATE_ROWS, EXTRA_ROWS",
@@ -3479,7 +3479,7 @@
       "detail": "contracts file modified; strict git-blob integrity layer must refuse",
       "ledger_status": "ERROR",
       "problems": [
-        "contracts file blob dfadd197c0dc82ec8b4348344af5430b7d0dfc34 != HEAD blob 15184623066d704947f7795c20320d954b2bf6bc (tampered)"
+        "contracts file blob 5fd758a925916be05568d15b080d217f0d4e665d != HEAD blob 45a853ad8aaad0f65c17fcf9a85627272a8cd898 (tampered)"
       ]
     },
     {
@@ -3567,7 +3567,7 @@
       "applicable": true,
       "killed": true,
       "detail": "a run for a different/nonexistent HEAD must never satisfy the exact-HEAD CI gate",
-      "verdict_status": "BLOCKED_EXTERNAL"
+      "verdict_status": "PENDING"
     }
   ],
   "verdict": "ALL_MUTATIONS_KILLED"
