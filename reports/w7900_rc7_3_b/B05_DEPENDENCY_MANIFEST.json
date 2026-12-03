@@ -1,0 +1,40 @@
+{
+  "schema": "rc73/b05_dependency_manifest/1",
+  "generated_at_utc": "2026-12-03T03:5xZ",
+  "freeze_sources": "uv pip list --format freeze of the pinned historical venvs (metrics/eval/key) + pip freeze of per-asr",
+  "lock_files": {
+    "metrics": "/data/yue2/rc73/fresh_ws/locks/metrics.freeze.txt",
+    "eval": "/data/yue2/rc73/fresh_ws/locks/eval.freeze.txt",
+    "key": "/data/yue2/rc73/fresh_ws/locks/key.freeze.txt",
+    "per-asr": "/data/yue2/rc73/fresh_ws/locks/per-asr.freeze.txt"
+  },
+  "per_venv_counts": {
+    "metrics": 233,
+    "eval": 77,
+    "key": 9,
+    "per-asr": 208
+  },
+  "package_provenance_classes": {
+    "pypi_or_uv_cache": "the vast majority (transformers, numpy, librosa, qwen-* etc.) \u2014 installed fresh from the pypi index and/or the bundle uv wheel cache (copied, disclosed)",
+    "local_rocm_wheel_cache": "torch 2.10.0+rocm7.14.1, torchaudio, torchvision (rc71 wheels cache, sha256 recorded in install lock)",
+    "reconstructed_record_verified": [
+      "rocm 7.14.1",
+      "rocm-bootstrap 0.3.0",
+      "rocm-sdk-core 7.14.1",
+      "rocm-sdk-libraries 7.14.1",
+      "rocm-sdk-device-gfx1100 7.14.1",
+      "amd-torch-device-gfx11 2.10.0+rocm7.14.1",
+      "amd-torch-device-gfx1100 2.10.0+rocm7.14.1",
+      "amd-torchvision-device-gfx1100 0.25.0+rocm7.14.1",
+      "triton 3.6.0+rocm7.14.1",
+      "flash-attn 2.8.3",
+      "madmom 0.16.1 (cp310, key venv)"
+    ],
+    "built_from_local_source": [
+      "vllm 0.19.1+rocm724 (built from /tmp/opencode/vllm-0.19.1 with SETUPTOOLS_SCM_PRETEND_VERSION=0.19.1; wheel sha256 75bf6b1b950c18faa0cbc44ae366733b95a9b00533899f5c6270405dc3212ca5)"
+    ]
+  },
+  "network_access_notes": "pypi reachable via the configured mirror and pypi.org; download.pytorch.org blocked by egress proxy (hence the reconstruction path for AMD index packages; pypi carries only placeholder versions for these)",
+  "identical_version_guarantee": "package-list diff vs historical venvs: metrics/eval/key 0 lines; per-asr name-normalization only",
+  "reproduction": "see B05_DEVELOPER_QUICKSTART.md for the exact command sequence"
+}

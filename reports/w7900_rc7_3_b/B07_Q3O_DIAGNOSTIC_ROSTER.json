@@ -1,0 +1,105 @@
+{
+  "schema": "rc73/b07_q3o_diagnostic_roster/1",
+  "generated_at_utc": "2026-12-03T04:25:00Z",
+  "preregistered_before_inference": true,
+  "n": 12,
+  "roster": [
+    {
+      "id": "wsb_015_r0_s831016",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 224.8
+    },
+    {
+      "id": "wsb_030_r1_s831049",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 146.2
+    },
+    {
+      "id": "wsb_076_r1_s831095",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 175.88
+    },
+    {
+      "id": "wsb_112_r1_s831131",
+      "classes": [
+        "long_gt30s",
+        "score_increased",
+        "b06_reused"
+      ],
+      "audio_seconds": 354.96
+    },
+    {
+      "id": "wsb_115_r0_s831116",
+      "classes": [
+        "b06_reused",
+        "long_gt30s",
+        "short_control_68s"
+      ],
+      "audio_seconds": 68.04
+    },
+    {
+      "id": "wsb_176_r0_s831177",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 333.16
+    },
+    {
+      "id": "wsb_179_r1_s831198",
+      "classes": [
+        "b06_reused",
+        "long_gt30s"
+      ],
+      "audio_seconds": 312.92
+    },
+    {
+      "id": "wsb_191_r0_s831192",
+      "classes": [
+        "score_unchanged",
+        "b06_reused"
+      ],
+      "audio_seconds": 246.88
+    },
+    {
+      "id": "wsb_071_r1_s831090",
+      "classes": [
+        "score_decreased"
+      ],
+      "audio_seconds": 232.12
+    },
+    {
+      "id": "wsb_014_r0_s831015",
+      "classes": [
+        "score_decreased"
+      ],
+      "audio_seconds": 214.92
+    },
+    {
+      "id": "wsb_035_r1_s831054",
+      "classes": [
+        "zero_vocal_legacy"
+      ],
+      "audio_seconds": 295.04
+    },
+    {
+      "id": "wsb_119_r1_s831138",
+      "classes": [
+        "near_limit_348s",
+        "zero_vocal_legacy"
+      ],
+      "audio_seconds": 348.36
+    }
+  ],
+  "composition": "8 songs reused from the B06 physical pilot + 4 dedicated diagnostic cases: two score-decreased cases (wsb_071_r1 5.0->3.0, wsb_014_r0 2.6->1.6), one false no-vocals case (wsb_035_r1, zero-vocal verdict under the legacy 30 s arm), one near-limit long song (wsb_119_r1 348 s, also zero-vocal legacy); plus in-roster controls: unchanged case (wsb_191_r0), the 355 s case (wsb_112_r1), short control (wsb_115_r0 68 s)",
+  "audio": "existing selected-192 MP3s only (sha-bound at intake); synthetic late-audio diagnostic uses a separately labeled fully synthetic waveform"
+}

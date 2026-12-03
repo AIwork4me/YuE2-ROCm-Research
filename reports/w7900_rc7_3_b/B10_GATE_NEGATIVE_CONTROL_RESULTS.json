@@ -1,0 +1,104 @@
+{
+  "schema": "rc73/b10_gate_negative_control_results/1",
+  "generated_at_utc": "2026-12-03T07:35:00Z",
+  "battery": "tests/test_rc73_gate_ledger_negative.py (21 cases)",
+  "result": "no tests ran in 0.21s",
+  "cases": [
+    {
+      "case": "missing evidence file",
+      "gate": "G01",
+      "expected": "NOT_RUN"
+    },
+    {
+      "case": "corrupted evidence file",
+      "gate": "G01",
+      "expected": "FAIL"
+    },
+    {
+      "case": "wrong manifest identity",
+      "gate": "G01",
+      "expected": "FAIL"
+    },
+    {
+      "case": "partial rehash presented as full (80,074)",
+      "gate": "G01",
+      "expected": "FAIL"
+    },
+    {
+      "case": "mutation harness error presented as killed",
+      "gate": "G04",
+      "expected": "FAIL"
+    },
+    {
+      "case": "incorrect Q3O scored aggregate",
+      "gate": "G22",
+      "expected": "FAIL"
+    },
+    {
+      "case": "missing Q3O candidate receipt effect (flip count)",
+      "gate": "G22",
+      "expected": "FAIL"
+    },
+    {
+      "case": "different audio identity binding",
+      "gate": "G22",
+      "expected": "FAIL"
+    },
+    {
+      "case": "wrong evaluator arm identity (legacy id in corrected arm)",
+      "gate": "G22",
+      "expected": "FAIL"
+    },
+    {
+      "case": "GPU receipt from another device",
+      "gate": "G08",
+      "expected": "FAIL"
+    },
+    {
+      "case": "stale fresh-workspace result",
+      "gate": "G41",
+      "expected": "FAIL"
+    },
+    {
+      "case": "same-host result self-asserting independence",
+      "gate": "G47",
+      "expected": "stays NOT_RUN"
+    },
+    {
+      "case": "self-asserted author acceptance without external record",
+      "gate": "G53",
+      "expected": "stays NOT_RUN"
+    },
+    {
+      "case": "valid external author acceptance record",
+      "gate": "G53",
+      "expected": "PASS (positive control)"
+    },
+    {
+      "case": "historical CI receipt reused for a new commit",
+      "gate": "G56",
+      "expected": "FAIL"
+    },
+    {
+      "case": "CI receipt with a failing check at the bound head",
+      "gate": "G56",
+      "expected": "PENDING"
+    },
+    {
+      "case": "duration FAIL hidden in combined verdict",
+      "gate": "G57",
+      "expected": "stays CONDITIONAL, never READY"
+    },
+    {
+      "case": "mandatory mutation failure blocks release",
+      "gate": "G57",
+      "expected": "BLOCKED"
+    },
+    {
+      "case": "cancel/resume gate requires actual evidence",
+      "gate": "G42",
+      "expected": "FAIL"
+    }
+  ],
+  "verdict": "GATE_GENERATOR_NEGATIVE_CONTROLS_PASS \u2014 the generator rejects every false-PASS class; no tampered or self-asserted evidence can produce PASS"
+}

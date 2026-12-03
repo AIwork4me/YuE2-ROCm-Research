@@ -2,35 +2,24 @@
 
 ## Generate music with the official YuE2 model on AMD GPUs — native PyTorch and SGLang
 
-**Status (2026-12-01, RC7.1 — High-Performance Developer Reproduction
-Reference, this branch `mission/rc7-1-performance-quality-closure`):**
-performance closure + quality closure on the RC7 optimized runtime.
+**Status (RC7.3-B — conditional single-host developer reference):** RC7.3-B closed the remaining evidence legs on the original W7900D host: **83,390/83,390 frozen entries fully re-hashed** (0 modified/missing/error, re-verified again after all experiments); the hardened raw-evidence audit and five-metric recomputation re-executed ALL-PASS with every published value reproduced exactly; mutation assurance re-executed 31/31 KILLED with expected codes; the Q3O processor boundary regression reproduced the 30 s truncation defect and its fix at source level (upstream reproducer included); a **genuinely fresh evaluator workspace** (4 new venvs, freeze-pinned, model hashes verified) physically re-ran all five metrics on frozen audio — SongBench/MuLan/AMC 24/24 receipts byte-equal, Q3O corrected 8/8 token-identical, PER with 8/8 selection identity; the PER anomalies were reproduced to 4 decimals with mechanisms adjudicated (audio-level attractors + batch-context sensitivity); active cancellation + unfinished-slot resume now proven for both generation and evaluator. Historical RC7.1/RC7.2 results (Q3O legacy 4.363322 / corrected 4.699324, PER 8.702155%, SongBench 6.74099, MuLan 0.507012, AMC 0.407567) are unchanged — RC7.3-B is verification, not rescoring.
 
-- **Published runtime**: the RC7 performance runtime is now reproducible
-  from this repository alone — `patches/rc7/` (7 patches, sha256-gated
-  manifest, tree-hash gated to the physical RC7 tree) +
-  `reference install --profile performance-rc7` (fresh-clone double-install
-  and a real W7900 generation verified this session).
-- **Performance (W7900, full quality contract cot=full + ODE32)**: fixed
-  40 s budget warm P50 57.8 s; a 39.9 s NATURALLY-COMPLETED song in 35.9 s
-  server inference (51.4 s client incl. official artifact finalization);
-  naturally-completed songs are faster-than-realtime (server RTF P50 0.83);
-  VAE full-song decode P95 1.1 s vs baseline 90.6 s (MIOpen FAST).
-- **Five-metric quality closure**: fresh 384-candidate WildSongBench
-  campaign + all five metrics re-run on this round's audio (PER 384/384
-  with the vLLM-native ROCm engine, official best-of-2, SongBench/MuLan/
-  AllMusicCaps/Q3O 192/192 each) — see
-  [RC7.1 reports](reports/w7900_rc7_1/) and the scoreboard/comparison
-  tables therein.
-- **Honest boundaries**: Q3O ROCm judge ≠ official CUDA judge (not
-  established); the 38-42 s duration hit-rate of natural completion is a
-  model-behavior lottery (~2.5-7.5%, root-caused); GEMV changes sampling
-  trajectories at near-tie logits (quality gates passed at the full
-  campaign level, with the wsb_120-class knife-edge candidates disclosed).
+- **Performance reference:** 384 candidates in 26.26 h; per-candidate RTF mean 1.007, P50 0.99. A 39.9 s naturally ended sample took 35.9 s server / 51.4 s client, not a reliable 40 s duration guarantee (1/40 duration hits — duration control is EXCLUDED from the developer-reference scope). 374/384 both-stage EOS; 10 truncations retained. The historical "+15.7% throughput" was a mixed-denominator comparison; the same-denominator (request-occupied) figure is +23.93%.
+- **Reproduction:** seven source-pinned patches and opt-in `performance-rc7` profile; fresh-workspace evaluator installation + physical five-metric pilot now PASS (same-host); independent host/human reproduction and author/AMD acceptance remain open.
+- **Evidence boundaries:** 83,390/83,390 protected entries fully verified (symlink entries verified at resolved target, disclosed). Five historical restricted-content blobs + one text-bearing window in the historical RC7.2 final report require owner/rights disposition. No publication or independent release approval claimed.
 
-See [RC7.1 reports](reports/w7900_rc7_1/) (00-16 + FINAL_REPORT_ZH.md),
-[RC7 reports](reports/w7900_rc7/) (performance work) and the RC6.1/RC5.1
-statuses below for the lineage.
+See the [RC7.3-B final report](reports/w7900_rc7_3_b/FINAL_REPORT_ZH.md), the [evidence-derived gate ledger](reports/w7900_rc7_3_b/B10_RECONCILED_GATE_LEDGER.json), [RC7.3-A reconciliation](reports/w7900_rc7_3_a/RC73_A_REPORT.md), and [historical RC7.2 reports](reports/w7900_rc7_2/). The older RC7.1 and RC7 records below are retained for lineage, not current release authority.
+
+**Evaluator arms (EXPLICIT selection — the legacy command never silently runs the corrected metric):**
+
+```bash
+# corrected full-audio Q3O (the RC7.2 fix; arm identity fb0dc1c4…/fresh ed29a97e…):
+python3 scripts/rc73_eval_profile.py --profile all-corrected \
+    --repo <repo> --evaluator-root <wsb_metrics> --per-venv <per-asr python> \
+    --campaign <campaign_dir> --out <eval_out> --exec
+# legacy 30 s-truncated Q3O (RC7.1 numerical reproducibility; arm identity e1f61650…):
+python3 scripts/rc73_eval_profile.py --profile all-legacy ... --exec
+```
 
 **Quickstart (performance profile, gfx1100):**
 
@@ -45,8 +34,9 @@ export SGLANG_YUE2_JIT_GEMV=1    # AR decode: -10-20%/token (quality-gated)
 # 4. WildSongBench full campaign (384 candidates, official protocol)
 python3 scripts/rc71_campaign_driver.py --runs runs/<run_id> --run-id <run_id> \
     --generation-identity <identity.json> --arm B3
-# 5. five-metric evaluation (PER vLLM-ROCm + official scorer + 4 metrics + Q3O)
-python3 scripts/rc71_eval_orchestrate.py --campaign runs/<run_id> --out eval/
+# 5. five-metric evaluation with EXPLICIT arm selection (see rc73_eval_profile.py):
+#    all-corrected = full-audio Q3O (RC7.2 fix); all-legacy = RC7.1 semantics
+python3 scripts/rc73_eval_profile.py --profile all-corrected --campaign runs/<run_id> --out eval/ --exec
 ```
 
 **Status (2026-11-28, RC6.1 — v1.0-rc2, this branch):** Developer Trust +

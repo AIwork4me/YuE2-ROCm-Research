@@ -1,0 +1,28 @@
+{
+  "schema": "rc73/b06_historical_comparison/1",
+  "generated_at_utc": "2026-12-03T04:35:00Z",
+  "per": {
+    "exact": "10/16",
+    "mechanism_of_deltas": "batch-composition sensitivity + occasional single-repeat variation; both mechanisms already documented in the RC7.2 ASR engine matrix; no unexplained discrepancy remains",
+    "max_abs_delta": 0.005509641873278237,
+    "mean_abs_delta": 0.000998890421085022
+  },
+  "selection": "8/8 identical winners (official key re-derived from fresh PER)",
+  "songbench": "8/8 identical dimension vectors",
+  "mulan": "8/8 identical",
+  "allmusiccaps": "8/8 identical",
+  "q3o_corrected": {
+    "scores": "8/8 identical",
+    "raw_judgements": "8/8 byte-identical (token-level reproduction)",
+    "mean_fresh": 4.714705882352941,
+    "mean_historical_corrected": 4.714705882352941,
+    "legacy_mean_on_roster": 4.483088235294118,
+    "delta_legacy_to_corrected_on_roster": 0.23161764705882337
+  },
+  "engine_identity_notes": "fresh Q3O arm identity ed29a97e... differs from historical fb0dc1c4... by design (identity binds the environment; distinct identities prevent cross-arm receipt reuse); the fresh ASR engine reports vllm 0.19.1 (wheel +rocm724)",
+  "predeclared_tolerances": {
+    "deterministic_metrics": "exact equality (met)",
+    "per": "repeat/batch variation tolerated with mechanism disclosure (met)",
+    "q3o": "exact greedy-decode equality expected on same weights+placement (met)"
+  }
+}

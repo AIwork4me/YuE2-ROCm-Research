@@ -1,0 +1,163 @@
+{
+  "schema": "rc73/b02_raw_generation_reaudit/1",
+  "generated_at_utc": "2026-12-03T02:00:35Z",
+  "campaign_root": "/data/yue2/rc71/runs/rc7_1_wsb_full_20261201T023021Z",
+  "campaign_summary": {
+    "run_id": "rc7_1_wsb_full_20261201T023021Z",
+    "expected": 384,
+    "fresh_generated": 384,
+    "resumed_this_run": 0,
+    "failed": 0,
+    "pending": 0,
+    "wall_s": 94535.9,
+    "stopped_by_signal": false,
+    "finished_at": "2026-12-02T04:47:07Z",
+    "generation_identity_sha256": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66"
+  },
+  "fresh_auditor_run": {
+    "tool": "scripts/rc72_independent_audit.py (committed SHA 93ddeb533eb09c94b5038daf452ce8f73ebf38c76a5899c7299ae156cc4a4dbe)",
+    "executed": "2026-12-03T02:0xZ with --decode-audio (full 384 FLAC decode, finite PCM, sr/channels/duration)",
+    "verdict": "PASS",
+    "problems": 0,
+    "sections": {
+      "campaign": "PASS",
+      "per": "PASS",
+      "selection": "PASS",
+      "metrics": "PASS",
+      "q3o": "PASS",
+      "cross_join": "PASS"
+    },
+    "runtime_identity_set": [
+      "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66"
+    ],
+    "eos_stats": {
+      "abc_eos": 375,
+      "semantic_eos": 378,
+      "truncated": 10,
+      "both_eos": 374,
+      "neither_eos": 5
+    }
+  },
+  "mutually_exclusive_completion_taxonomy": {
+    "both_eos": 374,
+    "truncated_with_semantic_eos": 4,
+    "truncated_with_abc_eos": 1,
+    "truncated_only": 5
+  },
+  "taxonomy_note": "Categories are mutually exclusive by construction from (semantic_eos, abc_eos, truncated); per-stage event counts (semantic 378 / abc 375 / truncated 10) are NOT disjoint from each other and are kept separately.",
+  "termination_reasons": {
+    "semantic": {
+      "eos": 378,
+      "max_tokens": 6
+    },
+    "abc": {
+      "eos": 375,
+      "max_tokens": 9
+    }
+  },
+  "truncated_ids": [
+    "wsb_085_r0_s831086",
+    "wsb_102_r1_s831121",
+    "wsb_104_r1_s831123",
+    "wsb_113_r1_s831132",
+    "wsb_114_r1_s831133",
+    "wsb_133_r1_s831152",
+    "wsb_145_r1_s831164",
+    "wsb_164_r0_s831165",
+    "wsb_164_r1_s831183",
+    "wsb_171_r1_s831190"
+  ],
+  "nonstandard_entries": [
+    {
+      "id": "wsb_085_r0_s831086",
+      "cat": "truncated_only",
+      "abc_reason": "max_tokens",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 4096,
+      "sem_tokens": 9000
+    },
+    {
+      "id": "wsb_102_r1_s831121",
+      "cat": "truncated_with_semantic_eos",
+      "abc_reason": "max_tokens",
+      "sem_reason": "eos",
+      "abc_tokens": 4096,
+      "sem_tokens": 7498
+    },
+    {
+      "id": "wsb_104_r1_s831123",
+      "cat": "truncated_with_semantic_eos",
+      "abc_reason": "max_tokens",
+      "sem_reason": "eos",
+      "abc_tokens": 4096,
+      "sem_tokens": 7222
+    },
+    {
+      "id": "wsb_113_r1_s831132",
+      "cat": "truncated_with_semantic_eos",
+      "abc_reason": "max_tokens",
+      "sem_reason": "eos",
+      "abc_tokens": 4096,
+      "sem_tokens": 6373
+    },
+    {
+      "id": "wsb_114_r1_s831133",
+      "cat": "truncated_only",
+      "abc_reason": "max_tokens",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 4096,
+      "sem_tokens": 9000
+    },
+    {
+      "id": "wsb_133_r1_s831152",
+      "cat": "truncated_with_semantic_eos",
+      "abc_reason": "max_tokens",
+      "sem_reason": "eos",
+      "abc_tokens": 4096,
+      "sem_tokens": 7837
+    },
+    {
+      "id": "wsb_145_r1_s831164",
+      "cat": "truncated_only",
+      "abc_reason": "max_tokens",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 4096,
+      "sem_tokens": 9000
+    },
+    {
+      "id": "wsb_164_r0_s831165",
+      "cat": "truncated_only",
+      "abc_reason": "max_tokens",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 4096,
+      "sem_tokens": 9000
+    },
+    {
+      "id": "wsb_164_r1_s831183",
+      "cat": "truncated_only",
+      "abc_reason": "max_tokens",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 4096,
+      "sem_tokens": 9000
+    },
+    {
+      "id": "wsb_171_r1_s831190",
+      "cat": "truncated_with_abc_eos",
+      "abc_reason": "eos",
+      "sem_reason": "max_tokens",
+      "abc_tokens": 2983,
+      "sem_tokens": 9000
+    }
+  ],
+  "contract_bindings_from_fresh_audit": {
+    "seed_formula": "[831001, 831019][ci] + p — INVALID_SEED: 0",
+    "ode_steps_32": "ODE_STEPS_MISMATCH: 0",
+    "cot_full": "COT_CONTRACT_VIOLATION: 0",
+    "generation_identity": "single frozen 7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66 (trusted-root bound)",
+    "gpu_uuid": "31343538-3864-6231-6338-663963636261 = UUID of physical device 0x14588db1c8f9ccba (this host, GPU_IDENTITY_MISMATCH: 0)",
+    "flac_sha256": "AUDIO_HASH_MISMATCH: 0 (384/384)",
+    "decode": "AUDIO_SAMPLE_RATE/CHANNELS/DURATION/NONFINITE/EMPTY/UNDECODABLE: 0"
+  },
+  "problems": [],
+  "verdict": "PASS"
+}
