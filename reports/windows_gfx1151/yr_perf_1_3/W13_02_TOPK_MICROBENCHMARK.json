@@ -1,0 +1,35 @@
+{
+  "environment": "WSL2 gfx1151 Torch 2.12.0+rocm7.14.1",
+  "source": "f475f82c27c120d11f1f58e0123a5bce030246e7",
+  "scope": "synthetic FP32 radix scores and synchronized HIP-event operator latency",
+  "original_attempts": [
+    "packaging dependency missing",
+    "hard-coded /opt/rocm discovery produces None"
+  ],
+  "compatibility_patch_only": "SDK discovery root",
+  "correctness_rows": 8,
+  "results": [
+    {
+      "batch": 1,
+      "width": 65536,
+      "selected": 512,
+      "ring_slots": 8,
+      "torch_ms": 0.1696,
+      "fast_topk_v3_ms": 0.1202,
+      "strix_halo_ms": 0.0766,
+      "fast_speedup": 1.410981697171381,
+      "strix_speedup": 2.2140992167101827
+    },
+    {
+      "batch": 1,
+      "width": 131072,
+      "selected": 512,
+      "ring_slots": 8,
+      "torch_ms": 0.2174,
+      "fast_topk_v3_ms": 0.0662,
+      "strix_halo_ms": 0.0727,
+      "fast_speedup": 3.2839879154078555,
+      "strix_speedup": 2.990371389270977
+    }
+  ]
+}

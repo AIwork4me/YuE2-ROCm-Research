@@ -1,0 +1,12 @@
+field,sglang_pr5_head,ggml_81f3200,comparison
+ABC planning,experimental HTTP cot=full and request_abc absent,cot=full and abc absent,verify actual EOS and new tokens
+ABC max,abc_max_tokens,abc_sampling.max_tokens,observe effective room and retry
+Semantic max,semantic_max_tokens,semantic_sampling.max_tokens,GGML duration and KV caps
+Sampling controls,semantic request defaults and checkpoint presets,stage-specific nested presets,compare each parsed/effective field
+Steps,ode_steps overwritten by non-null num_inference_steps,steps,verify 32 actual callbacks and 64 explicit velocity evaluations
+Solver,actual Fast NAR or fallback execution path,solver=midpoint,request alone cannot prove effective solver
+CFG,cfg_scale or request guidance,cfg_scale or default by cot,record exact branch count
+Seed,seed and framework generator,lm_seed and seed with separate stages,no cross-engine token equality implied
+VAE core,vae_core_frames default 1024,observed runtime core 512 on baseline,record actual tiles
+VAE halo,vae_halo_frames default 16,observed runtime halo 16,match precision and numerical policy separately
+WAV,48000 requested PCM,48 kHz stereo PCM16,derive duration from file and retain hash

@@ -1,0 +1,56 @@
+{
+  "probe_lane": "frozen standalone all-GPU full-context decoder",
+  "fixture": "4500 latent frames from frozen repeated-extension fixture, not natural generation",
+  "fixture_sha256": "31aae667045dbcff294796ca839d8cc28abea7186505c1f3b8029c4e589bbbeb",
+  "raw_metrics": [
+    {
+      "repeat": "0",
+      "latent_frames": "4500",
+      "output_frames": "8639936",
+      "graph_bytes": "14376853504",
+      "gpu_free_before": "83601317888",
+      "gpu_free_after_decode": "60039823360",
+      "process_peak_working_set": "19217723392",
+      "decode_ms": "14470.924600"
+    },
+    {
+      "repeat": "1",
+      "latent_frames": "4500",
+      "output_frames": "8639936",
+      "graph_bytes": "14376853504",
+      "gpu_free_before": "83601317888",
+      "gpu_free_after_decode": "60038840320",
+      "process_peak_working_set": "19219238912",
+      "decode_ms": "14199.790100"
+    },
+    {
+      "repeat": "0",
+      "latent_frames": "4500",
+      "output_frames": "8639936",
+      "graph_bytes": "14376853504",
+      "gpu_free_before": "83601317888",
+      "gpu_free_after_decode": "60039823360",
+      "process_peak_working_set": "19217432576",
+      "decode_ms": "14059.942600"
+    },
+    {
+      "repeat": "1",
+      "latent_frames": "4500",
+      "output_frames": "8639936",
+      "graph_bytes": "14376853504",
+      "gpu_free_before": "83601317888",
+      "gpu_free_after_decode": "60038840320",
+      "process_peak_working_set": "19219062784",
+      "decode_ms": "13520.640000"
+    }
+  ],
+  "wav_sha256": [
+    "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a",
+    "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a",
+    "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a",
+    "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a"
+  ],
+  "over_cap_7501_exit": 3,
+  "over_cap_7501_status": "UNSUPPORTED_WORKLOAD",
+  "qualification": "PARTIAL"
+}

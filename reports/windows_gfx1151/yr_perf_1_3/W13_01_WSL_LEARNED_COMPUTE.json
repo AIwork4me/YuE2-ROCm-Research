@@ -1,0 +1,139 @@
+{
+  "platform_release": "6.18.33.2-microsoft-standard-WSL2",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "device": "AMD Radeon(TM) 8060S Graphics",
+  "arch": "gfx1151",
+  "memory_bytes": 110508012339,
+  "fixture_sha256": "fa12007e21fee5c32a445067911344c84d4c06da4710c628cfc283b9b07ce380",
+  "results": [
+    {
+      "test": "D2 FP32 elementwise",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": [
+        4099
+      ],
+      "atol": 0,
+      "rtol": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "D5 device tensor",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": [
+        4099
+      ],
+      "atol": 0,
+      "rtol": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "D3 MatMul",
+      "device": "cuda:0",
+      "dtype": "torch.float16",
+      "shape": [
+        64,
+        64
+      ],
+      "atol": 0.015,
+      "rtol": 0.015,
+      "max_abs_error": 0.0078125
+    },
+    {
+      "test": "D3 MatMul",
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        64,
+        64
+      ],
+      "atol": 0.015,
+      "rtol": 0.015,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "D4 INT8 MatMul",
+      "device": "cuda:0",
+      "dtype": "torch.int32",
+      "shape": [
+        64,
+        64
+      ],
+      "atol": 0,
+      "rtol": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "D6 Linear",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        32
+      ],
+      "atol": 5e-05,
+      "rtol": 1e-05,
+      "max_abs_error": 8.58306884765625e-06
+    },
+    {
+      "test": "D7 causal SDPA",
+      "device": "cuda:0",
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        4,
+        128,
+        64
+      ],
+      "atol": 0.005,
+      "rtol": 0.005,
+      "max_abs_error": 0.0009548664093017578
+    },
+    {
+      "test": "D8 Conv1D",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        12,
+        60
+      ],
+      "atol": 3e-05,
+      "rtol": 1e-05,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "D8 ConvTranspose1D",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        12,
+        68
+      ],
+      "atol": 3e-05,
+      "rtol": 1e-05,
+      "max_abs_error": 1.9073486328125e-06
+    },
+    {
+      "test": "D9 allocation and release",
+      "bytes": 4194304,
+      "non_null": true
+    },
+    {
+      "test": "D10 YuE2 llm2vae.weight weight-only linear",
+      "device": "cuda:0",
+      "dtype": "torch.bfloat16",
+      "shape": [
+        4,
+        64
+      ],
+      "atol": 0.015,
+      "rtol": 0.015,
+      "max_abs_error": 0.00390625,
+      "scope": "frozen BF16 weights; synthetic activation; bias absent"
+    }
+  ]
+}

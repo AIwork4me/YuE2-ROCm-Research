@@ -1,0 +1,39 @@
+[
+  {
+    "factor": "WSL dependency selection",
+    "status": "SUPPORTED_BUT_NOT_ISOLATED",
+    "evidence": "Isolated official gfx1151 PyTorch device pack and runtime path recovered failed execution; combined packaging changed"
+  },
+  {
+    "factor": "Q8_0 English cross-environment gap",
+    "status": "SUPPORTED_BUT_NOT_ISOLATED",
+    "evidence": "Bit-identical ABC/token outputs; 22.3 s observed Semantic stage difference within 21.381 s T-COLD gap"
+  },
+  {
+    "factor": "Padded context growth alone",
+    "status": "HYPOTHESIS_REJECTED",
+    "evidence": "Controlled synthetic 1873-call window with matched approximate context range did not recreate historical magnitude",
+    "scope": "fixed control only"
+  },
+  {
+    "factor": "Author TopK full-song 4x",
+    "status": "NOT_ESTABLISHED",
+    "evidence": "Public 4.25x is microbenchmark, no original matched request"
+  },
+  {
+    "factor": "Author wrapper radix-key clipping",
+    "status": "CONFIRMED_CAUSAL",
+    "evidence": "Four F32 width/k variants collapse at >255; restoring supported range while preserving reference rank restores exact indices and values",
+    "scope": "Synthetic scores on actual WSL2 gfx1151 wrapper dispatch"
+  },
+  {
+    "factor": "OS-only effect",
+    "status": "NOT_ESTABLISHED",
+    "evidence": "HIP runtime, compiler and library/provider versions differ"
+  },
+  {
+    "factor": "Numerical post-AR delta",
+    "status": "SUPPORTED_BUT_NOT_ISOLATED",
+    "evidence": "A1-en ABC and semantic CSV bit-identical, PCM16 differs; NAR versus VAE not yet isolated"
+  }
+]

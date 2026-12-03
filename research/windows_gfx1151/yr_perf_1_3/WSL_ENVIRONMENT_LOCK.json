@@ -1,0 +1,23 @@
+{
+  "environment": "WSL2",
+  "wsld_version": "2.7.10.0",
+  "distro": "Ubuntu 22.04.5",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "dxg": true,
+  "rocdxg": "1.2.1",
+  "rocm": "7.14.1",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "arch": "gfx1151",
+  "guest_memory_gib_approx": 60,
+  "swap_gib": 16,
+  "vcpus": 32,
+  "compatibility": "observed experimental combination; exact installed driver package mapping not established",
+  "admission": "WSL_ROCM_GFX1151_ADMISSION_GO",
+  "first_torch_device_attempt": "hipErrorInvalidImage with no complete gfx1151 torch device pack",
+  "models_sha256": {
+    "YuE2-3B-BF16.gguf": "668ca9ffa4622449916aae5068b5737363e7ec186a824cd3d7a1a8a95269f166",
+    "YuE2-3B-Q8_0.gguf": "41121ce97786d7795a325bcf123ca196956c03bb252c9e75384cfc1f2fc19e6b",
+    "YuE2-Vae-F32.gguf": "93e49dfb1970e89ad64cacb17cf13b5d05f6bb30ef7ed3adae3050bcb728638a"
+  }
+}

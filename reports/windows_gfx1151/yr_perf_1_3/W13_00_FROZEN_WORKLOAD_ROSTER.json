@@ -1,0 +1,33 @@
+{
+  "historical_request_sha256": {
+    "en-original.json": "d7b1be8910fc0e8030c9360527b3f269cda3dddd38c3bba29f71eceefda3c4c3",
+    "zh-original.json": "c869f8e0c9a855418e0857fb1f30b8a1c835a34b6ee190338ff0ea3f9088baec"
+  },
+  "fixed_4500": "902-token synthetic prefix and 4500 distinct forced decode calls; no audio or EOS qualification",
+  "natural_new": [
+    {
+      "slot": "C-Q8-en",
+      "language": "en",
+      "seed": 831301,
+      "workload": "AUTHOR_ALIGNED_NEW_WORKLOAD",
+      "timing_boundary": "T-COLD",
+      "eligible_duration_seconds": [
+        162,
+        198
+      ],
+      "request_sha256": "9b5b7c58dd738d6a4c158156e6ee06797c85d08aa673c03f59613d68bd7b14c7"
+    },
+    {
+      "slot": "C-Q8-zh",
+      "language": "zh",
+      "seed": 831302,
+      "workload": "AUTHOR_ALIGNED_NEW_WORKLOAD",
+      "timing_boundary": "T-COLD",
+      "eligible_duration_seconds": [
+        162,
+        198
+      ],
+      "request_sha256": "a0f749d862999b6dadf4a8eaebf5b3c6afe7ab8415d4988c5ca0867276090130"
+    }
+  ]
+}
