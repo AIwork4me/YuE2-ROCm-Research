@@ -1,0 +1,65 @@
+{
+ "schema": "rc71/modeC_benchmark/1",
+ "run_id": "rc71_m3_modeC_v2formal",
+ "testset_sha256": "5e4f8de3be351d8b8dc7f9fb2bae1464bdef11b501e6fababd5ab9fffb4ae76e",
+ "generation": {
+  "cot": "full",
+  "ode_steps": 32,
+  "abc_max_tokens": 4096,
+  "semantic_max_tokens": 1600,
+  "vae_core_frames": 1024,
+  "vae_halo_frames": 16
+ },
+ "arms": {
+  "A0": {
+   "requests": 40,
+   "pass": 40,
+   "natural_eos": 25,
+   "duration_in_38_42s": 3,
+   "contract_complete": 3,
+   "client_wall_p50_eos": 98.767,
+   "server_inference_p50_eos": 83.51706500095315,
+   "server_rtf_p50_eos": 1.462,
+   "vae_p50_s": 23.3,
+   "contract_song": {
+    "audio_seconds": 38.039,
+    "server_inference_time_s": 110.11025364900706,
+    "ar_seconds": 24.03534939000383,
+    "nar_seconds": 4.598619291034993,
+    "client_monotonic_seconds": 125.337
+   }
+  },
+  "B3": {
+   "requests": 40,
+   "pass": 40,
+   "natural_eos": 24,
+   "duration_in_38_42s": 1,
+   "contract_complete": 1,
+   "client_wall_p50_eos": 57.4,
+   "server_inference_p50_eos": 42.2871234290069,
+   "server_rtf_p50_eos": 0.832,
+   "vae_p50_s": 0.8,
+   "contract_song": {
+    "audio_seconds": 39.919,
+    "server_inference_time_s": 35.92508145899046,
+    "ar_seconds": 28.707054385042284,
+    "nar_seconds": 4.963137699989602,
+    "client_monotonic_seconds": 51.437
+   }
+  }
+ },
+ "modeF": {
+  "run_id": "rc71_m3_modeF_n3",
+  "A0_warm_server_p50_s": 57.05,
+  "B3_warm_server_p50_s": 57.76,
+  "A0_warm_server_mean_s": 58.15,
+  "B3_warm_server_mean_s": 58.88
+ },
+ "verdicts": {
+  "FIXED_BUDGET_40S_80S": "PASS (warm server P50 57.8s)",
+  "NATURAL_COMPLETE_SONG_80S": "PASS on performance (contract song 35.9s server / 51.4s client; EOS-complete client P50 57.4s)",
+  "DURATION_HIT_RATE_90PCT": "FAIL (B3 1/40 in 38-42s) \u2014 root-caused as model natural-length distribution, see 03_NATURAL_COMPLETE_SONG_BENCHMARK.md",
+  "NATURAL_EOS_RATE": "60% (24/40 B3) under 1600-token budget",
+  "B3_VS_A0_PAIRED_SERVER_RATIO_P50": 0.73
+ }
+}

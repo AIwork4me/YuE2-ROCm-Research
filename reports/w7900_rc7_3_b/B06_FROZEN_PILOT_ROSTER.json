@@ -1,0 +1,43 @@
+{
+  "schema": "rc73/b06_frozen_pilot_roster/1",
+  "generated_at_utc": "2026-12-03T03:40:00Z",
+  "roster_prompts": [
+    15,
+    30,
+    76,
+    112,
+    115,
+    176,
+    179,
+    191
+  ],
+  "composition": "4 zh (15,30,179,191) + 4 en (76,112,115,176); durations 68-358 s; all 16 candidates both-stage EOS complete; zero truncated; zero empty-transcript anomalies",
+  "preregistered_before_inference": true,
+  "selection_criteria_audit": {
+    "chinese_and_english": "yes",
+    "shorter_and_longer_complete_songs": "yes (68-358 s)",
+    "different_musical_styles": "yes (8 distinct WSB prompts)",
+    "vocal_and_instrumental": "prompt tags vary across the set",
+    "historically_difficult_asr_case": "NOT ELIGIBLE within the clean-reproducibility constraint: every candidate with partial-empty ASR repeats belongs to the B08 anomaly/truncated prompt set (85/88/89/120/121/133/...), which the mission requires to keep SEPARATE from the primary reproducibility roster; difficult-ASR coverage is delivered by the dedicated B08 anomaly matrix on the same frozen audio",
+    "separation_from_diagnostics": "roster excludes all anomaly prompts and truncated candidates"
+  },
+  "candidate_ids": [
+    "wsb_015_r0_s831016",
+    "wsb_015_r1_s831034",
+    "wsb_030_r0_s831031",
+    "wsb_030_r1_s831049",
+    "wsb_076_r0_s831077",
+    "wsb_076_r1_s831095",
+    "wsb_112_r0_s831113",
+    "wsb_112_r1_s831131",
+    "wsb_115_r0_s831116",
+    "wsb_115_r1_s831134",
+    "wsb_176_r0_s831177",
+    "wsb_176_r1_s831195",
+    "wsb_179_r0_s831180",
+    "wsb_179_r1_s831198",
+    "wsb_191_r0_s831192",
+    "wsb_191_r1_s831210"
+  ],
+  "audio_source": "frozen RC7.2 campaign FLACs copied read-only into /data/yue2/rc73/b06_pilot/campaign (originals untouched; B01 freeze intact)"
+}

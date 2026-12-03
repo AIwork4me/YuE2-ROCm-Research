@@ -1,0 +1,580 @@
+{
+ "schema": "rc72/mutation_execution_matrix/1",
+ "columns": [
+  "name",
+  "status",
+  "expected",
+  "matched",
+  "observed_codes",
+  "changed_fingerprints",
+  "original_unchanged"
+ ],
+ "rows": [
+  {
+   "name": "M01_inject_historical_audio",
+   "status": "KILLED",
+   "expected": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "matched": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "observed_codes": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "changed": [
+    "flac:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M02_inject_historical_score",
+   "status": "KILLED",
+   "expected": [
+    "SCORING_RECEIPT_TAMPERED"
+   ],
+   "matched": [
+    "SCORING_RECEIPT_TAMPERED"
+   ],
+   "observed_codes": [
+    "AGGREGATE_TAMPERED",
+    "SCORING_RECEIPT_TAMPERED"
+   ],
+   "changed": [
+    "mulan:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M03_modify_runtime_sha",
+   "status": "KILLED",
+   "expected": [
+    "RUNTIME_IDENTITY_MISMATCH"
+   ],
+   "matched": [
+    "RUNTIME_IDENTITY_MISMATCH"
+   ],
+   "observed_codes": [
+    "RUNTIME_IDENTITY_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M04_modify_evaluator_identity",
+   "status": "KILLED",
+   "expected": [
+    "EVALUATOR_IDENTITY_MISMATCH"
+   ],
+   "matched": [
+    "EVALUATOR_IDENTITY_MISMATCH"
+   ],
+   "observed_codes": [
+    "EVALUATOR_IDENTITY_MISMATCH"
+   ],
+   "changed": [
+    "rows"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M05_delete_candidate",
+   "status": "KILLED",
+   "expected": [
+    "MISSING_CANDIDATE"
+   ],
+   "matched": [
+    "MISSING_CANDIDATE"
+   ],
+   "observed_codes": [
+    "CROSS_JOIN_RECEIPT_MISSING",
+    "MISSING_CANDIDATE",
+    "RECEIPT_COUNT_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001",
+    "receipt_files",
+    "flac:wsb_000_r0_s831001",
+    "request:wsb_000_r0_s831001",
+    "mp3:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M06_duplicate_candidate",
+   "status": "KILLED",
+   "expected": [
+    "DUPLICATE_CANDIDATE"
+   ],
+   "matched": [
+    "DUPLICATE_CANDIDATE"
+   ],
+   "observed_codes": [
+    "DUPLICATE_CANDIDATE"
+   ],
+   "changed": [
+    "receipt_files"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M07a_swap_receipt_audio_hashes",
+   "status": "KILLED",
+   "expected": [
+    "AUDIO_HASH_MISMATCH",
+    "CROSS_JOIN_FLAC_MISMATCH"
+   ],
+   "matched": [
+    "AUDIO_HASH_MISMATCH",
+    "CROSS_JOIN_FLAC_MISMATCH"
+   ],
+   "observed_codes": [
+    "AUDIO_HASH_MISMATCH",
+    "CROSS_JOIN_FLAC_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_000_r1_s831019",
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M07b_swap_audio_files",
+   "status": "KILLED",
+   "expected": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "matched": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "observed_codes": [
+    "AUDIO_HASH_MISMATCH"
+   ],
+   "changed": [
+    "flac:wsb_000_r0_s831001",
+    "flac:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M08_modify_seed",
+   "status": "KILLED",
+   "expected": [
+    "INVALID_SEED"
+   ],
+   "matched": [
+    "INVALID_SEED"
+   ],
+   "observed_codes": [
+    "INVALID_SEED"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M09_ode_steps_16",
+   "status": "KILLED",
+   "expected": [
+    "ODE_STEPS_MISMATCH"
+   ],
+   "matched": [
+    "ODE_STEPS_MISMATCH"
+   ],
+   "observed_codes": [
+    "ODE_STEPS_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M10_cot_off",
+   "status": "KILLED",
+   "expected": [
+    "COT_CONTRACT_VIOLATION"
+   ],
+   "matched": [
+    "COT_CONTRACT_VIOLATION"
+   ],
+   "observed_codes": [
+    "COT_CONTRACT_VIOLATION"
+   ],
+   "changed": [
+    "request:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M11_truncated_false",
+   "status": "KILLED",
+   "expected": [
+    "TERMINATION_EVIDENCE_MISMATCH"
+   ],
+   "matched": [
+    "TERMINATION_EVIDENCE_MISMATCH"
+   ],
+   "observed_codes": [
+    "TERMINATION_EVIDENCE_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_085_r0_s831086"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M12_modify_per_edits",
+   "status": "KILLED",
+   "expected": [
+    "SELECTION_MISMATCH"
+   ],
+   "matched": [
+    "SELECTION_MISMATCH"
+   ],
+   "observed_codes": [
+    "SELECTION_MISMATCH"
+   ],
+   "changed": [
+    "rows"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M13_tamper_selected_192",
+   "status": "KILLED",
+   "expected": [
+    "SELECTION_MISMATCH",
+    "SELECTION_MANIFEST_TAMPERED"
+   ],
+   "matched": [
+    "SELECTION_MANIFEST_TAMPERED",
+    "SELECTION_MISMATCH"
+   ],
+   "observed_codes": [
+    "METRIC_COVERAGE",
+    "METRIC_RECEIPT_MISSING",
+    "Q3O_COVERAGE",
+    "Q3O_RECEIPT_MISSING",
+    "SELECTION_AUDIO_MISMATCH",
+    "SELECTION_COUNT",
+    "SELECTION_DUPLICATE_PROMPT",
+    "SELECTION_MANIFEST_TAMPERED",
+    "SELECTION_MISMATCH"
+   ],
+   "changed": [
+    "manifest"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M14_mix_selection_metrics",
+   "status": "KILLED",
+   "expected": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "matched": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "observed_codes": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "changed": [
+    "sb:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M15_modify_q3o_weights",
+   "status": "KILLED",
+   "expected": [
+    "Q3O_WEIGHT_TAMPERED"
+   ],
+   "matched": [
+    "Q3O_WEIGHT_TAMPERED"
+   ],
+   "observed_codes": [
+    "Q3O_WEIGHT_TAMPERED"
+   ],
+   "changed": [
+    "q3o:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M16_modify_final_score",
+   "status": "KILLED",
+   "expected": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "matched": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "observed_codes": [
+    "AGGREGATE_TAMPERED"
+   ],
+   "changed": [
+    "summary"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M17_mix_campaigns",
+   "status": "KILLED",
+   "expected": [
+    "CAMPAIGN_IDENTITY_MISMATCH"
+   ],
+   "matched": [
+    "CAMPAIGN_IDENTITY_MISMATCH"
+   ],
+   "observed_codes": [
+    "CAMPAIGN_IDENTITY_MISMATCH"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M18_incomplete_asr_repeats",
+   "status": "KILLED",
+   "expected": [
+    "INCOMPLETE_ASR_REPEATS"
+   ],
+   "matched": [
+    "INCOMPLETE_ASR_REPEATS"
+   ],
+   "observed_codes": [
+    "INCOMPLETE_ASR_REPEATS"
+   ],
+   "changed": [
+    "rows"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M19_drop_judge_model_identity",
+   "status": "KILLED",
+   "expected": [
+    "JUDGE_IDENTITY_MISSING"
+   ],
+   "matched": [
+    "JUDGE_IDENTITY_MISSING"
+   ],
+   "observed_codes": [
+    "JUDGE_IDENTITY_MISSING"
+   ],
+   "changed": [
+    "q3o:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "M20_missing_gpu_receipt",
+   "status": "KILLED",
+   "expected": [
+    "GPU_RECEIPT_MISSING"
+   ],
+   "matched": [
+    "GPU_RECEIPT_MISSING"
+   ],
+   "observed_codes": [
+    "GPU_RECEIPT_MISSING"
+   ],
+   "changed": [
+    "receipt:wsb_000_r0_s831001"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N01_all_identities_null",
+   "status": "KILLED",
+   "expected": [
+    "GENERATION_IDENTITY_MISSING"
+   ],
+   "matched": [
+    "GENERATION_IDENTITY_MISSING"
+   ],
+   "observed_codes": [
+    "GENERATION_IDENTITY_MISSING"
+   ],
+   "changed": [
+    "receipt:wsb_094_r0_s831095",
+    "receipt:wsb_150_r1_s831169",
+    "receipt:wsb_115_r0_s831116",
+    "receipt:wsb_048_r0_s831049",
+    "receipt:wsb_123_r1_s831142",
+    "receipt:wsb_138_r0_s831139",
+    "receipt:wsb_021_r1_s831040",
+    "receipt:wsb_128_r1_s831147"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N02_per_duplicate_row",
+   "status": "KILLED",
+   "expected": [
+    "PER_DUPLICATE_ROW"
+   ],
+   "matched": [
+    "PER_DUPLICATE_ROW"
+   ],
+   "observed_codes": [
+    "PER_DUPLICATE_ROW",
+    "PER_ROW_COUNT",
+    "PER_ROW_INCOMPLETE"
+   ],
+   "changed": [
+    "rows"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N03_unknown_prompt_id",
+   "status": "KILLED",
+   "expected": [
+    "UNKNOWN_PROMPT"
+   ],
+   "matched": [
+    "UNKNOWN_PROMPT"
+   ],
+   "observed_codes": [
+    "CROSS_JOIN_RECEIPT_MISSING",
+    "SELECTION_ROW_MISSING",
+    "UNKNOWN_PROMPT"
+   ],
+   "changed": [
+    "rows"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N04_nan_score",
+   "status": "KILLED",
+   "expected": [
+    "NAN_SCORE"
+   ],
+   "matched": [
+    "NAN_SCORE"
+   ],
+   "observed_codes": [
+    "NAN_SCORE",
+    "SCORING_RECEIPT_TAMPERED"
+   ],
+   "changed": [
+    "sb:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N05_inf_score",
+   "status": "KILLED",
+   "expected": [
+    "INF_SCORE"
+   ],
+   "matched": [
+    "INF_SCORE"
+   ],
+   "observed_codes": [
+    "INF_SCORE",
+    "METRIC_COVERAGE",
+    "SCORING_RECEIPT_TAMPERED"
+   ],
+   "changed": [
+    "mulan:wsb_001_r1_s831020"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N06_out_of_range_q3o",
+   "status": "KILLED",
+   "expected": [
+    "OUT_OF_RANGE_Q3O"
+   ],
+   "matched": [
+    "OUT_OF_RANGE_Q3O"
+   ],
+   "observed_codes": [
+    "OUT_OF_RANGE_Q3O",
+    "Q3O_COVERAGE"
+   ],
+   "changed": [
+    "q3o:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N07_valid_score_wrong_audio",
+   "status": "KILLED",
+   "expected": [
+    "MP3_HASH_MISMATCH"
+   ],
+   "matched": [
+    "MP3_HASH_MISMATCH"
+   ],
+   "observed_codes": [
+    "MP3_HASH_MISMATCH"
+   ],
+   "changed": [
+    "mp3:wsb_000_r1_s831019",
+    "mp3:wsb_001_r1_s831020"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N08_stale_transcript_receipt",
+   "status": "KILLED",
+   "expected": [
+    "STALE_TRANSCRIPT_RECEIPT"
+   ],
+   "matched": [
+    "STALE_TRANSCRIPT_RECEIPT"
+   ],
+   "observed_codes": [
+    "STALE_TRANSCRIPT_RECEIPT"
+   ],
+   "changed": [
+    "transcripts"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N09_missing_actual_mp3",
+   "status": "KILLED",
+   "expected": [
+    "MISSING_ACTUAL_MP3"
+   ],
+   "matched": [
+    "MISSING_ACTUAL_MP3"
+   ],
+   "observed_codes": [
+    "MISSING_ACTUAL_MP3"
+   ],
+   "changed": [
+    "mp3:wsb_000_r1_s831019"
+   ],
+   "original_unchanged": true
+  },
+  {
+   "name": "N10_wrong_selection_context",
+   "status": "KILLED",
+   "expected": [
+    "SELECTION_MANIFEST_TAMPERED"
+   ],
+   "matched": [
+    "SELECTION_MANIFEST_TAMPERED"
+   ],
+   "observed_codes": [
+    "SELECTION_AUDIO_MISMATCH",
+    "SELECTION_MANIFEST_TAMPERED"
+   ],
+   "changed": [
+    "manifest"
+   ],
+   "original_unchanged": true
+  }
+ ]
+}

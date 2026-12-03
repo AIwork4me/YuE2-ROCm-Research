@@ -1,7 +1,30 @@
 # Evidence Index — where every published number comes from
 
 All times UTC. "Pinned" links reference exact commits so evidence stays reproducible
-even if branches move. Verification snapshot: 2026-10-17.
+even if branches move. Verification snapshot: 2026-10-17 (historical) · RC3/RC4
+additions 2026-11-22 · **RC5.1/RC6 additions 2026-11-27 (current generation —
+read the RC6 developer reference first:
+[reports/developer_reference/](../reports/developer_reference/))**.
+
+## RC5.1 / RC6 current generation (read this first)
+
+| run_id / report | what it proves | entry point |
+|---|---|---|
+| `rc5_armB_latest_upstream_20261124T065451Z` | 384/384 generation on upstream `c67d541a` + import guards; 380/384 byte-identical vs the historical stack | [reports/w7900_rc5/rc5_1/](../reports/w7900_rc5/rc5_1/) |
+| RC5.1 five-metric scoreboard | SongBench 6.736891 · PER 17.7699% (frozen) / 8.4488% (corrected arm) · MuLan 0.509395 · AMC 0.405181 · Q3O 4.393986 (ROCm-adapted) | `06_FIVE_METRIC_SCOREBOARD.csv` |
+| RC6 developer reference | scientific closure (determinism, evaluator identity, 2×2 PER attribution, Q3O boundary), developer golden path, fresh-clone reproduction, author/AMD packages, release gates | [reports/developer_reference/README.md](../reports/developer_reference/README.md) |
+
+## Current-generation runs (W7900D, RC2–RC4 lineage — historical reference)
+
+| run_id | backend | GPU | finished (UTC) | source | pins | audio | audit | metrics (selected-192) | limitations | evidence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `armA_full_20261116*` (dir `armA_wsb_full`) | native torch-eager 2.10.0+rocm7.1 | W7900D gfx1100 | 2026-11-18 | RC2 campaign (`reports/joint_blog_rc`) | model `1a96eca6` · VAE `b54118f0` · WSB `e361b85a` · patchset `c1e0445…` | 384 | FULL 384/384 (audit.json predates truncation-schema fix; corrected count = 5 truncated, see RC4 04_TRUNCATION_AUDIT) | SongBench/MuLan/AMC in `scores/summary.json`; PER with ROCm ASR backend | PER parity vs CUDA OPEN (G4) | `/data/yue2-runs/armA_wsb_full` (receipts hashed in RC4 M0) |
+| `armB_full_20261119T015756Z` (dir `armB_wsb_full`) | SGLang ced0ef7d + patches 0001-0005/0008, torch 2.12.0+rocm7.14.1 | W7900D gfx1100 | 2026-11-20 09:34 | RC3 campaign | same pins | 384 (0 failures/retries) | FULL 384/384, identity reverified 384/384 | SongBench **6.7383** · MuLan **0.5092** · AMC **0.4056** · PER **17.76%** (official ref 8.44%) | PER parity OPEN; LEGACY provenance honestly marked | `/data/yue2-runs/armB_wsb_full`; RC3 report `reports/w7900_rc3/01_ARMB_*` |
+| `rc4_pilot_armA` / `rc4_pilot_armB` | same stacks, FRESH clone + fresh venvs | W7900D | 2026-11-22 16:05 / 16:38 | RC4 fresh-clone reproduction | same pins (re-verified) | 2+2 | PILOT 0 problems each | (pilot-scale; not comparable to 192-prompt metrics) | pilot n=1 prompt | `reports/w7900_rc4/01_*` |
+| RC4 perf window (`rc4_perf_armB` etc.) | same | W7900D | 2026-11-22 | RC4 M3 | same | see raw CSV | n/a (performance only) | wall/RTF distributions | fresh-sample n smaller than campaign n=384 (stated per figure) | `reports/w7900_rc4/03_*` |
+
+Historical runs (pre-RC2, earlier image) follow; **never mix their metrics with the
+current-generation table above** (different patchsets/source commits).
 
 | # | Claim / artifact | Value(s) | Repository ref · commit | Path |
 |---|---|---|---|---|
@@ -42,3 +65,52 @@ Per-phase independent reviews live in [`../reviews`](../reviews); consolidated
 verdicts: [FINAL_INDEPENDENT_REVIEWS.md (validation branch)](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/137ce40d9ad6886885040f69a4742bb8b4e658bd/reports/final_acceptance/FINAL_INDEPENDENT_REVIEWS.md),
 [merge-readiness reviews](https://github.com/AIwork4me/YuE2-SGLang-ROCm/blob/40bd59f94079345917b526a3e2ee49c8a9f1f867/reports/merge_readiness/FINAL_INDEPENDENT_REVIEWS.md),
 and the 2026-10-17 documentation-audit reviews linked from the documentation PR.
+
+
+---
+
+## Publication-readiness mission (2026-11, branch feat/yue2-rocm-publication-readiness)
+
+| Claim | Evidence (path on this branch) |
+|---|---|
+| Physical W7900 gfx1100 48GiB verified; GPU compute smoke | reports/publication/00_ENVIRONMENT.json |
+| Baseline repo + upstream state audit (all PRs still open, weights unchanged) | reports/publication/00_BASELINE_AUDIT.md, 01_UPSTREAM_GAP_ANALYSIS.md |
+| Pinned downloads SHA256-verified (model/VAE/dataset/evaluator) | /data/yue2/logs/download_pins.log (ALL PINS VERIFIED) + configs/benchmark.lock.yaml |
+| torch 2.10.0+rocm7.1 works on gfx1100; official torch backend broken (mha_varlen seqused_k) → torch-eager is the ROCm path | reports/publication/02_RCA_LEDGER.md RCA-6 |
+| Evaluator reconstructed bit-identically (0006: sha 6a4a53ed) + 0007/0009 applied + 0010 disclosed | reports/publication/02_RCA_LEDGER.md, release.json disclosure |
+| Arm A official-path pilot PER on W7900 (6.47%/19.40%, official-range) | evidence/publication/per_rca/armA_pilot_per.json |
+| Evaluator-assets hub-based pinned fetcher (proxy-hardened) | scripts/fetch_eval_assets_hub.py |
+| Arm B fresh campaign progress + milestones | evidence/publication/armB_campaign/progress.jsonl |
+| Security + licensing audits | reports/publication/09_SECURITY_AUDIT.md, 09_LICENSE_AND_ATTRIBUTION.md |
+
+Live campaign receipts (absolute paths on the bench machine, mirrored at
+milestones): /data/yue2/logs/, /data/yue2-runs/.
+
+---
+
+## RC5 — latest upstream on the W7900D (2026-11-24, IN PROGRESS)
+
+Snapshot for review; the mission is not finished. Nothing below is a
+selected-192 benchmark result. Status: reports/w7900_rc5/INTERIM_STATUS_ZH.md.
+
+| Claim | Evidence (path on this branch) |
+|---|---|
+| Physical W7900D gfx1100 47.98 GiB, BDF 0000:03:00.0; identity chain framework → HIP → PCI → render node → KFD → UUID closed; fp32/bf16 matmul + SDPA compute probe | reports/w7900_rc5/00_ENVIRONMENT.json, 01_REAL_GPU_IDENTITY_NEGATIVES.json |
+| No authorised off-machine backup (owner: no backup host); same-host second-volume restore drill 12/12 candidates, 132 files hash-exact | reports/w7900_rc5/00_STORAGE_AND_BACKUP_PLAN.md, 00_RECOVERY_DRILL.json |
+| RC4.1 GPU-lock race reproduced (5.96 s window, 47 samples) and closed (0 samples) | reports/w7900_rc5/01_LOCK_RACE_REPRO.json |
+| P0/P1 findings of the RC4.1 review closed; 6/6 real-GPU readiness controls | reports/w7900_rc5/01_P0_P1_CLOSURE.json, 01_RC42_INDEPENDENT_REVIEW.md, 01_REAL_GPU_READINESS_CONTROLS.json |
+| 38 mutations killed; 3 test gaps found and closed | reports/w7900_rc5/01_MUTATION_RESULTS.json, 01_NEGATIVE_CONTROL_MATRIX.csv |
+| Upstream PR #42106 head c67d541a frozen; only 2 import-guard patches needed; effective tree + dependency hashes | reports/w7900_rc5/02_UPSTREAM_DELTA_REVIEW.md, 02_PATCH_RECONCILIATION.csv, 02_EFFECTIVE_RUNTIME_MANIFEST.json, 02_CAPABILITY_MATRIX.json |
+| 12 pre-registered pilot candidates byte-identical (audio.flac SHA256) to the frozen historical Arm B manifest | reports/w7900_rc5/03_PILOT_SELECTION.json, 03_PILOT_VS_HISTORICAL_MANIFEST.json |
+| Pilot (12 UNSELECTED candidates, shard mode): SongBench Global 6.5459; MuLan 0.3756; AllMusicCaps 0.3757; PER micro 0.6654 (ASR batch_size=1 variant) | reports/w7900_rc5/03_PILOT_ACCEPTANCE.json |
+| Q3O judge memory budget from safetensors headers (65.68 GiB BF16 total, 54.0 GiB MoE experts); 24-layer draft corrected to 48 x 1.125 GiB; placement measured | reports/w7900_rc5/07_Q3O_MEMORY_BUDGET.json |
+| Campaign paused by operator at 20/384 (rc=143 CLEAN); checkpoint 16 verified to the second volume, 4 candidates not yet backed up; ~28 h projected for the rest | reports/w7900_rc5/04_CAMPAIGN_PAUSE_SNAPSHOT.json (scripts/rc5_campaign_snapshot.py) |
+| Q3O judged on the 48 GB W7900D for the first time: 1 retained run COMPLETE (q3o 4.83, 176 s/candidate, VRAM 43.1 GiB, host peak 50.1/55 GiB); two earlier single runs not retained (disclosed); receipt wording correction | reports/w7900_rc5/07_Q3O_48GB_PILOT.json |
+| Q3O MoE placement blocks equal to the verbatim HF loop (<= 2 bf16 ulp on tie-free inputs); 9 tests x 4 environments; 16 arithmetic mutation controls: 15/16 KILLED on GPU in both torch builds (survivor disclosed as near-equivalent) | reports/w7900_rc5/07_Q3O_MOE_EQUIVALENCE.json, tests/test_rc5_q3o_moe.py, scripts/mutation_controls_q3o_moe.py |
+| torch.topk breaks ties nondeterministically on the evaluator build (2.10.0+rocm7.14.1, W7900D): greedy MoE judges built on it are not reproducible run-to-run | reports/w7900_rc5/07_Q3O_MOE_EQUIVALENCE.json (finding_topk_nondeterminism) |
+
+## RC5.1 (2026-11-24..27, this branch, latest-upstream full reproduction)
+
+| run_id | backend | GPU | finished (UTC) | source | audio | metrics | evidence |
+|---|---|---|---|---|---|---|---|
+| `rc5_armB_latest_upstream_20261124T065451Z` | SGLang c67d541a (author PR #42106) + import-guard patches 0001/0003/0008, torch 2.12.0+rocm7.14.1 | W7900D gfx1100 | 2026-11-26 00:17 | RC5.1 campaign (resumed from 20/384 with journal-disclosed driver revision) | 384/384 (380 byte-identical to Arm B; 4 FLAC-container-only) | SongBench 6.736891 · PER 17.7699% (frozen) / **8.4488% vLLM-corrected arm** · MuLan 0.509395 · AMC 0.405181 · Q3O 4.393986/5 ROCm-adapted 192/192 | [`rc5_1/`](../reports/w7900_rc5/rc5_1/) — FINAL_REPORT_ZH.md, 08_RELEASE_GATE_LEDGER.json |

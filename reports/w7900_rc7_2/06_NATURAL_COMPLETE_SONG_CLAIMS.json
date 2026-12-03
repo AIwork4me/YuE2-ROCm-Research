@@ -1,0 +1,29 @@
+{
+ "schema": "rc72/natural_complete_song/1",
+ "generated_at_utc": "2026-12-02T17:50:49Z",
+ "source": "RC7.1 03_NATURAL_COMPLETE_SONG_BENCHMARK.json (B3 arm, 40 requests)",
+ "denominators": {
+  "all_requests": 40,
+  "natural_eos_subset": 24,
+  "note": "every rate below states its denominator explicitly; the EOS subset is a POST-SELECTION subset, not the full-request distribution"
+ },
+ "metrics": {
+  "natural_eos_rate_all": "24/40 = 60%",
+  "duration_38_42s_hit_rate_all": "1/40 = 2.5%",
+  "duration_contract_verdict": "FAIL (model natural-length distribution; single success sample is NOT generalized into a 40 s guarantee)",
+  "server_rtf_p50_eos_subset": 0.832,
+  "client_wall_p50_eos_subset_s": 57.4,
+  "latency_80s_hit_rate_eos_subset": "24/24 (client P50 57.4 s, contract song 51.4 s client; all EOS-complete requests < 80 s)",
+  "eos_duration_latency_joint": "duration is the binding constraint: 1/40 satisfy 38-42 s; EOS x <80 s latency is 24/24 of the EOS subset"
+ },
+ "headline_example": {
+  "audio_s": 39.919,
+  "server_s": 35.92508145899046,
+  "client_s": 51.437,
+  "scope": "single real candidate (verifiable receipt), not a distributional claim"
+ },
+ "verdicts": {
+  "NATURAL_COMPLETE_SONG_VERDICT": "PASS_ON_PERFORMANCE_EVIDENCE (EOS songs generate in realtime-class latency; disclosed subset denominators)",
+  "DURATION_CONTRACT_VERDICT": "FAIL (1/40 in 38-42 s; natural song length is model-determined, not a controllable 40 s guarantee)"
+ }
+}

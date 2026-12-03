@@ -1,0 +1,45 @@
+{
+ "schema": "rc72/resource_preflight/1",
+ "generated_at_utc": "2026-12-02T14:43:23Z",
+ "gpu": {
+  "rocm_smi_uniqueid": "device,Unique ID\ncard0,0x14588db1c8f9ccba",
+  "rocm_smi_mem": "device,VRAM Total Memory (B),VRAM Total Used Memory (B)\ncard0,51522830336,26759168",
+  "rocm_smi_pids": "============================ ROCm System Management Interface ============================\n===================================== KFD Processes ======================================\nNo KFD PIDs currently running",
+  "rocminfo_gfx": "Name:                    gfx1100                            \n      Name:                    amdgcn-amd-amdhsa--gfx1100",
+  "bdf": "",
+  "render_nodes": "/dev/kfd\n\n/dev/dri/:\ncard1\nrenderD128",
+  "torch": ""
+ },
+ "host": {
+  "cpu": "CPU(s):                               128\nModel name:                           AMD EPYC 9334 32-Core Processor",
+  "ram": "Mem:             503          27         152           2         329         476",
+  "disk_data": "overlay         3.5T  1.8T  1.6T  53% /",
+  "disk_workspace": "nfs-ws-18.amd-oneclick-storage.svc.cluster.local:/disk0/pvc-a0063149-30fa-43ed-aca2-f6ddb6675c45   25G   25G  802M  97% /workspace",
+  "cgroup_mem": "59055800320",
+  "cgroup_cpu": "1600000 100000",
+  "gpu_lock": "{\n  \"lock\": \"/var/lock/yue2-gpu/gpu-0000:03:00.0.lock\",\n  \"held\": false,\n  \"holder\": {\n    \"who\": \"rc41-lifecycle-20261201T023021Z\",\n    \"pid\": 635475,\n    \"cmdline\": \"/data/yue2/environments/generation-rc7/bin/python /data/yue2/rc71/repo/scripts/gpu_lifecycle.py --who rc41-lifecycle-20261201T023021Z --workspace /data/yue2 --venv /data/yue2/environments/generation-rc7 --host 127.0.0.1 --port 31200 --log-dir /data/yue2/rc71/logs --serve-script /data/yue2/rc71/repo/scripts/serve_yue2_gfx1100.sh --model /data/yue2/models/YuE2-3B --vae /data/yue2/models/YuE2-Vae-legacy --expect-arch gfx1100 --health-timeout-s 1800 --health-poll-s 5 --readiness-check 1 --wait-s 7200 --poll-s 2 --receipt-dir /data/yue2/rc71/logs/rws_server_identity --identity-dir /data/yue2/rc71/logs/rws_gpu_identity --boot-log /data/yue2/rc71/logs/rws_server_boot.log --server-log /data/yue2/rc71/logs/server_yue2_gfx1100.log --drain-s 600 --port-release-timeout-s 60 --gpu-release-timeout-s 180 -- /opt/venv/bin/python3 /data/yue2/rc71/repo/scripts/rc71_campaign_driver.py --inner --runs /data/yue2/rc71/runs/rc7_1_wsb_full_20261201T023021Z --run-id rc7_1_wsb_full_20261201T023021Z --arm B3 --generation-identity /data/yue2/rc71/generation_identity.json --workspace /data/yue2 --port 31200 --timeout 3600.0 --max-retries 2\",\n    \"workspace\": \"/data/yue2\","
+ },
+ "evaluator_environments": {
+  "generation": {
+   "exists": true,
+   "torch": "2.12.0+rocm7.14.1",
+   "sglang": "0.0.0"
+  },
+  "generation-rc7": {
+   "exists": true,
+   "torch": "2.12.0+rocm7.14.1",
+   "sglang": "0.0.0"
+  },
+  "per-asr-vllm": {
+   "exists": true,
+   "torch": "2.10.0+rocm7.14.1",
+   "sglang": "ModuleNotFoundError: No module named 'sglang'"
+  },
+  "yue2-gfx1100": {
+   "exists": true,
+   "torch": "2.12.0+rocm7.14.1",
+   "sglang": "0.0.0"
+  }
+ },
+ "notes": "GPU lock not held at preflight; all RC7.2 GPU work must hold /var/lock/yue2-gpu/gpu-0000:03:00.0.lock"
+}

@@ -1,0 +1,123 @@
+{
+ "schema": "rc72/completion_taxonomy/1",
+ "generated_at_utc": "2026-12-02T16:40:59Z",
+ "taxonomy": {
+  "both_eos": 374,
+  "truncated_with_semantic_eos": 4,
+  "truncated_only": 5,
+  "truncated_with_abc_eos": 1
+ },
+ "semantic_termination_reasons": {
+  "eos": 378,
+  "max_tokens": 6
+ },
+ "abc_termination_reasons": {
+  "eos": 375,
+  "max_tokens": 9
+ },
+ "truncated_ids": [
+  "wsb_133_r1_s831152",
+  "wsb_104_r1_s831123",
+  "wsb_085_r0_s831086",
+  "wsb_113_r1_s831132",
+  "wsb_164_r0_s831165",
+  "wsb_164_r1_s831183",
+  "wsb_145_r1_s831164",
+  "wsb_114_r1_s831133",
+  "wsb_102_r1_s831121",
+  "wsb_171_r1_s831190"
+ ],
+ "note": "378 natural semantic EOS + 10 truncated receipts are NOT disjoint here: the 'truncated' receipt flag and abc_eos/semantic_eos are independent fields; the taxonomy above gives the mutually exclusive view while keeping per-stage events",
+ "nonstandard": [
+  {
+   "id": "wsb_133_r1_s831152",
+   "cat": "truncated_with_semantic_eos",
+   "abc_reason": "max_tokens",
+   "sem_reason": "eos",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 7837
+  },
+  {
+   "id": "wsb_104_r1_s831123",
+   "cat": "truncated_with_semantic_eos",
+   "abc_reason": "max_tokens",
+   "sem_reason": "eos",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 7222
+  },
+  {
+   "id": "wsb_085_r0_s831086",
+   "cat": "truncated_only",
+   "abc_reason": "max_tokens",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 9000
+  },
+  {
+   "id": "wsb_113_r1_s831132",
+   "cat": "truncated_with_semantic_eos",
+   "abc_reason": "max_tokens",
+   "sem_reason": "eos",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 6373
+  },
+  {
+   "id": "wsb_164_r0_s831165",
+   "cat": "truncated_only",
+   "abc_reason": "max_tokens",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 9000
+  },
+  {
+   "id": "wsb_164_r1_s831183",
+   "cat": "truncated_only",
+   "abc_reason": "max_tokens",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 9000
+  },
+  {
+   "id": "wsb_145_r1_s831164",
+   "cat": "truncated_only",
+   "abc_reason": "max_tokens",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 9000
+  },
+  {
+   "id": "wsb_114_r1_s831133",
+   "cat": "truncated_only",
+   "abc_reason": "max_tokens",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 9000
+  },
+  {
+   "id": "wsb_102_r1_s831121",
+   "cat": "truncated_with_semantic_eos",
+   "abc_reason": "max_tokens",
+   "sem_reason": "eos",
+   "truncated": true,
+   "abc_tokens": 4096,
+   "sem_tokens": 7498
+  },
+  {
+   "id": "wsb_171_r1_s831190",
+   "cat": "truncated_with_abc_eos",
+   "abc_reason": "eos",
+   "sem_reason": "max_tokens",
+   "truncated": true,
+   "abc_tokens": 2983,
+   "sem_tokens": 9000
+  }
+ ]
+}

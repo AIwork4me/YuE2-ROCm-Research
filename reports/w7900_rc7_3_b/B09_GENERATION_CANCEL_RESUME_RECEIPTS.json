@@ -1,0 +1,96 @@
+{
+  "schema": "rc73/b09_generation_cancel_resume_receipts/1",
+  "generated_at_utc": "2026-12-03T05:45:00Z",
+  "drill": "4 technical candidates, 2 synthetic-lyrics prompts (newly authored), isolated runs dir rc73_b09_cancel_drill",
+  "phase1_interrupt": {
+    "signal": "SIGINT to the inner driver while candidate wsb_900_r1 request was in flight",
+    "active_cancel_evidence": [
+      {
+        "id": "wsb_900_r1_s940019",
+        "run_id": "rc73_b09_cancel_drill",
+        "status": "interrupted(active-cancel)",
+        "request_started_at": "2026-12-03T05:31:47Z",
+        "abort": "client-side abort after 6.0s",
+        "retries": 0
+      }
+    ],
+    "abort_latency_s": 6.0,
+    "journal_rows_at_interrupt": [
+      [
+        "wsb_900_r0_s940001",
+        "complete"
+      ],
+      [
+        "wsb_900_r1_s940019",
+        "interrupted(active-cancel)"
+      ]
+    ],
+    "receipts_at_interrupt": {
+      "wsb_900_r0_s940001": "complete"
+    },
+    "no_receipt_for_interrupted_slot": true,
+    "driver_exit": "immediate after journal write; campaign/lifecycle exit rc=130 (signal mapping); lifecycle then stopped and released the server (clean teardown ~60 s, no SIGKILL: the historical -9 drain-deadline kill did NOT occur)"
+  },
+  "phase2_resume": {
+    "command": "same documented command (run_campaign in B09_generation_drill.sh)",
+    "reused": 1,
+    "fresh": 3,
+    "interrupted_slot_processed": [
+      {
+        "id": "wsb_900_r1_s940019",
+        "run_id": "rc73_b09_cancel_drill",
+        "status": "quarantined(partial)"
+      }
+    ],
+    "all_four_complete": true,
+    "duplicate_complete_rows": {},
+    "no_lost_slots": true,
+    "final_summary": {
+      "run_id": "rc73_b09_cancel_drill",
+      "expected": 4,
+      "fresh_generated": 3,
+      "resumed_this_run": 1,
+      "failed": 0,
+      "interrupted_active_cancel": 0,
+      "pending": 0,
+      "wall_s": 232.2,
+      "stopped_by_signal": false,
+      "active_cancel_detail": null,
+      "finished_at": "2026-12-03T05:37:27Z",
+      "generation_identity_sha256": "2920ae506a98040aaaa6985c94e5e0ac31af168e6ec7416fc5146765831c4fb3",
+      "driver": "rc73_campaign_driver_active_cancel.py"
+    }
+  },
+  "journal_full": [
+    [
+      "wsb_900_r0_s940001",
+      "complete"
+    ],
+    [
+      "wsb_900_r1_s940019",
+      "interrupted(active-cancel)"
+    ],
+    [
+      "wsb_900_r1_s940019",
+      "quarantined(partial)"
+    ],
+    [
+      "wsb_900_r1_s940019",
+      "complete"
+    ],
+    [
+      "wsb_901_r0_s941001",
+      "complete"
+    ],
+    [
+      "wsb_901_r1_s941019",
+      "complete"
+    ]
+  ],
+  "verdicts": {
+    "ACTIVE_CANCELLATION_PASS": true,
+    "GRACEFUL_DRAIN_ONLY": false,
+    "UNFINISHED_SLOT_RESUME_PASS": true
+  },
+  "server_side_disclosure": "the abort is client-side; the server pipeline may complete after the abort \u2014 its partial output for wsb_900_r1 was quarantined on resume (journal row quarantined(partial)), then regenerated fresh"
+}

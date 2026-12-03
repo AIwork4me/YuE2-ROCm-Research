@@ -1,0 +1,8 @@
+{
+  "schema": "rc73/b08_batch_context_results/1",
+  "generated_at_utc": "2026-12-03T05:40:00Z",
+  "design": "X2 re-runs the EXACT official 8-song manifest windows containing the anomalies (rows 168-175, 176-183, 240-247, 288-295 of per_manifest.jsonl, official order) at the official asr_batch_size=8 with the official 4 repeats, in the fresh workspace",
+  "result": "batch-context-sensitive empties REPRODUCE (wsb_089_r0 and wsb_121_r1 empty in their official window; near-perfect at batch-1 X1); audio-level attractors empty in every context; the language-header-EOS attractor is 4 generated tokens",
+  "mechanism": "vLLM batched-inference numerics flip near-tie logits at the language-header decision into EOS; batch composition (which songs share the generate call) determines the outcome for the sensitive candidates; deterministic per composition",
+  "official_protocol_note": "official PER 8.702155% retained (asr_batch_size=8); batch sensitivity is RCA evidence, never a rescoring basis"
+}

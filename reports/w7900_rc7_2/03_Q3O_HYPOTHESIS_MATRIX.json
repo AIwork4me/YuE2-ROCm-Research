@@ -1,0 +1,114 @@
+{
+ "schema": "rc72/q3o_hypothesis_matrix/1",
+ "updated": "2026-12-02T15:32:51Z",
+ "hypotheses": [
+  {
+   "id": "QH01",
+   "verdict": "REFUTED",
+   "evidence": "official code replayed exactly; paper 4.6819 is this protocol",
+   "claim": "metric definition differs"
+  },
+  {
+   "id": "QH02",
+   "verdict": "REFUTED",
+   "evidence": "0 invalid; zero-vs-skip counterfactuals identical",
+   "claim": "missing-dim handling differs"
+  },
+  {
+   "id": "QH03",
+   "verdict": "REFUTED",
+   "evidence": "same selected-192 contract, seed/target binding enforced",
+   "claim": "candidate set differs"
+  },
+  {
+   "id": "QH04",
+   "verdict": "CONFIRMED",
+   "evidence": "30 s WhisperFE truncation vs vLLM full-length; source + reproduction + live fix experiment",
+   "claim": "audio encoding/chunking/truncation"
+  },
+  {
+   "id": "QH05",
+   "verdict": "REFUTED",
+   "evidence": "byte-identical official prompt (sha-pinned)",
+   "claim": "system/user prompt differs"
+  },
+  {
+   "id": "QH06",
+   "verdict": "REFUTED",
+   "evidence": "same processor class + files (hash-verified)",
+   "claim": "tokenizer/processor differs"
+  },
+  {
+   "id": "QH07",
+   "verdict": "REFUTED",
+   "evidence": "26291f79, 15 shards content-hashed",
+   "claim": "weights/revision differ"
+  },
+  {
+   "id": "QH08",
+   "verdict": "SUPPORTED_EQUIVALENCE",
+   "evidence": "talker/vision unused in text judgement; source-argued",
+   "claim": "thinker-only semantics"
+  },
+  {
+   "id": "QH09",
+   "verdict": "REFUTED",
+   "evidence": "identical params; 192/192 finish stop",
+   "claim": "greedy/stop differs"
+  },
+  {
+   "id": "QH10",
+   "verdict": "UNRESOLVED",
+   "evidence": "sdpa vs vLLM kernels; no CUDA host",
+   "claim": "attention/KV/positioning"
+  },
+  {
+   "id": "QH11",
+   "verdict": "PARTIALLY",
+   "evidence": "stable-sort lowest-index policy; official vLLM tie-break unverified; tie stats collected",
+   "claim": "MoE routing tie-break"
+  },
+  {
+   "id": "QH12",
+   "verdict": "UNRESOLVED",
+   "evidence": "same as QH10/11",
+   "claim": "routing weight precision"
+  },
+  {
+   "id": "QH13",
+   "verdict": "UNRESOLVED",
+   "evidence": "placement ablation queued",
+   "claim": "CPU/GPU placement rounding"
+  },
+  {
+   "id": "QH14",
+   "verdict": "UNRESOLVED",
+   "evidence": "MoE numerics probe queued",
+   "claim": "expert accumulation order"
+  },
+  {
+   "id": "QH15",
+   "verdict": "REFUTED",
+   "evidence": "CPU replay identical",
+   "claim": "parser differences"
+  },
+  {
+   "id": "QH16",
+   "verdict": "REFUTED",
+   "evidence": "arithmetic replay exact",
+   "claim": "aggregation differences"
+  },
+  {
+   "id": "QH17",
+   "verdict": "IN_PROGRESS",
+   "evidence": "worst-20 concentration + full-audio rescore will quantify",
+   "claim": "audio quality difference"
+  },
+  {
+   "id": "QH18",
+   "verdict": "IN_PROGRESS",
+   "evidence": "flips under full audio observed",
+   "claim": "input-dependent judge bias"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "rc72/official_reference_comparison/1",
+ "generated_at_utc": "2026-12-02T23:46:17Z",
+ "arm_definitions": {
+  "paper": "WSB results.md full-precision paper values (same protocol, official audio, official CUDA evaluators)",
+  "author": "author SGLang reference row (no Q3O provided)",
+  "rc61": "RC6.1 W7900: RC5.1 armB audio x corrected vLLM ASR arm; Q3O = legacy 30 s-truncated judge",
+  "rc71": "RC7.1 W7900: fresh 384-candidate campaign, all five metrics on same-round audio; Q3O = legacy 30 s-truncated judge (DEFECT, disclosed)",
+  "rc72": "RC7.2: same audio/selection as RC7.1 for four metrics; Q3O = full-length audio corrected arm (identity-bound, state COMPLETE, n=192)"
+ },
+ "q3o_corrected_arm_state": "COMPLETE",
+ "metrics": {
+  "songbench": {
+   "paper": 6.7316,
+   "author": 6.7146,
+   "rc61": 6.742109,
+   "rc71": 6.74099,
+   "rc72": 6.74099
+  },
+  "per": {
+   "paper": 8.44,
+   "author": 8.1471,
+   "rc61": 8.448788,
+   "rc71": 8.702155,
+   "rc72": 8.702155
+  },
+  "mulan": {
+   "paper": 0.5068,
+   "author": 0.4996,
+   "rc61": 0.504299,
+   "rc71": 0.507012,
+   "rc72": 0.507012
+  },
+  "allmusiccaps": {
+   "paper": 0.4054,
+   "author": 0.40825,
+   "rc61": 0.403,
+   "rc71": 0.407567,
+   "rc72": 0.407567
+  },
+  "q3o": {
+   "paper": 4.6819,
+   "author": null,
+   "rc61": 4.342293,
+   "rc71": 4.363322,
+   "rc72": 4.699324
+  }
+ },
+ "notes": [
+  "No sample exclusion anywhere: PER 8.702155% retains wsb_120.",
+  "Arms are never mixed: RC7.2 Q3O is same-audio/same-selection re-scoring with one disclosed judge-input fix, everything else identical (weights/prompts/decoding/placement).",
+  "Legacy Q3O values are retained and published alongside the corrected arm; both are shown in the scoreboard."
+ ]
+}

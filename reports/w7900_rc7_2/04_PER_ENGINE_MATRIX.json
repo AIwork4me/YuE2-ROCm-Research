@@ -1,0 +1,60 @@
+{
+ "schema": "rc72/per_engine_matrix/1",
+ "generated_at_utc": "2026-12-02T22:39:36Z",
+ "engine": "vLLM 0.19.1 native Qwen3ASR on ROCm (SAME build/weights/decoding as the RC7.1 official run; 4 official repeats per cell)",
+ "matrix": {
+  "rc71_mp3_batch1": "re-run of the RC7.1 MP3s at batch_songs=1 (this diagnostic)",
+  "rc71_mp3_batch8": "RC7.1 official run (official asr_batch_size=8)",
+  "armB_wav_batch1": "RC5.1 armB WAVs (A0-runtime audio, same seeds) at batch_songs=1"
+ },
+ "results": {
+  "wsb_085_r1_s831104": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 1.0,
+   "armB_b1": 1.0,
+   "class": "AUDIO_LEVEL_ATTRACTOR (batch-invariant, campaign-invariant; RC5.1 both-engine looper)"
+  },
+  "wsb_088_r0_s831089": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 1.0,
+   "armB_b1": 0.9865,
+   "class": "AUDIO_SENSITIVE (fails on RC7.1 audio at both batch sizes; near-fails on armB)"
+  },
+  "wsb_089_r0_s831090": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 0.0075,
+   "class": "BATCH_CONTEXT_SENSITIVE (official batch 8 -> empty; batch 1 -> near-perfect transcription of the SAME MP3 bytes)"
+  },
+  "wsb_120_r0_s831121": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 1.0,
+   "armB_b1": 0.0216,
+   "class": "AUDIO_LEVEL (B3 audio triggers empty at both batch sizes; A0 audio transcribes near-perfectly) \u2014 the prompt-120 residual driver"
+  },
+  "wsb_120_r1_s831139": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 1.0,
+   "armB_b1": 1.0,
+   "class": "AUDIO_LEVEL_ATTRACTOR (campaign-invariant; RC5.1 both-engine looper)"
+  },
+  "wsb_121_r1_s831140": {
+   "rc71_b8": 1.0,
+   "rc71_b1": 0.0085,
+   "class": "BATCH_CONTEXT_SENSITIVE (batch 8 -> empty; batch 1 -> near-perfect)"
+  },
+  "wsb_145_r1_s831164": {
+   "rc71_b8": 1.734895,
+   "rc71_b1": 1.734895,
+   "armB_b1": 0.0247,
+   "class": "AUDIO_LEVEL (exact 1.734895 reproduction at batch 1 proves engine determinism; A0 audio fine)"
+  }
+ },
+ "key_findings": [
+  "Engine determinism: re-run reproduces RC7.1 failures EXACTLY (wsb_145_r1 1.734895 == 1.734895; core empties stay empty) \u2014 the anomalies are not flaky.",
+  "TWO distinct failure classes: (a) audio-level attractors (fail at any batch on that audio), (b) BATCH-CONTEXT-SENSITIVE empties (wsb_089_r0, wsb_121_r1: official batch 8 -> empty, batch 1 -> near-perfect) \u2014 vLLM batched-inference numerics flip near-tie logits into the language-header-EOS attractor.",
+  "The official protocol (asr_batch_size=8) is retained for the scoreboard: the RC7.1 PER 8.702155% stands; batch sensitivity is RCA evidence, NOT a rescoring basis (no protocol changes to chase scores).",
+  "Engine-vs-audio separation: wsb_120_r0 fails on B3 audio (both batches) and succeeds on A0 audio -> generation-trajectory effect CONFIRMED at the audio level; the GEMV-kernel->trajectory arrow remains unproven."
+ ],
+ "protocol_note": "batch_songs=1 is a DIAGNOSTIC configuration (disclosed); official runs use the frozen evaluation.json asr_batch_size=8.",
+ "official_cuda_cells": "NOT_RUN (no CUDA host) \u2014 BLOCKED_EXTERNAL"
+}

@@ -1,0 +1,161 @@
+{
+ "schema": "rc71/quality_pilot_selection/1",
+ "rule": "5 historical hard PER/determinism prompts (77,86,120,164,171) + longest lyrics per lang (22 zh, 101 en) + even-stride fill to 10 zh + 10 en",
+ "hard_ids": [
+  77,
+  86,
+  120,
+  164,
+  171
+ ],
+ "longest_lyrics_ids": [
+  22,
+  101
+ ],
+ "zh": [
+  0,
+  12,
+  22,
+  24,
+  35,
+  46,
+  57,
+  68,
+  167,
+  171
+ ],
+ "en": [
+  2,
+  77,
+  86,
+  95,
+  101,
+  114,
+  120,
+  133,
+  151,
+  164
+ ],
+ "prompts": [
+  {
+   "prompt_index": 0,
+   "lang": "zh",
+   "dataset_genre": "blues",
+   "lyrics_chars": 404
+  },
+  {
+   "prompt_index": 12,
+   "lang": "zh",
+   "dataset_genre": "classical",
+   "lyrics_chars": 365
+  },
+  {
+   "prompt_index": 22,
+   "lang": "zh",
+   "dataset_genre": "disco",
+   "lyrics_chars": 2626
+  },
+  {
+   "prompt_index": 24,
+   "lang": "zh",
+   "dataset_genre": "disco",
+   "lyrics_chars": 782
+  },
+  {
+   "prompt_index": 35,
+   "lang": "zh",
+   "dataset_genre": "jazz",
+   "lyrics_chars": 1406
+  },
+  {
+   "prompt_index": 46,
+   "lang": "zh",
+   "dataset_genre": "pop",
+   "lyrics_chars": 1218
+  },
+  {
+   "prompt_index": 57,
+   "lang": "zh",
+   "dataset_genre": "rock",
+   "lyrics_chars": 633
+  },
+  {
+   "prompt_index": 68,
+   "lang": "zh",
+   "dataset_genre": "electronic_dance",
+   "lyrics_chars": 603
+  },
+  {
+   "prompt_index": 167,
+   "lang": "zh",
+   "dataset_genre": "country",
+   "lyrics_chars": 363
+  },
+  {
+   "prompt_index": 171,
+   "lang": "zh",
+   "dataset_genre": "cinematic_soundtrack",
+   "lyrics_chars": 1281
+  },
+  {
+   "prompt_index": 2,
+   "lang": "en",
+   "dataset_genre": "blues",
+   "lyrics_chars": 1433
+  },
+  {
+   "prompt_index": 77,
+   "lang": "en",
+   "dataset_genre": "blues",
+   "lyrics_chars": 1270
+  },
+  {
+   "prompt_index": 86,
+   "lang": "en",
+   "dataset_genre": "classical",
+   "lyrics_chars": 1068
+  },
+  {
+   "prompt_index": 95,
+   "lang": "en",
+   "dataset_genre": "country",
+   "lyrics_chars": 1706
+  },
+  {
+   "prompt_index": 101,
+   "lang": "en",
+   "dataset_genre": "disco",
+   "lyrics_chars": 2997
+  },
+  {
+   "prompt_index": 114,
+   "lang": "en",
+   "dataset_genre": "jazz",
+   "lyrics_chars": 2665
+  },
+  {
+   "prompt_index": 120,
+   "lang": "en",
+   "dataset_genre": "metal",
+   "lyrics_chars": 756
+  },
+  {
+   "prompt_index": 133,
+   "lang": "en",
+   "dataset_genre": "rock",
+   "lyrics_chars": 1152
+  },
+  {
+   "prompt_index": 151,
+   "lang": "en",
+   "dataset_genre": "latin_world",
+   "lyrics_chars": 2311
+  },
+  {
+   "prompt_index": 164,
+   "lang": "en",
+   "dataset_genre": "electronic_dance",
+   "lyrics_chars": 2772
+  }
+ ]
+}

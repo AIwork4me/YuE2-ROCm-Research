@@ -1,0 +1,12 @@
+mode,item,arm_pair,metric,value,verdict,notes
+Level-1,topk_operator,wrapper_vs_torch,exact_values_set_indices,PASS,"exact at spans<=255 (guard falls back beyond); 15/15 contract tests"
+Level-1,gemv_operator,jit_vs_flinear,fp32_ref_max_rel_err,PASS,"7.6e-3..1.5e-2 == same class as F.linear's own error; 7/7 contract tests; no non-finite"
+Level-1,sdpa_operator,sliced_vs_masked,layer0_vs_fp32_ref,PASS,"both 8.2e-4 (sub-ulp); mutual 9.8e-4; A/A bit-identical"
+Level-1,vae_operator,findmode2_vs_default,pcm_max_abs,PASS,"1.82e-06 single tile; 4.83e-05 full song = 1.58 LSB16; deterministic per config"
+Level-2,model_logits,teacher_forced,step1_max_abs,PASS,"0.16 on scale 8.9; argmax agrees; K/V layer-0 bit-identical"
+Level-2,generated_audio,matrix_arms,audio_sanity,PASS,"12/12: 0 non-finite, 0 silence, 0 clipping, RMS 0.14-0.17, 48kHz stereo"
+Level-3,five_metric_pilot,A0_vs_B3,SongBench,NOT_RUN,"evaluator bundle extracted + prepare attempted; venv/model setup did not complete within mission session; plan documented in 08_NOTES"
+Level-3,five_metric_pilot,A0_vs_B3,PER,NOT_RUN,"requires the vLLM 0.19.1 ROCm ASR venv (not present on this fresh host); RC6.1 corrected reference 8.4488% remains the baseline"
+Level-3,five_metric_pilot,A0_vs_B3,MuLan,NOT_RUN,same as SongBench
+Level-3,five_metric_pilot,A0_vs_B3,AllMusicCaps,NOT_RUN,same as SongBench
+Level-3,five_metric_pilot,A0_vs_B3,Q3O,NOT_RUN,"requires Q3O ROCm judge env (MoE streaming); RC6.1 reference 4.342293"
