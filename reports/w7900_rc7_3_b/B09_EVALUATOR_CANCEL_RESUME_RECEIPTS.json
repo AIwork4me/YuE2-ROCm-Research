@@ -1,0 +1,28 @@
+{
+  "schema": "rc73/b09_evaluator_cancel_resume_receipts/1",
+  "generated_at_utc": "2026-12-03T07:05:00Z",
+  "workload": "Q3O corrected rescore (rc72_q3o_rescore.py) in the fresh-workspace metrics venv on 4 frozen selected-192 songs",
+  "phase1_interrupt": {
+    "signal": "SIGTERM (SIGINT is POSIX-ignored for async background jobs \u2014 live finding, see B09_LIFECYCLE_ROOT_CAUSE.md)",
+    "completed_receipts_at_interrupt": 1,
+    "unfinished_slots": 3,
+    "interrupt_to_exit_seconds": 4,
+    "exit_code": 143,
+    "no_partial_output_accepted": "true \u2014 only completed songs have receipts; the interrupted song has none"
+  },
+  "phase2_resume": {
+    "startup_identity_check": "resume: identity matches (identity-bound output dir)",
+    "reused_receipts": 1,
+    "freshly_scored": 3,
+    "final_rows": 4,
+    "final_complete": 4,
+    "final_failed": 0,
+    "q3o_mean_0_5_on_the_4_drill_songs": 4.375
+  },
+  "phase3_stale_receipt_rejection": {
+    "tampered": "wsb_094_r0 receipt identity_sha256 overwritten with ffff...",
+    "outcome": "the tampered receipt was REFUSED (not reused) and re-scored fresh (92 s, q3o=3.0 identical to the original greedy decode); the three untouched receipts were reused \u2014 stale/incompatible receipts cannot enter the evidence set"
+  },
+  "phase1_superseded_runs": "two earlier drill attempts used SIGINT against background-launched processes and were NOT interrupted (POSIX SIG_IGN inheritance); they completed all 4 songs \u2014 disclosed, and the basis of the SIGINT finding",
+  "verdict": "EVALUATOR_CANCEL_RESUME_PASS"
+}
