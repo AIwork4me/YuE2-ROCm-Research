@@ -27,6 +27,22 @@ sys.path.insert(0, str(SCRIPTS))
 import run_wsb  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def _fresh_artifact_storage():
+    """Host-specific isolation fix (RC2 review): on a manifest-equipped host,
+    an earlier test file (e.g. test_restoration_audit) can import the REAL
+    frozen artifact_storage into sys.modules; run_wsb.candidate_complete's
+    sys.path insertion then silently resolves to that cached module instead
+    of this file's stub, breaking the stub-based resume tests. Purge the
+    cache module around every test in this file (order-independent)."""
+    saved = sys.modules.pop("artifact_storage", None)
+    yield
+    if saved is not None:
+        sys.modules["artifact_storage"] = saved
+    else:
+        sys.modules.pop("artifact_storage", None)
+
+
 def test_atomic_write(tmp_path):
     p = tmp_path / "a.json"
     run_wsb.atomic_write(p, '{"x": 1}\n')

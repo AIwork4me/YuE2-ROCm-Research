@@ -99,3 +99,21 @@ def test_worker_no_recursive_delete():
     assert "rmtree(" not in worker.GEN_WORKER
     assert "quarantine_existing(tmp)" in worker.GEN_WORKER
     assert "quarantine_existing(out)" in worker.GEN_WORKER
+
+def test_failed_install_directory_requires_explicit_profile(tmp_path):
+    a = args(tmp_path)
+    (Path(a.workspace) / "environments/generation-rc7").mkdir(parents=True)
+    assert cli.cmd_generate(a) == cli.EXIT_REJECT
+    assert not Path(a.out_dir).exists()
+
+
+def test_performance_receipt_mismatch_refused(tmp_path):
+    a = args(tmp_path, "performance-rc7", False)
+    p = Path(a.workspace) / "environments/generation-rc7/bin/python"
+    p.parent.mkdir(parents=True)
+    p.write_text("test only")
+    rec = Path(a.workspace) / "logs/rc71_runtime_identity.json"
+    rec.parent.mkdir(parents=True)
+    rec.write_text('{"profile": "reference"}')
+    assert cli.cmd_generate(a) == cli.EXIT_REJECT
+    assert not Path(a.out_dir).exists()

@@ -319,7 +319,7 @@ def cmd_install(a) -> int:
     out exactly; patches applied only when needed (idempotent re-install);
     frozen SHA unobtainable is a hard FAILURE with no silent fallback.
     """
-    W = ws(a)
+    W = ws(a).resolve()
     profile = getattr(a, "profile", "reference")
     if profile == "performance-rc7":
         return cmd_install_performance_rc7(a)
@@ -356,6 +356,7 @@ def cmd_install(a) -> int:
     for title, cmd in steps:
         print(f"\n=== {title} ===")
         rc = sh(cmd, a.dry_run, env={"YUE2_WORKSPACE": str(W),
+                                     "YUE2_VENV": str(W / "environments/generation"),
                                      "YUE2_SGLANG_SRC": str(sgl)})
         if rc != 0:
             print(f"[reference] install step FAILED (rc={rc}): {title}")
@@ -373,7 +374,7 @@ def cmd_install_performance_rc7(a) -> int:
     gfx1100 code-object verification step. Tree-hash gated; idempotent.
     """
     import subprocess as sp
-    W = ws(a)
+    W = ws(a).resolve()
     sgl = W / "upstream/sglang-rc7"
     venv = W / "environments/generation-rc7"
     frozen = "c67d541a40f8bf851e9fc1e925f5316638838cd6"
@@ -451,7 +452,7 @@ def runtime_profile(a):
     W = ws(a).resolve()
     requested = getattr(a, "profile", None)
     perf_receipt = W / "logs/rc71_runtime_identity.json"
-    if requested is None and perf_receipt.exists():
+    if requested is None and (perf_receipt.exists() or (W / "environments/generation-rc7").exists()):
         raise ValueError("performance runtime installed; explicitly select --profile reference or performance-rc7")
     profile = requested or "reference"
     if profile not in ("reference", "performance-rc7"):
@@ -461,7 +462,8 @@ def runtime_profile(a):
     src = W / ("upstream/sglang-rc7" if perf else "upstream/sglang-latest")
     env = {"YUE2_WORKSPACE": str(W), "YUE2_VENV": str(venv),
            "YUE2_SGLANG_SRC": str(src), "YUE2_REPO": str(REPO),
-           "RWS_PORT": "31000",
+           "RWS_PORT": "31000", "RWS_HOST": "127.0.0.1",
+           "HOST": "127.0.0.1", "PORT": "31000",
            "YUE2_SERVE_SCRIPT": str(REPO / ("scripts/serve_yue2_gfx1100.sh" if perf else "scripts/serve_yue2_rc5.sh"))}
     if perf:
         env.update({"MIOPEN_FIND_MODE": "2", "SGLANG_YUE2_JIT_GEMV": "1",
