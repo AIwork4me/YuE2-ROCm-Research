@@ -1,0 +1,49 @@
+{
+ "schema": "rc72/performance_reconciliation/1",
+ "generated_at_utc": "2026-12-02T15:53:33Z",
+ "caliber_definitions": {
+  "rtf_per_candidate_mean": "mean(per-candidate wall/audio) \u2014 the RC7.1 published definition",
+  "rtf_aggregate": "sum(wall)/sum(audio) \u2014 reported separately, do not mix",
+  "candidates_per_campaign_wall_hour": "n / campaign wall hours",
+  "audio_hours_per_campaign_wall_hour": "sum(audio)/campaign wall"
+ },
+ "rc71_recomputed_from_raw_receipts": {
+  "n": 384,
+  "campaign_wall_hours": 26.26,
+  "client_e2e_mean_s": 229.76,
+  "client_e2e_p50_s": 214.26,
+  "server_inference_mean_s": 229.74,
+  "ar_mean_s": 183.2,
+  "nar_mean_s": 43.5,
+  "vae_mean_s": 3.04,
+  "audio_mean_s": 224.02,
+  "rtf_per_candidate_mean": 1.0074,
+  "rtf_per_candidate_p50": 0.9899,
+  "rtf_aggregate": 1.0256,
+  "candidates_per_campaign_wall_hour": 14.62,
+  "audio_hours_per_campaign_wall_hour": 0.91
+ },
+ "rc51_recomputed_from_raw_csv": {
+  "n": 384,
+  "sum_wall_hours": 30.38,
+  "client_e2e_mean_s": 284.78,
+  "client_e2e_p50_s": 275.27,
+  "vae_mean_s": 78.37,
+  "audio_mean_s": 220.76,
+  "rtf_per_candidate_mean": 0.7894,
+  "candidates_per_campaign_wall_hour": 12.64,
+  "audio_hours_per_campaign_wall_hour": 0.775,
+  "rtf_col_definition_note": "RC5.1 csv rtf column mean 1.2866 (their historical definition, per-candidate audio/wall inverse-caliber); the recomputed audio/wall mean here is 0.7894 (= 1/1.267)"
+ },
+ "throughput_comparison_same_denominator": {
+  "rc51_candidates_per_wall_hour": 12.64,
+  "rc71_candidates_per_wall_hour": 14.62,
+  "relative_improvement": "+15.7%",
+  "audio_hours_per_wall_hour": {
+   "rc51": 0.775,
+   "rc71": 0.91,
+   "relative": "+17.4%"
+  },
+  "verdict": "SUPPORTED at the same denominator (candidates per campaign wall hour). VAE 78.37s -> 3.04s (-96.1%) is the dominant driver; AR mean 183.2s vs RC5.1 164.23s is slightly slower (longer songs 224.0s vs 220.8s and different runtime)."
+ }
+}

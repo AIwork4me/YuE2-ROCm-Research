@@ -1,0 +1,24 @@
+{
+ "schema": "rc72/pristine_baseline_control/1",
+ "rc71_harness_pristine_control": {
+  "pristine_control_detected": 384,
+  "samples": [
+   "cross_join: wsb_000_r0_s831001: encoding receipt missing",
+   "cross_join: wsb_000_r1_s831019: encoding receipt missing",
+   "cross_join: wsb_001_r0_s831002: encoding receipt missing",
+   "cross_join: wsb_001_r1_s831020: encoding receipt missing",
+   "cross_join: wsb_002_r0_s831003: encoding receipt missing",
+   "cross_join: wsb_002_r1_s831021: encoding receipt missing",
+   "cross_join: wsb_003_r0_s831004: encoding receipt missing",
+   "cross_join: wsb_003_r1_s831022: encoding receipt missing",
+   "cross_join: wsb_004_r0_s831005: encoding receipt missing",
+   "cross_join: wsb_004_r1_s831023: encoding receipt missing"
+  ]
+ },
+ "rc72_harness_pristine_control": {
+  "copy_seconds": 15.4,
+  "pristine_verdict": "PASS",
+  "pristine_problems": 0
+ },
+ "note": "RC7.1 harness never ran a pristine control; its metadata-only copy produced 384 cross_join problems on an UNMUTATED tree (zero discriminating power). RC7.2 template is a full-fidelity copy and PASSES with 0 problems."
+}

@@ -42,6 +42,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rc6_asr_identity as asr_id
 
 
+def validate_audio_binding(manifest_rows: list, allow_partial: bool) -> list:
+    """RC7.1 fix: this call existed in main() but the helper was never defined
+    in the committed file (latent repo bug — RC6.1's committed copy has the
+    same hole). Semantics follow the receipt field: recompute the ACTUAL audio
+    file hashes vs the manifest; missing files are disclosed; without
+    --allow-partial any problem is fatal."""
+    problems = asr_id.verify_audio_files(manifest_rows)
+    if problems and not allow_partial:
+        raise ScorerValidationError(
+            f"audio file binding problems: {problems[:3]} (n={len(problems)})")
+    return problems
+
+
 class ScorerValidationError(Exception):
     """Fail-closed scorer input validation (RC6 A2.3)."""
 

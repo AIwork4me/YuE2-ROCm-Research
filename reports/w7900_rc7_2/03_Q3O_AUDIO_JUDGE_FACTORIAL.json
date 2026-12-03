@@ -1,0 +1,17 @@
+{
+ "schema": "rc72/q3o_audio_judge_factorial/1",
+ "generated_at_utc": "2026-12-02T22:00:34Z",
+ "design": "audio source x judge engine 2x2",
+ "cells": {
+  "C(A)": "official CUDA judge on official paper audio \u2014 BLOCKED_EXTERNAL (no CUDA host; official calibration from WSB README: 4.69)",
+  "C(B)": "official CUDA judge on RC7.1 Radeon audio \u2014 BLOCKED_EXTERNAL",
+  "R(A)": "ROCm judge on official paper audio \u2014 BLOCKED_EXTERNAL (official reference audio not distributed)",
+  "R(B)_legacy": "ROCm judge (30 s truncation defect) on RC7.1 audio = 4.363322 \u2014 COMPLETE",
+  "R(B)_corrected": "ROCm judge (vLLM-parity full audio) on RC7.1 audio = 4.699324 \u2014 COMPLETE"
+ },
+ "measured_effects": {
+  "evaluator_effect_on_radeon_audio": "R(B)_corrected - R(B)_legacy = +0.336001 (CONFIRMED_CAUSAL: only the audio input length changed)",
+  "residual_vs_official_band": "4.6993 vs [4.68, 4.71] = [-0.0107, +0.0193] \u2014 inside the official CUDA reproduction band; further decomposition between audio-quality tail and kernel differences NOT possible without the CUDA cells"
+ },
+ "honest_boundary": "the audio-effect and judge-effect decomposition for the paper gap is incomplete: C(A), C(B), R(A) blocked. Proven: the truncation defect caused the dominant judge-side bias; with the fix the ROCm judge lands inside the official reproduction band."
+}

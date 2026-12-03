@@ -1,0 +1,68 @@
+{
+ "schema": "rc71/full_generation_audit/1",
+ "run_id": "rc7_1_wsb_full_20261201T023021Z",
+ "generation_identity_sha256": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66",
+ "EXPECTED_CANDIDATES": 384,
+ "FRESH_GENERATED_CANDIDATES": 384,
+ "RESUMED_THIS_RUN": 0,
+ "UNIQUE_PROMPTS": 192,
+ "UNIQUE_CANDIDATE_IDS": 384,
+ "COMPLETE_RECEIPTS": 384,
+ "UNRESOLVED_FAILURES": 0,
+ "MIXED_RUNTIME_IDENTITIES": 0,
+ "HISTORICAL_AUDIO_REUSE": 0,
+ "RETRIES_TOTAL": 0,
+ "natural_eos": 378,
+ "truncated_receipts": 10,
+ "truncated_ids": [
+  "wsb_085_r0_s831086",
+  "wsb_102_r1_s831121",
+  "wsb_104_r1_s831123",
+  "wsb_113_r1_s831132",
+  "wsb_114_r1_s831133",
+  "wsb_133_r1_s831152",
+  "wsb_145_r1_s831164",
+  "wsb_164_r0_s831165",
+  "wsb_164_r1_s831183",
+  "wsb_171_r1_s831190"
+ ],
+ "performance": {
+  "n": 384,
+  "client_e2e_s": {
+   "mean": 229.76,
+   "p50": 214.29,
+   "p90": 321.18,
+   "p95": 382.77,
+   "p99": 477.11
+  },
+  "ar_seconds": {
+   "mean": 183.2,
+   "p50": 174.08,
+   "p95": 293.08
+  },
+  "nar_seconds": {
+   "mean": 43.5,
+   "p50": 37.6
+  },
+  "vae_seconds": {
+   "mean": 3.04,
+   "p50": 2.97,
+   "p95": 4.17
+  },
+  "audio_seconds": {
+   "mean": 224.02,
+   "total_hours": 23.9
+  },
+  "rtf_client": {
+   "mean": 1.007,
+   "p50": 0.99
+  },
+  "ar_rtf_server": {
+   "p50": 0.799
+  },
+  "campaign_wall_hours": 26.26,
+  "candidates_per_hour": 14.62,
+  "audio_hours_per_gpu_hour": 0.975
+ },
+ "FULL_AUDIT_PASS": true
+}

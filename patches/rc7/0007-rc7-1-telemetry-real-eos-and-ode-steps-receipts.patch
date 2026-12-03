@@ -1,0 +1,110 @@
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
+index e5e3d2d727..8243645a3f 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
+@@ -25,6 +25,17 @@ class Yue2ArtifactExportStage(PipelineStage):
+         if not artifacts_dir:
+             return batch
+         request: SongRequest = batch.extra["yue2_request"]
++        # RC7.1 telemetry (patch 0007, numerics-neutral): enrich the exported
++        # timing with the NAR execution evidence (seconds + solver steps).
++        timing = dict(batch.extra.get("yue2_timing") or {})
++        nar_seconds = batch.extra.get("yue2_nar_seconds")
++        ode_steps_executed = batch.extra.get("yue2_ode_steps_executed")
++        if nar_seconds is not None or ode_steps_executed is not None:
++            timing["nar"] = {
++                "seconds": nar_seconds,
++                "ode_steps_executed": ode_steps_executed,
++                "fast_path": bool(batch.extra.get("yue2_nar_fast", False)),
++            }
+         export_song_artifacts(
+             artifacts_dir,
+             request=request,
+@@ -35,7 +46,7 @@ class Yue2ArtifactExportStage(PipelineStage):
+             ],
+             prefix_ids=[int(token) for token in batch.extra["yue2_semantic_prefix"]],
+             abc_ids=[int(token) for token in batch.extra.get("yue2_abc_ids") or []],
+-            timing=batch.extra.get("yue2_timing") or {},
++            timing=timing,
+             truncated=bool(batch.extra.get("yue2_truncated")),
+         )
+         return batch
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+index df28a93bce..46650f764d 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+@@ -86,6 +86,8 @@ class Yue2NARStage(PipelineStage):
+                     "yue2_latents": latent,
+                     "yue2_nar_seconds": time.perf_counter() - started,
+                     "yue2_nar_fast": True,
++                    # RC7.1 telemetry (patch 0007, numerics-neutral)
++                    "yue2_ode_steps_executed": int(steps),
+                 }
+             )
+         return batches
+@@ -158,6 +160,9 @@ class Yue2NARStage(PipelineStage):
+                 "yue2_latents": latents,
+                 "yue2_nar_seconds": time.perf_counter() - started,
+                 "yue2_nar_fast": fast_path,
++                # RC7.1 telemetry (patch 0007, numerics-neutral): the solver
++                # step count actually consumed by THIS NAR execution.
++                "yue2_ode_steps_executed": int(steps),
+             }
+         )
+         return batch
+diff --git a/python/sglang/srt/models/yue2/sampling.py b/python/sglang/srt/models/yue2/sampling.py
+index de03cc3454..eccf874253 100644
+--- a/python/sglang/srt/models/yue2/sampling.py
++++ b/python/sglang/srt/models/yue2/sampling.py
+@@ -129,6 +129,9 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+                           if sampler is not None else "reference")}
+ 
+     fed = len(history) - (0 if eos else 1)
++    # RC7.1 telemetry (patch 0007, numerics-neutral): real EOS evidence.
++    timing["eos"] = bool(eos)
++    timing["termination_reason"] = "eos" if eos else "max_tokens"
+     if step_log:
+         logging.getLogger(__name__).info(
+             "YuE2 %s timing %s", phase,
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index 2e4c437773..1c2ab92877 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -201,12 +201,21 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+                        "truncated": bool(semantic_open), "execution": execution,
+                        "attention": attention, "prefix_tokens": len(semantic_prefix),
+                        "cfg_branches": 1, "sampler": "deepselect_step_graph"}
++    # RC7.1 telemetry (patch 0007, numerics-neutral)
++    semantic_timing["eos"] = not semantic_open
++    semantic_timing["termination_reason"] = "eos" if not semantic_open else "max_tokens"
+     
+     abc_timing = {"seconds": abc_seconds, "prefill_seconds": 0.0,
+                   "output_tokens": len(abc_ids), "content_tokens": len(abc_ids),
+                   "truncated": bool(abc_open), "execution": execution,
+                   "attention": attention, "prefix_tokens": len(prefix),
+                   "cfg_branches": 1, "sampler": "deepselect_step_graph"}
++    if request.abc is not None:
++        abc_timing["eos"] = False
++        abc_timing["termination_reason"] = "external_abc"
++    else:
++        abc_timing["eos"] = not abc_open
++        abc_timing["termination_reason"] = "eos" if not abc_open else "max_tokens"
+     
+     timing = {"abc": abc_timing, "semantic": semantic_timing,
+               "total_seconds": time.perf_counter() - start}
+@@ -304,6 +313,15 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+     semantic_timing["transition_seconds"] = transition_seconds
+     semantic_timing["truncated"] = bool(semantic_open)
+     abc_timing["truncated"] = bool(abc_open)
++    # RC7.1 telemetry (patch 0007, numerics-neutral): real termination
++    # evidence per phase; never infer truncation from token counts again.
++    semantic_timing["eos"] = not semantic_open
++    semantic_timing["termination_reason"] = "eos" if not semantic_open else "max_tokens"
++    if "termination_reason" not in abc_timing:
++        abc_timing["eos"] = not abc_open
++        abc_timing["termination_reason"] = (
++            "external_abc" if request.abc is not None
++            else ("eos" if not abc_open else "max_tokens"))
+     timing = {"abc": abc_timing, "semantic": semantic_timing,
+               "total_seconds": time.perf_counter() - start}
+     return abc_ids, codec_ids, timing, fed_codec

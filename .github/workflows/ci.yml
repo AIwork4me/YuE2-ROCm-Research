@@ -45,6 +45,8 @@ jobs:
         run: python -m pytest tests/test_protocol_lock.py -q
       - name: Documentation command contract
         run: python -m pytest tests/test_docs_contract.py -q
+      - name: RC7.1 runtime patch-series integrity (7 patches + manifest hashes + tree pin)
+        run: python -m pytest tests/test_rc71_patch_series.py -q
       - name: Complete CPU test suite (manifest-dependent tests SKIP honestly)
         run: |
           python -m pytest tests -q \

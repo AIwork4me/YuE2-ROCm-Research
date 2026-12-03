@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -92,6 +93,145 @@ def cmd_doctor(a) -> int:
             print(f"[reference] doctor step FAILED (rc={rc}): {title}")
             return EXIT_FAIL
     return EXIT_OK
+
+
+RC7_PATCHES_DIR = REPO / "patches/rc7"
+RC7_SERIES_EXPECTED_TREE = "a6bfc2498cbda0e83c0a79ff9da703406f1249d4"
+
+
+def _rc7_series() -> list[Path]:
+    files = sorted(RC7_PATCHES_DIR.glob("0*.patch"))
+    if not files:
+        raise FileNotFoundError(f"no RC7 patch series under {RC7_PATCHES_DIR}")
+    return files
+
+
+def verify_series_manifest() -> dict:
+    """M1.2: verify patches/rc7/manifest.json integrity (per-file sha256)."""
+    import hashlib
+    mpath = RC7_PATCHES_DIR / "manifest.json"
+    if not mpath.exists():
+        raise FileNotFoundError(f"missing {mpath}")
+    man = json.loads(mpath.read_text())
+    for entry in man["patches"]:
+        f = RC7_PATCHES_DIR / entry["file"]
+        if not f.exists():
+            raise FileNotFoundError(f"manifest lists missing patch {entry['file']}")
+        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if digest != entry["sha256"]:
+            raise ValueError(f"patch {entry['file']} sha256 mismatch "
+                             f"({digest} != {entry['sha256']})")
+    return man
+
+
+def apply_patch_series(sgl: Path, frozen: str, remote: str,
+                       dry: bool = False, log=print) -> tuple[int, str]:
+    """RC7.1 M1: clone/verify the frozen upstream, then apply the numbered
+    RC7 patch series in order (idempotent per-patch) and gate the resulting
+    tree hash. Returns (exit_code, human_summary).
+
+    Rules (fail-closed, same contract as ensure_frozen_upstream):
+      * frozen SHA not obtainable -> FATAL (no branch-head fallback);
+      * unexpected local modifications -> REJECT (never reset --hard);
+      * each patch: already-applied -> skip; applies -> apply; neither -> REJECT;
+      * final tree hash != RC7_SERIES_EXPECTED_TREE -> FATAL.
+    """
+    import subprocess as sp
+
+    def run_silent(cmd):
+        q = sp.run([str(c) for c in cmd], capture_output=True, text=True)
+        return q.returncode, (q.stdout or "") + (q.stderr or "")
+
+    try:
+        man = verify_series_manifest()
+        series = _rc7_series()
+        if len(series) != len(man["patches"]):
+            return EXIT_FATAL, (f"series length {len(series)} != manifest "
+                                f"entries {len(man['patches'])}")
+        for entry in man.get("auxiliary_patches", []):
+            f = RC7_PATCHES_DIR / entry["file"]
+            if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != entry["sha256"]:
+                return EXIT_FATAL, f"auxiliary patch verification failed: {entry['file']}"
+    except (FileNotFoundError, ValueError) as e:
+        return EXIT_FATAL, f"patch series verification failed: {e}"
+
+    if not sgl.exists():
+        rc = sp.run(["git", "clone", "--branch", "add_yue2", "--quiet", remote,
+                     str(sgl)] if not dry else ["true"], capture_output=True, text=True).returncode
+        if rc != 0:
+            return EXIT_FATAL, "initial clone failed"
+    if dry:
+        return EXIT_OK, "DRY-RUN: series checkout/apply/tree-hash verification skipped"
+
+    run_silent(["git", "-C", str(sgl), "fetch", "--quiet", remote])
+    rc2, have = run_silent(["git", "-C", str(sgl), "cat-file", "-t", frozen])
+    if rc2 != 0 or have.strip() != "commit":
+        return EXIT_FATAL, (f"frozen upstream commit {frozen} not obtainable — "
+                            "NO fallback to the moving branch")
+    rc, head = run_silent(["git", "-C", str(sgl), "rev-parse", "HEAD"])
+    if head.strip() != frozen:
+        rc, dirt = run_silent(["git", "-C", str(sgl), "status", "--porcelain"])
+        if dirt.strip():
+            return EXIT_REJECT, ("upstream worktree has unexpected local "
+                                 "modifications; resolve manually (no reset --hard):\n"
+                                 + dirt[:600])
+        rc, _ = run_silent(["git", "-C", str(sgl), "checkout", "--quiet", frozen])
+        if rc != 0:
+            return EXIT_FATAL, f"checkout of frozen {frozen} failed"
+        rc, head = run_silent(["git", "-C", str(sgl), "rev-parse", "HEAD"])
+        if head.strip() != frozen:
+            return EXIT_FATAL, f"HEAD {head.strip()[:12]} != frozen {frozen[:12]}"
+    log(f"[reference] upstream verified at frozen head {frozen}")
+
+    def current_tree() -> str | None:
+        run_silent(["git", "-C", str(sgl), "add", "-A"])
+        rc, t = run_silent(["git", "-C", str(sgl), "write-tree"])
+        return t.strip() if rc == 0 else None
+
+    rc, base_tree = run_silent(["git", "-C", str(sgl), "rev-parse",
+                                f"{frozen}^{{tree}}"])
+    base_tree = base_tree.strip()
+    cur = current_tree()
+    if cur == RC7_SERIES_EXPECTED_TREE:
+        return EXIT_OK, ("RC7 series already applied; tree hash "
+                         f"{cur} == RC7 physical runtime tree (idempotent)")
+    if cur != base_tree:
+        # partially-applied tree: fall back to per-patch reconciliation
+        applied = skipped = 0
+        for patch in series:
+            rc_rev, _ = run_silent(["git", "-C", str(sgl), "apply", "--reverse",
+                                    "--check", str(patch)])
+            if rc_rev == 0:
+                skipped += 1
+                continue
+            rc_fwd, out = run_silent(["git", "-C", str(sgl), "apply", "--check",
+                                      str(patch)])
+            if rc_fwd != 0:
+                return EXIT_REJECT, (f"patch {patch.name} neither applies "
+                                     f"cleanly nor fits the partially-applied "
+                                     f"tree; resolve manually: {out[:300]}")
+            rc, out = run_silent(["git", "-C", str(sgl), "apply", str(patch)])
+            if rc != 0:
+                return EXIT_FATAL, f"patch {patch.name} apply failed: {out[:300]}"
+            applied += 1
+        cur = current_tree()
+        if cur != RC7_SERIES_EXPECTED_TREE:
+            return EXIT_FATAL, (f"tree hash {cur} != expected RC7 series tree "
+                                f"{RC7_SERIES_EXPECTED_TREE}")
+        return EXIT_OK, (f"RC7 series reconciled ({applied} applied, {skipped} "
+                         f"skipped); tree hash {cur} == expected")
+
+    # clean base: apply the whole series in order
+    for patch in series:
+        rc, out = run_silent(["git", "-C", str(sgl), "apply", str(patch)])
+        if rc != 0:
+            return EXIT_FATAL, f"patch {patch.name} apply failed: {out[:300]}"
+    cur = current_tree()
+    if cur != RC7_SERIES_EXPECTED_TREE:
+        return EXIT_FATAL, (f"tree hash {cur} != expected RC7 series tree "
+                            f"{RC7_SERIES_EXPECTED_TREE}")
+    return EXIT_OK, (f"RC7 series applied ({len(series)} patches); tree hash "
+                     f"{cur} == RC7 physical runtime tree")
 
 
 def ensure_frozen_upstream(sgl: Path, patch: Path, frozen: str, remote: str,
@@ -160,18 +300,31 @@ def ensure_frozen_upstream(sgl: Path, patch: Path, frozen: str, remote: str,
 
 
 def cmd_install(a) -> int:
-    """Pinned environment: torch 2.12.0+rocm7.14.1 + sglang c67d541a + guards.
+    """Pinned environment: torch 2.12.0+rocm7.14.1 + frozen sglang tree.
 
-    RC6.1 M3.1/M3.3: the frozen upstream SHA is fetched + verified + checked
-    out exactly; the import-guard patch is applied only when needed
-    (idempotent re-install); a frozen SHA that cannot be obtained is a hard
-    FAILURE with no silent fallback to the moving branch head.
+    Profiles:
+      reference        (default) RC6.1 reference stack: sglang c67d541a +
+                       import-guard patch, venv environments/generation.
+      performance-rc7  RC7 optimized stack: sglang c67d541a + the 6-patch
+                       RC7 series (GEMV JIT + MIOpen FAST + attention
+                       selection), venv environments/generation-rc7, tree-hash
+                       gated to the RC7 physical runtime tree.
+
+    RC6.1 M3.1/M3.3 rules preserved: frozen SHA fetched + verified + checked
+    out exactly; patches applied only when needed (idempotent re-install);
+    frozen SHA unobtainable is a hard FAILURE with no silent fallback.
     """
     W = ws(a)
+    profile = getattr(a, "profile", "reference")
+    if profile == "performance-rc7":
+        return cmd_install_performance_rc7(a)
+
     sgl = W / "upstream/sglang-latest"
     patch = REPO / "patches/rc5-0001-0003-0008-rocm-import-guards.patch"
     frozen = "c67d541a40f8bf851e9fc1e925f5316638838cd6"
-    remote = "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git"
+    remote = os.environ.get(
+        "YUE2_SGLANG_CLONE_URL",
+        "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git")
 
     print("\n=== 3/5 upstream sglang c67d541a checkout (frozen PR #42106 head) ===")
     rc, summary = ensure_frozen_upstream(sgl, patch, frozen, remote, a.dry_run, print)
@@ -204,6 +357,86 @@ def cmd_install(a) -> int:
             return EXIT_FATAL
     print("\n[reference] install complete (idempotent: re-running skips an "
           "already-applied patch and re-verifies every pin)")
+    return EXIT_OK
+
+
+def cmd_install_performance_rc7(a) -> int:
+    """RC7.1 M1.3: the performance profile.
+
+    Same frozen upstream base (c67d541a) but the RC7 6-patch series, a
+    dedicated venv (environments/generation-rc7) and a GEMV JIT build +
+    gfx1100 code-object verification step. Tree-hash gated; idempotent.
+    """
+    import subprocess as sp
+    W = ws(a)
+    sgl = W / "upstream/sglang-rc7"
+    venv = W / "environments/generation-rc7"
+    frozen = "c67d541a40f8bf851e9fc1e925f5316638838cd6"
+    remote = os.environ.get(
+        "YUE2_SGLANG_CLONE_URL",
+        "https://github.com/yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork.git")
+
+    print("\n=== 1/6 upstream sglang c67d541a + RC7 series (tree-hash gated) ===")
+    rc, summary = apply_patch_series(sgl, frozen, remote, a.dry_run, print)
+    if rc != EXIT_OK:
+        print(f"[reference] FATAL/REFUSED: {summary}")
+        return rc
+    print(f"[reference] {summary}")
+
+    steps = [
+        ("2/6 performance venv generation-rc7 (AMD index, hash-checked wheels)",
+         ["bash", str(REPO / "scripts/campaign_ops/rc5_build_generation_env.sh")]),
+        ("3/6 pinned models + dataset (SHA256-gated, shared with reference)",
+         [str(venv / "bin/python"), str(REPO / "scripts/download_pins.py"),
+          "--workspace", str(W)]),
+        ("4/6 install sglang from the RC7 tree (no-deps, no-build-isolation)",
+         ["bash", str(REPO / "scripts/campaign_ops/rc5_install_sglang.sh")]),
+        ("5/6 GEMV JIT link fix (RC7 RCA #4 published; idempotent)",
+         ["bash", str(REPO / "scripts/campaign_ops/rc71_link_rocm_libs.sh"),
+          str(venv)]),
+        ("6/6 GEMV JIT build + gfx1100 code object + numerics verification (GPU)",
+         [str(venv / "bin/python"), str(REPO / "scripts/rc71_jit_verify.py"),
+          "--sglang-src", str(sgl), "--out",
+          str(W / "logs/rc71_jit_verify.json")]),
+    ]
+    for title, cmd in steps:
+        print(f"\n=== {title} ===")
+        rc = sh(cmd, a.dry_run, env={"YUE2_WORKSPACE": str(W),
+                                     "YUE2_VENV": str(venv),
+                                     "YUE2_SGLANG_SRC": str(sgl)})
+        if rc != 0:
+            print(f"[reference] install step FAILED (rc={rc}): {title}")
+            return EXIT_FATAL
+
+    # 6/6 runtime identity receipt (tree hash + patch hashes + import path)
+    if not a.dry_run:
+        try:
+            import hashlib
+            man = verify_series_manifest()
+            head = sp.run(["git", "-C", str(sgl), "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+            tree = sp.run(["git", "-C", str(sgl), "rev-parse", "HEAD^{tree}"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+            receipt = {
+                "profile": "performance-rc7",
+                "upstream_commit": head,
+                "upstream_tree": tree,
+                "series_expected_tree": RC7_SERIES_EXPECTED_TREE,
+                "patch_series": [{"file": e["file"], "sha256": e["sha256"],
+                                  "original_commit": e["original_commit"]}
+                                 for e in man["patches"]],
+                "venv": str(venv),
+                "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+            out = W / "logs/rc71_runtime_identity.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(receipt, indent=1) + "\n")
+            print(f"[reference] runtime identity receipt: {out}")
+        except Exception as e:  # fail-closed: identity receipt is mandatory
+            print(f"[reference] FATAL: runtime identity receipt failed: {e}")
+            return EXIT_FATAL
+    print("\n[reference] performance-rc7 install complete (idempotent; "
+          "tree-hash gated to the RC7 physical runtime)")
     return EXIT_OK
 
 
@@ -456,6 +689,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     i = sub.add_parser("install", help="pinned ROCm/sglang environment")
     add_common(i)
+    i.add_argument("--profile", default="reference",
+                   choices=["reference", "performance-rc7"],
+                   help="reference = RC6.1 frozen stack; performance-rc7 = RC7 "
+                        "optimized runtime (GEMV JIT + MIOpen FAST + attention "
+                        "selection, 6-patch series, tree-hash gated)")
     i.set_defaults(fn=cmd_install)
 
     dl = sub.add_parser("download", help="SHA256-verified pins")

@@ -1,0 +1,131 @@
+{
+ "schema": "rc7_1/release_gate_ledger/1",
+ "generated_at_utc": "2026-12-02T13:10:12Z",
+ "gates": {
+  "G0_w7900_identity_frozen": {
+   "verdict": "PASS",
+   "evidence": "00_BASELINE_FREEZE: live GPU identity (gfx1100, BDF 0000:03:00.0, UUID GPU-14588db1c8f9ccba), stack/model/dataset pins byte-re-verified"
+  },
+  "G1_runtime_published": {
+   "verdict": "PASS",
+   "evidence": "patches/rc7 7-patch series + sha256 manifest + auxiliary reference patch; bit-exact tree reproduction a6bfc249"
+  },
+  "G2_fresh_clone_rebuild": {
+   "verdict": "PASS",
+   "evidence": "01: fresh workspace install (double, idempotent), GEMV JIT verify PASS, REAL W7900 generation PASS (live-defect RCA: RC7's manual libamdhip64 link fix published as installer step)"
+  },
+  "G3_benchmark_fail_closed": {
+   "verdict": "PASS",
+   "evidence": "02: D01-D10 closed; 15/15 negative tests; 3 live defects caught by the fail-closed design"
+  },
+  "G4_fixed_budget_perf": {
+   "verdict": "PASS",
+   "evidence": "03: warm server P50 57.8s (A0 57.1s) for the 40s workload; <80s with margin; per-boot trajectory variance + host-state disclosed"
+  },
+  "G5_natural_complete_song": {
+   "verdict": "PASS_on_performance_FAIL_on_duration_rate",
+   "evidence": "03: contract song 35.9s server/51.4s client (<80s, beats author 70s); EOS-complete RTF 0.83 server; duration hit rate 1/40 (2.5%) root-caused as model behavior"
+  },
+  "G6_evaluator_admission": {
+   "verdict": "PASS",
+   "evidence": "05: PER/SongBench/MuLan/AMC/Q3O real-audio smokes all PASS (Q3O peak VRAM 42.83GiB); vLLM 0.19.1 ROCm source build disclosed"
+  },
+  "G7_config_frozen": {
+   "verdict": "PASS",
+   "evidence": "04: generation_identity 7b931087 frozen before pilot+campaign; drift-guarded"
+  },
+  "G8_quality_pilot": {
+   "verdict": "PASS_WITH_DISCLOSED_RISKS",
+   "evidence": "06: 80 fresh candidates; point estimates no systematic degradation; PER delta attributed entirely to wsb_120; CI gates underpowered at n=20 (mission-anticipated)"
+  },
+  "G9_full_wsb_384": {
+   "verdict": "PASS",
+   "evidence": "07: 384/384 fresh, 0 failures, 26.26h, single identity, natural EOS 378/384"
+  },
+  "G10_identity_audit": {
+   "verdict": "PASS",
+   "evidence": "13: campaign audit PASS (unique prompts 192, ids 384, official seeds, uniform identity, audio rehash)"
+  },
+  "G11_per_384_repeats": {
+   "verdict": "PASS",
+   "evidence": "09: 384/384 x 4 official repeats, strict repeat-count checks, micro 13.535 full / 8.702 selected"
+  },
+  "G12_official_selection": {
+   "verdict": "PASS",
+   "evidence": "13 selection audit: official ordering re-derived, 192 unique, audio-bound"
+  },
+  "G13_songbench_192": {
+   "verdict": "PASS",
+   "evidence": "11: 192/192, Global 6.74099"
+  },
+  "G14_mulan_192": {
+   "verdict": "PASS",
+   "evidence": "11: 192/192, 0.507012"
+  },
+  "G15_amc_192": {
+   "verdict": "PASS",
+   "evidence": "11: 192/192, 0.407567"
+  },
+  "G16_q3o_192": {
+   "verdict": "PASS",
+   "evidence": "11: 192/192, 4.363322, 0 invalid scores"
+  },
+  "G17_official_comparison": {
+   "verdict": "PASS",
+   "evidence": "12: full table + attribution; MuLan/AMC above paper; SongBench/PER within 0.14%/3.1%; Q3O boundary disclosed"
+  },
+  "G18_non_inferiority_vs_rc61": {
+   "verdict": "PASS",
+   "evidence": "12: all five deltas within pre-registered tolerances (largest PER +0.25pp vs 2.0pp)"
+  },
+  "G19_full_wsb_perf": {
+   "verdict": "PASS",
+   "evidence": "08: RTF mean 1.007 / P50 0.99; VAE -96% (mean 3.04s vs 78.37s); 14.62 cand/h (+15.7%); AR server RTF P50 0.80"
+  },
+  "G20_long_reliability": {
+   "verdict": "PASS",
+   "evidence": "14: 26.3h continuous campaign + pilots + mode runs, 0 crash/OOM; 6 live defects found+fixed with RCA"
+  },
+  "G21_mutation_audit": {
+   "verdict": "PASS",
+   "evidence": "13: 6-section independent audit PASS + 20/20 mutations killed"
+  },
+  "G22_evidence_security": {
+   "verdict": "PASS",
+   "evidence": "14: detector (797 files tier1+tier2), guard, numeric integrity PASS; WSB title leak caught+removed; original-content allowlist tamper-evident"
+  },
+  "G23_github_exact_head_ci": {
+   "verdict": "PASS",
+   "evidence": "Draft PR #22 (head 3cce99e, base PR #21 branch): exact-head CI GREEN \u2014 push run 46889173929 (cpu-tests, 7m53s, success) + pull_request run 46890934874 (8m1s, success); mergeable; draft until owner review"
+  },
+  "G24_developer_reference": {
+   "verdict": "PASS",
+   "evidence": "README RC7.1 quickstart + install profile + reports; all commands from real executions"
+  },
+  "G25_upstream_materials": {
+   "verdict": "PASS",
+   "evidence": "15: three letters with data and honest boundaries"
+  }
+ },
+ "final_independent_verdicts": {
+  "RUNTIME_REPRODUCIBILITY_VERDICT": "PASS (patch series bit-exact; fresh-clone double-install + real generation; GEMV link fix published)",
+  "BENCHMARK_EVIDENCE_INTEGRITY_VERDICT": "PASS (D01-D10 closed, 15/15 negative tests, 20/20 mutations killed)",
+  "FIXED_BUDGET_PERFORMANCE_VERDICT": "PASS (40s workload warm P50 57.8s server-side; <=80s with 28% margin)",
+  "NATURAL_COMPLETE_SONG_80S_VERDICT": "PASS on performance (35.9s server for a 39.9s natural-EOS song; EOS-complete server RTF 0.83); duration hit-rate 2.5% honestly FAILED (model behavior)",
+  "FRESH_384_GENERATION_VERDICT": "PASS (384/384 fresh, single frozen identity, 0 failures, audited)",
+  "FIVE_METRIC_COVERAGE_VERDICT": "PASS (PER 384x4; SongBench/MuLan/AMC/Q3O each 192/192 on the same selection manifest)",
+  "QUALITY_NON_REGRESSION_VERDICT": "PASS (all five within pre-registered tolerances vs RC6.1; SongBench/MuLan/AMC at-or-above paper; PER delta attributed to the documented wsb_120 knife-edge)",
+  "OFFICIAL_REFERENCE_COMPARISON_VERDICT": "COMPLETE (numeric deltas + caliber disclosures; no fabricated cross-caliber CIs)",
+  "OFFICIAL_EVALUATOR_EQUIVALENCE_VERDICT": "NOT_ESTABLISHED (ROCm judge/evaluator substitutions receipt-recorded; Q3O CUDA gap unchanged at -0.32)",
+  "FULL_WSB_PERFORMANCE_VERDICT": "PASS (RTF mean 1.007 / P50 0.99, faster-than-realtime AR, VAE -96%, +15.7% candidates/hour)",
+  "PRODUCTION_DEFAULT_ENABLEMENT_VERDICT": "CONDITIONAL_GO (W7900/gfx1100 with this stack: reproducible runtime, 384/384 fresh generation, five-metric non-regression passed, real performance gains, independent audit, security gates, exact-head CI; remains env-level opt-in pending owner review; off-host third-party reproduction not yet demonstrated)",
+  "UPSTREAM_CONTRIBUTION_READINESS_VERDICT": "READY (three data-bound letters)",
+  "DEVELOPER_REFERENCE_RELEASE_VERDICT": "READY (README quickstart, install profile, campaign/eval drivers, all from real executions)"
+ },
+ "pr": {
+  "number": 22,
+  "head": "3cce99e024a93d34d93466a128fbb6408a512c98",
+  "url": "https://github.com/AIwork4me/YuE2-SGLang-ROCm/pull/22",
+  "is_draft": true
+ }
+}

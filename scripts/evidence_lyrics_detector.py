@@ -41,6 +41,23 @@ TEXT_SUFFIXES = {".md", ".txt", ".py", ".sh", ".yaml", ".yml", ".tsv",
 BINARY_SUFFIXES = {".png", ".jpg", ".flac", ".wav", ".npy", ".gz", ".tar",
                    ".zip", ".whl", ".bin", ".pt", ".safetensors"}
 
+# RC7.1: verified-ORIGINAL public testsets. A file is key-scan-exempt ONLY
+# if its CURRENT bytes hash exactly matches a frozen allowlist entry
+# (examples/rc71_modeC/ORIGINAL_CONTENT.sha256, human-audited original
+# content authored for this repo). Any edit invalidates the exemption; the
+# tier-2 real-lyric fingerprint scan always still applies to these files.
+ORIGINAL_ALLOWLIST = Path(__file__).resolve().parent.parent / (
+    "examples/rc71_modeC/ORIGINAL_CONTENT.sha256")
+
+
+def _original_allowlist() -> set:
+    try:
+        return {line.split()[0] for line in
+                ORIGINAL_ALLOWLIST.read_text().splitlines() if line.strip()}
+    except OSError:
+        return set()
+
+
 FORBIDDEN_KEYS = {
     "target", "reference_lyrics", "reference_tokens", "control_prompt",
     "style_target", "tags_full", "genre_raw", "raw_chunks", "phonemes",
@@ -135,7 +152,8 @@ def _container_all_safe(v) -> bool:
     return False
 
 
-def key_scan_structured(name: str, data: bytes) -> list[str]:
+def key_scan_structured(name: str, data: bytes,
+                        exempt_original: bool = False) -> list[str]:
     issues = []
 
     def walk(obj, loc=""):
@@ -153,6 +171,8 @@ def key_scan_structured(name: str, data: bytes) -> list[str]:
                 walk(v, f"{loc}[{i}]")
 
     text = data.decode("utf-8", errors="strict")
+    if exempt_original:
+        return []  # bytes-hash-verified original content (see ORIGINAL_ALLOWLIST)
     if name.endswith(".jsonl"):
         for n, line in enumerate(text.splitlines(), 1):
             if line.strip():
@@ -238,9 +258,11 @@ def main() -> int:
                   f"({type(exc).__name__}); refusing vacuous PASS",
                   file=sys.stderr)
             return 2
-        # tier 1
+        # tier 1 (RC7.1: exact-byte original-content allowlist exemption)
+        allow = _original_allowlist()
+        is_original = (allow and hashlib.sha256(data).hexdigest() in allow)
         if suffix in STRUCTURED_SUFFIXES:
-            for issue in key_scan_structured(name, data):
+            for issue in key_scan_structured(name, data, exempt_original=is_original):
                 violations.append(f"{name}: key-scan {issue}")
         # tier 2 — any text file
         if windows:

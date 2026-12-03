@@ -1,0 +1,100 @@
+{
+ "schema": "rc72/mission_ledger/1",
+ "updated_at_utc": "2026-12-02T15:31:10Z",
+ "mission": "RC7.2 Evidence Trust, Official Evaluator Alignment & Final Release Closure",
+ "branch": "mission/rc7-1-performance-quality-closure (forward-only on PR #22)",
+ "milestones": {
+  "M0": {
+   "status": "COMPLETE",
+   "deliverables": [
+    "00_BASELINE.json",
+    "00_FROZEN_EVIDENCE_MANIFEST.json (83,390 files / 78.7 GB)",
+    "00_RESOURCE_PREFLIGHT.json"
+   ],
+   "notes": "GPU UUID live-matched, PR #22 live-verified (OPEN/DRAFT/MERGEABLE, head 1a028fb)"
+  },
+  "M1": {
+   "status": "COMPLETE",
+   "deliverables": [
+    "01_MUTATION_FRAMEWORK_RCA.md",
+    "01_PRISTINE_BASELINE_CONTROL.json",
+    "01_MUTATION_EXECUTION_MATRIX.json",
+    "01_MUTATION_ASSURANCE_VERDICT.json"
+   ],
+   "verdict": "MUTATION_ASSURANCE PASS: 31/31 KILLED (M01-M20 + M07 split + N01-N10); RC7.1 20/20 verdict withdrawn as invalid"
+  },
+  "M2": {
+   "status": "COMPLETE",
+   "deliverables": [
+    "02_TRUSTED_ROOT_MANIFEST.json (live_ok=true)",
+    "02_AUDIT_RCA.md",
+    "02_FULL_GENERATION_REAUDIT.json (0 problems, decode-audio)",
+    "02_FULL_EVALUATOR_REAUDIT.json",
+    "02_RECEIPT_IDENTITY_MATRIX.json",
+    "02_RECOMPUTED_SCOREBOARD.csv",
+    "02_EVIDENCE_TRUST_VERDICT.json"
+   ],
+   "verdict": "All five metrics RECOMPUTED_MATCH RC7.1 published values"
+  },
+  "M3": {
+   "status": "IN_PROGRESS",
+   "findings": [
+    "Q3O judge 30s-truncation defect CONFIRMED (source+reproduction)",
+    "parser/aggregation parity CONFIRMED (CPU replay)",
+    "official CUDA calibration 4.69/4.71 vs paper 4.68 (WSB README)"
+   ],
+   "running": "same-audio full-length diagnostic (27 candidates)",
+   "next": [
+    "full-192 corrected arm if diagnostic confirms",
+    "MoE numerics probe",
+    "repeatability",
+    "engine matrix",
+    "root-cause report"
+   ]
+  },
+  "M4": {
+   "status": "IN_PROGRESS",
+   "findings": [
+    "paired analysis: audio-campaign effect +0.253pp == prompt 120 alone",
+    "loopers wsb_085_r1/wsb_120_r1 persist across BOTH campaigns",
+    "wsb_120_r0: Q3O(30s) vocal 5/5 vs ASR empty 4/4 => ASR engine failure on intelligible audio",
+    "prompt-level paired delta 95% CI includes zero"
+   ],
+   "next": [
+    "cross-engine ASR diagnostic (manifest frozen)",
+    "wsb_120 sensitivity report",
+    "PER research + verdicts"
+   ]
+  },
+  "M5": {
+   "status": "PENDING",
+   "notes": "after M3/M4 arms complete"
+  },
+  "M6": {
+   "status": "PENDING"
+  },
+  "M7": {
+   "status": "PENDING"
+  },
+  "M8": {
+   "status": "PENDING"
+  }
+ },
+ "gpu_experiments": {
+  "q3o_fullaudio_diagnostic": {
+   "status": "RUNNING",
+   "n": 27,
+   "started": "15:20Z"
+  },
+  "asr_cross_engine_diagnostic": {
+   "status": "QUEUED (manifest 17 rows frozen)"
+  },
+  "moe_topk_probe": {
+   "status": "QUEUED"
+  },
+  "q3o_full192_rescore": {
+   "status": "GATED on diagnostic outcome"
+  }
+ },
+ "budget_notes": "All GPU work holds /var/lock/yue2-gpu lock; bounded experiments only"
+}

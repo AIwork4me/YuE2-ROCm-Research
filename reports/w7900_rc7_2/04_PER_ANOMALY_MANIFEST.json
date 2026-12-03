@@ -1,0 +1,98 @@
+{
+ "schema": "rc72/per_anomaly_manifest/1",
+ "generated_at_utc": "2026-12-02T15:29:37Z",
+ "n": 6,
+ "anomalies": [
+  {
+   "candidate_id": "wsb_085_r1_s831104",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 1.0,
+   "rc51_armB_empty": true,
+   "q3o_vocal_timbre_30s_judge": null,
+   "q3o_vocal_gender_30s_judge": null,
+   "audio_rms_healthy": true,
+   "classification": "UNKNOWN_PENDING_FULLAUDIO_Q3O"
+  },
+  {
+   "candidate_id": "wsb_088_r0_s831089",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 0.986547,
+   "rc51_armB_empty": true,
+   "q3o_vocal_timbre_30s_judge": null,
+   "q3o_vocal_gender_30s_judge": null,
+   "audio_rms_healthy": true,
+   "classification": "UNKNOWN_PENDING_FULLAUDIO_Q3O"
+  },
+  {
+   "candidate_id": "wsb_089_r0_s831090",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 0.033133,
+   "rc51_armB_empty": false,
+   "q3o_vocal_timbre_30s_judge": null,
+   "q3o_vocal_gender_30s_judge": null,
+   "audio_rms_healthy": true,
+   "classification": "UNKNOWN_PENDING_FULLAUDIO_Q3O"
+  },
+  {
+   "candidate_id": "wsb_120_r0_s831121",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 0.021645,
+   "rc51_armB_empty": false,
+   "q3o_vocal_timbre_30s_judge": 5,
+   "q3o_vocal_gender_30s_judge": 5,
+   "audio_rms_healthy": true,
+   "classification": "ASR_FAILURE_ON_INTELLIGIBLE_AUDIO"
+  },
+  {
+   "candidate_id": "wsb_120_r1_s831139",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 1.0,
+   "rc51_armB_empty": true,
+   "q3o_vocal_timbre_30s_judge": null,
+   "q3o_vocal_gender_30s_judge": null,
+   "audio_rms_healthy": true,
+   "classification": "UNKNOWN_PENDING_FULLAUDIO_Q3O"
+  },
+  {
+   "candidate_id": "wsb_121_r1_s831140",
+   "per_rc71": 1.0,
+   "empty_repeats": 4,
+   "truncated_repeats": 0,
+   "asr_text_all_empty": true,
+   "rc51_armB_same_seed_per": 0.094017,
+   "rc51_armB_empty": false,
+   "q3o_vocal_timbre_30s_judge": null,
+   "q3o_vocal_gender_30s_judge": null,
+   "audio_rms_healthy": true,
+   "classification": "UNKNOWN_PENDING_FULLAUDIO_Q3O"
+  }
+ ],
+ "plus_pathological_per_gt_1": {
+  "candidate_id": "wsb_145_r1_s831164",
+  "per": 1.7348951911220716,
+  "note": "PER 1.735: hypothesis longer than reference (partial ASR attractor)"
+ },
+ "cross_campaign_evidence": {
+  "wsb_085_r1": "failed BOTH RC5.1-armB and RC7.1 campaigns (vLLM engine both)",
+  "wsb_120_r1": "failed BOTH campaigns (RC5.1 RCA: loops under transformers AND vLLM)",
+  "wsb_120_r0": "RC5.1 armB per=0.022 (transcribed fine); RC7.1 empty 4/4",
+  "wsb_088_r0": "RC5.1-original empty (transformers); vLLM-corrected 0.352; RC7.1 empty 4/4",
+  "wsb_121_r1": "RC5.1-original empty; vLLM-corrected ok; RC7.1 empty 4/4"
+ },
+ "intelligibility_cross_check": "Q3O judge (30s window) scored wsb_120_r0 vocals 5/5 while ASR produced empty transcripts 4/4 on the same MP3 => ASR_FAILURE_ON_INTELLIGIBLE_AUDIO for at least that candidate; audio RMS/silence healthy for all 6."
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "rc72/q3o_moe_numerics/1",
+ "generated_at_utc": "2026-12-02T15:43:19Z",
+ "source": "routing_tie_stats embedded in all 192 RC7.1 Q3O receipts (stable-sort top-k instrumentation, scripts/rc5_q3o_moe.py)",
+ "aggregated": {
+  "cpu_layers_34_47": {
+   "router_calls": 811678,
+   "routed_token_slots": 4177096,
+   "boundary_ties": 894537,
+   "boundary_tie_rate_slots": 0.2142
+  },
+  "gpu_layers_0_33": {
+   "router_calls": 1971218,
+   "routed_token_slots": 10144376,
+   "boundary_ties": 2332547,
+   "boundary_tie_rate_slots": 0.2299
+  },
+  "total": {
+   "router_calls": 2782896,
+   "routed_token_slots": 14321472,
+   "boundary_ties": 3227084,
+   "boundary_tie_rate_slots": 0.2253
+  }
+ },
+ "denominator_disclosure": "boundary_ties are counted over ROUTED TOKEN SLOTS (top-k selections), NOT router decisions and NOT tokens; a boundary tie is a k-th-rank score tie/near-tie observed by the stable-sort probe \u2014 it is NOT a measured expert-selection error rate",
+ "tie_break_policy_local": "lowest expert index (stable argsort of fp32 softmax of bf16 router logits)",
+ "tie_break_policy_official": "UNKNOWN \u2014 vLLM/CUDA topk kernel behavior at ties is not documented in the sources available; no kernel probe or maintainer confirmation available on this host",
+ "torch_topk_instability_rocm": "the q3o-48G branch (da4ed3e) measured ROCm torch.topk instability at router ties (~31% of tokens in that probe); the RC6.1/RC7.1 judge therefore uses the deterministic stable-sort \u2014 to be re-probed on this host in the M3.8 GPU probe",
+ "score_correlation": "RC6.1 analysis found tie stats uncorrelated with per-song scores (22.4% mean rate, no correlation); RC7.2 concurs: the dominant score driver was the audio-truncation defect, not routing",
+ "verdict": "MOE_ROUTING_TIE_QUANTIFIED (21-24% of routed slots); EXPERT_SELECTION_ERROR_RATE_NOT_MEASURED (requires paired official-tie-break replay \u2014 BLOCKED_EXTERNAL without CUDA); tie-break policy difference is a DISCLOSED residual engine difference, not an established score effect"
+}

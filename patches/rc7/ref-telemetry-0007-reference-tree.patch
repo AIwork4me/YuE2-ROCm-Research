@@ -1,0 +1,62 @@
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
+index e5e3d2d727..9e39285d45 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py
+@@ -35,7 +35,7 @@ class Yue2ArtifactExportStage(PipelineStage):
+             ],
+             prefix_ids=[int(token) for token in batch.extra["yue2_semantic_prefix"]],
+             abc_ids=[int(token) for token in batch.extra.get("yue2_abc_ids") or []],
+-            timing=batch.extra.get("yue2_timing") or {},
++            timing=dict(batch.extra.get("yue2_timing") or {}, **({"nar": {"seconds": batch.extra["yue2_nar_seconds"], "ode_steps_executed": batch.extra["yue2_ode_steps_executed"], "fast_path": bool(batch.extra.get("yue2_nar_fast", False))}} if (batch.extra.get("yue2_nar_seconds") is not None or batch.extra.get("yue2_ode_steps_executed") is not None) else {})),
+             truncated=bool(batch.extra.get("yue2_truncated")),
+         )
+         return batch
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+index df28a93bce..712530033d 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+@@ -86,6 +86,7 @@ class Yue2NARStage(PipelineStage):
+                     "yue2_latents": latent,
+                     "yue2_nar_seconds": time.perf_counter() - started,
+                     "yue2_nar_fast": True,
++                    "yue2_ode_steps_executed": int(steps),
+                 }
+             )
+         return batches
+@@ -158,6 +159,7 @@ class Yue2NARStage(PipelineStage):
+                 "yue2_latents": latents,
+                 "yue2_nar_seconds": time.perf_counter() - started,
+                 "yue2_nar_fast": fast_path,
++                "yue2_ode_steps_executed": int(steps),
+             }
+         )
+         return batch
+diff --git a/python/sglang/srt/models/yue2/sampling.py b/python/sglang/srt/models/yue2/sampling.py
+index 12c01f9af4..922aaaaa2c 100644
+--- a/python/sglang/srt/models/yue2/sampling.py
++++ b/python/sglang/srt/models/yue2/sampling.py
+@@ -118,6 +118,9 @@ def _decode_loop(*, step_fn, logits_pair, sampling, phase, cfg_scale, sampler, g
+               "sampler": "deepselect" if sampler is not None else "reference"}
+ 
+     fed = len(history) - (0 if eos else 1)
++    # RC7.1 telemetry (reference-tree variant, numerics-neutral)
++    timing["eos"] = bool(eos)
++    timing["termination_reason"] = "eos" if eos else "max_tokens"
+     return history, timing, (not eos), max(fed, 0)
+ 
+ 
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index c97440fe4e..5c3e7e4a0c 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -286,6 +286,10 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+     semantic_timing["transition_seconds"] = transition_seconds
+     semantic_timing["truncated"] = bool(semantic_open)
+     abc_timing["truncated"] = bool(abc_open)
++    semantic_timing["eos"] = not semantic_open
++    semantic_timing["termination_reason"] = "eos" if not semantic_open else "max_tokens"
++    abc_timing["eos"] = not abc_open
++    abc_timing["termination_reason"] = ("external_abc" if request.abc is not None else ("eos" if not abc_open else "max_tokens"))
+     timing = {"abc": abc_timing, "semantic": semantic_timing,
+               "total_seconds": time.perf_counter() - start}
+     return abc_ids, codec_ids, timing, fed_codec

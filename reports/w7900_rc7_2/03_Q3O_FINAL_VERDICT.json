@@ -1,0 +1,12 @@
+{
+ "schema": "rc72/q3o_final_verdict/1",
+ "generated_at_utc": "2026-12-02T23:16:19Z",
+ "Q3O_SCORING_SEMANTICS_VERDICT": "ALIGNED (official scorer code path verbatim; parser/aggregation replay exact; frozen weights/prompts/decoding identity-bound)",
+ "Q3O_MOE_NUMERICS_VERDICT": "NO_MEASURED_SCORE_EFFECT (tie rate 21-24% routed slots; probe: 11.5% k-rank ties -> 2.1% expert-set differences; repeatability 4/4 identical; official tie-break unknown \u2014 disclosed)",
+ "Q3O_RESIDUAL_GAP_CAUSAL_VERDICT": "DOMINANT_JUDGE_SIDE_AUDIO_TRUNCATION_CONFIRMED_AND_FIXED: legacy 4.363322 -> corrected 4.699324 on identical audio (evaluator effect +0.336001, paired CI [+0.188, +0.460]); corrected arm is INSIDE the official CUDA reproduction band [4.68, 4.71]; remaining decomposition vs paper (audio-quality tail vs kernel differences) NOT possible without CUDA",
+ "Q3O_OFFICIAL_EQUIVALENCE_VERDICT": "NOT_ESTABLISHED (engine kernel equivalence; no CUDA host \u2014 BLOCKED_EXTERNAL). Audio-input semantics now match vLLM exactly. LEVEL 2 (official scoring protocol aligned) achieved; LEVEL 3 (same-audio evaluator agreement) partially (band-level only); LEVEL 4 NOT_ESTABLISHED.",
+ "arms_published": {
+  "Q3O_RC71_LEGACY": 4.363322,
+  "Q3O_RC72_CORRECTED": 4.699324
+ }
+}

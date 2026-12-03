@@ -1,0 +1,64 @@
+{
+ "schema": "rc72/trusted_root/1",
+ "generated_at_utc": "2026-12-02T14:52:52Z",
+ "campaign": {
+  "run_id": "rc7_1_wsb_full_20261201T023021Z",
+  "run_id_matches_directory": true,
+  "run_config_generation_identity": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66",
+  "generation_identity_sha256": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66",
+  "generation_identity_doc_sha256": "d34536f345ec55f36170559d3c208cb0349ecc189808d44d92a7fdc58eedcf68",
+  "runtime_tree_sha256": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
+  "runtime_commit": "e14af062f2d55244b569b2c0c56c435ac20bd66e",
+  "patch_series_expected_tree": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "gpu_uuid": "31343538-3864-6231-6338-663963636261",
+  "prompts_jsonl_sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+  "receipt_identity_uniform": true,
+  "jit_gemv_sha256": "588667478486171ba8f4bdee9c369cc19519e5cffcbaf856a4718bbd1c1de07b"
+ },
+ "live_reverification": {
+  "gpu": {
+   "sysfs_unique_id": "14588db1c8f9ccba",
+   "framework_uuid": "31343538-3864-6231-6338-663963636261"
+  },
+  "gpu_matches": true,
+  "prompts_jsonl_sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+  "prompts_match": true,
+  "model_sha256_live": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "model_matches": true,
+  "vae_sha256_live": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "evaluator_release_sha256": "383bcbfaecfeb8caf424c293490f1a7b7410924e89393ffc23c1a49fe82d4028",
+  "generation_identity_doc": "d34536f345ec55f36170559d3c208cb0349ecc189808d44d92a7fdc58eedcf68"
+ },
+ "per": {
+  "scoring_identity": "edb74aa019247feb701aabc159286b236680d722d6d37838a6d7c348b18fa71e",
+  "engine_receipt_sha256": "9a0ca22c337493014188ab456aa4328183283638bf36fb11d6962a62fdb5da0a",
+  "rows_path": "/data/yue2/rc71/eval_full/per_full/rows.jsonl"
+ },
+ "metrics": {
+  "songbench_environment_sha256": "61fba55d905ac91b8f25dcae2b6585b1454a1a2c5f3161fa154a52b32bd522c4",
+  "mulan_environment_sha256": "6b3307151aa925c08823b765a84fa2778da26f5e3c23c30ed2023a64195144c2",
+  "allmusiccaps_environment_sha256": "6b3307151aa925c08823b765a84fa2778da26f5e3c23c30ed2023a64195144c2"
+ },
+ "q3o": {
+  "identity_sha256": "e1f616505045e7d8c8ffc010034bc0caab8bef21df726cc0fb7ce1cc9c442286",
+  "identity_doc_sha256": "f52c15d92a9dc2981421d91fe9cdf9a7ae258a023842ed8d404983fede5d4849",
+  "model_revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+  "judge_source_sha256": "6a0a72cbe04c2c33e19455cd4ba86ea3f70d0207a92177328a20b5b85f98c143",
+  "moe_source_sha256": "62c4298c743bc75371371eeb309eafb060884986e491c01f120ce7116b0ddcf1"
+ },
+ "selection": {
+  "manifest_sha256": "cceba91f55e8c347b04daa2c127d4fcc655544983fa5c61c157ffd90b2135d28",
+  "selection_rule": "official generation_protocol.json selection.YuE2: min PER, min edits, min |hyp-ref phoneme diff|, min candidate_index"
+ },
+ "contract": {
+  "n_prompts": 192,
+  "n_candidates": 384,
+  "candidate_ids": "wsb_{p:03d}_r{ci}_s{seed}",
+  "seed_formula": "[831001, 831019][ci] + p",
+  "ode_steps": 32,
+  "cot": "full"
+ },
+ "live_ok": true
+}

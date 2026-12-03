@@ -1,0 +1,68 @@
+From 6110fa33910acd3fb5799af487b9ae543f4156b1 Mon Sep 17 00:00:00 2001
+From: AIwork4me <AIwork4me@qq.com>
+Date: Mon, 30 Nov 2026 04:18:30 +0000
+Subject: [PATCH 3/5] =?UTF-8?q?rc7=20M2=20fix:=20fast=5Ftopk=5Famdgpu=20sp?=
+ =?UTF-8?q?an>255=20silent-wrong-topk=20guard=20(torch.topk=20fallback=20f?=
+ =?UTF-8?q?or=20non-finite=20or=20>255-span=20rows;=20SGLANG=5FYUE2=5FAMD?=
+ =?UTF-8?q?=5FTOPK=5FGUARD=3Dtrust=20opt-out)=20=E2=80=94=20reproducer:=20?=
+ =?UTF-8?q?randn*500=20k=3D64=20returns=20wrong=20element=20order?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ python/sglang/kernels/ops/fast_topk_amdgpu.py | 30 ++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/python/sglang/kernels/ops/fast_topk_amdgpu.py b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+index 7e33043738..6cfda86e46 100644
+--- a/python/sglang/kernels/ops/fast_topk_amdgpu.py
++++ b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+@@ -79,6 +79,8 @@ def _slots(rows: int, width: int, k_pad: int, device: torch.device) -> dict[str,
+             norm=torch.empty((rows, width), dtype=f32, device=device),
+             hi=torch.empty((rows, 1), dtype=f32, device=device),
+             hi_idx=torch.empty((rows, 1), dtype=i64, device=device),
++            lo=torch.empty((rows, 1), dtype=f32, device=device),
++            lo_idx=torch.empty((rows, 1), dtype=i64, device=device),
+             lengths=torch.full((rows,), width, dtype=torch.int32, device=device),
+         )
+         _BUFFERS[key] = slots
+@@ -113,8 +115,34 @@ def topk(
+     k_pad = _k_pad(k)
+     b = _slots(rows, width, k_pad, input.device)
+ 
++    # RC7 correctness guard: the shift-only normalization clamps everything
++    # below hi - 255 into radix bucket 0, where the 3 residual rounds cannot
++    # separate values. When a row's value span exceeds 255 the top-k may span
++    # the clamp boundary and the kernel silently returns the wrong elements
++    # (found by test_negative_and_wide_dynamic_range, gfx1100). A row whose
++    # finite span fits the [0, 255] window keeps the exact kernel path; any
++    # wider or non-finite row falls back to torch.topk, which is always
++    # correct. The default "sync" guard costs one host sync (~0.1 ms); a
++    # caller that has proven its logit span fits the window may set
++    # SGLANG_YUE2_AMD_TOPK_GUARD=trust to skip it (values then follow the
++    # historical clamp semantics, exact only for spans <= 255).
++    guard = os.environ.get("SGLANG_YUE2_AMD_TOPK_GUARD", "sync")
++    if guard == "sync":
++        torch.max(input, dim=-1, keepdim=True, out=(b["hi"], b["hi_idx"]))
++        torch.min(input, dim=-1, keepdim=True, out=(b["lo"], b["lo_idx"]))
++        span = (b["hi"] - b["lo"]).amax()
++        if not bool(span.isfinite()) or float(span) > 255.0:
++            ref_vals, ref_idx = torch.topk(input, k, dim=-1, sorted=sorted)
++            if indices_type is torch.int32:
++                ref_idx = ref_idx.to(torch.int32)
++            if output_idx is not None:
++                output_idx.copy_(ref_idx)
++                ref_idx = output_idx
++            return (ref_vals, ref_idx) if return_value else (None, ref_idx)
++
+     # Shift-only normalization: hi -> 255, fractional parts preserved, -inf -> 0.
+-    torch.max(input, dim=-1, keepdim=True, out=(b["hi"], b["hi_idx"]))
++    if guard != "sync":
++        torch.max(input, dim=-1, keepdim=True, out=(b["hi"], b["hi_idx"]))
+     torch.sub(input, b["hi"], out=b["norm"])
+     b["norm"].add_(255.0).clamp_(0.0, 255.0)
+ 
+-- 
+2.43.0
+
