@@ -1,0 +1,110 @@
+{
+  "schema": "rc73c1/scientific_claim_audit/1",
+  "generated_at_utc": "2026-12-03T12:00:00Z",
+  "scope": "claims audited in currently valid documentation (README.md, docs/*.md) and historical reports (preserved unmodified; corrected via versioned errata)",
+  "claims": [
+    {
+      "claim": "Q3O paired improvement +0.336001 with \"95% CI [+0.188308, +0.460358]\"",
+      "where": [
+        "reports/w7900_rc7_2/FINAL_REPORT_ZH.md (line 78-79, historical, preserved)",
+        "reports/w7900_rc7_3_a/RC73_A_REPORT.md (line 26, 66, historical, preserved)",
+        "reports/w7900_rc7_3_b/B02_STATISTICAL_RECOMPUTATION.json (historical re-computation record, preserved)"
+      ],
+      "status": "CORRECTED_BY_ERRATA",
+      "finding": "interval positions boots[49]/boots[9750] are ~P0.5/P97.5 (97% central), not a standard 95% percentile interval",
+      "corrected_value": "[+0.221627, +0.460358] (standard 95% percentile)",
+      "conclusion_changes": false
+    },
+    {
+      "claim": "PER paired mean +0.978 prompt-120 driver, \"paired bootstrap 95% CI [-0.0132, +0.0155] includes 0\" (RC7.1-minus-RC5.1 sign convention)",
+      "where": [
+        "reports/w7900_rc7_2/04_PER_ROOT_CAUSE_REPORT.md (line 28, historical, preserved)",
+        "reports/w7900_rc7_2/FINAL_REPORT_ZH.md (line 101-103, historical, preserved)",
+        "reports/w7900_rc7_2/07_AUTHOR_REVIEW_PACKAGE_EN.md (line 70, historical, preserved)"
+      ],
+      "status": "CORRECTED_BY_ERRATA",
+      "finding": "same quantile-position defect; sign-reversed variant of the -0.001223 analysis",
+      "corrected_value": "[-0.010002, +0.015426] (standard 95% percentile, RC7.1-minus-RC5.1 convention)",
+      "conclusion_changes": false
+    },
+    {
+      "claim": "PER cross-campaign paired effect mean -0.001223 with \"95% CI [-0.021009, +0.010002]\"",
+      "where": [
+        "reports/w7900_rc7_3_b/B02_STATISTICAL_RECOMPUTATION.json (historical, preserved)"
+      ],
+      "status": "CORRECTED_BY_ERRATA",
+      "finding": "same quantile-position defect",
+      "corrected_value": "[-0.015426, +0.010002] (standard 95% percentile)",
+      "conclusion_changes": false
+    },
+    {
+      "claim": "same-denominator (request-occupied) throughput improvement +23.93%",
+      "where": [
+        "README.md (line 6)"
+      ],
+      "status": "VERIFIED_AS_STATED",
+      "finding": "performance-denominator adjudication from RC7.3-B B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION; not a statistical interval claim; the mixed-denominator +15.7% figure is already superseded and disclosed"
+    },
+    {
+      "claim": "official quality equivalence / statistical non-inferiority of the five metrics",
+      "where": [
+        "README.md (status paragraphs)",
+        "docs/KNOWN_LIMITATIONS.md"
+      ],
+      "status": "PROPERLY_QUALIFIED",
+      "finding": "README states \"complete statistical non-inferiority remains unestablished\" for the paper comparison and labels the developer reference conditional; SongBench/MuLan/AMC per-prompt cross-campaign pairing is explicitly NOT POSSIBLE (RC6.1-era receipts not retained) \u2014 only aggregate deltas are reported. No point-estimate-proximity-to-equivalence claim found in current docs. RC7.2 pilot (n=20) statistical gates PER/MuLan/AMC/Q3O = FAIL remain recorded verbatim; no margin or sample manipulation detected."
+    },
+    {
+      "claim": "sample selection (192 of 384, official best-of-2)",
+      "where": [
+        "README.md",
+        "reports/w7900_rc7_3_b/B02_*"
+      ],
+      "status": "VERIFIED_THIS_SESSION",
+      "finding": "official protocol selection (per, edits, |hyp-ref phoneme diff|, candidate_index) replays exactly on the raw 384-row file; 8 tie prompts resolved by the documented keys; all 384 rows complete, no silent exclusion; audio sha256 verified for the selected 192"
+    },
+    {
+      "claim": "full songs (natural both-EOS 374/384; 10 truncations retained, never deleted)",
+      "where": [
+        "README.md (line 6)"
+      ],
+      "status": "VERIFIED_AS_STATED",
+      "finding": "truncations retained in the frozen evidence and in the PER denominator (prompt 120 kept); no anomalous-sample deletion found"
+    },
+    {
+      "claim": "40 s duration control (1/40 duration hits; EXCLUDED from developer-reference scope)",
+      "where": [
+        "README.md (line 5-6)"
+      ],
+      "status": "PROPERLY_QUALIFIED",
+      "finding": "duration control is explicitly EXCLUDED from scope and the 1/40 hit rate is stated; no reliable-duration-control claim found in current docs"
+    },
+    {
+      "claim": "GPU physical re-verification (83,390/83,390 frozen entries on the original host)",
+      "where": [
+        "README.md (status paragraph)"
+      ],
+      "status": "VERIFIED_THIS_SESSION",
+      "finding": "C10 re-ran the full 83,390-entry verification with the versioned v2 verifier this session: PASS (83,381 regular + 9 symlink-resolved, 0 modified/missing/error)"
+    },
+    {
+      "claim": "point estimates close to paper references imply equivalence",
+      "where": [
+        "README.md"
+      ],
+      "status": "NOT_PRESENT",
+      "finding": "the README explicitly separates point-estimate proximity from statistical non-inferiority; four RC7.2 point estimates exceeding paper references are disclosed in RC7.3-A with the correct direction note"
+    }
+  ],
+  "historical_gate_integrity": {
+    "rc72_pilot_n20_gates": {
+      "songbench": "PASS",
+      "per": "FAIL",
+      "mulan": "FAIL",
+      "allmusiccaps": "FAIL",
+      "q3o": "FAIL"
+    },
+    "disposition": "pre-registered gates preserved verbatim; no margin, sample or protocol change introduced by this mission"
+  },
+  "verdict": "CLAIM_AUDIT_COMPLETE"
+}

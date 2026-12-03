@@ -1,0 +1,72 @@
+{
+  "schema": "rc73c1/q3o_paired_statistics_corrected/1",
+  "generated_at_utc": "2026-12-03T12:00:00Z",
+  "data_identity": {
+    "verdict": "PASS",
+    "n_pairs": 192,
+    "selection": "official generation_protocol.json selection.YuE2: min PER, min edits, min |hyp-ref phoneme diff|, min candidate_index",
+    "pairing": "same 192 selected audio (byte-identical, sha256 verified), same judge model/weights/prompt/decoding/placement; only the audio input length differs (legacy 30 s truncation vs corrected full length)",
+    "legacy_mean": 4.363322,
+    "corrected_mean": 4.699324,
+    "flips": {
+      "improved": 73,
+      "degraded": 14,
+      "unchanged": 105
+    },
+    "delta_vector_sha256": "807c08e152d17925f267e18fede2ac40dc1f1a4daf834722a80ba429cc6b13c9"
+  },
+  "protocol": {
+    "analysis": "paired percentile bootstrap on per-prompt selected-candidate pairs (192 pairs)",
+    "n_boot": 10000,
+    "seed": 20261202,
+    "corrected_quantiles": [
+      0.025,
+      0.975
+    ],
+    "resampling_unit": "per-prompt pair (the selected candidate of each prompt in each arm); identical to the historical unit",
+    "historical_algorithm": "random.Random(20261202).choice per draw; sorted boots; interval read at boots[49]/boots[9750]",
+    "correction": "the historical positions boots[49]/boots[9750] are approximately the 0.5%/97.5% quantiles of the bootstrap distribution (a 97% central interval). The corrected standard two-sided 95% percentile interval uses the 0.025/0.975 linear-interpolation empirical quantiles."
+  },
+  "historical_result_reproduced": {
+    "mean_delta": 0.3360014252419088,
+    "asymmetric_interval": [
+      0.188308,
+      0.460358
+    ],
+    "replay": [
+      0.18830801657310112,
+      0.4603583130569809
+    ],
+    "reproduced_exactly": true,
+    "interval_semantics": "approximately the [P0.5, P97.5] quantiles \u2014 a 97% central interval, historically labelled \"95% CI\""
+  },
+  "corrected_result": {
+    "mean_delta": 0.3360014252419088,
+    "median_delta": 0.0,
+    "ci95_percentile_corrected": [
+      0.2216266033632252,
+      0.4603579409599524
+    ],
+    "bootstrap_distribution_summary": {
+      "mean": 0.33597996351334064,
+      "min": 0.11738090754561757,
+      "max": 0.5631964116411311,
+      "std": 0.06033193179084254,
+      "fraction_below_zero": 0.0
+    },
+    "note": "median delta is 0.0 because 105/192 pairs are exactly unchanged; the mean effect is driven by the 73 improved against 14 degraded pairs"
+  },
+  "conclusion": {
+    "historical_interval_excludes_zero": true,
+    "corrected_interval_excludes_zero": true,
+    "conclusion_changes": false
+  },
+  "conclusion_statement": "The corrected standard 95% percentile CI [0.221627, 0.460358] still excludes zero. The scientific conclusion (corrected full-audio Q3O scoring is higher than legacy 30 s-truncated scoring on the same audio) is unchanged; only the interval label and width change. Point estimates and flip counts are identical to the frozen values.",
+  "bca_sensitivity": {
+    "interval": [
+      0.24772192364700257,
+      0.5126487466733642
+    ],
+    "note": "BCa sensitivity analysis; NOT the pre-registered main analysis (percentile bootstrap is)"
+  }
+}

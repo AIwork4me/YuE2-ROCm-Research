@@ -1,0 +1,86 @@
+{
+  "schema": "rc73c1/per_paired_statistics_corrected/1",
+  "generated_at_utc": "2026-12-03T12:00:00Z",
+  "data_identity": {
+    "verdict": "PASS",
+    "n_pairs": 192,
+    "rc51_arm_source": "/tmp/opencode/rc6.1-audit/reports/w7900_rc5/rc5_1/07_PER_BEFORE_AFTER.csv",
+    "rc71_arm_source": "/data/yue2/rc71/eval_full/per_full/rows.jsonl (384 rows, all complete, 4 ASR repeats each, min-of-4 selection verified)",
+    "delta_vector_sha256": "85a9d2125a3d4e171484c9ef00d7abd63b33dca506be57479f3c8d7ddff01907"
+  },
+  "protocol": {
+    "analysis": "paired percentile bootstrap on per-prompt selected-candidate pairs (192 pairs)",
+    "n_boot": 10000,
+    "seed": 20261202,
+    "corrected_quantiles": [
+      0.025,
+      0.975
+    ],
+    "resampling_unit": "per-prompt pair (the selected candidate of each prompt in each arm); identical to the historical unit",
+    "historical_algorithm": "random.Random(20261202).choice per draw; sorted boots; interval read at boots[49]/boots[9750]",
+    "correction": "the historical positions boots[49]/boots[9750] are approximately the 0.5%/97.5% quantiles of the bootstrap distribution (a 97% central interval). The corrected standard two-sided 95% percentile interval uses the 0.025/0.975 linear-interpolation empirical quantiles."
+  },
+  "direction": "delta = PER_RC5.1 - PER_RC7.1; positive = RC7.1 better (lower PER); units = fraction (0.01 = 1 percentage point)",
+  "selection": {
+    "rc71_arm": "official protocol keys at ID level: (per, edits, |hyp_phonemes or 0 - reference_phonemes|, candidate_index); replays the frozen 192-manifest exactly",
+    "rc51_arm": "value-level min PER; exact ties are value-equal so the selected value is unique; 8 tie prompts disclosed",
+    "rc71_tie_prompts_resolved_by_protocol": 8
+  },
+  "historical_result_reproduced": {
+    "mean_delta": -0.001223,
+    "asymmetric_interval": [
+      -0.021009,
+      0.010002
+    ],
+    "replay": [
+      -0.021008706069278113,
+      0.010002241610774502
+    ],
+    "reproduced_exactly": true,
+    "interval_semantics": "approximately the [P0.5, P97.5] quantiles \u2014 a 97% central interval, historically labelled \"95% CI\"",
+    "rc72_report_variant": "the RC7.2 final report stated the same analysis with the opposite sign convention (RC7.1 minus RC5.1) as mean +0.001223, CI [-0.0132, +0.0155]; this replays bit-exactly as the sign-reversed vector (mean +0.001223, boots[49]=-0.013211, boots[9750]=+0.015464)"
+  },
+  "corrected_result": {
+    "mean_delta": -0.001223400087161055,
+    "median_delta": 0.001004341359702845,
+    "ci95_percentile_corrected": [
+      -0.015425984832068411,
+      0.010001500485788009
+    ],
+    "bootstrap_distribution_summary": {
+      "mean": -0.001238591086157268,
+      "min": -0.032868961300401796,
+      "max": 0.019971870119116376,
+      "std": 0.006520662776763271,
+      "fraction_below_zero": 0.5457
+    },
+    "rc72_report_variant_corrected": "[-0.010002, +0.015426] in the RC7.1-minus-RC5.1 sign convention"
+  },
+  "conclusion": {
+    "historical_interval_excludes_zero": false,
+    "corrected_interval_excludes_zero": false,
+    "conclusion_changes": false
+  },
+  "conclusion_statement": "The corrected standard 95% percentile CI [-0.015426, +0.010002] still includes zero. The scientific conclusion (no statistically detectable prompt-level PER difference between the RC5.1 and RC7.1 campaigns) is unchanged.",
+  "macro_vs_micro": {
+    "paired_macro_mean_delta": -0.001223400087161055,
+    "official_micro_per_rc71": 0.08702155230770223,
+    "official_micro_per_rc71_percent": 8.702155230770222,
+    "micro_matches_frozen_8_702155_pct": true,
+    "micro_formula": "sum(edits of 192 selected) / sum(reference_phonemes of 192 selected) on the RC7.1 campaign",
+    "statement": "The paired macro mean delta is a per-prompt average of differences; the official micro PER is a token-weighted ratio. They are different statistics and must never be mixed or substituted."
+  },
+  "units_and_limits": {
+    "percentage_point_difference": "a delta of 0.01 in these units is 1 percentage point of phoneme error rate",
+    "relative_difference": "relative % difference = delta / PER_baseline; not used for inference here because PER ratios are heavy-tailed across prompts",
+    "per_may_exceed_one": "PER is not truncated at 1.0 (100%); values above 1.0 are valid and present in the ASR domain",
+    "formal_per": "13,498 / 155,111 = 8.702155% (micro, official, re-derived this session from raw rows and matching the frozen value exactly)"
+  },
+  "bca_sensitivity": {
+    "interval": [
+      -0.032868961300401796,
+      0.0048576987707726164
+    ],
+    "note": "BCa sensitivity analysis; NOT the pre-registered main analysis (percentile bootstrap is)"
+  }
+}
