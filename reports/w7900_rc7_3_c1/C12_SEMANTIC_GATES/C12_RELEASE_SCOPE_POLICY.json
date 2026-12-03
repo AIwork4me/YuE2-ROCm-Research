@@ -1,0 +1,51 @@
+{
+  "schema": "rc73c1/release_scope_policy/1",
+  "generated_at_utc": "2026-12-03T13:00:00Z",
+  "gate_classes": {
+    "MANDATORY_SCIENCE": "frozen evidence, generation/evaluator audits, five metrics, statistics correctness; applies to scopes A/B/C/D",
+    "MANDATORY_ENGINEERING": "runtime reproduction, installation, cancel/resume, fail-closed verification, PR/CI identity; applies to A/B/C",
+    "MANDATORY_PRODUCT": "rights clearance and license compliance; applies to C/D",
+    "MANDATORY_PUBLICATION": "official CUDA equivalence; applies to D",
+    "RESEARCH_ONLY": "open research questions (first-divergence, causal decomposition, engine-family comparison); recorded with honest dispositions, never blocking",
+    "EXCLUDABLE_CAPABILITY": "G46 duration control: scientific verdict FAIL is final; excludable from the developer-reference scope ONLY by the documented owner boundary; any other scope requires an authenticated live-record waiver",
+    "EXTERNAL_ACCEPTANCE": "independent host/human reproduction and author/AMD approvals; applies to C (G55 to D)"
+  },
+  "scopes": {
+    "A_research_evidence_closure": {
+      "requires": ["MANDATORY_SCIENCE"],
+      "research_only_gates": "recorded, never blocking (honest open research state)",
+      "current_status": "READY",
+      "meaning": "the frozen scientific record is complete, correct and identity-verified; open research questions are disclosed, not hidden"
+    },
+    "B_developer_reference_candidate": {
+      "requires": ["MANDATORY_SCIENCE", "MANDATORY_ENGINEERING"],
+      "g46_boundary": "duration control EXCLUDED by the documented owner boundary (RC7.3-B B10, predating this mission); the FAIL verdict is retained verbatim; no new waiver was issued",
+      "g56_boundary": "requires the post-push exact-HEAD CI receipt bound to the candidate content HEAD (the receipt pattern: receipt commit adds only verification records)",
+      "current_status": "READY once the final CI receipt is recorded (PENDING during the push window)",
+      "meaning": "same-host conditional developer reference: engineering-ready, single-host, no third-party acceptance claimed"
+    },
+    "C_stable_product_release": {
+      "requires": ["MANDATORY_SCIENCE", "MANDATORY_ENGINEERING", "MANDATORY_PRODUCT", "EXCLUDABLE_CAPABILITY(waived)", "EXTERNAL_ACCEPTANCE"],
+      "current_status": "BLOCKED",
+      "blocking_gates": ["G46 (FAIL, no authenticated waiver)", "G47 (NOT_RUN)", "G48 (NOT_RUN)", "G49 (BLOCKED_RIGHTS_CLEARANCE)", "G50 (BLOCKED_RIGHTS_CLEARANCE)", "G53 (PENDING)", "G54 (PENDING)"],
+      "meaning": "a stable product release additionally requires: rights disposition, second-host + independent-human reproduction, author/AMD acceptance, and either a reliable duration-control capability or an authenticated scope waiver"
+    },
+    "D_public_scientific_publication": {
+      "requires": ["MANDATORY_SCIENCE", "MANDATORY_PUBLICATION", "MANDATORY_PRODUCT(rights)", "EXTERNAL_ACCEPTANCE(G55)"],
+      "current_status": "BLOCKED",
+      "blocking_gates": ["G23 (NOT_ESTABLISHED)", "G32 (NOT_ESTABLISHED)", "G49", "G50", "G55 (PENDING)"],
+      "meaning": "publication additionally requires official CUDA same-audio comparisons and AMD publication approval"
+    }
+  },
+  "scope_exclusion_rules": {
+    "authentication_required": "every exclusion needs a live external record by an allowlisted identity bound to the candidate SHA (rc73c1_approvals.verify_record == VERIFIED)",
+    "local_json_is_not_a_waiver": "self-declared waiver files are rejected and recorded",
+    "scientific_verdicts_are_never_converted": "an exclusion changes scope applicability, never the gate verdict (G46 stays FAIL even if excluded)",
+    "no_implicit_waivers": "the engine issues none; the documented G46 developer-reference boundary is the only standing boundary and it is a scope boundary, not a verdict change"
+  },
+  "release_decisions_must_not": [
+    "confuse gate-engine acceptance (correct BLOCKED states) with product release PASS",
+    "count research-only open questions as release blockers for scope A",
+    "treat PENDING/BLOCKED external gates as satisfied because local work is complete"
+  ]
+}

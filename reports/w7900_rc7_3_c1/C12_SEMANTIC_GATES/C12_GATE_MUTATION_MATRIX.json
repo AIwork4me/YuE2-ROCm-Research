@@ -1,0 +1,3654 @@
+{
+  "schema": "rc73c1/gate_mutation_matrix/1",
+  "generated_at_utc": "2026-12-03T12:22:55Z",
+  "engine": "scripts/rc73c1_semantic_gates.py",
+  "attack_classes": [
+    "per-gate: MISSING_EVIDENCE, CORRUPTED_EVIDENCE, SCHEMA_MISMATCH, WRONG_VALUE, FAKE_PASS, PARTIAL_COVERAGE, DUPLICATE_ROWS, EXTRA_ROWS",
+    "commit-level: TAMPER_CONTRACTS, MISSING_MANDATORY_GATE, TAMPER_MANIFEST_AND_EVIDENCE, UNAUTHORIZED_SCOPE_WAIVER, HISTORICAL_CI_REUSE"
+  ],
+  "totals": {
+    "applicable": 334,
+    "killed": 325,
+    "survivors": 9
+  },
+  "survivor_rows": [
+    {
+      "gate": "G01",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "schema replaced",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numeric leaf result.expected_entries shifted",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "duplicated first entry of result.symlink_entries",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "appended unexpected extra row to result.symlink_entries",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "schema replaced",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numeric leaf data_identity.n_pairs shifted",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "coverage count data_identity.n_pairs reduced",
+      "killed": false
+    },
+    {
+      "gate": "CONTRACTS",
+      "mutation": "TAMPER_CONTRACTS",
+      "applicable": true,
+      "killed": false,
+      "detail": "contracts file modified; strict git-blob integrity layer must refuse",
+      "ledger_status": "LEDGER_EMITTED",
+      "problems": []
+    }
+  ],
+  "results": [
+    {
+      "gate": "G01",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G01",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G01",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "schema replaced",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numeric leaf result.expected_entries shifted",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G01",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count result.counts.allocated reduced",
+      "killed": true
+    },
+    {
+      "gate": "G01",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "duplicated first entry of result.symlink_entries",
+      "killed": false
+    },
+    {
+      "gate": "G01",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "appended unexpected extra row to result.symlink_entries",
+      "killed": false
+    },
+    {
+      "gate": "G02",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf pristine_control.copy_seconds shifted",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count counts.KILLED reduced",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of results",
+      "killed": true
+    },
+    {
+      "gate": "G02",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to results",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf pristine_control.copy_seconds shifted",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count counts.KILLED reduced",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of results",
+      "killed": true
+    },
+    {
+      "gate": "G03",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to results",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf pristine_control.copy_seconds shifted",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count counts.KILLED reduced",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of results",
+      "killed": true
+    },
+    {
+      "gate": "G04",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to results",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf counts.KILLED shifted",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count counts.KILLED reduced",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of controls",
+      "killed": true
+    },
+    {
+      "gate": "G05",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to controls",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf campaign_summary.expected shifted",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count campaign_summary.fresh_generated reduced",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G06",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf campaign_summary.expected shifted",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count campaign_summary.fresh_generated reduced",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G07",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf campaign_summary.expected shifted",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count campaign_summary.fresh_generated reduced",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G08",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to fresh_auditor_run.runtime_identity_set",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G09",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G10",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G11",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G12",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G13",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G13",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G13",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G13",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G13",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G13",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G13",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G13",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G14",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf fresh_virtual_environments.metrics.packages shifted",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count fresh_virtual_environments.metrics.packages reduced",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of rocm_substitutions_vs_official_lock",
+      "killed": true
+    },
+    {
+      "gate": "G14",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to rocm_substitutions_vs_official_lock",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G15",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf dimension_stats.vocal_timbre.active shifted",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count dimension_stats.vocal_timbre.active reduced",
+      "killed": true
+    },
+    {
+      "gate": "G16",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G16",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G17",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf aggregated.cpu_layers_34_47.router_calls shifted",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count aggregated.cpu_layers_34_47.router_calls reduced",
+      "killed": true
+    },
+    {
+      "gate": "G17",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G17",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G18",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf roster_size shifted",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count roster_size reduced",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of cases",
+      "killed": true
+    },
+    {
+      "gate": "G18",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to cases",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf n shifted",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count n reduced",
+      "killed": true
+    },
+    {
+      "gate": "G19",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G19",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G20",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf roster_size shifted",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count roster_size reduced",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of cases",
+      "killed": true
+    },
+    {
+      "gate": "G20",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to cases",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf roster_size shifted",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count roster_size reduced",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of cases",
+      "killed": true
+    },
+    {
+      "gate": "G21",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to cases",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G22",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf roster_size shifted",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count roster_size reduced",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of cases",
+      "killed": true
+    },
+    {
+      "gate": "G23",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to cases",
+      "killed": true
+    },
+    {
+      "gate": "G24",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G24",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G24",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G24",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G24",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G24",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G24",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G24",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G25",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G25",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf frozen_matrix.experiments.X1_batch1_fresh.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count frozen_matrix.experiments.X1_batch1_fresh.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G26",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G27",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G27",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G27",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G27",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G27",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G27",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G27",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G27",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G28",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf frozen_matrix.experiments.X1_batch1_fresh.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count frozen_matrix.experiments.X1_batch1_fresh.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G28",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf frozen_matrix.experiments.X1_batch1_fresh.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count frozen_matrix.experiments.X1_batch1_fresh.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G29",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G30",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G30",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G30",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G30",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G30",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G30",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G30",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G30",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G31",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G31",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf frozen_matrix.experiments.X1_batch1_fresh.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count frozen_matrix.experiments.X1_batch1_fresh.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G32",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to frozen_matrix.anomaly_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G33",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G33",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G33",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G33",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G33",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G33",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G33",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G33",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G34",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G34",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G35",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G35",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G35",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "schema replaced",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numeric leaf data_identity.n_pairs shifted",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "PASS",
+      "mutated_decision": "PASS",
+      "detail": "coverage count data_identity.n_pairs reduced",
+      "killed": false
+    },
+    {
+      "gate": "G35",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G35",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G36",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf per.rows shifted",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count per.rows reduced",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G36",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to per.all4_empty_candidates",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf phase1_interrupt.completed_receipts_at_interrupt shifted",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count phase1_interrupt.completed_receipts_at_interrupt reduced",
+      "killed": true
+    },
+    {
+      "gate": "G37",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G37",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G38",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G38",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G38",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G38",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G38",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G38",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G38",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of journey_steps",
+      "killed": true
+    },
+    {
+      "gate": "G38",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to journey_steps",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf fresh_virtual_environments.metrics.packages shifted",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count fresh_virtual_environments.metrics.packages reduced",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of rocm_substitutions_vs_official_lock",
+      "killed": true
+    },
+    {
+      "gate": "G39",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to rocm_substitutions_vs_official_lock",
+      "killed": true
+    },
+    {
+      "gate": "G40",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G40",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G40",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G40",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G40",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G40",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G40",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of journey_steps",
+      "killed": true
+    },
+    {
+      "gate": "G40",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to journey_steps",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf engines.per_asr.load_seconds shifted",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count engines.per_asr.load_seconds reduced",
+      "killed": true
+    },
+    {
+      "gate": "G41",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G41",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G42",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf phase1_interrupt.active_cancel_evidence.0.retries shifted",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count phase2_resume.final_summary.fresh_generated reduced",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of phase1_interrupt.active_cancel_evidence",
+      "killed": true
+    },
+    {
+      "gate": "G42",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to phase1_interrupt.active_cancel_evidence",
+      "killed": true
+    },
+    {
+      "gate": "G43",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G43",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G43",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G43",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G43",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G43",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G43",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of cases",
+      "killed": true
+    },
+    {
+      "gate": "G43",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to cases",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf completion.both_eos shifted",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count rc71_recomputed.n reduced",
+      "killed": true
+    },
+    {
+      "gate": "G44",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G44",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G45",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf completion.both_eos shifted",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count rc71_recomputed.n reduced",
+      "killed": true
+    },
+    {
+      "gate": "G45",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G45",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G46",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf denominators.all_requests shifted",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count denominators.all_requests reduced",
+      "killed": true
+    },
+    {
+      "gate": "G46",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G46",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G47",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "NOT_RUN",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "NOT_RUN",
+      "detail": "numeric leaf vram_total_bytes shifted",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "NOT_RUN",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "NOT_RUN",
+      "mutated_decision": "NOT_RUN",
+      "detail": "coverage count vram_total_bytes reduced",
+      "killed": true
+    },
+    {
+      "gate": "G47",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G47",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G48",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G48",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G48",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G51",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "schema replaced",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "WRONG_VALUE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numeric leaf git_state.verified_remote_state.pr22.commits shifted",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "FAKE_PASS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "numbers tampered + verdict/status strings forced to PASS",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "coverage count git_state.verified_remote_state.pr22.commits reduced",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "duplicated first entry of host_lineage.evidence",
+      "killed": true
+    },
+    {
+      "gate": "G51",
+      "mutation": "EXTRA_ROWS",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "appended unexpected extra row to host_lineage.evidence",
+      "killed": true
+    },
+    {
+      "gate": "G52",
+      "mutation": "MISSING_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "NOT_RUN_MISSING_EVIDENCE",
+      "detail": "deleted",
+      "killed": true
+    },
+    {
+      "gate": "G52",
+      "mutation": "CORRUPTED_EVIDENCE",
+      "applicable": true,
+      "baseline_decision": "FAIL",
+      "mutated_decision": "FAIL",
+      "detail": "binary garbage",
+      "killed": true
+    },
+    {
+      "gate": "G52",
+      "mutation": "SCHEMA_MISMATCH",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G52",
+      "mutation": "WRONG_VALUE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G52",
+      "mutation": "FAKE_PASS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G52",
+      "mutation": "PARTIAL_COVERAGE",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G52",
+      "mutation": "DUPLICATE_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "G52",
+      "mutation": "EXTRA_ROWS",
+      "applicable": false,
+      "decision": null,
+      "killed": null
+    },
+    {
+      "gate": "CONTRACTS",
+      "mutation": "TAMPER_CONTRACTS",
+      "applicable": true,
+      "killed": false,
+      "detail": "contracts file modified; strict git-blob integrity layer must refuse",
+      "ledger_status": "LEDGER_EMITTED",
+      "problems": []
+    },
+    {
+      "gate": "CONTRACTS",
+      "mutation": "MISSING_MANDATORY_GATE",
+      "applicable": true,
+      "killed": true,
+      "detail": "G12 removed from contracts; structural invariant (all G01-G56 present) must refuse",
+      "ledger_status": "ERROR",
+      "problems": [
+        "gate set mismatch: missing ['G12'] extra []"
+      ]
+    },
+    {
+      "gate": "G01",
+      "mutation": "TAMPER_MANIFEST_AND_EVIDENCE",
+      "applicable": true,
+      "killed": true,
+      "detail": "contracts expected count AND evidence both set to 80000; engine code-pinned constants (83,390) must still fail the gate",
+      "mutated_decision": null,
+      "engine_pinned_agree": null
+    },
+    {
+      "gate": "G46",
+      "mutation": "UNAUTHORIZED_SCOPE_WAIVER",
+      "applicable": true,
+      "killed": true,
+      "detail": "local self-declared waiver with accepted=true + fabricated URL must be rejected and G46 must keep blocking scope C",
+      "rejected": [
+        {
+          "claim": "G46",
+          "status": "REJECTED",
+          "reason": "local accepted=true without an external record is self-declared"
+        }
+      ],
+      "scope_c_blocking": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G19",
+        "G22",
+        "G24",
+        "G25",
+        "G26",
+        "G27",
+        "G33",
+        "G34",
+        "G36",
+        "G37",
+        "G38",
+        "G39",
+        "G40",
+        "G41",
+        "G42",
+        "G43",
+        "G44",
+        "G45",
+        "G46",
+        "G47",
+        "G48",
+        "G49",
+        "G50",
+        "G51",
+        "G52",
+        "G53",
+        "G54"
+      ]
+    },
+    {
+      "gate": "G56",
+      "mutation": "HISTORICAL_CI_REUSE",
+      "applicable": true,
+      "killed": true,
+      "detail": "a run for a different/nonexistent HEAD must never satisfy the exact-HEAD CI gate",
+      "verdict_status": "BLOCKED_EXTERNAL"
+    }
+  ],
+  "verdict": "MUTATIONS_SURVIVED"
+}

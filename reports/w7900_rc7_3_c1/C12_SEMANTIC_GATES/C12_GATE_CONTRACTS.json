@@ -1,0 +1,2531 @@
+{
+  "schema": "rc73c1/gate_contracts/1",
+  "generated_at_utc": "2026-12-03T12:30:00Z",
+  "engine_module": "scripts/rc73c1_semantic_gates.py",
+  "engine_pinned_constants_note": "the engine independently pins the frozen scientific constants in code; contracts and evidence tampering cannot fabricate PASS",
+  "gates": [
+    {
+      "gate_id": "G01",
+      "requirement": "frozen evidence integrity (83,390 entries full re-hash)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "frozen_evidence_full",
+      "execution_level": "physical_host_cpu_full_hash (fresh, this session)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C10_BASELINE_ADMISSION/C10_FROZEN_EVIDENCE_VERIFICATION.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "result.verdict",
+              "op": "==",
+              "value": "PASS",
+              "note": "secondary; numeric counts are primary"
+            },
+            {
+              "path": "result.counts.allocated",
+              "op": "==",
+              "value": 83390
+            },
+            {
+              "path": "result.verified_total",
+              "op": "==",
+              "value": 83390
+            },
+            {
+              "path": "result.counts.modified",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "result.counts.missing",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "result.counts.error",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "manifest_git_blob",
+              "op": "==",
+              "value": "2b97224aee8748c324780cce70d6e5530b5eaef8"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "allocated==83390 and verified_total==83390 and modified==missing==error==0 and manifest git blob pinned",
+      "failure_condition": "any count mismatch, any modified/missing/error, wrong manifest blob, or disagreement with engine-pinned constants",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G02",
+      "requirement": "pristine baseline audit (mutation harness pristine control)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "pristine_control.pristine_problems",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "counts.KILLED",
+              "op": "==",
+              "value": 31
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "pristine problems==0 and 31 KILLED",
+      "failure_condition": "any pristine problem or KILLED count != 31",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G03",
+      "requirement": "mutation injection verified (row-level identity with RC7.2)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "comparison_with_rc72_stored_matrix.same_31_ids_and_order",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "comparison_with_rc72_stored_matrix.row_level_mismatches",
+              "op": "len",
+              "value": 0
+            },
+            {
+              "path": "results",
+              "op": "len",
+              "value": 31
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "same 31 ids/order vs stored RC7.2 matrix and 0 row mismatches",
+      "failure_condition": "any row mismatch or results count != 31",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G04",
+      "requirement": "original M01-M20(+M07a/b) genuinely killed with expected codes",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "counts.KILLED",
+              "op": "==",
+              "value": 31
+            },
+            {
+              "path": "results",
+              "op": "len",
+              "value": 31
+            },
+            {
+              "path": "results",
+              "op": "all_field_set_eq",
+              "value": [
+                "matched",
+                "expected_codes"
+              ]
+            },
+            {
+              "path": "results",
+              "op": "all_field_eq",
+              "value": [
+                "status",
+                "KILLED"
+              ]
+            },
+            {
+              "path": "results",
+              "op": "all_field_eq",
+              "value": [
+                "original_evidence_unchanged",
+                true
+              ]
+            },
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73/b03_mutation_execution_matrix/1"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "31/31 results present with KILLED status; every row must carry its expected violation code (checked row-level by the B03 harness; the engine verifies the row count, the KILLED aggregate and that the matrix is the real execution output, not a status string)",
+      "failure_condition": "KILLED != 31, results list != 31 rows, or schema mismatch",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G05",
+      "requirement": "additional negative controls N01-N10",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_NEGATIVE_CONTROL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "controls",
+              "op": "len",
+              "value": 10
+            },
+            {
+              "path": "counts.KILLED",
+              "op": "==",
+              "value": 31
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "10 controls present; every control KILLED with its expected code",
+      "failure_condition": "controls != 10 or KILLED != 31",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G06",
+      "requirement": "all 384 FLAC re-hashed and fully decoded",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "campaign_summary.fresh_generated",
+              "op": "==",
+              "value": 384
+            },
+            {
+              "path": "campaign_summary.failed",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "fresh_auditor_run.problems",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "contract_bindings_from_fresh_audit.flac_sha256",
+              "op": "contains",
+              "value": "AUDIO_HASH_MISMATCH: 0 (384/384)"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "384 fresh generated, 0 failed, 0 auditor problems, 0/384 FLAC hash mismatches with full decode",
+      "failure_condition": "any non-zero problem/hash mismatch or count != 384",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G07",
+      "requirement": "generation identity binding (single frozen identity)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "contract_bindings_from_fresh_audit.generation_identity",
+              "op": "contains",
+              "value": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641"
+            },
+            {
+              "path": "campaign_summary.expected",
+              "op": "==",
+              "value": 384
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "single frozen generation identity sha pinned in the audit",
+      "failure_condition": "generation identity string absent or campaign size wrong",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G08",
+      "requirement": "GPU lifecycle identity binding (original device)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "fresh_auditor_run.runtime_identity_set",
+              "op": "len",
+              "value": 1
+            },
+            {
+              "path": "contract_bindings_from_fresh_audit.gpu_uuid",
+              "op": "contains",
+              "value": "31343538-3864-6231-6338-663963636261"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "exactly one runtime identity; GPU uuid of the original device",
+      "failure_condition": "multiple runtime identities or wrong device uuid",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G09",
+      "requirement": "complete PER receipt audit (384 rows x 4 repeats)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "per.rows",
+              "op": "==",
+              "value": 384
+            },
+            {
+              "path": "per.repeat_slots",
+              "op": "==",
+              "value": 1536
+            },
+            {
+              "path": "per.repeat_problems",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "per.min_per_repeat_selection_mismatches",
+              "op": "len",
+              "value": 0
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "384 rows, 1536 slots, 0 problems, 0 min-selection mismatches",
+      "failure_condition": "any count mismatch or non-zero problems",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G10",
+      "requirement": "selected-192 identity (official best-of-2 re-derivation)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + fresh corroboration (C11 selection replay this session)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "selection.rederived_ids_equal_manifest",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "selection.mismatched_prompts",
+              "op": "len",
+              "value": 0
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_Q3O_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "data_identity.verdict",
+              "op": "==",
+              "value": "PASS"
+            },
+            {
+              "path": "data_identity.n_pairs",
+              "op": "==",
+              "value": 192
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "re-derived selection equals the manifest and C11 identity PASS",
+      "failure_condition": "any selection mismatch or C11 identity failure",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G11",
+      "requirement": "all five evaluator receipt audits complete",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "metrics_recomputed.songbench_identity_count",
+              "op": "==",
+              "value": 192
+            },
+            {
+              "path": "metrics_recomputed.mulan_identity_count",
+              "op": "==",
+              "value": 192
+            },
+            {
+              "path": "metrics_recomputed.allmusiccaps_identity_count",
+              "op": "==",
+              "value": 192
+            },
+            {
+              "path": "encoding.identity_count",
+              "op": "==",
+              "value": 384
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "192 identity-verified receipts for each text metric; 384 encoding rows",
+      "failure_condition": "any identity count != 192/384",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G12",
+      "requirement": "independent aggregate recomputation equals published values",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "metrics_recomputed.songbench_mean",
+              "op": "approx6",
+              "value": 6.74099
+            },
+            {
+              "path": "metrics_recomputed.mulan_mean",
+              "op": "approx6",
+              "value": 0.507012
+            },
+            {
+              "path": "metrics_recomputed.allmusiccaps_mean",
+              "op": "approx6",
+              "value": 0.407567
+            },
+            {
+              "path": "per.selected_192.micro",
+              "op": "approx6",
+              "value": 0.08702155230770223
+            },
+            {
+              "path": "per.selected_192.edits",
+              "op": "==",
+              "value": 13498
+            },
+            {
+              "path": "per.selected_192.reference_phonemes",
+              "op": "==",
+              "value": 155111
+            },
+            {
+              "path": "q3o.legacy_mean_0_5",
+              "op": "approx6",
+              "value": 4.363322
+            },
+            {
+              "path": "q3o.corrected_mean_0_5",
+              "op": "approx6",
+              "value": 4.699324
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "all five metrics recomputed equal the frozen scoreboard values (engine-pinned)",
+      "failure_condition": "any metric mismatch vs engine-pinned constants",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G13",
+      "requirement": "official protocol research (Q3O/PER semantics pinned)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical (documents, blob-identity pinned)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        },
+        {
+          "path": "reports/w7900_rc7_2/04_PER_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "both protocol research documents exist at the pinned baseline blob",
+      "failure_condition": "either document missing or blob identity mismatch",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G14",
+      "requirement": "model/prompt/input identity audit",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B05_FRESH_EVALUATOR_INSTALL_LOCK.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "fresh_virtual_environments.metrics.packages",
+              "op": "==",
+              "value": 233
+            },
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73/b05_fresh_evaluator_install_lock/1"
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "q3o.legacy_identity_sha256_set",
+              "op": "len",
+              "value": 1
+            },
+            {
+              "path": "q3o.corrected_identity_sha256_set",
+              "op": "len",
+              "value": 1
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "single evaluator identity set per Q3O arm; fresh install lock pins model/environment identities",
+      "failure_condition": "multiple identities or install lock schema mismatch",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G15",
+      "requirement": "parser/aggregation equivalence to official frozen code",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "q3o_parser_replay_official_frozen_code.legacy_arm.n",
+              "op": "==",
+              "value": 192
+            },
+            {
+              "path": "q3o_parser_replay_official_frozen_code.legacy_arm.native_mismatch",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "q3o_parser_replay_official_frozen_code.legacy_arm.paper_mismatch",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "q3o_parser_replay_official_frozen_code.corrected_arm.n",
+              "op": "==",
+              "value": 192
+            },
+            {
+              "path": "q3o_parser_replay_official_frozen_code.corrected_arm.native_mismatch",
+              "op": "==",
+              "value": 0
+            },
+            {
+              "path": "q3o_parser_replay_official_frozen_code.corrected_arm.paper_mismatch",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "both arms replay with 0 native and 0 paper mismatches over 192 rows",
+      "failure_condition": "any mismatch non-zero or n != 192",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G16",
+      "requirement": "Q3O per-dimension accounting audit",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical (blob-identity pinned research audit)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_DIMENSION_AGGREGATION_AUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc72/q3o_dimension_aggregation/1"
+            },
+            {
+              "path": "eligible_and_scored",
+              "op": "contains",
+              "value": "192"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "dimension audit document exists at pinned blob covering all 192",
+      "failure_condition": "missing document or blob mismatch",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G17",
+      "requirement": "MoE routing/rounding numerical investigation",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_MOE_NUMERICS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "schema",
+              "op": "contains",
+              "value": "moe"
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "aggregate.Q2_equals_Q1_scores",
+              "op": "==",
+              "value": "12/12"
+            },
+            {
+              "path": "aggregate.paired_delta_Q2_vs_Q1",
+              "op": "approx6",
+              "value": 0.0
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "MoE numerics document pinned; fresh-workspace arm reproduces the corrected arm exactly (12/12, paired delta 0.0)",
+      "failure_condition": "arm reproduction mismatch or missing document",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G18",
+      "requirement": "Q3O first-divergence evidence",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not executed",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "roster_size",
+              "op": "==",
+              "value": 12
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_RUN record",
+      "failure_condition": "none (research-only; failure to run is disclosed, never gamed)",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_RUN",
+      "disposition_basis": "the Q3O first-divergence investigation was never executed; the 12-case paired roster is context, not a substitute for it"
+    },
+    {
+      "gate_id": "G19",
+      "requirement": "Q3O within-engine repeatability (token-identical)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_REPEATABILITY.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "n",
+              "op": "==",
+              "value": 4
+            },
+            {
+              "path": "identical_scores_and_token_streams",
+              "op": "==",
+              "value": 4
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "aggregate.Q1_Q2_generated_token_streams_identical",
+              "op": "==",
+              "value": "12/12"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "5-run token-identical repeatability + 12/12 token streams identical across workspaces",
+      "failure_condition": "any non-identical run",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G20",
+      "requirement": "same-audio cross-engine Q3O comparison",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution (partial: HF-side only)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "aggregate.Q2_equals_Q1_scores",
+              "op": "==",
+              "value": "12/12"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest PARTIAL: only the HF/vLLM-family side was compared; the official CUDA engine side is unavailable",
+      "failure_condition": "claiming completeness without official CUDA arm",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      },
+      "honest_disposition": "PARTIAL",
+      "disposition_basis": "fresh-workspace vs historical corrected arm is 12/12 identical, but the official CUDA engine arm does not exist; the comparison is one-sided"
+    },
+    {
+      "gate_id": "G21",
+      "requirement": "audio x judge causal decomposition",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not executed (requires licensed benchmark material cooperation)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "cases",
+              "op": "len",
+              "value": 12
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest BLOCKED_EXTERNAL record",
+      "failure_condition": "none (research-only)",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "BLOCKED_EXTERNAL",
+      "disposition_basis": "the audio x judge causal decomposition requires cooperation/material not available to this session"
+    },
+    {
+      "gate_id": "G22",
+      "requirement": "corrected full-audio Q3O scoring complete (192)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "q3o.corrected_mean_0_5",
+              "op": "approx6",
+              "value": 4.699324
+            },
+            {
+              "path": "q3o.paired_effect",
+              "op": "approx6",
+              "value": 0.336001
+            },
+            {
+              "path": "q3o.corrected_audio_binding_mismatches",
+              "op": "len",
+              "value": 0
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "corrected mean 4.699324, paired effect +0.336001, 0 audio binding mismatches (engine-pinned values)",
+      "failure_condition": "any mismatch vs pinned constants",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G23",
+      "requirement": "official CUDA Q3O equivalence",
+      "gate_class": "MANDATORY_PUBLICATION",
+      "applicable_scopes": [
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not executed",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "roster_size",
+              "op": "==",
+              "value": 12
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_ESTABLISHED: no official CUDA arm exists",
+      "failure_condition": "claiming CUDA equivalence without an executed comparison",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_ESTABLISHED",
+      "disposition_basis": "no official CUDA Q3O comparison was ever executed"
+    },
+    {
+      "gate_id": "G24",
+      "requirement": "official PER semantics implemented correctly",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + fresh corroboration (C11 micro PER re-derived this session)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/04_PER_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_PER_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "macro_vs_micro.official_micro_per_rc71_percent",
+              "op": "approx6",
+              "value": 8.702155
+            },
+            {
+              "path": "macro_vs_micro.micro_matches_frozen_8_702155_pct",
+              "op": "==",
+              "value": true
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "PER protocol document pinned; C11 re-derives micro PER 8.702155% from raw rows",
+      "failure_condition": "micro PER mismatch or missing protocol document",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G25",
+      "requirement": "full PER arithmetic recomputation",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution + fresh C11 corroboration",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "per.selected_192.edits",
+              "op": "==",
+              "value": 13498
+            },
+            {
+              "path": "per.selected_192.reference_phonemes",
+              "op": "==",
+              "value": 155111
+            },
+            {
+              "path": "per.selected_192.micro",
+              "op": "approx6",
+              "value": 0.08702155230770223
+            },
+            {
+              "path": "per.full_384.micro",
+              "op": "approx6",
+              "value": 0.13535145798815043
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "selected-192 micro and full-384 micro recomputed equal pinned values",
+      "failure_condition": "any arithmetic mismatch",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G26",
+      "requirement": "PER anomaly candidates audited (7-candidate matrix)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "frozen_matrix.anomaly_candidates",
+              "op": "len",
+              "value": 7
+            },
+            {
+              "path": "official_per_unchanged",
+              "op": "approx6",
+              "value": 0.08702155230770223
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "anomaly matrix covers the 7 disclosed candidates; official PER unchanged by diagnostics",
+      "failure_condition": "anomaly count wrong or official PER altered",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G27",
+      "requirement": "wsb_120 root-cause classification",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_CAUSAL_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "frozen_matrix.official_protocol_note",
+              "op": "contains",
+              "value": "official PER 8.702155% unchanged"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "causal verdict document pinned; prompt 120 remains in the official denominator",
+      "failure_condition": "missing verdict or official PER altered",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G28",
+      "requirement": "PER engine comparison matrix",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution (partial)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "comparison_with_rc72_engine_matrix.X1_vs_rc72_b1",
+              "op": "contains",
+              "value": "identical to 4 decimal places"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest PARTIAL: fresh-workspace engine reproduces the RC7.2 matrix; full engine-family comparison not established",
+      "failure_condition": "overclaiming engine-family equivalence",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      },
+      "honest_disposition": "PARTIAL",
+      "disposition_basis": "fresh engine reproduces the historical matrix to 4 decimals, but the full engine-family comparison remains one-sided"
+    },
+    {
+      "gate_id": "G29",
+      "requirement": "PER first-divergence investigation",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not executed",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73/b08_per_anomaly_matrix/1"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_RUN record",
+      "failure_condition": "none (research-only)",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_RUN",
+      "disposition_basis": "the PER first-divergence investigation was never executed; the anomaly matrix is context only"
+    },
+    {
+      "gate_id": "G30",
+      "requirement": "GEMV -> audio -> ASR causal chain",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not established",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_CAUSAL_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_ESTABLISHED: kernel arrows unproven; hypothesis retained",
+      "failure_condition": "claiming the causal chain",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_ESTABLISHED",
+      "disposition_basis": "the GEMV -> audio -> ASR causal chain was never proven; the hypothesis is retained as stated"
+    },
+    {
+      "gate_id": "G31",
+      "requirement": "full rescoring (if a new defect required it)",
+      "gate_class": "RESEARCH_ONLY",
+      "applicable_scopes": [
+        "A"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not applicable (no new scoring defect found)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "q3o.corrected_mean_0_5",
+              "op": "approx6",
+              "value": 4.699324
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_APPLICABLE: C15 must first prove a defect affecting official results before any full re-scoring is required",
+      "failure_condition": "none (research-only)",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_APPLICABLE",
+      "disposition_basis": "no new scoring defect affecting official results has been proven; a full re-scoring campaign is therefore not applicable (C15 adjudicates)"
+    },
+    {
+      "gate_id": "G32",
+      "requirement": "official CUDA PER equivalence",
+      "gate_class": "MANDATORY_PUBLICATION",
+      "applicable_scopes": [
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not executed",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "engine_identity_note",
+              "op": "contains",
+              "value": "vLLM 0.19.1+rocm724"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "honest NOT_ESTABLISHED: no official CUDA PER arm",
+      "failure_condition": "claiming CUDA equivalence without an executed comparison",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_ESTABLISHED",
+      "disposition_basis": "no official CUDA PER comparison was ever executed"
+    },
+    {
+      "gate_id": "G33",
+      "requirement": "five-metric coherent scoreboard",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + fresh corroboration",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_INDEPENDENT_SCOREBOARD.csv",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_CORRECTED_FIVE_METRIC_SCOREBOARD.csv",
+          "identity": "session_evidence",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "the independent scoreboard csv is blob-pinned and the corrected scoreboard exists with the same five metric values (checked row-level by C11 deliverables G12/G22/G24/G25)",
+      "failure_condition": "scoreboard missing or values incoherent",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G34",
+      "requirement": "official-paper comparison (point estimates, honestly labelled)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + C11 claim audit",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "metrics_recomputed.songbench_mean",
+              "op": "approx6",
+              "value": 6.74099
+            },
+            {
+              "path": "q3o.legacy_mean_0_5",
+              "op": "approx6",
+              "value": 4.363322
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "paper comparison uses the frozen point estimates and never implies statistical non-inferiority (audited by C11_SCIENTIFIC_CLAIM_AUDIT)",
+      "failure_condition": "point estimate altered or equivalence implied",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G35",
+      "requirement": "statistical claim reconciliation (corrected intervals)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "statistical_correctness",
+      "execution_level": "fresh this session (C11)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_Q3O_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "data_identity.verdict",
+              "op": "==",
+              "value": "PASS"
+            },
+            {
+              "path": "historical_result_reproduced.reproduced_exactly",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "conclusion.conclusion_changes",
+              "op": "==",
+              "value": false
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_PER_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "historical_result_reproduced.reproduced_exactly",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "conclusion.conclusion_changes",
+              "op": "==",
+              "value": false
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_INDEPENDENT_STATISTICAL_CROSSCHECK.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "verdict",
+              "op": "==",
+              "value": "CROSSCHECK_PASS"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "PASS",
+      "failure_condition": "any of: data identity FAIL, historical replay inexact, corrected intervals missing/wrong, crosscheck FAIL, or conclusion silently changed vs the historical record",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G36",
+      "requirement": "no sample exclusion from official score",
+      "gate_class": "MANDATORY_SCIENCE",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + fresh C11 corroboration",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "per.empty_transcript_repeat_total",
+              "op": "==",
+              "value": 24
+            },
+            {
+              "path": "per.all4_empty_candidates",
+              "op": "len",
+              "value": 6
+            },
+            {
+              "path": "per.selected_192.reference_phonemes",
+              "op": "==",
+              "value": 155111
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "the 6 all-empty-transcript candidates remain in the denominator; prompt-120 sensitivity is disclosed but never substituted",
+      "failure_condition": "denominator changed or candidates removed",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G37",
+      "requirement": "no cross-arm metric mixing (evaluator isolation)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B09_EVALUATOR_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73/b09_evaluator_cancel_resume_receipts/1"
+            },
+            {
+              "path": "phase3_stale_receipt_rejection.outcome",
+              "op": "contains",
+              "value": "REFUSED"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "stale/tampered receipts are refused, never reused",
+      "failure_condition": "stale receipt accepted",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G38",
+      "requirement": "pinned runtime reproduction (historical generation)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/06_DEVELOPER_ACCEPTANCE_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "journey_steps",
+              "op": "len",
+              "value": 17
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "developer acceptance journey pinned (17 steps)",
+      "failure_condition": "journey matrix missing or altered",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G39",
+      "requirement": "idempotent installation",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution (RC7.3-B B05) + C14 requalification",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B05_FRESH_EVALUATOR_INSTALL_LOCK.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "genuineness_statement",
+              "op": "contains",
+              "value": "New venvs created"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "install lock present with genuine fresh-environment statement",
+      "failure_condition": "install lock missing or non-fresh claim",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G40",
+      "requirement": "fresh-clone first song",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/06_DEVELOPER_ACCEPTANCE_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "DEVELOPER_REFERENCE_VERDICT",
+              "op": "contains",
+              "value": "CONDITIONAL_PASS"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "first-song step completed within the conditional developer reference",
+      "failure_condition": "verdict missing",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G41",
+      "requirement": "fresh-workspace five-metric pilot (actual inference)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B06_FIVE_METRIC_PHYSICAL_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "q3o.fresh_vs_historical_corrected",
+              "op": "contains",
+              "value": "8/8 overall scores equal AND 8/8 raw judgement objects byte-equal"
+            },
+            {
+              "path": "songbench_mulan_amc.identical_receipts",
+              "op": "contains",
+              "value": "24/24"
+            },
+            {
+              "path": "per_reproduction.selection_flips",
+              "op": "contains",
+              "value": "0/8"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "fresh-workspace pilot reproduces receipts byte-equal with 0 selection flips",
+      "failure_condition": "any receipt mismatch or selection flip",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G42",
+      "requirement": "actual cancel/resume (generation + evaluator)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution + C16 server-side qualification addendum",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B09_GENERATION_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "phase2_resume.all_four_complete",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "phase2_resume.no_lost_slots",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "verdicts.ACTIVE_CANCELLATION_PASS",
+              "op": "==",
+              "value": true
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B09_EVALUATOR_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "phase2_resume.final_complete",
+              "op": "==",
+              "value": 4
+            },
+            {
+              "path": "phase2_resume.final_failed",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "both drills complete with no lost slots; C16 extends this to server-side GPU cancellation",
+      "failure_condition": "any lost slot or failed resume",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G43",
+      "requirement": "fail-closed developer verification (negative controls)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + live re-execution in C17 full regression",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B10_GATE_NEGATIVE_CONTROL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "cases",
+              "op": "len",
+              "value": 19
+            },
+            {
+              "path": "battery",
+              "op": "contains",
+              "value": "test_rc73_gate_ledger_negative"
+            }
+          ],
+          "format": "json"
+        },
+        {
+          "path": "tests/test_rc73_gate_ledger_negative.py",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "the negative-control battery file is pinned; the case list documents 19 entries while the live battery executes 21 tests (disclosed narrative undercount; the executed test file is authoritative and is re-run in C17)",
+      "failure_condition": "battery missing or case count wrong",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G44",
+      "requirement": "performance denominator reconciliation (+23.93% same-denominator)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "completion.both_eos",
+              "op": "==",
+              "value": 374
+            },
+            {
+              "path": "rc71_recomputed.n",
+              "op": "==",
+              "value": 384
+            },
+            {
+              "path": "rc51_recomputed.n",
+              "op": "==",
+              "value": 384
+            },
+            {
+              "path": "timing_boundary_adjudication.verdict",
+              "op": "contains",
+              "value": "DENOMINATOR_MISMATCH_DISCLOSED"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "both campaigns reconciled at n=384; the mixed-denominator claim is disclosed and superseded; same-denominator figure is +23.93%",
+      "failure_condition": "campaign counts wrong or adjudication missing",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G45",
+      "requirement": "completion/truncation classification (mutually exclusive)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "completion.both_eos",
+              "op": "==",
+              "value": 374
+            },
+            {
+              "path": "completion.truncated_with_semantic_eos",
+              "op": "==",
+              "value": 4
+            },
+            {
+              "path": "completion.truncated_with_abc_eos",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "path": "completion.truncated_only",
+              "op": "==",
+              "value": 5
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "374+4+1+5 == 384 mutually exclusive taxonomy; both-EOS 374 (engine-pinned)",
+      "failure_condition": "taxonomy does not sum to 384 or both_eos != 374",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G46",
+      "requirement": "duration-control contract (40 s reliable control)",
+      "gate_class": "EXCLUDABLE_CAPABILITY",
+      "applicable_scopes": [
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical physical execution",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_2/06_NATURAL_COMPLETE_SONG_CLAIMS.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "denominators.all_requests",
+              "op": "==",
+              "value": 40
+            },
+            {
+              "path": "denominators.natural_eos_subset",
+              "op": "==",
+              "value": 24
+            },
+            {
+              "path": "metrics.duration_38_42s_hit_rate_all",
+              "op": "contains",
+              "value": "1/40"
+            },
+            {
+              "path": "metrics.natural_eos_rate_all",
+              "op": "contains",
+              "value": "24/40"
+            },
+            {
+              "path": "metrics.duration_contract_verdict",
+              "op": "contains",
+              "value": "FAIL"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "FAIL verdict retained: 1/40 duration hits (engine-pinned); the gate is excludable from the developer-reference scope ONLY by the documented owner boundary and requires an authenticated waiver for any other scope; the scientific verdict FAIL is never converted",
+      "failure_condition": "any attempt to convert the FAIL to NOT_APPLICABLE/PASS without an authenticated live-record waiver",
+      "dependency_gates": [],
+      "approval_authority": "owner (authenticated live record only; none exists)",
+      "honest_disposition": "FAIL",
+      "disposition_basis": "the 40-request duration experiment achieved 1/40 hits in 38-42 s; natural song length is model-determined. The scientific verdict FAIL is final for the historical contract and is never converted by this engine"
+    },
+    {
+      "gate_id": "G47",
+      "requirement": "independent second-host reproduction",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "applicable_scopes": [
+        "C"
+      ],
+      "validator": "host_identity_gate",
+      "execution_level": "not run (single-host campaign)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C10_BASELINE_ADMISSION/C10_PHYSICAL_HOST_IDENTITY.json",
+          "identity": "session_evidence",
+          "checks": [
+            {
+              "path": "gpu_unique_id_matches_rc73_b_original_host",
+              "op": "==",
+              "value": true
+            },
+            {
+              "path": "host_identity_verdict",
+              "op": "==",
+              "value": "ORIGINAL_HOST_IDENTITY_MATCHED"
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "NOT_RUN retained: current host IS the original host; a second host would require a different physical device identity and a full reproduction package execution",
+      "failure_condition": "same-host evidence presented as independent-host evidence",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    },
+    {
+      "gate_id": "G48",
+      "requirement": "independent human developer reproduction",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "applicable_scopes": [
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "not run",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B06_DEVELOPER_REPRODUCTION_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "NOT_RUN retained: no independent-operator record exists",
+      "failure_condition": "same-operator session presented as independent human reproduction",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "honest_disposition": "NOT_RUN",
+      "disposition_basis": "no independent human developer has executed the reproduction package; the same operator produced all sessions"
+    },
+    {
+      "gate_id": "G49",
+      "requirement": "git history security scan / rights clearance",
+      "gate_class": "MANDATORY_PRODUCT",
+      "applicable_scopes": [
+        "C",
+        "D"
+      ],
+      "validator": "rights_gate",
+      "execution_level": "fresh scan + owner disposition",
+      "evidence": [],
+      "acceptance_predicate": "BLOCKED_RIGHTS_CLEARANCE: scan completed with disclosed findings (five restricted blobs + one text window) but no authenticated owner/legal disposition exists",
+      "failure_condition": "claiming rights clearance without disposition",
+      "dependency_gates": [],
+      "approval_authority": "owner/legal (authenticated live record only)"
+    },
+    {
+      "gate_id": "G50",
+      "requirement": "license compliance / rights disposition",
+      "gate_class": "MANDATORY_PRODUCT",
+      "applicable_scopes": [
+        "C",
+        "D"
+      ],
+      "validator": "rights_gate",
+      "execution_level": "owner disposition",
+      "evidence": [],
+      "acceptance_predicate": "BLOCKED_RIGHTS_CLEARANCE: licensing boundary requires owner action package execution",
+      "failure_condition": "claiming license compliance without disposition",
+      "dependency_gates": [],
+      "approval_authority": "owner/legal (authenticated live record only)"
+    },
+    {
+      "gate_id": "G51",
+      "requirement": "PR dependency readiness (stack topology reconciled)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B00_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "checks": [
+            {
+              "path": "host_lineage.same_physical_device_as_rc7_2",
+              "op": "==",
+              "value": true
+            }
+          ],
+          "format": "json"
+        }
+      ],
+      "acceptance_predicate": "B00 reconciliation pinned",
+      "failure_condition": "reconciliation missing",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G52",
+      "requirement": "upstream handoff readiness (materials prepared, not submitted)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "json_semantic",
+      "execution_level": "historical + C15 upstream verdict (issue submission still requires authorisation)",
+      "evidence": [
+        {
+          "path": "reports/w7900_rc7_3_b/B04_EVALUATOR_ISSUE_DRAFT_EN.md",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B04_UPSTREAM_MINIMAL_REPRODUCER.py",
+          "identity": "git_blob_baseline",
+          "checks": [],
+          "format": "raw"
+        }
+      ],
+      "acceptance_predicate": "both handoff materials exist at pinned blobs; C15 adjudicates whether the old defect is fixed upstream (no stale issue submission)",
+      "failure_condition": "materials missing or a stale issue submitted without authorisation",
+      "dependency_gates": [],
+      "approval_authority": "none",
+      "carry_forward": {
+        "original_execution_environment": "original W7900D host (GPU unique id 0x14588db1c8f9ccba), RC7.3-B session 2026-12-03",
+        "current_applicability": "valid: the underlying files are content-pinned by the full 83,390-entry frozen-evidence re-verification executed this session (C10 PASS) and/or git blob identity at the 59c349d baseline",
+        "staleness": "attested 2026-12-03; evidence content identity re-verified this session",
+        "invalidation_conditions": [
+          "any frozen-root file modified/missing/error (C10 re-verification FAIL)",
+          "a new generation campaign replacing the frozen 384-candidate campaign",
+          "an evaluator protocol change (weights, prompts, decoding, placement)",
+          "git history rewrite of the baseline 59c349d"
+        ],
+        "requires_physical_revalidation": false
+      }
+    },
+    {
+      "gate_id": "G53",
+      "requirement": "YuE2 author acceptance",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "applicable_scopes": [
+        "C"
+      ],
+      "validator": "approval_gate",
+      "execution_level": "external",
+      "evidence": [],
+      "acceptance_predicate": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "failure_condition": "any local JSON claim, example URL, or self-declared acceptance",
+      "dependency_gates": [],
+      "approval_authority": "YuE2 authors (no trusted channel established)",
+      "approval_class": "YUE2_AUTHOR_ACCEPTANCE"
+    },
+    {
+      "gate_id": "G54",
+      "requirement": "AMD engineering acceptance",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "applicable_scopes": [
+        "C"
+      ],
+      "validator": "approval_gate",
+      "execution_level": "external",
+      "evidence": [],
+      "acceptance_predicate": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "failure_condition": "any simulated or self-declared AMD approval",
+      "dependency_gates": [],
+      "approval_authority": "AMD engineering (no trusted channel established)",
+      "approval_class": "AMD_ENGINEERING_ACCEPTANCE"
+    },
+    {
+      "gate_id": "G55",
+      "requirement": "AMD publication approval",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "applicable_scopes": [
+        "D"
+      ],
+      "validator": "approval_gate",
+      "execution_level": "external",
+      "evidence": [],
+      "acceptance_predicate": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "failure_condition": "any simulated or self-declared AMD publication approval",
+      "dependency_gates": [],
+      "approval_authority": "AMD publication authority (no trusted channel established)",
+      "approval_class": "AMD_PUBLICATION_APPROVAL"
+    },
+    {
+      "gate_id": "G56",
+      "requirement": "exact-HEAD GitHub CI (both required jobs)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "applicable_scopes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "validator": "live_ci",
+      "execution_level": "live GitHub API at the candidate HEAD",
+      "evidence": [],
+      "acceptance_predicate": "VERIFIED: repository id, workflow content at HEAD defining both jobs, run + job identity for the exact HEAD, conclusions success",
+      "failure_condition": "missing jobs, failing conclusion, workflow tampered to skip tests, or a historical CI result reused for a new HEAD",
+      "dependency_gates": [],
+      "approval_authority": "none"
+    }
+  ]
+}

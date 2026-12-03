@@ -1,0 +1,60 @@
+{
+  "schema": "rc73c1/evidence_trust_policy/1",
+  "generated_at_utc": "2026-12-03T13:00:00Z",
+  "trust_chain": "Input Identity -> Execution Identity -> Artifact Identity -> Semantic Validation -> Gate Decision",
+  "layers": {
+    "input_identity": "what the evidence is bound to: git blob at the 59c349d baseline, git blob at the candidate HEAD, sha256 of on-host frozen files (83,390-entry manifest verification), or session content validation",
+    "execution_identity": "who produced it and where: original-host GPU unique id 0x14588db1c8f9ccba, RC7.2/RC7.3-B physical sessions, this RC7.3-C.1 session, or GitHub live records",
+    "artifact_identity": "the file/blob the decision reads: engine verifies blob equality or re-reads numeric content",
+    "semantic_validation": "numeric/structural checks defined per contract; status strings are secondary at most and never sufficient",
+    "gate_decision": "PASS / HISTORICAL_ATTESTED (scoped carry-forward) / FAIL / honest open states (NOT_RUN, PARTIAL, NOT_ESTABLISHED, NOT_APPLICABLE, BLOCKED_EXTERNAL, BLOCKED_RIGHTS_CLEARANCE, PENDING_AUTHENTICATED_EXTERNAL_APPROVAL)"
+  },
+  "evidence_type_methods": {
+    "git_artifact": {
+      "validation": "git tree blob identity at the pinned baseline (59c349d) or candidate HEAD; content must be byte-identical",
+      "tamper_class": "any content change breaks the blob comparison (IDENTITY_MISMATCH)"
+    },
+    "scientific_data": {
+      "validation": "sha256 of raw files (frozen manifest), coverage counts (384/192/1536), numeric semantics against engine code-pinned constants, pairing identity (same audio bytes, same judge, official selection replay)",
+      "tamper_class": "wrong values, partial coverage, duplicate or extra rows are all detected by numeric checks independent of any status string"
+    },
+    "model_artifact": {
+      "validation": "install lock (B05) with environment/package identities; evaluator identity sets (single sha256 set per arm)",
+      "tamper_class": "multiple identity sets or schema changes fail"
+    },
+    "runtime_evidence": {
+      "validation": "GPU unique id binding (original device), single runtime identity set, generation identity sha",
+      "tamper_class": "receipts from another device fail the uuid binding"
+    },
+    "ci_evidence": {
+      "validation": "live GitHub API: repository numeric id, workflow content at the candidate HEAD defining both required jobs, run and job head_sha/run_id/conclusion for the EXACT candidate HEAD",
+      "tamper_class": "historical CI reuse for a new HEAD is impossible (head_sha filter); workflow tampering to skip tests is caught by the workflow-content check"
+    },
+    "external_approval": {
+      "validation": "live external record by an allowlisted stable identity (login + numeric user id) bound to the candidate SHA; revocation and expiration honoured",
+      "tamper_class": "local signed_by/accepted=true JSON, example URLs, forged approvers, wrong SHA, revoked or expired records are all REJECTED"
+    },
+    "rights_clearance": {
+      "validation": "authenticated owner/legal disposition bound to the candidate; none exists",
+      "tamper_class": "self-declared clearance is impossible: the gates stay BLOCKED_RIGHTS_CLEARANCE"
+    }
+  },
+  "historical_carry_forward": {
+    "conversion": "HISTORICAL_ATTESTED is granted only when: (1) the evidence file is content-pinned by the 83,390-entry frozen manifest re-verification executed THIS session (C10 PASS) and/or git blob identity at the baseline; (2) the contract records original time, original environment, current applicability, staleness, invalidation conditions and whether physical revalidation is required",
+    "invalidation_conditions": [
+      "any frozen-root file modified/missing/error in the C10/C17 re-verification",
+      "a new generation campaign replacing the frozen 384-candidate campaign",
+      "an evaluator protocol change (weights, prompts, decoding, placement)",
+      "git history rewrite of the baseline 59c349d"
+    ],
+    "not_convertible": "fresh physical execution requirements (G47 second host, G48 independent operator, G53-G55 external approvals, G56 exact-HEAD CI, G49/G50 rights disposition) can never be satisfied by carry-forward"
+  },
+  "forbidden_patterns_enforced": {
+    "file_existence_pass": "impossible: missing file -> NOT_RUN_MISSING_EVIDENCE/FAIL",
+    "parseability_pass": "impossible: corrupt JSON -> CORRUPTED -> FAIL",
+    "verdict_string_pass": "impossible: FAKE_PASS mutation (verdict forced to PASS with wrong numbers) is killed by numeric checks",
+    "historical_report_inheritance": "impossible: carry-forward is explicit, scoped and validity-bound; fresh-execution gates cannot inherit",
+    "fixed_return_pass": "impossible: every decision is computed from evidence content; validators raising exceptions produce FAIL, never PASS"
+  },
+  "independent_trusted_baseline": "the engine pins the frozen scientific constants in CODE (83,390 entries, 384/192/1536, five metric values, 13,498/155,111, 374/384, 1/40, GPU unique id): a candidate commit that tampers BOTH contracts and evidence still fails"
+}
