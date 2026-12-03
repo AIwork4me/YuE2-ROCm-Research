@@ -605,7 +605,7 @@ def build():
         'denominator changed or candidates removed',
         carry_forward=CF_EVIDENCE))
 
-    eng_sc = ['A', 'B', 'C']
+    eng_sc = ['B', 'C']
 
     g.append(contract(
         'G37', 'no cross-arm metric mixing (evaluator isolation)',

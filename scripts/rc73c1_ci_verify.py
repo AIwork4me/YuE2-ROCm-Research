@@ -63,7 +63,10 @@ def gh_api(path):
         path = 'repos/AIwork4me/YuE2-ROCm-Research/' + path.lstrip('/')
     r = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
     if r.returncode != 0:
-        raise OSError('gh api failed: ' + r.stderr.strip()[:200])
+        detail = r.stderr.strip()[:200]
+        if 'HTTP 404' in detail:
+            raise urllib.error.HTTPError('gh:' + path, 404, 'not found', None, None)
+        raise OSError('gh api failed: ' + detail)
     return json.loads(r.stdout)
 
 
@@ -96,7 +99,16 @@ def verify(head, transport=None):
     try:
         wf = get_json('contents/' + WORKFLOW_PATH.replace('/', '%2F')
                       + '?ref=' + head, transport)
-    except (OSError, urllib.error.HTTPError, ValueError) as exc:
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return {**out, 'status': 'PENDING',
+                    'reason': 'candidate HEAD not visible on the remote (not '
+                              'pushed); CI can only execute post-push — this '
+                              'is the receipt-pattern pending state, never a '
+                              'failure'}
+        return {**out, 'status': 'BLOCKED_EXTERNAL',
+                'reason': 'workflow content unavailable: %s' % exc}
+    except (OSError, ValueError) as exc:
         return {**out, 'status': 'BLOCKED_EXTERNAL',
                 'reason': 'workflow content unavailable: %s' % exc}
     import base64
