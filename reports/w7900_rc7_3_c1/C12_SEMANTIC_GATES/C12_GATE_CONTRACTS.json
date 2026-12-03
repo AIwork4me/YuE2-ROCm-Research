@@ -53,6 +53,31 @@
               "value": 0
             },
             {
+              "path": "result.expected_entries",
+              "op": "==",
+              "value": 83390
+            },
+            {
+              "path": "result.counts.verified_symlink",
+              "op": "==",
+              "value": 9
+            },
+            {
+              "path": "result.symlink_entries",
+              "op": "len",
+              "value": 9
+            },
+            {
+              "path": "result.unique_physical_files",
+              "op": "==",
+              "value": 83382
+            },
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73c1/c10_frozen_evidence/1"
+            },
+            {
               "path": "manifest_git_blob",
               "op": "==",
               "value": "2b97224aee8748c324780cce70d6e5530b5eaef8"
@@ -1672,9 +1697,19 @@
           "identity": "session_evidence",
           "checks": [
             {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73c1/q3o_paired_statistics_corrected/1"
+            },
+            {
               "path": "data_identity.verdict",
               "op": "==",
               "value": "PASS"
+            },
+            {
+              "path": "data_identity.n_pairs",
+              "op": "==",
+              "value": 192
             },
             {
               "path": "historical_result_reproduced.reproduced_exactly",
@@ -1694,6 +1729,16 @@
           "identity": "session_evidence",
           "checks": [
             {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73c1/per_paired_statistics_corrected/1"
+            },
+            {
+              "path": "protocol.n_boot",
+              "op": "==",
+              "value": 10000
+            },
+            {
               "path": "historical_result_reproduced.reproduced_exactly",
               "op": "==",
               "value": true
@@ -1710,6 +1755,11 @@
           "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_INDEPENDENT_STATISTICAL_CROSSCHECK.json",
           "identity": "session_evidence",
           "checks": [
+            {
+              "path": "schema",
+              "op": "==",
+              "value": "rc73c1/independent_statistical_crosscheck/1"
+            },
             {
               "path": "verdict",
               "op": "==",

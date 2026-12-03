@@ -1,6 +1,6 @@
 {
   "schema": "rc73c1/gate_mutation_matrix/1",
-  "generated_at_utc": "2026-12-03T12:22:55Z",
+  "generated_at_utc": "2026-12-03T12:27:36Z",
   "engine": "scripts/rc73c1_semantic_gates.py",
   "attack_classes": [
     "per-gate: MISSING_EVIDENCE, CORRUPTED_EVIDENCE, SCHEMA_MISMATCH, WRONG_VALUE, FAKE_PASS, PARTIAL_COVERAGE, DUPLICATE_ROWS, EXTRA_ROWS",
@@ -8,92 +8,10 @@
   ],
   "totals": {
     "applicable": 334,
-    "killed": 325,
-    "survivors": 9
+    "killed": 334,
+    "survivors": 0
   },
-  "survivor_rows": [
-    {
-      "gate": "G01",
-      "mutation": "SCHEMA_MISMATCH",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "schema replaced",
-      "killed": false
-    },
-    {
-      "gate": "G01",
-      "mutation": "WRONG_VALUE",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "numeric leaf result.expected_entries shifted",
-      "killed": false
-    },
-    {
-      "gate": "G01",
-      "mutation": "DUPLICATE_ROWS",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "duplicated first entry of result.symlink_entries",
-      "killed": false
-    },
-    {
-      "gate": "G01",
-      "mutation": "EXTRA_ROWS",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "appended unexpected extra row to result.symlink_entries",
-      "killed": false
-    },
-    {
-      "gate": "G35",
-      "mutation": "SCHEMA_MISMATCH",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "schema replaced",
-      "killed": false
-    },
-    {
-      "gate": "G35",
-      "mutation": "WRONG_VALUE",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "numeric leaf data_identity.n_pairs shifted",
-      "killed": false
-    },
-    {
-      "gate": "G35",
-      "mutation": "FAKE_PASS",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "numbers tampered + verdict/status strings forced to PASS",
-      "killed": false
-    },
-    {
-      "gate": "G35",
-      "mutation": "PARTIAL_COVERAGE",
-      "applicable": true,
-      "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
-      "detail": "coverage count data_identity.n_pairs reduced",
-      "killed": false
-    },
-    {
-      "gate": "CONTRACTS",
-      "mutation": "TAMPER_CONTRACTS",
-      "applicable": true,
-      "killed": false,
-      "detail": "contracts file modified; strict git-blob integrity layer must refuse",
-      "ledger_status": "LEDGER_EMITTED",
-      "problems": []
-    }
-  ],
+  "survivor_rows": [],
   "results": [
     {
       "gate": "G01",
@@ -118,18 +36,18 @@
       "mutation": "SCHEMA_MISMATCH",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "schema replaced",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G01",
       "mutation": "WRONG_VALUE",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "numeric leaf result.expected_entries shifted",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G01",
@@ -154,18 +72,18 @@
       "mutation": "DUPLICATE_ROWS",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "duplicated first entry of result.symlink_entries",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G01",
       "mutation": "EXTRA_ROWS",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "appended unexpected extra row to result.symlink_entries",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G02",
@@ -2494,36 +2412,36 @@
       "mutation": "SCHEMA_MISMATCH",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "schema replaced",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G35",
       "mutation": "WRONG_VALUE",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "numeric leaf data_identity.n_pairs shifted",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G35",
       "mutation": "FAKE_PASS",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "numbers tampered + verdict/status strings forced to PASS",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G35",
       "mutation": "PARTIAL_COVERAGE",
       "applicable": true,
       "baseline_decision": "PASS",
-      "mutated_decision": "PASS",
+      "mutated_decision": "FAIL",
       "detail": "coverage count data_identity.n_pairs reduced",
-      "killed": false
+      "killed": true
     },
     {
       "gate": "G35",
@@ -3557,10 +3475,12 @@
       "gate": "CONTRACTS",
       "mutation": "TAMPER_CONTRACTS",
       "applicable": true,
-      "killed": false,
+      "killed": true,
       "detail": "contracts file modified; strict git-blob integrity layer must refuse",
-      "ledger_status": "LEDGER_EMITTED",
-      "problems": []
+      "ledger_status": "ERROR",
+      "problems": [
+        "contracts file blob dfadd197c0dc82ec8b4348344af5430b7d0dfc34 != HEAD blob 15184623066d704947f7795c20320d954b2bf6bc (tampered)"
+      ]
     },
     {
       "gate": "CONTRACTS",
@@ -3650,5 +3570,5 @@
       "verdict_status": "BLOCKED_EXTERNAL"
     }
   ],
-  "verdict": "MUTATIONS_SURVIVED"
+  "verdict": "ALL_MUTATIONS_KILLED"
 }
