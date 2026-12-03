@@ -1,0 +1,105 @@
+{
+  "scope": "CPU receipt and raw evidence mutations",
+  "cases": [
+    {
+      "case": "test_recomputes_duration_rtf_and_workload",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[audio_seconds-1.1]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[audio_frames-3775]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[audio_sha256-historical-wav]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[rtf-0.3]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[source_commit-other-commit]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[binary_hash-other-arm]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[roster_slot_id-C-Q8-en]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[thermals-warm_process]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[experiment_id-WP05-graph-off]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[client_generation_seconds-nan]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_changed_receipt_fields[velocity_evaluations_observed-64]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[[NAR] Step 16/32, 20 ms\\n-]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[64 evaluations-63 evaluations]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[Step 16/32, 20 ms-Step 16/32, 99999 ms]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[gfx1151-gfx1100]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[gfx1151-gfx1100\\ngfx1151]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[[Load] VAE backend: ROCm0-[Load] VAE backend: ROCm0-fallback]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[[Load] VAE backend: ROCm0-[Load] VAE backend: CPU]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[[AR] Semantic song 0: 2 tokens-[AR] Semantic song 0: 1 tokens]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[[AR] Score song 0: end token at step 3\\n-]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_mutated_raw_log[T_audio=3776-T_audio=3775]",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_shortened_wav_payload",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_impossible_process_time_even_when_rtf_agrees",
+      "result": "PASS"
+    },
+    {
+      "case": "test_rejects_explicit_cpu_backend_claim",
+      "result": "PASS"
+    }
+  ]
+}
