@@ -1,0 +1,590 @@
+{
+  "schema": "rc73/b10_reconciled_gate_ledger/1",
+  "generated_at_utc": "2026-12-03T10:55:57Z",
+  "generator": "scripts/rc73_gate_ledger.py (versioned successor of rc72_gate_ledger.py)",
+  "source_head": "e008d1dad759ce4e1e13e087658e0d695ad34fb6",
+  "derivation": "every status derived from evidence artifacts; no hardcoded PASS",
+  "gates": {
+    "G01": {
+      "gate": "G01",
+      "requirement": "frozen evidence integrity",
+      "expected": "83,390/83,390 verified, 0 modified/missing/error",
+      "actual": "allocated 83390, verified 83390, modified 0, missing 0, error 0; manifest blob bound; 83381 regular + 9 symlink-resolved, 83382 unique physical files",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B01_FULL_FROZEN_VERIFICATION.json",
+      "scope": "all 14 protected roots on the original host",
+      "remaining_limitations": "link-identity of 9 frozen symlink entries is not recorded by the historical manifest (disclosed); content verified at resolved target"
+    },
+    "G02": {
+      "gate": "G02",
+      "requirement": "pristine baseline audit",
+      "expected": "pristine copy PASS 0 problems",
+      "actual": "re-executed this session: PASS, 0 problems",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G03": {
+      "gate": "G03",
+      "requirement": "mutation injection verified",
+      "expected": "every injection proven by changed fingerprints",
+      "actual": "31/31 injections fingerprint-verified; original-preservation violations: []",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G04": {
+      "gate": "G04",
+      "requirement": "original M01-M20 (+M07a/b) genuinely killed",
+      "expected": "21 M-rows KILLED with expected violation codes (never exceptions)",
+      "actual": "21/21 KILLED with matched expected codes; HARNESS_ERROR rows: []",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G05": {
+      "gate": "G05",
+      "requirement": "additional negative controls N01-N10",
+      "expected": "10/10 killed with expected codes",
+      "actual": "10/10 KILLED",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B03_NEGATIVE_CONTROL_RESULTS.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G06": {
+      "gate": "G06",
+      "requirement": "all 384 FLAC re-hashed (+ full decode)",
+      "expected": "384/384 AUDIO_HASH_MISMATCH: 0",
+      "actual": "fresh hardened auditor --decode-audio: 0 problems, verdict PASS",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G07": {
+      "gate": "G07",
+      "requirement": "generation identity binding",
+      "expected": "== frozen 7b931087",
+      "actual": "single frozen 7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66 (trusted-root bound)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G08": {
+      "gate": "G08",
+      "requirement": "GPU lifecycle identity binding",
+      "expected": "== live GPU UUID (this host)",
+      "actual": "31343538-3864-6231-6338-663963636261 = UUID of physical device 0x14588db1c8f9ccba (this host, GPU_IDENTITY_MISMATCH: 0)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G09": {
+      "gate": "G09",
+      "requirement": "complete PER receipt audit",
+      "expected": "384x4 repeats verified, selection re-derived",
+      "actual": "rows 384, repeat slots 1536, min-selection mismatches 0",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G10": {
+      "gate": "G10",
+      "requirement": "selected-192 identity",
+      "expected": "192 re-derived == official manifest",
+      "actual": "rederived equal manifest: True, mismatched prompts []",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G11": {
+      "gate": "G11",
+      "requirement": "all five evaluator receipt audits",
+      "expected": "receipts verified incl. MP3/encoding bindings",
+      "actual": "encoding bindings: 384/384 (byte-hash bindings re-verified by the fresh auditor cross_join)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G12": {
+      "gate": "G12",
+      "requirement": "independent aggregate recomputation",
+      "expected": "all five metrics recomputed == published",
+      "actual": "sb 6.74099 mu 0.507012 amc 0.407567 per 0.08702155230770223 q3o legacy/corr 4.363322/4.699324",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G13": {
+      "gate": "G13",
+      "requirement": "official protocol research",
+      "expected": "paper protocol documented",
+      "actual": "RC7.2 protocol research (03_Q3O_OFFICIAL_PROTOCOL_RESEARCH, 04_PER_OFFICIAL_PROTOCOL_RESEARCH) preserved; B04 re-verified the processor semantics against transformers 4.57.6 source",
+      "status": "PASS",
+      "evidence": "w7900_rc7_2/ (historical) + w7900_rc7_3_b/B04_*",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G14": {
+      "gate": "G14",
+      "requirement": "model/prompt/input identity audit",
+      "expected": "identity chain hash-bound",
+      "actual": "B01 frozen roots + B02 identity bindings + B05 model hashes (22/22, 10/10)",
+      "status": "PASS",
+      "evidence": "B01/B02/B05",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G15": {
+      "gate": "G15",
+      "requirement": "parser/aggregation equivalence",
+      "expected": "official score arithmetic replay == stored scores",
+      "actual": "legacy paper_mismatch 0, corrected paper_mismatch 0",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G16": {
+      "gate": "G16",
+      "requirement": "per-dimension accounting",
+      "expected": "dimension stats consistent",
+      "actual": "B02 fresh auditor dimension_stats (0 invalid scores across active dimensions)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G17": {
+      "gate": "G17",
+      "requirement": "MoE routing/rounding investigation",
+      "expected": "routing ties characterized",
+      "actual": "RC7.2 03_Q3O_MOE_NUMERICS + B07 same placement reproduced (34 GPU layers, token-identical outputs)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_2 (historical) + B07",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G18": {
+      "gate": "G18",
+      "requirement": "Q3O first-divergence evidence",
+      "expected": "kernel-level divergence trace",
+      "actual": "not executed in RC7.3-B (no release claim requires it)",
+      "status": "NOT_RUN",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": "bounded GEMV causality intentionally not pursued (see B08)"
+    },
+    "G19": {
+      "gate": "G19",
+      "requirement": "within-engine repeatability",
+      "expected": "identical token streams across processes",
+      "actual": "B07: fresh vs historical corrected arm 12/12 input_ids + generated token streams identical; RC7.2 03_Q3O_REPEATABILITY 4/4 inter-process",
+      "status": "PASS",
+      "evidence": "B07 + historical",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G20": {
+      "gate": "G20",
+      "requirement": "same-audio cross-engine comparison",
+      "expected": "legacy vs corrected on identical audio",
+      "actual": "RC7.2 same-audio paired arm + B07 Q0/Q1/Q2 reproduction (scoped to this ROCm host; the official CUDA engine cell NOT_RUN)",
+      "status": "PARTIAL",
+      "evidence": "B07 + historical",
+      "scope": "same-host ROCm HF judge arms",
+      "remaining_limitations": "official vLLM 0.14.0 CUDA engine comparison BLOCKED_EXTERNAL"
+    },
+    "G21": {
+      "gate": "G21",
+      "requirement": "audio x judge causal decomposition",
+      "expected": "official CUDA cells",
+      "actual": "judge-input effect established (B07 synthetic diagnostic + paired arms); official CUDA cells unavailable",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "B07",
+      "scope": "",
+      "remaining_limitations": "requires an authorized CUDA host"
+    },
+    "G22": {
+      "gate": "G22",
+      "requirement": "corrected full Q3O scoring (actual schema)",
+      "expected": "allocated==completed==scored==192, failed==0, identity-bound, receipts audited, recomputed",
+      "actual": "corrected mean 4.699324, paired effect 0.336001, flips {'up': 73, 'down': 14, 'unchanged': 105}, audio-binding mismatches [], arm identity bound: True",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G23": {
+      "gate": "G23",
+      "requirement": "official CUDA Q3O equivalence",
+      "expected": "same-audio official CUDA comparison",
+      "actual": "no CUDA host available",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": "external dependency; task package prepared in RC7.2 07_* and B04 reproducer"
+    },
+    "G24": {
+      "gate": "G24",
+      "requirement": "official PER semantics",
+      "expected": "protocol semantics verified",
+      "actual": "RC7.2 protocol research + B02 recomputation of every row's arithmetic (edits/ref/sdi)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_2 + B02",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G25": {
+      "gate": "G25",
+      "requirement": "full PER arithmetic recomputation",
+      "expected": "13,498/155,111 == 8.702155%",
+      "actual": "selected-192 micro 0.08702155230770223, sdi {'substitutions': 6437, 'deletions': 4446, 'insertions': 2615}",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G26": {
+      "gate": "G26",
+      "requirement": "six anomaly candidates audited",
+      "expected": "all-empty transcript anomalies audited",
+      "actual": "B02 all4-empty list + B08 matrix on all 6 (plus the 145 determinism marker)",
+      "status": "PASS",
+      "evidence": "B08",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G27": {
+      "gate": "G27",
+      "requirement": "wsb_120 root-cause classification",
+      "expected": "mechanism adjudicated",
+      "actual": "B08: wsb_120_r0 audio-level (B3-audio-specific, A0 recovers 0.0216); wsb_120_r1 attractor; reproduced fresh to 4 decimals",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B08_CAUSAL_VERDICT.md",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G28": {
+      "gate": "G28",
+      "requirement": "PER engine comparison",
+      "expected": "official CUDA ASR comparison",
+      "actual": "B08 same-engine (ROCm vLLM) batch matrix reproduced the historical cells exactly; official CUDA comparison NOT_RUN — same-engine batch experiments are NOT a cross-engine comparison",
+      "status": "PARTIAL",
+      "evidence": "B08",
+      "scope": "same-engine batch-context diagnostics only",
+      "remaining_limitations": ""
+    },
+    "G29": {
+      "gate": "G29",
+      "requirement": "PER first-divergence investigation",
+      "expected": "kernel-level trace",
+      "actual": "not executed (B08.3 declined by scope rule)",
+      "status": "NOT_RUN",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G30": {
+      "gate": "G30",
+      "requirement": "GEMV causal chain",
+      "expected": "direct causal evidence",
+      "actual": "B08: same-seed different-audio divergence proves trajectory sensitivity, not kernel causation; chain not closed by bounded experiments",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "B08",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G31": {
+      "gate": "G31",
+      "requirement": "full rescoring if required",
+      "expected": "rescore when a material defect exists",
+      "actual": "no material adapter defect found (B02 audit + B04 regression + B07 token identity)",
+      "status": "NOT_APPLICABLE",
+      "evidence": "B02/B04/B07",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G32": {
+      "gate": "G32",
+      "requirement": "official CUDA PER equivalence",
+      "expected": "same-audio official CUDA PER",
+      "actual": "no CUDA host available",
+      "status": "NOT_ESTABLISHED",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G33": {
+      "gate": "G33",
+      "requirement": "five-metric coherent scoreboard",
+      "expected": "multi-arm, no mixing",
+      "actual": "B02 scoreboard rebuilt from receipts (paper/author/rc61/rc71/rc72 arms)",
+      "status": "PASS",
+      "evidence": "B02",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G34": {
+      "gate": "G34",
+      "requirement": "official-paper comparison",
+      "expected": "point-estimate deltas disclosed",
+      "actual": "B02 scoreboard deltas vs paper (four RC7.2 estimates above paper; no non-inferiority claim)",
+      "status": "PASS",
+      "evidence": "B02",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G35": {
+      "gate": "G35",
+      "requirement": "statistical claim reconciliation",
+      "expected": "CI reproduced with pinned protocol",
+      "actual": "bootstrap 10k seed 20261202 per-song unit: mean 0.336001 CI [0.188308, 0.460358] reproduced; pilot CI gates kept verbatim (failures stand)",
+      "status": "PASS",
+      "evidence": "w7900_rc7_3_b/B02_STATISTICAL_RECOMPUTATION.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G36": {
+      "gate": "G36",
+      "requirement": "no sample exclusion from official score",
+      "expected": "prompt 120 retained",
+      "actual": "PER 8.702155% keeps wsb_120; sensitivity (8.4294%) documented as diagnostic only",
+      "status": "PASS",
+      "evidence": "B02",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G37": {
+      "gate": "G37",
+      "requirement": "no cross-arm metric mixing",
+      "expected": "distinct arm identities + output roots",
+      "actual": "B05 profile tool: q3o-legacy (e1f61650, <out>/q3o) vs q3o-corrected (fb0dc1c4/ed29a97e, <out>/q3o_corrected); identity-bound resume refuses foreign receipts",
+      "status": "PASS",
+      "evidence": "B05/B09",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G38": {
+      "gate": "G38",
+      "requirement": "pinned runtime reproduction (historical generation)",
+      "expected": "same-host fresh-clone generation PASS",
+      "actual": "RC7.1/RC7.2 historical evidence (fresh-ws generation) — unchanged",
+      "status": "PASS",
+      "evidence": "w7900_rc7_2 (historical)",
+      "scope": "historical generation leg",
+      "remaining_limitations": ""
+    },
+    "G39": {
+      "gate": "G39",
+      "requirement": "idempotent installation",
+      "expected": "install tooling idempotent",
+      "actual": "reference_cli install profile (historical) + B05 wheel reconstruction path",
+      "status": "PASS",
+      "evidence": "historical + B05",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G40": {
+      "gate": "G40",
+      "requirement": "full fresh-clone first song",
+      "expected": "clean-workspace generation",
+      "actual": "RC7.2 historical evidence",
+      "status": "PASS",
+      "evidence": "w7900_rc7_2 (historical)",
+      "scope": "historical generation leg",
+      "remaining_limitations": ""
+    },
+    "G41": {
+      "gate": "G41",
+      "requirement": "fresh-workspace five-metric pilot (actual inference)",
+      "expected": "fresh venvs + real GPU inference on frozen audio",
+      "actual": "B06: PER 10/16 exact + 8/8 selection; SongBench/MuLan/AMC 24/24 byte-equal; Q3O corrected 8/8 scores and raw judgements byte-equal",
+      "status": "PASS",
+      "evidence": "B06",
+      "scope": "same-host developer reproduction (NOT second-host, NOT independent human)",
+      "remaining_limitations": ""
+    },
+    "G42": {
+      "gate": "G42",
+      "requirement": "actual cancel/resume",
+      "expected": "active cancellation + unfinished-slot resume + evaluator recovery",
+      "actual": "generation: ACTIVE_CANCELLATION_PASS=True, UNFINISHED_SLOT_RESUME_PASS=True, GRACEFUL_DRAIN_ONLY=False; evaluator: SIGTERM 4 s exit, identity-bound resume, stale receipt refused; GPU cleanup verified",
+      "status": "PASS",
+      "evidence": "B09",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G43": {
+      "gate": "G43",
+      "requirement": "fail-closed developer verification",
+      "expected": "verifier semantics fail-closed",
+      "actual": "rc73_verify_frozen v1/v2 (15+10 unit tests, fail-closed) + gate generator negative-control battery (B10.1)",
+      "status": "PASS",
+      "evidence": "tests/ + B10",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G44": {
+      "gate": "G44",
+      "requirement": "performance denominator reconciliation",
+      "expected": "exact timing denominators established",
+      "actual": "B02.5: RC7.1 campaign wall (26.26 h, excludes boot, includes 1.75 h gaps) vs RC5.1 request-occupied sum (30.38 h, excludes launch gaps); historical +15.7% was a mixed-denominator comparison — corrected same-denominator figure +23.93% published; RC5.1 true campaign-wall comparison bounded below +15.7% but not computable",
+      "status": "PASS_WITH_FINDINGS",
+      "evidence": "w7900_rc7_3_b/B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION.json",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G45": {
+      "gate": "G45",
+      "requirement": "completion/truncation classification",
+      "expected": "mutually exclusive taxonomy",
+      "actual": "B02: both_eos 374 + truncated_with_semantic 4 + truncated_with_abc 1 + truncated_only 5 = 384",
+      "status": "PASS",
+      "evidence": "B02",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G46": {
+      "gate": "G46",
+      "requirement": "duration-control contract",
+      "expected": "reliable 40 s duration control",
+      "actual": "historical result retained: 1/40 duration hits — FAIL unchanged; no new capability established in RC7.3-B",
+      "status": "FAIL",
+      "evidence": "w7900_rc7_2 (historical)",
+      "scope": "",
+      "remaining_limitations": "developer-reference scope explicitly EXCLUDES reliable duration control (owner-approved scope required for release)"
+    },
+    "G47": {
+      "gate": "G47",
+      "requirement": "independent second-host reproduction",
+      "expected": "different physical host + environment",
+      "actual": "B05/B06 are SAME-HOST reproductions (device 0x14588db1c8f9ccba matches the campaign host); no second-host evidence exists",
+      "status": "NOT_RUN",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": "external task package prepared (RC7.2 independent reproduction task)"
+    },
+    "G48": {
+      "gate": "G48",
+      "requirement": "independent human developer reproduction",
+      "expected": "independent operator",
+      "actual": "no independent-human record exists; same operator session",
+      "status": "NOT_RUN",
+      "evidence": "—",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G49": {
+      "gate": "G49",
+      "requirement": "git history security scan (fresh)",
+      "expected": "authorized history + HEAD scan; restricted content disposition",
+      "actual": "fresh key-scan at HEAD clean (CI green, fail-closed detector); ground-truth tier on the licensed host reports ONE text-bearing window in the historical reports/w7900_rc7_2/FINAL_REPORT_ZH.md (present since 1cf5837; CI tier auto-off without licensed data); five historical restricted-content blobs remain reachable — owner rights disposition still open",
+      "status": "PASS_WITH_FINDINGS",
+      "evidence": "CI check runs + evidence_lyrics_detector.py",
+      "scope": "",
+      "remaining_limitations": "no history rewrite without owner authorization; exposure remains open"
+    },
+    "G50": {
+      "gate": "G50",
+      "requirement": "license compliance",
+      "expected": "rights cleared for release content",
+      "actual": "historical finding retained: restricted-content disposition open; synthetic-only new evidence (B04/B07 diagnostics, B09 drill lyrics newly authored)",
+      "status": "PASS_WITH_FINDINGS",
+      "evidence": "w7900_rc7_2 (historical) + B04/B07/B09",
+      "scope": "",
+      "remaining_limitations": "release remains conditional on rights disposition"
+    },
+    "G51": {
+      "gate": "G51",
+      "requirement": "PR dependency readiness",
+      "expected": "predecessor PRs coherent",
+      "actual": "PR #22 (open, 1cf5837) and PR #23 (open, 5d59f5b, clean) verified; RC7.3-B branch is a dependent successor (no duplicate PRs introduced)",
+      "status": "PASS",
+      "evidence": "B00",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G52": {
+      "gate": "G52",
+      "requirement": "upstream handoff readiness",
+      "expected": "packages prepared",
+      "actual": "B04 minimal reproducer + evaluator issue draft (PREPARED_NOT_SUBMITTED); RC7.2 SGLang/MIOpen packages preserved",
+      "status": "PASS",
+      "evidence": "B04 + historical",
+      "scope": "",
+      "remaining_limitations": ""
+    },
+    "G53": {
+      "gate": "G53",
+      "requirement": "YuE2 author acceptance",
+      "expected": "actual author record",
+      "actual": "PREPARED_NOT_SUBMITTED — prepared materials are not acceptance",
+      "status": "NOT_RUN",
+      "evidence": "B11 packages",
+      "scope": "",
+      "remaining_limitations": "external acceptance cannot be self-asserted"
+    },
+    "G54": {
+      "gate": "G54",
+      "requirement": "AMD engineering acceptance",
+      "expected": "actual AMD engineering record",
+      "actual": "PREPARED_NOT_SUBMITTED — prepared materials are not acceptance",
+      "status": "NOT_RUN",
+      "evidence": "B11 packages",
+      "scope": "",
+      "remaining_limitations": "external acceptance cannot be self-asserted"
+    },
+    "G55": {
+      "gate": "G55",
+      "requirement": "AMD publication approval",
+      "expected": "actual AMD publication record",
+      "actual": "PREPARED_NOT_SUBMITTED — prepared materials are not acceptance",
+      "status": "NOT_RUN",
+      "evidence": "B11 packages",
+      "scope": "",
+      "remaining_limitations": "external acceptance cannot be self-asserted"
+    },
+    "G56": {
+      "gate": "G56",
+      "requirement": "exact-HEAD GitHub CI",
+      "expected": "checks green at the exact candidate commit",
+      "actual": "head e008d1dad7 (bound to HEAD: True), [('cpu', 'success'), ('q3o-moe-cpu-numerics', 'success'), ('cpu', 'success'), ('q3o-moe-cpu-numerics', 'success')]",
+      "status": "PASS",
+      "evidence": "independent GitHub check-run records",
+      "scope": "",
+      "remaining_limitations": "receipt must be re-captured at the final release-candidate commit"
+    },
+    "G57": {
+      "gate": "G57",
+      "requirement": "overall release decision",
+      "expected": "derived from actual mandatory gates + approved scope",
+      "actual": "G46 FAIL retained under the explicitly scoped developer-reference boundary; open gates: ['G18', 'G20', 'G21', 'G23', 'G28', 'G29', 'G30', 'G32', 'G47', 'G48', 'G53', 'G54', 'G55']",
+      "status": "CONDITIONAL_READY (developer reference, duration-control scope excluded)",
+      "evidence": "B10_RECONCILED_GATE_LEDGER.json",
+      "scope": "developer-reference scope: reliable duration control EXCLUDED (G46 FAIL retained); no official CUDA equivalence, second-host, independent-human, author/AMD acceptance or publication approval claimed",
+      "remaining_limitations": ""
+    }
+  },
+  "summary": {
+    "PASS": 38,
+    "NOT_RUN": 7,
+    "PARTIAL": 2,
+    "BLOCKED_EXTERNAL": 1,
+    "NOT_ESTABLISHED": 3,
+    "NOT_APPLICABLE": 1,
+    "PASS_WITH_FINDINGS": 3,
+    "FAIL": 1,
+    "CONDITIONAL_READY (developer reference, duration-control scope excluded)": 1
+  }
+}

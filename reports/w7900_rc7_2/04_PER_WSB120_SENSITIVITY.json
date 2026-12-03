@@ -1,0 +1,36 @@
+{
+ "schema": "rc72/per_wsb120_sensitivity/1",
+ "generated_at_utc": "2026-12-02T15:32:51Z",
+ "official_selected_192_micro": 0.08702155230770223,
+ "selected_191_excl_wsb120_micro": 0.08429411118080297,
+ "absolute_effect_of_exclusion_pp": 0.2727,
+ "wsb120_reference_phoneme_denominator": 462,
+ "wsb120_selected_contribution": {
+  "edits": 462,
+  "sdi": {
+   "substitutions": 0,
+   "deletions": 462,
+   "insertions": 0
+  }
+ },
+ "both_candidates": [
+  {
+   "id": "wsb_120_r0_s831121",
+   "per": 1.0,
+   "edits": 462,
+   "empty_repeats": 4,
+   "lang": "en"
+  },
+  {
+   "id": "wsb_120_r1_s831139",
+   "per": 1.0,
+   "edits": 462,
+   "empty_repeats": 4,
+   "lang": "en"
+  }
+ ],
+ "repeat_level_evidence": "4/4 repeats empty (language header + nothing) on both candidates; both-arm persistence: wsb_120_r1 failed RC5.1-armB audio too; wsb_120_r0 was 0.022 on armB audio (RC5.1 corrected arm)",
+ "causal_verdict": "ASR_FAILURE_ON_INTELLIGIBLE_AUDIO (Q3O 30 s judge scored wsb_120_r0 vocals 5/5; audio RMS healthy). Both-candidate failure => best-of-2 cannot rescue prompt 120 in RC7.1.",
+ "policy": "OFFICIAL RESULT KEEPS wsb_120 (8.702155%); the 8.4294% excl-120 figure is sensitivity analysis only",
+ "paper_comparison": "paper 8.44% may contain its own pathological prompts; per-candidate paper evidence is not available \u2014 author question (M7)"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "rc73/b06_five_metric_physical_receipts/1",
+  "generated_at_utc": "2026-12-03T04:35:00Z",
+  "gpu_lease": "BDF-keyed /var/lock/yue2-gpu/gpu-0000:03:00.0.lock held per stage (rc73b-b06-per / -metrics / -q3o-corrected); released after each stage; no KFD processes between stages",
+  "engines": {
+    "per_asr": {
+      "engine": "vLLM native Qwen3ASRForConditionalGeneration on ROCm",
+      "vllm": "0.19.1 (wheel 0.19.1+rocm724, fresh build)",
+      "torch": "2.10.0+rocm7.14.1",
+      "gpu": "AMD Radeon Pro W7900D",
+      "load_seconds": 48.2,
+      "venv": "fresh per-asr venv"
+    },
+    "songbench_mulan_amc": {
+      "venvs": "fresh eval (songbench) + metrics (mulan/amc)",
+      "rocm_override": "WSB_ROCM_TORCH_OVERRIDE=1 (receipt-recorded substitution)"
+    },
+    "q3o_corrected": {
+      "judge": "Rc5HfQwenJudge + vLLM-parity full-length audio (fresh metrics venv)",
+      "identity_sha256": "ed29a97eb320a2c8a9007fe173187cb96ac429cbcbf18c84f606fb97441bf39e (FRESH arm identity; historical corrected arm is fb0dc1c4... \u2014 distinct identities, no cross-arm receipt reuse)",
+      "placement": "34 GPU layers, sdpa, bfloat16, 42.33GiB cuda + 16.75GiB meta; load 159s; per-song peak VRAM 43-45GiB; mean 115.3s/song"
+    }
+  },
+  "slots": {
+    "asr_logical_repeat_slots": 64,
+    "per_candidates": 16,
+    "selected": 8,
+    "songbench_jobs": 8,
+    "mulan_jobs": 8,
+    "allmusiccaps_jobs": 8,
+    "q3o_corrected_jobs": 8
+  },
+  "per_reproduction": {
+    "identical_per_edits": "10/16",
+    "differing": "6/16 with small deltas; mechanisms: (a) single-repeat transcript variation (engine near-determinism), (b) batch-composition sensitivity (16-candidate batch vs historical 384-candidate batching) \u2014 consistent with the RC7.2 ASR E-matrix findings",
+    "selection_flips": "0/8 \u2014 official best-of-2 winners identical to the historical selection",
+    "tolerance": "predeclared: exact equality expected for deterministic metrics; PER tolerates repeat-level and batch-context variation (documented mechanisms, no score target)"
+  },
+  "songbench_mulan_amc": {
+    "identical_receipts": "24/24 (8 candidates x 3 metrics, all dimensions byte-equal to historical receipts)"
+  },
+  "q3o": {
+    "fresh_vs_historical_corrected": "8/8 overall scores equal AND 8/8 raw judgement objects byte-equal (token-level reproduction across a fully fresh workspace)",
+    "legacy_diagnostic_within_roster": {
+      "wsb_112_r1_s831131": {
+        "legacy_30s": 3.0,
+        "corrected_full": 5.0,
+        "delta": "+2.0 (the 355s case: the legacy judge heard only the first 30 s)"
+      }
+    },
+    "means": {
+      "legacy_Q0": 4.483088235294118,
+      "historical_corrected_Q1": 4.714705882352941,
+      "fresh_corrected_Q2": 4.714705882352941
+    }
+  },
+  "verdict": "FRESH_WORKSPACE_FIVE_METRIC_PHYSICAL_PILOT_PASS"
+}

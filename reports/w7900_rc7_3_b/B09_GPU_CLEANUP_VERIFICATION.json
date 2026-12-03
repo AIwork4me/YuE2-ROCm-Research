@@ -1,0 +1,9 @@
+{
+  "schema": "rc73/b09_gpu_cleanup_verification/1",
+  "generated_at_utc": "2026-12-03T07:06:00Z",
+  "generation_drill": "lifecycle (gpu_lifecycle.py) stopped the verified server, released the GPU lock (released_at 2026-12-03T05:37:34Z by rc41-lifecycle-20261203T053300Z); no SIGKILL of the driver was needed (active cancel exited in seconds); zero KFD processes afterwards",
+  "evaluator_drills": "each rescore process terminated cleanly (SIGTERM or completion); GPU returned to baseline (26.7 MB used) after every phase; no stale server, no residual mission-owned GPU memory, no pending lock",
+  "kfd_processes_now": 0,
+  "gpu_lock": "released",
+  "verdict": "GPU_CLEANUP_VERIFIED"
+}

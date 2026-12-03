@@ -1,0 +1,18 @@
+diff --git a/python/sglang/srt/models/yue2/fa3.py b/python/sglang/srt/models/yue2/fa3.py
+index 7d00925d22..b8801317bf 100644
+--- a/python/sglang/srt/models/yue2/fa3.py
++++ b/python/sglang/srt/models/yue2/fa3.py
+@@ -37,7 +37,12 @@ def _shared_fa3_usable() -> bool:
+         if not torch.cuda.is_available():
+             return False
+         major, _ = torch.cuda.get_device_capability()
+-        return major in (9)
++        # RC7 fix (was: `major in (9)`): the shared flash_attention wrapper
++        # ships SM90 AND SM100 (Blackwell) FA3 kernels; the old gate disabled
++        # it on SM10.x and silently routed those GPUs through the slower
++        # fallback. The standalone flash_attn import failure mode is still
++        # handled by the try/except in _load_varlen.
++        return major in (9, 10)
+     except Exception:
+         return False
+ 

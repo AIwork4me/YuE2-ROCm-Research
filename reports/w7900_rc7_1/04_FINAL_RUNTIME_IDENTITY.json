@@ -1,0 +1,114 @@
+{
+ "schema": "rc71/generation_identity/1",
+ "generated_at_utc": "2026-11-30T15:20:20Z",
+ "profile": "performance-rc7",
+ "arm": "B3",
+ "runtime": {
+  "upstream_commit": "e14af062f2d55244b569b2c0c56c435ac20bd66e",
+  "upstream_tree": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
+  "working_tree_diff_sha256": null,
+  "patch_series": {
+   "0001-rc7-runtime-apply-RC6.1-ROCm-import-guards-rc5-0001-.patch": "a4b77776ca7ee7c15fe8cfce34960304089af4a617ef8163fb681be042c52919",
+   "0002-optimize-amd-performance.patch": "a2cdbb3aef7ab56fd4fc1054d869de9ce7437a251995909f4766e1ca7ebe6a2f",
+   "0003-rc7-M2-fix-fast_topk_amdgpu-span-255-silent-wrong-to.patch": "d0643de6ce8b545efb2857b2717a862ca645bc120b5f45e479af058a16031531",
+   "0004-rc7-M3-independent-SGLANG_YUE2_SDPA_SLICE-ablation-s.patch": "81a625ff33f81e8312e8f9c89c314bddbe13971a1e86f01ece34ea4bb354e5bf",
+   "0005-rc7-M6-keep-RC6.1-validated-ATen-varlen-flash-as-HIP.patch": "35d850c1c40ba60a9a72460c551a39d4c91f5cfd2e01c2e5faceaa5926f3d09a",
+   "0006-fa3-shared-wrapper-SM100-capability-gate.patch": "ff43966f0f044abf43f4cda35c749e6da1667e94a8b73f38d041a821f158c82b",
+   "0007-rc7-1-telemetry-real-eos-and-ode-steps-receipts.patch": "ca88bede453df6ee040426c0abccdd0a2e6ad817f78e5aba6832edc6b0419b34"
+  },
+  "series_expected_tree": "a6bfc2498cbda0e83c0a79ff9da703406f1249d4",
+  "sglang_import_path": "/data/yue2/upstream/sglang-rc7/python/sglang/__init__.py"
+ },
+ "stack": {
+  "python": "3.12.3",
+  "torch": "2.12.0+rocm7.14.1",
+  "transformers": "5.17.0",
+  "triton": "3.8.0",
+  "hip": "7.14.60850",
+  "venv": "/data/yue2/environments/generation-rc7"
+ },
+ "jit": {
+  "yue2_gemv_amdgpu_sha256": "588667478486171ba8f4bdee9c369cc19519e5cffcbaf856a4718bbd1c1de07b",
+  "code_object_arch": "gfx1100"
+ },
+ "engine_env": {
+  "MIOPEN_FIND_MODE": "2",
+  "SGLANG_YUE2_JIT_GEMV": "1",
+  "SGLANG_YUE2_ATTN_BACKEND": "default=aten-varlen-flash+hip-graph",
+  "SGLANG_YUE2_AMD_TOPK_GUARD": "default=guarded; torch.topk sampler",
+  "SGLANG_YUE2_SDPA_SLICE": "unset",
+  "SGLANG_YUE2_FAST_NAR": "default=1"
+ },
+ "models": {
+  "YuE2-3B": {
+   "model.safetensors": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9"
+  },
+  "YuE2-Vae-legacy": {
+   "model.safetensors": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+  }
+ },
+ "dataset": {
+  "prompts.jsonl": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+  "reproduction_manifest.jsonl": "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0"
+ },
+ "gpu": {
+  "arch": "gfx1100",
+  "name": "AMD Radeon Pro W7900D",
+  "total_mem_bytes": 51522830336,
+  "identity_probe": {
+   "device": {
+    "index": 0,
+    "name": "AMD Radeon Pro W7900D",
+    "arch": "gfx1100",
+    "gcn_arch_names": [
+     "gfx1100"
+    ],
+    "total_memory_bytes": 51522830336,
+    "total_memory_gib": 47.98,
+    "framework_uuid": "31343538-3864-6231-6338-663963636261",
+    "pci_bdf": "0000:03:00.0",
+    "drm_render_node": "renderD128",
+    "drm_render_minor": 128,
+    "exposed_render_nodes": [
+     "renderD128"
+    ],
+    "framework_device_count": 1,
+    "kfd_node": "2",
+    "kfd_topology_available": true,
+    "kfd_nodes_unreadable": 7,
+    "drm_card": "card1",
+    "sysfs_unique_id": "14588db1c8f9ccba",
+    "uuid_consistent": true,
+    "binding_chain": [
+     "framework_index=0",
+     "hip_pci_ids=0000:03:00",
+     "pci_bdf=0000:03:00.0",
+     "render_node=renderD128",
+     "bijective_mapping=1device(s)<->1render(s)",
+     "kfd_node=2",
+     "unique_id=sysfs==framework"
+    ]
+   },
+   "kfd": {
+    "kfd_present": true,
+    "render_nodes": [
+     "renderD128"
+    ],
+    "visible": true
+   }
+  }
+ },
+ "request_schema": {
+  "cot": "full",
+  "ode_steps": 32,
+  "semantic_max_tokens": 9000,
+  "abc_max_tokens": 4096,
+  "vae_core_frames": 1024,
+  "vae_halo_frames": 16,
+  "output_sample_rate": 48000,
+  "candidates_per_prompt": 2,
+  "seeds": "reproduction_manifest.jsonl candidate_ar_seeds[:2]"
+ },
+ "generation_identity_sha256": "7b9310870d4994f8f28b89aafd66970469b8f555a785bb37566f0da72641df66",
+ "report_note": "Frozen BEFORE the formal M7 campaign (and before the M6 pilot). The B3 performance profile: sglang-rc7 = c67d541a + 7-patch series (tree a6bfc249), venv torch 2.12.0+rocm7.14.1, GEMV JIT gfx1100 code object (sha below), MIOPEN_FIND_MODE=2 + SGLANG_YUE2_JIT_GEMV=1, ATen varlen flash + HIP graph, reference torch.topk sampler, official weights (hashes below), official WSB manifest seeds. Every campaign receipt and every evaluator manifest binds generation_identity_sha256."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "rc73/b02_completion_and_performance_reconciliation/1",
+  "generated_at_utc": "2026-12-03T02:00:37Z",
+  "completion": {
+    "both_eos": 374,
+    "truncated_with_semantic_eos": 4,
+    "truncated_with_abc_eos": 1,
+    "truncated_only": 5
+  },
+  "rc71_recomputed": {
+    "n": 384,
+    "campaign_wall_hours": 26.26,
+    "request_span_utc": "2026-12-01T02:31:31Z -> 2026-12-02T04:47:07Z (equals campaign wall within 10 s)",
+    "sum_request_hours_client": 24.508,
+    "in_campaign_idle_gap_hours": 1.752,
+    "client_e2e_mean_s": 229.76,
+    "client_e2e_p50_s": 214.26,
+    "server_inference_mean_s": 229.74,
+    "ar_mean_s": 183.2,
+    "nar_mean_s": 43.5,
+    "vae_mean_s": 3.0444,
+    "vae_p50_s": 2.97,
+    "vae_p95_s": 4.17,
+    "audio_mean_s": 224.02,
+    "audio_total_hours": 23.895,
+    "rtf_per_candidate_mean": 1.0074,
+    "rtf_per_candidate_p50": 0.9899,
+    "rtf_aggregate_sum_wall_over_sum_audio": 1.0256,
+    "candidates_per_campaign_wall_hour": 14.62,
+    "candidates_per_request_hour": 15.67,
+    "audio_hours_per_campaign_wall_hour": 0.91,
+    "natural_completion_subset_both_eos": {
+      "n": 374,
+      "client_e2e_mean_s": 224.2,
+      "rtf_mean": 0.9991
+    }
+  },
+  "rc51_recomputed": {
+    "n": 384,
+    "sum_request_wall_hours": 30.38,
+    "client_wall_mean_s": 284.78,
+    "client_wall_p50_s": 275.27,
+    "ar_mean_s": 164.23,
+    "nar_mean_s": 42.15,
+    "vae_mean_s": 78.37,
+    "audio_mean_s": 220.76,
+    "audio_total_hours": 23.547,
+    "rtf_column_mean_their_definition": 1.2866,
+    "rtf_recomputed_wall_over_audio_per_row": 1.2866,
+    "candidates_per_request_hour": 12.64
+  },
+  "timing_boundary_adjudication": {
+    "rc71_campaign_wall_26_26h": "EXCLUDES server boot/model load/compilation (gpu_lifecycle reached GENERATION_READY before the driver created the run at 02:30:21Z; first request 02:31:31Z); INCLUDES ~1.75 h of in-campaign queue/idle/retry gaps.",
+    "rc51_sum_of_request_wall_30_38h": "Pure per-request occupied sum. The RC5.1 summary itself discloses: \"the campaign also includes load/launch gaps between sessions\" — i.e. its true campaign wall is LONGER than 30.38 h and its exact launch-gap total is not retained in the frozen evidence.",
+    "historical_claim_adjudication": "The published +15.7% compares RC5.1 request-occupied denominator (30.38 h) against RC7.1 campaign-wall denominator (26.26 h) — NOT an identical-denominator comparison. The identical request-occupied-denominator comparison is 12.64 vs 15.67 candidates/h = +23.93%. The identical campaign-wall comparison cannot be computed because RC5.1 launch-gap totals are not retained; it is bounded below by +15.7%.",
+    "verdict": "DENOMINATOR_MISMATCH_DISCLOSED — do not publish +15.7% as an identical-denominator throughput comparison."
+  },
+  "vae_improvement": {
+    "rc51_mean_s": 78.37,
+    "rc71_mean_s": 3.04,
+    "relative": "-96.12%"
+  },
+  "verdict": "DENOMINATOR_MISMATCH_DISCLOSED"
+}

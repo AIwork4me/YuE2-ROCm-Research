@@ -30,11 +30,18 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-WS = Path(os.environ.get("YUE2_WORKSPACE",
-                         Path(__file__).resolve().parents[2]))
-MANIFEST = WS / "benchmark/WildSongBench/benchmark/reproduction_manifest.jsonl"
-MODEL_DIR = WS / "models/YuE2-3B"
-VAE_DIR = WS / "models/YuE2-Vae-legacy"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from yue2_workspace import resolve_workspace
+
+try:
+    WS = resolve_workspace(__file__)
+except FileNotFoundError:
+    # Pure helper unit tests import this module without a workspace; main()
+    # re-resolves strictly before touching any campaign path.
+    WS = None
+MANIFEST = (WS or Path(".")) / "benchmark/WildSongBench/benchmark/reproduction_manifest.jsonl"
+MODEL_DIR = (WS or Path(".")) / "models/YuE2-3B"
+VAE_DIR = (WS or Path(".")) / "models/YuE2-Vae-legacy"
 FINALIZE = Path(__file__).resolve().parent / "finalize_candidate.py"
 
 OFFICIAL = {
@@ -141,11 +148,23 @@ def post_generation(server: str, payload: dict, timeout: int) -> dict:
 
 def candidate_complete(cand: Path) -> bool:
     try:
-        sys.path.insert(0, str(WS / "benchmark" / "wsb_metrics"))
+        for _p in (WS / "benchmark" / "wsb_metrics",
+                   WS / "benchmark" / "WildSongBench" / "wsb_metrics",
+                   WS / "benchmark" / "WildSongBench" / "evaluation" / "wsb_metrics"):
+            if (_p / "artifact_storage.py").is_file():
+                sys.path.insert(0, str(_p))
+                break
         from artifact_storage import verify_result
         verify_result(cand)
         return True
-    except Exception:
+    except Exception as _exc:
+        if os.environ.get("YUE2_DRIVER_DEBUG_LOG"):
+            try:
+                with open(os.environ["YUE2_DRIVER_DEBUG_LOG"], "a") as _lf:
+                    _lf.write(f"candidate_complete({cand}) -> False: "
+                              f"{type(_exc).__name__}: {_exc}\n")
+            except OSError:
+                pass
         return False
 
 
@@ -211,6 +230,31 @@ def check_or_write_inputs(runs_dir: Path, want: str) -> int:
 
 
 def main() -> int:
+    global WS, MANIFEST, MODEL_DIR, VAE_DIR
+    if WS is None:  # strict re-resolution for actual campaign execution
+        WS = resolve_workspace(__file__)
+        MANIFEST = WS / "benchmark/WildSongBench/benchmark/reproduction_manifest.jsonl"
+        MODEL_DIR = WS / "models/YuE2-3B"
+        VAE_DIR = WS / "models/YuE2-Vae-legacy"
+    # RC4 M1.5: candidate finalization runs finalize_candidate.py as a
+    # SUBPROCESS of this interpreter, and that script imports sglang
+    # in-process. Running the driver under a python without the Environment B
+    # stack wastes a full server-side generation before the first finalize
+    # fails (live evidence: 2026-11-22T16:18Z fresh-clone pilot). Warn up
+    # front; the finalize spawn below auto-selects the Env B interpreter when
+    # it exists, which fixes the failure mode outright.
+    try:
+        import sglang.srt.utils.common  # noqa: F401
+    except Exception as _e:  # pragma: no cover - environment guard
+        envb = WS / "environments/yue2-gfx1100/bin/python" if WS else None
+        if envb and envb.is_file():
+            print(f"[warn] driver python lacks sglang ({_e}); finalize "
+                  f"subprocess will use {envb}", file=sys.stderr)
+        else:
+            print("[warn] driver python lacks sglang and no Env B interpreter "
+                  "was found; candidate finalization WILL fail once a "
+                  "generation succeeds (run the driver with "
+                  "<ws>/environments/yue2-gfx1100/bin/python)", file=sys.stderr)
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, required=True,
                     help="run directory, e.g. runs/gfx1100/<run_id>/wsb_full")
@@ -241,6 +285,17 @@ def main() -> int:
     # ---- immutable run identity -------------------------------------------------
     run_id = args.run_id or time.strftime("run%Y%m%dT%H%M%SZ", time.gmtime())
     ident = detect_platform()
+    # RC4 M4.4: record the DRIVER repo git HEAD so new runs carry their
+    # source identity in the immutable run_config (LEGACY runs predate this
+    # field and stay honestly attributable only at run level).
+    try:
+        repo = Path(__file__).resolve().parents[1]
+        head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, timeout=10)
+        if head.returncode == 0:
+            ident["driver_repo_head"] = head.stdout.strip()
+    except Exception:
+        pass
     ident.update({
         "run_id": run_id,
         "sglang_commit": "ced0ef7d1bbbe703607b302ec86bb20a5c06bc8f",
@@ -281,6 +336,7 @@ def main() -> int:
     poller = MemoryPoller().start()
     started = time.time()
     done = fail = skipped = 0
+    disk_stop = False
     quarantine = args.runs / "quarantine"
     try:
         for row in selected:
@@ -297,7 +353,14 @@ def main() -> int:
                           "run_id": run_id, "config": OFFICIAL}
 
                 if candidate_complete(cand):
-                    record["status"] = "complete(resumed)"
+                    # status stays exactly "complete" so downstream counters
+                    # (mission_chain.journal_complete, auditors) never miss a
+                    # verified candidate whose original journal row was lost
+                    # to a crash (torn tail). "complete(resumed)" previously
+                    # failed the exact-match count and could stall the chain
+                    # in a relaunch loop during recovery.
+                    record["status"] = "complete"
+                    record["resumed"] = True
                     append(manifest_path, record)
                     done += 1
                     skipped += 1
@@ -319,8 +382,10 @@ def main() -> int:
                     record["free_gb"] = round(free_gb, 1)
                     append(manifest_path, record)
                     fail += 1
+                    disk_stop = True
                     print(f"[disk] only {free_gb:.1f} GiB free (< {MIN_FREE_GB}); "
                           f"stopping to protect artifacts", flush=True)
+                    STOP.set()
                     break
 
                 wav_name = f"{ident_str}.wav"
@@ -354,8 +419,14 @@ def main() -> int:
 
                 if ok and wav is not None and wav.is_file():
                     record["status"] = "generated"
+                    # RC4 M1.5: finalize imports sglang in-process; prefer
+                    # the Env B interpreter (driver may run under host python)
+                    fin_py = sys.executable
+                    envb = WS / "environments/yue2-gfx1100/bin/python" if WS else None
+                    if envb is not None and envb.is_file():
+                        fin_py = str(envb)
                     fin = subprocess.run(
-                        [sys.executable, str(FINALIZE),
+                        [fin_py, str(FINALIZE),
                          str(cand), str(wav), str(MODEL_DIR), str(VAE_DIR)],
                         capture_output=True, text=True)
                     if fin.returncode == 0 and candidate_complete(cand):
@@ -377,9 +448,10 @@ def main() -> int:
                               f"({record['wall_s']}s, {record['audio_seconds']:.1f}s audio"
                               f"{' TRUNCATED' if record['truncated'] else ''})", flush=True)
                     else:
-                        record.update(status="finalize_failed", error=fin.stderr[-500:])
+                        record.update(status="finalize_failed",
+                                      error=f"rc={fin.returncode} {fin.stderr[-500:]}")
                         fail += 1
-                        print(f"[FAIL-finalize] {ident_str}: {fin.stderr[-200:]}", flush=True)
+                        print(f"[FAIL-finalize] {ident_str}: rc={fin.returncode} {fin.stderr[-200:]}", flush=True)
                 else:
                     if STOP.is_set() and not ok:
                         record.update(status="interrupted", error=err)
@@ -398,6 +470,7 @@ def main() -> int:
         "peak_vram_bytes": mem["peak_vram_bytes"],
         "peak_gtt_bytes": mem["peak_gtt_bytes"],
         "stopped_by_signal": STOP.is_set(),
+        "stopped_by_disk_guard": disk_stop,
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     atomic_write(args.runs / "generation_summary.json",

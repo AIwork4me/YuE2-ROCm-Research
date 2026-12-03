@@ -1,0 +1,96 @@
+{
+ "schema": "rc72/full_evaluator_reaudit/1",
+ "per": {
+  "rows": 384,
+  "micro_per": 0.13535145798815043,
+  "macro_per": 0.13390314366924624,
+  "per_gt_1_candidates": [
+   "wsb_145_r1_s831164"
+  ],
+  "problems": [],
+  "codes": [],
+  "verdict": "PASS"
+ },
+ "selection": {
+  "selected": 192,
+  "unique_prompts": 192,
+  "problems": [],
+  "codes": [],
+  "verdict": "PASS"
+ },
+ "metrics": {
+  "recomputed": {
+   "songbench_mean": 6.74099,
+   "songbench_dimensions": {
+    "Melody": 6.674694,
+    "Arrangement": 6.976257,
+    "Musicality": 5.939648,
+    "Vocal": 7.135863,
+    "Instrumental": 7.027131,
+    "Mixing": 6.840763,
+    "Structure": 6.592576
+   },
+   "mulan_mean": 0.507012,
+   "allmusiccaps_mean": 0.407567
+  },
+  "problems": [],
+  "codes": [],
+  "verdict": "PASS"
+ },
+ "q3o": {
+  "q3o_mean": 4.363322,
+  "n": 192,
+  "dimension_stats": {
+   "vocal_timbre": {
+    "scored": 126,
+    "active": 126,
+    "invalid": 0
+   },
+   "vocal_gender": {
+    "scored": 130,
+    "active": 130,
+    "invalid": 0
+   },
+   "genre": {
+    "scored": 189,
+    "active": 189,
+    "invalid": 0
+   },
+   "mood": {
+    "scored": 191,
+    "active": 191,
+    "invalid": 0
+   },
+   "inst": {
+    "scored": 161,
+    "active": 161,
+    "invalid": 0
+   },
+   "tempo": {
+    "scored": 139,
+    "active": 139,
+    "invalid": 0
+   },
+   "key": {
+    "scored": 10,
+    "active": 10,
+    "invalid": 0
+   }
+  },
+  "problems": [],
+  "codes": [],
+  "verdict": "PASS"
+ },
+ "identity_bindings": {
+  "per_scoring_identity": "edb74aa019247feb701aabc159286b236680d722d6d37838a6d7c348b18fa71e",
+  "per_engine_receipt": "9a0ca22c337493014188ab456aa4328183283638bf36fb11d6962a62fdb5da0a",
+  "metric_environments": {
+   "songbench_environment_sha256": "61fba55d905ac91b8f25dcae2b6585b1454a1a2c5f3161fa154a52b32bd522c4",
+   "mulan_environment_sha256": "6b3307151aa925c08823b765a84fa2778da26f5e3c23c30ed2023a64195144c2",
+   "allmusiccaps_environment_sha256": "6b3307151aa925c08823b765a84fa2778da26f5e3c23c30ed2023a64195144c2"
+  },
+  "q3o_identity": "e1f616505045e7d8c8ffc010034bc0caab8bef21df726cc0fb7ce1cc9c442286",
+  "selection_manifest": "cceba91f55e8c347b04daa2c127d4fcc655544983fa5c61c157ffd90b2135d28"
+ },
+ "generated_at_utc": "2026-12-02T15:29:01Z"
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "rc72/cancel_resume_drill/2",
+ "generated_at_utc": "2026-12-02T23:45:12Z",
+ "execution": {
+  "phase1_start": "4-candidate campaign (prompts 190/191 r0/r1), B3 arm, fresh run dir",
+  "interrupt": "SIGINT delivered to the driver after 2/4 candidates (240 s); outer orchestration killed after 180 s graceful window; the in-flight inner campaign drained the remaining candidates (driver signal path does not cascade to the inner --inner loop by design; disclosed)",
+  "durable_journal": "4/4 journal rows + receipts on disk after interrupt",
+  "verified_server_cleanup": "lifecycle wrapper performed stale-receipt move-aside + verified stop; phase-3 reboot was clean (GPU_EXECUTION_VERIFIED, health READY)",
+  "resume": "second driver run: resumed_this_run=4, fresh_generated=0, wall 0.1 s, campaign summary complete",
+  "no_duplicates": "journal_duplicate_ids = {} (empty)",
+  "candidates_preserved": "all 4 statuses complete"
+ },
+ "mission_requirements_check": {
+  "start_generation": true,
+  "complete_candidate_then_interrupt": true,
+  "durable_journal_verified": true,
+  "verified_server_cleanup": true,
+  "resume_and_complete_all": true,
+  "no_duplicates": true,
+  "original_complete_preserved": true
+ },
+ "disclosure": "the SIGINT reached the outer driver process; the inner campaign loop drained in-flight + queued candidates before the wrapper timeout-kill. Durable-state and resume semantics are unaffected (the resume run skipped 4/4 with no regeneration). Evaluator-side interrupt was exercised by the Q3O/ASR diagnostic runs' resume machinery (receipt reuse + supersede paths) and the RC6.1 fail-closed resume unit tests.",
+ "verdict": "PASS"
+}

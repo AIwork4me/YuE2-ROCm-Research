@@ -1,0 +1,126 @@
+{
+  "schema": "rc73/b05_fresh_evaluator_install_lock/1",
+  "generated_at_utc": "2026-12-03T03:4xZ",
+  "workspace_root": "/data/yue2/rc73/fresh_ws",
+  "source_checkout": {
+    "method": "git clone --branch mission/rc73-b-w7900-physical-closure https://gh-proxy.org/https://github.com/AIwork4me/YuE2-ROCm-Research.git (canonical remote)",
+    "path": "/data/yue2/rc73/fresh_ws/repo",
+    "exact_sha": "2f0b0b9b2bfa92e04ac425b7afba72ae75159be8",
+    "clean_worktree": true
+  },
+  "evaluator_bundle": {
+    "method": "rsync copy of the official WildSongBench evaluator bundle, EXCLUDING .venvs (new venvs are created, not copied)",
+    "path": "/data/yue2/rc73/fresh_ws/evaluator",
+    "bundle_version": "2026.09.09.2 (release.json)",
+    "verify_release": "PASS in the fresh metrics venv (all code_files hashes)",
+    "verify_assets": "PASS for songbench / mulan / allmusiccaps / control",
+    "model_verification": {
+      "qwen3_omni": "22/22 files (15 safetensors shards + 7 configs) sha256 match rc72/q3o_corrected/identity.json (revision 26291f79...)",
+      "qwen3_asr": "10/10 files sha256 match per_full/transcripts.engine.json run identity (revision 7278e1e7...)"
+    },
+    "cached_artifact_reuse_disclosure": "model weights and the uv wheel cache were COPIED and hash-verified, not re-downloaded; the code/config/data files were copied and verified against release.json/bundle_manifest/assets.lock"
+  },
+  "fresh_virtual_environments": {
+    "metrics": {
+      "python": "3.12.11 (uv-managed cpython from the bundle .runtime)",
+      "packages": 233,
+      "core": "torch 2.10.0+rocm7.14.1 / transformers 4.57.6 / vllm 0.14.0 / qwen-omni-utils 0.0.9 / qwen-asr 0.0.6 / librosa 0.11.0 / flash-attn 2.8.3 (module import of flash_attn_2_cuda fails with libcudart.so.12 \u2014 IDENTICAL to the historical venv; the CUDA-only official vLLM judge path is substituted by the HF judge adapter on ROCm)",
+      "gpu_probe": "PASS: AMD Radeon Pro W7900D (gfx1100), bf16 matmul verified",
+      "package_list_diff_vs_historical": "0 lines"
+    },
+    "eval": {
+      "python": "3.12.11",
+      "packages": 77,
+      "core": "torch 2.10.0+rocm7.14.1 / transformers 4.42.0",
+      "package_list_diff_vs_historical": "0 lines"
+    },
+    "key": {
+      "python": "3.10.18",
+      "packages": 9,
+      "core": "madmom 0.16.1 / numpy 1.23.5",
+      "package_list_diff_vs_historical": "0 lines"
+    },
+    "per-asr": {
+      "python": "3.12.3 (/usr/bin/python3.12, same base as historical)",
+      "packages": 208,
+      "core": "vllm 0.19.1+rocm724 (fresh wheel build from the pinned source tree) / torch 2.10.0+rocm7.14.1 / transformers 4.57.6 / qwen-asr 0.0.6",
+      "package_list_diff_vs_historical": "name-normalization only (pip vs uv case/underscore display); zero version differences",
+      "editable_install_removed": "the historical venv depended on an EDITABLE vllm install pointing into /tmp/opencode/vllm-0.19.1; the fresh venv installs a real wheel (no /tmp dependency, no editable fragility)"
+    }
+  },
+  "wheels": {
+    "amd_torch_device_gfx11-2.10.0+rocm7.14.1-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "cc425f1c4879ffda53d2cc698dc2f8092a17874f2d9420a0afb127ce4b3939fd",
+      "bytes": 474554044,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "amd_torch_device_gfx1100-2.10.0+rocm7.14.1-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "17c8832db7a435e10eca3278e14bb7c873822d04b322293234a7eb54bb9f8c50",
+      "bytes": 47528585,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "amd_torchvision_device_gfx1100-0.25.0+rocm7.14.1-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "5fed04a8ea71b880a002a4ce7d4526e452ba1b8da355dfcec82b487947753bea",
+      "bytes": 124138,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "flash_attn-2.8.3-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "f5fbd5da6d510cfa5043a73dbb9cf8cd1f422b45edb783461775a1703175656a",
+      "bytes": 253781428,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "madmom-0.16.1-cp310-cp310-linux_x86_64.whl": {
+      "sha256": "a9b844f17ccf5de797e3684872fcf56a1f5c1c4d780a0cb2a40d2e562a5b5c81",
+      "bytes": 2107307,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "rocm-7.14.1-py3-none-any.whl": {
+      "sha256": "4dc55ba781cb847c17e9ffc25a01fd08c94f605eb65e28ffb319befacca29a95",
+      "bytes": 74192,
+      "provenance": "CACHED LOCAL WHEEL (historical wheel cache)"
+    },
+    "rocm_bootstrap-0.3.0-py3-none-any.whl": {
+      "sha256": "fcc18504b7f60b0482994d6c089f46807a0b58e3fe206921f43e61e54c52a894",
+      "bytes": 86338,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "rocm_sdk_core-7.14.1-py3-none-linux_x86_64.whl": {
+      "sha256": "33d11ee2cfcffe1f97c033146635f56df90a1cb8a7ff31fcf4a15cc05e459f41",
+      "bytes": 416001221,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "rocm_sdk_device_gfx1100-7.14.1-py3-none-linux_x86_64.whl": {
+      "sha256": "12b0e7ca53ca903a7a71a18e08f99e7579890a39986185a9ffd3f350b5eca33c",
+      "bytes": 214931034,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "rocm_sdk_libraries-7.14.1-py3-none-linux_x86_64.whl": {
+      "sha256": "54c501fc325883a76afc55e32da7eaccb17b1db98a9f6e053d7142d9c016cd15",
+      "bytes": 142994638,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "triton-3.6.0+rocm7.14.1-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "0b2951ec88c721396ccb8b03c929f1eb543794d35d56818abe45f89f15e6f44e",
+      "bytes": 346580289,
+      "provenance": "RECONSTRUCTED from pinned historical venv, RECORD-verified"
+    },
+    "vllm-0.19.1+rocm724-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "75bf6b1b950c18faa0cbc44ae366733b95a9b00533899f5c6270405dc3212ca5",
+      "bytes": 55244934,
+      "provenance": "BUILT from local ROCm source tree /tmp/opencode/vllm-0.19.1 (SETUPTOOLS_SCM_PRETEND_VERSION=0.19.1, VLLM_TARGET_DEVICE=rocm, in-place artifacts reused)"
+    }
+  },
+  "rocm_substitutions_vs_official_lock": [
+    "metrics lock torch 2.9.1 -> 2.10.0+rocm7.14.1 (wheel-cached; amd device/rocm-sdk wheels reconstructed RECORD-verified)",
+    "eval lock torch 2.7.0 -> 2.10.0+rocm7.14.1",
+    "Q3O judge: official vLLM PaperQ3OScorer (vllm 0.14.0 CUDA + flash-attn) -> RC7.x HF transformers judge adapter (metrics venv), identical protocol with disclosed identity",
+    "PER ASR: vLLM-native Qwen3-ASR 0.19.1+rocm724 (per-asr venv) on ROCm"
+  ],
+  "static_contract_checks": {
+    "fresh_checkout_cpu_test_battery": "688 passed, 37 skipped, 0 failed (excluding the sglang generation-stack file which requires the generation venv; including it: 690 passed + 9 sglang-import errors, identical in kind to any evaluator-only host)",
+    "rc73_integrity_tests": "47/47 passed (frozen verifier v1+v2, mutation-harness real-execution semantics, rc72 audit/parity)",
+    "profile_tool": "scripts/rc73_eval_profile.py \u2014 explicit q3o-legacy / q3o-corrected selection, distinct arm identities, per-arm output roots, no cross-arm receipt reuse"
+  },
+  "genuineness_statement": "New venvs created and populated package-by-package (uv from freeze files); no file copied from any historical venv EXCEPT the 10 non-pypi-retrievable AMD/ROCm wheels, which were reconstructed file-by-file from the pinned historical installation with per-file RECORD sha256+size verification (disclosed above). No pip-install of evaluator packages from the historical venvs occurred.",
+  "verdict": "FRESH_EVALUATOR_INSTALL_PASS"
+}

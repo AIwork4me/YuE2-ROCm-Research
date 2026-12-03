@@ -1,0 +1,836 @@
+{
+  "schema": "rc73/b04_processor_boundary_matrix/2",
+  "environment": {
+    "transformers": "4.57.6",
+    "torch": "2.10.0+rocm7.14.1",
+    "processor": "Qwen3OmniMoeProcessor @ pinned WSB snapshot 26291f79...",
+    "audio_token_id": 151675,
+    "conversation": "real judge structure: system + user[ audio..., text ] via apply_chat_template + qwen_omni_utils.process_mm_info",
+    "feature_extractor": {
+      "n_samples_effective": 480000,
+      "nb_max_frames_effective": 3000,
+      "chunk_length_effective": 30,
+      "config_declared_n_samples_ignored": 4800000,
+      "config_declared_nb_max_frames_ignored": 30000
+    }
+  },
+  "cases": [
+    {
+      "case": "duration_1s",
+      "n_audios": 1,
+      "original_lengths": [
+        16000
+      ],
+      "original_duration_s": [
+        1.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 1.16,
+        "input_ids_length": 39,
+        "audio_placeholder_tokens": 13,
+        "input_features_shape": [
+          1,
+          128,
+          100
+        ],
+        "input_features_bytes": 51200,
+        "feature_attention_mask_shape": [
+          1,
+          100
+        ],
+        "valid_frames": 100,
+        "effective_audio_seconds": 1.0,
+        "truncated": false
+      },
+      "corrected": {
+        "padded_lengths": [
+          16000
+        ],
+        "expected_vllm_num_frames": [
+          100
+        ],
+        "seconds": 0.0,
+        "input_ids_length": 39,
+        "audio_placeholder_tokens": 13,
+        "input_features_shape": [
+          1,
+          128,
+          100
+        ],
+        "input_features_bytes": 51200,
+        "feature_attention_mask_shape": [
+          1,
+          100
+        ],
+        "valid_frames": 100,
+        "effective_audio_seconds": 1.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_29s",
+      "n_audios": 1,
+      "original_lengths": [
+        464000
+      ],
+      "original_duration_s": [
+        29.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.2,
+        "input_ids_length": 403,
+        "audio_placeholder_tokens": 377,
+        "input_features_shape": [
+          1,
+          128,
+          2900
+        ],
+        "input_features_bytes": 1484800,
+        "feature_attention_mask_shape": [
+          1,
+          2900
+        ],
+        "valid_frames": 2900,
+        "effective_audio_seconds": 29.0,
+        "truncated": false
+      },
+      "corrected": {
+        "padded_lengths": [
+          464000
+        ],
+        "expected_vllm_num_frames": [
+          2900
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 403,
+        "audio_placeholder_tokens": 377,
+        "input_features_shape": [
+          1,
+          128,
+          2900
+        ],
+        "input_features_bytes": 1484800,
+        "feature_attention_mask_shape": [
+          1,
+          2900
+        ],
+        "valid_frames": 2900,
+        "effective_audio_seconds": 29.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_30s",
+      "n_audios": 1,
+      "original_lengths": [
+        480000
+      ],
+      "original_duration_s": [
+        30.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.19,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      },
+      "corrected": {
+        "padded_lengths": [
+          480000
+        ],
+        "expected_vllm_num_frames": [
+          3000
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_31s",
+      "n_audios": 1,
+      "original_lengths": [
+        496000
+      ],
+      "original_duration_s": [
+        31.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.19,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          496000
+        ],
+        "expected_vllm_num_frames": [
+          3100
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 429,
+        "audio_placeholder_tokens": 403,
+        "input_features_shape": [
+          1,
+          128,
+          3100
+        ],
+        "input_features_bytes": 1587200,
+        "feature_attention_mask_shape": [
+          1,
+          3100
+        ],
+        "valid_frames": 3100,
+        "effective_audio_seconds": 31.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_60s",
+      "n_audios": 1,
+      "original_lengths": [
+        960000
+      ],
+      "original_duration_s": [
+        60.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.19,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          960000
+        ],
+        "expected_vllm_num_frames": [
+          6000
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 806,
+        "audio_placeholder_tokens": 780,
+        "input_features_shape": [
+          1,
+          128,
+          6000
+        ],
+        "input_features_bytes": 3072000,
+        "feature_attention_mask_shape": [
+          1,
+          6000
+        ],
+        "valid_frames": 6000,
+        "effective_audio_seconds": 60.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_180s",
+      "n_audios": 1,
+      "original_lengths": [
+        2880000
+      ],
+      "original_duration_s": [
+        180.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.15,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          2880000
+        ],
+        "expected_vllm_num_frames": [
+          18000
+        ],
+        "seconds": 0.21,
+        "input_ids_length": 2366,
+        "audio_placeholder_tokens": 2340,
+        "input_features_shape": [
+          1,
+          128,
+          18000
+        ],
+        "input_features_bytes": 9216000,
+        "feature_attention_mask_shape": [
+          1,
+          18000
+        ],
+        "valid_frames": 18000,
+        "effective_audio_seconds": 180.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_300s",
+      "n_audios": 1,
+      "original_lengths": [
+        4800000
+      ],
+      "original_duration_s": [
+        300.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.2,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          4800000
+        ],
+        "expected_vllm_num_frames": [
+          30000
+        ],
+        "seconds": 0.31,
+        "input_ids_length": 3926,
+        "audio_placeholder_tokens": 3900,
+        "input_features_shape": [
+          1,
+          128,
+          30000
+        ],
+        "input_features_bytes": 15360000,
+        "feature_attention_mask_shape": [
+          1,
+          30000
+        ],
+        "valid_frames": 30000,
+        "effective_audio_seconds": 300.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "duration_355s",
+      "n_audios": 1,
+      "original_lengths": [
+        5680000
+      ],
+      "original_duration_s": [
+        355.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.18,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          5680000
+        ],
+        "expected_vllm_num_frames": [
+          35500
+        ],
+        "seconds": 0.21,
+        "input_ids_length": 4641,
+        "audio_placeholder_tokens": 4615,
+        "input_features_shape": [
+          1,
+          128,
+          35500
+        ],
+        "input_features_bytes": 18176000,
+        "feature_attention_mask_shape": [
+          1,
+          35500
+        ],
+        "valid_frames": 35500,
+        "effective_audio_seconds": 355.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "hop_exact_multiple",
+      "n_audios": 1,
+      "original_lengths": [
+        480000
+      ],
+      "original_duration_s": [
+        30.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.01,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      },
+      "corrected": {
+        "padded_lengths": [
+          480000
+        ],
+        "expected_vllm_num_frames": [
+          3000
+        ],
+        "seconds": 0.28,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "hop_one_below",
+      "n_audios": 1,
+      "original_lengths": [
+        479999
+      ],
+      "original_duration_s": [
+        30.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.09,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          2999
+        ],
+        "input_features_bytes": 1535488,
+        "feature_attention_mask_shape": [
+          1,
+          2999
+        ],
+        "valid_frames": 2999,
+        "effective_audio_seconds": 29.99,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          480000
+        ],
+        "expected_vllm_num_frames": [
+          3000
+        ],
+        "seconds": 0.3,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      }
+    },
+    {
+      "case": "hop_one_above",
+      "n_audios": 1,
+      "original_lengths": [
+        480001
+      ],
+      "original_duration_s": [
+        30.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.19,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": true
+      },
+      "corrected": {
+        "padded_lengths": [
+          480160
+        ],
+        "expected_vllm_num_frames": [
+          3001
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 417,
+        "audio_placeholder_tokens": 391,
+        "input_features_shape": [
+          1,
+          128,
+          3001
+        ],
+        "input_features_bytes": 1536512,
+        "feature_attention_mask_shape": [
+          1,
+          3001
+        ],
+        "valid_frames": 3001,
+        "effective_audio_seconds": 30.01,
+        "truncated": false
+      }
+    },
+    {
+      "case": "empty_input",
+      "n_audios": 1,
+      "original_lengths": [
+        0
+      ],
+      "original_duration_s": [
+        0.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "exception": "RuntimeError: Expected 2D or 3D (batch mode) tensor with possibly 0 batch size and other non-zero dimensions for input, but got: [1, 1, 0]"
+      },
+      "corrected": {
+        "exception": "RuntimeError: Expected 2D or 3D (batch mode) tensor with possibly 0 batch size and other non-zero dimensions for input, but got: [1, 1, 0]"
+      }
+    },
+    {
+      "case": "unsupported_rate_48k_passed_as_16k",
+      "n_audios": 1,
+      "original_lengths": [
+        480000
+      ],
+      "original_duration_s": [
+        30.0
+      ],
+      "prompt_char_length": 177,
+      "legacy": {
+        "seconds": 0.19,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      },
+      "corrected": {
+        "padded_lengths": [
+          480000
+        ],
+        "expected_vllm_num_frames": [
+          3000
+        ],
+        "seconds": 0.2,
+        "input_ids_length": 416,
+        "audio_placeholder_tokens": 390,
+        "input_features_shape": [
+          1,
+          128,
+          3000
+        ],
+        "input_features_bytes": 1536000,
+        "feature_attention_mask_shape": [
+          1,
+          3000
+        ],
+        "valid_frames": 3000,
+        "effective_audio_seconds": 30.0,
+        "truncated": false
+      },
+      "sampling_rate_note": "48kHz waveform handed over as raw float array; the processor assumes FE sampling_rate (16kHz); no resampling, no error \u2014 silent duration reinterpretation"
+    },
+    {
+      "case": "multiple_audio_inputs",
+      "n_audios": 2,
+      "original_lengths": [
+        32000,
+        48000
+      ],
+      "original_duration_s": [
+        2.0,
+        3.0
+      ],
+      "prompt_char_length": 218,
+      "legacy": {
+        "seconds": 0.0,
+        "input_ids_length": 93,
+        "audio_placeholder_tokens": 65,
+        "input_features_shape": [
+          2,
+          128,
+          300
+        ],
+        "input_features_bytes": 307200,
+        "feature_attention_mask_shape": [
+          2,
+          300
+        ],
+        "valid_frames_per_audio": [
+          200,
+          300
+        ],
+        "truncated_per_audio": [
+          false,
+          false
+        ]
+      },
+      "corrected": {
+        "padded_lengths": [
+          32000,
+          48000
+        ],
+        "expected_vllm_num_frames": [
+          200,
+          300
+        ],
+        "seconds": 0.01,
+        "input_ids_length": 93,
+        "audio_placeholder_tokens": 65,
+        "input_features_shape": [
+          2,
+          128,
+          300
+        ],
+        "input_features_bytes": 307200,
+        "feature_attention_mask_shape": [
+          2,
+          300
+        ],
+        "valid_frames_per_audio": [
+          200,
+          300
+        ],
+        "truncated_per_audio": [
+          false,
+          false
+        ]
+      }
+    }
+  ],
+  "context_limit_probe_corrected": {
+    "600": {
+      "input_ids_length": 7826,
+      "audio_placeholder_tokens": 7800,
+      "input_features_bytes": 30720000
+    },
+    "900": {
+      "input_ids_length": 11726,
+      "audio_placeholder_tokens": 11700,
+      "input_features_bytes": 46080000
+    },
+    "1200": {
+      "input_ids_length": 15626,
+      "audio_placeholder_tokens": 15600,
+      "input_features_bytes": 61440000
+    },
+    "1500": {
+      "input_ids_length": 19526,
+      "audio_placeholder_tokens": 19500,
+      "input_features_bytes": 76800000
+    },
+    "1800": {
+      "input_ids_length": 23426,
+      "audio_placeholder_tokens": 23400,
+      "input_features_bytes": 92160000
+    },
+    "2400": {
+      "input_ids_length": 31226,
+      "audio_placeholder_tokens": 31200,
+      "input_features_bytes": 122880000
+    }
+  },
+  "fe_mask_vs_vllm_frame_probe": {
+    "with_hop_padding": {
+      "n=479999->padded 480000": {
+        "vllm_frames": 3000,
+        "FE_mask_len": 3000,
+        "FE_mask_sum": 3000,
+        "equal": true
+      },
+      "n=480001->padded 480160": {
+        "vllm_frames": 3001,
+        "FE_mask_len": 3001,
+        "FE_mask_sum": 3001,
+        "equal": true
+      },
+      "n=960001->padded 960160": {
+        "vllm_frames": 6001,
+        "FE_mask_len": 6001,
+        "FE_mask_sum": 6001,
+        "equal": true
+      },
+      "n=5680000 (already multiple)": {
+        "vllm_frames": 35500,
+        "FE_mask_len": 35500,
+        "FE_mask_sum": 35500,
+        "equal": true
+      }
+    },
+    "without_hop_padding": {
+      "n=479999": {
+        "FE_mask_sum": 2999,
+        "vllm_semantics_would_be": 2998,
+        "off_by": 1
+      },
+      "n=960001": {
+        "FE_mask_sum": 6000,
+        "vllm_semantics_would_be": 5999,
+        "off_by": 1
+      }
+    },
+    "conclusion": "After hop-padding the FE-derived feature_attention_mask equals the vLLM frame count exactly; without padding the FE mask is floor(n/hop) while vLLM uses floor(n/hop)-1 \u2014 the RC7.2 corrected adapter does BOTH the hop-pad and the authoritative mask override, which is therefore necessary and sufficient for vLLM parity."
+  },
+  "minimal_reproducer_result": {
+    "script": "reports/w7900_rc7_3_b/B04_UPSTREAM_MINIMAL_REPRODUCER.py",
+    "environment": "WSB official metrics venv (transformers 4.57.6, torch 2.10.0+rocm7.14.1, CPU)",
+    "input": "synthetic 355.0 s sine tone, no lyrics",
+    "result": {
+      "legacy_frames": 3000,
+      "legacy_placeholders": 390,
+      "legacy_effective_s": 30.0,
+      "corrected_frames": 35500,
+      "corrected_placeholders": 4615,
+      "corrected_effective_s": 355.0
+    },
+    "exit": 0,
+    "verdict": "REPRODUCED (30 s default truncation; config n_samples is inert)",
+    "frames_per_placeholder_ratio": 7.6923076923076925
+  },
+  "generated_at_utc_note": "2026-12-03, original W7900 host, CPU-only",
+  "regression_test_execution": {
+    "file": "tests/test_rc73_q3o_processor_boundary.py",
+    "metrics_venv_manual_runner": "14/14 real assertions passed (3 shim artifacts from the pytest-free runner: 2 parametrize expansion no-ops, 1 missing pytest.raises shim) \u2014 see B04_Q3O_CPU_REGRESSION_REPORT.md",
+    "system_python_battery": "1 skipped (pinned model/transformers absent) \u2014 public CI stays green",
+    "reproducer": "B04_UPSTREAM_MINIMAL_REPRODUCER.py exit 0, all 6 checks OK"
+  }
+}

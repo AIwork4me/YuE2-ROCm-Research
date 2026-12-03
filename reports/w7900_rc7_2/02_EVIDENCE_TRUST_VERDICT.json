@@ -1,0 +1,51 @@
+{
+ "schema": "rc72/evidence_trust/1",
+ "generated_at_utc": "2026-12-02T15:29:02Z",
+ "audit_of_real_tree": {
+  "campaign": "PASS",
+  "per": "PASS",
+  "selection": "PASS",
+  "metrics": "PASS",
+  "q3o": "PASS",
+  "cross_join": "PASS"
+ },
+ "total_problems": 0,
+ "trusted_root_live_ok": true,
+ "recomputation_vs_rc71_published": {
+  "per_full_micro": {
+   "recomputed": 13.535146,
+   "published": 13.5351,
+   "verdict": "RECOMPUTED_MATCH"
+  },
+  "per_selected_micro": {
+   "recomputed": 8.702155,
+   "published": 8.702155,
+   "verdict": "RECOMPUTED_MATCH"
+  },
+  "songbench": {
+   "recomputed": 6.74099,
+   "published": 6.74099,
+   "verdict": "RECOMPUTED_MATCH"
+  },
+  "mulan": {
+   "recomputed": 0.507012,
+   "published": 0.507012,
+   "verdict": "RECOMPUTED_MATCH"
+  },
+  "allmusiccaps": {
+   "recomputed": 0.407567,
+   "published": 0.407567,
+   "verdict": "RECOMPUTED_MATCH"
+  },
+  "q3o": {
+   "recomputed": 4.363322,
+   "published": 4.363322,
+   "verdict": "RECOMPUTED_MATCH"
+  }
+ },
+ "INDEPENDENT_AUDIT_TRUST_VERDICT": "PASS",
+ "FROZEN_EVIDENCE_INTEGRITY_VERDICT": "PASS (83,390 files / 78.7 GB hashed at freeze; M8.5 re-verification pending at release)",
+ "FULL_GENERATION_EVIDENCE_VERDICT": "PASS (384/384 identities bound, audio decoded, 0 problems)",
+ "FIVE_METRIC_EVIDENCE_VERDICT": "PASS (all five recomputed from raw receipts; values identical to published)",
+ "scope_note": "Receipt integrity, execution provenance and physical GPU identity are proven; scientific equivalence to the official CUDA evaluator is a separate question (M3/M4/M5)."
+}

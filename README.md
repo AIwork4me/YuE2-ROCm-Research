@@ -1,37 +1,184 @@
 # YuE2-ROCm-Research
-## Scientific evaluation, runtime optimization and reproducible engineering for YuE2 on AMD ROCm
 
-**Research repository — not a stable end-user release.** This repository preserves experimental code, benchmark methodology, negative results and evidence. The former names were YuE2-SGLang-ROCm and YuE2-ROCm; use the current repository URL for new clones and links. Historical commit identities remain unchanged.
+## Scientific evaluation, runtime optimization and reproducible engineering
 
-**Current research closure (2026-12-03):** [RC7.2 evidence / PR #22](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/22), [RC7.3-A CPU reconciliation / PR #23](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/23), and [RC800–RC803 governance audit](docs/RESEARCH_CLOSURE_RC800_803.md). These draft research branches have not been merged into main. The RC7.3-A source head is `5d59f5b3d969eb57ea74da7d949dd088d6755836`; RC7.3-B physical/evidence closure remains pending remote verification. No stable product release, independent qualification or publication approval is claimed.
+**Research only — not a stable end-user release.** PR #25 archives YR-PERF-1.0–1.3 on Radeon 8060S Windows Native HIP and WSL2. See [Windows/WSL2 report](reports/windows_gfx1151/yr_perf_1_3/FINAL_REPORT_CN.md). Author 180s/78s reproduction, native realtime, VAE tiled equality and product promotion remain unqualified. YR-PERF-1.4 is separate. RC805 integrates the two research lines for review; rights and physical runtime qualification remain open. See [RC805 handoff](docs/RC805_INTEGRATION.md).
 
-The reproduction overview below is the historical 2026-10-17 snapshot, not the latest runtime or evaluator claim.
+**Status (RC7.3-B — conditional single-host developer reference):** RC7.3-B closed the remaining evidence legs on the original W7900D host: **83,390/83,390 frozen entries fully re-hashed** (0 modified/missing/error, re-verified again after all experiments); the hardened raw-evidence audit and five-metric recomputation re-executed ALL-PASS with every published value reproduced exactly; mutation assurance re-executed 31/31 KILLED with expected codes; the Q3O processor boundary regression reproduced the 30 s truncation defect and its fix at source level (upstream reproducer included); a **genuinely fresh evaluator workspace** (4 new venvs, freeze-pinned, model hashes verified) physically re-ran all five metrics on frozen audio — SongBench/MuLan/AMC 24/24 receipts byte-equal, Q3O corrected 8/8 token-identical, PER with 8/8 selection identity; the PER anomalies were reproduced to 4 decimals with mechanisms adjudicated (audio-level attractors + batch-context sensitivity); active cancellation + unfinished-slot resume now proven for both generation and evaluator. Historical RC7.1/RC7.2 results (Q3O legacy 4.363322 / corrected 4.699324, PER 8.702155%, SongBench 6.74099, MuLan 0.507012, AMC 0.407567) are unchanged — RC7.3-B is verification, not rescoring.
 
-Independent, evidence-first reproduction of YuE2 (`m-a-p/YuE2-3B`) song generation on
-AMD GPUs under Linux-native ROCm, using the SGLang and SGLang-Omni `yue2` branches from
-upstream PR [sgl-project/sglang#42106](https://github.com/sgl-project/sglang/pull/42106).
+- **Performance reference:** 384 candidates in 26.26 h; per-candidate RTF mean 1.007, P50 0.99. A 39.9 s naturally ended sample took 35.9 s server / 51.4 s client, not a reliable 40 s duration guarantee (1/40 duration hits — duration control is EXCLUDED from the developer-reference scope). 374/384 both-stage EOS; 10 truncations retained. The historical "+15.7% throughput" was a mixed-denominator comparison; the same-denominator (request-occupied) figure is +23.93%.
+- **Reproduction:** seven source-pinned patches and opt-in `performance-rc7` profile; fresh-workspace evaluator installation + physical five-metric pilot now PASS (same-host); independent host/human reproduction and author/AMD acceptance remain open.
+- **Evidence boundaries:** 83,390/83,390 protected entries fully verified (symlink entries verified at resolved target, disclosed). Five historical restricted-content blobs + one text-bearing window in the historical RC7.2 final report require owner/rights disposition. No publication or independent release approval claimed.
 
-**Yes — YuE2 runs end-to-end on AMD ROCm today**, on two independently verified AMD GPU platforms:
+See the [RC7.3-B final report](reports/w7900_rc7_3_b/FINAL_REPORT_ZH.md), the [evidence-derived gate ledger](reports/w7900_rc7_3_b/B10_RECONCILED_GATE_LEDGER.json), [RC7.3-A reconciliation](reports/w7900_rc7_3_a/RC73_A_REPORT.md), and [historical RC7.2 reports](reports/w7900_rc7_2/). The older RC7.1 and RC7 records below are retained for lineage, not current release authority.
 
-- **AMD Radeon 8060S (gfx1151, Ryzen AI MAX+ PRO 395)** — SGLang path, full official
-  WildSongBench: 384/384 candidates, strict audit `FULL`, official scoring complete.
-- **AMD Radeon PRO W7900 48 GB (gfx1100)** — both the original SGLang path and the
-  SGLang-Omni path: two independent full 384/384 WildSongBench runs with matching
-  quality, plus BS=1/concurrency serving benchmarks.
+**Evaluator arms (EXPLICIT selection — the legacy command never silently runs the corrected metric):**
 
-**Nothing is merged upstream yet.** All five related PRs were still open at the
-2026-10-17 verification (see [Upstream merge status](#10-upstream-merge-status)).
-Our code contributions live as PRs against the author's forks — see the
-[contribution tracker](#5-existing-upstream-contributions).
-All evidence is in this repository: start from the
-[Evidence index](#7-evidence-and-verification-index) or
-[`docs/EVIDENCE_INDEX.md`](docs/EVIDENCE_INDEX.md).
+```bash
+# corrected full-audio Q3O (the RC7.2 fix; arm identity fb0dc1c4…/fresh ed29a97e…):
+python3 scripts/rc73_eval_profile.py --profile all-corrected \
+    --repo <repo> --evaluator-root <wsb_metrics> --per-venv <per-asr python> \
+    --campaign <campaign_dir> --out <eval_out> --exec
+# legacy 30 s-truncated Q3O (RC7.1 numerical reproducibility; arm identity e1f61650…):
+python3 scripts/rc73_eval_profile.py --profile all-legacy ... --exec
+```
 
-> Status snapshot verified 2026-10-17 against `main` @ `038acf2b`,
-> `validation/gfx1100-rocm7141` @ `137ce40d`, and the live GitHub API.
+**Quickstart (performance profile, gfx1100):**
+
+```bash
+# 1. build the frozen optimized runtime (idempotent, tree-hash gated)
+python3 scripts/reference_cli.py install --profile performance-rc7 --workspace /data/yue2
+# 2. generate one song (GPU lock supervised, fail-closed receipts)
+python3 scripts/reference_cli.py generate --profile performance-rc7 --workspace /data/yue2 --lyrics my.txt --out-dir /tmp/song
+# 3. enable the two documented optimization envs (already the profile default):
+export MIOPEN_FIND_MODE=2        # VAE: full-song 213s -> 3.7s on gfx1100
+export SGLANG_YUE2_JIT_GEMV=1    # AR decode: -10-20%/token (quality-gated)
+# 4. WildSongBench full campaign (384 candidates, official protocol)
+python3 scripts/rc71_campaign_driver.py --runs runs/<run_id> --run-id <run_id> \
+    --generation-identity <identity.json> --arm B3
+# 5. five-metric evaluation with EXPLICIT arm selection (see rc73_eval_profile.py):
+#    all-corrected = full-audio Q3O (RC7.2 fix); all-legacy = RC7.1 semantics
+python3 scripts/rc73_eval_profile.py --profile all-corrected --campaign runs/<run_id> --out eval/ --exec
+```
+
+**Status (2026-11-28, RC6.1 — v1.0-rc2, this branch):** Developer Trust +
+Five-Metric Scientific Closure. Scoreboard B (corrected vLLM selection S_V)
+now has ALL FIVE metrics — Q3O(S_V) evaluated 192/192 with 132
+identity-verified receipt reuse + 60 newly scored (see
+[RC6.1 reports](reports/developer_reference/rc6_1/)). The developer
+verifier is fail-closed with scope-labelled verdicts
+(VERIFIED_FIRST_SONG / VERIFIED_BENCHMARK_PILOT / VERIFIED_FULL_GENERATION /
+VERIFIED_FULL_BENCHMARK / VERIFIED_REFERENCE_RUN — never an unscoped
+VERIFIED); ASR identity is strictly hash-bound with atomic supersede
+resume; installation is idempotent and pinned to the frozen upstream SHA
+with no branch fallback; all reference GPU work shares ONE physical
+BDF-keyed lock domain across workspaces; the RC6 VRAM contradiction is
+root-caused (capacity/usage conflation — generation peak 29.7 GiB
+card-total) and percentiles are recomputed with a declared estimator.
+Known-open: official CUDA same-audio comparisons, off-machine backup,
+author/AMD acceptance, independent-host reproduction (honestly labelled,
+never claimed).
+
+**Status (2026-11-27, RC5.1 — FINAL, this branch):** the complete
+WildSongBench reproduction on the author's latest SGLang stack
+(`c67d541a`, PR sgl-project/sglang#42106) is **done end-to-end on the
+W7900D**: 384/384 candidates generated with zero failures (380/384
+byte-identical to the previous stack's run — the 4 differences are
+FLAC-encoder-build-only), full official five-metric evaluation
+(SongBench 6.736891 · PER 17.7699% frozen / **8.4488% vLLM-corrected arm vs
+paper 8.44%** · MuLan 0.509395 · AllMusicCaps 0.405181 · Q3O 4.393986/5
+ROCm-adapted 192/192), and the PER gap root-caused with a same-audio
+engine matrix: the transformers ASR substitution's repetition loop, escaped
+by vLLM, invariant to precision/attention/batch/device. Q3O runs stably on
+48 GB (34 GPU + 14 CPU MoE layers, deterministic tie-break, 5-run
+token-identical). Off-machine backup, official CUDA comparison and
+author/AMD approval remain open (see the gate ledger). All evidence:
+[RC5.1 reports](reports/w7900_rc5/rc5_1/) and
+[FINAL_REPORT_ZH.md](reports/w7900_rc5/rc5_1/FINAL_REPORT_ZH.md).
+
+**Status (2026-11-22, RC4.1, historical):** both official WildSongBench campaigns on this
+W7900D rig are complete and frozen — Arm A (native PyTorch) 384/384 FULL and
+Arm B (SGLang) 384/384 FULL with zero generation failures, official frozen
+four-metric scoring, and 384/384 candidate-identity reverification (RC3).
+RC4 added a fresh-clone end-to-end developer reproduction (both paths
+generate complete songs on a clean workspace), runtime-reliability evidence,
+and W7900 performance/resource boundaries. RC4.1 added fail-loud GPU
+execution identity (`scripts/gpu_identity.py`), real generation readiness
+(`scripts/server_readiness.py` — HTTP 200 alone is never treated as
+generation-ready), a full server lifecycle wrapper
+(`scripts/campaign_ops/run_with_server.sh`, GPU lock held for the whole
+session), a bounded input contract (`scripts/input_budget.py`), and
+audited evidence consistency (791 raw rows reconciled). PER cross-evaluator
+parity (CUDA-side) remains **OPEN**; no YuE2-author or AMD publication
+approval is implied. See [RC4 reports](reports/w7900_rc4/),
+[RC4.1 reports](reports/w7900_rc4_1/) and the
+[evidence index](docs/EVIDENCE_INDEX.md).
+
+**Status (2026-11-24, RC5 — historical snapshot, SUPERSEDED by RC5.1):** the
+author's latest SGLang PR
+head (`c67d541a`) is frozen and runs natively on the W7900D with only two
+import-guard patches; the RC4.1 GPU-lock race is reproduced and closed by a
+single-owner lifecycle supervisor (`scripts/gpu_lifecycle.py`); the 384-song
+campaign with the latest runtime was started (its first 12 pre-registered
+pilot candidates were byte-identical to the frozen historical Arm B audio)
+and later **completed and fully evaluated by RC5.1** — see the superseded
+snapshot [INTERIM_STATUS_ZH.md](reports/w7900_rc5/INTERIM_STATUS_ZH.md)
+and the final [RC5.1 reports](reports/w7900_rc5/rc5_1/).
+
+Run the official YuE2 weights (m-a-p/YuE2-3B) on AMD Radeon GPUs through two
+verified paths on the same hardware:
+
+1. **Native PyTorch** — the official `yue2-infer` pipeline (`torch-eager`
+   public-SDPA backend on ROCm), including the official WildSongBench
+   benchmark generation path.
+2. **SGLang serving** — HTTP generation via the authors' SGLang integration
+   (PR sgl-project/sglang#42106, **still unmerged** — not an official
+   SGLang release) with ROCm capability guards.
+
+### Tested hardware (receipted)
+
+| GPU | Status |
+|---|---|
+| AMD Radeon PRO W7900D 48GB (gfx1100) | **CURRENT RIG**: RC2/RC3 campaigns Arm A + Arm B 384/384 FULL with official scoring; RC4 fresh-clone reproduction + performance boundaries (2026-11-22) |
+| AMD Radeon PRO W7900 48GB (gfx1100) | **HISTORICAL** (prior image, 2026-11-14 receipts): SGLang 384/384 scored |
+| AMD Radeon 8060S 32GB (gfx1151) | Historical 384/384 campaign (SGLang) |
+
+### Quick start (copy-paste; see docs/QUICKSTART.md for receipts)
+
+```bash
+git clone https://github.com/AIwork4me/YuE2-ROCm-Research.git && cd YuE2-SGLang-ROCm
+python3 scripts/check_environment.py
+export YUE2_WORKSPACE=/data/yue2    # large-volume workspace
+python3 scripts/download_pins.py --workspace $YUE2_WORKSPACE    # SHA256-verified pins
+# Verify REAL GPU execution (fail-loud; no silent CPU fallback):
+$YUE2_WORKSPACE/environments/yue2-gfx1100/bin/python scripts/gpu_identity.py verify --expect-arch gfx1100
+# Path A (native PyTorch): official generate.py with --backend torch-eager
+# Path B (SGLang, session-scoped: boot -> use -> verified stop, GPU-locked):
+bash scripts/campaign_ops/run_with_server.sh --log-dir $YUE2_WORKSPACE/logs -- \
+  curl -s http://127.0.0.1:31000/v1/models
+# While a server runs, check GENERATION readiness (not just HTTP health):
+$YUE2_WORKSPACE/environments/yue2-gfx1100/bin/python scripts/server_readiness.py \
+  check --receipt $YUE2_WORKSPACE/logs/rws_server_identity/server-identity.json
+```
+
+### Official WildSongBench comparison
+
+See [docs/RESULTS.md](docs/RESULTS.md): the Nov 2026 SGLang W7900 run
+completed 384/384 and scored SongBench **6.7376**, MuLan **0.5093**,
+AllMusicCaps **0.4056**, and PER **17.77%**, compared with the official
+8.44% PER. The native PyTorch (Arm A) full run is also complete — 384/384,
+official frozen four-metric scoring (PER micro 17.01%, MuLan 0.510, AMC
+0.405; see the evidence index). The PER tail is characterized but **its
+cross-backend root cause is NOT established**. No official quality-parity
+claim is made.
+
+### Real measured performance (W7900D, RC4 frozen campaign n=384/arm + RC4 fresh)
+
+| Path | Full-song wall P50 (campaign / RC4 fresh-warm) | Peak VRAM |
+|---|---|---|
+| PyTorch torch-eager (native) | 706.4 s / 630.4 s (fresh n=7) | GPU allocations ~0.35 GiB (24 GiB streaming budget) |
+| SGLang server | 275.3 s / 248.3 s (fresh-warm n=14) | 47.1 GiB (pilot) / 51.5 decimal GB = 47.98 GiB (campaign — card saturation) |
+
+Audio real-time multiplier (audio s per wall s): SGLang 0.791 mean,
+native 0.309 mean (campaign). Cold boot to /health 30 s; first request
++50–120 s. Sources and raw rows: `reports/w7900_rc4/03_PERFORMANCE_RAW.csv`
+(791 rows), audited by `scripts/verify_rc4_evidence_consistency.py`.
+Historical RC2-era figures remain in [docs/RESULTS.md](docs/RESULTS.md).
+
+### Limitations & upstream status (honest, always current)
+
+- YuE2 weights are **CC BY-NC 4.0** (individual-creator monetization grant
+  exists; companies need a license). No weights or benchmark lyrics are
+  redistributed here.
+- SGLang YuE2 support is **unmerged upstream** (PR #42106 snapshot, pinned
+  commit `c67d541a`); PER numbers are labelled with the evaluator arm
+  (frozen transformers arm 17.77% / corrected vLLM arm 8.4488% vs paper
+  8.44%); Q3O on 48 GB runs via the **ROCm-adapted judge** (192/192,
+  official equivalence NOT_ESTABLISHED).
+- Details: `docs/KNOWN_LIMITATIONS.md`, `docs/COMPATIBILITY_MATRIX.md`,
+  `reports/developer_reference/` (RC6 developer reproduction reference).
 
 ---
-
 ## Contents
 
 1. [Executive summary](#1-executive-summary)
@@ -296,7 +443,11 @@ More in [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
   custom category/entropy sweep; Actions logs sampled). **No credentials or true
   secrets were found.** Methodology, scope and limitations:
   [`docs/PUBLIC_SECURITY_REVIEW.md`](docs/PUBLIC_SECURITY_REVIEW.md).
-- **Provenance and rights**: PR #7 redacted known restricted benchmark text from the current tree. Historical objects can still carry such text; RC7.2 reported five historical findings, and full current all-ref rights/security clearance has not been established. Do not redistribute WildSongBench lyrics, transcriptions, raw audio or model weights on the basis of this repository's MIT license. See the [current governance audit](docs/RESEARCH_CLOSURE_RC800_803.md) and preserve historical security reports as dated snapshots.
+- **Provenance**: benchmark evidence files contain WildSongBench prompt text
+  (song lyrics) and ASR transcriptions of model-generated audio, reproduced for
+  scientific reproducibility. The WildSongBench dataset card currently declares
+  **no license**; third-party rights in that content are reserved by its authors
+  and no redistribution license is claimed beyond referencing it here.
 - Environment receipts intentionally record internal host details (paths, GPU
   device names) for reproducibility; no credentials appear in them (the one
   `gh auth status` capture is token-masked by the tool itself).
@@ -321,8 +472,11 @@ Verified live 2026-10-17 via the GitHub API:
 
 ## 11. Licensing and acknowledgments
 
-- Original repository code: **MIT** ([`LICENSE`](LICENSE)); third-party code, patches, models, datasets and evidence retain their applicable terms and attribution.
-- [YuE2 weights](https://huggingface.co/m-a-p/YuE2-3B) use CC BY-NC 4.0; the [upstream MODEL_LICENSE](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE) includes a limited individual-creator permission. Do not infer corporate commercial-use permission or rights in benchmark lyrics or generated audio from the code license. See the [current governance audit](docs/RESEARCH_CLOSURE_RC800_803.md).
+- Code and documentation in this repository: **MIT** ([`LICENSE`](LICENSE)).
+- Evidence artifacts reproduce third-party content where noted: WildSongBench
+  prompts/lyrics and the frozen evaluator bundle are owned by their authors
+  (m-a-p / YuE2 team); model weights follow their own Hugging Face licenses.
+  See §9 and [`docs/PUBLIC_SECURITY_REVIEW.md`](docs/PUBLIC_SECURITY_REVIEW.md).
 - Thanks to the YuE2 authors (`m-a-p`) for publishing the model, the WildSongBench
   benchmark and the frozen evaluator; to `yiakwy-xpu-ml-framework-team` for the
   `yue2` SGLang/Omni integration work these experiments build on and for hosting

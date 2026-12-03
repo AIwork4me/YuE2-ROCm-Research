@@ -1,0 +1,92 @@
+{
+ "schema": "rc72/developer_acceptance_matrix/1",
+ "generated_at_utc": "2026-12-02T23:53:16Z",
+ "journey_steps": [
+  {
+   "step": "clone",
+   "verdict": "PASS",
+   "evidence": "fresh-ws install receipt (RC7.1, re-audited)"
+  },
+  {
+   "step": "doctor",
+   "verdict": "PASS",
+   "evidence": "reference_cli doctor + gpu_identity verify (fail-closed, GPU_EXECUTION_VERIFIED)"
+  },
+  {
+   "step": "install performance-rc7",
+   "verdict": "PASS",
+   "evidence": "7/7 patches, tree a6bfc249, venv, pins"
+  },
+  {
+   "step": "install again (idempotency)",
+   "verdict": "PASS",
+   "evidence": "double-install bit-identical"
+  },
+  {
+   "step": "freeze generation identity",
+   "verdict": "PASS",
+   "evidence": "runtime identity receipt"
+  },
+  {
+   "step": "generate complete original song",
+   "verdict": "PASS",
+   "evidence": "fresh_ws_generation.json (133.9 s)"
+  },
+  {
+   "step": "verify model/runtime/GPU identity",
+   "verdict": "PASS",
+   "evidence": "trusted-root live_ok=true"
+  },
+  {
+   "step": "fixed benchmark pilot",
+   "verdict": "PASS",
+   "evidence": "RC7.1 Mode F/B3 + 03_NATURAL_COMPLETE_SONG_BENCHMARK"
+  },
+  {
+   "step": "run PER (384x4 + selection)",
+   "verdict": "PASS",
+   "evidence": "eval_full per_full + v2 audit"
+  },
+  {
+   "step": "run SongBench/MuLan/AMC (selected-192)",
+   "verdict": "PASS",
+   "evidence": "metric receipts + recomputation"
+  },
+  {
+   "step": "run Q3O (selected-192)",
+   "verdict": "PASS",
+   "evidence": "legacy + RC7.2 corrected full-audio arm (192/192)"
+  },
+  {
+   "step": "verify all five metrics",
+   "verdict": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT (0 problems)"
+  },
+  {
+   "step": "compare with reference scope",
+   "verdict": "PASS",
+   "evidence": "05_OFFICIAL_REFERENCE_COMPARISON.json"
+  },
+  {
+   "step": "cancel/resume",
+   "verdict": "PASS",
+   "evidence": "06_CANCEL_RESUME_RECEIPTS.json (live drill)"
+  },
+  {
+   "step": "package evidence",
+   "verdict": "PASS",
+   "evidence": "frozen manifests + receipts"
+  },
+  {
+   "step": "verified shutdown",
+   "verdict": "PASS",
+   "evidence": "lifecycle verified stop in drill phase 2/3"
+  },
+  {
+   "step": "fresh-workspace evaluator install leg",
+   "verdict": "NOT_RUN",
+   "evidence": "network install not executed in RC7.2; same-hash evaluator environments used (disclosed)"
+  }
+ ],
+ "DEVELOPER_REFERENCE_VERDICT": "CONDITIONAL_PASS \u2014 engineering-ready on this host; fresh-workspace evaluator INSTALL leg and independent-host reproduction NOT_RUN (disclosed); production default remains opt-in."
+}

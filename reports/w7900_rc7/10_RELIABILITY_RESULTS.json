@@ -1,0 +1,35 @@
+{
+  "schema": "rc7/w7900_reliability_results/1",
+  "generated_at_utc": "2026-11-30T07:30:00Z",
+  "gpu": "AMD Radeon PRO W7900D gfx1100 48GiB UUID GPU-14588db1c8f9ccba",
+  "vaE_decode_stability": {
+    "matrix": "5 lengths x 4 rounds = 20 consecutive decode_tiled (20/40/60/120/130.3s)",
+    "result": "20/20 success, 0 OOM, 0 non-finite, warm RTF 0.011-0.012, VRAM flat 14.46 GiB from round 2"
+  },
+  "end_to_end_campaign": {
+    "matrix": "4 arms x 3 seeds x (1 cold + 1 warm request) = 24 requests + Mode C 4 boots x 2 requests = 8",
+    "result": "0 crashes, 0 OOM, 0 illegal outputs, all audio 48kHz stereo, all arms complete 40.0/50.0s audio; GPU lock held per session by the single-owner lifecycle supervisor; every server stopped cleanly (verified stop + port check by run_with_server.sh)"
+  },
+  "gpu_lifecycle": {
+    "lock_domain": "/var/lock/yue2-gpu/gpu-0000:03:00.0.lock (BDF-keyed, shared across workspaces per RC6.1 contract)",
+    "identity_receipts": "GPU_EXECUTION_VERIFIED device=AMD Radeon Pro W7900D bdf=0000:03:00.0 vram_gib=47.98 on every session",
+    "sglang_origin_receipt": "serve script logs sglang.__file__ per boot (A0=sglang-latest, B*=sglang-rc7) after RCA-3"
+  },
+  "cuda_preservation": {
+    "dispatch_unit_tests": "PASS (tests/test_rc7_backend_dispatch.py: FA3 gate SM9+10, ROCm-only amdgpu topk selection, GEMV opt-in gates)",
+    "cuda_physical_validation": "NOT_RUN (no NVIDIA GPU on this host)",
+    "code_paths": "PR#5 changes are HIP-gated; CUDA preference order (DeepSelect/flash/cudnn) untouched; GEMV patch only activates on torch.version.hip; FA3 fix widens CUDA SM coverage without changing SM9 behavior"
+  },
+  "regression_suites": {
+    "repo_cpu_suite": "590 passed / 31 honest skips / 0 failed (security redaction commit)",
+    "topk_contract": "15/15 PASS",
+    "gemv_contract": "7/7 PASS",
+    "backend_dispatch": "4/4 PASS"
+  },
+  "fallback_safety": {
+    "topk": "span>255 or non-finite rows -> torch.topk reference (fail-closed correctness)",
+    "gemv": "non-contiguous / K%8!=0 / batch>1 / bias -> F.linear; ROCm-disabled or env off -> no patch",
+    "miopen": "env-only change; MIOPEN_FIND_MODE unset -> historical default behavior",
+    "attention": "flash unavailable -> cudnn/sdpa chain preserved; SGLANG_YUE2_ATTN_BACKEND override for ablation"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "rc7/w7900_miopen_vae_results/1",
+  "generated_at_utc": "2026-11-30T05:20:00Z",
+  "gpu": "AMD Radeon PRO W7900D gfx1100, 48 GiB",
+  "libmiopen": "/data/yue2/environments/generation-rc7/.../_rocm_sdk_libraries/lib/libMIOpen.so.1 (venv-local ROCm 7.14.1 userspace, db version dir 3.5.2.cd957402)",
+  "author_config_status": "AUTHOR_CONFIG_NOT_ESTABLISHED — PR #5 mentions 'improved MIOpen configuration for VAE decoding, more specific the solver for convolutions' in its description only; no code, env var or script in the diff. All findings below are independently derived and verified on this host.",
+  "baseline": {
+    "source": "A0 first-song run (original example lyrics, seed 831001, full 9000-token budget)",
+    "vae_seconds": 213.31,
+    "audio_seconds": 130.28,
+    "note": "server log Yue2VAEDecodeStage started 04:21:35 finished 04:25:08"
+  },
+  "root_cause": {
+    "finding": "The cold decode cost is MIOpen's default find strategy (DYNAMIC_HYBRID(5)) re-evaluating solvers per process: the torch profiler shows 96 hipEventSynchronize timings (83.8 s host) with 89.7 s of device work dominated by solver evaluation runs; MIOpen's own log shows ConvDirectNaiveConvFwd alone costs 436 ms per evaluation on the decoder's giant shapes, and the naive solver cannot be skipped. The user find-db (MIOPEN_USER_DB_PATH) is written but does not prevent re-evaluation (DYNAMIC_HYBRID re-times at runtime), and each distinct tile shape (last tile of every song) triggers the full search again. Actual conv execution of one 1040-frame tile is only 8.4 s in default mode.",
+    "memory": "reserved climbs then flattens (4.59 -> 7.93 GiB on repeat tiles): torch caching allocator growth, NOT a leak. 20-decode stability run confirms flat VRAM after warmup."
+  },
+  "fix": {
+    "config": "MIOPEN_FIND_MODE=2 (self-identifies as 'FAST(2)')",
+    "mechanism": "heuristic solver selection without the per-process evaluation storm; no user db needed",
+    "cold_tile_seconds": 2.0,
+    "warm_tile_seconds": 0.47,
+    "full_song_seconds": 3.69,
+    "full_song_rtf": 0.028,
+    "speedup_vs_baseline": 57.8
+  },
+  "correctness": {
+    "single_tile_1040_vs_default_mode": "max abs 1.82e-06, mean 7.3e-08 (relative 2.4e-06 of 0.756 peak amplitude)",
+    "full_song_decode_tiled_vs_baseline_song_pcm": "max abs 4.83e-05 = 1.58 x 16-bit LSB, mean 1.5e-05; deterministic within a fixed config (A/A bit-identical); no non-finite values",
+    "classification": "solver-algorithm FP32 rounding differences (Winograd/GEMM/implicit-GEMM have different accumulation orders); inaudible and below 2 LSB16"
+  },
+  "stability_m5_4": {
+    "matrix": "5 lengths (20/40/60/120/130.3 s => 500/1000/1500/3000/3257 frames) x 4 rounds = 20 consecutive decode_tiled runs",
+    "result": "20/20 success, 0 OOM, 0 non-finite; warm RTF 0.011-0.012 at every length (40 s audio decodes in 0.45 s); reserved VRAM flat at 14.46 GiB from round 2 onward (allocator peak reuse)",
+    "per_new_shape_planning_cost": "0.5-2.0 s once per distinct frame length in FAST mode"
+  },
+  "deployment": "export MIOPEN_FIND_MODE=2 in the serving environment (server launch); no code change required. First request per distinct tile shape pays <=2 s planning once per process; steady state 0.011 RTF."
+}

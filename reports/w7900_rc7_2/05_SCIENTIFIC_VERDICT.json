@@ -1,0 +1,8 @@
+{
+ "schema": "rc72/scientific_verdict/1",
+ "generated_at_utc": "2026-12-02T23:16:19Z",
+ "FIVE_METRIC_OFFICIAL_ALIGNMENT_VERDICT": "LEVEL_2_OFFICIAL_SCORING_PROTOCOL_ALIGNED for all five metrics (official scorer code/protocol verbatim, identity-bound). LEVEL_3 (same-audio evaluator agreement): Q3O corrected arm falls inside the official CUDA reproduction band [4.68, 4.71] (band-level agreement, not per-candidate); PER/SongBench/MuLan/AMC: aggregate agreement with paper within historical variance, no per-candidate official evidence. LEVEL_4 STATISTICAL_EQUIVALENCE: NOT_ESTABLISHED (no CUDA host, no official per-prompt data).",
+ "AGGREGATE_QUALITY_REGRESSION_VERDICT": "NO_REGRESSION_ESTABLISHED (all five within pre-registered tolerances at the aggregate level; PER residual fully attributed to prompt 120; Q3O improved after the truncation fix)",
+ "STATISTICAL_NON_INFERIORITY_VERDICT": "AGGREGATE_POINT_ESTIMATES within tolerance; PILOT CI gates unchanged (SongBench PASS, PER/MuLan/AMC/Q3O FAIL at n=20 as recorded); FULL paired evidence: PER CI includes 0, Q3O CI [+0.188, +0.460] (correction effect); SongBench/MuLan/AMC full pairing NOT POSSIBLE (historical per-prompt receipts not retained)",
+ "no_score_chasing_attestation": "no samples excluded; no protocol changes to raise scores (batch-1 rescoring explicitly NOT performed); legacy arm retained alongside corrected arm; lower-than-paper values published as-is"
+}

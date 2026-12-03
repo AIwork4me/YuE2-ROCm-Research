@@ -1,0 +1,92 @@
+{
+ "schema": "rc72/statistical_analysis/1",
+ "generated_at_utc": "2026-12-02T23:46:16Z",
+ "levels": {
+  "AGGREGATE_POINT_ESTIMATE_WITHIN_TOLERANCE": {
+   "songbench": {
+    "rc71": true
+   },
+   "per": {
+    "rc71": true
+   },
+   "mulan": {
+    "rc71": true
+   },
+   "allmusiccaps": {
+    "rc71": true
+   },
+   "q3o": {
+    "rc71": true
+   }
+  },
+  "PILOT_STATISTICAL_NON_INFERIORITY": {
+   "n_prompts": 20,
+   "source": "RC7.1 06_FIVE_METRIC_QUALITY_PILOT",
+   "gates_as_recorded": {
+    "songbench": "PASS",
+    "per": "FAIL",
+    "mulan": "FAIL",
+    "allmusiccaps": "FAIL",
+    "q3o": "FAIL"
+   },
+   "note": "pre-registered CI gates kept verbatim; n=20 was mission-anticipated to be underpowered"
+  },
+  "FULL_STATISTICAL_NON_INFERIORITY": "see paired analyses; SongBench/MuLan/AMC cross-campaign pairing NOT POSSIBLE (RC6.1-era per-prompt metric receipts not retained); aggregate deltas only for those metrics"
+ },
+ "paired_bootstrap_10k": {
+  "per_cross_audio": {
+   "pairing": "RC5.1 armB audio vs RC7.1 B3 audio (same vLLM engine family, independent campaigns)",
+   "n_pairs": 192,
+   "mean_delta": -0.001223,
+   "ci95": [
+    -0.021009,
+    0.010002
+   ],
+   "note": "positive = RC5.1 audio better (lower PER)"
+  },
+  "q3o_same_audio": {
+   "state": "COMPLETE",
+   "pairing": "same audio bytes, same selection, same judge (weights/prompts/decoding/placement); ONLY the audio input length differs (30 s truncation vs vLLM-parity full length)",
+   "n_pairs": 192,
+   "mean_delta": 0.336001,
+   "ci95": [
+    0.188308,
+    0.460358
+   ],
+   "flips": {
+    "up": 73,
+    "down": 14,
+    "unchanged": 105
+   },
+   "legacy_mean": 4.363322,
+   "corrected_mean": 4.699324
+  }
+ },
+ "tolerance_table": {
+  "songbench": {
+   "delta_rc71_vs_rc61": -0.001119,
+   "tolerance": 0.1,
+   "within": true
+  },
+  "per": {
+   "delta_rc71_vs_rc61": 0.253367,
+   "tolerance": 2.0,
+   "within": true
+  },
+  "mulan": {
+   "delta_rc71_vs_rc61": 0.002713,
+   "tolerance": 0.01,
+   "within": true
+  },
+  "allmusiccaps": {
+   "delta_rc71_vs_rc61": 0.004567,
+   "tolerance": 0.01,
+   "within": true
+  },
+  "q3o": {
+   "delta_rc71_vs_rc61": 0.021029,
+   "tolerance": 0.1,
+   "within": true
+  }
+ }
+}
