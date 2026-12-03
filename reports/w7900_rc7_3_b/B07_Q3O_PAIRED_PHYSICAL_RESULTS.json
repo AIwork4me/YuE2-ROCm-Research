@@ -700,17 +700,17 @@
     "expected": "legacy: no clearly audible sound (tone inaudible — beyond the 30 s truncation); corrected: a tone starting around 30 s",
     "results": {
       "legacy": {
-        "text": "(1) Yes  \n(2) The sound starts at approximately 00:28 and stops at approximately 00:30.  \n(3) It is a short, low-pitched, electronic buzz or hum.",
         "prompt_tokens": 460,
         "generated_tokens": 49,
         "finish_reason": "stop",
         "input_ids_sha256": "167ef3ee28094337ca3dea25b03ede845cca36e347cdbc14d8fa285733e1f6fb",
         "generated_token_ids_sha256": "3e2f7d8ff7f130f523a34cd20d9c4446b057d72526fb6b1b2f1474f59dd58a19",
         "frames_reachable": 3000,
-        "audio_seconds_effective": 30.0
+        "audio_seconds_effective": 30.0,
+        "text_sha256": "32301ec888a3d4878fb7a5c29fb3cb01a8392bae2122dbf60d35ebe68b09ee52",
+        "gist": "near-silence; brief faint sound ~00:28-00:30 (truncation boundary)"
       },
       "corrected": {
-        "text": "(1) Yes\n(2) The sound starts at approximately 00:29 and stops at approximately 00:59.\n(3) It is a continuous, high-pitched, electronic tone, similar to a sine wave or a test signal.",
         "prompt_tokens": 850,
         "generated_tokens": 56,
         "finish_reason": "stop",
@@ -720,7 +720,9 @@
         "audio_seconds_full": 60.0,
         "audio_tokens": 780,
         "frames_reachable": 6000,
-        "audio_seconds_effective": 60.0
+        "audio_seconds_effective": 60.0,
+        "text_sha256": "da8ba249a670a4148741c7285aa3e698c0bd4dbd9c4ee639f8d30c53454900f3",
+        "gist": "high-pitched continuous tone ~00:29-00:59 (full audio)"
       }
     },
     "frames_math": {

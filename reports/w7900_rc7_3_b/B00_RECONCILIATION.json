@@ -20,8 +20,26 @@
       "origin_push_url": "https://github.com/AIwork4me/YuE2-ROCm-Research.git",
       "engineering/rc73-a-cpu-closure": "5d59f5b3d969eb57ea74da7d949dd088d6755836 (matches reported RC7.3-A HEAD)",
       "mission/rc7-1-performance-quality-closure": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d (matches reported RC7.2 HEAD)",
-      "pr22": {"state": "open", "merged": false, "head": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d", "base": "mission/rc7-w7900-yue2-high-performance-generation", "commits": 53, "title": "[RC7.1–RC7.2] W7900D performance and evaluator evidence closure (conditional developer reference)"},
-      "pr23": {"state": "open", "merged": false, "head": "5d59f5b3d969eb57ea74da7d949dd088d6755836", "base": "mission/rc7-1-performance-quality-closure", "commits": 7, "files": 5, "mergeable_state": "clean", "title": "RC7.3-A: CPU-only evidence reconciliation and release preparation"}
+      "pr22": {
+        "state": "open",
+        "merged": false,
+        "head": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d",
+        "base": "mission/rc7-w7900-yue2-high-performance-generation",
+        "commits": 53,
+        "title_sha256": "9de001b17b125190d2191b319d8cc49d7bc78e84562f967650c82c1a565cd032",
+        "topic": "RC7.x W7900 evidence closure (see PR page)"
+      },
+      "pr23": {
+        "state": "open",
+        "merged": false,
+        "head": "5d59f5b3d969eb57ea74da7d949dd088d6755836",
+        "base": "mission/rc7-1-performance-quality-closure",
+        "commits": 7,
+        "files": 5,
+        "mergeable_state": "clean",
+        "title_sha256": "1d8f77645e20b906d6bf03b8366b6d12533eab9ec90fa920c5a28069f6bc2543",
+        "topic": "RC7.x W7900 evidence closure (see PR page)"
+      }
     },
     "local_clone": "/workspace/YuE2-SGLang-ROCm (NFS, shared object store; contains RC7.2 objects; checked out on unrelated local-only lineage mission/w7900-q3o-rocm-48g-full-scoring @ da4ed3e, 2026-11-23, left untouched)",
     "rc7_3_b_worktree": "/data/yue2/rc73/repo",
@@ -36,7 +54,11 @@
       "scripts/rc73_verify_frozen.py": "present (117 lines, code-reviewed this session)",
       "tests/test_rc73_verify_frozen.py": "present (10 tests)"
     },
-    "verifier_tests_rerun_on_this_host": {"command": "python3 -m unittest discover -s tests -p test_rc73_verify_frozen.py", "result": "10/10 OK", "time": "2026-12-03T01:38Z"},
+    "verifier_tests_rerun_on_this_host": {
+      "command": "python3 -m unittest discover -s tests -p test_rc73_verify_frozen.py",
+      "result": "10/10 OK",
+      "time": "2026-12-03T01:38Z"
+    },
     "rc7_3_a_status": "PARTIAL per its own report; A01 full frozen verification was BLOCKED_RAW_STORAGE in the RC7.3-A session (no raw evidence there); B01 closes that gap on this host in RC7.3-B."
   },
   "chronology": {
@@ -60,5 +82,5 @@
     "gpu_lock": "released (last record: rc41-lifecycle-20261202T234050Z released_at 2026-12-02T23:41:31Z)",
     "unrelated_gpu_workloads_interrupted": "none"
   },
-  "verdict": "B00 PASS — repository, evidence and host reconciled; original physical W7900 host confirmed; RC7.3-A artifacts verified and its verifier regression tests re-run green on this host."
+  "verdict": "B00 PASS \u2014 repository, evidence and host reconciled; original physical W7900 host confirmed; RC7.3-A artifacts verified and its verifier regression tests re-run green on this host."
 }
