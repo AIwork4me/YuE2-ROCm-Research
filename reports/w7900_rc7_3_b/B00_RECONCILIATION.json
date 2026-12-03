@@ -1,0 +1,64 @@
+{
+  "schema": "rc73/b00_reconciliation/1",
+  "mission": "RC7.3-B W7900 evidence revalidation, fresh-workspace evaluator and physical release closure",
+  "generated_at_utc": "2026-12-03T01:55:00Z",
+  "operator": "opencode-mission (same-host continuation of RC7.2/RC7.3 lineage)",
+  "repository": {
+    "canonical_url": "https://github.com/AIwork4me/YuE2-ROCm-Research",
+    "rename_note": "Repository renamed from AIwork4me/YuE2-SGLang-ROCm to AIwork4me/YuE2-ROCm-Research during this session (2026-12-03, owner action). Old URLs return HTTP 301 to the new canonical URL; all git SHAs, branch refs, PR numbers (#22, #23) and gate identities are unaffected by the rename. Remote URLs updated accordingly. GitHub pushed_at 2026-12-03T01:45:38Z corresponds to the rename event; ls-remote re-verified all branch HEADs unchanged afterwards."
+  },
+  "git_state": {
+    "historical_reference_identities": {
+      "rc7_2_head_reported": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d",
+      "rc7_3_a_head_reported": "5d59f5b3d969eb57ea74da7d949dd088d6755836",
+      "rc7_3_a_branch_reported": "engineering/rc73-a-cpu-closure",
+      "frozen_manifest_git_blob_reported": "2b97224aee8748c324780cce70d6e5530b5eaef8"
+    },
+    "verified_remote_state": {
+      "method": "git ls-remote via origin fetch URL (gh-proxy) + GitHub REST API, 2026-12-03T01:2xZ (re-verified after the repository rename at 01:45Z)",
+      "origin_fetch_url": "https://gh-proxy.org/https://github.com/AIwork4me/YuE2-ROCm-Research.git",
+      "origin_push_url": "https://github.com/AIwork4me/YuE2-ROCm-Research.git",
+      "engineering/rc73-a-cpu-closure": "5d59f5b3d969eb57ea74da7d949dd088d6755836 (matches reported RC7.3-A HEAD)",
+      "mission/rc7-1-performance-quality-closure": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d (matches reported RC7.2 HEAD)",
+      "pr22": {"state": "open", "merged": false, "head": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d", "base": "mission/rc7-w7900-yue2-high-performance-generation", "commits": 53, "title": "[RC7.1–RC7.2] W7900D performance and evaluator evidence closure (conditional developer reference)"},
+      "pr23": {"state": "open", "merged": false, "head": "5d59f5b3d969eb57ea74da7d949dd088d6755836", "base": "mission/rc7-1-performance-quality-closure", "commits": 7, "files": 5, "mergeable_state": "clean", "title": "RC7.3-A: CPU-only evidence reconciliation and release preparation"}
+    },
+    "local_clone": "/workspace/YuE2-SGLang-ROCm (NFS, shared object store; contains RC7.2 objects; checked out on unrelated local-only lineage mission/w7900-q3o-rocm-48g-full-scoring @ da4ed3e, 2026-11-23, left untouched)",
+    "rc7_3_b_worktree": "/data/yue2/rc73/repo",
+    "rc7_3_b_branch": "mission/rc73-b-w7900-physical-closure (new successor branch created from 5d59f5b, forward-only, dependent on PR #23)",
+    "branch_strategy_rationale": "RC7.3-A was produced by a different session/host (commits authored +0800, CPU-only, raw evidence storage unavailable there). Its branch and PR #23 are preserved immutable; RC7.3-B continues on a clearly dependent successor branch per mission B11.2.",
+    "rc7_2_session_worktree": "/data/yue2/rc71/repo (linked worktree at 1cf5837, clean)"
+  },
+  "rc7_3_a_artifact_verification": {
+    "required_files_at_5d59f5b": {
+      "reports/w7900_rc7_3_a/RC73_A_REPORT.md": "present",
+      "reports/w7900_rc7_3_a/01_RECONCILED_GATE_LEDGER.json": "present",
+      "scripts/rc73_verify_frozen.py": "present (117 lines, code-reviewed this session)",
+      "tests/test_rc73_verify_frozen.py": "present (10 tests)"
+    },
+    "verifier_tests_rerun_on_this_host": {"command": "python3 -m unittest discover -s tests -p test_rc73_verify_frozen.py", "result": "10/10 OK", "time": "2026-12-03T01:38Z"},
+    "rc7_3_a_status": "PARTIAL per its own report; A01 full frozen verification was BLOCKED_RAW_STORAGE in the RC7.3-A session (no raw evidence there); B01 closes that gap on this host in RC7.3-B."
+  },
+  "chronology": {
+    "rc7_2_final_commit": "2026-12-03T00:04:08Z (1cf5837)",
+    "rc7_3_a_commits": "2026-12-03T08:58:28+0800 through 09:01:44+0800 (= 00:58:28Z through 01:01:44Z)",
+    "pr23_created": "2026-12-03T01:01:17Z",
+    "rc7_3_b_session_start": "2026-12-03T01:25Z (this session, same physical host as RC7.2 campaign)"
+  },
+  "host_lineage": {
+    "same_physical_device_as_rc7_2": true,
+    "evidence": [
+      "rocm-smi unique id 0x14588db1c8f9ccba identical to RC7.2 reports/w7900_rc7_2/00_RESOURCE_PREFLIGHT.json",
+      "hostname j-4krzkxfb5zf7fdlsbfbqmbj4gz identical to RC7.2 GPU-lock holder records",
+      "RC7.2 session artifacts in this container: /data/yue2/rc72/* timestamps 2026-12-02T14:41Z-23:41Z, linked worktree /data/yue2/rc71/repo at 1cf5837, /tmp activity through 2026-12-02T23:46Z"
+    ],
+    "classification_per_mission_part_v": "SAME_HOST reproduction. A different GPU UUID alone would not establish independent validation; this is the original host, so all fresh-workspace work herein is same-host developer reproduction, never second-host or independent-human qualification."
+  },
+  "concurrent_state": {
+    "gpu_kfd_processes": "none (rocm-smi --showpids: No KFD PIDs currently running)",
+    "protected_evidence_writers": "none observed (only container PID 1 jupyter-lab; no generation/evaluator servers running)",
+    "gpu_lock": "released (last record: rc41-lifecycle-20261202T234050Z released_at 2026-12-02T23:41:31Z)",
+    "unrelated_gpu_workloads_interrupted": "none"
+  },
+  "verdict": "B00 PASS — repository, evidence and host reconciled; original physical W7900 host confirmed; RC7.3-A artifacts verified and its verifier regression tests re-run green on this host."
+}
