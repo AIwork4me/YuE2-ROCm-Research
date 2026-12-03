@@ -27,24 +27,36 @@ class TestRcaF1PartialDirQuarantine:
         assert "shutil.rmtree" not in A.GEN_WORKER, (
             "GEN_WORKER must not rmtree partial dirs (quarantine-not-delete)")
 
-    def test_worker_quarantines_partial_dirs(self):
-        assert ".partial.quarantine-" in A.GEN_WORKER
-        assert "shutil.move" in A.GEN_WORKER
+    def test_worker_quarantines_partial_dirs(self, tmp_path):
+        """RC806/A01: RC805 extracted the inline quarantine branch into
+        quarantine_existing() — names are runtime-composed (path.name +
+        '.quarantine-' + uuid) and shutil.move became atomic Path.rename, so
+        the legacy literal-substring assertions broke. Execute the REAL
+        helper (AST-extracted from GEN_WORKER) against a .partial fixture:
+        it must be moved to *.partial.quarantine-* with content intact."""
+        from test_worker_quarantine_behavior import load_worker_quarantine
+        quarantine = load_worker_quarantine()
+        ident = "wsb_000_r0_s831001"
+        tmp = tmp_path / "songs" / f"{ident}.partial"
+        tmp.mkdir(parents=True)
+        (tmp / "precious_evidence.bin").write_bytes(b"\x00\x01\x02")
+        target = quarantine(tmp)
+        assert not tmp.exists()
+        assert target.name.startswith(f"{ident}.partial.quarantine-")
+        assert (target / "precious_evidence.bin").read_bytes() == b"\x00\x01\x02"
 
     def test_partial_dir_survives_regeneration(self, tmp_path):
-        """Physical control: a stale .partial dir must be MOVED, not deleted."""
+        """Physical control: a stale .partial dir must be MOVED, not deleted,
+        by the ACTUAL worker quarantine implementation (not a re-implementation
+        of the branch: the real code is AST-extracted and executed)."""
+        from test_worker_quarantine_behavior import load_worker_quarantine
+        quarantine = load_worker_quarantine()
         songs = tmp_path / "songs"
         ident = "wsb_000_r0_s831001"
-        out = songs / ident
         tmp = songs / f"{ident}.partial"
         tmp.mkdir(parents=True)
         (tmp / "precious_evidence.bin").write_bytes(b"\x00\x01\x02")
-        # run the exact quarantine branch from GEN_WORKER against the fixture
-        import shutil
-        if tmp.exists():
-            import time as _t
-            q = tmp.with_name(ident + ".partial.quarantine-" + str(int(_t.time())))
-            shutil.move(str(tmp), str(q))
+        target = quarantine(tmp)
         assert not tmp.exists()
         qs = list(songs.glob(f"{ident}.partial.quarantine-*"))
         assert len(qs) == 1

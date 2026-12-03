@@ -182,9 +182,14 @@ class TestPr8ComplementaryPorts:
 
     def test_symlinked_partial_refused_by_worker_source(self):
         """PR8 test_renaming_does_not_follow_symlinks, ported: the worker
-        refuses symlinked output paths instead of moving through them."""
+        refuses symlinked output paths instead of moving through them.
+
+        RC806/A01: RC805 extracted the inline quarantine branches into a
+        quarantine_existing() helper (3 is_symlink guards: helper entry,
+        main tmp/out, destination) — the legacy exactly-one AST count broke
+        on the stricter refactor. Assert >=1 guards and EXECUTE the actual
+        helper against a real symlink (behavior, not string shape)."""
         assert "Refusing symlink output paths" in A.GEN_WORKER
-        link = None
         import tempfile
         with tempfile.TemporaryDirectory() as td:
             tdp = Path(td)
@@ -193,22 +198,19 @@ class TestPr8ComplementaryPorts:
             link = tdp / "link"
             link.symlink_to(real, target_is_directory=True)
             assert link.is_symlink() and real.exists()
-            # the worker's guard: is_symlink check before any move
-            assert link.is_symlink() and link.is_dir()
-            # Execute the actual worker guard, extracted via AST, without
-            # importing GPU-only modules or relying on a source string.
+            # the worker's guard set: every is_symlink If refuses or protects
             import ast
             parsed = ast.parse(A.GEN_WORKER)
             matches = [node for node in ast.walk(parsed)
                        if isinstance(node, ast.If)
                        and "is_symlink" in ast.unparse(node.test)]
-            assert len(matches) == 1
-            guard = ast.Module(body=matches, type_ignores=[])
-            ast.fix_missing_locations(guard)
+            assert len(matches) >= 1, "worker must keep symlink guards"
+            # Execute the actual worker quarantine helper (extracted via AST)
+            from test_worker_quarantine_behavior import load_worker_quarantine
+            quarantine = load_worker_quarantine()
             with pytest.raises(RuntimeError, match="Refusing symlink"):
-                exec(compile(guard, "<worker-symlink-guard>", "exec"),
-                     {"tmp": link, "out": tdp / "new"})
-            link = None  # cleanup on Windows semantics
+                quarantine(link)
+            assert link.is_symlink() and real.exists()
 
     def test_symlink_candidate_refused_at_resume(self, tmp_path):
         """resume_verified_candidate refuses symlinked candidate dirs."""
@@ -223,12 +225,30 @@ class TestPr8ComplementaryPorts:
                                           lambda p: {}, tmp_path / "j.jsonl")
 
     def test_worker_has_no_recursive_delete_of_partials(self):
-        """PR8 source-level port: no rmtree of partial bundles anywhere."""
-        assert "rmtree" not in A.GEN_WORKER.replace(
-            "# RCA-F1: QUARANTINE, never delete — a partial dir is campaign "
-            "evidence (docs promise quarantine-not-delete; the old rmtree "
-            "violated that)", "")
-        assert ".partial.quarantine-" in A.GEN_WORKER
+        """PR8 source-level port: no rmtree of partial bundles anywhere.
+
+        RC806/A01: the legacy literal '.partial.quarantine-' + RCA-F1 comment
+        checks broke when RC805 extracted quarantine_existing() (names are
+        now runtime-composed from path.name, and shutil.move became an
+        atomic Path.rename). The no-delete contract itself is unchanged —
+        assert it structurally AND execute the real helper on a .partial
+        fixture (evidence bytes survive the quarantine)."""
+        assert "rmtree" not in A.GEN_WORKER
+        assert "shutil.move" not in A.GEN_WORKER  # atomic rename only
+        from test_worker_quarantine_behavior import load_worker_quarantine
+        quarantine = load_worker_quarantine()
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            songs = Path(td) / "songs"
+            songs.mkdir()
+            p = songs / "wsb_000_r0_s831001.partial"
+            p.mkdir()
+            (p / "evidence.bin").write_bytes(b"\x01\x02")
+            target = quarantine(p)
+            # runtime-composed name still matches the verifier glob contract
+            assert target.name.startswith("wsb_000_r0_s831001.partial.quarantine-")
+            assert (target / "evidence.bin").read_bytes() == b"\x01\x02"
+            assert not p.exists()
 
     def test_complete_but_schema_invalid_record_blocks_resume(self, tmp_path):
         """PR8 port: a 'complete' record that violates the journal schema

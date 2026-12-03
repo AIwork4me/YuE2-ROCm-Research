@@ -1,0 +1,89 @@
+{
+ "schema": "rc806/a01_pr8_functional_parity_matrix/1",
+ "generated_at_utc": "2026-12-03T14:55:00Z",
+ "old_head": "59c349d8fde27bc715b280fcd18a43b1061a3783 (PR #26)",
+ "new_head": "18f4f8e12976d9d08b94cc0907256a5eac4cfadc (PR #28 RC805)",
+ "verification_mode": "AST-extract the real quarantine_existing from GEN_WORKER and execute it against real filesystem fixtures (tests/test_worker_quarantine_behavior.py, 11 tests, 11 passed local)",
+ "rows": [
+  {
+   "semantic": "non-empty partial dir protection",
+   "old": "shutil.move to <id>.partial.quarantine-<uuid4>",
+   "new": "atomic Path.rename to identical runtime name",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "symlink refusal (real dir)",
+   "old": "tmp/out is_symlink guard raises",
+   "new": "same guard in main + helper entry guard",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "dangling symlink refusal",
+   "old": "is_symlink true regardless of target",
+   "new": "same",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "outside-workspace symlink refusal",
+   "old": "is_symlink catches all",
+   "new": "same",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "quarantine destination TOCTOU",
+   "old": "none",
+   "new": "target.exists()/is_symlink() explicit refusal",
+   "verdict": "NEW_STRICTER"
+  },
+  {
+   "semantic": "unique quarantine names on rapid retry",
+   "old": "uuid4 hex",
+   "new": "uuid4 hex",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "concurrent workers same candidate",
+   "old": "last-writer-wins, loser partial quarantined, mkdir(exist_ok=False) slot contract",
+   "new": "identical",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "formal artifact no-clobber (out)",
+   "old": "quarantine out before generation, os.replace atomic promotion",
+   "new": "identical order (quarantine_existing(out) after mkdir)",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "original content preservation",
+   "old": "move preserves bytes",
+   "new": "rename preserves bytes (sha256 verified in test)",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "crash recovery slot contract",
+   "old": "mkdir exist_ok=False + journal torn-tail quarantine",
+   "new": "identical",
+   "verdict": "EQUIVALENT"
+  },
+  {
+   "semantic": "downstream glob compatibility",
+   "old": "*.partial.quarantine-* literal in source",
+   "new": "runtime-composed identical names; verify_wsb_artifacts.py glob still matches",
+   "verdict": "EQUIVALENT"
+  }
+ ],
+ "rca_classification": "STALE_STRUCTURAL_ASSERTION_VS_REFACTOR",
+ "functional_regression": false,
+ "strictness_delta": "+destination-TOCTOU refusal, +atomic rename (was shutil.move)",
+ "tests": {
+  "new_behavior_suite": "tests/test_worker_quarantine_behavior.py (11 tests)",
+  "updated": [
+   "tests/test_c1_fault_injection.py::test_symlinked_partial_refused_by_worker_source",
+   "tests/test_c1_fault_injection.py::test_worker_has_no_recursive_delete_of_partials",
+   "tests/test_fresh_image_hardening.py::test_worker_quarantines_partial_dirs",
+   "tests/test_fresh_image_hardening.py::test_partial_dir_survives_regeneration"
+  ],
+  "deleted": [],
+  "local_result": "49/49 passed across the three files"
+ }
+}
