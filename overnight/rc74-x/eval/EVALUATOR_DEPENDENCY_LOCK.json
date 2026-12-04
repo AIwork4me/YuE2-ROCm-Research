@@ -1,0 +1,41 @@
+{
+ "schema": "rc74x-evaluator-dependency-lock/1",
+ "created_utc": "2026-12-04T15:39:14.539864Z",
+ "bundle": {
+  "root": "/data/yue2/benchmark/WildSongBench/evaluation/wsb_metrics",
+  "release_version": "2026.09.09.2",
+  "wsb_eval_sha256": "729fd5974e7c9838ac17e9c42d140e809588af75faa9dbe1d48fe3bb207fbddf",
+  "code_files": {
+   "wsb_eval.py": "729fd5974e7c9838ac17e9c42d140e809588af75faa9dbe1d48fe3bb207fbddf",
+   "src/mot_infer/eval_worker.py": "8c6ffe394cfd8a40b4b972a53eb93ebf82569df14f60c04acf6826df1a63e4c4",
+   "src/mot_infer/eval_assets.py": "34063a5f4fce532086ec78f113e6871ca3e129496098e1aef0dc4184191c17c4",
+   "src/mot_infer/extended_eval.py": "b1b78b5275a7cecf16be212b72c85d0b65e17cca0a9fe1d31e21db9726c1a4ff"
+  }
+ },
+ "metrics_venv": {
+  "python": "3.12.11",
+  "lock_sha256": "0b863d421042076f6b957a91fa08dc53df29e4e400d736e51e3d0a53860cd031",
+  "rocm_torch_override": [
+   "torch",
+   "torchaudio",
+   "torchvision",
+   "triton"
+  ],
+  "torch_quartet": {
+   "torch": "2.10.0+rocm7.14.1",
+   "torchaudio": "2.10.0+rocm7.14.1",
+   "torchvision": "0.25.0+rocm7.14.1",
+   "triton": "3.6.0+rocm7.14.1"
+  },
+  "torch_quartet_record_sha256": {
+   "torch-2.10.0+rocm7.14.1.dist-info": "9d8ad07f69541f93dca7c6b109a62a568e0ff491984aa0ff327effe7f7af960c",
+   "torchaudio-2.10.0+rocm7.14.1.dist-info": "f29035278d4b1d7794c529d7ab4c7703fd3ffb329c47520b54baedb87bd4d072",
+   "torchvision-0.25.0+rocm7.14.1.dist-info": "4a1723e413d3ddc2e1f0a9ea5697865990c98501485b384fbac554b4e16eb339",
+   "triton-3.6.0+rocm7.14.1.dist-info": "ab33d7319b68c6cc0fb9439f49caec83adff148ac28f9427a12df73aad26c936"
+  },
+  "package_count": 224,
+  "identity_matches_historical_20261202_receipt": true
+ },
+ "gate_contract": "verify_environment fails closed unless WSB_ROCM_TORCH_OVERRIDE=1; only the torch-family quartet may diverge from the frozen lock; all other packages must match; python 3.12.11 mandatory",
+ "mutation_detection": "re-run _worker --metric mulan with a missing jobs file and compare the written environment receipt against this lock; any package/hash/python change fails"
+}

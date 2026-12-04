@@ -1,0 +1,36 @@
+{
+ "schema": "rc74x-eval-gate-ledger/1",
+ "gates": [
+  {
+   "gate": "EVAL-01 drift RCA closed",
+   "verdict": "PASS",
+   "evidence": "EVAL_ENVIRONMENT_RCA.md + controls"
+  },
+  {
+   "gate": "EVAL-02 immutable environment lock",
+   "verdict": "PASS",
+   "evidence": "EVALUATOR_DEPENDENCY_LOCK.json (current venv IS the historical-identity env; no clone needed)"
+  },
+  {
+   "gate": "EVAL-03 requalification vs historical receipts",
+   "verdict": "PASS",
+   "evidence": "EVALUATOR_REQUALIFICATION_MATRIX.csv (incl. exact PER reproduction)"
+  },
+  {
+   "gate": "EVAL-04 Level-1 five-metric closure",
+   "verdict": "PASS",
+   "evidence": "LEVEL1_FIVE_METRIC_REPORT.md"
+  },
+  {
+   "gate": "EVAL-05 Q3O ROCm GPU requalification",
+   "verdict": "PASS (frozen-corrected arm engine; current-version 5.24 arm NOT_RUN tonight)",
+   "evidence": "q3o_engine_identity.json + 4 song receipts"
+  },
+  {
+   "gate": "EVAL-06 drift prevention gate",
+   "verdict": "PASS",
+   "evidence": "lock + controls + required-env-var documentation in RCA"
+  }
+ ],
+ "five_metric_verdict": "FIVE_METRIC_PILOT_COMPLETE"
+}

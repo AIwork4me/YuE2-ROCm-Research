@@ -1,0 +1,12 @@
+check,method,result
+code hash wsb_eval.py,sha256 vs release.json pin,PASS 729fd5974e7c9838
+gate negative control,no override -> frozen check,PASS fails closed (RC7.4 message reproduced verbatim)
+gate positive control,override=1 -> gate pass,PASS receipt records rocm_torch_override
+python version,gate receipt,PASS 3.12.11
+torch quartet identity,gate receipt vs historical 2026-12-02,PASS identical
+package identity,gate receipt packages vs historical,PASS (all match)
+site-packages mutation since 2026-12-02,find -newermt,PASS none
+deterministic PER requalification,historical audio wsb_000_r0,PASS exact 0.031545741324921134
+SongBench+MuLan+AMC on Level-1 8,frozen shard scoring,PASS 8/8 complete
+Q3O ROCm engine on selected-4,layered placement real audio,PASS 4/4 complete
+Q3O plausibility,vs historical 192 distribution,PASS 66% of historical are 5.0
