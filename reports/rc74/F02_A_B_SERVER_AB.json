@@ -1,0 +1,29 @@
+{
+ "schema": "rc74_f02_server_ab/1",
+ "design": "same request/seed/runtime/weights; only SGLANG_YUE2_JIT_GEMV differs (0=rocBLAS reference vs 1=JIT kernel)",
+ "A0": {
+  "arm": "A0_gemv0",
+  "rc": 0,
+  "wall_s": 94.2,
+  "status": "PASS",
+  "audio_sha256": "a7893f71b585e2b3d93a1d3e4e18977e6b23f75e4a4efd972c64c17a7b251c46",
+  "audio_seconds": 41.319,
+  "semantic_tokens": 1033,
+  "semantic_eos": true,
+  "server_inference_time_s": 34.67980603897013
+ },
+ "B0": {
+  "arm": "B0_gemv1",
+  "rc": 0,
+  "wall_s": 113.8,
+  "status": "PASS",
+  "audio_sha256": "07978d24143eec1481186d7671513e289ba5c906a021e5b67d7e066c066ab241",
+  "audio_seconds": 61.559,
+  "semantic_tokens": 1539,
+  "semantic_eos": true,
+  "server_inference_time_s": 54.1580432819901
+ },
+ "audio_identical": false,
+ "verdict": "TRAJECTORY_DIVERGENCE_AT_AUDIO_LEVEL",
+ "implication": "kernel change altered the generation trajectory \u2014 locate the first divergent node (L2 + logits level)"
+}
