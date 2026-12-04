@@ -13,7 +13,7 @@ synthetic public lyrics only).
 - D3 token-budget arms: budget = target/0.04 for 40 s and 60 s at 8/16
   lines — a HIT requires natural EOS inside the band; truncation = MISS.
 
-## Results (natural EOS in 24/24 non-budget arms; budget arms all truncated)
+## Results (natural EOS in 22/22 non-budget arms; budget arms all truncated)
 
 Dose-response (18 natural line-grid points):
 `audio_seconds ≈ 4.99 × lines + 32.9   (residual std 23.8 s, max |resid| 55.8 s)`
@@ -62,5 +62,5 @@ frozen weights contract).
 ## Contract compliance
 
 No truncation counted as a hit; no silence padding; no post-hoc tempo edits;
-tolerances never modified after the fact; all 24 first-attempt results
+tolerances never modified after the fact; all 26 first-attempt results
 reported (including the 4 truncated budget arms, labeled as MISS).
