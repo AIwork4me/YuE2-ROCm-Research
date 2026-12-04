@@ -1,0 +1,242 @@
+{
+ "gpu": "AMD Radeon Pro W7900D",
+ "arch": "gfx1100",
+ "torch": "2.12.0+rocm7.14.1",
+ "jit_build_s": 0.0,
+ "module": "ffi.Module(imports_=())",
+ "correctness_cases": [
+  {
+   "case": "sorted_desc_k1",
+   "k": 1,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "sorted_desc_k5",
+   "k": 5,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "sorted_desc_k50",
+   "k": 50,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "sorted_desc_k100",
+   "k": 100,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "sorted_desc_k512",
+   "k": 512,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "random_k1",
+   "k": 1,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "random_k5",
+   "k": 5,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "random_k50",
+   "k": 50,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "random_k100",
+   "k": 100,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "random_k512",
+   "k": 512,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "skewed_k1",
+   "k": 1,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "skewed_k5",
+   "k": 5,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "skewed_k50",
+   "k": 50,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": true,
+   "value_close": true,
+   "index_set_equal": true
+  },
+  {
+   "case": "skewed_k100",
+   "k": 100,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "skewed_k512",
+   "k": 512,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "tied_k1",
+   "k": 1,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "tied_k5",
+   "k": 5,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "tied_k50",
+   "k": 50,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "tied_k100",
+   "k": 100,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  },
+  {
+   "case": "tied_k512",
+   "k": 512,
+   "shape": [
+    1,
+    184832
+   ],
+   "exact_indices": false,
+   "value_close": true,
+   "index_set_equal": false
+  }
+ ],
+ "correctness_all": false,
+ "span_guard": {
+  "k4096_refused": true,
+  "k4096_error": "RuntimeError: topk 4096 exceeds the AMDGPU kernel's 2048 limit"
+ },
+ "microbench_k50_ms": {
+  "torch_topk": 0.125,
+  "fast_topk_v3": 0.333,
+  "speedup": 0.38
+ },
+ "wrapper_backend": "sglang.kernels.ops.fast_topk_amdgpu",
+ "fast_sampler_available": true,
+ "verdict": "CHECK"
+}
