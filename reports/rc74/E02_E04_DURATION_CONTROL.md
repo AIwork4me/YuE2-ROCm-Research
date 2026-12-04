@@ -1,6 +1,6 @@
 # E02/E04 — Controlled duration experiments & hold-out verdict (RC7.4.3)
 
-Status: COMPLETE (24/24 requests, one server boot, frozen B3 identity,
+Status: COMPLETE (26/26 requests, one server boot, frozen B3 identity,
 synthetic public lyrics only).
 
 ## Design
@@ -21,7 +21,7 @@ Dose-response (18 natural line-grid points):
 EN range 41-156 s over 4-24 lines; ZH 47-187 s (ZH longer at equal lines).
 Duration = semantic_tokens × 0.04 exactly in every arm (E01 law held).
 
-Natural hit rates on the five product bands (n=22 natural requests):
+Natural hit rates on the five product bands (n=22 natural of 26 total requests):
 
 | target | tolerance | hits | rate |
 |---|---|---|---|
