@@ -1,6 +1,8 @@
 # Overnight Research Campaign — Morning Report
 
-**会话**: 2026-12-03T14:20Z → 20:30Z (~6.2h 有效执行, 预算 8h 含封存)
+**会话**: 2026-12-03T14:20Z → 12-04T01:20Z (T+11h; 名义 8h 预算超出 ~2.5h,
+超时披露: 串行 GPU 队列 (9 次服务器生命周期) + PR #31 CI 卫生修复发现较晚;
+超时后未再启动任何新实验, 仅等待 CI 与封存)
 **主机**: AMD Radeon PRO W7900D 48GB (gfx1100) — 历史 RC7.1/7.2 同款硬件
 **分支/PR**: PR #30 (RC806) / PR #31 (RC7.3-C.1) / PR #32 (RC7.4), 全部 Draft, 全部已推送
 
@@ -111,9 +113,13 @@
 
 | PR | Branch | Exact HEAD | CI | Review | URL |
 |---|---|---|---|---|---|
-| #30 | mission/rc806-integrated-physical-admission | 9340838 (推送后以最终 push 为准) | **全绿** (exact-head) | 隔离上下文复核 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/30 |
-| #31 | mission/rc73-c1-physical-scientific-closure | 91ea682+ | 运行中 (以最终 push 为准) | 统计位级复算 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/31 |
-| #32 | mission/rc74-w7900-performance-causal-research | 0c7eb76+ | 运行中 (以最终 push 为准) | 收据重解析 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/32 |
+| #30 | mission/rc806-integrated-physical-admission | 5650d76 | **全绿 (最终 head)** | 隔离上下文复核 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/30 |
+| #31 | mission/rc73-c1-physical-scientific-closure | 2dd746c | **全绿 (最终 head; 含 CI 卫生修复)** | 统计位级复算 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/31 |
+| #32 | mission/rc74-w7900-performance-causal-research | 15d8272 | **通过 (最终 head)** | 收据重解析 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/32 |
+
+CI 卫生修复 (PR #31): 前序代理的 C10 基线 JSON 含 PR 标题文本字段, 触发
+key-scan 门禁 — 按仓库先例 (d74db2a) 以 sha256+中性 gist 脱敏; 历史报告
+文本窗口例外按 RC805 候选的既有"公开显示范围声明"处理 (原始 blob 未改)。
 
 ## 10. Evidence and Resource Usage
 
