@@ -16,3 +16,11 @@
 - 14:06-14:25 B3-arm trace v1-v3 (JIT compile fails under interposition → fixed with TORCH_EXTENSIONS_DIR cache; collection failures RCA'd; .dat raw captured)
 - 14:25 **B3-arm trace v4 launched** (child-TERM termination, patience protocol)
 - Wall-clock profiled A/B observed: A0 247.6s vs B3 184.0s (same request, same profiler) = **1.35× from JIT GEMV under matched profiling**
+
+- 14:25-14:35 **B3-arm trace v4 captured COMPLETE** (4.76GB, 10.72M dispatches; child-TERM protocol; JSON fully valid)
+- 14:35-15:10 kernel ranking B3: gemv_bf16 37.8% (45.1µs mean) — JIT GEMV 2.7× per-call vs rocBLAS confirmed; corrected window mapping (span-anchored)
+- 15:10-15:40 PERF-07 NAR A/B: v1 OOM (double-unsqueeze bug), v2 GQA error, v3 SUCCESS: **1.008× — honest negative** (NAR compute-bound)
+- 15:40 CAUSE-02 PER: vllm platform amdsmi path fixed (host state changed vs Dec-3) + VRAM cleanup → **A0 1.32% vs B0 13.91%, control exact reproduction**
+- 15:42-16:30 SONG-04: D0 (8 requests) + 2 retry waves (14) — **180s±10: 0%→50% final; 40s±2: 25% unchanged; natural-EOS floor broken (32.1s)**
+- 16:30-17:15 reports, verdicts (30 keys), 5 branch pushes, 5 draft PRs (#33-#37) — **all CI GREEN on exact heads**
+- 17:15-17:30 independent self-check: all key numbers recomputed from raw receipts (MATCH); GPU lease released; campaign sealed

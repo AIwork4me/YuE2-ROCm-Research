@@ -1,0 +1,8 @@
+{"ts": "2026-12-04T12:55Z", "decision": "run EVAL shard scoring first (P0) before PERF", "reason": "five-metric closure unlocks RC7.5 admission gating at minutes of cost"}
+{"ts": "2026-12-04T13:05Z", "decision": "reuse the preserved unpushed Q3O branch engine for EVAL-05", "reason": "mission rule: prefer available implementations; attribution recorded"}
+{"ts": "2026-12-04T13:20Z", "decision": "profile the SERVER on the real request rather than a synthetic replay", "reason": "PERF-01 wants the real critical path; matched-interpreter recipe discovered via smoke tests"}
+{"ts": "2026-12-04T14:35Z", "decision": "one more time-boxed B3-arm trace attempt after v1-v3 failures", "reason": "kernel-level GEMV A/B is the core PERF deliverable; v4 protocol fixed finalization"}
+{"ts": "2026-12-04T15:10Z", "decision": "port the Fast NAR via torch ops instead of chasing sgl_kernel builds", "reason": "sgl_kernel is CUDA-only (verified); the port is the closest legitimate experiment"}
+{"ts": "2026-12-04T15:35Z", "decision": "fix vllm platform via venv-local amdsmi path + VRAM cleanup, one retry", "reason": "F02-style RCA pattern: fix the blocker, not the symptom"}
+{"ts": "2026-12-04T16:30Z", "decision": "stop SONG at wave 2; skip D4p ABC-only mode", "reason": "base rate + cost data sufficient; ABC-only needs server surgery; budget reserve"}
+{"ts": "2026-12-04T16:50Z", "decision": "no IQ-02 new-candidate quality pilot", "reason": "mission rule: no unnecessary generation when no candidate beat B3"}
