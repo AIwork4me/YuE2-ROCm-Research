@@ -1,0 +1,33 @@
+{
+ "schema": "rc74x-cause-g30-verdict/1",
+ "edges": {
+  "kernel_to_numeric": {
+   "verdict": "CONFIRMED",
+   "evidence": "RC7.4 F02 (1 bf16 ulp on real lm_head, 3 trials) - unchanged"
+  },
+  "numeric_to_logits": {
+   "verdict": "CONFIRMED",
+   "evidence": "RC7.4 F02 (logits diff, no single-app flip) - unchanged"
+  },
+  "logits_to_sampling": {
+   "verdict": "PARTIAL",
+   "evidence": "compound flip established (F02); exact first-flip step NOT instrumented (CAUSE-03 per-step tracer not built tonight)"
+  },
+  "sampling_to_trajectory": {
+   "verdict": "CONFIRMED",
+   "evidence": "F02 1033-vs-1539 tokens; reproduced tonight inside the PERF traces (A0 6360 vs B3 5314 tokens, same seed)"
+  },
+  "trajectory_to_audio": {
+   "verdict": "CONFIRMED",
+   "evidence": "F02 different duration + sha256 - unchanged"
+  },
+  "audio_to_per": {
+   "verdict": "CONFIRMED_FOR_THIS_PAIR",
+   "evidence": "CAUSE-02: A0 1.32% (2 edits/151) vs B0 13.91% (21/151); batch1 and matched batch2 identical; engine control reproduced historical PER exactly (0.031545741324921134)",
+   "limitations": "n=1 pair; occurrence-level confirmation, not an effect-size claim; synthetic-lyrics scorer contract (not WSB official)"
+  }
+ },
+ "g30_full_closure": false,
+ "remaining_gap": "per-token sampling divergence tracer (CAUSE-03) and controlled single-layer interventions (CAUSE-04) for the logits->sampling edge",
+ "evidence_dir": "overnight/rc74-x/cause/"
+}
