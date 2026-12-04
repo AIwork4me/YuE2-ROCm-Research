@@ -1,0 +1,58 @@
+{
+ "schema": "rc806/gate_ledger/1",
+ "generated_at_utc": "2026-12-03T18:05:00Z",
+ "branch": "mission/rc806-integrated-physical-admission",
+ "pr": 30,
+ "gates": [
+  {
+   "gate": "G-A01 CI failures RCA + fix",
+   "verdict": "PASS",
+   "evidence": "reports/rc806/A01_CI_FAILURE_RCA.md; tests/test_worker_quarantine_behavior.py 11/11; parity matrix 11 semantics EQUIVALENT_OR_STRICTER"
+  },
+  {
+   "gate": "G-A02 local full CPU suite",
+   "verdict": "PASS",
+   "evidence": "787 passed/0 failed/30 skipped (all skips explained); rc806_cpu_suite_run1.log"
+  },
+  {
+   "gate": "G-A02 exact-head CI",
+   "verdict": "PASS",
+   "evidence": "PR #30 checks all green (runs 47130631128 cpu, 47130631166 dual-platform x2, 47130631303 cpu-evidence x2, q3o-moe-cpu-numerics)"
+  },
+  {
+   "gate": "G-A03 frozen evidence",
+   "verdict": "PASS",
+   "evidence": "A03_frozen_verification_rerun.json 83390/83390, 0 modified/missing; inherited C10 same blob"
+  },
+  {
+   "gate": "G-A04 GPU smoke + JIT GEMV identity",
+   "verdict": "PASS",
+   "evidence": "phase0 smoke PASS W7900D; rc71_jit_verify PASS gfx1100 code object + numerics"
+  },
+  {
+   "gate": "G-A04 runtime profile identity (B3 + reference)",
+   "verdict": "PASS",
+   "evidence": "boot-log identity audit all runs; reference recorded as new identity (diff hash); one mis- boot caught and discarded"
+  },
+  {
+   "gate": "G-A05 complete-song admission",
+   "verdict": "PASS",
+   "evidence": "A05_admission_summary.json 8/8 natural dual EOS ODE32 no truncation"
+  },
+  {
+   "gate": "G-A06 recovery & safety drill",
+   "verdict": "PASS",
+   "evidence": "A06_RECOVERY_DRILL.md + drill_inner_result.json + lease_conflict_control.json"
+  },
+  {
+   "gate": "G-RC7.4 admission precondition",
+   "verdict": "SATISFIED",
+   "evidence": "all applicable gates above"
+  },
+  {
+   "gate": "G-merge/release",
+   "verdict": "BLOCKED_OWNER",
+   "evidence": "rights disposition, independent review, Windows physical NOT_RUN \u2014 owner decision required per constitution"
+  }
+ ]
+}
