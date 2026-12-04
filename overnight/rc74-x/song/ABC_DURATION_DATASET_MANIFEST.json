@@ -1,0 +1,28 @@
+{
+ "schema": "rc74x-song-abc-duration-dataset/1",
+ "source": "RC7.4 E01_per_candidate.csv (384 historical WSB candidates, frozen evidence) + RC7.4 E02 26-candidate controlled set (natural_only rows)",
+ "fields": [
+  "id",
+  "audio_seconds",
+  "truncated",
+  "semantic_eos",
+  "bpm",
+  "bars",
+  "planned_seconds",
+  "lyrics_lines",
+  "semantic_tokens",
+  "abc_tokens"
+ ],
+ "n_total": 384,
+ "n_natural_eos": 374,
+ "n_truncated": 10,
+ "e02_natural_extra": 18,
+ "e02_budget_truncated_extra": 4,
+ "law_check": {
+  "relation": "audio_seconds == semantic_tokens * 0.04",
+  "max_abs_deviation_s": 0.001333,
+  "n": 384
+ },
+ "sha256": "e96f1612cd6acc27453e4061fdae894a34eba1e8aa71a688a657dbc90437675f",
+ "license_note": "synthetic/public prompt features only; no WSB lyrics text included"
+}
