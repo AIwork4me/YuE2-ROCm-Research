@@ -1,0 +1,4 @@
+arm,engine,seconds,notes
+N0 reference,CachedNAR (sdpa, AR-prefix prefill) - the B3 path today,23.3,3057 frames, ode32 (64 velocity evals)
+N1 ROCm fast,RocmSessionNAR + velocity HIP graph (first, incl. capture),23.11,latent mean_abs 0.0085 max_abs 1.03125 vs ref_scale 0.789
+N1 replay (INVALID timing),pool reuse; driver re-fed all 3057 codec tokens (fed_codec=0 artifact),106.02,do not use as replay timing

@@ -1,0 +1,50 @@
+{
+ "schema": "rc74x-perf07-nar-ab/1",
+ "model": "/data/yue2/models/YuE2-3B",
+ "request": {
+  "style": "cinematic rock,female vocals,drums",
+  "lyrics_lines": 9,
+  "seed": 831001
+ },
+ "ar": {
+  "seconds": 98.87875857297331,
+  "abc_tokens": 1122,
+  "semantic_tokens": 3057,
+  "prefix_len": 1229
+ },
+ "n0_reference": {
+  "seconds": 23.296671119052917,
+  "shape": [
+   3057,
+   64
+  ]
+ },
+ "n1_rocm_fast": {
+  "seconds_first": 23.11281426192727,
+  "seconds_replay": 106.02087416697759
+ },
+ "speedup_first": 1.0079547585612934,
+ "speedup_replay": 0.21973664433630136,
+ "latent_diff_first": {
+  "max_abs": 1.03125,
+  "mean_abs": 0.008524316363036633,
+  "max_rel": 459.6332092285156,
+  "ref_scale": 0.7885088920593262
+ },
+ "latent_diff_replay": {
+  "max_abs": 1.03125,
+  "mean_abs": 0.008524316363036633
+ },
+ "n1_graph_stats": {
+  "shapes": [
+   [
+    4287,
+    3057
+   ]
+  ]
+ },
+ "steps": 32,
+ "ode_evals": 64,
+ "torch": "2.12.0+rocm7.14.1",
+ "gpu": "AMD Radeon Pro W7900D"
+}

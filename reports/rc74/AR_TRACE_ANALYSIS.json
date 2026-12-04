@@ -1,0 +1,142 @@
+{
+ "schema": "rc74_c02_ar_trace_analysis/1",
+ "trace": "/data/yue2/overnight/rc806-rc73c1-rc74/rc74_c02/ar_trace.json",
+ "trace_bytes": 358182027,
+ "n_kernel_events": 0,
+ "n_cpu_op_events": 845966,
+ "gpu": {
+  "total_kernel_time_s": 0.0,
+  "span_s": 0.0,
+  "busy_fraction": 0,
+  "idle_gaps_s": 0.0,
+  "launches": 0
+ },
+ "top_kernels": [],
+ "top_cpu_ops": [
+  {
+   "name": "aten::copy_",
+   "total_s": 124.378,
+   "count": 72792
+  },
+  {
+   "name": "aten::to",
+   "total_s": 124.2507,
+   "count": 25979
+  },
+  {
+   "name": "aten::_to_copy",
+   "total_s": 124.2268,
+   "count": 13614
+  },
+  {
+   "name": "aten::item",
+   "total_s": 0.9459,
+   "count": 23832
+  },
+  {
+   "name": "aten::_local_scalar_dense",
+   "total_s": 0.9222,
+   "count": 23832
+  },
+  {
+   "name": "aten::multinomial",
+   "total_s": 0.8938,
+   "count": 5900
+  },
+  {
+   "name": "aten::topk",
+   "total_s": 0.625,
+   "count": 5900
+  },
+  {
+   "name": "aten::sort",
+   "total_s": 0.3255,
+   "count": 11800
+  },
+  {
+   "name": "aten::pow",
+   "total_s": 0.2713,
+   "count": 12363
+  },
+  {
+   "name": "aten::fill_",
+   "total_s": 0.2434,
+   "count": 41667
+  },
+  {
+   "name": "aten::cumsum",
+   "total_s": 0.1916,
+   "count": 6012
+  },
+  {
+   "name": "aten::masked_fill",
+   "total_s": 0.1808,
+   "count": 11800
+  },
+  {
+   "name": "aten::zeros_like",
+   "total_s": 0.1667,
+   "count": 5898
+  },
+  {
+   "name": "aten::softmax",
+   "total_s": 0.1614,
+   "count": 11800
+  },
+  {
+   "name": "aten::lt",
+   "total_s": 0.1452,
+   "count": 17698
+  },
+  {
+   "name": "aten::empty_like",
+   "total_s": 0.1416,
+   "count": 35536
+  },
+  {
+   "name": "aten::_softmax",
+   "total_s": 0.1395,
+   "count": 11800
+  },
+  {
+   "name": "aten::aminmax",
+   "total_s": 0.1383,
+   "count": 5900
+  },
+  {
+   "name": "aten::clone",
+   "total_s": 0.1358,
+   "count": 17700
+  },
+  {
+   "name": "aten::reshape",
+   "total_s": 0.121,
+   "count": 13717
+  },
+  {
+   "name": "aten::scatter_add_",
+   "total_s": 0.114,
+   "count": 5898
+  },
+  {
+   "name": "aten::embedding",
+   "total_s": 0.1122,
+   "count": 5
+  },
+  {
+   "name": "aten::index_select",
+   "total_s": 0.1121,
+   "count": 5
+  },
+  {
+   "name": "aten::empty_strided",
+   "total_s": 0.107,
+   "count": 43250
+  },
+  {
+   "name": "aten::scatter",
+   "total_s": 0.0922,
+   "count": 5900
+  }
+ ]
+}
