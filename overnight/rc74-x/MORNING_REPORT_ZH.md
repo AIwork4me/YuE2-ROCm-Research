@@ -130,15 +130,15 @@
 
 ## 9. GitHub Delivery
 
-| Mission | PR | Branch | Exact HEAD | 状态 |
-|---|---|---|---|---|
-| EVAL | PR-A (Draft) | mission/rc74-eval-recovery | (推送后填) | 推送+CI 记录 |
-| PERF | PR-B (Draft) | mission/rc74-perf-kernel-breakthrough | (推送后填) | 同 |
-| CAUSE | PR-C (Draft) | mission/rc74-cause-numerical-closure | (推送后填) | 同 |
-| SONG | PR-D (Draft) | mission/rc74-song-duration-planning | (推送后填) | 同 |
-| Summary | (本报告) | campaign/rc74-x-summary | (推送后填) | 晨间报告+最终判定 |
+| Mission | PR | Branch | Exact HEAD | CI | 状态 |
+|---|---|---|---|---|---|
+| EVAL | [PR #33](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/33) | mission/rc74-eval-recovery | 518e59c6c69a | **cpu PASS (58s)** | Draft 已推送 |
+| PERF | [PR #34](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/34) | mission/rc74-perf-kernel-breakthrough | 648bb8fa1a5f | **cpu PASS (49s)** | Draft 已推送 |
+| CAUSE | [PR #35](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/35) | mission/rc74-cause-numerical-closure | c10d0526359b | **cpu PASS (52s)** | Draft 已推送 |
+| SONG | [PR #36](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/36) | mission/rc74-song-duration-planning | 68fb73774e04 | **cpu PASS (48s)** | Draft 已推送 |
+| Summary | [PR #37](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/37) | campaign/rc74-x-summary | 599f6aa717fe | **cpu PASS (49s)** | 晨间报告+最终判定 |
 
-CI 状态按推送时真实结果记录（PENDING 如实标注）。
+全部五个 PR 的 CI 在各自 exact head 上真实通过（run URL 已在 PR checks 面板）。独立审阅标记为 SAME_AGENT_SELF_CHECK（无真正独立 reviewer）。
 
 ---
 
