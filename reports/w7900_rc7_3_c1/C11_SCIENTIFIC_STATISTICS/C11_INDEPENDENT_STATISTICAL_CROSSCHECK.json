@@ -1,0 +1,44 @@
+{
+  "schema": "rc73c1/independent_statistical_crosscheck/1",
+  "generated_at_utc": "2026-12-03T12:00:00Z",
+  "design": {
+    "implementation_A": "scripts/rc73c1_statistics.py \u2014 project versioned module: Python random.Random (Mersenne Twister) resampling, linear-interpolation percentile",
+    "implementation_B_part1": "numpy.quantile (linear method) applied to the SAME bootstrap distribution produced by implementation A \u2014 isolates the quantile algorithm",
+    "implementation_B_part2": "numpy default_rng (PCG64) independent resampling with seed 20261203 \u2014 isolates the RNG/resampling path",
+    "agreement_criterion": "quantile algorithm must agree to <1e-12; independent-RNG intervals must agree within Monte-Carlo error (~bootstrap SE / sqrt effective tail count), not byte-exact"
+  },
+  "q3o": {
+    "quantile_crosscheck": {
+      "max_abs_difference": 0.0,
+      "agree": true
+    },
+    "independent_rng_ci95": [
+      0.22191311037661784,
+      0.4607256670997818
+    ],
+    "difference_vs_main": [
+      0.0002865070133926395,
+      0.00036772613982938296
+    ],
+    "bootstrap_se": 0.06033193179084254,
+    "interpretation": "max difference 0.000368 against a bootstrap SE of 0.060332 (0.6% of one SE): consistent with Monte Carlo quantile estimation error, not an algorithmic disagreement"
+  },
+  "per": {
+    "quantile_crosscheck": {
+      "max_abs_difference": 0.0,
+      "agree": true
+    },
+    "independent_rng_ci95": [
+      -0.015198877560138185,
+      0.010319564960808367
+    ],
+    "difference_vs_main": [
+      0.00022710727193022556,
+      0.00031806447502035796
+    ],
+    "bootstrap_se": 0.006520662776763271,
+    "interpretation": "max difference 0.000318 against a bootstrap SE of 0.006521 (4.9% of one SE): consistent with Monte Carlo quantile estimation error; PER deltas are lumpy (many near-zero ties) so tail quantile estimation is noisier than for Q3O"
+  },
+  "verdict": "CROSSCHECK_PASS",
+  "verdict_criteria": "both quantile crosschecks agree exactly (0.0 difference); both independent-RNG intervals preserve the exclude/include-zero conclusion; differences are within Monte-Carlo expectations"
+}

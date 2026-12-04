@@ -1,0 +1,16 @@
+{
+  "schema": "rc73c1/c10_gpu_lease/1",
+  "checked_at_utc": "2026-12-03T11:48:08Z",
+  "gpu_lock_path": "/var/lock/yue2-gpu/gpu-0000:03:00.0.lock",
+  "lock_domain_physical": {
+    "bdf": "0000:03:00.0",
+    "uuid": "14588db1c8f9ccba",
+    "render_node": "renderD128"
+  },
+  "currently_held": false,
+  "blocked": false,
+  "last_holder": "rc41-lifecycle-20261203T053300Z (released 2026-12-03T05:37:34Z, stale receipt, pid not alive)",
+  "vram_used_bytes_baseline": 26759168,
+  "gpu_idle": true,
+  "lease_policy": "GPU tasks in C15/C16 acquire the flock via scripts/gpu_lock.py with identity verification, monitoring and release receipts; no GPU lease is held during C10/C11 CPU tasks."
+}

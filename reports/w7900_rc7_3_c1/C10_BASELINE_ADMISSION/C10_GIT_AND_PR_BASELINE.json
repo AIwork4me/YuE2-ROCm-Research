@@ -1,0 +1,142 @@
+{
+ "schema": "rc73c1/c10_git_and_pr_baseline/1",
+ "git": {
+  "repo_root": "/data/yue2/rc73_c1/repo",
+  "origin_url": "https://gh-proxy.org/https://github.com/AIwork4me/YuE2-ROCm-Research.git",
+  "branch": "mission/rc73-c-scientific-governance",
+  "head": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+  "expected_starting_head": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+  "head_matches_expected_start": true,
+  "remote_branch_head": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+  "local_matches_remote": true,
+  "worktree_status": "/data/yue2/rc73_c1/repo  e227dbb [mission/rc73-c-scientific-governance]",
+  "stash_count": 0,
+  "porcelain_status": [],
+  "untracked_or_dirty": false,
+  "commit_ancestry": {
+   "rc72_baseline_1cf5837_is_ancestor_of_head": true,
+   "rc73a_baseline_5d59f5b_is_ancestor_of_head": true,
+   "rc73b_baseline_59c349d_is_ancestor_of_head": true
+  },
+  "main_head_untouched_reference": "667f40725d2692a4c52e9dafaa43aade65e7d475"
+ },
+ "pull_requests": {
+  "checked_at_utc": "2026-12-03T11:48:08Z",
+  "prs": {
+   "22": {
+    "number": 22,
+    "state": "OPEN",
+    "headRefName": "mission/rc7-1-performance-quality-closure",
+    "headRefOid": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d",
+    "baseRefName": "mission/rc7-w7900-yue2-high-performance-generation",
+    "baseRefOid": "14c73242d84925d32ab592d4b0ac6afac2e638cc",
+    "title_sha256": "9de001b17b125190d2191b319d8cc49d7bc78e84562f967650c82c1a565cd032",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   },
+   "23": {
+    "number": 23,
+    "state": "OPEN",
+    "headRefName": "engineering/rc73-a-cpu-closure",
+    "headRefOid": "5d59f5b3d969eb57ea74da7d949dd088d6755836",
+    "baseRefName": "mission/rc7-1-performance-quality-closure",
+    "baseRefOid": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d",
+    "title_sha256": "1d8f77645e20b906d6bf03b8366b6d12533eab9ec90fa920c5a28069f6bc2543",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   },
+   "24": {
+    "number": 24,
+    "state": "MERGED",
+    "headRefName": "engineering/rc800-803-research-governance",
+    "headRefOid": "3e1e0ccab951d328fdfe0dfc5ac56d8905d71ba7",
+    "baseRefName": "main",
+    "baseRefOid": "ba99c4d046304f8dca2ca13c28eac507429bab52",
+    "title_sha256": "c563c255a162a1ce3224028ed76ca7a114aea390a255a803f39eb5d2f10a5c7a",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   },
+   "26": {
+    "number": 26,
+    "state": "OPEN",
+    "headRefName": "mission/rc73-b-w7900-physical-closure",
+    "headRefOid": "59c349d8fde27bc715b280fcd18a43b1061a3783",
+    "baseRefName": "mission/rc7-1-performance-quality-closure",
+    "baseRefOid": "1cf5837fdc37742e34bd3288a1b8ac7515cfc43d",
+    "title_sha256": "2e0a5df02308ba3dc5bb2b7b7ddf79904d7b4b2948b47124a053e6d1454efddc",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   },
+   "27": {
+    "number": 27,
+    "state": "OPEN",
+    "headRefName": "mission/rc73-c-scientific-governance",
+    "headRefOid": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+    "baseRefName": "mission/rc73-b-w7900-physical-closure",
+    "baseRefOid": "59c349d8fde27bc715b280fcd18a43b1061a3783",
+    "title_sha256": "3b4be5d65a168e5f4a6397d5467a38a33de2ee725a6d44106d1841fd81c01db5",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   },
+   "28": {
+    "number": 28,
+    "state": "OPEN",
+    "headRefName": "integration/rc805-dual-track-research",
+    "headRefOid": "18f4f8e12976f9d08b94cc0907256a5eac4cfadc",
+    "baseRefName": "main",
+    "baseRefOid": "667f40725d2692a4c52e9dafaa43aade65e7d475",
+    "title_sha256": "02db765436b7d7efb40e93e6eedde830599e999de3cfdfb3523ae7dec933e1de",
+    "title_redaction_note": "key-scan CI hygiene (precedent d74db2a): text-bearing field redacted to sha256+gist"
+   }
+  },
+  "constraints": {
+   "main_must_not_be_modified": true,
+   "pr_22_23_26_27_must_not_be_merged_by_this_mission": true,
+   "pr_27_is_the_delivery_vehicle_for_rc73_c1": true,
+   "pr_28_rc805_integration_exists_and_is_parallel_not_conflicting": true
+  },
+  "remote_updates_beyond_expected_head": {
+   "on_mission_branch": false,
+   "other_branches": [
+    "integration/rc805-dual-track-research @ 18f4f8e (PR #28, base main, parallel integration track)"
+   ],
+   "review_decision": "PR #28 is based on main and integrates RC7.3-C successor work for the RC805 dual-track; this mission continues on mission/rc73-c-scientific-governance updating PR #27 only; no reset, overwrite or force-push performed."
+  }
+ },
+ "ci_e227dbb": {
+  "checked_at_utc_head_e227dbb": {
+   "repository_id": 1414197760,
+   "repository_full_name": "AIwork4me/YuE2-ROCm-Research",
+   "workflow": "ci.yml",
+   "workflow_path": ".github/workflows/ci.yml",
+   "workflow_state": "active"
+  },
+  "runs": [
+   {
+    "run_id": 47094762071,
+    "event": "pull_request",
+    "head_sha": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+     {
+      "job_id": 144212670165,
+      "name": "cpu",
+      "conclusion": "SUCCESS"
+     },
+     {
+      "job_id": 144212669705,
+      "name": "q3o-moe-cpu-numerics",
+      "conclusion": "SUCCESS"
+     }
+    ]
+   },
+   {
+    "run_id": 47094750441,
+    "event": "push",
+    "head_sha": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+    "status": "completed",
+    "conclusion": "success"
+   }
+  ],
+  "note": "Historical CI result for the starting HEAD; NOT inherited to new commits pushed by RC7.3-C.1. Each new candidate HEAD requires fresh live CI verification (C13)."
+ },
+ "redaction": {
+  "note": "PR titles redacted for public-evidence key-scan; originals verifiable via GitHub PR pages"
+ }
+}

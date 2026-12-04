@@ -1,0 +1,73 @@
+{
+  "schema": "rc73c1/exact_head_ci_verification/1",
+  "generated_at_utc": "2026-12-03T13:35:00Z",
+  "verifier": "scripts/rc73c1_ci_verify.py (live GitHub API via authenticated transport)",
+  "required_jobs": [
+    "cpu",
+    "q3o-moe-cpu-numerics"
+  ],
+  "starting_head_e227dbb_verification": {
+    "schema": "rc73c1/ci_verification/1",
+    "checked_at_utc": "2026-12-03T12:30:50Z",
+    "candidate_head": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+    "repository": {
+      "expected_id": 1414197760,
+      "expected_full_name": "AIwork4me/YuE2-ROCm-Research",
+      "actual_id": 1414197760,
+      "actual_full_name": "AIwork4me/YuE2-ROCm-Research"
+    },
+    "workflow": {
+      "path": ".github/workflows/ci.yml",
+      "state": "active",
+      "jobs_defined_at_candidate_head": [
+        "cpu",
+        "q3o-moe-cpu-numerics"
+      ],
+      "required_jobs_present_in_workflow": true
+    },
+    "run": {
+      "run_id": 47094762071,
+      "event": "pull_request",
+      "head_sha": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "workflow_path": ".github/workflows/ci.yml",
+      "head_branch": "mission/rc73-c-scientific-governance"
+    },
+    "jobs": [
+      {
+        "job_id": 144212669705,
+        "name": "q3o-moe-cpu-numerics",
+        "head_sha": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+        "run_id": 47094762071,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "job_id": 144212670165,
+        "name": "cpu",
+        "head_sha": "e227dbb6270baf3a40998391f8ef14976ac4fe8f",
+        "run_id": 47094762071,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "head_semantics": {
+      "pull_request_event": "GitHub executes the synthetic merge commit for pull_request events while run/job records report the PR head SHA; both are legitimate evidence for the candidate HEAD (the PR branch head)",
+      "push_event": "push runs execute the exact pushed commit",
+      "historical_inheritance": "none: only runs with head_sha == candidate HEAD were accepted"
+    },
+    "status": "VERIFIED"
+  },
+  "current_candidate_head": "10df4dabb54eb5abcc9c28175c04aacc76361882",
+  "current_candidate_status": "PENDING_EXACT_HEAD_CI (candidate not yet pushed; the receipt pattern binds the final CI verification to the candidate CONTENT head after push; a receipt commit then adds only verification records)",
+  "head_semantics": {
+    "pull_request_event": "GitHub executes the synthetic merge commit for pull_request events while run/job records report the PR head SHA; both are legitimate evidence for the candidate HEAD (the PR branch head)",
+    "push_event": "push runs execute the exact pushed commit",
+    "historical_inheritance": "none: only runs with head_sha == candidate HEAD were accepted"
+  },
+  "no_historical_inheritance": "only runs whose head_sha equals the candidate HEAD are accepted; the starting-head record above verifies the mission-starting commit only and is never inherited to new candidates",
+  "workflow_bypass_check": "the workflow file content at the candidate HEAD must still define both required jobs (verified for e227dbb: both present)",
+  "final_receipt_plan": "after the final push, re-run the verifier at the content HEAD, record the result in this file (receipt commit adds only verification records), and record a PR comment bound to the candidate SHA as the external acceptance record"
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "rc73c1/corrected_statistics_final/1",
+ "generated_at_utc": "2026-12-03T17:05:00Z",
+ "pre_registered": {
+  "analysis": "paired percentile bootstrap, per-prompt selected-candidate pairs (192 pairs), seed 20261202",
+  "n_boot": 10000,
+  "quantiles": [0.025, 0.975],
+  "historical_replay": "bit-exact reproduction of the historical boots[49]/boots[9750] interval (a ~97% central interval mislabelled as 95%)"
+ },
+ "confirmation_20k_plus": {
+  "source": "scripts/rc73c1_statistics_20k.py (module-import replay of the identical delta vectors; frozen aggregates re-verified fail-closed)",
+  "runs": [10000, 20000, 100000],
+  "q3o": {
+   "mean_delta": 0.3360014252419088,
+   "ci95_n10000": [0.221627, 0.460358],
+   "ci95_n20000": [0.221899, 0.458204],
+   "ci95_n100000": [0.221432, 0.457336],
+   "excludes_zero": true,
+   "stability_20k_vs_100k_max_abs": 0.000868
+  },
+  "per": {
+   "mean_delta": -0.001223400087161055,
+   "direction": "delta = PER_RC5.1 - PER_RC7.1; positive = RC7.1 better (lower PER)",
+   "ci95_n10000": [-0.015426, 0.010002],
+   "ci95_n20000": [-0.015517, 0.010193],
+   "ci95_n100000": [-0.015487, 0.010206],
+   "excludes_zero": false,
+   "stability_20k_vs_100k_max_abs": 0.00003
+  }
+ },
+ "verdicts": {
+  "STATISTICAL_CORRECTNESS": "CORRECTED_AND_CONFIRMED (>=20k resamples; two independent quantile implementations; independent RNG family sensitivity disclosed)",
+  "Q3O_PAIRED_EFFECT": "REAL: corrected full-length audio scores significantly HIGHER than the legacy 30s-truncated arm (CI excludes zero at every iteration count)",
+  "PER_PAIRED_EFFECT": "NOT DETECTABLE: corrected CI includes zero at every iteration count; conclusion unchanged from the historical claim after direction+quantile correction",
+  "errata_status": "historical mislabelled 97%-interval documented as erratum; historical point estimates unchanged and reproduced exactly"
+ },
+ "raw_data_identity": "C11_data_identity.json verdict PASS (192 pairs, 384 rows, sha256-verified audio, same judge model across arms; receipts on the original host)"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rc73c1/external_approval_policy/1",
+  "generated_at_utc": "2026-12-03T13:30:00Z",
+  "module": "scripts/rc73c1_approvals.py",
+  "trusted_identity_allowlist": "reports/w7900_rc7_3_c1/C13_GOVERNANCE/C13_TRUSTED_IDENTITIES.json (login + stable numeric user id required)",
+  "verified_channel_requirements": [
+    "the approval must exist as a LIVE GitHub record fetched at verification time (PR review with state APPROVED and commit_id, or a PR/issue comment) authored by an allowlisted identity",
+    "the record content must bind the candidate commit SHA (and the approval scope / artifact digest where applicable)",
+    "revocation by a later record and expiration are honoured",
+    "the authority class must be granted to that identity in the trust store"
+  ],
+  "never_sufficient": [
+    "local JSON containing signed_by, accepted=true or external_record_url",
+    "example.com or placeholder URLs",
+    "records binding a different commit SHA",
+    "self-declarations by the repository operator"
+  ],
+  "authority_boundaries": {
+    "OWNER_SCOPE_WAIVER": "repository owner (AIwork4me, user id 261514469) may authorize scope waivers and rights dispositions for owner-controlled material through a live record bound to the candidate SHA",
+    "YUE2_AUTHOR_ACCEPTANCE": "G53: no authorised identity exists; the YuE2 authors' authoritative GitHub identities have not been established through a trusted introduction",
+    "AMD_ENGINEERING_ACCEPTANCE": "G54: no authenticated AMD channel exists; AMD internal approvals are never simulated",
+    "AMD_PUBLICATION_APPROVAL": "G55: no authenticated AMD channel exists"
+  },
+  "current_state": {
+    "G53": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+    "G54": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+    "G55": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+    "owner_scope_waivers": "none on record (a live owner PR review/comment bound to the candidate SHA would be required)",
+    "simulation": "none"
+  }
+}

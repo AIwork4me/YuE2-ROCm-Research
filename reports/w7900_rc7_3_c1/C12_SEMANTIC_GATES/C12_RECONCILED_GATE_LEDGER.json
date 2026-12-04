@@ -1,0 +1,1471 @@
+{
+  "schema": "rc73c1/reconciled_gate_ledger/1",
+  "generated_at_utc": "2026-12-03T12:29:32Z",
+  "candidate_head": "d37ffc19157e73b5c553b63de79d5706ef395aca",
+  "source": "scripts/rc73c1_semantic_gates.py over C12_GATE_CONTRACTS.json",
+  "gates": {
+    "G01": {
+      "gate": "G01",
+      "requirement": "frozen evidence integrity (83,390 entries full re-hash)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "frozen_evidence_full",
+      "semantic_decision": "PASS",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C10_BASELINE_ADMISSION/C10_FROZEN_EVIDENCE_VERIFICATION.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 12,
+          "checks_total": 12
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G02": {
+      "gate": "G02",
+      "requirement": "pristine baseline audit (mutation harness pristine control)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G03": {
+      "gate": "G03",
+      "requirement": "mutation injection verified (row-level identity with RC7.2)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 3,
+          "checks_total": 3
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G04": {
+      "gate": "G04",
+      "requirement": "original M01-M20(+M07a/b) genuinely killed with expected codes",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_MUTATION_EXECUTION_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 6,
+          "checks_total": 6
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G05": {
+      "gate": "G05",
+      "requirement": "additional negative controls N01-N10",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B03_NEGATIVE_CONTROL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G06": {
+      "gate": "G06",
+      "requirement": "all 384 FLAC re-hashed and fully decoded",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G07": {
+      "gate": "G07",
+      "requirement": "generation identity binding (single frozen identity)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G08": {
+      "gate": "G08",
+      "requirement": "GPU lifecycle identity binding (original device)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_GENERATION_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G09": {
+      "gate": "G09",
+      "requirement": "complete PER receipt audit (384 rows x 4 repeats)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G10": {
+      "gate": "G10",
+      "requirement": "selected-192 identity (official best-of-2 re-derivation)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "PASS",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_Q3O_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G11": {
+      "gate": "G11",
+      "requirement": "all five evaluator receipt audits complete",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G12": {
+      "gate": "G12",
+      "requirement": "independent aggregate recomputation equals published values",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 8,
+          "checks_total": 8
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G13": {
+      "gate": "G13",
+      "requirement": "official protocol research (Q3O/PER semantics pinned)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        },
+        {
+          "path": "reports/w7900_rc7_2/04_PER_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G14": {
+      "gate": "G14",
+      "requirement": "model/prompt/input identity audit",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B05_FRESH_EVALUATOR_INSTALL_LOCK.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G15": {
+      "gate": "G15",
+      "requirement": "parser/aggregation equivalence to official frozen code",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 6,
+          "checks_total": 6
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G16": {
+      "gate": "G16",
+      "requirement": "Q3O per-dimension accounting audit",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_DIMENSION_AGGREGATION_AUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G17": {
+      "gate": "G17",
+      "requirement": "MoE routing/rounding numerical investigation",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_MOE_NUMERICS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G18": {
+      "gate": "G18",
+      "requirement": "Q3O first-divergence evidence",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_RUN",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "the Q3O first-divergence investigation was never executed; the 12-case paired roster is context, not a substitute for it",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: NOT_RUN)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G19": {
+      "gate": "G19",
+      "requirement": "Q3O within-engine repeatability (token-identical)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/03_Q3O_REPEATABILITY.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G20": {
+      "gate": "G20",
+      "requirement": "same-audio cross-engine Q3O comparison",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "PARTIAL",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": "fresh-workspace vs historical corrected arm is 12/12 identical, but the official CUDA engine arm does not exist; the comparison is one-sided",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: PARTIAL)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G21": {
+      "gate": "G21",
+      "requirement": "audio x judge causal decomposition",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "BLOCKED_EXTERNAL",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "the audio x judge causal decomposition requires cooperation/material not available to this session",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: BLOCKED_EXTERNAL)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G22": {
+      "gate": "G22",
+      "requirement": "corrected full-audio Q3O scoring complete (192)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 3,
+          "checks_total": 3
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G23": {
+      "gate": "G23",
+      "requirement": "official CUDA Q3O equivalence",
+      "gate_class": "MANDATORY_PUBLICATION",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_ESTABLISHED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B07_Q3O_PAIRED_PHYSICAL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "no official CUDA Q3O comparison was ever executed",
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "blocking (verdict: NOT_ESTABLISHED)"
+      }
+    },
+    "G24": {
+      "gate": "G24",
+      "requirement": "official PER semantics implemented correctly",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "PASS",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/04_PER_OFFICIAL_PROTOCOL_RESEARCH.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_PER_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G25": {
+      "gate": "G25",
+      "requirement": "full PER arithmetic recomputation",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G26": {
+      "gate": "G26",
+      "requirement": "PER anomaly candidates audited (7-candidate matrix)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G27": {
+      "gate": "G27",
+      "requirement": "wsb_120 root-cause classification",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_CAUSAL_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G28": {
+      "gate": "G28",
+      "requirement": "PER engine comparison matrix",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "PARTIAL",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": "fresh engine reproduces the historical matrix to 4 decimals, but the full engine-family comparison remains one-sided",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: PARTIAL)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G29": {
+      "gate": "G29",
+      "requirement": "PER first-divergence investigation",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_RUN",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "the PER first-divergence investigation was never executed; the anomaly matrix is context only",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: NOT_RUN)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G30": {
+      "gate": "G30",
+      "requirement": "GEMV -> audio -> ASR causal chain",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_ESTABLISHED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_CAUSAL_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "the GEMV -> audio -> ASR causal chain was never proven; the hypothesis is retained as stated",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: NOT_ESTABLISHED)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G31": {
+      "gate": "G31",
+      "requirement": "full rescoring (if a new defect required it)",
+      "gate_class": "RESEARCH_ONLY",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_APPLICABLE",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "no new scoring defect affecting official results has been proven; a full re-scoring campaign is therefore not applicable (C15 adjudicates)",
+      "scope_effects": {
+        "A": "recorded_open (research-only; honest disposition: NOT_APPLICABLE)",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "not_applicable"
+      }
+    },
+    "G32": {
+      "gate": "G32",
+      "requirement": "official CUDA PER equivalence",
+      "gate_class": "MANDATORY_PUBLICATION",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_ESTABLISHED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B08_PER_ANOMALY_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "no official CUDA PER comparison was ever executed",
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "blocking (verdict: NOT_ESTABLISHED)"
+      }
+    },
+    "G33": {
+      "gate": "G33",
+      "requirement": "five-metric coherent scoreboard",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "PASS",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_INDEPENDENT_SCOREBOARD.csv",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_CORRECTED_FIVE_METRIC_SCOREBOARD.csv",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G34": {
+      "gate": "G34",
+      "requirement": "official-paper comparison (point estimates, honestly labelled)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G35": {
+      "gate": "G35",
+      "requirement": "statistical claim reconciliation (corrected intervals)",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "statistical_correctness",
+      "semantic_decision": "PASS",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_Q3O_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 5,
+          "checks_total": 5
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_PER_PAIRED_STATISTICS_CORRECTED.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 4,
+          "checks_total": 4
+        },
+        {
+          "path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_INDEPENDENT_STATISTICAL_CROSSCHECK.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G36": {
+      "gate": "G36",
+      "requirement": "no sample exclusion from official score",
+      "gate_class": "MANDATORY_SCIENCE",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_RAW_EVALUATOR_REAUDIT.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 3,
+          "checks_total": 3
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "satisfied",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "satisfied"
+      }
+    },
+    "G37": {
+      "gate": "G37",
+      "requirement": "no cross-arm metric mixing (evaluator isolation)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B09_EVALUATOR_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G38": {
+      "gate": "G38",
+      "requirement": "pinned runtime reproduction (historical generation)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/06_DEVELOPER_ACCEPTANCE_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G39": {
+      "gate": "G39",
+      "requirement": "idempotent installation",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B05_FRESH_EVALUATOR_INSTALL_LOCK.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G40": {
+      "gate": "G40",
+      "requirement": "fresh-clone first song",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/06_DEVELOPER_ACCEPTANCE_MATRIX.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G41": {
+      "gate": "G41",
+      "requirement": "fresh-workspace five-metric pilot (actual inference)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B06_FIVE_METRIC_PHYSICAL_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 3,
+          "checks_total": 3
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G42": {
+      "gate": "G42",
+      "requirement": "actual cancel/resume (generation + evaluator)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B09_GENERATION_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 3,
+          "checks_total": 3
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B09_EVALUATOR_CANCEL_RESUME_RECEIPTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G43": {
+      "gate": "G43",
+      "requirement": "fail-closed developer verification (negative controls)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B10_GATE_NEGATIVE_CONTROL_RESULTS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 2,
+          "checks_total": 2
+        },
+        {
+          "path": "tests/test_rc73_gate_ledger_negative.py",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G44": {
+      "gate": "G44",
+      "requirement": "performance denominator reconciliation (+23.93% same-denominator)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G45": {
+      "gate": "G45",
+      "requirement": "completion/truncation classification (mutually exclusive)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B02_COMPLETION_AND_PERFORMANCE_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 4,
+          "checks_total": 4
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G46": {
+      "gate": "G46",
+      "requirement": "duration-control contract (40 s reliable control)",
+      "gate_class": "EXCLUDABLE_CAPABILITY",
+      "validator": "json_semantic",
+      "semantic_decision": "FAIL",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_2/06_NATURAL_COMPLETE_SONG_CLAIMS.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 5,
+          "checks_total": 5
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "the 40-request duration experiment achieved 1/40 hits in 38-42 s; natural song length is model-determined. The scientific verdict FAIL is final for the historical contract and is never converted by this engine",
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "excluded_by_documented_scope_boundary (scientific verdict retained: FAIL)",
+        "C": "blocking (verdict: FAIL)",
+        "D": "not_applicable"
+      }
+    },
+    "G47": {
+      "gate": "G47",
+      "requirement": "independent second-host reproduction",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "validator": "host_identity_gate",
+      "semantic_decision": "NOT_RUN",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C10_BASELINE_ADMISSION/C10_PHYSICAL_HOST_IDENTITY.json",
+          "identity": "session_evidence",
+          "result": "SESSION_EVIDENCE_CONTENT_VALIDATED",
+          "checks_passed": 2,
+          "checks_total": 2
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: NOT_RUN)",
+        "D": "not_applicable"
+      }
+    },
+    "G48": {
+      "gate": "G48",
+      "requirement": "independent human developer reproduction",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "validator": "json_semantic",
+      "semantic_decision": "NOT_RUN",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B06_DEVELOPER_REPRODUCTION_VERDICT.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": "no independent human developer has executed the reproduction package; the same operator produced all sessions",
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: NOT_RUN)",
+        "D": "not_applicable"
+      }
+    },
+    "G49": {
+      "gate": "G49",
+      "requirement": "git history security scan / rights clearance",
+      "gate_class": "MANDATORY_PRODUCT",
+      "validator": "rights_gate",
+      "semantic_decision": "BLOCKED_RIGHTS_CLEARANCE",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C13_GOVERNANCE/C13_RIGHTS_AND_PUBLICATION_BLOCKERS.md",
+          "identity": null,
+          "result": "MATCHED",
+          "checks_passed": null,
+          "checks_total": null
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: BLOCKED_RIGHTS_CLEARANCE)",
+        "D": "blocking (verdict: BLOCKED_RIGHTS_CLEARANCE)"
+      }
+    },
+    "G50": {
+      "gate": "G50",
+      "requirement": "license compliance / rights disposition",
+      "gate_class": "MANDATORY_PRODUCT",
+      "validator": "rights_gate",
+      "semantic_decision": "BLOCKED_RIGHTS_CLEARANCE",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_c1/C13_GOVERNANCE/C13_RIGHTS_AND_PUBLICATION_BLOCKERS.md",
+          "identity": null,
+          "result": "MATCHED",
+          "checks_passed": null,
+          "checks_total": null
+        }
+      ],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: BLOCKED_RIGHTS_CLEARANCE)",
+        "D": "blocking (verdict: BLOCKED_RIGHTS_CLEARANCE)"
+      }
+    },
+    "G51": {
+      "gate": "G51",
+      "requirement": "PR dependency readiness (stack topology reconciled)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B00_RECONCILIATION.json",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 1,
+          "checks_total": 1
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G52": {
+      "gate": "G52",
+      "requirement": "upstream handoff readiness (materials prepared, not submitted)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "json_semantic",
+      "semantic_decision": "HISTORICAL_ATTESTED",
+      "evidence_identity": [
+        {
+          "path": "reports/w7900_rc7_3_b/B04_EVALUATOR_ISSUE_DRAFT_EN.md",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        },
+        {
+          "path": "reports/w7900_rc7_3_b/B04_UPSTREAM_MINIMAL_REPRODUCER.py",
+          "identity": "git_blob_baseline",
+          "result": "MATCHED",
+          "checks_passed": 0,
+          "checks_total": 0
+        }
+      ],
+      "carry_forward": true,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "satisfied",
+        "C": "satisfied",
+        "D": "not_applicable"
+      }
+    },
+    "G53": {
+      "gate": "G53",
+      "requirement": "YuE2 author acceptance",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "validator": "approval_gate",
+      "semantic_decision": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "evidence_identity": [],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: PENDING_AUTHENTICATED_EXTERNAL_APPROVAL)",
+        "D": "not_applicable"
+      }
+    },
+    "G54": {
+      "gate": "G54",
+      "requirement": "AMD engineering acceptance",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "validator": "approval_gate",
+      "semantic_decision": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "evidence_identity": [],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "blocking (verdict: PENDING_AUTHENTICATED_EXTERNAL_APPROVAL)",
+        "D": "not_applicable"
+      }
+    },
+    "G55": {
+      "gate": "G55",
+      "requirement": "AMD publication approval",
+      "gate_class": "EXTERNAL_ACCEPTANCE",
+      "validator": "approval_gate",
+      "semantic_decision": "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL",
+      "evidence_identity": [],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "not_applicable",
+        "C": "not_applicable",
+        "D": "blocking (verdict: PENDING_AUTHENTICATED_EXTERNAL_APPROVAL)"
+      }
+    },
+    "G56": {
+      "gate": "G56",
+      "requirement": "exact-HEAD GitHub CI (both required jobs)",
+      "gate_class": "MANDATORY_ENGINEERING",
+      "validator": "live_ci",
+      "semantic_decision": "PENDING_EXACT_HEAD_CI",
+      "evidence_identity": [],
+      "carry_forward": false,
+      "honest_disposition_basis": null,
+      "scope_effects": {
+        "A": "not_applicable",
+        "B": "blocking (verdict: PENDING_EXACT_HEAD_CI)",
+        "C": "blocking (verdict: PENDING_EXACT_HEAD_CI)",
+        "D": "not_applicable"
+      }
+    }
+  },
+  "G57": {
+    "decision": {
+      "A": "READY",
+      "B": "BLOCKED",
+      "C": "BLOCKED",
+      "D": "BLOCKED"
+    },
+    "scope_status": {
+      "A": {
+        "status": "READY",
+        "blocking_gates": []
+      },
+      "B": {
+        "status": "BLOCKED",
+        "blocking_gates": [
+          "G56"
+        ]
+      },
+      "C": {
+        "status": "BLOCKED",
+        "blocking_gates": [
+          "G46",
+          "G47",
+          "G48",
+          "G49",
+          "G50",
+          "G53",
+          "G54",
+          "G56"
+        ]
+      },
+      "D": {
+        "status": "BLOCKED",
+        "blocking_gates": [
+          "G23",
+          "G32",
+          "G49",
+          "G50",
+          "G55"
+        ]
+      }
+    },
+    "policy": "G57 is derived from actual gate decisions and the release scope policy; no implicit waivers; correct BLOCKED states are part of engine acceptance and never a product PASS"
+  },
+  "summary": {
+    "counts": {
+      "PASS": 5,
+      "HISTORICAL_ATTESTED": 33,
+      "NOT_RUN": 4,
+      "PARTIAL": 2,
+      "BLOCKED_EXTERNAL": 1,
+      "NOT_ESTABLISHED": 3,
+      "NOT_APPLICABLE": 1,
+      "FAIL": 1,
+      "BLOCKED_RIGHTS_CLEARANCE": 2,
+      "PENDING_AUTHENTICATED_EXTERNAL_APPROVAL": 3,
+      "PENDING_EXACT_HEAD_CI": 1
+    },
+    "meaning": "semantic decisions derived from evidence content; BLOCKED/PENDING states are correct honest outcomes, not engine failures; scope A READY, B pending the exact-HEAD CI receipt, C/D blocked on the true external set"
+  }
+}

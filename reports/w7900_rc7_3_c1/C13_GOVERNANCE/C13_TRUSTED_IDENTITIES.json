@@ -1,0 +1,28 @@
+{
+  "schema": "rc73c1/trusted_identities/1",
+  "policy": {
+    "meaning": "Identities whose LIVE GitHub records can authenticate an approval. A stable numeric user id is mandatory; login renames alone are not accepted.",
+    "authority_classes": {
+      "OWNER_SCOPE_WAIVER": "repository owner scope waiver / rights disposition for owner-controlled material only",
+      "YUE2_AUTHOR_ACCEPTANCE": "YuE2 model author acceptance (G53); NO identity is currently authorised",
+      "AMD_ENGINEERING_ACCEPTANCE": "AMD engineering acceptance (G54); NO identity is currently authorised",
+      "AMD_PUBLICATION_APPROVAL": "AMD publication approval (G55); NO identity is currently authorised"
+    },
+    "owner_boundary": "The repository owner can never approve third-party acceptance classes (G53/G54/G55). Those require the actual author/AMD identities through a trusted channel, which do not exist yet.",
+    "local_json_is_not_authority": "signed_by / accepted=true / external_record_url fields in repository files are claims, never proofs; only live GitHub records count."
+  },
+  "trusted_identities": [
+    {
+      "login": "AIwork4me",
+      "user_id": 261514469,
+      "authority": ["OWNER_SCOPE_WAIVER"],
+      "basis": "repository owner account (verified live via GitHub API this session)",
+      "cannot_approve": ["YUE2_AUTHOR_ACCEPTANCE", "AMD_ENGINEERING_ACCEPTANCE", "AMD_PUBLICATION_APPROVAL"]
+    }
+  ],
+  "third_party_identities_pending": {
+    "yue2_author_github_identities": "unknown/unverified; the YuE2 model authors' authoritative GitHub identities have not been established through a trusted introduction",
+    "amd_engineering_contact": "no authenticated channel exists; AMD internal approvals cannot be simulated",
+    "amd_publication_contact": "no authenticated channel exists"
+  }
+}

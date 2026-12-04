@@ -1,0 +1,133 @@
+{
+  "schema": "rc73c1/wheel_provenance_manifest/1",
+  "classification_rules": {
+    "OFFICIAL_ORIGINAL_WHEEL": "artifact fetched from the vendor registry with a vendor-verified hash",
+    "BUILT_FROM_PINNED_SOURCE": "built on this host from a pinned, hashable source tree with a documented procedure",
+    "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT": "reconstructed from the historical installation environment, RECORD-verified",
+    "LOCAL_ROCM_WHEEL_CACHE": "served from the local cache with pinned sha256; deeper provenance inherited",
+    "PYPI_INDEX": "resolved from the pypi index at install time (uv/pip); byte-level wheel hashes not retained historically, RECORD is the integrity anchor"
+  },
+  "honest_boundary": "no artifact in the AMD ROCm device-wheel family is claimed to be an official vendor release; OFFICIAL_ORIGINAL_WHEEL is empty by evidence, not by omission",
+  "packages": [
+    {
+      "package": "rocm",
+      "version": "7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "rocm-bootstrap",
+      "version": "0.3.0",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "rocm-sdk-core",
+      "version": "7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "rocm-sdk-libraries",
+      "version": "7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "rocm-sdk-device-gfx1100",
+      "version": "7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "amd-torch-device-gfx11",
+      "version": "2.10.0+rocm7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "amd-torch-device-gfx1100",
+      "version": "2.10.0+rocm7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "amd-torchvision-device-gfx1100",
+      "version": "0.25.0+rocm7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "triton",
+      "version": "3.6.0+rocm7.14.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "flash-attn",
+      "version": "2.8.3",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "madmom",
+      "version": "0.16.1",
+      "provenance_class": "RECONSTRUCTED_FROM_HISTORICAL_ENVIRONMENT",
+      "meaning": "wheel reconstructed RECORD-verified from the historical installation environment; NOT an official upstream release artifact",
+      "trust_level": "MEDIUM: file-level content verified against the historical installation RECORD; not vendor-signed",
+      "recovery_path": "re-run the RC7.3-B B05 reconstruction procedure from the historical environment, or obtain an official AMD wheel when published"
+    },
+    {
+      "package": "vllm",
+      "version": "0.19.1+rocm724",
+      "provenance_class": "BUILT_FROM_PINNED_SOURCE",
+      "meaning": "built from the pinned /tmp/opencode/vllm-0.19.1 source with SETUPTOOLS_SCM_PRETEND_VERSION=0.19.1; wheel sha256 75bf6b1b950c18faa0cbc44ae366733b95a9b00533899f5c6270405dc3212ca5",
+      "trust_level": "MEDIUM-HIGH: source tree hashable and procedure documented; the source location /tmp/opencode/ is host-specific (C14.5 documents the relocation blocker)",
+      "recovery_path": "rebuild from the upstream vllm 0.19.1 tag with the documented ROCm patches; the editable install in environments/per-asr-vllm must be replaced by the built wheel for off-host reproduction"
+    },
+    {
+      "package": "torch",
+      "version": "2.10.0+rocm7.14.1",
+      "provenance_class": "LOCAL_ROCM_WHEEL_CACHE",
+      "meaning": "installed from the rc71 local wheel cache (wheel sha256 recorded in the RC7.3-B install lock); the wheels themselves originate from the same reconstructed AMD device-wheel family",
+      "trust_level": "MEDIUM: cache wheel hashes pinned; upstream official provenance not independently confirmed",
+      "recovery_path": "the pinned cache wheels + hashes, or an official AMD publication when available"
+    },
+    {
+      "package": "torchvision",
+      "version": "0.25.0+rocm7.14.1",
+      "provenance_class": "LOCAL_ROCM_WHEEL_CACHE",
+      "meaning": "installed from the rc71 local wheel cache (wheel sha256 recorded in the RC7.3-B install lock); the wheels themselves originate from the same reconstructed AMD device-wheel family",
+      "trust_level": "MEDIUM: cache wheel hashes pinned; upstream official provenance not independently confirmed",
+      "recovery_path": "the pinned cache wheels + hashes, or an official AMD publication when available"
+    },
+    {
+      "package": "torchaudio",
+      "version": "2.10.0+rocm7.14.1",
+      "provenance_class": "LOCAL_ROCM_WHEEL_CACHE",
+      "meaning": "installed from the rc71 local wheel cache (wheel sha256 recorded in the RC7.3-B install lock); the wheels themselves originate from the same reconstructed AMD device-wheel family",
+      "trust_level": "MEDIUM: cache wheel hashes pinned; upstream official provenance not independently confirmed",
+      "recovery_path": "the pinned cache wheels + hashes, or an official AMD publication when available"
+    }
+  ]
+}

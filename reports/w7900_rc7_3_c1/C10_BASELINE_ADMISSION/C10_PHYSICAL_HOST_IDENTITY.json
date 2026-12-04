@@ -1,0 +1,36 @@
+{
+  "schema": "rc73c1/c10_physical_host_identity/1",
+  "checked_at_utc": "2026-12-03T11:48:08Z",
+  "gpu_product_name": "AMD Radeon Graphics (Card Model 0x744b, SKU D7070910)",
+  "gpu_unique_id": "0x14588db1c8f9ccba",
+  "gpu_unique_id_current": "0x14588db1c8f9ccba",
+  "gpu_unique_id_matches_rc73_b_original_host": true,
+  "host_identity_verdict": "ORIGINAL_HOST_IDENTITY_MATCHED",
+  "pci_bdf": "0000:03:00.0",
+  "gfx_architecture": "gfx1100",
+  "vram_total_bytes": 51522830336,
+  "rocm_version": "6.2.4 stack visible via rocm-smi 6.x tooling; ROCm userspace 7.2.4 (torch 2.10.0+rocm7.2.4.git3d3aa833)",
+  "hip_runtime_version": "7.2.53211",
+  "kernel_version": "6.8.0-79-generic",
+  "os": "Ubuntu 24.04.4 LTS",
+  "amdgpu_driver_version": "7.1.3.31500000",
+  "pytorch_version": "2.10.0+rocm7.2.4.git3d3aa833",
+  "pytorch_cuda_available": true,
+  "pytorch_device_name": "AMD Radeon Graphics",
+  "pytorch_gfx_capability": [
+    11,
+    0
+  ],
+  "cpu_model": "AMD EPYC 9334 32-Core Processor (2 sockets)",
+  "cpu_cores": 128,
+  "ram_total_gb": 503,
+  "numa_nodes": 2,
+  "python_version": "3.12.3",
+  "workdir_filesystem": "NFS (nfs-ws-18, 25G, shared workspace)",
+  "data_filesystem": "overlay / (3.5T) hosting /data/yue2",
+  "render_nodes": [
+    "renderD128"
+  ],
+  "historical_transformers_local": "5.24.0 (system python; evaluator environments pinned separately, see C14/C15)",
+  "vllm_visible_environment": "/data/yue2/environments/per-asr-vllm: vllm 0.19.1+rocm724 (editable /tmp/opencode/vllm-0.19.1; audited in C14)"
+}
