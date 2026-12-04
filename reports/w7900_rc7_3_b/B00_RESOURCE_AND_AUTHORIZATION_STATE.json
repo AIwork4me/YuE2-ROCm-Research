@@ -1,0 +1,49 @@
+{
+  "schema": "rc73/b00_resource_and_authorization_state/1",
+  "generated_at_utc": "2026-12-03T01:55:00Z",
+  "storage": {
+    "data_root": "/data/yue2 (container overlay, 3.5T total, 1.6T available at check)",
+    "workspace_root": "/workspace (NFS nfs-ws-18..., 25G total, 797M available at check — constrained; large RC7.3-B artifacts are written under /data/yue2/rc73, only repo-committable evidence under the git worktree)",
+    "tmp": "tmpfs 4.0G (2.1G available at check)",
+    "protected_evidence_total": "78.69GB across 14 frozen roots, 83,390 manifest entries — all roots exist on this host (see B01)"
+  },
+  "frozen_roots_present": {
+    "/data/yue2/rc71/runs/rc7_1_wsb_full_20261201T023021Z": 4996,
+    "/data/yue2/rc71/eval_full": 2176,
+    "/data/yue2/rc71/pilot": 1050,
+    "/data/yue2/rc71/pilot_eval": 1615,
+    "/data/yue2/rc71/e2e_40s": 299,
+    "/data/yue2/rc71/modeC": 1703,
+    "/data/yue2/rc71/fresh-ws": 69949,
+    "/data/yue2/rc71/fresh_ws_generation": 17,
+    "/data/yue2/rc71/generation_identity.json": 1,
+    "/data/yue2/rc71/generation_identity_A0.json": 1,
+    "/data/yue2/rc71/CAMPAIGN_RUN_ID.txt": 1,
+    "/data/yue2/rc7": 1197,
+    "/workspace/armB_full_20261119T015756Z": 384,
+    "/workspace/armA_state_20261116T1145Z.tar.gz": 1
+  },
+  "datasets_and_models": {
+    "wildsongbench": "/data/yue2/benchmark/WildSongBench (present; authorization inherited from the RC7.1/RC7.2 campaigns that used it under the repository's documented mission authorization)",
+    "yue2_model": "/data/yue2/models/YuE2-3B",
+    "yue2_vae": "/data/yue2/models/YuE2-Vae-legacy",
+    "hf_cache": "/workspace/.cache/huggingface (1.4G, reusable per B05 cache-disclosure rules)",
+    "policy": "No model-weight or dataset substitution during this closure; identities to be hash-verified when reused."
+  },
+  "environments": {
+    "/data/yue2/environments/generation": {"torch": "2.12.0+rocm7.14.1", "sglang": "present (0.0.0 dev)", "role": "historical generation"},
+    "/data/yue2/environments/generation-rc7": {"torch": "2.12.0+rocm7.14.1", "sglang": "present (0.0.0 dev)", "role": "RC7/RC7.1/RC7.2 generation (performance-rc7 profile)"},
+    "/data/yue2/environments/per-asr-vllm": {"torch": "2.10.0+rocm7.14.1", "vllm": "ASR engine", "role": "historical PER/ASR evaluator"},
+    "/data/yue2/environments/yue2-gfx1100": {"torch": "2.12.0+rocm7.14.1", "role": "historical baseline"},
+    "note": "The complete original five-metric evaluator environment set is to be re-identified in B02/B05 from RC7.2 receipts; B05 creates a genuinely NEW evaluator venv and must not copy these."
+  },
+  "authorization": {
+    "git_push": "gh CLI authenticated as AIwork4me (scopes include repo, workflow); remote push URL https://github.com/AIwork4me/YuE2-ROCm-Research.git",
+    "gpu_execution": "Authorized for this mission per RC7.3-B tasking; GPU not yet acquired; B06+ will hold the repository-approved BDF-keyed lock (gpu_lifecycle.py protocol)",
+    "cpu_and_disk": "Authorized for read-only frozen-evidence verification (executed in B01), isolated mutation test-copies (B03) and new diagnostic workspaces (B05+)",
+    "external_submission": "NOT authorized without owner sign-off; upstream packages remain PREPARED_NOT_SUBMITTED",
+    "restricted_content": "Five historical restricted-content blobs remain an owner/rights matter; no reproduction in new evidence; no history rewrite"
+  },
+  "concurrent_writers_to_protected_evidence": "none observed at B00 (no KFD processes, no evaluator/generation servers, container process list contains only jupyter-lab PID 1 plus this session's shells)",
+  "verdict": "Resources and authorizations sufficient for B00-B05 CPU closure on this host; GPU lease deferred until Wave B1 prerequisites pass."
+}

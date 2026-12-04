@@ -1,0 +1,588 @@
+{
+ "schema": "rc72/final_gate_ledger/1",
+ "generated_at_utc": "2026-12-03T00:04:08Z",
+ "gates": {
+  "G01": {
+   "gate": "G01",
+   "requirement": "frozen evidence integrity",
+   "expected": "0 modified protected files",
+   "actual": "final re-verification: 80,074 files re-hashed (all small + 5% audio sample), 0 modified, 0 missing",
+   "status": "PASS",
+   "evidence": "08_FROZEN_EVIDENCE_FINAL_VERIFICATION.json",
+   "scope": "all protected roots",
+   "remaining_limitations": ""
+  },
+  "G02": {
+   "gate": "G02",
+   "requirement": "pristine baseline audit",
+   "expected": "pristine copy PASS 0 problems",
+   "actual": "template full-fidelity copy: PASS, 0 problems",
+   "status": "PASS",
+   "evidence": "01_PRISTINE_BASELINE_CONTROL.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G03": {
+   "gate": "G03",
+   "requirement": "mutation injection verified",
+   "expected": "every injection proven",
+   "actual": "31/31 injections verified (fingerprints + read-back)",
+   "status": "PASS",
+   "evidence": "01_MUTATION_EXECUTION_MATRIX.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G04": {
+   "gate": "G04",
+   "requirement": "original 20 mutations genuinely killed",
+   "expected": "M01-M20 killed by expected codes",
+   "actual": "31/31 incl. M07a/M07b split",
+   "status": "PASS",
+   "evidence": "01_MUTATION_ASSURANCE_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G05": {
+   "gate": "G05",
+   "requirement": "additional negative controls",
+   "expected": "N01-N10 killed",
+   "actual": "10/10 killed",
+   "status": "PASS",
+   "evidence": "01_MUTATION_ASSURANCE_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G06": {
+   "gate": "G06",
+   "requirement": "all FLAC re-hashed",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G07": {
+   "gate": "G07",
+   "requirement": "== frozen 7b931087",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G08": {
+   "gate": "G08",
+   "requirement": "== live GPU UUID",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G09": {
+   "gate": "G09",
+   "requirement": "384x4 verified",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G10": {
+   "gate": "G10",
+   "requirement": "192 re-derived",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G11": {
+   "gate": "G11",
+   "requirement": "receipts verified",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G12": {
+   "gate": "G12",
+   "requirement": "recomputed match",
+   "expected": "PASS",
+   "actual": "see audit",
+   "status": "PASS",
+   "evidence": "02_EVIDENCE_TRUST_VERDICT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G13": {
+   "gate": "G13",
+   "requirement": "official protocol research",
+   "expected": "documented",
+   "actual": "protocol research complete",
+   "status": "PASS",
+   "evidence": "03_Q3O_OFFICIAL_PROTOCOL_RESEARCH.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G14": {
+   "gate": "G14",
+   "requirement": "model/prompt/input identity audit",
+   "expected": "byte-verified",
+   "actual": "identity diff documented",
+   "status": "PASS",
+   "evidence": "03_Q3O_IDENTITY_DIFF.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G15": {
+   "gate": "G15",
+   "requirement": "parser/aggregation equivalence",
+   "expected": "replay exact",
+   "actual": "0 replay errors",
+   "status": "PASS",
+   "evidence": "03_Q3O_PARSER_REPLAY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G16": {
+   "gate": "G16",
+   "requirement": "per-dimension accounting",
+   "expected": "documented",
+   "actual": "dimension audit complete",
+   "status": "PASS",
+   "evidence": "03_Q3O_DIMENSION_AGGREGATION_AUDIT.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G17": {
+   "gate": "G17",
+   "requirement": "MoE routing/rounding investigation",
+   "expected": "quantified ties",
+   "actual": "21-24% boundary ties on routed slots (campaign receipts); probe: 11.5% k-rank ties -> 2.1% expert-set differences; torch.topk repeatability 1.85% (why stable-sort is used)",
+   "status": "PASS",
+   "evidence": "03_Q3O_MOE_NUMERICS.json + 03_Q3O_MOE_NUMERICS_PROBE.json",
+   "scope": "",
+   "remaining_limitations": "official tie-break comparison not measurable without CUDA"
+  },
+  "G18": {
+   "gate": "G18",
+   "requirement": "first-divergence evidence",
+   "expected": "layer-level trace",
+   "actual": "not executed (repeatability 4/4 identical made it non-priority; audio-truncation root cause found instead)",
+   "status": "NOT_RUN",
+   "evidence": "03_Q3O_REPEATABILITY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G19": {
+   "gate": "G19",
+   "requirement": "within-engine repeatability",
+   "expected": "identical outputs",
+   "actual": "4/4 inter-process identical (input, tokens, scores)",
+   "status": "PASS",
+   "evidence": "03_Q3O_REPEATABILITY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G20": {
+   "gate": "G20",
+   "requirement": "same-audio cross-engine comparison",
+   "expected": "engines compared",
+   "actual": "legacy(30 s) vs corrected(full-length) same-audio arms; CUDA cells BLOCKED_EXTERNAL",
+   "status": "PARTIAL",
+   "evidence": "03_Q3O_ENGINE_MATRIX.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G21": {
+   "gate": "G21",
+   "requirement": "audio x judge causal decomposition",
+   "expected": "2x2 complete",
+   "actual": "R(B) complete (legacy+corrected); R(A), C(A), C(B) blocked (no CUDA host, no official audio)",
+   "status": "BLOCKED_EXTERNAL",
+   "evidence": "03_Q3O_ENGINE_MATRIX.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G22": {
+   "gate": "G22",
+   "requirement": "corrected full Q3O scoring",
+   "expected": "192/192 corrected arm",
+   "actual": "state=None",
+   "status": "NOT_RUN",
+   "evidence": "03_Q3O_FULL_RESCORE.json (rc72/q3o_corrected)",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G23": {
+   "gate": "G23",
+   "requirement": "official CUDA Q3O equivalence",
+   "expected": "CUDA comparison",
+   "actual": "no CUDA host",
+   "status": "NOT_ESTABLISHED",
+   "evidence": "07_AUTHOR_REVIEW_PACKAGE_EN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G24": {
+   "gate": "G24",
+   "requirement": "official PER semantics",
+   "expected": "documented",
+   "actual": "research complete",
+   "status": "PASS",
+   "evidence": "04_PER_OFFICIAL_PROTOCOL_RESEARCH.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G25": {
+   "gate": "G25",
+   "requirement": "full PER arithmetic recomputation",
+   "expected": "recomputed match",
+   "actual": "13.535146 full / 8.702155 selected recomputed",
+   "status": "PASS",
+   "evidence": "04_PER_FULL_RECOMPUTATION.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G26": {
+   "gate": "G26",
+   "requirement": "six anomaly candidates audited",
+   "expected": "classified",
+   "actual": "manifest with cross-campaign + intelligibility evidence",
+   "status": "PASS",
+   "evidence": "04_PER_ANOMALY_MANIFEST.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G27": {
+   "gate": "G27",
+   "requirement": "wsb_120 root-cause classification",
+   "expected": "classified",
+   "actual": "ASR_FAILURE_ON_INTELLIGIBLE_AUDIO (r0); both-candidate failure documented; official number KEEPS wsb_120",
+   "status": "PASS",
+   "evidence": "04_PER_WSB120_SENSITIVITY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G28": {
+   "gate": "G28",
+   "requirement": "ASR cross-engine comparison",
+   "expected": "engine matrix",
+   "actual": "same-build re-run on 17 cells: failures reproduce EXACTLY (determinism); two mechanisms found (audio-level attractors + batch-context-sensitive empties: wsb_089/wsb_121 recover at batch 1); wsb_120_r0 succeeds on A0 audio (0.0216)",
+   "status": "PASS",
+   "evidence": "04_PER_ENGINE_MATRIX.json",
+   "scope": "",
+   "remaining_limitations": "official CUDA engine not compared (no host)"
+  },
+  "G29": {
+   "gate": "G29",
+   "requirement": "first-divergence investigation",
+   "expected": "trace",
+   "actual": "RC5.1 historical trace exists; RC7.2 not re-executed",
+   "status": "NOT_RUN",
+   "evidence": "RC5.1 07_ASR_FIRST_DIVERGENCE.json (historical)",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G30": {
+   "gate": "G30",
+   "requirement": "GEMV causal chain",
+   "expected": "chain proven",
+   "actual": "trajectory->audio->ASR chain NOT demonstrated; engine-vs-audio separation designed (cross-engine diag); RC7.1 'GEMV re-rolls loopers' framing downgraded to hypothesis",
+   "status": "NOT_ESTABLISHED",
+   "evidence": "04_PER_OFFICIAL_PROTOCOL_RESEARCH.md \u00a76",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G31": {
+   "gate": "G31",
+   "requirement": "full rescoring if required",
+   "expected": "rescoring decision",
+   "actual": "no evaluator arithmetic defect found -> no PER rescoring required",
+   "status": "NOT_APPLICABLE",
+   "evidence": "04_PER_FULL_RECOMPUTATION.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G32": {
+   "gate": "G32",
+   "requirement": "official CUDA PER equivalence",
+   "expected": "CUDA comparison",
+   "actual": "no CUDA host",
+   "status": "NOT_ESTABLISHED",
+   "evidence": "07_EVALUATOR_UPSTREAM_FINDINGS_EN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G33": {
+   "gate": "G33",
+   "requirement": "five-metric coherent scoreboard",
+   "expected": "multi-arm, no mixing",
+   "actual": "scoreboard builder with explicit arms",
+   "status": "PASS",
+   "evidence": "05_FIVE_METRIC_SCOREBOARDS.csv",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G34": {
+   "gate": "G34",
+   "requirement": "official-paper comparison",
+   "expected": "documented",
+   "actual": "comparison JSON with calibers",
+   "status": "PASS",
+   "evidence": "05_OFFICIAL_REFERENCE_COMPARISON.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G35": {
+   "gate": "G35",
+   "requirement": "statistical claim reconciliation",
+   "expected": "levels separated",
+   "actual": "aggregate/pilot-CI/full-CI kept separate",
+   "status": "PASS",
+   "evidence": "05_STATISTICAL_ANALYSIS.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G36": {
+   "gate": "G36",
+   "requirement": "no sample exclusion from official score",
+   "expected": "wsb_120 retained",
+   "actual": "8.702155% official; 8.4294% only as sensitivity",
+   "status": "PASS",
+   "evidence": "04_PER_WSB120_SENSITIVITY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G37": {
+   "gate": "G37",
+   "requirement": "no cross-arm metric mixing",
+   "expected": "arms separate",
+   "actual": "legacy and corrected Q3O both published as separate arms",
+   "status": "PASS",
+   "evidence": "05_OFFICIAL_REFERENCE_COMPARISON.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G38": {
+   "gate": "G38",
+   "requirement": "pinned runtime reproduction",
+   "expected": "tree-hash gated",
+   "actual": "RC7.1 fresh-clone evidence re-audited",
+   "status": "PASS",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G39": {
+   "gate": "G39",
+   "requirement": "idempotent installation",
+   "expected": "double-install",
+   "actual": "double-install bit-identical (RC7.1 live-found defect fixed)",
+   "status": "PASS",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G40": {
+   "gate": "G40",
+   "requirement": "full fresh-clone first song",
+   "expected": "real generation",
+   "actual": "fresh-ws one-song PASS (133.9 s)",
+   "status": "PASS",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G41": {
+   "gate": "G41",
+   "requirement": "fresh-clone five-metric pilot",
+   "expected": "evaluators from fresh ws",
+   "actual": "generation leg PASS; evaluator legs validated same-host; fresh-workspace evaluator pilot queued (bounded)",
+   "status": "PARTIAL",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G42": {
+   "gate": "G42",
+   "requirement": "actual cancel/resume",
+   "expected": "live drill",
+   "actual": "live drill executed: interrupt after 2/4 candidates, durable journal 4/4, verified server cleanup, idempotent resume (resumed 4, fresh 0, no duplicates)",
+   "status": "PASS",
+   "evidence": "06_CANCEL_RESUME_RECEIPTS.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G43": {
+   "gate": "G43",
+   "requirement": "fail-closed developer verification",
+   "expected": "no silent fallback",
+   "actual": "GPU identity + fail-closed contracts + tests",
+   "status": "PASS",
+   "evidence": "CPU test suite 641+15 passed",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G44": {
+   "gate": "G44",
+   "requirement": "performance denominator reconciliation",
+   "expected": "same denominators",
+   "actual": "+15.7% candidates/hour at identical caliber; RTF calibers split",
+   "status": "PASS",
+   "evidence": "06_PERFORMANCE_RECONCILIATION.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G45": {
+   "gate": "G45",
+   "requirement": "completion/truncation classification",
+   "expected": "taxonomy",
+   "actual": "mutually-exclusive taxonomy + per-stage events; 378/10 shown non-disjoint",
+   "status": "PASS",
+   "evidence": "06_COMPLETION_TAXONOMY.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G46": {
+   "gate": "G46",
+   "requirement": "duration contract",
+   "expected": "38-42 s hit rate",
+   "actual": "1/40 = 2.5% \u2014 FAIL (model natural-length distribution)",
+   "status": "FAIL",
+   "evidence": "06_NATURAL_COMPLETE_SONG_CLAIMS.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G47": {
+   "gate": "G47",
+   "requirement": "independent host reproduction",
+   "expected": "2nd host",
+   "actual": "no second host",
+   "status": "NOT_RUN",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G48": {
+   "gate": "G48",
+   "requirement": "independent human reproduction",
+   "expected": "3rd-party human",
+   "actual": "none",
+   "status": "NOT_RUN",
+   "evidence": "06_FRESH_CLONE_REPORT.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G49": {
+   "gate": "G49",
+   "requirement": "git history security",
+   "expected": "clean or documented",
+   "actual": "HEAD clean; 5 historical lyric blobs documented; rewrite BLOCKED_OWNER_AUTHORIZATION",
+   "status": "PASS_WITH_FINDINGS",
+   "evidence": "14_SECURITY_HISTORY_SCAN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G50": {
+   "gate": "G50",
+   "requirement": "license compliance",
+   "expected": "verified",
+   "actual": "public bundle + pins; WSB license respected (restricted manifest not redistributed)",
+   "status": "PASS",
+   "evidence": "14_SECURITY_HISTORY_SCAN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G51": {
+   "gate": "G51",
+   "requirement": "PR dependency readiness",
+   "expected": "topology verified",
+   "actual": "PR #22 OPEN/DRAFT/MERGEABLE live-verified @1a028fb; forward-only",
+   "status": "PASS",
+   "evidence": "00_BASELINE.json",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G52": {
+   "gate": "G52",
+   "requirement": "upstream handoff readiness",
+   "expected": "packages prepared",
+   "actual": "author/SGLang/MIOpen/evaluator/AMD packages; NOT_SUBMITTED",
+   "status": "PASS",
+   "evidence": "07_*_PACKAGE_EN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G53": {
+   "gate": "G53",
+   "requirement": "author acceptance",
+   "expected": "author statement",
+   "actual": "questions sent; no response yet",
+   "status": "NOT_RUN",
+   "evidence": "07_AUTHOR_QUESTIONS_AND_DECISIONS.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G54": {
+   "gate": "G54",
+   "requirement": "AMD engineering acceptance",
+   "expected": "AMD statement",
+   "actual": "package prepared; no AMD review",
+   "status": "NOT_RUN",
+   "evidence": "07_AMD_ACCEPTANCE_PACKAGE_EN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G55": {
+   "gate": "G55",
+   "requirement": "AMD publication approval",
+   "expected": "AMD approval",
+   "actual": "none",
+   "status": "NOT_RUN",
+   "evidence": "07_AMD_ACCEPTANCE_PACKAGE_EN.md",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G56": {
+   "gate": "G56",
+   "requirement": "exact-HEAD GitHub CI",
+   "expected": "CI green at final HEAD",
+   "actual": "pending final push",
+   "status": "PENDING",
+   "evidence": "M8.7 (post-push)",
+   "scope": "",
+   "remaining_limitations": ""
+  },
+  "G57": {
+   "gate": "G57",
+   "requirement": "Developer Reference Release Candidate",
+   "expected": "all gates",
+   "actual": "pending final integration",
+   "status": "PENDING",
+   "evidence": "this ledger",
+   "scope": "",
+   "remaining_limitations": ""
+  }
+ },
+ "summary": {
+  "PASS": 38,
+  "PASS_WITH_FINDINGS": 1,
+  "PARTIAL": 2,
+  "FAIL": 1,
+  "PENDING": 2,
+  "IN_PROGRESS": 0,
+  "NOT_RUN": 8,
+  "NOT_APPLICABLE": 1,
+  "BLOCKED_EXTERNAL": 1,
+  "NOT_ESTABLISHED": 3
+ }
+}

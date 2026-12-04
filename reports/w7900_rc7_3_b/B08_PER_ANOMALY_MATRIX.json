@@ -1,0 +1,1011 @@
+{
+  "schema": "rc73/b08_per_anomaly_matrix/1",
+  "generated_at_utc": "2026-12-03T05:40:00Z",
+  "frozen_matrix": {
+    "schema": "rc73/b08_per_anomaly_matrix/1",
+    "frozen_at_utc": "2026-12-03T05:15:00Z",
+    "anomaly_candidates": [
+      "wsb_085_r1_s831104",
+      "wsb_088_r0_s831089",
+      "wsb_089_r0_s831090",
+      "wsb_120_r0_s831121",
+      "wsb_120_r1_s831139",
+      "wsb_121_r1_s831140",
+      "wsb_145_r1_s831164"
+    ],
+    "experiments": {
+      "X1_batch1_fresh": {
+        "manifest": "x1_batch1_manifest.jsonl",
+        "rows": 7,
+        "batch_songs": 1,
+        "repeats": 4,
+        "audio": "RC7.1 B3 MP3s (frozen bytes)",
+        "purpose": "batch-1 reproduction of the RC7.2 b1 cells in the FRESH workspace"
+      },
+      "X2_official_windows_fresh": {
+        "manifest": "x2_official_windows_manifest.jsonl",
+        "rows": 32,
+        "batch_songs": 8,
+        "repeats": 4,
+        "audio": "RC7.1 B3 MP3s (frozen bytes)",
+        "purpose": "exact official batch-context reproduction: the four 8-song manifest windows containing the anomalies, in official order, at asr_batch_size=8"
+      },
+      "X3_a0_armB_wav": {
+        "manifest": "x3_a0_wav_manifest.jsonl",
+        "rows": 6,
+        "batch_songs": 1,
+        "repeats": 4,
+        "audio": "RC5.1 armB WAVs (A0-runtime audio, same seeds)",
+        "purpose": "A0-audio recovery reproduction (RC7.2 armB_b1 cells)"
+      }
+    },
+    "expected_from_rc72": {
+      "wsb_085_r1": "empty at b1 and b8 (audio-level attractor)",
+      "wsb_088_r0": "empty at b1/b8 (audio-sensitive)",
+      "wsb_089_r0": "empty at b8, near-perfect at b1 (batch-context sensitive)",
+      "wsb_120_r0": "empty at b1/b8 on B3; near-perfect on A0 (audio-level)",
+      "wsb_120_r1": "empty everywhere (attractor)",
+      "wsb_121_r1": "empty at b8, near-perfect at b1 (batch-context sensitive)",
+      "wsb_145_r1": "per 1.734895 at b1/b8 (exact determinism marker); near-perfect on A0"
+    },
+    "official_protocol_note": "official PER 8.702155% unchanged; all X cells are diagnostics"
+  },
+  "cells": {
+    "wsb_085_r1_s831104": {
+      "audio_sha256": "072e6afe1d6c08d748e351eedd8ebe0dcf5cfe6ad02f039949e052b085991e1f",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 1.0,
+        "edits": 681,
+        "reference_phonemes": 681,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 681,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 681,
+        "reference_phonemes": 681,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 681,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 1.0,
+        "edits": 681,
+        "reference_phonemes": 681,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 681,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 681,
+        "reference_phonemes": 681,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 681,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_088_r0_s831089": {
+      "audio_sha256": "ce4e3b1443f143e913f719f4a71d5e642366ce1d169f6707e4d3b8dae79ef963",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 1.0,
+        "edits": 446,
+        "reference_phonemes": 446,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 446,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 446,
+        "reference_phonemes": 446,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 446,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 0.9865470852017937,
+        "edits": 440,
+        "reference_phonemes": 446,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 440,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 4096,
+            "finish_reason": "length"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 4096,
+            "finish_reason": "length"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 4096,
+            "finish_reason": "length"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 4096,
+            "finish_reason": "length"
+          }
+        ],
+        "termination": false
+      },
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 446,
+        "reference_phonemes": 446,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 446,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_089_r0_s831090": {
+      "audio_sha256": "73b0a0a708de40b3aef28fb8e3b4959965f728c7fa86576ce99fde75a84d2922",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 0.007530120481927711,
+        "edits": 5,
+        "reference_phonemes": 664,
+        "sdi": {
+          "substitutions": 2,
+          "deletions": 3,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 270,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 270,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 270,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 664,
+        "reference_phonemes": 664,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 664,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 0.03313253012048193,
+        "edits": 22,
+        "reference_phonemes": 664,
+        "sdi": {
+          "substitutions": 10,
+          "deletions": 4,
+          "insertions": 8
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 282,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 282,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 282,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 282,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 664,
+        "reference_phonemes": 664,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 664,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_120_r0_s831121": {
+      "audio_sha256": "ae9011a5e941cb46c9b63b5b419edc38bac54a236715d19ae9a5b371649d3c24",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 0.021645021645021644,
+        "edits": 10,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 7,
+          "deletions": 3,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 173,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 173,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 173,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 173,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_120_r1_s831139": {
+      "audio_sha256": "0808b2fa5f5edbca7e34d4c457c12553603d6de04529813f06e7bf727beb01af",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 462,
+        "reference_phonemes": 462,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 462,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_121_r1_s831140": {
+      "audio_sha256": "e7fb8d18bbc39cea24ad512a51b7e1e0900650d621f34cb660c2973695bfbee0",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 0.008547008547008548,
+        "edits": 4,
+        "reference_phonemes": 468,
+        "sdi": {
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 1
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 192,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 192,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 192,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.0,
+        "edits": 468,
+        "reference_phonemes": 468,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 468,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": null,
+      "historical_official_b8": {
+        "per": 1.0,
+        "edits": 468,
+        "reference_phonemes": 468,
+        "sdi": {
+          "substitutions": 0,
+          "deletions": 468,
+          "insertions": 0
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": true,
+            "generated_tokens": 4,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    },
+    "wsb_145_r1_s831164": {
+      "audio_sha256": "777d030c37ad1313ca12672a92d4f0b8c1e58a508b8935f49dd757f2a9d32f69",
+      "engine": "fresh per-asr venv vllm 0.19.1+rocm724 (same weights/decoding as historical)",
+      "X1_batch1_fresh": {
+        "per": 1.7348951911220716,
+        "edits": 1407,
+        "reference_phonemes": 811,
+        "sdi": {
+          "substitutions": 11,
+          "deletions": 3,
+          "insertions": 1393
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 815,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 816,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 816,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 816,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X2_official_window_b8_fresh": {
+        "per": 1.7410604192355117,
+        "edits": 1412,
+        "reference_phonemes": 811,
+        "sdi": {
+          "substitutions": 11,
+          "deletions": 3,
+          "insertions": 1398
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 819,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 819,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 819,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 819,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "X3_a0_armB_wav_fresh": {
+        "per": 0.02466091245376079,
+        "edits": 20,
+        "reference_phonemes": 811,
+        "sdi": {
+          "substitutions": 11,
+          "deletions": 6,
+          "insertions": 3
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 319,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 319,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 319,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 319,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      },
+      "historical_official_b8": {
+        "per": 1.7348951911220716,
+        "edits": 1407,
+        "reference_phonemes": 811,
+        "sdi": {
+          "substitutions": 11,
+          "deletions": 3,
+          "insertions": 1393
+        },
+        "lang": "en",
+        "repeats": [
+          {
+            "empty": false,
+            "generated_tokens": 816,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 816,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 809,
+            "finish_reason": "stop"
+          },
+          {
+            "empty": false,
+            "generated_tokens": 815,
+            "finish_reason": "stop"
+          }
+        ],
+        "termination": true
+      }
+    }
+  },
+  "engine_identity_note": "fresh-workspace vLLM 0.19.1+rocm724 wheel (real wheel, no editable /tmp dependency); identical model snapshot (hash-verified), decoding, seed",
+  "official_per_unchanged": 0.08702155230770223,
+  "comparison_with_rc72_engine_matrix": {
+    "X1_vs_rc72_b1": "identical to 4 decimal places on all 7 candidates (incl. the exact determinism marker wsb_145_r1 1.7349)",
+    "X3_vs_rc72_armB_a0": "identical on every overlapping cell (088_r0 0.9865, 120_r0 0.0216, 145_r1 0.0247)",
+    "X2_vs_official_b8": "all empty-transcript anomalies reproduce as empty; the non-empty control (145_r1) shows a small transcription delta (1.7411 vs 1.7349; 3405 vs 3398 chars) attributable to engine-global state (prefix-cache/scheduler) not carried by an isolated window run — disclosed, third-order",
+    "new_observational_detail": "in batch-1 runs the FIRST repeat is empty while repeats 2-4 recover (wsb_089_r0, wsb_121_r1: tokens [4, 270, 270, 270] / [4, 192, 192, 192]) — a repeat-position effect within batch-1, consistent with near-tie logits at the language-header decision"
+  },
+  "verdict": "PER_ANOMALY_REPRODUCTION_COMPLETE"
+}

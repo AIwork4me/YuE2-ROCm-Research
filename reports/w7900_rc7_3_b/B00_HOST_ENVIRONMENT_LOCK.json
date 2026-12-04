@@ -1,0 +1,42 @@
+{
+  "schema": "rc73/b00_host_environment_lock/1",
+  "generated_at_utc": "2026-12-03T01:55:00Z",
+  "gpu": {
+    "visible_devices": 1,
+    "rocm_smi_uniqueid": "0x14588db1c8f9ccba (card0)",
+    "rocm_smi_guid": "6853",
+    "device_id": "0x744b",
+    "gfx_version": "gfx1100",
+    "bdf_from_lock_domain": "0000:03:00.0",
+    "vram_total_bytes": 51522830336,
+    "vram_used_bytes_at_check": 26759168,
+    "kfd_processes_at_check": "none",
+    "identity_match_vs_rc7_2_preflight": {
+      "rc7_2_recorded_uniqueid": "device,Unique ID\\ncard0,0x14588db1c8f9ccba",
+      "rc7_2_recorded_vram": "card0,51522830336,26759168",
+      "match": true
+    }
+  },
+  "host": {
+    "hostname": "j-4krzkxfb5zf7fdlsbfbqmbj4gz",
+    "cpu": "AMD EPYC 9334 32-Core Processor, 128 logical CPUs",
+    "ram": "503 GiB total (476 GiB available at check)",
+    "kernel": "6.8.0-79-generic",
+    "rocm_host_version": "7.2.4 (HIP 7.2.53211-97f5574fe2, AMD clang 22.0.0git roc-7.2.4)",
+    "gpu_class": "Radeon PRO W7900/W7900D-class, 48GB, gfx1100 (matches the mission's target physical platform)"
+  },
+  "gpu_lease": {
+    "lock_path": "/var/lock/yue2-gpu/gpu-0000:03:00.0.lock",
+    "protocol": "single-owner lifecycle supervisor scripts/gpu_lifecycle.py; BDF-keyed lock domain shared across workspaces",
+    "state_at_b00": "not held (last record released_at_utc 2026-12-02T23:41:31Z by rc41-lifecycle-20261202T234050Z cancel/resume drill)",
+    "rc7_3_b_acquisition_plan": "GPU is NOT acquired during B00-B05 CPU work. B06+ acquires the repository-approved lock per RC7.2 protocol (gpu_lifecycle.py) after prerequisites pass, with identity/run roster/authorization recorded.",
+    "no_exclusive_ownership_held_during_b00_b05": true
+  },
+  "stack_identification": {
+    "generation_venvs_torch": "2.12.0+rocm7.14.1 (environments/generation and generation-rc7)",
+    "asr_vllm_venv_torch": "2.10.0+rocm7.14.1 (environments/per-asr-vllm)",
+    "host_hipcc": "7.2.4",
+    "policy": "No ROCm/PyTorch/SGLang/vLLM/Transformers/MIOpen/model-weight upgrades during this closure; original source-pinned identities are reused (to be pinned per-B05 for the fresh evaluator workspace)"
+  },
+  "verdict": "Host environment locked: original physical W7900-class device confirmed by hardware unique-ID equality with the RC7.2 campaign record; GPU idle and unowned; no conflicting workloads."
+}

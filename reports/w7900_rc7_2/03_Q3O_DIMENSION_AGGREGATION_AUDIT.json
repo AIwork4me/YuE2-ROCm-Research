@@ -1,0 +1,73 @@
+{
+ "schema": "rc72/q3o_dimension_aggregation/1",
+ "generated_at_utc": "2026-12-02T15:32:36Z",
+ "source": "192 stored Q3O receipts (RC7.1 legacy arm, 30 s-truncated judge)",
+ "official_aggregation": "overall_0_5 = sum(score_for_overall * weight) / sum(weight)",
+ "dimension_stats": {
+  "vocal_timbre": {
+   "active": 126,
+   "scored": 126,
+   "invalid": 0,
+   "mean_score": 4.1905
+  },
+  "vocal_gender": {
+   "active": 130,
+   "scored": 130,
+   "invalid": 0,
+   "mean_score": 4.3462
+  },
+  "genre": {
+   "active": 189,
+   "scored": 189,
+   "invalid": 0,
+   "mean_score": 4.254
+  },
+  "mood": {
+   "active": 191,
+   "scored": 191,
+   "invalid": 0,
+   "mean_score": 4.644
+  },
+  "inst": {
+   "active": 161,
+   "scored": 161,
+   "invalid": 0,
+   "mean_score": 4.472
+  },
+  "tempo": {
+   "active": 139,
+   "scored": 139,
+   "invalid": 0,
+   "mean_score": 4.7338
+  },
+  "key": {
+   "active": 10,
+   "scored": 10,
+   "invalid": 0,
+   "mean_score": 0.4
+  }
+ },
+ "score_histogram_weighted": {
+  "5": 691,
+  "4": 122,
+  "3": 48,
+  "2": 29,
+  "1": 17,
+  "0": 37,
+  "2.5": 1,
+  "1.5": 1
+ },
+ "eligible_and_scored": 192,
+ "missing_rate": 0.0,
+ "invalid_rate": 0.0,
+ "zeros_by_dimension": {
+  "vocal_timbre": 12,
+  "vocal_gender": 12,
+  "key": 8,
+  "genre": 2,
+  "mood": 1,
+  "inst": 2
+ },
+ "key_finding": "13 candidates carry vocal 0 with 'no vocals' reasons; their ASR transcripts on the same audio are near-perfect \u2014 consistent with the 30 s truncation defect",
+ "verdict": "AGGREGATION_SEMANTICS_OFFICIAL"
+}

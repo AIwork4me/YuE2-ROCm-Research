@@ -1,0 +1,116 @@
+{
+  "schema": "rc73/b02_raw_evaluator_reaudit/1",
+  "generated_at_utc": "2026-12-03T02:00:36Z",
+  "eval_root": "/data/yue2/rc71/eval_full",
+  "per": {
+    "rows": 384,
+    "repeat_slots": 1536,
+    "repeat_problems": 0,
+    "min_per_repeat_selection_mismatches": [],
+    "empty_transcript_repeat_total": 24,
+    "all4_empty_candidates": [
+      "wsb_085_r1_s831104",
+      "wsb_088_r0_s831089",
+      "wsb_089_r0_s831090",
+      "wsb_120_r0_s831121",
+      "wsb_120_r1_s831139",
+      "wsb_121_r1_s831140"
+    ],
+    "full_384": {
+      "micro": 0.13535145798815043,
+      "macro": 0.13390314366924624,
+      "sdi": {
+        "substitutions": 15068,
+        "deletions": 17133,
+        "insertions": 9788
+      }
+    },
+    "selected_192": {
+      "micro": 0.08702155230770223,
+      "macro": 0.08336074904549438,
+      "edits": 13498,
+      "reference_phonemes": 155111,
+      "sdi": {
+        "substitutions": 6437,
+        "deletions": 4446,
+        "insertions": 2615
+      },
+      "zh_micro": 0.09522432852875178,
+      "en_micro": 0.07979677951304685,
+      "zh_n": 94,
+      "en_n": 98
+    },
+    "prompt_120_sensitivity_excluding": {
+      "micro": 0.08429411118080297,
+      "note": "SENSITIVITY ONLY — official score keeps prompt 120 in the denominator"
+    }
+  },
+  "selection": {
+    "rederived_rule": "official generation_protocol.json selection.YuE2: min PER, min edits, min |hyp-ref phoneme diff|, min candidate_index",
+    "rederived_ids_equal_manifest": true,
+    "mismatched_prompts": [],
+    "manifest_sha256_binding": "trusted-root selection.manifest_sha256 (verified by fresh auditor run)"
+  },
+  "encoding": {
+    "identity_count": 384,
+    "mp3_flac_row_bound": "384/384 (byte-hash bindings re-verified by the fresh auditor cross_join)"
+  },
+  "metrics_recomputed": {
+    "songbench_mean": 6.74099,
+    "songbench_dimensions": {
+      "Melody": 6.674694,
+      "Arrangement": 6.976257,
+      "Musicality": 5.939648,
+      "Vocal": 7.135863,
+      "Instrumental": 7.027131,
+      "Mixing": 6.840763,
+      "Structure": 6.592576
+    },
+    "mulan_mean": 0.507012,
+    "allmusiccaps_mean": 0.407567,
+    "songbench_identity_count": 192,
+    "mulan_identity_count": 192,
+    "allmusiccaps_identity_count": 192
+  },
+  "q3o": {
+    "legacy_mean_0_5": 4.363322,
+    "legacy_identity_sha256_set": [
+      "e1f616505045e7d8c8ffc010034bc0caab8bef21df726cc0fb7ce1cc9c442286"
+    ],
+    "corrected_mean_0_5": 4.699324,
+    "corrected_identity_sha256_set": [
+      "fb0dc1c44453350e754d1330ac9046309e8590f00bb91b8da1e19ddad38c9e3d"
+    ],
+    "corrected_audio_binding_mismatches": [],
+    "paired_effect": 0.336001,
+    "flips": {
+      "up": 73,
+      "down": 14,
+      "unchanged": 105
+    }
+  },
+  "q3o_parser_replay_official_frozen_code": {
+    "source": "/data/yue2/benchmark/WildSongBench/evaluation/wsb_metrics/vendor/eval_control/open_format_judge.py (frozen WSB bundle)",
+    "legacy_arm": {
+      "n": 192,
+      "native_mismatch": 0,
+      "paper_mismatch": 0,
+      "zero_fill_mean": 4.391311,
+      "skip_invalid_mean": 4.391311,
+      "traditional_key_override_effect_mean": -0.027989,
+      "traditional_key_nonzero_prompts": 12
+    },
+    "corrected_arm": {
+      "n": 192,
+      "native_mismatch": 0,
+      "paper_mismatch": 0,
+      "zero_fill_mean": 4.730289,
+      "skip_invalid_mean": 4.730289,
+      "traditional_key_override_effect_mean": -0.030966,
+      "traditional_key_nonzero_prompts": 9
+    },
+    "verdict": "PARSER_AND_AGGREGATION_EQUIVALENT_TO_OFFICIAL_ARITHMETIC"
+  },
+  "problems": [],
+  "verdict": "PASS"
+}

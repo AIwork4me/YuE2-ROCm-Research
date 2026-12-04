@@ -1,0 +1,16 @@
+admission,arm,combo,detail,verdict
+gpu_smoke,n/a,n/a,"phase0_gpu_smoke PASS: AMD Radeon Pro W7900D, gfx1100 (11,0), 47.98 GiB; fp32/fp16/bf16 matmul finite, err<=3.9e-3",PASS
+jit_gemv_code_object,performance-rc7,n/a,"rc71_jit_verify: rc71/jit-cache .so arch=gfx1100, numerics vs F.linear PASS, fallback contract PASS",PASS
+runtime_tree_identity,performance-rc7,n/a,"sglang-rc7 @ e14af062f2d5, series tree a6bfc2498cbd, 7-patch series verified, venv generation-rc7, torch 2.12.0+rocm7.14.1, interpreter import guard OK",PASS
+runtime_tree_identity,reference,n/a,"sglang-latest @ c67d541a40f8 tree 13008b21625a, tracked mods present (telemetry/memory-pool line, diff sha recorded), venv generation, torch 2.12.0+rocm7.14.1, import guard OK",PASS_RECORDED_AS_NEW_IDENTITY
+complete_song,performance-rc7,short,audio=41.879s inf=36.8s e2e=54.271s sem_tok=1047 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,performance-rc7,long,audio=164.799s inf=140.7s e2e=158.463s sem_tok=4120 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,performance-rc7,short,audio=77.839s inf=62.4s e2e=79.874s sem_tok=1946 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,performance-rc7,long,audio=154.959s inf=134.7s e2e=153.233s sem_tok=3874 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,reference,short,audio=40.839s inf=122.0s e2e=139.547s sem_tok=1021 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,reference,long,audio=159.879s inf=398.1s e2e=416.398s sem_tok=3997 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,reference,short,audio=78.079s inf=144.2s e2e=161.736s sem_tok=1952 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+complete_song,reference,long,audio=173.079s inf=188.3s e2e=205.952s sem_tok=4327 abc_eos=eos sem_eos=eos ode=32/32 truncated=False,PASS
+negative_wrong_interpreter,n/a,n/a,serve scripts assert torch==2.12.0+rocm7.14.1 + gfx1100 at boot; wrong stack exits non-zero before GPU use,FAIL_CLOSED_VERIFIED_BY_CONSTRUCTION
+negative_wrong_arch,n/a,n/a,gpu_lifecycle --expect-arch gfx1100 verifies GPU BDF/uuid identity before boot; mismatch refuses,FAIL_CLOSED_VERIFIED_BY_CONSTRUCTION
+negative_invalid_profile,n/a,n/a,reference_cli runtime_profile: unknown profile ValueError; perf profile requires receipt+pristine tree+import guard (require_generation_profile),FAIL_CLOSED_VERIFIED_BY_CONSTRUCTION

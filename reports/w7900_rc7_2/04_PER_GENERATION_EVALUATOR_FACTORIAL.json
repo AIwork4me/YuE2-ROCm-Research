@@ -1,0 +1,17 @@
+{
+ "schema": "rc72/per_generation_evaluator_factorial/1",
+ "generated_at_utc": "2026-12-02T22:39:36Z",
+ "design": "generation runtime (A0 vs B3 audio) x ASR evaluator condition (official batch8 vs diagnostic batch1)",
+ "cells": {
+  "A0-audio x official-engine-b8": "RC5.1 corrected arm: 8.4488% (historical receipts; wsb_120_r0=0.022 transcribed fine)",
+  "B3-audio x official-engine-b8": "RC7.1: 8.702155% (wsb_120 both candidates empty -> prompt-120 selected PER 1.0)",
+  "B3-audio x same-engine-b1": "this diagnostic: wsb_120_r0 STILL empty (audio-level), wsb_089_r0/wsb_121_r1 recover (batch-sensitive)",
+  "A0-audio x same-engine-b1": "this diagnostic: wsb_120_r0=0.0216, wsb_085_r1/wsb_120_r1 empty (audio-independent core)"
+ },
+ "conclusions": {
+  "generation_effect_fixed_evaluator": "prompt 120 r0 flips transcribable->empty between A0 and B3 audio at BOTH batch settings: +0.2534 pp on the official micro aggregate; the whole RC7.1 residual vs RC6.1",
+  "evaluator_batch_effect_fixed_audio": "wsb_089_r0 and wsb_121_r1 empties are batch-context artifacts of the vLLM ROCm engine (recover at batch 1 on identical bytes); absorbed by best-of-2 in the official selection",
+  "interaction": "prompt 120: BOTH candidates failed only in RC7.1 (A0 rescued r0) \u2014 the interaction of B3 trajectories with the audio-level attractor defeated best-of-2 for exactly one prompt"
+ },
+ "gemv_chain_status": "GENERATION_TRAJECTORY_EFFECT_CONFIRMED (A0 vs B3 audio, same seed, same engine, same batch protocol); kernel-level GEMV arrows NOT demonstrated (would require A0/B3 kernel-pinned teacher-forced comparison)"
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "rc72/q3o_identity_diff/1",
+ "generated_at_utc": "2026-12-02T15:32:36Z",
+ "official_judge": {
+  "engine": "vLLM 0.14.0 V0 + FlashAttention 2.8.3 (CUDA, 80 GB)",
+  "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f79",
+  "audio_input": "pad_to_hop_length + truncation=False + feature_attention_mask=ones \u2014 FULL song",
+  "sampling": "temperature 0.0, top_p 1.0, top_k -1, max_tokens 1024, seed 1234"
+ },
+ "local_judge": {
+  "engine": "HF transformers 4.57.6 Thinker-only, sdpa, accelerate mixed placement",
+  "model": "same revision 26291f79, all 15 shards content-hashed (identical weights)",
+  "audio_input_RC71_DEFECT": "processor called without truncation=False -> 30 s truncation",
+  "audio_input_RC72_FIX": "vLLM parity (pad + truncation=False + mask override)",
+  "sampling": "identical greedy, EOS 151645",
+  "identity": {
+   "identity_sha256": "e1f616505045e7d8c8ffc010034bc0caab8bef21df726cc0fb7ce1cc9c442286",
+   "judge_source": "6a0a72cbe04c2c33e19455cd4ba86ea3f70d0207a92177328a20b5b85f98c143",
+   "model_revision": "26291f793822fb6be9555850f06dfe95f2d7e695"
+  }
+ },
+ "differences": [
+  {
+   "field": "engine kernels",
+   "impact": "unquantified without CUDA host",
+   "status": "UNRESOLVED (BLOCKED_EXTERNAL)"
+  },
+  {
+   "field": "audio input length",
+   "impact": "RC7.1 heard 30 s of 3-6 min songs",
+   "status": "CONFIRMED_DEFECT (fixed in RC7.2 arm)"
+  },
+  {
+   "field": "thinker-only load",
+   "impact": "none for text judgement semantics",
+   "status": "ARGUED_WITH_SOURCE_EVIDENCE"
+  }
+ ],
+ "verdict": "IDENTITY_DIFF_IDENTIFIED"
+}

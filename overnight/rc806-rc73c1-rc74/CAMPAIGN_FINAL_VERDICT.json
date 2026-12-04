@@ -1,0 +1,35 @@
+{
+  "schema": "rc806_rc73c1_rc74_campaign_final_verdict/1",
+  "generated_at_utc": "2026-12-03T20:20:00Z",
+  "campaign": "overnight/rc806-rc73c1-rc74",
+  "host": "AMD Radeon PRO W7900D 48GB gfx1100 (uuid 14588db1c8f9ccba), ROCm, torch 2.12.0+rocm7.14.1 (historical stack verified intact)",
+  "verdicts": {
+    "RC806_INTEGRATED_CPU_REGRESSION": {"verdict": "PASS", "evidence": "local 787 passed/0 failed/30 skipped (all skips explained) + PR #30 exact-head CI all green", "scope": "RC805 integration candidate + A01 fix"},
+    "RC806_HISTORICAL_SAFETY_CONTRACTS": {"verdict": "PASS", "evidence": "A01_PR8_FUNCTIONAL_PARITY_MATRIX.json (11 semantics EQUIVALENT_OR_STRICTER, behavior tests executing the real worker code); C1 crash battery + full suite", "scope": "PR #8 quarantine semantics"},
+    "RC806_W7900_PHYSICAL_ADMISSION": {"verdict": "PASS", "evidence": "A04: GPU smoke + JIT GEMV (gfx1100 code object) + dual-profile runtime identity (boot-log audited) + 9 clean lifecycles; A05 8/8 natural dual-EOS complete songs; A06 recovery drill", "scope": "W7900D, both profiles"},
+    "RC73C1_STATISTICAL_CORRECTNESS": {"verdict": "PASS", "evidence": "C11 corrected 95% percentile intervals + >=20k/100k confirmation + independent quantile/RNG crosschecks + frozen aggregates fail-closed", "scope": "Q3O + PER paired analyses on the frozen 192-pair data"},
+    "RC73C1_REAL_RECEIPT_RECALCULATION": {"verdict": "PASS", "evidence": "C11/C10 data identity PASS (192 pairs, 384 rows, sha256 chains) + re-derivation from raw receipts", "scope": "original host receipts"},
+    "RC73C1_Q3O_PROCESSOR_CORRECTNESS": {"verdict": "PASS", "evidence": "C15 3-arm runtime matrix: legacy 4.57.6 truncation reproduced; 5.17.0/5.24.0 fixed; placeholder-string API change recorded", "scope": "CPU processor boundary; GPU judge requalification remains separate (B05 NOT_RUN)"},
+    "RC73C1_FIVE_METRIC_NON_INFERIORITY": {"verdict": "NOT_ESTABLISHED", "evidence": "per-metric point estimates align (OFFICIAL_COMPARABILITY_MATRIX.csv); Q3O paired effect significant (CI excludes 0); PER includes 0; no per-sample official CUDA control on this host", "scope": "aggregate comparability only"},
+    "RC73C1_OFFICIAL_CUDA_EQUIVALENCE": {"verdict": "NOT_RUN", "evidence": "no authorized CUDA host this session", "scope": "unchanged from RC7.3-C"},
+    "RC74_AR_OPTIMIZATION": {"verdict": "NEGATIVE_RESULTS_WITH_METHOD_ASSET", "evidence": "C04a fast_topk on gfx1100 slower+capture-broken; C04b bit-identical patch +0.2% (AR is GPU-compute-bound ~28ms/tok); 1.5x target NOT achieved; roofline headroom 6x requires kernel engineering", "scope": "frozen B3 runtime"},
+    "RC74_NAR_OPTIMIZATION": {"verdict": "NOT_RUN (profiled only)", "evidence": "NAR 0.6-0.75 s/ODE-step measured; VAE 2.2s (1.3% of request); no NAR-specific optimization attempted (serialized GPU budget)", "scope": "baseline only"},
+    "RC74_REALTIME_BRONZE": {"verdict": "ACHIEVED_SERVER_SIDE", "evidence": "aggregate RTF 0.8525 (1.17x realtime) over 8 natural complete songs, frozen B3", "scope": "server inference; client E2E 1.0145"},
+    "RC74_REALTIME_SILVER": {"verdict": "NOT_ACHIEVED", "evidence": "RTF 0.8525 > 0.667", "scope": "same"},
+    "RC74_REALTIME_GOLD": {"verdict": "NOT_ACHIEVED", "evidence": "RTF 0.8525 > 0.5", "scope": "same"},
+    "RC74_AUTHOR_180S_78S_REPRODUCTION": {"verdict": "NOT_ACHIEVED_EQUIVALENT_TARGET_ONLY", "evidence": "155s song: 134.7s server inference (>78s); 40s song: 54.3s client E2E (<80s, single sample); no exact author request obtained (labeled equivalent-target)", "scope": "single-request samples"},
+    "RC74_DURATION_CONTROL": {"verdict": "DURATION_CONTROL_NOT_ESTABLISHED", "evidence": "E01+E02: exact 0.04s/token law; natural floor 41.5s; dose-response 4.99s/line sigma 23.8s; best natural hit 13.6%; budget arms truncate (not hits)", "scope": "prompting-level strategies only; model-level conditioning is follow-up research"},
+    "RC74_GEMV_PER_CAUSAL_CLOSURE": {"verdict": "PARTIAL", "evidence": "F02: kernel->numeric CONFIRMED (1 ulp); numeric->logits CONFIRMED (no single flip, margin 73x); sampling->trajectory CONFIRMED (compound, 1033 vs 1539 tokens); trajectory->audio CONFIRMED; audio->ASR/PER NOT_ESTABLISHED (audios sealed); G30 not closed (reverse intervention + exact first-flip step pending)", "scope": "GEMV arm pair"},
+    "RC74_FIVE_METRIC_PILOT": {"verdict": "LEVEL1_PARTIAL", "evidence": "G03: official PER complete on 8 frozen-protocol candidates (macro 7.605%, micro 8.454%); MuLan/AMC BLOCKED by frozen-env dependency drift (torch 2.9.1 expected vs 2.10.0+rocm7.14.1 present) — evaluator re-pin action item; SongBench/Q3O NOT_RUN", "scope": "Level 1 roster"},
+    "RC74_CROSS_PLATFORM_TRANSFERABILITY": {"verdict": "PARTIAL", "evidence": "D01 author claims disentangled; fast_topk NOT directly portable (measured negative on gfx1100); C03 KV finding does not transfer (Linux structurally immune); Windows NOT_TESTED", "scope": "Linux gfx1100 side only"},
+    "INDEPENDENT_REVIEW": {"verdict": "SAME_AGENT_SEPARATE_CONTEXT_REVIEW", "evidence": "isolated-context reviewer re-parsed raw receipts/JSONs, re-ran pytest (49/49), re-executed the statistics (bit-exact reproduction); 5/5 claim sets CONFIRMED; 3 discrepancies found and fixed on the spot", "scope": "R1-R5 claim sets"},
+    "RIGHTS_CLEARANCE": {"verdict": "BLOCKED_OWNER", "evidence": "restricted-content display exceptions and rights disposition remain owner decisions; no history rewrite, no external submissions", "scope": "unchanged"},
+    "RC75_ADMISSION": {"verdict": "NOT_READY", "evidence": "metrics venv frozen-dependency drift must be re-pinned/re-qualified; Q3O current-version GPU requalification pending; 384-candidate full evaluation explicitly not started (per mission contract)", "scope": "next session"}
+  },
+  "deliverables": {
+    "RC806": "PR #30 (branch mission/rc806-integrated-physical-admission, reports/rc806/)",
+    "RC73C1": "PR #31 (branch mission/rc73-c1-physical-scientific-closure, reports/w7900_rc7_3_c1/)",
+    "RC74": "PR #32 (branch mission/rc74-w7900-performance-causal-research, reports/rc74/)",
+    "morning_report": "overnight/rc806-rc73c1-rc74/MORNING_REPORT_ZH.md (copy committed on the RC806 branch)"
+  }
+}

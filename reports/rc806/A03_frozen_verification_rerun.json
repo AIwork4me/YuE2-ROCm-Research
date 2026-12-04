@@ -1,0 +1,118 @@
+{
+  "schema": "rc73/full_frozen_verification/2",
+  "manifest_git_blob": "2b97224aee8748c324780cce70d6e5530b5eaef8",
+  "expected_entries": 83390,
+  "counts": {
+    "allocated": 83390,
+    "verified": 83381,
+    "verified_symlink": 9,
+    "modified": 0,
+    "missing": 0,
+    "error": 0
+  },
+  "verified_total": 83390,
+  "unique_physical_files": 83382,
+  "symlink_entries": [
+    {
+      "root_index": 6,
+      "entry_index": 117,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "python3.12",
+        "resolved": "/usr/bin/python3.12",
+        "resolved_inside_root": false
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 118,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "python3.12",
+        "resolved": "/usr/bin/python3.12",
+        "resolved_inside_root": false
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 119,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "/usr/bin/python3.12",
+        "resolved": "/usr/bin/python3.12",
+        "resolved_inside_root": false
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 151,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "/data/yue2/rc71/fresh-ws/environments/generation-rc7/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+        "resolved": "/data/yue2/rc71/fresh-ws/environments/generation-rc7/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+        "resolved_inside_root": true
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 152,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "/data/yue2/rc71/fresh-ws/environments/generation-rc7/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocm_smi64.so.1",
+        "resolved": "/data/yue2/rc71/fresh-ws/environments/generation-rc7/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocm_smi64.so.1",
+        "resolved_inside_root": true
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 49814,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": ".gitignore",
+        "resolved": "/data/yue2/rc71/fresh-ws/upstream/sglang-rc7/.gitignore",
+        "resolved_inside_root": true
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 56785,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "../LICENSE",
+        "resolved": "/data/yue2/rc71/fresh-ws/upstream/sglang-rc7/LICENSE",
+        "resolved_inside_root": true
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 59943,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": ".gitignore",
+        "resolved": "/data/yue2/rc71/fresh-ws/upstream/sglang/.gitignore",
+        "resolved_inside_root": true
+      }
+    },
+    {
+      "root_index": 6,
+      "entry_index": 66910,
+      "status": "verified_symlink",
+      "detail": {
+        "link_target": "../LICENSE",
+        "resolved": "/data/yue2/rc71/fresh-ws/upstream/sglang/LICENSE",
+        "resolved_inside_root": true
+      }
+    }
+  ],
+  "ctime_drift_events": [
+    {
+      "path": "wsb_102_r0_s831103.wav",
+      "before_ctime_ns": 1796309745070995587,
+      "final_ctime_ns": 1796309785300684721
+    }
+  ],
+  "transient_retries": [],
+  "other_findings": [],
+  "scope": "every frozen manifest entry verified by full SHA256 re-hash; in-tree symlink entries verified at resolved target per the original manifest semantics and disclosed; not an inventory of new files",
+  "verdict": "PASS"
+}

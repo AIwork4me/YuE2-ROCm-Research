@@ -1,0 +1,42 @@
+{
+ "schema": "rc72/q3o_engine_matrix/1",
+ "generated_at_utc": "2026-12-02T17:51:03Z",
+ "engines": {
+  "Q0_official_cuda_vllm": {
+   "stack": "vLLM 0.14.0 V0 + FlashAttention 2.8.3, CUDA 80 GB",
+   "status": "BLOCKED_EXTERNAL (no CUDA host on this rig; handoff package prepared: 07_AUTHOR_REVIEW_PACKAGE_EN.md)",
+   "official_calibration": {
+    "paper": 4.6819,
+    "cuda_original_audio": 4.69,
+    "cuda_fresh_h800": 4.71,
+    "source": "WSB README Sep 12 2026"
+   }
+  },
+  "Q1_rc71_rocm_hf_legacy": {
+   "stack": "HF transformers 4.57.6 Thinker-only BF16, sdpa, 34 GPU / 14 CPU MoE, torch 2.10.0+rocm7.14.1",
+   "status": "COMPLETE 192/192 (legacy arm)",
+   "result": 4.363322,
+   "defect": "30 s WhisperFE audio truncation (source-confirmed; this arm is retained and published as Q3O_RC71_LEGACY)"
+  },
+  "Q1f_rc72_rocm_hf_fullaudio": {
+   "stack": "identical to Q1 except vLLM-parity audio input (pad_to_hop_length + truncation=False + feature_attention_mask=ones(num_frame))",
+   "status": "diagnostic 27/27 COMPLETE (mean 4.634417); full-192 IN_PROGRESS (running); repeatability 4/4 identical",
+   "result_so_far": "n=48 receipts mean 4.6813 (partial \u2014 NOT the final aggregate)"
+  },
+  "Q2_transformers_same_version": {
+   "stack": "same as Q1 (Q1 IS the transformers arm; full-model load with talker does not fit 48 GB and is unnecessary for text judgement)",
+   "status": "MERGED_WITH_Q1"
+  },
+  "Q3_high_precision_reference": {
+   "stack": "CPU FP32 MoE probe paths (rc5_q3o_moe CpuResidentMoeBlock fp32 compute with bf16 rounding points)",
+   "status": "MOE_NUMERICS quantified from stored tie stats (03_Q3O_MOE_NUMERICS.json); layer-level fp32 reference replay not re-run this round"
+  },
+  "Q4_vllm_rocm_native_qwen3_omni": {
+   "stack": "vLLM 0.19.1 ROCm + Qwen3OmniMoe thinker",
+   "status": "ASSESSED_NOT_EXECUTED: vLLM 0.19.1 registers Qwen3OmniMoeForConditionalGeneration and the multimodal processor exists, BUT (a) the audio-understanding path on ROCm for this model is not proven (no public ROCm validation), (b) 48 GB placement for a ~71 GB BF16 model requires the same CPU offload trick the vLLM engine does not expose natively, (c) the ASR-side vLLM ROCm platform probe needed a manual RocmPlatform registration shim. Execution deferred: the HF full-audio arm (Q1f) already restores the official AUDIO semantics; the residual kernel difference is unresolvable without CUDA anyway.",
+   "quantization_note": "no quantization of the judge is allowed as a replacement arm (mission rule); INT8/INT4 would be separate experimental arms only"
+  }
+ },
+ "blocked_external_cells": "C(A) and C(B) of the audio x judge 2x2 factorial (official CUDA judge on official and Radeon audio): no CUDA host. R(B) is complete (legacy + corrected), R(A) impossible (official reference audio not distributed).",
+ "verdict": "Q3O_OFFICIAL_EQUIVALENCE: NOT_ESTABLISHED for kernel numerics; audio-input semantics now ALIGNED (truncation fixed); corrected-arm aggregate pending"
+}

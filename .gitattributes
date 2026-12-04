@@ -1,3 +1,9 @@
+# Unified diffs legitimately contain whitespace-only lines (blank context
+# lines are a single space), and they must stay byte-exact: the files they
+# produce are hash-pinned (evaluator release.json, RC5 effective-tree
+# manifest). Whitespace checks are therefore not applied to *.patch.
+patches/*.patch -whitespace
+
 patches/yr_perf_1_0/*.patch text eol=lf
 reports/windows_gfx1151_yr_perf_1_0/*.csv text eol=lf
 reports/windows_gfx1151_yr_perf_1_0/*.jsonl text eol=lf

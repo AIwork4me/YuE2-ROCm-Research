@@ -1,0 +1,58 @@
+{
+ "receipt_type": "rc71_jit_verify",
+ "generated_at_utc": "2026-12-03T14:36:20Z",
+ "sglang_src": "/data/yue2/upstream/sglang-rc7",
+ "extensions_dir": "/data/yue2/rc71/jit-cache/torch-ext",
+ "steps": {
+  "build": {
+   "ok": true,
+   "module": "<module 'yue2_gemv_amdgpu' from '/data/yue2/rc71/jit-cache/torch-ext/yue2_gemv_amdgpu/yue2_gemv_amdgpu.so'>"
+  },
+  "code_object": {
+   "ok": true,
+   "so": "/data/yue2/rc71/jit-cache/torch-ext/yue2_gemv_amdgpu/yue2_gemv_amdgpu.so",
+   "device_arch": "gfx1100",
+   "elf_contains_gfx1100": true,
+   "elf_contains_amdhsa": true
+  },
+  "numerics": {
+   "cases": [
+    {
+     "shape": [
+      184704,
+      2048
+     ],
+     "kernel_err_vs_fp32": 0.0039033889770507812,
+     "flinear_err_vs_fp32": 0.0039033889770507812,
+     "ok": true
+    },
+    {
+     "shape": [
+      2048,
+      2048
+     ],
+     "kernel_err_vs_fp32": 0.0038442611694335938,
+     "flinear_err_vs_fp32": 0.0038442611694335938,
+     "ok": true
+    },
+    {
+     "shape": [
+      11008,
+      2048
+     ],
+     "kernel_err_vs_fp32": 0.0038863420486450195,
+     "flinear_err_vs_fp32": 0.0038863420486450195,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "fallback_contract": {
+   "batch_gt1_uses_flinear_identical": true,
+   "k_not_div8_uses_flinear_identical": true,
+   "bias_path_ok": true,
+   "ok": true
+  }
+ },
+ "verdict": "PASS"
+}

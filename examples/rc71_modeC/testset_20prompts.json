@@ -1,0 +1,44 @@
+{
+  "schema": "rc71/modeC_testset/1",
+  "created_at_utc": "2026-11-30T11:20:00Z",
+  "frozen_before_execution": true,
+  "purpose": "Natural complete-song performance test set: 20 ORIGINAL prompts (10 zh, 10 en), lyrics authored for this mission (public, no third-party rights), each with two frozen seeds; target audio 38-42 s with REAL semantic EOS under semantic_max_tokens=1600 (generous budget; no per-sample tuning allowed after freeze)",
+  "seeds": [71000, 72000],
+  "actual_seed": "base_seed + prompt_index (per seed family)",
+  "mode": "C",
+  "generation_request_overrides": {
+    "cot": "full",
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 1600,
+    "vae_core_frames": 1024,
+    "vae_halo_frames": 16,
+    "output_sample_rate": 48000
+  },
+  "acceptance": {
+    "audio_seconds_range": [38.0, 42.0],
+    "requires": ["abc natural EOS or complete plan", "semantic termination_reason == eos", "no token-cap truncation", "audio playable, finite, non-silent", "lyrics coverage evidence via PER in the full campaign or manual check"]
+  },
+  "prompts": [
+    {"id": "mc_zh_00", "lang": "zh", "style": "轻快流行, 男声, 木吉他, 口哨, 温暖, 中速\n", "lyrics": "[主歌]\n清晨的阳光洒进窗\n猫咪伸了个懒腰\n咖啡香慢慢飘散\n新的一天刚刚好\n\n[副歌]\n哼一支小曲吧\n把烦恼都放下\n风会带着答案\n去想去的地方"},
+    {"id": "mc_zh_01", "lang": "zh", "style": "民谣, 女声, 吉他分解和弦, 宁静, 治愈\n", "lyrics": "[主歌]\n小巷尽头的花店\n还亮着一盏灯\n老奶奶慢慢浇花\n不说话也很安心\n\n[副歌]\n时间慢一点\n再慢一点\n让黄昏停在\n这一瞬间"},
+    {"id": "mc_zh_02", "lang": "zh", "style": "摇滚, 男声, 电吉他, 鼓点强劲, 热血\n", "lyrics": "[主歌]\n踩下油门的那一刻\n城市在后视镜里缩\n心跳跟着引擎轰\n今晚谁都别拦我\n\n[副歌]\n冲出去 冲出去\n把平庸甩在风里\n燃烧的引擎\n就是我的人生"},
+    {"id": "mc_zh_03", "lang": "zh", "style": "电子, 女声, 合成器, 律动, 夜店\n", "lyrics": "[主歌]\n霓虹在雨里融化\n低音穿过喧哗\n我踩着节拍回答\n这城市的问题不大\n\n[副歌]\n跳吧 跳到天亮\n让电流跑满脊梁\n今晚我们发光\n不需要谁的目光"},
+    {"id": "mc_zh_04", "lang": "zh", "style": "爵士, 男声, 萨克斯, 慢板, 慵懒\n", "lyrics": "[主歌]\n午夜的酒馆很安静\n钢琴弹着旧旋律\n你坐在角落不语\n杯里晃着回忆\n\n[副歌]\n再来一首老歌\n把夜色慢慢喝\n明天还很远\n今夜属于我"},
+    {"id": "mc_zh_05", "lang": "zh", "style": "说唱, 男声, 重低音, 街头, 自信\n", "lyrics": "[主歌]\n从巷子口到市中心\n每一步都算数\n他们笑我不自量力\n我笑他们看不出\n\n[副歌]\n继续走 不回头\n汗水浇灌的自由\n麦克风在我手\n故事我来收尾"},
+    {"id": "mc_zh_06", "lang": "zh", "style": "儿歌, 童声, 钢琴, 活泼, 可爱\n", "lyrics": "[主歌]\n小鸭子排队走\n摇摇摆摆过小河\n太阳公公笑呵呵\n青蛙唱歌呱呱呱\n\n[副歌]\n一二一 一二一\n我们都是好朋友\n手拉手 转个圈\n快乐简单又自由"},
+    {"id": "mc_zh_07", "lang": "zh", "style": "R&B, 女声, 慢板, 深情, 钢琴\n", "lyrics": "[主歌]\n删掉又写下的晚安\n停在输入框上面\n思念像潮水蔓延\n淹没整个夜晚\n\n[副歌]\n如果你也想起我\n别让沉默代替诉说\n月亮代我问候\n你窗前的角落"},
+    {"id": "mc_zh_08", "lang": "zh", "style": "古风, 女声, 古筝, 竹笛, 意境\n", "lyrics": "[主歌]\n青山外 小舟横\n烟雨落 江面平\n蓑衣翁 钓寒星\n一壶酒 慢慢倾\n\n[副歌]\n风过处 松涛声\n云散时 月色明\n人间事 何须争\n且听这 一曲清"},
+    {"id": "mc_zh_09", "lang": "zh", "style": "流行, 男女对唱, 木吉他, 卡宏鼓, 清新\n", "lyrics": "[主歌]\n你带我去菜市场\n挑最新鲜的番茄\n讨价还价像打架\n回家煮一锅浪漫\n\n[副歌]\n这就是爱情吧\n柴米油盐也开花\n平凡的日子里\n有你就不复杂"},
+    {"id": "mc_en_00", "lang": "en", "style": "indie pop, male vocals, jangly guitar, upbeat, warm\n", "lyrics": "[Verse]\nSunday morning, coffee's strong\nRadio plays our favorite song\nBarefoot dancing on the floor\nWho could ask for anything more\n\n[Chorus]\nTake it slow, let it grow\nSimple days, the best we know\nHold my hand, understand\nThis is where we wanna go"},
+    {"id": "mc_en_01", "lang": "en", "style": "folk, female vocals, acoustic guitar, gentle, nostalgic\n", "lyrics": "[Verse]\nThe old oak tree still stands\nWhere we carved our names by hand\nSummer faded into fall\nBut I remember it all\n\n[Chorus]\nTime moves on, the river flows\nCarrying the years it knows\nSome things stay, some things go\nThe tree remains, and so does home"},
+    {"id": "mc_en_02", "lang": "en", "style": "rock, male vocals, electric guitar, driving drums, energetic\n", "lyrics": "[Verse]\nThunder rolling down the street\nGot my boots on, feel the beat\nNothing gonna stop me now\nGonna make it somehow\n\n[Chorus]\nTurn it up, break the silence\nRun wild with reckless defiance\nWe were born to be loud\nStanding tall above the crowd"},
+    {"id": "mc_en_03", "lang": "en", "style": "electronic, female vocals, synth pads, dreamy, mid-tempo\n", "lyrics": "[Verse]\nCity lights like falling snow\nWindows glow in amber gold\nLost inside a neon dream\nNothing's ever what it seems\n\n[Chorus]\nFloat away, drift into the sound\nWhere the night is spinning round\nLet the colors blur and blend\nThis is where the dreams begin"},
+    {"id": "mc_en_04", "lang": "en", "style": "jazz, male vocals, brushed drums, upright bass, smooth\n", "lyrics": "[Verse]\nRainy night on Baker Street\nSmoke and saxophone complete\nShadows dancing on the wall\nNobody here to catch my fall\n\n[Chorus]\nOne more round, one more tune\nUnderneath the silver moon\nLet the evening linger on\nTill every note is gone"},
+    {"id": "mc_en_05", "lang": "en", "style": "hip-hop, male vocals, boom bap beat, confident, old school\n", "lyrics": "[Verse]\nStarted from a blank page\nWrote my way out of the cage\nEvery line another brick\nBuilding something that will stick\n\n[Chorus]\nKeep the pen moving, keep the dream alive\nEvery scar I got taught me to survive\nNo shortcuts taken, no bridges burned\nJust lessons learned and respect earned"},
+    {"id": "mc_en_06", "lang": "en", "style": "children's song, clear vocals, piano, playful, cheerful\n", "lyrics": "[Verse]\nLittle star up in the sky\nTwinkle, twinkle, way up high\nShining bright for me to see\nWatching over you and me\n\n[Chorus]\nGoodnight now, close your eyes\nDream of butterflies and skies\nSleepy time is here at last\nMemories of the day held fast"},
+    {"id": "mc_en_07", "lang": "en", "style": "R&B, female vocals, smooth, emotional, slow groove\n", "lyrics": "[Verse]\nCandlelight and quiet hours\nThinking back on what was ours\nEvery promise that we made\nLike the light, began to fade\n\n[Chorus]\nIf you ever change your mind\nLeave the porch light on behind\nSome doors never close\nSome feelings always grow"},
+    {"id": "mc_en_08", "lang": "en", "style": "country, male vocals, acoustic guitar, harmonica, storytelling\n", "lyrics": "[Verse]\nGrandpa's truck still in the shed\nRust and red and half-way dead\nHundred thousand miles of road\nEvery one a story told\n\n[Chorus]\nRoll the windows down again\nLet the summer in my friend\nSome things age like good old wine\nTrucks and memories and time"},
+    {"id": "mc_en_09", "lang": "en", "style": "pop duet, male and female vocals, ukulele, hand claps, sweet\n", "lyrics": "[Verse]\nPicnic blanket, lemonade\nWatching clouds up in the shade\nYou laugh at all my silly jokes\nSharing fries with plain old folks\n\n[Chorus]\nYou and me and the weekend breeze\nSimple as a song like this\nNothing more that we could need\nLove in a minor key"}
+  ]
+}

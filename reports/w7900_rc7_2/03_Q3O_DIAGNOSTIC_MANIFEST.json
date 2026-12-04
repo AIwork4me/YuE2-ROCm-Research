@@ -1,0 +1,62 @@
+{
+ "schema": "rc72/q3o_diagnostic_manifest/1",
+ "frozen_at_utc": "2026-12-02T15:18:46Z",
+ "purpose": "Pre-registered diagnostic subset for the Q3O audio-truncation RCA. All 13 zero-vocal-verdict candidates + stratified controls (high/mid/low scorers, zh/en balanced). Diagnostic ONLY: not a replacement for the selected-192 aggregate.",
+ "hypotheses": {
+  "QH04_audio_truncation": "RC7.1 judge heard only the first 30 s (WhisperFE default truncation; source-confirmed: vLLM 0.14/0.19 default truncation=False + feature_attention_mask=ones(num_frame)). Prediction: with truncation=False, zero-vocal verdicts flip to scored vocals and per-candidate scores rise."
+ },
+ "analysis_plan": {
+  "metrics": [
+   "per_candidate_delta",
+   "zero_vocal_flip_rate",
+   "subset_mean_old_vs_new"
+  ],
+  "tolerance": "descriptive; no PASS/FAIL gate on the aggregate",
+  "decision_rule": "if flips dominate and deltas are positive, escalate to full selected-192 same-audio rescoring arm Q3O_RC72_CORRECTED"
+ },
+ "n": 27,
+ "candidates": [
+  "wsb_023_r0_s831024",
+  "wsb_032_r0_s831033",
+  "wsb_035_r1_s831054",
+  "wsb_042_r1_s831061",
+  "wsb_050_r1_s831069",
+  "wsb_061_r0_s831062",
+  "wsb_067_r0_s831068",
+  "wsb_086_r0_s831087",
+  "wsb_091_r0_s831092",
+  "wsb_093_r1_s831112",
+  "wsb_094_r0_s831095",
+  "wsb_095_r0_s831096",
+  "wsb_102_r0_s831103",
+  "wsb_112_r1_s831131",
+  "wsb_119_r1_s831138",
+  "wsb_121_r0_s831122",
+  "wsb_133_r1_s831152",
+  "wsb_135_r1_s831154",
+  "wsb_140_r1_s831159",
+  "wsb_159_r0_s831160",
+  "wsb_161_r0_s831162",
+  "wsb_167_r1_s831186",
+  "wsb_168_r1_s831187",
+  "wsb_171_r0_s831172",
+  "wsb_172_r0_s831173",
+  "wsb_175_r1_s831194",
+  "wsb_180_r1_s831199"
+ ],
+ "zero_vocal_ids": [
+  "wsb_035_r1_s831054",
+  "wsb_042_r1_s831061",
+  "wsb_050_r1_s831069",
+  "wsb_067_r0_s831068",
+  "wsb_086_r0_s831087",
+  "wsb_112_r1_s831131",
+  "wsb_121_r0_s831122",
+  "wsb_133_r1_s831152",
+  "wsb_135_r1_s831154",
+  "wsb_159_r0_s831160",
+  "wsb_161_r0_s831162",
+  "wsb_167_r1_s831186",
+  "wsb_180_r1_s831199"
+ ]
+}
