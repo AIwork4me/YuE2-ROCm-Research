@@ -1,0 +1,512 @@
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+index 8eec3b9946..e5b3e708d8 100644
+--- a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+@@ -51,6 +51,7 @@ __device__ __forceinline__ void fma8(const float4& w, const float4& x, float* ac
+   }
+ }
+ 
++template <int ROWS_PER_WARP>
+ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
+     __hip_bfloat16* __restrict__ y, int N, int K) {
+@@ -63,21 +64,25 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ 
+   const int warp = threadIdx.x >> 5;
+   const int lane = threadIdx.x & 31;
+-  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  const int row0 = (blockIdx.x * kWarps + warp) * ROWS_PER_WARP;
+   if (row0 >= N) {
+     return;
+   }
+-  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int rows = (row0 + ROWS_PER_WARP <= N) ? ROWS_PER_WARP : (N - row0);
+   const int nvec = K / kVecElems;
+   const int tail = K - nvec * kVecElems;
+ 
+-  float acc[kRowsPerWarp] = {0.0f, 0.0f, 0.0f, 0.0f};
++  float acc[ROWS_PER_WARP];
++#pragma unroll
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
++    acc[r] = 0.0f;
++  }
+   const float4* x4 = reinterpret_cast<const float4*>(s_x);
+ 
+   for (int i = lane; i < nvec; i += 32) {
+     const float4 xv = x4[i];
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         const float4* w4 =
+             reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
+@@ -91,7 +96,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const int base = nvec * kVecElems + lane;
+     const float xv = static_cast<float>(s_x[base]);
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
+       }
+@@ -99,7 +104,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+   }
+ 
+ #pragma unroll
+-  for (int r = 0; r < kRowsPerWarp; ++r) {
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
+     if (r < rows) {
+       const float total = warp_sum(acc[r]);
+       if (lane == 0) {
+@@ -110,7 +115,8 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ }
+ 
+ // y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
+-void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++template <int ROWS_PER_WARP>
++void gemv_bf16_impl(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
+   TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
+                   y.scalar_type() == at::kBFloat16,
+@@ -127,8 +133,8 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+ 
+   hipStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
+   const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
+-  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
+-  gemv_bf16_kernel<<<blocks, kThreads, smem, stream>>>(
++  const int blocks = (N + kWarps * ROWS_PER_WARP - 1) / (kWarps * ROWS_PER_WARP);
++  gemv_bf16_kernel<ROWS_PER_WARP><<<blocks, kThreads, smem, stream>>>(
+       reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
+       reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
+       reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
+@@ -136,8 +142,18 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
+ }
+ 
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<kRowsPerWarp>(y, x, w);
++}
++
++void gemv_bf16_rows1(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<1>(y, x, w);
++}
++
+ }  // namespace
+ 
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++  m.def("linear_rows1", &gemv_bf16_rows1,
++        "bf16 GEMV y = x @ w^T (one row per warp; RC7.4-PERF.2 G4)");
+ }
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip
+index 0d7e5a6cf6..e29eb11d3e 100644
+--- a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip
+@@ -52,6 +52,7 @@ __device__ __forceinline__ void fma8(const float4& w, const float4& x, float* ac
+   }
+ }
+ 
++template <int ROWS_PER_WARP>
+ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
+     __hip_bfloat16* __restrict__ y, int N, int K) {
+@@ -64,21 +65,25 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ 
+   const int warp = threadIdx.x >> 5;
+   const int lane = threadIdx.x & 31;
+-  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  const int row0 = (blockIdx.x * kWarps + warp) * ROWS_PER_WARP;
+   if (row0 >= N) {
+     return;
+   }
+-  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int rows = (row0 + ROWS_PER_WARP <= N) ? ROWS_PER_WARP : (N - row0);
+   const int nvec = K / kVecElems;
+   const int tail = K - nvec * kVecElems;
+ 
+-  float acc[kRowsPerWarp] = {0.0f, 0.0f, 0.0f, 0.0f};
++  float acc[ROWS_PER_WARP];
++#pragma unroll
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
++    acc[r] = 0.0f;
++  }
+   const float4* x4 = reinterpret_cast<const float4*>(s_x);
+ 
+   for (int i = lane; i < nvec; i += 32) {
+     const float4 xv = x4[i];
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         const float4* w4 =
+             reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
+@@ -92,7 +97,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const int base = nvec * kVecElems + lane;
+     const float xv = static_cast<float>(s_x[base]);
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
+       }
+@@ -100,7 +105,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+   }
+ 
+ #pragma unroll
+-  for (int r = 0; r < kRowsPerWarp; ++r) {
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
+     if (r < rows) {
+       const float total = warp_sum(acc[r]);
+       if (lane == 0) {
+@@ -111,7 +116,8 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ }
+ 
+ // y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
+-void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++template <int ROWS_PER_WARP>
++void gemv_bf16_impl(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
+   TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
+                   y.scalar_type() == at::kBFloat16,
+@@ -128,8 +134,8 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+ 
+   hipStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
+   const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
+-  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
+- hipLaunchKernelGGL(( gemv_bf16_kernel), dim3(blocks), dim3(kThreads), smem, stream, 
++  const int blocks = (N + kWarps * ROWS_PER_WARP - 1) / (kWarps * ROWS_PER_WARP);
++ hipLaunchKernelGGL(( gemv_bf16_kernel<ROWS_PER_WARP>), dim3(blocks), dim3(kThreads), smem, stream, 
+       reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
+       reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
+       reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
+@@ -137,8 +143,18 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
+ }
+ 
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<kRowsPerWarp>(y, x, w);
++}
++
++void gemv_bf16_rows1(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<1>(y, x, w);
++}
++
+ }  // namespace
+ 
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++  m.def("linear_rows1", &gemv_bf16_rows1,
++        "bf16 GEMV y = x @ w^T (one row per warp; RC7.4-PERF.2 G4)");
+ }
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+index 210230c85f..95db59dd1a 100644
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -30,6 +30,24 @@ def _fused_enabled() -> bool:
+     return os.environ.get("SGLANG_YUE2_FUSED_DECODE", "1") == "1"
+ 
+ 
++def _proj_linear(x: torch.Tensor, weight: torch.Tensor, branches: int) -> torch.Tensor:
++    """Fused-projection linear: GEMV for batch-1 bf16 decode, F.linear otherwise.
++
++    RC7.4-PERF.2 G4: the fused qkv [4096, 2048] and gate/up [12288, 2048]
++    weight blocks stream through the JIT GEMV kernel (identical fp32
++    accumulation semantics) when the model was patched with
++    SGLANG_YUE2_JIT_GEMV=1; batch>1 (CFG) keeps rocBLAS.
++    """
++    if (branches == 1 and x.dim() == 3 and x.shape[0] == 1
++            and x.dtype is torch.bfloat16 and weight.dtype is torch.bfloat16
++            and x.is_contiguous() and weight.is_contiguous()):
++        from . import gemv_amdgpu
++        if gemv_amdgpu.enabled():
++            out = gemv_amdgpu.linear(x.reshape(1, weight.shape[1]), weight)
++            return out.reshape(1, 1, weight.shape[0])
++    return F.linear(x, weight)
++
++
+ def model_fused_weights(model):
+     """Persistent per-layer fused QKV / gate-up weights (AR expert), cached on the model.
+ 
+@@ -85,6 +103,15 @@ class GraphAR:
+                  fuse_projections=False, sampler=None):
+         if model.training:
+             raise ValueError("GraphAR requires model.eval()")
++        # RC7.4-PERF.2 G4/D2: env-gated fused qkv + gate/up projections routed
++        # through the JIT GEMV (batch-1 bf16 decode). Requires the GEMV patch
++        # (SGLANG_YUE2_JIT_GEMV=1, applied by the loader); explicit
++        # fuse_projections=True/False callers keep their choice.
++        if (fuse_projections is False
++                and os.environ.get("SGLANG_YUE2_FUSED_GEMV", "0") == "1"):
++            from . import gemv_amdgpu
++            if gemv_amdgpu.enabled() and torch.version.hip is not None:
++                fuse_projections = True
+         if isinstance(max_tokens, bool) or not isinstance(max_tokens, Integral) or max_tokens < 1:
+             raise ValueError("max_tokens must be a positive integer")
+         prefixes = [list(prefix) for prefix in prefixes]
+@@ -245,7 +272,8 @@ class GraphAR:
+                 from .modeling_yue2 import _apply_rotary
+                 sizes = (config.num_attention_heads * config.head_dim,
+                          config.num_key_value_heads * config.head_dim, config.num_key_value_heads * config.head_dim)
+-                q, k, v = F.linear(normalized, self.fused_weights[index][0]).split(sizes, dim=-1)
++                qkv = _proj_linear(normalized, self.fused_weights[index][0], self.branches)
++                q, k, v = qkv.split(sizes, dim=-1)
+                 q = layer.self_attn.q_norm(q.view(self.branches, 1, config.num_attention_heads, config.head_dim))
+                 k = layer.self_attn.k_norm(k.view(self.branches, 1, config.num_key_value_heads, config.head_dim))
+                 v = v.view(self.branches, 1, config.num_key_value_heads, config.head_dim)
+@@ -276,7 +304,8 @@ class GraphAR:
+             x = x + layer.self_attn.o_proj(h.reshape(self.branches, 1, -1))
+             normalized = layer.post_attention_layernorm(x)
+             if self.fused_weights:
+-                gate, up = F.linear(normalized, self.fused_weights[index][1]).chunk(2, dim=-1)
++                gate_up = _proj_linear(normalized, self.fused_weights[index][1], self.branches)
++                gate, up = gate_up.chunk(2, dim=-1)
+                 x = x + layer.mlp.down_proj(F.silu(gate) * up)
+             else:
+                 x = x + layer.mlp(normalized)
+diff --git a/python/sglang/srt/models/yue2/fastpath.py b/python/sglang/srt/models/yue2/fastpath.py
+index f3d7ccac47..764317fc62 100644
+--- a/python/sglang/srt/models/yue2/fastpath.py
++++ b/python/sglang/srt/models/yue2/fastpath.py
+@@ -25,16 +25,65 @@ from .protocol import ABC_END, CODEC_OFFSET, CODEC_SIZE, EOD, MUSIC_END
+ _IN_TREE = None
+ _PIP = None
+ _AMDGPU = None
++_TORCH_NATIVE = None
++
++
++class TorchTopKBackend:
++    """Graph-safe, exact torch.topk backend (ROCm default for step graphs).
++
++    Capability contract (PERF2-02):
++      - supports_capture / supports_replay: True — pure device ops, no host
++        sync, allocations ride the CUDA-graph private pool.
++      - sampling semantics: exact top-k with sorted=True descending values;
++        tie ORDER is implementation-defined (set-equality contract), same as
++        every other backend.
++      - fixed buffers: outputs are graph-owned after capture; eager calls
++        allocate fresh tensors.
++      - spans: exact for any finite span (immune to the radix-clamp >255
++        hazard of the AMDGPU backend); -inf padding never selected while the
++        allowed set has >= k members.
++      - device-side RNG: caller-owned (torch.multinomial with a registered
++        generator), identical to the DeepSelect path.
++    """
++
++    graph_safe = True
++    exact = True
++    name = "torch_topk"
++
++    @staticmethod
++    def topk(input, topk, sorted=False, indices_type=torch.int64,
++             return_value=True, **kwargs):
++        if kwargs.get("begin") is not None or kwargs.get("end") is not None:
++            raise ValueError("begin/end unsupported by the torch topk backend")
++        values, indices = torch.topk(input, int(topk), dim=-1, sorted=sorted)
++        if indices_type is torch.int32:
++            indices = indices.to(torch.int32)
++        if not return_value:
++            return None, indices
++        return values, indices
++
++
++def _topk_backend_policy():
++    """SGLANG_YUE2_TOPK_BACKEND: auto (default) | torch | amdgpu | deepselect."""
++    return os.environ.get("SGLANG_YUE2_TOPK_BACKEND", "auto").strip().lower()
+ 
+ 
+ def _load_topk_backend():
+     """Prefer the in-tree JIT wrapper for the current device.
+ 
+     On ROCm the flash-float radix topk (``fast_topk_amdgpu``) replaces
+-    DeepSelect: DeepSelect's JIT only builds for SM 9.0/10.0/10.3. CUDA keeps
+-    the original DeepSelect preference order.
++    DeepSelect for the EAGER looped sampler. The step-graph path needs a
++    graph-capturable backend: the radix wrapper's default span guard host-syncs
++    (not capture-safe), so ``auto`` selects the exact torch.topk backend for
++    graph residency unless the policy explicitly asks for amdgpu (which then
++    requires SGLANG_YUE2_AMD_TOPK_GUARD=trust to be capture-legal).
+     """
+-    global _IN_TREE, _PIP, _AMDGPU
++    global _IN_TREE, _PIP, _AMDGPU, _TORCH_NATIVE
++    policy = _topk_backend_policy()
++    if policy == "torch":
++        if _TORCH_NATIVE is None:
++            _TORCH_NATIVE = TorchTopKBackend()
++        return _TORCH_NATIVE
+     if torch.version.hip is not None:
+         if _AMDGPU is None:
+             try:
+@@ -43,7 +92,7 @@ def _load_topk_backend():
+                 _AMDGPU = module if module.is_deepselect_supported() else False
+             except Exception:
+                 _AMDGPU = False
+-        if _AMDGPU is not False:
++        if _AMDGPU is not False and policy in ("amdgpu", "deepselect"):
+             return _AMDGPU
+     if _IN_TREE is None:
+         try:
+@@ -59,7 +108,62 @@ def _load_topk_backend():
+             _PIP = module
+         except ImportError:
+             _PIP = False
+-    return _IN_TREE or _PIP
++    if _AMDGPU is not False and policy == "auto" and torch.version.hip is not None:
++        return _AMDGPU
++    backend = _IN_TREE or _PIP
++    if backend is not False and backend is not None:
++        return backend
++    if _TORCH_NATIVE is None:
++        _TORCH_NATIVE = TorchTopKBackend()
++    return _TORCH_NATIVE
++
++
++def _load_graph_topk_backend():
++    """Backend for GraphSampler/BatchedGraphSampler (capture-resident).
++
++    Fail-closed capability gate: a backend is admitted only when it declares
++    itself graph-safe for capture AND its span semantics are either exact or
++    the operator has explicitly opted into the trust policy.
++    """
++    global _TORCH_NATIVE
++    policy = _topk_backend_policy()
++    if policy in ("torch", "auto") or torch.version.hip is None:
++        if _TORCH_NATIVE is None:
++            _TORCH_NATIVE = TorchTopKBackend()
++        return _TORCH_NATIVE
++    if policy == "amdgpu":
++        guard = os.environ.get("SGLANG_YUE2_AMD_TOPK_GUARD", "sync")
++        if guard != "trust":
++            raise RuntimeError(
++                "amdgpu topk backend is not capture-safe with the default "
++                "span guard (host sync); set SGLANG_YUE2_AMD_TOPK_GUARD=trust "
++                "only with a proven <=255 logit span")
++        from sglang.kernels.ops import fast_topk_amdgpu as module
++
++        if not module.is_deepselect_supported():
++            raise RuntimeError("amdgpu topk backend unavailable on this device")
++        return module
++    raise RuntimeError(f"unknown SGLANG_YUE2_TOPK_BACKEND policy: {policy!r}")
++
++
++def graph_sampler_available() -> bool:
++    """Capability-driven step-graph gate (PERF2-02).
++
++    The fused decode+sample graph requires a top-k backend whose capture
++    capability is declared and whose semantics match the sampler contract —
++    not a specific backend's name. On any device the exact torch.topk
++    backend satisfies the contract; JIT radix/DeepSelect backends only when
++    explicitly selected and proven capture-safe.
++    """
++    try:
++        backend = _load_graph_topk_backend()
++    except Exception:
++        return False
++    if backend is None:
++        return False
++    if torch.cuda.is_available() is False:
++        return False
++    return bool(getattr(backend, "graph_safe", False)) or backend is TorchTopKBackend
+ 
+ 
+ def deepselect_runnable() -> bool:
+@@ -185,10 +289,10 @@ class GraphSampler:
+     """
+ 
+     def __init__(self, vocab_size: int, device: torch.device, generator: torch.Generator):
+-        topk_backend = _load_topk_backend()
++        topk_backend = _load_graph_topk_backend()
+ 
+         if not topk_backend:
+-            raise ImportError("GraphSampler requires the DeepSelect backend")
++            raise ImportError("GraphSampler requires a graph-safe top-k backend")
+         
+         self.backend = topk_backend
+ 
+@@ -348,9 +452,9 @@ class BatchedGraphSampler:
+ 
+     def __init__(self, vocab_size, device, generator, batch_size,
+                  window_buf_cap=100, max_topk=MAX_GRAPH_TOPK):
+-        topk_backend = _load_topk_backend()
++        topk_backend = _load_graph_topk_backend()
+         if not topk_backend:
+-            raise ImportError("BatchedGraphSampler requires the DeepSelect backend")
++            raise ImportError("BatchedGraphSampler requires a graph-safe top-k backend")
+ 
+         self.backend = topk_backend
+         self.vocab = int(vocab_size)
+diff --git a/python/sglang/srt/models/yue2/gemv_amdgpu.py b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+index fab89648fc..be6f3c729a 100644
+--- a/python/sglang/srt/models/yue2/gemv_amdgpu.py
++++ b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+@@ -37,20 +37,25 @@ def _module():
+         from torch.utils.cpp_extension import load
+ 
+         _MODULE = load(
+-            name="yue2_gemv_amdgpu",
++            name="yue2_gemv_amdgpu_p2",
+             sources=[str(_CSRC)],
+             extra_cflags=["-O2"],
+             extra_cuda_cflags=[
+                 "-O3",
+                 "-D__HIP_PLATFORM_AMD__=1",
+-                *([f"--offload-arch={torch.cuda.get_device_properties(0).gcnArchName.split(':')[0]}"]
+-                  if torch.version.hip else []),
++                *( [f"--offload-arch={torch.cuda.get_device_properties(0).gcnArchName.split(':')[0]}"]
++                   if torch.version.hip else [] ),
+             ],
+             verbose=os.environ.get("SGLANG_YUE2_JIT_GEMV_VERBOSE", "0") == "1",
+         )
+     return _MODULE
+ 
+ 
++def rows1_enabled() -> bool:
++    """RC7.4-PERF.2 G4: one-row-per-warp launch (higher DRAM-cold bandwidth)."""
++    return os.environ.get("SGLANG_YUE2_JIT_GEMV_ROWS1", "1") == "1"
++
++
+ def linear(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
+     """y = x @ weight^T for x[1, K], weight[N, K], bf16; falls back to F.linear."""
+     if (
+@@ -64,7 +69,8 @@ def linear(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
+         and weight.shape[1] % 8 == 0
+     ):
+         out = torch.empty((1, weight.shape[0]), dtype=torch.bfloat16, device=x.device)
+-        _module().linear(out, x, weight)
++        entry = _module().linear_rows1 if rows1_enabled() else _module().linear
++        entry(out, x, weight)
+         return out
+     return F.linear(x, weight)
+ 
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index 1c2ab92877..4cef17ec83 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -18,7 +18,7 @@ from .protocol import ABC_END, MUSIC_END, Sampling, SongRequest, token_prefixes
+ from .sampling import _decode_loop, synchronize
+ 
+ from .fastpath import FastSampler, fast_sampler_available
+-from .fastpath import GraphSampler, _load_topk_backend, deepselect_runnable
++from .fastpath import GraphSampler, _load_topk_backend, _load_graph_topk_backend, graph_sampler_available
+ 
+ from .protocol import ABC_END, MUSIC_END
+ 
+@@ -83,10 +83,15 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+     single-entry masks, so the whole song runs end-to-end without per-step
+     CPU sampling work.
+     """
+-    if _load_topk_backend() is None:
+-        raise _StepGraphUnavailable("DeepSelect backend missing")
+-    if not deepselect_runnable():
+-        raise _StepGraphUnavailable("DeepSelect kernel unsupported on this device")
++    try:
++        graph_backend = _load_graph_topk_backend()
++    except Exception as exc:
++        raise _StepGraphUnavailable(f"graph-safe top-k backend unavailable: {exc}")
++    if graph_backend is None:
++        raise _StepGraphUnavailable("graph-safe top-k backend missing")
++    if not graph_sampler_available():
++        raise _StepGraphUnavailable(
++            "no top-k backend satisfies the graph capture capability contract")
+ 
+     device = session.device
+     

@@ -1,0 +1,79 @@
+{
+ "schema": "rc74p2-levela-fixed-trajectory/1",
+ "model": "/data/yue2/models/YuE2-3B",
+ "prefix_len": 110,
+ "trajectory_len": 5586,
+ "steps_cap": 1200,
+ "repeats": 5,
+ "arms": {
+  "A_b3": {
+   "arm": "A_b3",
+   "repeats": 5,
+   "ms_per_token_mean": 18.83403945347527,
+   "ms_per_token_std": 0.17123261620008198,
+   "ms_per_token_each": [
+    19.176,
+    18.765,
+    18.747,
+    18.742,
+    18.741
+   ],
+   "steps_per_repeat": 1200,
+   "graph_launches_per_repeat": 1200
+  },
+  "A_b3_nosample": {
+   "arm": "A_b3_nosample",
+   "repeats": 5,
+   "ms_per_token_mean": 17.92599602350189,
+   "ms_per_token_std": 0.00264966882538941,
+   "ms_per_token_each": [
+    17.928,
+    17.928,
+    17.928,
+    17.924,
+    17.922
+   ],
+   "steps_per_repeat": 1200,
+   "graph_launches_per_repeat": 1200,
+   "note": "decode-graph only; sampler host cost = A_b3 - A_b3_nosample"
+  },
+  "A_d1_forced": {
+   "arm": "A_d1_forced",
+   "repeats": 5,
+   "ms_per_token_mean": 18.480390996943846,
+   "ms_per_token_std": 0.015915641185397976,
+   "ms_per_token_each": [
+    18.458,
+    18.466,
+    18.502,
+    18.487,
+    18.489
+   ],
+   "steps_per_repeat": 1200,
+   "graph_launches_per_repeat": 1200,
+   "fixed_workload_speedup_vs_b3": 1.0191364163555796
+  },
+  "A_d1_natural": {
+   "arm": "A_d1_natural",
+   "repeats": 5,
+   "ms_per_token_mean": 18.396983636019286,
+   "ms_per_token_std": 0.007602695897850722,
+   "ms_per_token_each": [
+    18.393,
+    18.401,
+    18.385,
+    18.408,
+    18.397
+   ],
+   "steps_per_repeat": 1200,
+   "graph_launches_per_repeat": 1200,
+   "fixed_workload_speedup_vs_b3": 1.0237569280977277
+  }
+ },
+ "identity": {
+  "trajectory_source": "/data/yue2/overnight/rc74-perf2-cause2-rc807r1/perf/smoke_b3/rep0/req2/candidate_0",
+  "abc_sha_note": "teacher-forced same tokens in all arms; same KV progression",
+  "runtime": "/data/yue2/upstream/sglang-rc7 @ e14af062f2 + PERF2-02 patch",
+  "gpu": "AMD Radeon Pro W7900D"
+ }
+}
