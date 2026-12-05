@@ -131,3 +131,103 @@ def test_rc807r_numeric_projection_and_mutations():
     bad["historical_control_expected_per"] = 0
     with pytest.raises(ValueError, match="historical"):
         v.verify_cause(bad)
+
+
+def test_rc807r_atomic_no_clobber_and_process_lease(tmp_path):
+    import concurrent.futures
+    import subprocess
+    import sys
+    import threading
+    import pytest
+    if sys.platform != "linux":
+        pytest.skip("Linux research primitive")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import rc807r_atomic_quarantine as q
+    left, right, dest = [tmp_path / x for x in ("left", "right", "dest")]
+    left.mkdir(); right.mkdir()
+    (left/"payload").write_text("left")
+    (right/"payload").write_text("right")
+    barrier = threading.Barrier(2)
+    def race(src):
+        barrier.wait(timeout=5)
+        try:
+            q.rename_noreplace(src, dest)
+            return True
+        except FileExistsError:
+            return False
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        a, b = pool.submit(race,left), pool.submit(race,right)
+        assert sorted([a.result(timeout=10), b.result(timeout=10)]) == [False, True]
+    assert (dest/"payload").read_text() in {"left","right"}
+    assert sum(p.exists() for p in (left,right)) == 1
+    # Even an empty destination directory must not be replaced.
+    empty = tmp_path/"empty"; empty.mkdir()
+    survivor = left if left.exists() else right
+    with pytest.raises(FileExistsError):
+        q.rename_noreplace(survivor, empty)
+    assert (survivor/"payload").is_file()
+    with q.slot_lease(tmp_path, "song") as lease:
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); "
+                "from rc807r_atomic_quarantine import slot_lease\n"
+                "try:\n with slot_lease(sys.argv[2], 'song'): pass\n"
+                "except BlockingIOError: sys.exit(23)\n")
+        child = subprocess.run([sys.executable,"-c",code,str(ROOT/"scripts"),str(tmp_path)], timeout=10, capture_output=True)
+        assert child.returncode == 23
+        partial = tmp_path/"song.partial"; partial.mkdir()
+        (partial/"payload").write_text("new")
+        lease.promote()
+        assert (tmp_path/"song"/"payload").read_text() == "new"
+    with pytest.raises(ValueError, match="active"):
+        lease.quarantine_existing(tmp_path/"song")
+    with q.slot_lease(tmp_path, "song") as new:
+        saved = new.quarantine_existing(tmp_path/"song")
+        assert (saved/"payload").read_text() == "new"
+
+
+def test_rc807r_trace_interval_union_and_identity(tmp_path):
+    import sys
+    import hashlib
+    import pytest
+    sys.path.insert(0, str(ROOT/"scripts"))
+    import rc74x_perf02_analyze as t
+    def dispatch(start,end,agent=1,kernel=2):
+        return {"start_timestamp":start,"end_timestamp":end,
+                "dispatch_info":{"agent_id":agent,"kernel_id":kernel}}
+    rows=[dispatch(0,20),dispatch(15,50),dispatch(70,90),dispatch(0,100,agent=9)]
+    s=t.summarize_dispatches(rows,[10,100],1,4)
+    assert s["summed_kernel_ns"] == 65
+    assert s["kernel_busy_union_ns"] == 60
+    assert s["inter_kernel_gap_union_ns"] == 20
+    assert s["edge_idle_ns"] == 10
+    assert s["device_busy_including_copies"] is None
+    with pytest.raises(ValueError, match="timestamps"):
+        t.summarize_dispatches([dispatch(30,20)],[10,100],1,4)
+    raw=tmp_path/"trace.json"; raw.write_text(json.dumps({"rocprofiler-sdk-tool":[{"buffer_records":{"kernel_dispatch":rows}}]}))
+    receipt=tmp_path/"receipt.json"; receipt.write_text(json.dumps({"arm":"B3","id":"synthetic","counts":{"abc":3,"semantic":7}}))
+    manifest={"arm":"B3","request_id":"synthetic","receipt_fields":{"arm":["arm"],"request_id":["id"],"abc_tokens":["counts","abc"],"semantic_tokens":["counts","semantic"]},"window_trace_ns":[10,100],"agent_id":1,"window_basis":"verified_gpu_trace_clock","window_provenance":"synthetic test","trace_sha256":hashlib.sha256(raw.read_bytes()).hexdigest(),"receipt_sha256":hashlib.sha256(receipt.read_bytes()).hexdigest()}
+    assert t.analyze(manifest,raw,receipt)["identity"]["steps"] == 10
+    manifest["arm"]="A0"
+    with pytest.raises(ValueError,match="arm/request"):
+        t.analyze(manifest,raw,receipt)
+
+
+def test_rc807r_song_denominators_costs_and_eos():
+    import sys
+    import pytest
+    sys.path.insert(0, str(ROOT/"scripts"))
+    import rc74x_song04_final as s
+    plan={"slots":[{"slot":"a","seed":1,"target":40,"tol":2},{"slot":"b","seed":2,"target":40,"tol":2}],
+          "targets":[{"target":40,"tol":2,"max_total_requests":1}]}
+    def attempt(i,abc=True,trim=False,cost=5):
+        return {"slot":"a","attempt":i,"seed":1+100*i,"status":"complete","duration_seconds":40,
+                "abc_eos":abc,"semantic_eos":True,"truncated":trim,
+                "server_inference_seconds":cost,"client_e2e_seconds":None}
+    x=s.analyze(plan,[attempt(0,abc=False),attempt(1)])["targets"][0]
+    assert x["registered_slots"] == 2 and x["missing_slots"] == 1
+    assert x["first_attempt_hits"] == 0 and x["any_attempt_hits"] == 1
+    assert x["any_attempt_hit_rate"] == .5 and x["budget_exceeded"]
+    assert x["cost"]["server_inference_seconds"]["complete_sum"] is None
+    assert x["cost"]["server_inference_seconds"]["partial_sum"] == 10
+    assert s.analyze(plan,[attempt(0,trim=True)])["targets"][0]["any_attempt_hits"] == 0
+    with pytest.raises(ValueError,match="duplicate attempt"):
+        s.analyze(plan,[attempt(0),attempt(0)])
