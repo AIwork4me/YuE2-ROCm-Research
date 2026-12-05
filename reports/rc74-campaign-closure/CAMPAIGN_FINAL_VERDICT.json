@@ -1,70 +1,222 @@
 {
   "schema": "campaign-final-verdict/1",
   "campaign": "rc74-perf2-cause2-rc807r1",
-  "sessions": ["prior-session 2026-12-05T00:30-02:30Z (full environment)", "continuation 2026-12-05T13:12Z-15:00Z (post /data loss, torch-only + CPU)"],
+  "sessions": [
+    "prior-session 2026-12-05T00:30-02:30Z (full environment)",
+    "continuation 2026-12-05T13:12Z-15:00Z (post /data loss, torch-only + CPU)"
+  ],
   "environment_incident": "ENV-DATA-LOSS-20261205 (reports/rc807-r1/ENV_DATA_LOSS_INCIDENT.md)",
-
   "engineering": {
-    "GRAPH_SAFE_TOPK_PHYSICAL_ADMISSION": {"verdict": "PASS", "evidence": "reports/rc74p2/GRAPH_SAFE_TOPK_PHYSICAL_ADMISSION.json (torch 2.12.0+rocm7.14.1, prior session) + GRAPH_SAFE_TOPK_READMISSION_20261205.json (torch 2.10.0+rocm7.2.4, this session, independent)", "scope": "real shape [1,184832] k_cap=100, full sampler chain capture/replay + 12 controls", "limitation": "component-level; multinomial NaN device-assert observed-not-run"},
-    "SAMPLER_BACKEND_DECOUPLING": {"verdict": "IMPLEMENTED_PRIOR_SESSION", "evidence": "patches/rc74p2-0001 fastpath.py: TorchTopKBackend capability contract, _load_graph_topk_backend fail-closed, graph_sampler_available capability-driven gate", "scope": "eligibility by capability not backend name; amdgpu requires explicit trust guard", "limitation": "code-review only this session (runtime lost); no negative-shape/arch tests re-run"},
-    "FUSED_DECODE_GRAPH": {"verdict": "QUALIFIED_PRIOR_SESSION", "evidence": "MATCHED_AB_SCOREBOARD.json step-graph arms (D1/B4); D2_FUSED_GEMV_QUALIFICATION.json; RNG re-seed in patch", "scope": "single-request step graph with preallocated buffers, dual EOS 22/22", "limitation": "first-request RNG divergence visible in receipts (see GRAPH_RNG_CORRECTNESS); multi-request contamination soak NOT_RUN; cancellation/long-context recapture NOT_RUN this campaign"},
-    "GRAPH_RNG_CORRECTNESS": {"verdict": "PARTIAL", "evidence": "replay RNG advance PASS (both admission runs); same-seed repeat byte-identity within arms (ab_b4_r1, ab_b3_r1); FIRST: ab_d2_r1 rep1 vs rep2 divergence for step-graph (9e03bf vs 8aa626)", "scope": "receipt-level", "limitation": "first-request vs reuse identity unclosed; request-roster JSON lost"},
-    "GRAPH_DYNAMIC_STATE": {"verdict": "PARTIAL", "evidence": "mask in-place mutation flows through capture (admission); dynamic-k rank mask PASS", "limitation": "graph recapture on long-context growth not soaked"},
-    "GRAPH_CANCELLATION_RECOVERY": {"verdict": "NOT_RUN", "evidence": "no surviving receipt"},
-    "GEMV_REAL_SHAPE_QUALIFICATION": {"verdict": "PASS", "evidence": "GEMV_REAL_SHAPE_REPLAY.json (prior, real weights) + GEMV_ROWS1_STANDALONE_REVERIFICATION.json (this session, synthetic weights at real shapes, rows4==rows1 bit-identical, 0.31-0.38 ULP vs fp32)", "limitation": "standalone re-verification used synthetic weights (real weights lost); bandwidth logical not hardware-counter"},
-    "GEMV_OPTIMIZATION": {"verdict": "PASS", "evidence": "rows=1: aggregate 1.279x standalone vs 1.277x historical receipt; natural-song contribution 1.183x with bit-identical audio", "scope": "DRAM-cold L2-flushed bench at 10 real shapes"},
-    "KERNEL_FUSION": {"verdict": "PASS", "evidence": "fused qkv/gate-up through same GEMV: D2 max_abs_err=0.0 400 steps; d2p audio identical 4/4; natural contribution 1.036x; standalone fused-shape timing qualified", "limitation": "RMSNorm/RoPE fusions not attempted (bounded scope per mission PERF2-05 guidance)"},
-    "MATCHED_REPLAY_SPEEDUP": {"verdict": "MET", "evidence": "Level A: D2 1.287x, B4 1.233x (400-step); Level A2 D1 1.019x (GPU-fed, disclosed); gate >=1.10x met on fixed-workload harnesses"},
-    "NATURAL_SONG_E2E_SPEEDUP": {"verdict": "MET", "evidence": "vs true B3: per-token 1.277x, aggregate RTF 0.8254->0.6676 (19.1%); vs matched B3': 1.080x per-token, 7.7% RTF", "scope": "4 prompts EN/ZH short/long x2 repeats, dual EOS 22/22, ODE32", "limitation": "receipts from prior session (sealed surviving copy); raw per-request dirs lost; wall-clock per-request deltas inflated by shorter B4 trajectories (disclosed in MATCHED_AB_ANALYSIS.md)"}
+    "GRAPH_SAFE_TOPK_PHYSICAL_ADMISSION": {
+      "verdict": "PASS",
+      "evidence": "reports/rc74p2/GRAPH_SAFE_TOPK_PHYSICAL_ADMISSION.json (torch 2.12.0+rocm7.14.1, prior session) + GRAPH_SAFE_TOPK_READMISSION_20261205.json (torch 2.10.0+rocm7.2.4, this session, independent)",
+      "scope": "real shape [1,184832] k_cap=100, full sampler chain capture/replay + 12 controls",
+      "limitation": "component-level; multinomial NaN device-assert observed-not-run"
+    },
+    "SAMPLER_BACKEND_DECOUPLING": {
+      "verdict": "IMPLEMENTED_PRIOR_SESSION",
+      "evidence": "patches/rc74p2-0001 fastpath.py: TorchTopKBackend capability contract, _load_graph_topk_backend fail-closed, graph_sampler_available capability-driven gate",
+      "scope": "eligibility by capability not backend name; amdgpu requires explicit trust guard",
+      "limitation": "code-review only this session (runtime lost); no negative-shape/arch tests re-run"
+    },
+    "FUSED_DECODE_GRAPH": {
+      "verdict": "QUALIFIED_PRIOR_SESSION",
+      "evidence": "MATCHED_AB_SCOREBOARD.json step-graph arms (D1/B4); D2_FUSED_GEMV_QUALIFICATION.json; RNG re-seed in patch",
+      "scope": "single-request step graph with preallocated buffers, dual EOS 22/22",
+      "limitation": "first-request RNG divergence visible in receipts (see GRAPH_RNG_CORRECTNESS); multi-request contamination soak NOT_RUN; cancellation/long-context recapture NOT_RUN this campaign"
+    },
+    "GRAPH_RNG_CORRECTNESS": {
+      "verdict": "PARTIAL",
+      "evidence": "replay RNG advance PASS (both admission runs); same-seed repeat byte-identity within arms (ab_b4_r1, ab_b3_r1); FIRST: ab_d2_r1 rep1 vs rep2 divergence for step-graph (9e03bf vs 8aa626)",
+      "scope": "receipt-level",
+      "limitation": "first-request vs reuse identity unclosed; request-roster JSON lost"
+    },
+    "GRAPH_DYNAMIC_STATE": {
+      "verdict": "PARTIAL",
+      "evidence": "mask in-place mutation flows through capture (admission); dynamic-k rank mask PASS",
+      "limitation": "graph recapture on long-context growth not soaked"
+    },
+    "GRAPH_CANCELLATION_RECOVERY": {
+      "verdict": "NOT_RUN",
+      "evidence": "no surviving receipt"
+    },
+    "GEMV_REAL_SHAPE_QUALIFICATION": {
+      "verdict": "PASS",
+      "evidence": "GEMV_REAL_SHAPE_REPLAY.json (prior, real weights) + GEMV_ROWS1_STANDALONE_REVERIFICATION.json (this session, synthetic weights at real shapes, rows4==rows1 bit-identical, 0.31-0.38 ULP vs fp32)",
+      "limitation": "standalone re-verification used synthetic weights (real weights lost); bandwidth logical not hardware-counter"
+    },
+    "GEMV_OPTIMIZATION": {
+      "verdict": "PASS",
+      "evidence": "rows=1: aggregate 1.279x standalone vs 1.277x historical receipt; natural-song contribution 1.183x with bit-identical audio",
+      "scope": "DRAM-cold L2-flushed bench at 10 real shapes"
+    },
+    "KERNEL_FUSION": {
+      "verdict": "PASS",
+      "evidence": "fused qkv/gate-up through same GEMV: D2 max_abs_err=0.0 400 steps; d2p audio identical 4/4; natural contribution 1.036x; standalone fused-shape timing qualified",
+      "limitation": "RMSNorm/RoPE fusions not attempted (bounded scope per mission PERF2-05 guidance)"
+    },
+    "MATCHED_REPLAY_SPEEDUP": {
+      "verdict": "MET",
+      "evidence": "Level A: D2 1.287x, B4 1.233x (400-step); Level A2 D1 1.019x (GPU-fed, disclosed); gate >=1.10x met on fixed-workload harnesses"
+    },
+    "NATURAL_SONG_E2E_SPEEDUP": {
+      "verdict": "MET",
+      "evidence": "vs true B3: per-token 1.277x, aggregate RTF 0.8254->0.6676 (19.1%); vs matched B3': 1.080x per-token, 7.7% RTF",
+      "scope": "4 prompts EN/ZH short/long x2 repeats, dual EOS 22/22, ODE32",
+      "limitation": "receipts from prior session (sealed surviving copy); raw per-request dirs lost; wall-clock per-request deltas inflated by shorter B4 trajectories (disclosed in MATCHED_AB_ANALYSIS.md)"
+    }
   },
-
   "science": {
-    "NUMERICAL_TOOLKIT": {"verdict": "ESTABLISHED_AND_DEMONSTRATED", "evidence": "reports/rc74-cause2/NUMERICAL_QUALIFICATION_TOOLKIT.md + CANDIDATE_NUMERICAL_GATE_LEDGER.json + RCA-HIP-SHFL: the ULP gate refused a silent corruption (4-arg __shfl_xor misbinding) and drove minimal-reproducer isolation; regression fixture tests/test_rc74p2_hip_shfl_overload.py"},
-    "FIRST_SAMPLING_DIVERGENCE": {"verdict": "NOT_RUN", "evidence": "F02 receipts lost with /data; scripts committed (rc74_cause2_counterfactual.py)", "limitation": "prior session's claimed counterfactual run has no surviving output — treated as UNVERIFIED"},
-    "SAME_PREFIX_COUNTERFACTUAL": {"verdict": "NOT_RUN", "evidence": "same blockers"},
-    "RNG_IDENTITY": {"verdict": "PARTIAL", "evidence": "see GRAPH_RNG_CORRECTNESS"},
-    "FORWARD_INTERVENTION": {"verdict": "NOT_RUN", "evidence": "blocked (model/receipts lost); kernel-intervention arm matrix (B3f/D1/D2/B4) was qualified at Level A (prior session)"},
-    "REVERSE_INTERVENTION": {"verdict": "NOT_RUN"},
-    "MULTI_REQUEST_CAUSAL_REPLICATION": {"verdict": "NOT_RUN"},
-    "G30_CLOSURE": {"verdict": "UNCHANGED_PARTIAL", "evidence": "5/6 edges CONFIRMED, logits->sampling PARTIAL (RC7.4-X c10d052 honest state preserved); no new verifiable evidence; not closed, not weakened"}
+    "NUMERICAL_TOOLKIT": {
+      "verdict": "ESTABLISHED_AND_DEMONSTRATED",
+      "evidence": "reports/rc74-cause2/NUMERICAL_QUALIFICATION_TOOLKIT.md + CANDIDATE_NUMERICAL_GATE_LEDGER.json + RCA-HIP-SHFL: the ULP gate refused a silent corruption (4-arg __shfl_xor misbinding) and drove minimal-reproducer isolation; regression fixture tests/test_rc74p2_hip_shfl_overload.py"
+    },
+    "FIRST_SAMPLING_DIVERGENCE": {
+      "verdict": "NOT_RUN",
+      "evidence": "F02 receipts lost with /data; scripts committed (rc74_cause2_counterfactual.py)",
+      "limitation": "prior session's claimed counterfactual run has no surviving output \u2014 treated as UNVERIFIED"
+    },
+    "SAME_PREFIX_COUNTERFACTUAL": {
+      "verdict": "NOT_RUN",
+      "evidence": "same blockers"
+    },
+    "RNG_IDENTITY": {
+      "verdict": "PARTIAL",
+      "evidence": "see GRAPH_RNG_CORRECTNESS"
+    },
+    "FORWARD_INTERVENTION": {
+      "verdict": "NOT_RUN",
+      "evidence": "blocked (model/receipts lost); kernel-intervention arm matrix (B3f/D1/D2/B4) was qualified at Level A (prior session)"
+    },
+    "REVERSE_INTERVENTION": {
+      "verdict": "NOT_RUN"
+    },
+    "MULTI_REQUEST_CAUSAL_REPLICATION": {
+      "verdict": "NOT_RUN"
+    },
+    "G30_CLOSURE": {
+      "verdict": "UNCHANGED_PARTIAL",
+      "evidence": "5/6 edges CONFIRMED, logits->sampling PARTIAL (RC7.4-X c10d052 honest state preserved); no new verifiable evidence; not closed, not weakened"
+    }
   },
-
   "cpu_only": {
-    "RAW_TRACE_IDENTITY": {"verdict": "PRIOR_SESSION_PASS__RAW_LOST", "evidence": "committed summaries; manifest files lost"},
-    "RAW_TRACE_CLOCK_ALIGNMENT": {"verdict": "PRIOR_SESSION_PASS_WITH_LIMITATIONS__SUMMARY_ONLY", "evidence": "committed INTEGRATED_CPU_REGRESSION_REPORT.md row; detail lost"},
-    "RAW_TRACE_INTERVAL_UNION": {"verdict": "PRIOR_SESSION_ESTABLISHED__SUMMARY_ONLY", "evidence": "same"},
-    "STAGE_ATTRIBUTION": {"verdict": "PRIOR_SESSION_PASS_WITH_LIMITATIONS__SUMMARY_ONLY", "evidence": "VAE window unattributed; single request per arm"},
-    "SONG_ALL_22_ATTEMPT_IDENTITY": {"verdict": "PASS__SUMMARY_ONLY", "evidence": "SONG_PROTOCOL_DEVIATION_REPORT.md inline numbers (committed 4c410ad)"},
-    "SONG_ALL_22_DUAL_EOS": {"verdict": "PASS__SUMMARY_ONLY", "evidence": "22/22 dual EOS verified from raw receipts at prior session; raw receipts since lost"},
-    "SONG_FULL_COST_ACCOUNTING": {"verdict": "PASS__SUMMARY_ONLY", "evidence": "AR 1909.457s + NAR 387.054s recovered (14 receipts); client monotonic 957.734s (8)"},
-    "SONG_PROTOCOL_DEVIATION": {"verdict": "PRESERVED", "evidence": "40s band 10/10 registered; 180s band 12 attempts vs 10 budget preserved with no trimming"},
-    "RC806_WORKER_ATOMIC_INTEGRATION": {"verdict": "PASS", "evidence": "WORKER_CONCURRENCY_RESULTS.json (committed) + re-executed this session 12/12 ALL_PASS"},
-    "RC73C1_TOOLCHAIN_INTEGRATION": {"verdict": "PASS_WITH_LIMITATIONS", "evidence": "statistics module committed; Q3O frozen-aggregate replay PASS (C11 receipt); PER replay BLOCKED_MISSING_SOURCE (pre-existing, disclosed)"},
-    "RC73C1_STATISTICAL_REPLAY": {"verdict": "PASS__Q3O_ONLY", "evidence": "C11_Q3O_REPLAY_R807R1.json; inputs since lost, not re-runnable"},
-    "Q3O_MULTI_AUDIO_PROCESSOR_CLOSURE": {"verdict": "PASS__COMMITTED_RECEIPT", "evidence": "Q3O_MULTI_AUDIO_CLOSURE.json + erratum closure MD (transformers 5.24.0); re-run blocked (model weights lost)"},
-    "PUBLIC_EVIDENCE_HYGIENE": {"verdict": "PASS", "evidence": "guard re-executed this session on the full tree incl. newly sealed receipts"},
-    "CLEAN_INTEGRATION": {"verdict": "PASS_WITH_LIMITATIONS", "evidence": "single clean branch from main 97f8bbe; no contaminated ancestry merged; restricted assets never published", "limitation": "Windows physical NOT_RUN; experiment-tree vs public-tree equivalence is receipt-bound, not physically re-validated"},
-    "INTEGRATED_CPU_CI": {"verdict": "PENDING_PUSH", "evidence": "local suites green (worker, guard, shfl fixture, syntax); exact-head GitHub CI blocked by missing push credentials"},
-    "HISTORICAL_PR_SUPERSESSION": {"verdict": "3_READY_5_PARTIAL", "evidence": "HISTORICAL_PR_SUPERSESSION_MATRIX.csv (committed); nothing closed autonomously"}
+    "RAW_TRACE_IDENTITY": {
+      "verdict": "PRIOR_SESSION_PASS__RAW_LOST",
+      "evidence": "committed summaries; manifest files lost"
+    },
+    "RAW_TRACE_CLOCK_ALIGNMENT": {
+      "verdict": "PRIOR_SESSION_PASS_WITH_LIMITATIONS__SUMMARY_ONLY",
+      "evidence": "committed INTEGRATED_CPU_REGRESSION_REPORT.md row; detail lost"
+    },
+    "RAW_TRACE_INTERVAL_UNION": {
+      "verdict": "PRIOR_SESSION_ESTABLISHED__SUMMARY_ONLY",
+      "evidence": "same"
+    },
+    "STAGE_ATTRIBUTION": {
+      "verdict": "PRIOR_SESSION_PASS_WITH_LIMITATIONS__SUMMARY_ONLY",
+      "evidence": "VAE window unattributed; single request per arm"
+    },
+    "SONG_ALL_22_ATTEMPT_IDENTITY": {
+      "verdict": "PASS__SUMMARY_ONLY",
+      "evidence": "SONG_PROTOCOL_DEVIATION_REPORT.md inline numbers (committed 4c410ad)"
+    },
+    "SONG_ALL_22_DUAL_EOS": {
+      "verdict": "PASS__SUMMARY_ONLY",
+      "evidence": "22/22 dual EOS verified from raw receipts at prior session; raw receipts since lost"
+    },
+    "SONG_FULL_COST_ACCOUNTING": {
+      "verdict": "PASS__SUMMARY_ONLY",
+      "evidence": "AR 1909.457s + NAR 387.054s recovered (14 receipts); client monotonic 957.734s (8)"
+    },
+    "SONG_PROTOCOL_DEVIATION": {
+      "verdict": "PRESERVED",
+      "evidence": "40s band 10/10 registered; 180s band 12 attempts vs 10 budget preserved with no trimming"
+    },
+    "RC806_WORKER_ATOMIC_INTEGRATION": {
+      "verdict": "PASS",
+      "evidence": "WORKER_CONCURRENCY_RESULTS.json (committed) + re-executed this session 12/12 ALL_PASS"
+    },
+    "RC73C1_TOOLCHAIN_INTEGRATION": {
+      "verdict": "PASS_WITH_LIMITATIONS",
+      "evidence": "statistics module committed; Q3O frozen-aggregate replay PASS (C11 receipt); PER replay BLOCKED_MISSING_SOURCE (pre-existing, disclosed)"
+    },
+    "RC73C1_STATISTICAL_REPLAY": {
+      "verdict": "PASS__Q3O_ONLY",
+      "evidence": "C11_Q3O_REPLAY_R807R1.json; inputs since lost, not re-runnable"
+    },
+    "Q3O_MULTI_AUDIO_PROCESSOR_CLOSURE": {
+      "verdict": "PASS__COMMITTED_RECEIPT",
+      "evidence": "Q3O_MULTI_AUDIO_CLOSURE.json + erratum closure MD (transformers 5.24.0); re-run blocked (model weights lost)"
+    },
+    "PUBLIC_EVIDENCE_HYGIENE": {
+      "verdict": "PASS",
+      "evidence": "guard re-executed this session on the full tree incl. newly sealed receipts"
+    },
+    "CLEAN_INTEGRATION": {
+      "verdict": "PASS_WITH_LIMITATIONS",
+      "evidence": "single clean branch from main 97f8bbe; no contaminated ancestry merged; restricted assets never published",
+      "limitation": "Windows physical NOT_RUN; experiment-tree vs public-tree equivalence is receipt-bound, not physically re-validated"
+    },
+    "INTEGRATED_CPU_CI": {
+      "verdict": "PENDING_PUSH",
+      "evidence": "local suites green (worker, guard, shfl fixture, syntax); exact-head GitHub CI blocked by missing push credentials"
+    },
+    "HISTORICAL_PR_SUPERSESSION": {
+      "verdict": "3_READY_5_PARTIAL",
+      "evidence": "HISTORICAL_PR_SUPERSESSION_MATRIX.csv (committed); nothing closed autonomously"
+    }
   },
-
   "final_candidate": {
-    "B4_RUNTIME_IDENTITY": {"verdict": "FROZEN", "evidence": "reports/rc74p2/B4_RUNTIME_IDENTITY_MANIFEST.json"},
-    "B4_PHYSICAL_ADMISSION": {"verdict": "PRIOR_SESSION_PASS__NOT_RE-RUNNABLE", "evidence": "cold/warm/EN/ZH/dual-EOS/ODE32 receipts in Level B scoreboard; environment lost"},
-    "B4_NUMERICAL_QUALIFICATION": {"verdict": "PASS_FOR_ROWS1_FUSION__PARTIAL_FOR_STEP_GRAPH", "evidence": "bit-identity chain + sub-ULP/RNG caveats (CANDIDATE_NUMERICAL_GATE_LEDGER.json)"},
-    "B4_PERFORMANCE_QUALIFICATION": {"verdict": "PASS", "evidence": "fixed-workload 1.233-1.287x; natural-song 1.277x per-token, 19.1% aggregate RTF vs true B3; repeat stability 0.2%"},
-    "B4_FIVE_METRIC_PILOT": {"verdict": "NOT_RUN", "evidence": "evaluator bundle lost before execution; zero quality data claimed"},
-    "B4_QUALITY_ACCEPTANCE": {"verdict": "NOT_ESTABLISHED"},
+    "B4_RUNTIME_IDENTITY": {
+      "verdict": "FROZEN",
+      "evidence": "reports/rc74p2/B4_RUNTIME_IDENTITY_MANIFEST.json"
+    },
+    "B4_PHYSICAL_ADMISSION": {
+      "verdict": "PRIOR_SESSION_PASS__NOT_RE-RUNNABLE",
+      "evidence": "cold/warm/EN/ZH/dual-EOS/ODE32 receipts in Level B scoreboard; environment lost"
+    },
+    "B4_NUMERICAL_QUALIFICATION": {
+      "verdict": "PASS_FOR_ROWS1_FUSION__PARTIAL_FOR_STEP_GRAPH",
+      "evidence": "bit-identity chain + sub-ULP/RNG caveats (CANDIDATE_NUMERICAL_GATE_LEDGER.json)"
+    },
+    "B4_PERFORMANCE_QUALIFICATION": {
+      "verdict": "PASS",
+      "evidence": "fixed-workload 1.233-1.287x; natural-song 1.277x per-token, 19.1% aggregate RTF vs true B3; repeat stability 0.2%"
+    },
+    "B4_FIVE_METRIC_PILOT": {
+      "verdict": "NOT_RUN",
+      "evidence": "evaluator bundle lost before execution; zero quality data claimed"
+    },
+    "B4_QUALITY_ACCEPTANCE": {
+      "verdict": "NOT_ESTABLISHED"
+    },
     "B4_CANDIDATE_STATUS": "B4_PERFORMANCE_PASS_QUALITY_PENDING",
-    "RC75_ADMISSION": {"verdict": "NOT_GRANTED", "required": ["five-metric pilot on freshly generated B4 vs matched B3 (restored evaluator)", "exploratory quality screen acceptance", "first-request RNG divergence closure + first-divergence tracer", "multi-request/cancellation/long-context graph soak"]},
-    "GITHUB_DELIVERY": {"verdict": "BLOCKED_NO_CREDENTIALS", "evidence": "push auth absent on this host (push dry-run fails: could not read Username); branch prepared, exact commands in overnight/.../DELIVERY_INSTRUCTIONS.md; fetch verified remote main at 97f8bbe", "limitation": "no PR created; no CI run; nothing claimed merged"},
-    "RIGHTS_CLEARANCE": {"verdict": "MAINTAINED", "evidence": "public_evidence_guard PASS; no lyrics/ASR/phoneme/audio/weights published; restricted evidence disposition remains owner-governed"},
-    "INDEPENDENT_REVIEW": {"verdict": "SAME_AGENT_SELF_CHECK", "evidence": "isolated-context re-verification of all re-runnable claims on a fresh environment (different torch/ROCm build); no independent human review, no second-host reproduction claimed"}
+    "RC75_ADMISSION": {
+      "verdict": "NOT_GRANTED",
+      "required": [
+        "five-metric pilot on freshly generated B4 vs matched B3 (restored evaluator)",
+        "exploratory quality screen acceptance",
+        "first-request RNG divergence closure + first-divergence tracer",
+        "multi-request/cancellation/long-context graph soak"
+      ]
+    },
+    "GITHUB_DELIVERY": {
+      "verdict": "DELIVERED_DRAFT",
+      "evidence": "PR #42 https://github.com/AIwork4me/YuE2-ROCm-Research/pull/42 (draft, open); head cb69be901e15e8567321d6f83a430ed5dd50e1be pushed via gh-proxy; exact-head CI 'cpu' completed:success (verified 2026-12-05T15:35Z); mergeability pending GitHub computation at review time",
+      "limitation": "CPU CI only; GPU scripts are physical-host tools; nothing merged/closed autonomously"
+    },
+    "RIGHTS_CLEARANCE": {
+      "verdict": "MAINTAINED",
+      "evidence": "public_evidence_guard PASS; no lyrics/ASR/phoneme/audio/weights published; restricted evidence disposition remains owner-governed"
+    },
+    "INDEPENDENT_REVIEW": {
+      "verdict": "SAME_AGENT_SELF_CHECK",
+      "evidence": "isolated-context re-verification of all re-runnable claims on a fresh environment (different torch/ROCm build); no independent human review, no second-host reproduction claimed"
+    }
   },
-
   "headline": {
     "faster_than_b3": "YES by sealed receipts: 1.277x per-token / 19.1% aggregate RTF vs true frozen B3, dual-EOS/ODE32 contract intact; components independently re-verified this session",
-    "quality": "UNKNOWN — five-metric pilot NOT_RUN (evaluator lost); B4 must not be promoted without it",
+    "quality": "UNKNOWN \u2014 five-metric pilot NOT_RUN (evaluator lost); B4 must not be promoted without it",
     "biggest_blocker": "/data volume loss (models, runtime, evaluator, traces, song04_ab, F02 receipts) + absent GitHub push credentials",
     "best_runtime_remains": "B3 remains the best FULLY-QUALIFIED runtime; B4 is a performance-qualified research candidate only"
   }
