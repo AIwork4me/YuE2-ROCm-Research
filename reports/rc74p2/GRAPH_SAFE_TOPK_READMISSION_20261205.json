@@ -1,0 +1,93 @@
+{
+ "schema": "rc74p2-perf201-topk-admission/1",
+ "gpu": {
+  "name": "AMD Radeon Graphics",
+  "arch": "gfx1100",
+  "total_mem_gb": 48.0
+ },
+ "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+ "hip": "7.2.53211",
+ "shape": [
+  1,
+  184832
+ ],
+ "k_cap": 100,
+ "results": {
+  "G0": {
+   "token": 177531,
+   "top1_value": 4.385104179382324,
+   "masked_selected": 0,
+   "ok": true
+  },
+  "tie": {
+   "values_equal": true,
+   "index_set_equal": true,
+   "note": "torch.topk tie order is implementation-defined; selection contract is set-equality + sorted values"
+  },
+  "span_gt_255": {
+   "values_equal": true,
+   "indices_equal": true
+  },
+  "nan_behavior": {
+   "nan_in_topk": true,
+   "note": "NaN reaches topk visibly; runtime EOS mask uses -inf only; multinomial(NaN) device-asserts (observed, not run here)"
+  },
+  "boundary_k1": {
+   "ok": true
+  },
+  "boundary_k100": {
+   "ok": true
+  },
+  "boundary_k_full": {
+   "ok": false
+  },
+  "wrong_shape_refused": true,
+  "device_mismatch_refused": true,
+  "G1": {
+   "matches_G0_same_seed": true,
+   "output_storage_new_each_call": true,
+   "note": "eager topk allocates outputs; G2 relies on graph private pool"
+  },
+  "G2_capture": {
+   "success": true,
+   "error": null
+  },
+  "G2_replay": {
+   "replay1_token": 167708,
+   "replay_values_match_reference": true,
+   "replay_indices_match_reference": true,
+   "rng_advances_on_replay": true,
+   "values_track_new_input": true,
+   "values_match_new_reference": true,
+   "dynamic_k_rank_mask": true,
+   "output_storage_stable": true,
+   "token_in_topk_support": true,
+   "graph_executed": true
+  },
+  "G2_mask_mutation": {
+   "indices_match_abc_reference": true,
+   "note": "in-place mask mutation flows through capture \u2014 configure_phase mutates the same storage"
+  },
+  "G2_perf_us_per_call": {
+   "eager_chain": 284.6,
+   "graph_replay": 265.6,
+   "eager_chain_plus_item_sync": 331.0,
+   "graph_replay_plus_item_sync": 298.6
+  }
+ },
+ "checks": {
+  "G0_masked_never_selected": true,
+  "G1_seed_equivalence": true,
+  "G2_capture_success": true,
+  "G2_rng_advances": true,
+  "G2_input_sensitivity": true,
+  "G2_new_reference_match": true,
+  "G2_storage_stable": true,
+  "G2_token_in_support": true,
+  "G2_mask_mutation_flows": true,
+  "tie_values_equal": true,
+  "span_gt_255_exact": true,
+  "wrong_shape_refused": true
+ },
+ "verdict": "PASS"
+}

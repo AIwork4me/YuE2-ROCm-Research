@@ -1,0 +1,49 @@
+{
+ "schema": "rc74p2-d2-qualification/1",
+ "steps": 400,
+ "timing": {
+  "b3f_ms_per_token": 17.376215735566802,
+  "d1_ms_per_token": 17.95396426896332,
+  "d2_ms_per_token": 13.50465235329466,
+  "b4_ms_per_token": 14.091280415887013,
+  "d1_speedup_vs_b3f": 0.9678205590285562,
+  "d2_speedup_vs_b3f": 1.2866836761871636,
+  "b4_speedup_vs_b3f": 1.2331182988861846,
+  "b3f_curve": [
+   17.157,
+   17.303,
+   17.448,
+   17.597
+  ],
+  "d2_curve": [
+   13.302,
+   13.434,
+   13.567,
+   13.715
+  ],
+  "b4_curve": [
+   13.898,
+   14.024,
+   14.148,
+   14.295
+  ]
+ },
+ "numerics": {
+  "D1_vs_B3f": {
+   "max_abs_err": 55.375,
+   "bf16_ulp": 164.8372039794922,
+   "top100_overlap_min": 0
+  },
+  "D2_vs_B3f": {
+   "max_abs_err": 0.0,
+   "bf16_ulp": 0.0,
+   "top100_overlap_min": 100
+  }
+ },
+ "identity": {
+  "trajectory": "/data/yue2/overnight/rc74-perf2-cause2-rc807r1/perf/smoke_b3/rep0/req2/candidate_0",
+  "steps": 400,
+  "modes": "B3f=rows4 kernel no fusion; D1=step graph rows4; D2=rows1+fused projections looped; B4=step graph + rows1 + fusion",
+  "runtime": "/data/yue2/upstream/sglang-rc7 @ e14af062f2 + PERF2 patches"
+ }
+}

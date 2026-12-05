@@ -1,0 +1,74 @@
+{
+ "schema": "rc74p2-levela2-fixed-trajectory-semantic-start/1",
+ "model": "/data/yue2/models/YuE2-3B",
+ "prefix_len": 110,
+ "abc_len": 1307,
+ "semantic_len": 4277,
+ "starting_context": 1419,
+ "steps_cap": 2000,
+ "repeats": 3,
+ "arms": {
+  "B3": {
+   "repeats": 3,
+   "ms_per_token_mean": 21.30495320726186,
+   "ms_per_token_std": 0.13286737416996833,
+   "ms_per_token_each": [
+    21.493,
+    21.208,
+    21.215
+   ],
+   "curve_400step_ms": [
+    21.488,
+    20.693,
+    21.223,
+    21.762,
+    22.297
+   ],
+   "steps": 2000
+  },
+  "B3ns": {
+   "repeats": 3,
+   "ms_per_token_mean": 20.313206495173898,
+   "ms_per_token_std": 0.008074671634016676,
+   "ms_per_token_each": [
+    20.322,
+    20.303,
+    20.315
+   ],
+   "curve_400step_ms": [
+    19.252,
+    19.787,
+    20.32,
+    20.857,
+    21.395
+   ],
+   "steps": 2000
+  },
+  "D1": {
+   "repeats": 3,
+   "ms_per_token_mean": 20.900327908263233,
+   "ms_per_token_std": 0.001438982782015477,
+   "ms_per_token_each": [
+    20.901,
+    20.902,
+    20.898
+   ],
+   "curve_400step_ms": [
+    19.867,
+    20.352,
+    20.884,
+    21.432,
+    21.97
+   ],
+   "steps": 2000,
+   "fixed_workload_speedup_vs_b3": 1.019359758410233,
+   "fixed_workload_speedup_last1000_vs_b3": 1.015128077634872
+  }
+ },
+ "identity": {
+  "trajectory_source": "/data/yue2/overnight/rc74-perf2-cause2-rc807r1/perf/smoke_b3/rep0/req2/candidate_0",
+  "note": "same teacher-forced token trajectory; ABC pre-fed untimed; GPU-tensor token feed; .item() sync exactly as the server loop",
+  "runtime": "/data/yue2/upstream/sglang-rc7 @ e14af062f2 + PERF2-02 patch",
+  "gpu": "AMD Radeon Pro W7900D"
+ }
+}
