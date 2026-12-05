@@ -97,3 +97,37 @@ def test_symlink_receipt_refused(tmp_path):
         pytest.skip("symlink unavailable")
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
     assert "link.json" in dict(guard.scan(tmp_path))
+
+
+def test_rc807r_numeric_projection_and_mutations():
+    import copy
+    import pytest
+    path = ROOT / "scripts" / "rc807r_evidence_verify.py"
+    module_spec = importlib.util.spec_from_file_location("rc807r_evidence_verify", path)
+    v = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(v)
+    assert v.verify()["verdict"] == "PASS_NUMERIC_PROJECTION"
+    p = json.loads((v.DIRECTORY / "G03_PER_NUMERIC.json").read_text())
+    bad = copy.deepcopy(p)
+    bad["rows"][0]["reference_lyrics"] = "synthetic must not be published"
+    with pytest.raises(ValueError, match="allowlist"):
+        v.verify_pilot(bad)
+    bad = copy.deepcopy(p)
+    bad["selected_ids"][0] = p["rows"][1]["id"]
+    with pytest.raises(ValueError, match="selection"):
+        v.verify_pilot(bad)
+    t = json.loads((v.DIRECTORY / "TRACE_AGGREGATE_CORRECTION.json").read_text())
+    bad = copy.deepcopy(t)
+    bad["arms"][0]["steps"] = 6360
+    with pytest.raises(ValueError, match="token"):
+        v.verify_trace(bad)
+    s = json.loads((v.DIRECTORY / "SONG_ATTEMPT_RECONCILIATION.json").read_text())
+    bad = copy.deepcopy(s)
+    bad["attempts"].pop()
+    with pytest.raises(ValueError, match="attempt"):
+        v.verify_song(bad)
+    c = json.loads((v.DIRECTORY / "CAUSE_PER_NUMERIC.json").read_text())
+    bad = copy.deepcopy(c)
+    bad["historical_control_expected_per"] = 0
+    with pytest.raises(ValueError, match="historical"):
+        v.verify_cause(bad)

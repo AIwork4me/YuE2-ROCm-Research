@@ -1,0 +1,608 @@
+{
+  "schema": "rc807r-trace-summary-arithmetic/1",
+  "scope": "published aggregate re-normalization only; no raw-trace validation",
+  "arms": [
+    {
+      "arm": "B3",
+      "source": {
+        "commit": "648bb8fa1a5f6223e4858dd20cddd9b4fbe1df46",
+        "source_path": "overnight/rc74-x/perf/KERNEL_RANKING_B3_jit_gemv.json",
+        "git_blob_sha": "50c4fd56b958d4084ca3299d25e1bb9a21292f40"
+      },
+      "token_count_basis": "published GPU_KERNEL_TRACE_REPORT.md trajectory counts, not raw plan receipt",
+      "abc_tokens": 1471,
+      "semantic_tokens": 3843,
+      "steps": 5314,
+      "original_reported_steps": 6360,
+      "window_seconds": 180.066615296,
+      "summed_kernel_seconds": 118.14599159994305,
+      "summed_kernel_time_over_window": 0.656123798438319,
+      "kernel_busy_union_seconds": null,
+      "physical_memory_bandwidth": null,
+      "inter_kernel_gap_seconds_reported": 52.093977468000006,
+      "kernels": [
+        {
+          "rank": 1,
+          "count": 988743,
+          "total_gpu_ms": 44609,
+          "per_token_us_corrected": 8394.617990214527,
+          "original_per_token_us": 7014
+        },
+        {
+          "rank": 2,
+          "count": 142352,
+          "total_gpu_ms": 30237.6,
+          "per_token_us_corrected": 5690.176891230712,
+          "original_per_token_us": 4754.3
+        },
+        {
+          "rank": 3,
+          "count": 5524,
+          "total_gpu_ms": 7881.1,
+          "per_token_us_corrected": 1483.082423786225,
+          "original_per_token_us": 1239.2
+        },
+        {
+          "rank": 4,
+          "count": 2001715,
+          "total_gpu_ms": 6663.9,
+          "per_token_us_corrected": 1254.0270982310876,
+          "original_per_token_us": 1047.8
+        },
+        {
+          "rank": 5,
+          "count": 3640,
+          "total_gpu_ms": 6338.4,
+          "per_token_us_corrected": 1192.773805043282,
+          "original_per_token_us": 996.6
+        },
+        {
+          "rank": 6,
+          "count": 574491,
+          "total_gpu_ms": 2589.7,
+          "per_token_us_corrected": 487.3353406097102,
+          "original_per_token_us": 407.2
+        },
+        {
+          "rank": 7,
+          "count": 3640,
+          "total_gpu_ms": 2045.9,
+          "per_token_us_corrected": 385.0018818216033,
+          "original_per_token_us": 321.7
+        },
+        {
+          "rank": 8,
+          "count": 1143963,
+          "total_gpu_ms": 1836.4,
+          "per_token_us_corrected": 345.5777192322168,
+          "original_per_token_us": 288.7
+        },
+        {
+          "rank": 9,
+          "count": 854304,
+          "total_gpu_ms": 1763.5,
+          "per_token_us_corrected": 331.8592397440723,
+          "original_per_token_us": 277.3
+        },
+        {
+          "rank": 10,
+          "count": 579510,
+          "total_gpu_ms": 1091.6,
+          "per_token_us_corrected": 205.41964621753857,
+          "original_per_token_us": 171.6
+        },
+        {
+          "rank": 11,
+          "count": 574491,
+          "total_gpu_ms": 1063.1,
+          "per_token_us_corrected": 200.05645464809936,
+          "original_per_token_us": 167.1
+        },
+        {
+          "rank": 12,
+          "count": 574663,
+          "total_gpu_ms": 1045.7,
+          "per_token_us_corrected": 196.78208505833646,
+          "original_per_token_us": 164.4
+        },
+        {
+          "rank": 13,
+          "count": 428435,
+          "total_gpu_ms": 978.8,
+          "per_token_us_corrected": 184.19269853217915,
+          "original_per_token_us": 153.9
+        },
+        {
+          "rank": 14,
+          "count": 284704,
+          "total_gpu_ms": 886.1,
+          "per_token_us_corrected": 166.74821226947685,
+          "original_per_token_us": 139.3
+        },
+        {
+          "rank": 15,
+          "count": 281064,
+          "total_gpu_ms": 856.4,
+          "per_token_us_corrected": 161.1592021076402,
+          "original_per_token_us": 134.7
+        },
+        {
+          "rank": 16,
+          "count": 574663,
+          "total_gpu_ms": 815.7,
+          "per_token_us_corrected": 153.50018818216034,
+          "original_per_token_us": 128.3
+        },
+        {
+          "rank": 17,
+          "count": 80304,
+          "total_gpu_ms": 657.7,
+          "per_token_us_corrected": 123.76740684983064,
+          "original_per_token_us": 103.4
+        },
+        {
+          "rank": 18,
+          "count": 140532,
+          "total_gpu_ms": 657.5,
+          "per_token_us_corrected": 123.7297704177644,
+          "original_per_token_us": 103.4
+        },
+        {
+          "rank": 19,
+          "count": 145551,
+          "total_gpu_ms": 644.8,
+          "per_token_us_corrected": 121.33985698155814,
+          "original_per_token_us": 101.4
+        },
+        {
+          "rank": 20,
+          "count": 140532,
+          "total_gpu_ms": 573.8,
+          "per_token_us_corrected": 107.97892359804291,
+          "original_per_token_us": 90.2
+        },
+        {
+          "rank": 21,
+          "count": 142416,
+          "total_gpu_ms": 549.7,
+          "per_token_us_corrected": 103.44373353406097,
+          "original_per_token_us": 86.4
+        },
+        {
+          "rank": 22,
+          "count": 10038,
+          "total_gpu_ms": 510.1,
+          "per_token_us_corrected": 95.99171998494543,
+          "original_per_token_us": 80.2
+        },
+        {
+          "rank": 23,
+          "count": 80,
+          "total_gpu_ms": 468.4,
+          "per_token_us_corrected": 88.14452389913436,
+          "original_per_token_us": 73.6
+        },
+        {
+          "rank": 24,
+          "count": 44,
+          "total_gpu_ms": 263.4,
+          "per_token_us_corrected": 49.56718103123824,
+          "original_per_token_us": 41.4
+        },
+        {
+          "rank": 25,
+          "count": 10281,
+          "total_gpu_ms": 235.9,
+          "per_token_us_corrected": 44.39217162213022,
+          "original_per_token_us": 37.1
+        },
+        {
+          "rank": 26,
+          "count": 3896,
+          "total_gpu_ms": 234.7,
+          "per_token_us_corrected": 44.16635302973278,
+          "original_per_token_us": 36.9
+        },
+        {
+          "rank": 27,
+          "count": 140560,
+          "total_gpu_ms": 218.1,
+          "per_token_us_corrected": 41.04252916823485,
+          "original_per_token_us": 34.3
+        },
+        {
+          "rank": 28,
+          "count": 3584,
+          "total_gpu_ms": 205.3,
+          "per_token_us_corrected": 38.63379751599548,
+          "original_per_token_us": 32.3
+        },
+        {
+          "rank": 29,
+          "count": 5429,
+          "total_gpu_ms": 195.9,
+          "per_token_us_corrected": 36.8648852088822,
+          "original_per_token_us": 30.8
+        },
+        {
+          "rank": 30,
+          "count": 55336,
+          "total_gpu_ms": 167.4,
+          "per_token_us_corrected": 31.50169363944298,
+          "original_per_token_us": 26.3
+        },
+        {
+          "rank": 31,
+          "count": 10038,
+          "total_gpu_ms": 137.8,
+          "per_token_us_corrected": 25.931501693639444,
+          "original_per_token_us": 21.7
+        },
+        {
+          "rank": 32,
+          "count": 48,
+          "total_gpu_ms": 126.6,
+          "per_token_us_corrected": 23.823861497929997,
+          "original_per_token_us": 19.9
+        },
+        {
+          "rank": 33,
+          "count": 20075,
+          "total_gpu_ms": 116.3,
+          "per_token_us_corrected": 21.88558524651863,
+          "original_per_token_us": 18.3
+        },
+        {
+          "rank": 34,
+          "count": 5018,
+          "total_gpu_ms": 106.9,
+          "per_token_us_corrected": 20.116672939405344,
+          "original_per_token_us": 16.8
+        },
+        {
+          "rank": 35,
+          "count": 5257,
+          "total_gpu_ms": 105.3,
+          "per_token_us_corrected": 19.815581482875423,
+          "original_per_token_us": 16.6
+        },
+        {
+          "rank": 36,
+          "count": 5019,
+          "total_gpu_ms": 86.7,
+          "per_token_us_corrected": 16.315393300715094,
+          "original_per_token_us": 13.6
+        },
+        {
+          "rank": 37,
+          "count": 172,
+          "total_gpu_ms": 75.9,
+          "per_token_us_corrected": 14.283025969138126,
+          "original_per_token_us": 11.9
+        },
+        {
+          "rank": 38,
+          "count": 5019,
+          "total_gpu_ms": 68.9,
+          "per_token_us_corrected": 12.965750846819722,
+          "original_per_token_us": 10.8
+        },
+        {
+          "rank": 39,
+          "count": 5019,
+          "total_gpu_ms": 68,
+          "per_token_us_corrected": 12.796386902521641,
+          "original_per_token_us": 10.7
+        },
+        {
+          "rank": 40,
+          "count": 24,
+          "total_gpu_ms": 63,
+          "per_token_us_corrected": 11.855476100865637,
+          "original_per_token_us": 9.9
+        }
+      ]
+    },
+    {
+      "arm": "A0",
+      "source": {
+        "commit": "648bb8fa1a5f6223e4858dd20cddd9b4fbe1df46",
+        "source_path": "overnight/rc74-x/perf/KERNEL_RANKING_A0_rocBLAS.json",
+        "git_blob_sha": "8d73ce4bf5453d551528228014547782743cb220"
+      },
+      "token_count_basis": "published GPU_KERNEL_TRACE_REPORT.md trajectory counts, not raw plan receipt",
+      "abc_tokens": 1499,
+      "semantic_tokens": 4861,
+      "steps": 6360,
+      "original_reported_steps": 6360,
+      "window_seconds": 247.608874102,
+      "summed_kernel_seconds": 107.57653427900487,
+      "summed_kernel_time_over_window": 0.43446154613460986,
+      "kernel_busy_union_seconds": null,
+      "physical_memory_bandwidth": null,
+      "inter_kernel_gap_seconds_reported": 55.904089252999995,
+      "kernels": [
+        {
+          "rank": 1,
+          "count": 298501,
+          "total_gpu_ms": 35976.4,
+          "per_token_us_corrected": 5656.666666666667,
+          "original_per_token_us": 5656.7
+        },
+        {
+          "rank": 2,
+          "count": 146632,
+          "total_gpu_ms": 21867.4,
+          "per_token_us_corrected": 3438.2704402515724,
+          "original_per_token_us": 3438.3
+        },
+        {
+          "rank": 3,
+          "count": 146632,
+          "total_gpu_ms": 12705.6,
+          "per_token_us_corrected": 1997.7358490566037,
+          "original_per_token_us": 1997.7
+        },
+        {
+          "rank": 4,
+          "count": 2058077,
+          "total_gpu_ms": 7248.2,
+          "per_token_us_corrected": 1139.6540880503144,
+          "original_per_token_us": 1139.6
+        },
+        {
+          "rank": 5,
+          "count": 293263,
+          "total_gpu_ms": 6529,
+          "per_token_us_corrected": 1026.572327044025,
+          "original_per_token_us": 1026.6
+        },
+        {
+          "rank": 6,
+          "count": 293262,
+          "total_gpu_ms": 5170,
+          "per_token_us_corrected": 812.8930817610063,
+          "original_per_token_us": 812.9
+        },
+        {
+          "rank": 7,
+          "count": 591762,
+          "total_gpu_ms": 2624.3,
+          "per_token_us_corrected": 412.62578616352204,
+          "original_per_token_us": 412.6
+        },
+        {
+          "rank": 8,
+          "count": 1178288,
+          "total_gpu_ms": 1952.1,
+          "per_token_us_corrected": 306.9339622641509,
+          "original_per_token_us": 306.9
+        },
+        {
+          "rank": 9,
+          "count": 879791,
+          "total_gpu_ms": 1645.3,
+          "per_token_us_corrected": 258.6949685534591,
+          "original_per_token_us": 258.7
+        },
+        {
+          "rank": 10,
+          "count": 591762,
+          "total_gpu_ms": 1102,
+          "per_token_us_corrected": 173.27044025157232,
+          "original_per_token_us": 173.3
+        },
+        {
+          "rank": 11,
+          "count": 293262,
+          "total_gpu_ms": 968.8,
+          "per_token_us_corrected": 152.32704402515722,
+          "original_per_token_us": 152.3
+        },
+        {
+          "rank": 12,
+          "count": 596998,
+          "total_gpu_ms": 939.6,
+          "per_token_us_corrected": 147.73584905660377,
+          "original_per_token_us": 147.7
+        },
+        {
+          "rank": 13,
+          "count": 591762,
+          "total_gpu_ms": 863.1,
+          "per_token_us_corrected": 135.70754716981133,
+          "original_per_token_us": 135.7
+        },
+        {
+          "rank": 14,
+          "count": 445131,
+          "total_gpu_ms": 777.8,
+          "per_token_us_corrected": 122.29559748427673,
+          "original_per_token_us": 122.3
+        },
+        {
+          "rank": 15,
+          "count": 591762,
+          "total_gpu_ms": 764.5,
+          "per_token_us_corrected": 120.20440251572327,
+          "original_per_token_us": 120.2
+        },
+        {
+          "rank": 16,
+          "count": 293264,
+          "total_gpu_ms": 749.3,
+          "per_token_us_corrected": 117.81446540880503,
+          "original_per_token_us": 117.8
+        },
+        {
+          "rank": 17,
+          "count": 146631,
+          "total_gpu_ms": 728.3,
+          "per_token_us_corrected": 114.5125786163522,
+          "original_per_token_us": 114.5
+        },
+        {
+          "rank": 18,
+          "count": 151867,
+          "total_gpu_ms": 692.6,
+          "per_token_us_corrected": 108.8993710691824,
+          "original_per_token_us": 108.9
+        },
+        {
+          "rank": 19,
+          "count": 83766,
+          "total_gpu_ms": 689.8,
+          "per_token_us_corrected": 108.45911949685535,
+          "original_per_token_us": 108.5
+        },
+        {
+          "rank": 20,
+          "count": 146631,
+          "total_gpu_ms": 653.3,
+          "per_token_us_corrected": 102.72012578616352,
+          "original_per_token_us": 102.7
+        },
+        {
+          "rank": 21,
+          "count": 10470,
+          "total_gpu_ms": 532.6,
+          "per_token_us_corrected": 83.74213836477988,
+          "original_per_token_us": 83.7
+        },
+        {
+          "rank": 22,
+          "count": 146632,
+          "total_gpu_ms": 487.6,
+          "per_token_us_corrected": 76.66666666666667,
+          "original_per_token_us": 76.7
+        },
+        {
+          "rank": 23,
+          "count": 146631,
+          "total_gpu_ms": 235.8,
+          "per_token_us_corrected": 37.075471698113205,
+          "original_per_token_us": 37.1
+        },
+        {
+          "rank": 24,
+          "count": 57592,
+          "total_gpu_ms": 208.2,
+          "per_token_us_corrected": 32.735849056603776,
+          "original_per_token_us": 32.7
+        },
+        {
+          "rank": 25,
+          "count": 10471,
+          "total_gpu_ms": 146.9,
+          "per_token_us_corrected": 23.09748427672956,
+          "original_per_token_us": 23.1
+        },
+        {
+          "rank": 26,
+          "count": 20940,
+          "total_gpu_ms": 130.4,
+          "per_token_us_corrected": 20.50314465408805,
+          "original_per_token_us": 20.5
+        },
+        {
+          "rank": 27,
+          "count": 5235,
+          "total_gpu_ms": 115.1,
+          "per_token_us_corrected": 18.09748427672956,
+          "original_per_token_us": 18.1
+        },
+        {
+          "rank": 28,
+          "count": 5235,
+          "total_gpu_ms": 99.6,
+          "per_token_us_corrected": 15.660377358490566,
+          "original_per_token_us": 15.7
+        },
+        {
+          "rank": 29,
+          "count": 5235,
+          "total_gpu_ms": 73.8,
+          "per_token_us_corrected": 11.60377358490566,
+          "original_per_token_us": 11.6
+        },
+        {
+          "rank": 30,
+          "count": 5235,
+          "total_gpu_ms": 73.5,
+          "per_token_us_corrected": 11.556603773584905,
+          "original_per_token_us": 11.6
+        },
+        {
+          "rank": 31,
+          "count": 5235,
+          "total_gpu_ms": 71.6,
+          "per_token_us_corrected": 11.257861635220126,
+          "original_per_token_us": 11.3
+        },
+        {
+          "rank": 32,
+          "count": 15705,
+          "total_gpu_ms": 64.4,
+          "per_token_us_corrected": 10.125786163522013,
+          "original_per_token_us": 10.1
+        },
+        {
+          "rank": 33,
+          "count": 5235,
+          "total_gpu_ms": 61,
+          "per_token_us_corrected": 9.59119496855346,
+          "original_per_token_us": 9.6
+        },
+        {
+          "rank": 34,
+          "count": 10472,
+          "total_gpu_ms": 48.6,
+          "per_token_us_corrected": 7.6415094339622645,
+          "original_per_token_us": 7.6
+        },
+        {
+          "rank": 35,
+          "count": 22381,
+          "total_gpu_ms": 48,
+          "per_token_us_corrected": 7.547169811320755,
+          "original_per_token_us": 7.5
+        },
+        {
+          "rank": 36,
+          "count": 5235,
+          "total_gpu_ms": 41,
+          "per_token_us_corrected": 6.446540880503145,
+          "original_per_token_us": 6.4
+        },
+        {
+          "rank": 37,
+          "count": 10470,
+          "total_gpu_ms": 38.5,
+          "per_token_us_corrected": 6.053459119496855,
+          "original_per_token_us": 6.1
+        },
+        {
+          "rank": 38,
+          "count": 10470,
+          "total_gpu_ms": 33.8,
+          "per_token_us_corrected": 5.314465408805032,
+          "original_per_token_us": 5.3
+        },
+        {
+          "rank": 39,
+          "count": 5235,
+          "total_gpu_ms": 33.3,
+          "per_token_us_corrected": 5.235849056603773,
+          "original_per_token_us": 5.2
+        },
+        {
+          "rank": 40,
+          "count": 10470,
+          "total_gpu_ms": 33.2,
+          "per_token_us_corrected": 5.220125786163522,
+          "original_per_token_us": 5.2
+        }
+      ]
+    }
+  ]
+}
