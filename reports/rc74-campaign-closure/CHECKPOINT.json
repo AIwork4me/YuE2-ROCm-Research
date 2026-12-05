@@ -1,18 +1,17 @@
 {
  "schema": "checkpoint/1",
- "t": "2026-12-05T15:05Z",
+ "t": "2026-12-05T15:10Z",
  "status": "CAMPAIGN_SEALED",
  "git": {
   "branch": "mission/rc74-perf2-dense-graph-acceleration",
-  "head": "abdf2c9" (final; interim 772d4a1 superseded by seal commit),
+  "head_note": "final seal commit is this checkpoint's own commit; see git log origin/main..HEAD for the exact list (7 commits, base 97f8bbe)",
   "base": "97f8bbebc169fbfaf431636ff5ebe6495930e2a9",
-  "commits_ahead": 6,
   "working_tree_clean": true,
   "push": "BLOCKED_NO_CREDENTIALS (confirmed exit 128: could not read Username for https://github.com)"
  },
  "gpu": {
   "lease": "released",
-  "residual_processes": "none (rocm-smi --showprocgfx empty)"
+  "residual_processes": "none"
  },
  "final_verdict": "CAMPAIGN_FINAL_VERDICT.json (B4_PERFORMANCE_PASS_QUALITY_PENDING; B3 remains best fully-qualified runtime)",
  "resume_command": "restore /data volume -> run five-metric pilot per B4_RUNTIME_IDENTITY_MANIFEST.json gates_remaining_for_rc75"
