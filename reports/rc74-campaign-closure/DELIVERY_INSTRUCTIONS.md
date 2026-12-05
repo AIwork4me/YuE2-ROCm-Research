@@ -1,7 +1,7 @@
 # DELIVERY_INSTRUCTIONS — GitHub push for the owner
 
 The continuation session could not push: this host has no GitHub credentials
-(`git push` fails with "could not read Username"; `gh` CLI absent; no token
+(`git push` fails with exit 128 "could not read Username" (confirmed 2026-12-05T15:05Z); `gh` CLI absent; no token
 in the environment). Fetch works via the configured proxy remote. Everything
 is committed locally and verified by the public evidence guard.
 
