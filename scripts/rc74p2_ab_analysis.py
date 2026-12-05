@@ -98,32 +98,43 @@ def summarize(name, reps):
 
 def main():
     arms = {}
-    for name in ("ab_b3_r1", "ab_d2_r1", "ab_b4_r1", "ab_d2p_r1"):
+    for name in ("smoke_b3", "smoke_d1", "ab_b3_r1", "ab_d2_r1", "ab_b4_r1",
+                 "ab_d2p_r1"):
         d = BASE / name
         if d.exists():
             arms[name] = collect(d)
     scoreboard = {k: summarize(k, v) for k, v in arms.items()}
     scoreboard = {k: v for k, v in scoreboard.items() if v}
-
+    # arm provenance: which GEMV/sampler config each arm actually ran
+    provenance = {
+        "smoke_b3": "TRUE frozen B3 (rows=4 GEMV, pre-patch build, looped reference sampler)",
+        "smoke_d1": "D1 step graph (rows=4 GEMV, pre-patch build)",
+        "ab_b3_r1": "B3' = B3 + rows=1 GEMV (post-patch default; looped reference sampler; audio hashes identical to smoke_b3)",
+        "ab_d2_r1": "B4-combined arm actually ran: step graph + rows=1 GEMV + fused projections (STEP_GRAPH default on)",
+        "ab_b4_r1": "same combined config as ab_d2_r1 (redundant repeats)",
+        "ab_d2p_r1": "D2-pure: looped reference sampler + rows=1 + fused projections",
+    }
     # cross-arm equivalence: identical request+seed => identical audio hash
     eq = []
     arm_names = list(scoreboard)
-    if len(arm_names) >= 2:
-        base_arm = arm_names[0]
-        for other in arm_names[1:]:
+    if arm_names:
+        base_arm = "smoke_b3" if "smoke_b3" in arm_names else arm_names[0]
+        for other in arm_names:
+            if other == base_arm:
+                continue
             for r in scoreboard[base_arm]["per_request"]:
                 m = [x for x in scoreboard[other]["per_request"]
                      if x["id"] == r["id"]]
                 if m:
-                    same = m[0]["audio_sha256"] == r["audio_sha256"]
                     eq.append({"pair": f"{base_arm}_vs_{other}", "id": r["id"],
-                               "audio_identical": same})
+                               "audio_identical": m[0]["audio_sha256"] == r["audio_sha256"]})
     payload = {
         "schema": "rc74p2-matched-ab/1",
         "timing_semantics_note": "looped-path semantic.seconds includes "
                                  "abc+prefill (measured from AR start); "
                                  "step-graph path phases are disjoint; all "
                                  "comparisons use AR totals and per-token",
+        "arm_provenance": provenance,
         "scoreboard": scoreboard,
         "audio_equivalence": eq,
     }

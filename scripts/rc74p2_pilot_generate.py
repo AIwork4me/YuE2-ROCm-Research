@@ -49,7 +49,7 @@ def main():
         SGLANG_YUE2_VAE_DIR='/data/yue2/models/YuE2-Vae-legacy',
         FLASHINFER_DISABLE_VERSION_CHECK='1',
         SGLANG_YUE2_FAST_SAMPLER='0',
-        SGLANG_YUE2_STEP_GRAPH='0',
+        SGLANG_YUE2_STEP_GRAPH='1',
         SGLANG_YUE2_FUSED_DECODE='0',
         SGLANG_YUE2_FAST_NAR='0',
         SGLANG_YUE2_FA3='0',

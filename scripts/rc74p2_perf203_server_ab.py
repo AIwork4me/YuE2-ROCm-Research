@@ -40,6 +40,8 @@ ARMS = {
     "B3": {},  # frozen baseline env, exactly as rc74x_perf01
     "D1": {"SGLANG_YUE2_STEP_GRAPH": "1"},  # graph-safe sampling (torch topk backend auto)
     "D2": {"SGLANG_YUE2_JIT_GEMV_ROWS1": "1", "SGLANG_YUE2_FUSED_GEMV": "1"},
+    "D2p": {"SGLANG_YUE2_JIT_GEMV_ROWS1": "1", "SGLANG_YUE2_FUSED_GEMV": "1",
+            "SGLANG_YUE2_STEP_GRAPH": "0"},
     "B4": {"SGLANG_YUE2_JIT_GEMV_ROWS1": "1", "SGLANG_YUE2_FUSED_GEMV": "1",
            "SGLANG_YUE2_STEP_GRAPH": "1"},
 }
@@ -80,6 +82,7 @@ def main():
     # NOTE: SGLANG_YUE2_STEP_GRAPH default is 1 in code; B3 forces 0 to stay frozen.
     if args.arm == 'B3':
         env['SGLANG_YUE2_STEP_GRAPH'] = '0'
+        env['SGLANG_YUE2_JIT_GEMV_ROWS1'] = '0'  # frozen rows=4 GEMV kernel
 
     log_path = out / f'server_{args.arm}.log'
     log = open(log_path, 'ab')
