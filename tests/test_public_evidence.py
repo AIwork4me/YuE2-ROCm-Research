@@ -231,3 +231,34 @@ def test_rc807r_song_denominators_costs_and_eos():
     assert s.analyze(plan,[attempt(0,trim=True)])["targets"][0]["any_attempt_hits"] == 0
     with pytest.raises(ValueError,match="duplicate attempt"):
         s.analyze(plan,[attempt(0),attempt(0)])
+
+
+def test_rc807r_historical_science_and_engineering_projection():
+    import math
+    directory = ROOT / "reports/rc807-r"
+    engineering = json.loads((directory/"RC806_HISTORICAL_ADMISSION_NUMERIC.json").read_text())
+    assert len(engineering["profiles"]) == 2
+    assert engineering["frozen_entries"]["regular"] + engineering["frozen_entries"]["symlinks"] == engineering["frozen_entries"]["verified"] == 83390
+    for profile in engineering["profiles"]:
+        rows = profile["rows"]
+        assert len(rows) == profile["n"] == 4
+        assert all(r["abc_eos"] and r["semantic_eos"] and not r["truncated"] and r["ode_steps"] == 32 for r in rows)
+        audio = sum(r["audio_seconds"] for r in rows)
+        assert math.isclose(profile["server_rtf"], sum(r["server_seconds"] for r in rows)/audio)
+        assert math.isclose(profile["client_rtf"], sum(r["client_seconds"] for r in rows)/audio)
+        assert profile["peak_vram_bytes"] is None
+    s = json.loads((directory/"RC73C1_SCIENCE_NUMERIC.json").read_text())
+    assert sum(s["q3o"]["flips"].values()) == s["q3o"]["n_pairs"] == 192
+    assert all(r["ci95"][0] > 0 for r in s["q3o"]["intervals"])
+    assert all(r["ci95"][0] <= 0 <= r["ci95"][1] for r in s["per"]["intervals"])
+    assert math.isclose(s["per"]["micro_per"], s["per"]["micro_edits"]/s["per"]["micro_reference_phonemes"])
+    for arm in s["processor"]:
+        case = next(v for v in arm["single_audio_default"] if v["requested_seconds"] == 355)
+        assert case["effective_seconds"] == (30 if arm["version"] == "4.57.6" else 355)
+    current = next(a for a in s["processor"] if a["version"] == "5.24.0")
+    assert current["multi_audio"]["default"]["status"] == "EXCEPTION"
+    assert current["multi_audio"]["explicit_no_truncation"]["valid_frames"] == 3000
+    assert current["empty_input_default"]["exception_class"] == "RuntimeError"
+    ledger = json.loads((directory/"RC807_R_GATE_LEDGER.json").read_text())
+    assert len(ledger["original_prs"]) == 8 and not any(r["close_authorized"] for r in ledger["original_prs"])
+    assert ledger["RC75"] == "NOT_READY" and ledger["G57"] == "BLOCKED"

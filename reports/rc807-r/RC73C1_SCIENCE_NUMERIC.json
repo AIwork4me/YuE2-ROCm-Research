@@ -1,0 +1,332 @@
+{
+  "schema": "rc807r-historical-rc73c1/1",
+  "sources": [
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_BOOTSTRAP_20K_CONFIRMATION.json",
+      "git_blob_sha": "5f0d1292402daf45d0fff8607dfe53125efbedf9"
+    },
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_Q3O_PAIRED_STATISTICS_CORRECTED.json",
+      "git_blob_sha": "b63482f82d0bbbba726918d37a15509caa47b673"
+    },
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C11_SCIENTIFIC_STATISTICS/C11_PER_PAIRED_STATISTICS_CORRECTED.json",
+      "git_blob_sha": "dcd6b5d18ca0651150e7c2b6a507bd6ad76d26ac"
+    },
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C15_Q3O_PROCESSOR_REGRESSION/arm_L_457.json",
+      "git_blob_sha": "ba9c8ff044c688e12fc736493869c0b34f036ed8"
+    },
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C15_Q3O_PROCESSOR_REGRESSION/arm_M_517.json",
+      "git_blob_sha": "21036546bb6393df0e1c24698de776ff75becbda"
+    },
+    {
+      "commit": "2dd746c4882f091fc534d35a7daa301d89129561",
+      "source_path": "reports/w7900_rc7_3_c1/C15_Q3O_PROCESSOR_REGRESSION/arm_C_524.json",
+      "git_blob_sha": "febbe1625096364d85aa654e2af1ac882c982a41"
+    }
+  ],
+  "scope": "published aggregate and processor-receipt review only; no new bootstrap or processor execution",
+  "q3o": {
+    "n_pairs": 192,
+    "legacy_mean": 4.363322,
+    "corrected_mean": 4.699324,
+    "mean_delta": 0.3360014252419088,
+    "delta_vector_sha256": "807c08e152d17925f267e18fede2ac40dc1f1a4daf834722a80ba429cc6b13c9",
+    "flips": {
+      "improved": 73,
+      "degraded": 14,
+      "unchanged": 105
+    },
+    "intervals": [
+      {
+        "n_boot": 10000,
+        "seed": 20261202,
+        "ci95": [
+          0.221626603,
+          0.460357941
+        ]
+      },
+      {
+        "n_boot": 20000,
+        "seed": 20261202,
+        "ci95": [
+          0.221899033,
+          0.458203654
+        ]
+      },
+      {
+        "n_boot": 100000,
+        "seed": 20261202,
+        "ci95": [
+          0.221432004,
+          0.457336
+        ]
+      }
+    ]
+  },
+  "per": {
+    "n_pairs": 192,
+    "mean_delta": -0.001223400087161055,
+    "delta_vector_sha256": "85a9d2125a3d4e171484c9ef00d7abd63b33dca506be57479f3c8d7ddff01907",
+    "micro_edits": 13498,
+    "micro_reference_phonemes": 155111,
+    "micro_per": 0.08702155230770223,
+    "direction": "RC5.1 minus RC7.1, positive means lower PER in RC7.1",
+    "intervals": [
+      {
+        "n_boot": 10000,
+        "seed": 20261202,
+        "ci95": [
+          -0.015425985,
+          0.0100015
+        ]
+      },
+      {
+        "n_boot": 20000,
+        "seed": 20261202,
+        "ci95": [
+          -0.015516826,
+          0.010193063
+        ]
+      },
+      {
+        "n_boot": 100000,
+        "seed": 20261202,
+        "ci95": [
+          -0.015486926,
+          0.010206478
+        ]
+      }
+    ]
+  },
+  "processor": [
+    {
+      "version": "4.57.6",
+      "single_audio_default": [
+        {
+          "requested_seconds": 1,
+          "valid_frames": 100,
+          "effective_seconds": 1,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 29,
+          "valid_frames": 2900,
+          "effective_seconds": 29,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 30,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 31,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": true
+        },
+        {
+          "requested_seconds": 60,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": true
+        },
+        {
+          "requested_seconds": 180,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": true
+        },
+        {
+          "requested_seconds": 300,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": true
+        },
+        {
+          "requested_seconds": 355,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": true
+        }
+      ],
+      "multi_audio": {
+        "default": {
+          "status": "RETURNED",
+          "valid_frames": 6000,
+          "effective_seconds": 60
+        },
+        "explicit_no_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        },
+        "explicit_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        }
+      },
+      "empty_input_default": {
+        "status": "EXCEPTION",
+        "exception_class": "RuntimeError"
+      }
+    },
+    {
+      "version": "5.17.0",
+      "single_audio_default": [
+        {
+          "requested_seconds": 1,
+          "valid_frames": 100,
+          "effective_seconds": 1,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 29,
+          "valid_frames": 2900,
+          "effective_seconds": 29,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 30,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 31,
+          "valid_frames": 3100,
+          "effective_seconds": 31,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 60,
+          "valid_frames": 6000,
+          "effective_seconds": 60,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 180,
+          "valid_frames": 18000,
+          "effective_seconds": 180,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 300,
+          "valid_frames": 30000,
+          "effective_seconds": 300,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 355,
+          "valid_frames": 35500,
+          "effective_seconds": 355,
+          "truncated": false
+        }
+      ],
+      "multi_audio": {
+        "default": {
+          "status": "RETURNED",
+          "valid_frames": 6000,
+          "effective_seconds": 60
+        },
+        "explicit_no_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        },
+        "explicit_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        }
+      },
+      "empty_input_default": {
+        "status": "EXCEPTION",
+        "exception_class": "RuntimeError"
+      }
+    },
+    {
+      "version": "5.24.0",
+      "single_audio_default": [
+        {
+          "requested_seconds": 1,
+          "valid_frames": 100,
+          "effective_seconds": 1,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 29,
+          "valid_frames": 2900,
+          "effective_seconds": 29,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 30,
+          "valid_frames": 3000,
+          "effective_seconds": 30,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 31,
+          "valid_frames": 3100,
+          "effective_seconds": 31,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 60,
+          "valid_frames": 6000,
+          "effective_seconds": 60,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 180,
+          "valid_frames": 18000,
+          "effective_seconds": 180,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 300,
+          "valid_frames": 30000,
+          "effective_seconds": 300,
+          "truncated": false
+        },
+        {
+          "requested_seconds": 355,
+          "valid_frames": 35500,
+          "effective_seconds": 355,
+          "truncated": false
+        }
+      ],
+      "multi_audio": {
+        "default": {
+          "status": "EXCEPTION",
+          "exception_class": "ValueError"
+        },
+        "explicit_no_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        },
+        "explicit_truncation": {
+          "status": "RETURNED",
+          "valid_frames": 3000,
+          "effective_seconds": 30
+        }
+      },
+      "empty_input_default": {
+        "status": "EXCEPTION",
+        "exception_class": "RuntimeError"
+      }
+    }
+  ]
+}
