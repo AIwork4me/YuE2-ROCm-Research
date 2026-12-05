@@ -1,0 +1,165 @@
+{
+  "schema": "rc807r-historical-rc806/1",
+  "sources": [
+    {
+      "commit": "7fbe30ff5e31d9d18144afec832d45e19abd4fe6",
+      "source_path": "reports/rc806/A05_admission_summary.json",
+      "git_blob_sha": "738f2fdfb62a12eb630e8620a93a15ef073cfe82"
+    },
+    {
+      "commit": "7fbe30ff5e31d9d18144afec832d45e19abd4fe6",
+      "source_path": "reports/rc806/A03_frozen_verification_rerun.json",
+      "git_blob_sha": "ea75e68c73a1baac7aaef10f8eb908d38ec1182c"
+    },
+    {
+      "commit": "7fbe30ff5e31d9d18144afec832d45e19abd4fe6",
+      "source_path": "reports/rc806/A01_PR8_FUNCTIONAL_PARITY_MATRIX.json",
+      "git_blob_sha": "e43d63221234fc295e146589d35663416d6addc5"
+    }
+  ],
+  "scope": "numeric projection of historical physical admission; not new execution or integration",
+  "profiles": [
+    {
+      "arm": "performance-rc7",
+      "rows": [
+        {
+          "request_id": "rc806_admission_performance-rc7_en_short",
+          "audio_seconds": 41.879,
+          "server_seconds": 36.83990339899901,
+          "client_seconds": 54.271,
+          "abc_tokens": 433,
+          "semantic_tokens": 1047,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "1469db843dcca4bb8f83cc135af470f38122202da37f2c76fc4926313c75e213"
+        },
+        {
+          "request_id": "rc806_admission_performance-rc7_en_long",
+          "audio_seconds": 164.799,
+          "server_seconds": 140.72073110903148,
+          "client_seconds": 158.463,
+          "abc_tokens": 1150,
+          "semantic_tokens": 4120,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "883985ba799a6678fda93629965e82078513f3be8b0efbea7f2e67574a74f1d1"
+        },
+        {
+          "request_id": "rc806_admission_performance-rc7_zh_short",
+          "audio_seconds": 77.839,
+          "server_seconds": 62.36262222600635,
+          "client_seconds": 79.874,
+          "abc_tokens": 667,
+          "semantic_tokens": 1946,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "fd1f7e20af69704b7f61c8c88f871564785d12ec27b5322dc224d4dbd70135d2"
+        },
+        {
+          "request_id": "rc806_admission_performance-rc7_zh_long",
+          "audio_seconds": 154.959,
+          "server_seconds": 134.72152038302738,
+          "client_seconds": 153.233,
+          "abc_tokens": 1204,
+          "semantic_tokens": 3874,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "9e343eb3590b836d317750d33719e026d0c025db429b15195e72a408108f1afd"
+        }
+      ],
+      "n": 4,
+      "audio_seconds": 439.476,
+      "server_seconds": 374.6447771170642,
+      "client_seconds": 445.84099999999995,
+      "server_rtf": 0.8524806294702424,
+      "client_rtf": 1.0144831572145008,
+      "peak_vram_bytes": null,
+      "peak_vram_status": "source zero not valid measured peak"
+    },
+    {
+      "arm": "reference",
+      "rows": [
+        {
+          "request_id": "rc806_admission_reference_en_short",
+          "audio_seconds": 40.839,
+          "server_seconds": 122.02549183904193,
+          "client_seconds": 139.547,
+          "abc_tokens": 433,
+          "semantic_tokens": 1021,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "f610a91deaf405ff304c5dc76dd4afba62d7dfeb39bce0e0dfb2e63f0d174ec5"
+        },
+        {
+          "request_id": "rc806_admission_reference_en_long",
+          "audio_seconds": 159.879,
+          "server_seconds": 398.0651740899775,
+          "client_seconds": 416.398,
+          "abc_tokens": 1141,
+          "semantic_tokens": 3997,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "66ded708cf900ad904ff116a71563b96a9db462d67628c0f1eac576d384d01b4"
+        },
+        {
+          "request_id": "rc806_admission_reference_zh_short",
+          "audio_seconds": 78.079,
+          "server_seconds": 144.1590208869893,
+          "client_seconds": 161.736,
+          "abc_tokens": 606,
+          "semantic_tokens": 1952,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "627cb4f22f3e0d4cb54995fda51e1d17f882e8d5d5eca5e6121bd76b622a31f1"
+        },
+        {
+          "request_id": "rc806_admission_reference_zh_long",
+          "audio_seconds": 173.079,
+          "server_seconds": 188.28713948198128,
+          "client_seconds": 205.952,
+          "abc_tokens": 1277,
+          "semantic_tokens": 4327,
+          "abc_eos": true,
+          "semantic_eos": true,
+          "truncated": false,
+          "ode_steps": 32,
+          "result_sha256": "5eb4325333963e65426ef770d58192e7719062c338df2227ecbdd502e76cd8aa"
+        }
+      ],
+      "n": 4,
+      "audio_seconds": 451.876,
+      "server_seconds": 852.53682629799,
+      "client_seconds": 923.633,
+      "server_rtf": 1.8866610005797833,
+      "client_rtf": 2.0439965831334264,
+      "peak_vram_bytes": null,
+      "peak_vram_status": "source zero not valid measured peak"
+    }
+  ],
+  "frozen_entries": {
+    "expected": 83390,
+    "verified": 83390,
+    "regular": 83381,
+    "symlinks": 9,
+    "modified": 0,
+    "missing": 0,
+    "errors": 0
+  },
+  "historical_behavior_rows": 11,
+  "worker_integration": "NOT_RUN",
+  "rights": "BLOCKED_UNRESOLVED"
+}
