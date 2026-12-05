@@ -1,0 +1,56 @@
+{
+  "schema": "candidate-numerical-gate-ledger/1",
+  "assembled": "2026-12-05T14:35Z continuation session from surviving receipts (prior-session version lost with /data)",
+  "uniform_gates": "per NUMERICAL_QUALIFICATION_TOOLKIT.md — one frame for every optimization; no per-candidate ad-hoc rules",
+  "gates": {
+    "rows1_gemv": {
+      "gate": "bit-identity vs rows4 kernel (sample-preserving)",
+      "verdict": "PASS_STRONGEST",
+      "evidence": [
+        "prior session: D2_FUSED_GEMV_QUALIFICATION.json D2_vs_B3f max_abs_err=0.0, top100_overlap_min=100 (400 teacher-forced steps)",
+        "prior session: MATCHED_AB_SCOREBOARD.json audio_equivalence ab_b3_r1 vs smoke_b3 identical 4/4",
+        "this session: GEMV_ROWS1_STANDALONE_REVERIFICATION.json rows4_vs_rows1_bit_identical=true at all 10 real shapes; err 0.31-0.38 bf16 ULP vs fp32"
+      ],
+      "scope": "kernel-level rows-invariance proven standalone; runtime-level audio-identity proven by sealed receipt"
+    },
+    "fused_projections": {
+      "gate": "bit-identity vs unfused split path (same kernel math over concatenated weights)",
+      "verdict": "PASS_STRONGEST",
+      "evidence": [
+        "prior session: ab_d2p_r1 (rows1+fusion, looped sampler) audio identical to smoke_b3 4/4",
+        "this session: standalone kernel per-row bit-identity implies fused/split equality; fused-shape DRAM-cold timing qualified (qkv 1.19x, gate_up 1.46x rows1)"
+      ]
+    },
+    "step_graph_sampler": {
+      "gate": "sub-ULP logits bound + natural-contract compliance + RNG qualification",
+      "verdict": "PARTIAL",
+      "evidence": [
+        "logits: D1_vs_B3f max_abs_err 55.375 < 1 bf16 ULP (164.837) at top-logit magnitude; top100_overlap_min=0 (boundary crossings occur) — stochastic-path deviation, not corruption",
+        "natural contract: dual EOS 22/22 arm-requests, ODE32 all, truncation 0 — MATCHED_AB_SCOREBOARD.json",
+        "RNG same-seed repeatability: ab_b4_r1 repeat1==repeat2 byte-identical audio per request; ab_b3_r1 8 entries = 4 hashes x 2 identical",
+        "RNG LIMITATION (open): step-graph FIRST request of a fresh session differs from subsequent same-seed requests (smoke_d1 / ab_d2_r1 rep1 hash 9e03bf... vs rep2 8aa626... for p2_en_short) — consistent with graph-capture warmup draw consumption; the rc74p2-0001 post-prefill re-seed reduces but surviving receipts do NOT prove closure; request-roster JSON (exact per-repeat seeds) lost with /data",
+        "first-divergence localization for this path: NOT_RUN (CAUSE2-02/03 blocked by data loss)"
+      ],
+      "rc75_requirement": "close the first-request RNG identity question and run the first-divergence tracer before any quality claim on the step-graph arm"
+    },
+    "topk_graph_backend": {
+      "gate": "capture/replay semantics + controls (tie/span/NaN/boundary/shape/device/RNG-advance/mask-mutation)",
+      "verdict": "PASS",
+      "evidence": [
+        "prior session: GRAPH_SAFE_TOPK_PHYSICAL_ADMISSION.json (torch 2.12.0+rocm7.14.1)",
+        "this session: GRAPH_SAFE_TOPK_READMISSION_20261205.json (torch 2.10.0+rocm7.2.4) — independent confirmation on a different toolchain"
+      ]
+    },
+    "gemv_numerics_gate_utility": {
+      "verdict": "DEMONSTRATED",
+      "evidence": "the err_in_bf16_ulp gate refused the initial standalone re-verification (silent 2^32 garbage from the HIP 4-arg __shfl_xor overload misbinding); minimal reproducer isolated the root cause; regression fixture tests/test_rc74p2_hip_shfl_overload.py added (RCA-HIP-SHFL)"
+    }
+  },
+  "blocked_gates": {
+    "first_sampling_divergence": "NOT_RUN — F02 receipts lost (CAUSE2-02)",
+    "same_prefix_counterfactual": "NOT_RUN — script committed (scripts/rc74_cause2_counterfactual.py); model + smoke receipts lost (CAUSE2-03); the prior session's claimed counterfactual run has NO surviving output and is treated as UNVERIFIED",
+    "forward_reverse_intervention": "NOT_RUN — same blockers (CAUSE2-04)",
+    "multi_request_causal_replication": "NOT_RUN (CAUSE2-06)"
+  },
+  "g30_verdict_unchanged": "5/6 edges CONFIRMED (kernel->numerics, numerics->logits, sampling->trajectory, trajectory->audio, audio->ASR/PER); logits->sampling remains PARTIAL — per RC7.4-X c10d052 honest state; NOT advanced by unverifiable claims"
+}

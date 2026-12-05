@@ -1,0 +1,67 @@
+{
+  "schema": "b4-runtime-identity/1",
+  "candidate_codename": "B4-RC74P2-CANDIDATE",
+  "status_note": "research candidate identity, NOT a production default runtime; assembled from surviving receipts after the /data loss (see reports/rc807-r1/ENV_DATA_LOSS_INCIDENT.md)",
+  "source_identity": {
+    "runtime_base": "/data/yue2/upstream/sglang-rc7 @ git e14af062f2 (prior-session receipt; upstream tree lost with /data)",
+    "runtime_patch": "patches/rc74p2-0001-graph-safe-sampler-gemv.patch (512-line unified diff, committed e56e584; applies to python/sglang/srt/models/yue2/{csrc/gemv_amdgpu.cu,csrc/gemv_amdgpu.hip,cuda_graph.py,fastpath.py,gemv_amdgpu.py,song.py})",
+    "patch_summary": "GEMV ROWS_PER_WARP templating + linear_rows1 entry; TorchTopKBackend with capability contract; _load_graph_topk_backend fail-closed gate; graph_sampler_available capability-driven step-graph gate; fused qkv/gate-up projections through GEMV (SGLANG_YUE2_FUSED_GEMV=1); RNG re-seed after prefill for request identity",
+    "weights": "Official YuE2-3B (bf16) + YuE2-Vae-legacy — identity from prior-session receipts; files lost with /data, not re-hashable",
+    "environment_at_measurement": {
+      "gpu": "AMD Radeon Pro W7900D-class gfx1100, 48GB (Card Model 0x744b, UUID GPU-b06d0be3ca5604d6 on the current host)",
+      "torch": "2.12.0+rocm7.14.1 (prior session; per-receipt)",
+      "interpreter_venv": "/data/yue2/environments/generation-rc7 (lost)"
+    },
+    "component_reverification_2026_12_05": {
+      "gpu": "gfx1100, UUID GPU-b06d0be3ca5604d6",
+      "torch": "2.10.0+rocm7.2.4",
+      "topk_graph_admission": "PASS (reports/rc74p2/GRAPH_SAFE_TOPK_READMISSION_20261205.json)",
+      "gemv_rows1_standalone": "PASS 1.279x bit-identical (reports/rc74p2/GEMV_ROWS1_STANDALONE_REVERIFICATION.json)"
+    }
+  },
+  "configuration": {
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_JIT_GEMV_ROWS1": "1",
+    "SGLANG_YUE2_FUSED_GEMV": "1",
+    "SGLANG_YUE2_STEP_GRAPH": "1 (default on; B3 baseline forces 0)",
+    "SGLANG_YUE2_TOPK_BACKEND": "auto (torch.topk graph-safe for step graphs on ROCm)",
+    "SGLANG_YUE2_FAST_SAMPLER": "0",
+    "SGLANG_YUE2_FAST_NAR": "0 (frozen NAR path — N1 negative result preserved)",
+    "MIOPEN_FIND_MODE": "2",
+    "cot": "full",
+    "ode_steps": 32,
+    "generation_contract": "official weights, full ABC planning, frozen sampling params, natural dual EOS, no truncation"
+  },
+  "fallback_policy": "GEMV falls back to F.linear for non-batch-1/non-bf16; step-graph path fails closed to the looped sampler via _StepGraphUnavailable when no graph-safe top-k backend satisfies the capability contract; amdgpu top-k requires explicit SGLANG_YUE2_AMD_TOPK_GUARD=trust",
+  "performance_qualification": {
+    "level_a_fixed_workload": {
+      "b3f_ms_per_token": 17.376, "d2_ms_per_token": 13.505, "b4_ms_per_token": 14.091,
+      "d2_speedup": 1.287, "b4_speedup": 1.233,
+      "source": "reports/rc74p2/D2_FUSED_GEMV_QUALIFICATION.json (D2_vs_B3f max_abs_err=0.0, top100_overlap=100)"
+    },
+    "level_b_natural_song": {
+      "b3_true_ms_per_token": 20.836, "b4_ms_per_token": 16.315,
+      "per_token_speedup": 1.277,
+      "b3_true_aggregate_rtf": 0.8254, "b4_aggregate_rtf": 0.6676,
+      "aggregate_rtf_improvement": "19.1% reduction (1.236x)",
+      "repeat_stability": "16.315 vs 16.337 ms/token across redundant arms (0.2%)",
+      "dual_eos": "22/22 arm-requests", "ode32": "all",
+      "decomposition": "rows1 GEMV 1.183x (audio bit-identical) x fused projections 1.036x (bit-identical) x step-graph sampler 1.042x (sub-ULP logits deviation, different natural trajectory)",
+      "source": "reports/rc74p2/MATCHED_AB_SCOREBOARD.json + MATCHED_AB_ANALYSIS.md"
+    }
+  },
+  "numerical_qualification": {
+    "gemv_rows1": "bit-identical to rows4 at all real shapes (prior receipt + standalone re-verification)",
+    "fused_projections": "bit-identical logits at 400-step teacher-forced replay (D2 max_abs_err=0.0)",
+    "step_graph_sampler": "sub-ULP logits deviation (max_abs_err 55.4 < 1 bf16 ULP 164.8 at top-logit magnitude); top-100 boundary crossings alter sampled trajectories; contract-valid (dual EOS, ODE32); stochastic-path deviation qualified, not corruption",
+    "rng": "per-request generator re-seed after prefill (patch); replay RNG advance verified in topk admission (G2_rng_advances_on_replay=true, re-verified this session)"
+  },
+  "quality_qualification": "NOT_RUN — five-metric pilot blocked by evaluator loss (ENV_DATA_LOSS_INCIDENT.md); B4 must NOT be promoted past research-candidate status without it",
+  "candidate_status": "B4_PERFORMANCE_PASS_QUALITY_PENDING",
+  "gates_remaining_for_rc75": [
+    "five-metric A/B pilot (SongBench/PER/MuLan/AllMusicCaps/Q3O corrected) on freshly generated B4 audio vs matched B3",
+    "exploratory quality screen acceptance",
+    "multi-request stability/cancellation/long-context graph recapture soak on a restored runtime environment",
+    "CAUSE.2 first-sampling-divergence closure for the step-graph sampler path (F02-class assets lost)"
+  ]
+}
