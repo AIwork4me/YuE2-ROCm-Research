@@ -478,7 +478,7 @@ index fab89648fc..be6f3c729a 100644
      return F.linear(x, weight)
  
 diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
-index 1c2ab92877..4cef17ec83 100644
+index 1c2ab92877..7f93d57368 100644
 --- a/python/sglang/srt/models/yue2/song.py
 +++ b/python/sglang/srt/models/yue2/song.py
 @@ -18,7 +18,7 @@ from .protocol import ABC_END, MUSIC_END, Sampling, SongRequest, token_prefixes
@@ -510,3 +510,17 @@ index 1c2ab92877..4cef17ec83 100644
  
      device = session.device
      
+@@ -110,6 +115,13 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+     synchronize(device)
+     start = time.perf_counter()
+     logits = session.prefill()
++    # RC7.4-CAUSE.2 RNG identity: prefill may CAPTURE the step graph on the
++    # first request of a session; the capture warmup consumes generator
++    # draws. Re-seed after prefill so request N's draw sequence is identical
++    # whether it is the session's first request or a reuse (matches the
++    # reused-sampler path, where manual_seed runs after the previous request).
++    sampler.generator.manual_seed(request.seed)
++    sampler.reset_state()
+     execution = "cuda_graph" if session.graph is not None else "eager"
+     attention = session.attention_backend
+ 

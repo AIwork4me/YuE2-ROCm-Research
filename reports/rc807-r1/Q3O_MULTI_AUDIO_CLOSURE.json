@@ -1,0 +1,140 @@
+{
+ "schema": "rc807r1-q3o-multi-audio-closure/1",
+ "transformers_version": "5.24.0",
+ "python": "3.12.3",
+ "audio_token_str": "<|audio_pad|>",
+ "root_cause_of_historical_erratum": "C15 run_path repeated the literal '<|audio|></audio>' string; in 5.24 the placeholder is '<|audio_pad|>' so the replacement never matched, leaving 1 placeholder vs 2 audio inputs (reproducer contract error, not an upstream processor defect)",
+ "cases": [
+  {
+   "mode": "default",
+   "n_audios": 2,
+   "audio_lengths": [
+    507200,
+    196800
+   ],
+   "n_placeholders": 2,
+   "input_features_shape": [
+    2,
+    128,
+    3170
+   ],
+   "mask_shape": [
+    2,
+    3170
+   ],
+   "valid_frames": 4400,
+   "frames_per_audio": [
+    3170,
+    3170
+   ],
+   "input_ids_length": 597,
+   "audio_placeholder_tokens": 572,
+   "expected_frames_per_audio": [
+    3170,
+    1230
+   ],
+   "expected_frames_total": 4400
+  },
+  {
+   "mode": "truncation_false",
+   "n_audios": 2,
+   "audio_lengths": [
+    507200,
+    196800
+   ],
+   "n_placeholders": 2,
+   "input_features_shape": [
+    2,
+    128,
+    3170
+   ],
+   "mask_shape": [
+    2,
+    3170
+   ],
+   "valid_frames": 4400,
+   "frames_per_audio": [
+    3170,
+    3170
+   ],
+   "input_ids_length": 597,
+   "audio_placeholder_tokens": 572,
+   "expected_frames_per_audio": [
+    3170,
+    1230
+   ],
+   "expected_frames_total": 4400
+  },
+  {
+   "mode": "truncation_true_explicit",
+   "n_audios": 2,
+   "audio_lengths": [
+    507200,
+    196800
+   ],
+   "n_placeholders": 2,
+   "input_features_shape": [
+    2,
+    128,
+    3000
+   ],
+   "mask_shape": [
+    2,
+    3000
+   ],
+   "valid_frames": 4230,
+   "frames_per_audio": [
+    3000,
+    3000
+   ],
+   "input_ids_length": 575,
+   "audio_placeholder_tokens": 550,
+   "expected_frames_per_audio": [
+    3170,
+    1230
+   ],
+   "expected_frames_total": 4400
+  },
+  {
+   "mode": "default",
+   "n_audios": 2,
+   "audio_lengths": [
+    507200,
+    196800
+   ],
+   "n_placeholders": 1,
+   "exception": "ValueError: The total number of <|audio_pad|> tokens in the prompts should be the same as the number of audio inputs passed. Found total 1 <|audio_pad|> tokens and 2 audio inputs."
+  },
+  {
+   "mode": "default",
+   "n_audios": 1,
+   "audio_lengths": [
+    507200
+   ],
+   "n_placeholders": 1,
+   "input_features_shape": [
+    1,
+    128,
+    3170
+   ],
+   "mask_shape": [
+    1,
+    3170
+   ],
+   "valid_frames": 3170,
+   "input_ids_length": 432,
+   "audio_placeholder_tokens": 412,
+   "expected_frames_per_audio": [
+    3170
+   ],
+   "expected_frames_total": 3170
+  },
+  {
+   "mode": "default",
+   "n_audios": 0,
+   "audio_lengths": [],
+   "n_placeholders": 0,
+   "exception": "IndexError: list index out of range"
+  }
+ ]
+}

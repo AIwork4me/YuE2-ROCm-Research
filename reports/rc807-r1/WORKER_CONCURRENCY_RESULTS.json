@@ -1,0 +1,67 @@
+{
+ "schema": "rc807r1-worker-concurrency/1",
+ "platform": "linux",
+ "results": [
+  {
+   "case": "two_processes_same_slot_lease_exclusive",
+   "ok": true,
+   "detail": "holder_rc=0 contender_rc=1 final=A"
+  },
+  {
+   "case": "same_slot_regeneration_after_release",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "existing_output_quarantined_never_clobbered",
+   "ok": true,
+   "detail": "quarantine_intact=True promoted=True"
+  },
+  {
+   "case": "empty_directory_collision_quarantined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "dangling_symlink_refused",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "case": "out_of_root_path_refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "crash_recovery_next_worker_succeeds",
+   "ok": true,
+   "detail": "stale_partial_was=False"
+  },
+  {
+   "case": "interrupted_worker_recovers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "stale_partial_quarantined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "verification_failure_no_promotion",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "case": "lease_inode_persists_across_workers",
+   "ok": true,
+   "detail": "ino 1939256 -> 1939256"
+  },
+  {
+   "case": "platform_guard_present",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "all_pass": true
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "rc73c1/paired_statistics_report/1",
+  "task": "q3o",
+  "protocol": {
+    "bootstrap_iterations": 10000,
+    "seed": 20261202,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "resampling_unit": "per-prompt selected candidate pair (192 pairs)",
+    "historical_replay_policy": "historical algorithm replayed and verified before corrected intervals are reported"
+  },
+  "q3o": {
+    "schema": "rc73c1/q3o_paired_statistics/1",
+    "task": "q3o",
+    "n_pairs": 192,
+    "n_boot": 10000,
+    "seed": 20261202,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "mean_delta": 0.3360014252419088,
+    "median_delta": 0.0,
+    "sample_variance": 0.7010684272930416,
+    "bootstrap_distribution": {
+      "mean": 0.33597996351334064,
+      "min": 0.11738090754561757,
+      "max": 0.5631964116411311,
+      "std": 0.06033193179084254,
+      "fraction_below_zero": 0.0
+    },
+    "historical_asymmetric_interval_replay": [
+      0.18830801657310112,
+      0.4603583130569809
+    ],
+    "historical_interval_quantile_positions": {
+      "lower_position_rank_pct": 0.005,
+      "upper_position_rank_pct": 0.9751,
+      "note": "historical boots[49]/boots[9750] are ~P0.5/P97.5: a 97% central interval mislabelled as 95%; corrected uses P2.5/P97.5"
+    },
+    "corrected_ci95_percentile": [
+      0.2216266033632252,
+      0.4603579409599524
+    ],
+    "independent_quantile_crosscheck_same_distribution": {
+      "max_abs_difference": 0.0,
+      "agree": true
+    },
+    "independent_rng_sensitivity": {
+      "seed": 20261203,
+      "rng": "numpy PCG64 default_rng (vectorised integer resampling)",
+      "corrected_ci95_percentile": [
+        0.22191311037661784,
+        0.4607256670997818
+      ],
+      "difference_vs_main": [
+        0.0002865070133926395,
+        0.00036772613982938296
+      ],
+      "note": "Monte Carlo agreement expected within bootstrap SE of the quantile estimate; byte-level equality is not expected because the RNG families differ"
+    },
+    "delta_vector_sha256": "807c08e152d17925f267e18fede2ac40dc1f1a4daf834722a80ba429cc6b13c9",
+    "bca_ci95_sensitivity": {
+      "interval": [
+        0.24772192364700257,
+        0.5126487466733642
+      ],
+      "note": "BCa sensitivity analysis; NOT the pre-registered main analysis (percentile bootstrap is)"
+    },
+    "conclusion": {
+      "historical_interval_excludes_zero": true,
+      "corrected_interval_excludes_zero": true,
+      "conclusion_changes": false
+    },
+    "legacy_mean": 4.363322203332435,
+    "corrected_mean": 4.699323628574343,
+    "flips": {
+      "up": 73,
+      "down": 14,
+      "unchanged": 105
+    },
+    "pairing": "same 192 selected audio (identical bytes), same judge model/weights/prompt; only the audio input length differs (legacy 30 s truncation vs corrected full length)",
+    "frozen_aggregates_verified": true
+  }
+}
