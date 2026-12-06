@@ -1,0 +1,66 @@
+{
+  "schema": "rc74rec-final-verdict/1",
+  "campaign": "RC7.4-RECOVER",
+  "generated_utc": "2026-12-05T23:45:00Z",
+  "verdict": "RECOVERY_PARTIAL__QUALITY_PATH_BLOCKED",
+  "storage_incident": {
+    "classification": ["MOUNT_MISSING", "VOLUME_UNAVAILABLE", "CONFIRMED_DATA_LOSS_HOST_LOCAL"],
+    "host_changed": false,
+    "gpu_unique_id": "0xb06d0be3ca5604d6",
+    "gpu_unique_id_matches_history": true,
+    "persistent_mount": "/workspace (NFS, 25GB, 98% used)",
+    "ephemeral_mount": "/data (overlayfs)",
+    "evidence": "reports/rc74-recover/STORAGE_INCIDENT_RCA.md"
+  },
+  "gates": {
+    "STORAGE_INCIDENT_RCA": {"status": "PASS", "evidence": "STORAGE_INCIDENT_RCA.md; mountinfo/stat/GPU-UUID capture"},
+    "HISTORICAL_ASSET_RECOVERY": {
+      "status": "PARTIAL",
+      "evidence": "RECOVERY_ASSET_MANIFEST.json",
+      "exact_content": ["YuE2-3B model.safetensors", "YuE2-Vae-legacy model.safetensors", "armA tar", "armB 384 WAVs"],
+      "lost_or_blocked": ["wsb_metrics evaluator bundle", "WildSongBench 192-prompt dataset", "A0/B3 raw traces", "F02 receipts", "raw A/B dirs"]
+    },
+    "RUNTIME_RECONSTRUCTION": {
+      "status": "PASS_NEW_IDENTITY",
+      "evidence": "RUNTIME_ENVIRONMENT_LOCK.json; runtime commit 6977e9b; patch sha256 e55fb23c...",
+      "limitation": "measured historical tree e14af062f2 not locatable; functionally equivalent PR5 base + patch"
+    },
+    "MODEL_IDENTITY": {
+      "status": "PASS",
+      "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+      "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+      "matches_official_historical_pins": true
+    },
+    "EVALUATOR_RECOVERY": {
+      "status": "BLOCKED_MISSING_SOURCE",
+      "evidence": "EVALUATOR_ENVIRONMENT_LOCK.json (HF + mirror 404, no GitHub repo, absent locally)"
+    },
+    "PERSISTENT_STORAGE_ADMISSION": {
+      "status": "PARTIAL",
+      "detail": "NFS /workspace exists and survives, but is 98% full; /data is not persistent"
+    },
+    "FRESH_PROCESS_RECOVERY": {"status": "PASS", "evidence": "PERSISTENCE_QUALIFICATION.json P1"},
+    "FRESH_WORKSPACE_RECOVERY": {
+      "status": "PASS_SOURCE_ONLY",
+      "evidence": "P2 reconstructs the patched source from frozen tarball+patch and matches live tree",
+      "limitation": "a second full venv was not rebuilt in the drill"
+    },
+    "FRESH_SESSION_RECOVERY": {"status": "NOT_RUN", "reason": "no second host/session creatable from inside the container"},
+    "CHECKPOINT_RESTORE": {"status": "PASS", "evidence": "P4 atomic receipt replace + resume skip + partial quarantine"},
+    "PERSISTENCE_WITHOUT_PROOF": {
+      "status": "DISCLOSED_RISK",
+      "detail": "all long experiments must leave a hash-bound receipt on /workspace; raw /data artifacts are at risk"
+    }
+  },
+  "downstream_impact": {
+    "B4_SAFE_numerical_performance_qualification": "PROCEED (self-contained on recovered model+runtime)",
+    "B4_SAFE_five_metric_quality": "BLOCKED (evaluator+dataset missing)",
+    "F02_first_divergence": "BLOCKED (receipts lost; new independent experiment possible)",
+    "RC75_ADMISSION": "NOT_GRANTED (quality completeness gate cannot be met this session)"
+  },
+  "remaining_blockers": [
+    "WildSongBench evaluator bundle and dataset unavailable (rights/source)",
+    "NFS workspace near capacity; large evidence cannot be persisted there",
+    "no cross-session persistence proof (P3)"
+  ]
+}

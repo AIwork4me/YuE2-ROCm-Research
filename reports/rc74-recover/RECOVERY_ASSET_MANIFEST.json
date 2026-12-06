@@ -1,0 +1,158 @@
+{
+ "schema": "rc74rec-asset-manifest/1",
+ "generated_utc": "2026-12-05T23:38:24Z",
+ "persistent_mount": "/workspace (NFS 25GB, 98% used)",
+ "ephemeral_mount": "/data (overlayfs, container-local)",
+ "assets": [
+  {
+   "artifact_id": "yue2-3b-weights",
+   "source": "huggingface:m-a-p/YuE2-3B@1a96eca688d6ae5d7f0feb88573fec89920fcd19",
+   "actual_size": 7261441640,
+   "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+   "rights": "official model license (m-a-p)",
+   "recovery_method": "re-download at pinned revision",
+   "identity_match": "EXACT: sha256 equals official historical pin 1d55c42c...e59e9",
+   "status": "EXACT_CONTENT_RECOVERED"
+  },
+  {
+   "artifact_id": "yue2-vae-legacy",
+   "source": "huggingface:m-a-p/YuE2-Vae-legacy@b54118f0fc462f08999d1ec07e88817f4ee3f770",
+   "actual_size": 530512720,
+   "sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+   "rights": "official model license",
+   "recovery_method": "re-download at pinned revision",
+   "identity_match": "EXACT: sha256 equals historical pin b6d28362...5044",
+   "status": "EXACT_CONTENT_RECOVERED"
+  },
+  {
+   "artifact_id": "sglang-runtime-patch",
+   "source": "repository patch exported from reconstructed tree",
+   "actual_size": 25976,
+   "sha256": "e55fb23c4080e2c394804f857afaed2430d96272a2d8682a771126c94a05bf06",
+   "rights": "Apache-2.0 + project patches",
+   "recovery_method": "git diff base..rc74safe commit",
+   "identity_match": "NEW IDENTITY (rc74safe commit 6977e9b)",
+   "status": "RECONSTRUCTED_NEW_IDENTITY"
+  },
+  {
+   "artifact_id": "sglang-pr5-base-tarball",
+   "source": "codeload yiakwy fork @3ec259fc",
+   "actual_size": 35412478,
+   "sha256": "6b0a829cf00cec77428c248905535922a70ac469e26c80c8ea373898c05b9683",
+   "rights": "Apache-2.0",
+   "recovery_method": "public download",
+   "identity_match": "base contains historical GEMV preimage blobs",
+   "status": "RECONSTRUCTED_EQUIVALENT"
+  },
+  {
+   "artifact_id": "armA-campaign-state",
+   "source": "persistent NFS /workspace",
+   "actual_size": 7670242173,
+   "sha256": "45e7c0f9a443cdbd4e822536214155c9c3905da611e55a04c15cf98fe4c32da7",
+   "rights": "restricted research evidence; private storage",
+   "recovery_method": "survived on NFS",
+   "identity_match": "sha256 matches owner-provided receipt",
+   "status": "EXACT_RECOVERED"
+  },
+  {
+   "artifact_id": "armB-audio-384",
+   "source": "persistent NFS /workspace/armB_full_20261119T015756Z",
+   "actual_size": 16275873792,
+   "sha256": "per-file manifest",
+   "rights": "restricted audio; private storage",
+   "recovery_method": "survived on NFS",
+   "identity_match": "384 wav files present",
+   "status": "EXACT_RECOVERED"
+  }
+ ],
+ "not_recovered": [
+  {
+   "artifact_id": "wsb-evaluator-bundle",
+   "status": "BLOCKED_MISSING_SOURCE",
+   "detail": "m-a-p/WildSongBench returns 404 on huggingface.co and hf-mirror.com; no GitHub repository found; wsb_metrics.tar.gz absent from host"
+  },
+  {
+   "artifact_id": "wsb-dataset-prompts",
+   "status": "BLOCKED_MISSING_SOURCE",
+   "detail": "same source; /workspace does not contain the 192-prompt roster"
+  },
+  {
+   "artifact_id": "b3-a0-raw-gpu-traces",
+   "status": "CONFIRMED_DATA_LOSS",
+   "detail": "lived on container-local /data overlay of a prior container; no mount survives"
+  },
+  {
+   "artifact_id": "f02-first-divergence-receipts",
+   "status": "CONFIRMED_DATA_LOSS"
+  },
+  {
+   "artifact_id": "song04-ab-22-attempt-dirs",
+   "status": "SUMMARY_ONLY",
+   "detail": "committed SONG_PROTOCOL_DEVIATION_REPORT.md remains evidence of record"
+  },
+  {
+   "artifact_id": "song-22-generation-receipts",
+   "status": "SUMMARY_ONLY"
+  },
+  {
+   "artifact_id": "frozen-evidence-83390",
+   "status": "SUMMARY_ONLY",
+   "detail": "summaries committed; raw payloads lost"
+  }
+ ],
+ "persistence": {
+  "schema": "rc74rec-persistence-qualification/1",
+  "timestamp_utc": "2026-12-05T23:37:44Z",
+  "P1_fresh_process": {
+   "status": "PASS",
+   "detail": {
+    "model_sha": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "vae_sha": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "gcn": "gfx1100",
+    "evidence_readback": true
+   }
+  },
+  "P2_fresh_workspace": {
+   "status": "PASS",
+   "root": "/data/rc74rec_p2_ruc7j2wi",
+   "tarball_sha256": "6b0a829cf00cec77428c248905535922a70ac469e26c80c8ea373898c05b9683",
+   "patch_sha256": "e55fb23c4080e2c394804f857afaed2430d96272a2d8682a771126c94a05bf06",
+   "patch_applies_clean": true,
+   "patched_files_identical_to_live_tree": {
+    "gemv_py": true,
+    "cuda_graph": true,
+    "gemv_cu": true
+   },
+   "rows1_default_off_in_reconstructed_source": true,
+   "scope": "source-level reconstruction; a second full venv was not rebuilt in this drill"
+  },
+  "P3_fresh_session": {
+   "status": "NOT_RUN",
+   "reason": "no second host/session can be created from inside this container; /data is container-local overlayfs, the only persistent mount is the 25GB NFS /workspace"
+  },
+  "P4_checkpoint_restore": {
+   "status": "PASS",
+   "first": {
+    "action": "created",
+    "seed": 1,
+    "sha": "53d028278afd138957dc91fbc5c2b99e77e2596968be0add5979c3ee28d710b2"
+   },
+   "second": {
+    "action": "skipped_existing",
+    "seed": 1,
+    "sha": "53d028278afd138957dc91fbc5c2b99e77e2596968be0add5979c3ee28d710b2"
+   },
+   "receipt_unchanged": true,
+   "stale_partial_quarantined": true,
+   "scope": "atomic receipt replace + resume skip; partial quarantined, never deleted"
+  }
+ },
+ "prohibited_actions_not_taken": [
+  "no format/init of unknown devices",
+  "no deletion of original directories",
+  "no external-storage search",
+  "no infrastructure mutation"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "rc74rec-persistence-qualification/1",
+ "timestamp_utc": "2026-12-05T23:37:44Z",
+ "P1_fresh_process": {
+  "status": "PASS",
+  "detail": {
+   "model_sha": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+   "vae_sha": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "gcn": "gfx1100",
+   "evidence_readback": true
+  }
+ },
+ "P2_fresh_workspace": {
+  "status": "PASS",
+  "root": "/data/rc74rec_p2_ruc7j2wi",
+  "tarball_sha256": "6b0a829cf00cec77428c248905535922a70ac469e26c80c8ea373898c05b9683",
+  "patch_sha256": "e55fb23c4080e2c394804f857afaed2430d96272a2d8682a771126c94a05bf06",
+  "patch_applies_clean": true,
+  "patched_files_identical_to_live_tree": {
+   "gemv_py": true,
+   "cuda_graph": true,
+   "gemv_cu": true
+  },
+  "rows1_default_off_in_reconstructed_source": true,
+  "scope": "source-level reconstruction; a second full venv was not rebuilt in this drill"
+ },
+ "P3_fresh_session": {
+  "status": "NOT_RUN",
+  "reason": "no second host/session can be created from inside this container; /data is container-local overlayfs, the only persistent mount is the 25GB NFS /workspace"
+ },
+ "P4_checkpoint_restore": {
+  "status": "PASS",
+  "first": {
+   "action": "created",
+   "seed": 1,
+   "sha": "53d028278afd138957dc91fbc5c2b99e77e2596968be0add5979c3ee28d710b2"
+  },
+  "second": {
+   "action": "skipped_existing",
+   "seed": 1,
+   "sha": "53d028278afd138957dc91fbc5c2b99e77e2596968be0add5979c3ee28d710b2"
+  },
+  "receipt_unchanged": true,
+  "stale_partial_quarantined": true,
+  "scope": "atomic receipt replace + resume skip; partial quarantined, never deleted"
+ }
+}
