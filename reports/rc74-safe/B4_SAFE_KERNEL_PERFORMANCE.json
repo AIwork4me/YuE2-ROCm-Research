@@ -1,0 +1,341 @@
+{
+ "schema": "rc74safe-kernel-perf/1",
+ "device": "AMD Radeon Pro W7900D",
+ "gcn_arch": "gfx1100",
+ "l2_cache_bytes": 6291456,
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "method": "CUDA events avoided; perf_counter around synchronized call; cold = 64MB L2-flush write before each rep; warm = 30 back-to-back",
+ "shapes": {
+  "q_proj": {
+   "shape": [
+    2048,
+    2048
+   ],
+   "weight_bytes": 8388608,
+   "logical_bytes": 8396800,
+   "rows4": {
+    "cold_ms_median": 0.043489970266819,
+    "cold_ms_min": 0.04143896512687206,
+    "cold_ms_max": 0.1059890491887927,
+    "warm_ms_median": 0.04162994446232915,
+    "warm_ms_p95": 0.04354992415755987,
+    "warm_cv": 0.02578546863636229,
+    "logical_gbps_cold": 193.07440194794526,
+    "logical_gbps_warm": 201.70096569785835
+   },
+   "rows1": {
+    "cold_ms_median": 0.035800039768218994,
+    "cold_ms_min": 0.03520993050187826,
+    "cold_ms_max": 0.038860016502439976,
+    "warm_ms_median": 0.03530899994075298,
+    "warm_ms_p95": 0.03597990144044161,
+    "warm_cv": 0.05386556395345165,
+    "logical_gbps_cold": 234.54722548811654,
+    "logical_gbps_warm": 237.80905757992232
+   },
+   "cold_speedup_rows1": 1.2148022892819978,
+   "warm_speedup_rows1": 1.1790179425127432
+  },
+  "k_proj": {
+   "shape": [
+    1024,
+    2048
+   ],
+   "weight_bytes": 4194304,
+   "logical_bytes": 4200448,
+   "rows4": {
+    "cold_ms_median": 0.03901903983205557,
+    "cold_ms_min": 0.038158963434398174,
+    "cold_ms_max": 0.04231906495988369,
+    "warm_ms_median": 0.03833399387076497,
+    "warm_ms_p95": 0.0388389453291893,
+    "warm_cv": 0.01758784630103686,
+    "logical_gbps_cold": 107.65123944821364,
+    "logical_gbps_warm": 109.57501621565784
+   },
+   "rows1": {
+    "cold_ms_median": 0.03381003625690937,
+    "cold_ms_min": 0.03353995271027088,
+    "cold_ms_max": 0.03595906309783459,
+    "warm_ms_median": 0.033149553928524256,
+    "warm_ms_p95": 0.03379001282155514,
+    "warm_cv": 0.06519038433924276,
+    "logical_gbps_cold": 124.23671977404645,
+    "logical_gbps_warm": 126.71205196476666
+   },
+   "cold_speedup_rows1": 1.1540667846542665,
+   "warm_speedup_rows1": 1.1563954662382243
+  },
+  "v_proj": {
+   "shape": [
+    1024,
+    2048
+   ],
+   "weight_bytes": 4194304,
+   "logical_bytes": 4200448,
+   "rows4": {
+    "cold_ms_median": 0.04017003811895847,
+    "cold_ms_min": 0.038409954868257046,
+    "cold_ms_max": 0.04933890886604786,
+    "warm_ms_median": 0.038483995012938976,
+    "warm_ms_p95": 0.039089005440473557,
+    "warm_cv": 0.010138930252408222,
+    "logical_gbps_cold": 104.56669191004764,
+    "logical_gbps_warm": 109.1479197673666
+   },
+   "rows1": {
+    "cold_ms_median": 0.03302004188299179,
+    "cold_ms_min": 0.03275997005403042,
+    "cold_ms_max": 0.034550088457763195,
+    "warm_ms_median": 0.03311951877549291,
+    "warm_ms_p95": 0.033610034734010696,
+    "warm_cv": 0.011996099629135936,
+    "logical_gbps_cold": 127.20904518790444,
+    "logical_gbps_warm": 126.82696353390739
+   },
+   "cold_speedup_rows1": 1.2165350444225074,
+   "warm_speedup_rows1": 1.1619732543159886
+  },
+  "o_proj": {
+   "shape": [
+    2048,
+    2048
+   ],
+   "weight_bytes": 8388608,
+   "logical_bytes": 8396800,
+   "rows4": {
+    "cold_ms_median": 0.041579012759029865,
+    "cold_ms_min": 0.04137994255870581,
+    "cold_ms_max": 0.04458997864276171,
+    "warm_ms_median": 0.04137400537729263,
+    "warm_ms_p95": 0.04194909706711769,
+    "warm_cv": 0.011390496754505918,
+    "logical_gbps_cold": 201.94803682962473,
+    "logical_gbps_warm": 202.94868537452336
+   },
+   "rows1": {
+    "cold_ms_median": 0.03552902489900589,
+    "cold_ms_min": 0.03500899765640497,
+    "cold_ms_max": 0.03718992229551077,
+    "warm_ms_median": 0.03514945274218917,
+    "warm_ms_p95": 0.035609002225100994,
+    "warm_cv": 0.008022903132255834,
+    "logical_gbps_cold": 236.33634820737635,
+    "logical_gbps_warm": 238.88849882210238
+   },
+   "cold_speedup_rows1": 1.170282969409421,
+   "warm_speedup_rows1": 1.1770881805972546
+  },
+  "gate_proj": {
+   "shape": [
+    6144,
+    2048
+   ],
+   "weight_bytes": 25165824,
+   "logical_bytes": 25182208,
+   "rows4": {
+    "cold_ms_median": 0.05252892151474953,
+    "cold_ms_min": 0.051239971071481705,
+    "cold_ms_max": 0.054889009334146976,
+    "warm_ms_median": 0.05264399806037545,
+    "warm_ms_p95": 0.0543099595233798,
+    "warm_cv": 0.019486617845332743,
+    "logical_gbps_cold": 479.3970116620255,
+    "logical_gbps_warm": 478.3490792458327
+   },
+   "rows1": {
+    "cold_ms_median": 0.05103892181068659,
+    "cold_ms_min": 0.04980992525815964,
+    "cold_ms_max": 0.052888994105160236,
+    "warm_ms_median": 0.050123955588787794,
+    "warm_ms_p95": 0.05174009129405022,
+    "warm_cv": 0.017828423621321615,
+    "logical_gbps_cold": 493.3922407962646,
+    "logical_gbps_warm": 502.3986575718896
+   },
+   "cold_speedup_rows1": 1.0291934008635535,
+   "warm_speedup_rows1": 1.0502762090897584
+  },
+  "up_proj": {
+   "shape": [
+    6144,
+    2048
+   ],
+   "weight_bytes": 25165824,
+   "logical_bytes": 25182208,
+   "rows4": {
+    "cold_ms_median": 0.05260901525616646,
+    "cold_ms_min": 0.05236896686255932,
+    "cold_ms_max": 0.05647900979965925,
+    "warm_ms_median": 0.05277444142848253,
+    "warm_ms_p95": 0.05336897447705269,
+    "warm_cv": 0.007911869352396591,
+    "logical_gbps_cold": 478.66716146237536,
+    "logical_gbps_warm": 477.1667367455846
+   },
+   "rows1": {
+    "cold_ms_median": 0.05261995829641819,
+    "cold_ms_min": 0.051928916946053505,
+    "cold_ms_max": 0.0536689767614007,
+    "warm_ms_median": 0.05008396692574024,
+    "warm_ms_p95": 0.051678973250091076,
+    "warm_cv": 0.027536515066424315,
+    "logical_gbps_cold": 478.56761607722785,
+    "logical_gbps_warm": 502.7997889491819
+   },
+   "cold_speedup_rows1": 0.9997920363184234,
+   "warm_speedup_rows1": 1.0537192772036503
+  },
+  "down_proj": {
+   "shape": [
+    2048,
+    6144
+   ],
+   "weight_bytes": 25165824,
+   "logical_bytes": 25182208,
+   "rows4": {
+    "cold_ms_median": 0.059799058362841606,
+    "cold_ms_min": 0.05894899368286133,
+    "cold_ms_max": 0.06410002242773771,
+    "warm_ms_median": 0.05992903606966138,
+    "warm_ms_p95": 0.060349004343152046,
+    "warm_cv": 0.010575565452218244,
+    "logical_gbps_cold": 421.11378823396177,
+    "logical_gbps_warm": 420.20045125919023
+   },
+   "rows1": {
+    "cold_ms_median": 0.047558918595314026,
+    "cold_ms_min": 0.04717893898487091,
+    "cold_ms_max": 0.04960899241268635,
+    "warm_ms_median": 0.04698499105870724,
+    "warm_ms_p95": 0.04801899194717407,
+    "warm_cv": 0.009702443635467203,
+    "logical_gbps_cold": 529.4949663233343,
+    "logical_gbps_warm": 535.9628134979339
+   },
+   "cold_speedup_rows1": 1.2573679160302353,
+   "warm_speedup_rows1": 1.2754931887670404
+  },
+  "lm_head": {
+   "shape": [
+    184704,
+    2048
+   ],
+   "weight_bytes": 756547584,
+   "logical_bytes": 756921088,
+   "rows4": {
+    "cold_ms_median": 1.131345983594656,
+    "cold_ms_min": 1.128506031818688,
+    "cold_ms_max": 1.1475359788164496,
+    "warm_ms_median": 1.0764319449663162,
+    "warm_ms_p95": 1.1098660761490464,
+    "warm_cv": 0.04603849238778013,
+    "logical_gbps_cold": 669.0447475625575,
+    "logical_gbps_warm": 703.1759801811583
+   },
+   "rows1": {
+    "cold_ms_median": 1.0195269715040922,
+    "cold_ms_min": 1.0153979528695345,
+    "cold_ms_max": 1.0213180212303996,
+    "warm_ms_median": 0.9558130404911935,
+    "warm_ms_p95": 0.9585580555722117,
+    "warm_cv": 0.0016870188885490087,
+    "logical_gbps_cold": 742.423799620844,
+    "logical_gbps_warm": 791.9133302586218
+   },
+   "cold_speedup_rows1": 1.1096773456866953,
+   "warm_speedup_rows1": 1.1261950814284103
+  },
+  "fused_qkv": {
+   "shape": [
+    4096,
+    2048
+   ],
+   "weight_bytes": 16777216,
+   "logical_bytes": 16789504,
+   "rows4": {
+    "cold_ms_median": 0.0469299266114831,
+    "cold_ms_min": 0.045828986912965775,
+    "cold_ms_max": 0.04996999632567167,
+    "warm_ms_median": 0.045849476009607315,
+    "warm_ms_p95": 0.04667905159294605,
+    "warm_cv": 0.018464044561675573,
+    "logical_gbps_cold": 357.75687737580745,
+    "logical_gbps_warm": 366.187478270895
+   },
+   "rows1": {
+    "cold_ms_median": 0.03983895294368267,
+    "cold_ms_min": 0.03963999915868044,
+    "cold_ms_max": 0.0405189348384738,
+    "warm_ms_median": 0.039464503061026335,
+    "warm_ms_p95": 0.039948965422809124,
+    "warm_cv": 0.011164173767686563,
+    "logical_gbps_cold": 421.4343691144207,
+    "logical_gbps_warm": 425.43305243290104
+   },
+   "cold_speedup_rows1": 1.1779909647179836,
+   "warm_speedup_rows1": 1.1617902786893708
+  },
+  "fused_gate_up": {
+   "shape": [
+    12288,
+    2048
+   ],
+   "weight_bytes": 50331648,
+   "logical_bytes": 50360320,
+   "rows4": {
+    "cold_ms_median": 0.18935801927000284,
+    "cold_ms_min": 0.1770480303093791,
+    "cold_ms_max": 0.19332696683704853,
+    "warm_ms_median": 0.07800396997481585,
+    "warm_ms_p95": 0.07914891466498375,
+    "warm_cv": 0.013701201234103363,
+    "logical_gbps_cold": 265.95292976840847,
+    "logical_gbps_warm": 645.6122684045338
+   },
+   "rows1": {
+    "cold_ms_median": 0.12063898611813784,
+    "cold_ms_min": 0.10793900582939386,
+    "cold_ms_max": 0.12992904521524906,
+    "warm_ms_median": 0.05504000000655651,
+    "warm_ms_p95": 0.06364996079355478,
+    "warm_cv": 0.08235482561135674,
+    "logical_gbps_cold": 417.4464791231234,
+    "logical_gbps_warm": 914.9767440770521
+   },
+   "cold_speedup_rows1": 1.5696254201321842,
+   "warm_speedup_rows1": 1.4172232915247784
+  }
+ },
+ "weighted_unfused_ms_per_token": {
+  "rows4": 10.34880755469203,
+  "rows1": 9.122081333771348,
+  "speedup": 1.1344787637859743
+ },
+ "weighted_fused_ms_per_token": {
+  "rows4": 10.585994459688663,
+  "rows1": 7.839371683076024,
+  "speedup": 1.350362616756923
+ },
+ "calls_per_token": {
+  "unfused": {
+   "q_proj": 28,
+   "k_proj": 28,
+   "v_proj": 28,
+   "o_proj": 28,
+   "gate_proj": 28,
+   "up_proj": 28,
+   "down_proj": 28,
+   "lm_head": 1
+  },
+  "fused": {
+   "fused_qkv": 28,
+   "o_proj": 28,
+   "fused_gate_up": 28,
+   "down_proj": 28,
+   "lm_head": 1
+  }
+ },
+ "bandwidth_scope": "logical bytes/time; hardware counters NOT read; not a physical GDDR6 utilization claim"
+}

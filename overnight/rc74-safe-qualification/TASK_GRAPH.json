@@ -1,0 +1,105 @@
+{
+ "schema": "task-graph/1",
+ "nodes": [
+  {
+   "id": "REC",
+   "status": "partial",
+   "deps": []
+  },
+  {
+   "id": "ENV_REBUILD",
+   "status": "pass_new_identity",
+   "deps": [
+    "REC"
+   ]
+  },
+  {
+   "id": "MODEL_VERIFY",
+   "status": "pass_exact_hash",
+   "deps": [
+    "REC"
+   ]
+  },
+  {
+   "id": "KERNEL_NUMERICS",
+   "status": "pass_bitwise",
+   "deps": [
+    "ENV_REBUILD",
+    "MODEL_VERIFY"
+   ]
+  },
+  {
+   "id": "FIXED_TRAJECTORY",
+   "status": "pass_bitwise",
+   "deps": [
+    "KERNEL_NUMERICS"
+   ]
+  },
+  {
+   "id": "NATURAL_AB",
+   "status": "pass_exact_sample_preserving",
+   "deps": [
+    "FIXED_TRAJECTORY"
+   ]
+  },
+  {
+   "id": "KERNEL_PERF",
+   "status": "pass",
+   "deps": [
+    "KERNEL_NUMERICS"
+   ]
+  },
+  {
+   "id": "SERVER_CLIENT_E2E",
+   "status": "pass",
+   "deps": [
+    "NATURAL_AB"
+   ]
+  },
+  {
+   "id": "SOAK",
+   "status": "partial_3_requests",
+   "deps": [
+    "NATURAL_AB"
+   ]
+  },
+  {
+   "id": "FIVE_METRIC",
+   "status": "blocked_missing_source",
+   "deps": [
+    "EVALUATOR_RECOVERY"
+   ]
+  },
+  {
+   "id": "GRAPH_OBSERVATION",
+   "status": "pass_fix",
+   "deps": []
+  },
+  {
+   "id": "GRAPH_RNG",
+   "status": "pass_sampler_level",
+   "deps": []
+  },
+  {
+   "id": "GRAPH_STEP",
+   "status": "not_observable",
+   "deps": [
+    "GRAPH_OBSERVATION"
+   ]
+  },
+  {
+   "id": "ERRATA",
+   "status": "pass",
+   "deps": []
+  },
+  {
+   "id": "DELIVERY",
+   "status": "in_progress",
+   "deps": [
+    "ERRATA",
+    "NATURAL_AB",
+    "KERNEL_PERF"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "checkpoint/1",
+ "state": "delivery_ready",
+ "completed": [
+  "recovery",
+  "kernel numerics",
+  "fixed trajectory",
+  "natural A/B",
+  "server E2E",
+  "soak",
+  "errata",
+  "graph observation"
+ ],
+ "pending": [
+  "five-metric pilot (blocked)",
+  "push/PR CI confirmation",
+  "full stability soak"
+ ],
+ "resume_commands": [
+  "bash experiments/run_natural_ab.sh",
+  "python scripts/rc74safe_kernel_gate.py",
+  "python scripts/rc74safe_server_e2e.py --arm S3 --out ..."
+ ]
+}

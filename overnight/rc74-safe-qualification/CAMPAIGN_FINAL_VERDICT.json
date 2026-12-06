@@ -1,0 +1,226 @@
+{
+ "schema": "campaign-final-verdict/1",
+ "campaign": "rc74-safe-qualification",
+ "generated_utc": "2026-12-06T00:50:00Z",
+ "overall_verdict": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING",
+ "rc75_admission": "NOT_GRANTED",
+ "recovery": {
+  "STORAGE_INCIDENT_RCA": {
+   "verdict": "PASS",
+   "evidence": "reports/rc74-recover/STORAGE_INCIDENT_RCA.md",
+   "scope": "host-visible; /data is overlayfs, /workspace is the only persistent NFS mount"
+  },
+  "HISTORICAL_ASSET_RECOVERY": {
+   "verdict": "PARTIAL",
+   "evidence": "reports/rc74-recover/RECOVERY_ASSET_MANIFEST.json",
+   "limitation": "evaluator+dataset+raw traces lost/blocked; model/VAE exact by hash; armA/armB exact on NFS"
+  },
+  "RUNTIME_RECONSTRUCTION": {
+   "verdict": "PASS_NEW_IDENTITY",
+   "evidence": "runtime commit 9bab089; patch sha256 8a95f6ae...",
+   "limitation": "measured tree e14af062f2 not locatable"
+  },
+  "MODEL_IDENTITY": {
+   "verdict": "PASS",
+   "evidence": "model 1d55c42c...e59e9; VAE b6d28362...5044 match official pins",
+   "scope": "content identity, new file custody"
+  },
+  "EVALUATOR_RECOVERY": {
+   "verdict": "BLOCKED_MISSING_SOURCE",
+   "evidence": "reports/rc74-recover/EVALUATOR_ENVIRONMENT_LOCK.json"
+  },
+  "PERSISTENT_STORAGE_ADMISSION": {
+   "verdict": "PARTIAL",
+   "evidence": "NFS 25GB 98% used; /data ephemeral"
+  },
+  "FRESH_PROCESS_RECOVERY": {
+   "verdict": "PASS",
+   "evidence": "PERSISTENCE_QUALIFICATION.json P1"
+  },
+  "FRESH_WORKSPACE_RECOVERY": {
+   "verdict": "PASS_SOURCE_ONLY",
+   "evidence": "P2 rebuild from frozen tarball+patch",
+   "limitation": "no second full venv"
+  },
+  "FRESH_SESSION_RECOVERY": {
+   "verdict": "NOT_RUN",
+   "reason": "no second session/host"
+  },
+  "CHECKPOINT_RESTORE": {
+   "verdict": "PASS",
+   "evidence": "P4 atomic receipt + resume skip + quarantine"
+  }
+ },
+ "b4_safe": {
+  "B3_BASELINE_IDENTITY": {
+   "verdict": "PASS_NEW_IDENTITY",
+   "evidence": "S0 rows4/unfused on reconstructed runtime; fresh matched baseline, historical numbers not reused"
+  },
+  "ROWS1_REAL_WEIGHT_QUALIFICATION": {
+   "verdict": "PASS",
+   "evidence": "10 shapes, rows1==rows4 bitwise; dispatch counts"
+  },
+  "FUSED_QKV_QUALIFICATION": {
+   "verdict": "PASS",
+   "evidence": "fused vs separate bitwise (3 layers, real activations)"
+  },
+  "FUSED_GATE_UP_QUALIFICATION": {
+   "verdict": "PASS",
+   "evidence": "fused vs separate bitwise (3 layers)"
+  },
+  "HIP_SHUFFLE_CORRECTNESS": {
+   "verdict": "PASS",
+   "evidence": "2-arg shuffle correct; 4-arg mask-first physical repro returns 2^34; static scan clean"
+  },
+  "FIXED_TRAJECTORY_NUMERICAL_GATE": {
+   "verdict": "PASS",
+   "evidence": "96 steps x EN/ZH, all arms bitwise"
+  },
+  "FIXED_WORKLOAD_PERFORMANCE": {
+   "verdict": "PASS",
+   "evidence": "aggregate AR 1.2001x (gate >=1.10); kernel weighted 1.1345/1.3504x"
+  },
+  "ABC_TOKEN_EQUIVALENCE": {
+   "verdict": "PASS",
+   "evidence": "8/8 pairs identical"
+  },
+  "SEMANTIC_TOKEN_EQUIVALENCE": {
+   "verdict": "PASS",
+   "evidence": "8/8 pairs identical"
+  },
+  "PCM_EQUIVALENCE": {
+   "verdict": "PASS",
+   "evidence": "8/8 PCM16/PCMf32/WAV identical; server WAV identical"
+  },
+  "SAMPLE_PRESERVATION": {
+   "verdict": "EXACT_SAMPLE_PRESERVING",
+   "evidence": "reports/rc74-safe/SAMPLE_PRESERVATION_MATRIX.csv",
+   "scope": "4 requests (EN/ZH short/long), S0/S3 + S1/S2 decomposition"
+  },
+  "NATURAL_DUAL_EOS": {
+   "verdict": "PASS",
+   "evidence": "12/12 final-roster songs"
+  },
+  "ODE32": {
+   "verdict": "PASS",
+   "evidence": "synthesize steps=32 in every song"
+  },
+  "FULL_SERVER_E2E": {
+   "verdict": "PASS",
+   "evidence": "68.714 -> 59.135 s (1.162x)"
+  },
+  "FULL_CLIENT_E2E": {
+   "verdict": "PASS",
+   "evidence": "68.745 -> 59.164 s; RTF 1.1488 -> 0.9887 (1.162x)"
+  },
+  "RUNTIME_STABILITY": {
+   "verdict": "PARTIAL",
+   "evidence": "3-request soak, 0 failures, VRAM growth -0.8MB",
+   "limitation": "cancellation/timeout and 12-request soak NOT_RUN"
+  },
+  "FIVE_METRIC_COMPLETENESS": {
+   "verdict": "FAIL_BLOCKED",
+   "value": "0/5",
+   "evidence": "B4_SAFE_QUALITY_VERDICT.json"
+  },
+  "QUALITY_ACCEPTANCE": {
+   "verdict": "NOT_ESTABLISHED"
+  },
+  "B4_SAFE_FREEZE": {
+   "verdict": "PASS",
+   "evidence": "reports/rc74-safe/B4_SAFE_FREEZE_MANIFEST.json"
+  },
+  "B4_SAFE_CANDIDATE_STATUS": {
+   "verdict": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING"
+  }
+ },
+ "b4_graph": {
+  "LOGITS_OBSERVATION_CORRECTNESS": {
+   "verdict": "PASS_FIXED",
+   "evidence": "reports/rc74-graph/GRAPH_LOGITS_OBSERVATION_RCA.md",
+   "finding": "MEASUREMENT_BUG / STALE_BUFFER"
+  },
+  "GRAPH_NUMERICAL_CORRECTNESS": {
+   "verdict": "EAGER_PASS__STEP_GRAPH_NOT_ESTABLISHED",
+   "evidence": "D2 eager bitwise; step graph MEASUREMENT_UNOBSERVABLE (DeepSelect SM110)"
+  },
+  "GRAPH_RNG_IDENTITY": {
+   "verdict": "PASS_SAMPLER_LEVEL",
+   "evidence": "reports/rc74-graph/GRAPH_RNG_IDENTITY_MATRIX.json"
+  },
+  "FIRST_DIVERGENCE": {
+   "verdict": "NOT_RUN",
+   "reason": "step graph not observable in reconstructed tree"
+  },
+  "COUNTERFACTUAL_REPLAY": {
+   "verdict": "NOT_RUN"
+  },
+  "FORWARD_INTERVENTION": {
+   "verdict": "NOT_RUN"
+  },
+  "REVERSE_INTERVENTION": {
+   "verdict": "NOT_RUN"
+  },
+  "G30_CLOSURE": {
+   "verdict": "NOT_ESTABLISHED"
+  },
+  "GRAPH_INCREMENTAL_PERFORMANCE": {
+   "verdict": "NOT_RUN"
+  },
+  "GRAPH_RESEARCH_STATUS": {
+   "verdict": "RESEARCH_ONLY__NOT_QUALIFIED"
+  }
+ },
+ "integration": {
+  "PR42_SCIENTIFIC_ERRATA": {
+   "verdict": "PASS",
+   "evidence": "reports/rc807-r2/PR42_PERFORMANCE_ERRATA.json"
+  },
+  "WORKER_INTEGRATION": {
+   "verdict": "STANDALONE_PASS__PRODUCTION_ENTRY_NOT_WIRED",
+   "evidence": "reports/rc807-r2/WORKER_INTEGRATION_VERDICT.json"
+  },
+  "CI_TEST_COVERAGE": {
+   "verdict": "PASS_PENDING_EXACT_HEAD",
+   "evidence": ".github/workflows/ci.yml + rc807r2-cpu.yml"
+  },
+  "ASSET_DISPOSITION_CORRECTNESS": {
+   "verdict": "PASS",
+   "evidence": "per-PR diff, content-addressed evidence, no hardcoded READY"
+  },
+  "HISTORICAL_PR_SUPERSESSION": {
+   "verdict": "PASS__ALL_RETAIN_OPEN",
+   "evidence": "reports/rc807-r2/HISTORICAL_PR_SUPERSESSION.json"
+  },
+  "PUBLIC_EVIDENCE_HYGIENE": {
+   "verdict": "PASS",
+   "evidence": "scripts/public_evidence_guard.py (structured scan only; prose/CSV manual review)"
+  },
+  "CLEAN_SOURCE_PROVENANCE": {
+   "verdict": "PASS",
+   "evidence": "runtime patch + commit + model hashes"
+  },
+  "GITHUB_DELIVERY": {
+   "verdict": "DELIVERED_DRAFT",
+   "evidence": "PRs #43 587ed29, #44 b9c9fbc (final head in PR), #45 f00a5e9, #46 42694ec"
+  },
+  "EXACT_HEAD_CI": {
+   "verdict": "PASS",
+   "scope": "cpu-tests success on all four evidence heads; PR D includes errata/worker/HIP static steps"
+  },
+  "INDEPENDENT_REVIEW": {
+   "verdict": "NOT_RUN",
+   "reason": "same-agent self-audit only; no independent reviewer"
+  },
+  "RC75_ADMISSION": {
+   "verdict": "NOT_GRANTED",
+   "evidence": "reports/rc74-safe/RC75_BLOCKER_LEDGER.json"
+  }
+ },
+ "remaining_blockers": [
+  "WildSongBench evaluator bundle + 192-prompt roster unavailable",
+  "stability soak scope limited",
+  "no second physical host",
+  "NFS workspace capacity"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "rc74safe-server-client-e2e/1",
+ "request": {
+  "style": "acoustic folk, fingerpicked guitar, warm male vocal, 92 bpm",
+  "seed": 831001,
+  "cot": "full",
+  "ode_steps": 32,
+  "abc_max_tokens": 1024,
+  "semantic_max_tokens": 2048
+ },
+ "arms": {
+  "S0": {
+   "status": "PASS",
+   "server_boot_s": 24.49,
+   "client_e2e_s": 68.745,
+   "client_full_rtf": 1.148846,
+   "server_inference_time_s": 68.71434113592841,
+   "peak_memory_mb": 13758.0,
+   "audio": {
+    "duration_s": 59.839,
+    "sample_rate": 48000,
+    "wav_sha256": "521e978dee766b0d76cbdffc6d31e08482586ce2ecfb491c7b94bcf0e2cac873"
+   },
+   "profile": {
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_JIT_GEMV_ROWS1": "0",
+    "SGLANG_YUE2_FUSED_GEMV": "0",
+    "SGLANG_YUE2_STEP_GRAPH": "0"
+   }
+  },
+  "S3": {
+   "status": "PASS",
+   "server_boot_s": 24.03,
+   "client_e2e_s": 59.164,
+   "client_full_rtf": 0.988725,
+   "server_inference_time_s": 59.13460084795952,
+   "peak_memory_mb": 15550.0,
+   "audio": {
+    "duration_s": 59.839,
+    "sample_rate": 48000,
+    "wav_sha256": "521e978dee766b0d76cbdffc6d31e08482586ce2ecfb491c7b94bcf0e2cac873"
+   },
+   "profile": {
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_JIT_GEMV_ROWS1": "1",
+    "SGLANG_YUE2_FUSED_GEMV": "1",
+    "SGLANG_YUE2_STEP_GRAPH": "0"
+   }
+  }
+ },
+ "client_speedup_S0_over_S3": 1.1619,
+ "client_rtf_improvement": 0.1394,
+ "server_inference_speedup": 1.162,
+ "audio_wav_identical": true,
+ "clock": "client time.monotonic around one HTTP POST; server response inference_time_s",
+ "note": "one request per server boot; identical audio hash proves sample preservation through the HTTP path"
+}

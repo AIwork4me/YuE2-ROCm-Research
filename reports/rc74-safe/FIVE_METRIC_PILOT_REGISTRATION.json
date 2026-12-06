@@ -1,0 +1,33 @@
+{
+  "schema": "rc74safe-five-metric-registration/1",
+  "status": "BLOCKED_MISSING_SOURCE",
+  "registration_time_utc": "2026-12-05T23:30:00Z",
+  "frozen_before_candidate_results": true,
+  "official_contract": {
+    "dataset": "WildSongBench, pinned 192 prompts (historical revision e361b85a)",
+    "selector": "official best-of-2 candidate selection",
+    "metrics": ["SongBench", "PER", "MuLan", "AllMusicCaps", "Q3O"],
+    "per_protocol": "four ASR repeats, official reference phoneme counts",
+    "q3o": "corrected full-audio processor, no 30s truncation, frozen judge"
+  },
+  "pilot_design_if_unblocked": {
+    "prompts": 4,
+    "candidates_per_prompt": 2,
+    "arms": ["S0 frozen B3", "S3 B4-Safe"],
+    "fresh_audio": 16,
+    "stats": "per-prompt paired differences; prompt-clustered bootstrap >=20000; fixed seed",
+    "acceptance_margins": "NOT_SET: no B3 scorer repeatability data available; exploratory screen only"
+  },
+  "blockers": [
+    "huggingface.co/api/models/m-a-p/WildSongBench -> 404",
+    "hf-mirror.com/api/models/m-a-p/WildSongBench -> 404",
+    "GitHub repository search 'WildSongBench' -> 0 results",
+    "wsb_metrics bundle absent from host (filesystem search)",
+    "no authorized copy of the 192-prompt roster on /workspace"
+  ],
+  "policy": [
+    "no historical metric value may be used as a B4-Safe score",
+    "no substitute metric/data may be presented as official",
+    "FIVE_METRIC_COMPLETENESS stays 0/5 until all five evaluators run on freshly generated audio"
+  ]
+}

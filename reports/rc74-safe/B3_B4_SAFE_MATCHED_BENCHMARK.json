@@ -1,0 +1,102 @@
+{
+ "schema": "rc74safe-matched-benchmark/1",
+ "raw_receipts": "ephemeral /data (not committed); sanitized copies committed",
+ "requests": [
+  "en_long",
+  "en_short",
+  "zh_long",
+  "zh_short"
+ ],
+ "arms": {
+  "S0": {
+   "requests": 4,
+   "ar_tokens": 16476,
+   "ar_s": 386.368,
+   "nar_s": 93.406,
+   "vae_s": 13.047,
+   "total_s": 492.82,
+   "audio_s": 467.956,
+   "aggregate_ar_ms_per_token": 23.4504,
+   "aggregate_ar_nar_rtf": 1.025255,
+   "aggregate_full_e2e_rtf": 1.053133,
+   "mean_total_s": 123.205,
+   "p50_total_s": 100.988,
+   "p95_total_s": 250.613,
+   "all_natural_dual_eos": true,
+   "failed_or_truncated": 0,
+   "max_audio_peak": 1.077376365661621
+  },
+  "S1": {
+   "requests": 2,
+   "ar_tokens": 4201,
+   "ar_s": 76.656,
+   "nar_s": 17.825,
+   "vae_s": 4.318,
+   "total_s": 98.799,
+   "audio_s": 103.478,
+   "aggregate_ar_ms_per_token": 18.2471,
+   "aggregate_ar_nar_rtf": 0.913054,
+   "aggregate_full_e2e_rtf": 0.954783,
+   "mean_total_s": 49.4,
+   "p50_total_s": 49.4,
+   "p95_total_s": 63.234,
+   "all_natural_dual_eos": true,
+   "failed_or_truncated": 0,
+   "max_audio_peak": 0.8878247737884521
+  },
+  "S2": {
+   "requests": 2,
+   "ar_tokens": 4201,
+   "ar_s": 86.526,
+   "nar_s": 17.923,
+   "vae_s": 4.394,
+   "total_s": 108.842,
+   "audio_s": 103.478,
+   "aggregate_ar_ms_per_token": 20.5965,
+   "aggregate_ar_nar_rtf": 1.009384,
+   "aggregate_full_e2e_rtf": 1.051837,
+   "mean_total_s": 54.421,
+   "p50_total_s": 54.421,
+   "p95_total_s": 69.212,
+   "all_natural_dual_eos": true,
+   "failed_or_truncated": 0,
+   "max_audio_peak": 0.8878247737884521
+  },
+  "S3": {
+   "requests": 4,
+   "ar_tokens": 16476,
+   "ar_s": 321.968,
+   "nar_s": 92.943,
+   "vae_s": 12.75,
+   "total_s": 427.662,
+   "audio_s": 467.956,
+   "aggregate_ar_ms_per_token": 19.5416,
+   "aggregate_ar_nar_rtf": 0.886645,
+   "aggregate_full_e2e_rtf": 0.913894,
+   "mean_total_s": 106.915,
+   "p50_total_s": 86.822,
+   "p95_total_s": 219.272,
+   "all_natural_dual_eos": true,
+   "failed_or_truncated": 0,
+   "max_audio_peak": 1.077376365661621
+  }
+ },
+ "S3_vs_S0": {
+  "aggregate_ar_speedup": 1.2,
+  "aggregate_ar_nar_rtf_improvement": 0.1352,
+  "aggregate_full_e2e_rtf_improvement": 0.1322
+ },
+ "sample_preservation": {
+  "exact_sample_preserving_requests": true,
+  "pairs": 8,
+  "all_tokens_pcm_identical": true
+ },
+ "timing_semantics": {
+  "ar_s": "AR pipeline (ABC + semantic) measured inside the process",
+  "nar_s": "full-context NAR ODE(32)",
+  "vae_s": "tiled VAE decode to CPU",
+  "total_generation_s": "AR+NAR+VAE inside the generation process; excludes model load",
+  "full_e2e_rtf": "total_generation_s / audio duration; NOT network/client E2E",
+  "client_e2e": "NOT_RUN in this direct-pipeline harness"
+ }
+}
