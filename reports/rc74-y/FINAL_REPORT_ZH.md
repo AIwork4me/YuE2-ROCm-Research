@@ -122,8 +122,10 @@ S0 数值由音频逐字节相同映射（不冒充独立运行）；单候选�
 
 * B4-Safe 之后瓶颈：Semantic AR。未发现新的端到端合格候选；1.5×/2× 均未
   达到（当前 1.022×，需再提升 1.47×/1.96×）。
-* rocprofv3 trace 本轮未采集（GPU 独占优先质量）；关键路径来自生产 HTTP
-  阶段计时。作者 PR 中 step graph/DeepSelect/fused decode/fast NAR/FA3 在
+* rocprofv3 trace 受运行时 ABI 不匹配阻断（host rocprofv3 1.1.0 无法附加
+  wheel 内 ROCm 7.14.1：`undefined symbol hsa_amd_vmem_export_fabric_handle,
+  version ROCR_1`）；关键路径来自生产 HTTP 阶段计时，未把 profiler 数据当作
+  性能成绩。作者 PR 中 step graph/DeepSelect/fused decode/fast NAR/FA3 在
   gfx1100 不适用，未移植。
 * ABC-only 时长：ABC 小节/BPM 估计时长 R²=0.9949、MAE=1.86 s；语义 token
   与音频严格 25 帧/s。D3 选择在 180s±10s 命中率 11.4%→14.8%，30/40/60/120s

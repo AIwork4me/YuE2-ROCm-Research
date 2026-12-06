@@ -10,5 +10,7 @@
 * **Semantic AR is the critical path (~75%)** and is memory-bandwidth bound:
   each decode step reads the model weights; rows1 GEMV is already used.
   Kernel-level micro-optimizations cannot close a 1.5x end-to-end gap alone.
-* **Profiler trace was deferred** to protect the exclusive GPU lease for the
-  quality campaign; the stage timing in this report is production-path data.
+* **rocprofv3 trace is BLOCKED**: host rocprofv3 1.1.0 cannot attach to the
+  wheel-bundled ROCm 7.14.1 runtime (`undefined symbol
+  hsa_amd_vmem_export_fabric_handle, version ROCR_1`). No profiler numbers are
+  reported as performance. Stage timings come from the production HTTP path.
