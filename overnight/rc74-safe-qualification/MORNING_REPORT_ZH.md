@@ -99,10 +99,15 @@ S3 Client RTF **0.9887**（≈1.011× 实时），S0 为 1.1488（0.870× 实时
 
 | Mission | PR | Exact HEAD | CI | Status |
 |---|---|---|---|---|
-| RC7.4-RECOVER | (created below) | | | Draft |
-| RC7.4-PERF.3-SAFE | (created below) | | | Draft |
-| RC7.4-CAUSE.3-GRAPH | (created below) | | | Draft |
-| RC807-R.2 | (created below) | | | Draft |
+| RC7.4-RECOVER | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/43 | 587ed29 (evidence commit) | cpu-tests success | Draft, mergeable |
+| RC7.4-PERF.3-SAFE | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/44 | b9c9fbc (evidence commit; final head in PR) | cpu-tests success | Draft, mergeable |
+| RC7.4-CAUSE.3-GRAPH | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/45 | f00a5e9 | cpu-tests success | Draft, mergeable |
+| RC807-R.2 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/46 | 42694ec | cpu-tests success (includes errata/worker/HIP static steps) | Draft, mergeable |
+
+All four branches are based on `main`; PR42 was neither merged nor closed. The
+only GitHub Actions run that failed to initialize was the standalone
+`rc807r2-cpu.yml` added by the first push (0 jobs); it was removed and the same
+tests were folded into the existing `cpu-tests` workflow, which now passes.
 
 ## 5. Resource accounting (measured/estimated)
 

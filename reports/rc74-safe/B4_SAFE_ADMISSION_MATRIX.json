@@ -1,28 +1,89 @@
 {
-  "schema": "rc74safe-admission-matrix/1",
-  "candidate": "B4-SAFE-RC74",
-  "gate_verdict": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING",
-  "gates": {
-    "Environment identity": {"status": "PASS", "evidence": "reports/rc74-recover/RUNTIME_ENVIRONMENT_LOCK.json", "scope": "reconstructed new identity on the same physical GPU"},
-    "Persistent evidence": {"status": "PASS_IN_DECLARED_SCOPE", "evidence": "reports/rc74-recover/PERSISTENCE_QUALIFICATION.json", "limitation": "/data ephemeral; raw audio/tokens withheld from git"},
-    "Real model weights": {"status": "PASS", "evidence": "model/vae SHA-256 equal official pins"},
-    "Actual production kernels": {"status": "PASS", "evidence": "dispatch counters in natural receipts (rows1/fused > 0, rows4 = 0 in S3)"},
-    "Fixed-trajectory correctness": {"status": "PASS", "evidence": "96 steps x 2 requests, all arms bitwise vs S0"},
-    "Sample preservation": {"status": "PASS_EXACT", "evidence": "8/8 S0-vs-Sx pairs: ABC tokens, semantic tokens, WAV, PCM identical; server WAV identical"},
-    "Sampling/RNG correctness": {"status": "PASS_FOR_B4_SAFE_PATH", "evidence": "reference sampler, identical tokens; graph RNG not in candidate"},
-    "Fixed-workload performance": {"status": "PASS", "evidence": "AR 1.2001x, kernel weighted 1.1345x/1.3504x"},
-    "Full Server E2E": {"status": "PASS", "evidence": "server inference 68.714 -> 59.135 s"},
-    "Full Client E2E": {"status": "PASS", "evidence": "client 68.745 -> 59.164 s, RTF 1.1488 -> 0.9887"},
-    "Natural dual EOS": {"status": "PASS", "evidence": "12/12 final-roster songs; en_long/zh_long with 4096 ABC"},
-    "ODE32": {"status": "PASS", "evidence": "synthesize(steps=32) in every song; receipts"},
-    "Runtime stability": {"status": "PARTIAL", "evidence": "3-request soak, 16 model loads, 0 failures; cancellation/timeout and 12-request soak NOT_RUN"},
-    "Five-metric completeness": {"status": "FAIL_BLOCKED", "value": "0/5", "evidence": "B4_SAFE_QUALITY_VERDICT.json"},
-    "Exploratory quality acceptance": {"status": "NOT_ESTABLISHED", "reason": "no evaluator"},
-    "Public clean provenance": {"status": "PASS", "evidence": "patch exported from clean runtime commit; evidence guard PASS"},
-    "Reproducibility": {"status": "PASS_IN_DECLARED_SCOPE", "evidence": "fresh-workspace reconstruction P2 + commands; second host NOT_RUN"},
-    "Exact-head CI": {"status": "PENDING_PUSH", "evidence": "checked after draft PR creation"}
+ "schema": "rc74safe-admission-matrix/1",
+ "candidate": "B4-SAFE-RC74",
+ "gate_verdict": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING",
+ "gates": {
+  "Environment identity": {
+   "status": "PASS",
+   "evidence": "reports/rc74-recover/RUNTIME_ENVIRONMENT_LOCK.json",
+   "scope": "reconstructed new identity on the same physical GPU"
   },
-  "blocking_gates_for_rc75": ["Five-metric completeness", "Exploratory quality acceptance", "Runtime stability (full soak)"],
-  "not_promoted": true,
-  "note": "B4-Safe may not replace B3 as the RC7.5 candidate until the five official metrics run on fresh audio and the stability scope is expanded."
+  "Persistent evidence": {
+   "status": "PASS_IN_DECLARED_SCOPE",
+   "evidence": "reports/rc74-recover/PERSISTENCE_QUALIFICATION.json",
+   "limitation": "/data ephemeral; raw audio/tokens withheld from git"
+  },
+  "Real model weights": {
+   "status": "PASS",
+   "evidence": "model/vae SHA-256 equal official pins"
+  },
+  "Actual production kernels": {
+   "status": "PASS",
+   "evidence": "dispatch counters in natural receipts (rows1/fused > 0, rows4 = 0 in S3)"
+  },
+  "Fixed-trajectory correctness": {
+   "status": "PASS",
+   "evidence": "96 steps x 2 requests, all arms bitwise vs S0"
+  },
+  "Sample preservation": {
+   "status": "PASS_EXACT",
+   "evidence": "8/8 S0-vs-Sx pairs: ABC tokens, semantic tokens, WAV, PCM identical; server WAV identical"
+  },
+  "Sampling/RNG correctness": {
+   "status": "PASS_FOR_B4_SAFE_PATH",
+   "evidence": "reference sampler, identical tokens; graph RNG not in candidate"
+  },
+  "Fixed-workload performance": {
+   "status": "PASS",
+   "evidence": "AR 1.2001x, kernel weighted 1.1345x/1.3504x"
+  },
+  "Full Server E2E": {
+   "status": "PASS",
+   "evidence": "server inference 68.714 -> 59.135 s"
+  },
+  "Full Client E2E": {
+   "status": "PASS",
+   "evidence": "client 68.745 -> 59.164 s, RTF 1.1488 -> 0.9887"
+  },
+  "Natural dual EOS": {
+   "status": "PASS",
+   "evidence": "12/12 final-roster songs; en_long/zh_long with 4096 ABC"
+  },
+  "ODE32": {
+   "status": "PASS",
+   "evidence": "synthesize(steps=32) in every song; receipts"
+  },
+  "Runtime stability": {
+   "status": "PARTIAL",
+   "evidence": "3-request soak, 16 model loads, 0 failures; cancellation/timeout and 12-request soak NOT_RUN"
+  },
+  "Five-metric completeness": {
+   "status": "FAIL_BLOCKED",
+   "value": "0/5",
+   "evidence": "B4_SAFE_QUALITY_VERDICT.json"
+  },
+  "Exploratory quality acceptance": {
+   "status": "NOT_ESTABLISHED",
+   "reason": "no evaluator"
+  },
+  "Public clean provenance": {
+   "status": "PASS",
+   "evidence": "patch exported from clean runtime commit; evidence guard PASS"
+  },
+  "Reproducibility": {
+   "status": "PASS_IN_DECLARED_SCOPE",
+   "evidence": "fresh-workspace reconstruction P2 + commands; second host NOT_RUN"
+  },
+  "Exact-head CI": {
+   "status": "PASS",
+   "evidence": "PR #44 cpu-tests success on evidence head b9c9fbc; final head recorded in PR metadata"
+  }
+ },
+ "blocking_gates_for_rc75": [
+  "Five-metric completeness",
+  "Exploratory quality acceptance",
+  "Runtime stability (full soak)"
+ ],
+ "not_promoted": true,
+ "note": "B4-Safe may not replace B3 as the RC7.5 candidate until the five official metrics run on fresh audio and the stability scope is expanded."
 }
