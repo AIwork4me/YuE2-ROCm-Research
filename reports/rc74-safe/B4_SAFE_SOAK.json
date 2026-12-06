@@ -1,0 +1,81 @@
+{
+ "schema": "rc74safe-soak/1",
+ "device": "AMD Radeon Pro W7900D",
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "profile": {
+  "rows1": true,
+  "fused": true,
+  "step_graph": false
+ },
+ "requests": [
+  {
+   "index": 0,
+   "request": "en_short",
+   "seed": 831001,
+   "wall_s": 62.33,
+   "audio_s": 63.52,
+   "abc_count": 1116,
+   "semantic_count": 1588,
+   "abc_eos": true,
+   "semantic_eos": true,
+   "finite": true,
+   "vram_allocated_mb": 7720.9,
+   "vram_reserved_mb": 10012.0,
+   "gemv_dispatch": {
+    "rows4": 0,
+    "rows1": 305554,
+    "fallback": 0,
+    "rows1_requests": 305554
+   }
+  },
+  {
+   "index": 1,
+   "request": "zh_short",
+   "seed": 832002,
+   "wall_s": 25.82,
+   "audio_s": 29.96,
+   "abc_count": 375,
+   "semantic_count": 749,
+   "abc_eos": true,
+   "semantic_eos": true,
+   "finite": true,
+   "vram_allocated_mb": 7721.4,
+   "vram_reserved_mb": 10662.0,
+   "gemv_dispatch": {
+    "rows4": 0,
+    "rows1": 432568,
+    "fallback": 0,
+    "rows1_requests": 432568
+   }
+  },
+  {
+   "index": 2,
+   "request": "en_short",
+   "seed": 831003,
+   "wall_s": 26.69,
+   "audio_s": 31.88,
+   "abc_count": 395,
+   "semantic_count": 797,
+   "abc_eos": true,
+   "semantic_eos": true,
+   "finite": true,
+   "vram_allocated_mb": 7720.1,
+   "vram_reserved_mb": 11216.0,
+   "gemv_dispatch": {
+    "rows4": 0,
+    "rows1": 567266,
+    "fallback": 0,
+    "rows1_requests": 567266
+   }
+  }
+ ],
+ "total_requests": 3,
+ "complete_songs": 3,
+ "failed": 0,
+ "all_natural_eos": true,
+ "vram_baseline_mb": 7434.4,
+ "vram_peak_allocated_mb": 12840.5,
+ "vram_growth_mb": -0.8,
+ "note": "consecutive in-process requests; server cancellation/timeout NOT_RUN"
+}

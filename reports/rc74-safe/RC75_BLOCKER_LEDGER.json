@@ -1,0 +1,13 @@
+{
+  "schema": "rc75-blocker-ledger/1",
+  "admission": "NOT_GRANTED",
+  "candidate_status": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING",
+  "blockers": [
+    {"id": "RC75-Q1", "blocker": "WildSongBench evaluator bundle unavailable (HF 404, no mirror, absent on host)", "owner": "project owner / evaluator custodian", "unblocks": ["SongBench", "PER", "MuLan", "AllMusicCaps", "Q3O"]},
+    {"id": "RC75-Q2", "blocker": "WildSongBench 192-prompt frozen roster unavailable", "owner": "project owner", "unblocks": ["official pilot registration", "RC7.5 roster"]},
+    {"id": "RC75-S1", "blocker": "stability scope limited to 3 consecutive requests; cancellation/timeout and 12-request soak not run", "owner": "campaign", "unblocks": ["Runtime stability full gate"]},
+    {"id": "RC75-S2", "blocker": "no second physical host reproduction (SECOND_HOST_NOT_RUN)", "owner": "campaign/owner", "unblocks": ["independent cross-host reproducibility"]},
+    {"id": "RC75-P1", "blocker": "raw audio/tokens/traces cannot be persisted on /workspace (98% full NFS) or /data (ephemeral)", "owner": "owner", "unblocks": ["durable raw evidence for RC7.5"]}
+  ],
+  "ready_when": "all five metrics scored on freshly generated B3/B4-Safe audio under the official contract, with the stability scope expanded and evidence sealed on persistent storage"
+}

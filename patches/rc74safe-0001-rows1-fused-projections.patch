@@ -1,0 +1,680 @@
+diff --git a/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4.py b/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4.py
+index f860a3f..2b65be2 100644
+--- a/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4.py
++++ b/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4.py
+@@ -83,14 +83,23 @@ def _dequant_mxfp4_to_bf16(
+ 
+ 
+ if _is_hip:
+-    from aiter.ops.triton.gemm.fused.fused_gemm_afp4wfp4_split_cat import (
+-        fused_gemm_afp4wfp4_split_cat as _fused_gemm_afp4wfp4_split_cat_orig,
+-    )
+-    from aiter.ops.triton.gemm_afp4wfp4 import gemm_afp4wfp4 as _gemm_afp4wfp4_orig
+-    from aiter.ops.triton.gemm_afp4wfp4_pre_quant_atomic import (
+-        gemm_afp4wfp4_pre_quant as _gemm_afp4wfp4_pre_quant_orig,
+-    )
+-    from aiter.ops.triton.quant import dynamic_mxfp4_quant as _dynamic_mxfp4_quant_orig
++    # ROCm portability guard (rc74safe-0002): aiter ships only for Instinct
++    # CDNA targets; on gfx1100 the package is absent. Import failure must not
++    # break module import for unrelated bf16 models (YuE2 never uses W4A4).
++    try:
++        from aiter.ops.triton.gemm.fused.fused_gemm_afp4wfp4_split_cat import (
++            fused_gemm_afp4wfp4_split_cat as _fused_gemm_afp4wfp4_split_cat_orig,
++        )
++        from aiter.ops.triton.gemm_afp4wfp4 import gemm_afp4wfp4 as _gemm_afp4wfp4_orig
++        from aiter.ops.triton.gemm_afp4wfp4_pre_quant_atomic import (
++            gemm_afp4wfp4_pre_quant as _gemm_afp4wfp4_pre_quant_orig,
++        )
++        from aiter.ops.triton.quant import dynamic_mxfp4_quant as _dynamic_mxfp4_quant_orig
++    except ImportError:
++        _fused_gemm_afp4wfp4_split_cat_orig = None
++        _gemm_afp4wfp4_orig = None
++        _gemm_afp4wfp4_pre_quant_orig = None
++        _dynamic_mxfp4_quant_orig = None
+ 
+     def _aiter_gemm_afp4wfp4(
+         x: torch.Tensor,
+diff --git a/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4_moe.py b/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4_moe.py
+index b2dfbe7..9f422d4 100644
+--- a/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4_moe.py
++++ b/python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4_moe.py
+@@ -80,7 +80,11 @@ _shuffle_moe_gfx1250 = (
+ )
+ 
+ if _is_hip:
+-    from aiter.ops.triton.quant import dynamic_mxfp4_quant
++    # ROCm portability guard (rc74safe-0002): aiter is absent on gfx1100.
++    try:
++        from aiter.ops.triton.quant import dynamic_mxfp4_quant
++    except ImportError:
++        dynamic_mxfp4_quant = None
+ else:
+     dynamic_mxfp4_quant = None
+ 
+diff --git a/python/sglang/srt/layers/quantization/quark_int4fp8_moe.py b/python/sglang/srt/layers/quantization/quark_int4fp8_moe.py
+index 8fb1bee..92d1f43 100644
+--- a/python/sglang/srt/layers/quantization/quark_int4fp8_moe.py
++++ b/python/sglang/srt/layers/quantization/quark_int4fp8_moe.py
+@@ -27,9 +27,15 @@ _is_hip = is_hip()
+ 
+ 
+ if _is_hip:
+-    from aiter.ops.shuffle import shuffle_weight
+-
+-    ON_GFX950 = "gfx950" in torch.cuda.get_device_properties("cuda").gcnArchName
++    # ROCm portability guard (rc74safe-0002): aiter is absent on gfx1100;
++    # the int4-fp8 MoE scheme is never requested by YuE2 (bf16).
++    try:
++        from aiter.ops.shuffle import shuffle_weight
++
++        ON_GFX950 = "gfx950" in torch.cuda.get_device_properties("cuda").gcnArchName
++    except ImportError:
++        shuffle_weight = None
++        ON_GFX950 = False
+ 
+ logger = logging.getLogger(__name__)
+ 
+diff --git a/python/sglang/srt/mem_cache/hisparse_memory_pool.py b/python/sglang/srt/mem_cache/hisparse_memory_pool.py
+index f3208a6..49ff657 100644
+--- a/python/sglang/srt/mem_cache/hisparse_memory_pool.py
++++ b/python/sglang/srt/mem_cache/hisparse_memory_pool.py
+@@ -22,15 +22,23 @@ logger = logging.getLogger(__name__)
+ _is_cuda = is_cuda()
+ _is_hip = is_hip()
+ _is_xpu = is_xpu()
++def _hisparse_kvcacheio_unavailable(*args, **kwargs):
++    raise RuntimeError(
++        "HiSparse device KV transfer requires sgl_kernel.kvcacheio "
++        "(CUDA/ROCm/XPU). It is not available on this backend."
++    )
++
++
+ if _is_cuda or _is_hip or _is_xpu:
+-    from sgl_kernel.kvcacheio import transfer_kv_all_layer_mla
++    # ROCm portability guard: no ROCm sgl_kernel build exists for this stack
++    # (gfx1100/gfx1151); an absent optional kernel package must not break the
++    # import of unrelated models. Fall through to the call-time stub.
++    try:
++        from sgl_kernel.kvcacheio import transfer_kv_all_layer_mla
++    except ImportError:
++        transfer_kv_all_layer_mla = _hisparse_kvcacheio_unavailable
+ else:
+-
+-    def transfer_kv_all_layer_mla(*args, **kwargs):
+-        raise RuntimeError(
+-            "HiSparse device KV transfer requires sgl_kernel.kvcacheio "
+-            "(CUDA/ROCm/XPU). It is not available on this backend."
+-        )
++    transfer_kv_all_layer_mla = _hisparse_kvcacheio_unavailable
+ 
+ 
+ class HiSparseDSATokenToKVPool(DSATokenToKVPool):
+diff --git a/python/sglang/srt/mem_cache/memory_pool_host.py b/python/sglang/srt/mem_cache/memory_pool_host.py
+index 3dfc668..1faee8d 100644
+--- a/python/sglang/srt/mem_cache/memory_pool_host.py
++++ b/python/sglang/srt/mem_cache/memory_pool_host.py
+@@ -24,15 +24,36 @@ if _is_xpu:
+ else:
+     from sglang.kernels.ops.kvcache.hisparse import transfer_cache_dsv4_mla
+ if _is_cuda or _is_hip or _is_xpu:
+-    from sgl_kernel.kvcacheio import (
+-        transfer_kv_all_layer_direct_lf_pf,
+-        transfer_kv_all_layer_mla,
+-        transfer_kv_all_layer_mla_lf_pf,
+-        transfer_kv_direct,
+-        transfer_kv_per_layer_direct_pf_lf,
+-        transfer_kv_per_layer_mla,
+-        transfer_kv_per_layer_mla_pf_lf,
+-    )
++    # ROCm portability guard: no ROCm sgl_kernel build for gfx1100/gfx1151;
++    # import failure must not crash unrelated models. Names bind to a loud
++    # call-time stub instead.
++    try:
++        from sgl_kernel.kvcacheio import (
++            transfer_kv_all_layer_direct_lf_pf,
++            transfer_kv_all_layer_mla,
++            transfer_kv_all_layer_mla_lf_pf,
++            transfer_kv_direct,
++            transfer_kv_per_layer_direct_pf_lf,
++            transfer_kv_per_layer_mla,
++            transfer_kv_per_layer_mla_pf_lf,
++        )
++    except ImportError as _kvcacheio_err:
++
++        def _kvcacheio_missing(*args, **kwargs):
++            raise RuntimeError(
++                f"sgl_kernel.kvcacheio unavailable on this backend "
++                f"({_kvcacheio_err}); host KV transfer is unsupported"
++            )
++
++        (
++            transfer_kv_all_layer_direct_lf_pf,
++            transfer_kv_all_layer_mla,
++            transfer_kv_all_layer_mla_lf_pf,
++            transfer_kv_direct,
++            transfer_kv_per_layer_direct_pf_lf,
++            transfer_kv_per_layer_mla,
++            transfer_kv_per_layer_mla_pf_lf,
++        ) = (_kvcacheio_missing,) * 7
+ 
+ if _is_npu:
+     from sgl_kernel_npu.kvcacheio import TransferDirection, transfer_kv_dim_exchange
+diff --git a/python/sglang/srt/mem_cache/pool_host/mha.py b/python/sglang/srt/mem_cache/pool_host/mha.py
+index a68ea51..ba7cc45 100644
+--- a/python/sglang/srt/mem_cache/pool_host/mha.py
++++ b/python/sglang/srt/mem_cache/pool_host/mha.py
+@@ -52,20 +52,46 @@ _is_npu = is_npu()
+ _is_xpu = is_xpu()
+ _is_mps = is_mps()
+ if _is_cuda or _is_hip:
+-    from sgl_kernel.kvcacheio import (
+-        transfer_kv_all_layer,
+-        transfer_kv_all_layer_direct_lf_pf,
+-        transfer_kv_all_layer_lf_pf,
+-        transfer_kv_all_layer_lf_ph,
+-        transfer_kv_all_layer_mla_lf_pf,
+-        transfer_kv_direct,
+-        transfer_kv_per_layer,
+-        transfer_kv_per_layer_direct_pf_lf,
+-        transfer_kv_per_layer_mla,
+-        transfer_kv_per_layer_mla_pf_lf,
+-        transfer_kv_per_layer_pf_lf,
+-        transfer_kv_per_layer_ph_lf,
+-    )
++    # ROCm portability guard: no ROCm sgl_kernel build for gfx1100/gfx1151;
++    # bind to a loud call-time stub on ImportError (same pattern as
++    # memory_pool_host.py) so unrelated models import normally.
++    try:
++        from sgl_kernel.kvcacheio import (
++            transfer_kv_all_layer,
++            transfer_kv_all_layer_direct_lf_pf,
++            transfer_kv_all_layer_lf_pf,
++            transfer_kv_all_layer_lf_ph,
++            transfer_kv_all_layer_mla_lf_pf,
++            transfer_kv_direct,
++            transfer_kv_per_layer,
++            transfer_kv_per_layer_direct_pf_lf,
++            transfer_kv_per_layer_mla,
++            transfer_kv_per_layer_mla_pf_lf,
++            transfer_kv_per_layer_pf_lf,
++            transfer_kv_per_layer_ph_lf,
++        )
++    except ImportError as _kvcacheio_err:
++
++        def _kvcacheio_missing(*args, **kwargs):
++            raise RuntimeError(
++                f"sgl_kernel.kvcacheio unavailable on this backend "
++                f"({_kvcacheio_err}); host KV transfer is unsupported"
++            )
++
++        (
++            transfer_kv_all_layer,
++            transfer_kv_all_layer_direct_lf_pf,
++            transfer_kv_all_layer_lf_pf,
++            transfer_kv_all_layer_lf_ph,
++            transfer_kv_all_layer_mla_lf_pf,
++            transfer_kv_direct,
++            transfer_kv_per_layer,
++            transfer_kv_per_layer_direct_pf_lf,
++            transfer_kv_per_layer_mla,
++            transfer_kv_per_layer_mla_pf_lf,
++            transfer_kv_per_layer_pf_lf,
++            transfer_kv_per_layer_ph_lf,
++        ) = (_kvcacheio_missing,) * 12
+ if _is_npu:
+     from sgl_kernel_npu.kvcacheio import TransferDirection, transfer_kv_dim_exchange
+ 
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+index 8eec3b9..e5b3e70 100644
+--- a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.cu
+@@ -51,6 +51,7 @@ __device__ __forceinline__ void fma8(const float4& w, const float4& x, float* ac
+   }
+ }
+ 
++template <int ROWS_PER_WARP>
+ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
+     __hip_bfloat16* __restrict__ y, int N, int K) {
+@@ -63,21 +64,25 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ 
+   const int warp = threadIdx.x >> 5;
+   const int lane = threadIdx.x & 31;
+-  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  const int row0 = (blockIdx.x * kWarps + warp) * ROWS_PER_WARP;
+   if (row0 >= N) {
+     return;
+   }
+-  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int rows = (row0 + ROWS_PER_WARP <= N) ? ROWS_PER_WARP : (N - row0);
+   const int nvec = K / kVecElems;
+   const int tail = K - nvec * kVecElems;
+ 
+-  float acc[kRowsPerWarp] = {0.0f, 0.0f, 0.0f, 0.0f};
++  float acc[ROWS_PER_WARP];
++#pragma unroll
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
++    acc[r] = 0.0f;
++  }
+   const float4* x4 = reinterpret_cast<const float4*>(s_x);
+ 
+   for (int i = lane; i < nvec; i += 32) {
+     const float4 xv = x4[i];
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         const float4* w4 =
+             reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
+@@ -91,7 +96,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+     const int base = nvec * kVecElems + lane;
+     const float xv = static_cast<float>(s_x[base]);
+ #pragma unroll
+-    for (int r = 0; r < kRowsPerWarp; ++r) {
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
+       if (r < rows) {
+         acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
+       }
+@@ -99,7 +104,7 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+   }
+ 
+ #pragma unroll
+-  for (int r = 0; r < kRowsPerWarp; ++r) {
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
+     if (r < rows) {
+       const float total = warp_sum(acc[r]);
+       if (lane == 0) {
+@@ -110,7 +115,8 @@ __global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
+ }
+ 
+ // y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
+-void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++template <int ROWS_PER_WARP>
++void gemv_bf16_impl(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
+   TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
+                   y.scalar_type() == at::kBFloat16,
+@@ -127,8 +133,8 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+ 
+   hipStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
+   const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
+-  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
+-  gemv_bf16_kernel<<<blocks, kThreads, smem, stream>>>(
++  const int blocks = (N + kWarps * ROWS_PER_WARP - 1) / (kWarps * ROWS_PER_WARP);
++  gemv_bf16_kernel<ROWS_PER_WARP><<<blocks, kThreads, smem, stream>>>(
+       reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
+       reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
+       reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
+@@ -136,8 +142,18 @@ void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
+   TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
+ }
+ 
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<kRowsPerWarp>(y, x, w);
++}
++
++void gemv_bf16_rows1(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<1>(y, x, w);
++}
++
+ }  // namespace
+ 
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++  m.def("linear_rows1", &gemv_bf16_rows1,
++        "bf16 GEMV y = x @ w^T (one row per warp; RC7.4-PERF.2 G4)");
+ }
+diff --git a/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip
+new file mode 100644
+index 0000000..e29eb11
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/csrc/gemv_amdgpu.hip
+@@ -0,0 +1,160 @@
++// !!! This is a file automatically generated by hipify!!!
++// SPDX-License-Identifier: Apache-2.0
++// Decode-time bf16 GEMV for the YuE2 AR model on ROCm (gfx9/RDNA).
++//
++//   y[1, N] = x[1, K] @ W[N, K]^T      bf16 in/out, fp32 accumulation
++//
++// Design (batch 1 is the only regime this kernel is used in):
++//   * the operator is memory bound: arithmetic intensity is 1 FLOP/byte, so
++//     the kernel is written to stream W at the highest sustainable rate and
++//     to keep everything else out of the critical path;
++//   * one warp produces kRowsPerWarp rows, so the x vector is fetched once per
++//     group instead of once per row;
++//   * x is staged in shared memory once per block (K * 2 bytes, <= 12 KiB for
++//     this model) and reused by all warps;
++//   * W is read with 16-byte vector loads (8 bf16) coalesced across the 32
++//     lanes, and every row gets a single warp reduction with fp32 accumulators;
++//   * N is rounded up per block, rows past N exit immediately.
++//
++// The kernel intentionally owns no allocation: the caller passes `out`.
++#include <torch/extension.h>
++
++#include <c10/hip/HIPStream.h>
++#include <hip/hip_bf16.h>
++#include <hip/hip_runtime.h>
++
++#include <cstdint>
++
++namespace {
++
++constexpr int kThreads = 128;              // 4 warps per block
++constexpr int kWarps = kThreads / 32;
++constexpr int kRowsPerWarp = 4;            // x reuse x4, 4 fp32 accumulators
++constexpr int kRowsPerBlock = kWarps * kRowsPerWarp;
++constexpr int kVecElems = 8;               // 8 bf16 == 16 bytes
++
++__device__ __forceinline__ float warp_sum(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) {
++    v += __shfl_down(v, off);
++  }
++  return v;
++}
++
++__device__ __forceinline__ void fma8(const float4& w, const float4& x, float* acc) {
++  const __hip_bfloat162* w2 = reinterpret_cast<const __hip_bfloat162*>(&w);
++  const __hip_bfloat162* x2 = reinterpret_cast<const __hip_bfloat162*>(&x);
++#pragma unroll
++  for (int i = 0; i < 4; ++i) {
++    const float2 wf = __bfloat1622float2(w2[i]);
++    const float2 xf = __bfloat1622float2(x2[i]);
++    acc[0] += wf.x * xf.x + wf.y * xf.y;
++  }
++}
++
++template <int ROWS_PER_WARP>
++__global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
++    const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
++    __hip_bfloat16* __restrict__ y, int N, int K) {
++  extern __shared__ __align__(16) __hip_bfloat16 s_x[];
++
++  for (int i = threadIdx.x; i < K; i += kThreads) {
++    s_x[i] = x[i];
++  }
++  __syncthreads();
++
++  const int warp = threadIdx.x >> 5;
++  const int lane = threadIdx.x & 31;
++  const int row0 = (blockIdx.x * kWarps + warp) * ROWS_PER_WARP;
++  if (row0 >= N) {
++    return;
++  }
++  const int rows = (row0 + ROWS_PER_WARP <= N) ? ROWS_PER_WARP : (N - row0);
++  const int nvec = K / kVecElems;
++  const int tail = K - nvec * kVecElems;
++
++  float acc[ROWS_PER_WARP];
++#pragma unroll
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
++    acc[r] = 0.0f;
++  }
++  const float4* x4 = reinterpret_cast<const float4*>(s_x);
++
++  for (int i = lane; i < nvec; i += 32) {
++    const float4 xv = x4[i];
++#pragma unroll
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
++      if (r < rows) {
++        const float4* w4 =
++            reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
++        fma8(w4[i], xv, &acc[r]);
++      }
++    }
++  }
++
++  // K not divisible by 8 (not the case for this checkpoint, kept for safety).
++  if (tail != 0 && lane < tail) {
++    const int base = nvec * kVecElems + lane;
++    const float xv = static_cast<float>(s_x[base]);
++#pragma unroll
++    for (int r = 0; r < ROWS_PER_WARP; ++r) {
++      if (r < rows) {
++        acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
++      }
++    }
++  }
++
++#pragma unroll
++  for (int r = 0; r < ROWS_PER_WARP; ++r) {
++    if (r < rows) {
++      const float total = warp_sum(acc[r]);
++      if (lane == 0) {
++        y[row0 + r] = static_cast<__hip_bfloat16>(total);
++      }
++    }
++  }
++}
++
++// y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
++template <int ROWS_PER_WARP>
++void gemv_bf16_impl(at::Tensor y, at::Tensor x, at::Tensor w) {
++  TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
++  TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
++                  y.scalar_type() == at::kBFloat16,
++              "bf16 tensors expected");
++  TORCH_CHECK(x.is_contiguous() && w.is_contiguous() && y.is_contiguous(),
++              "contiguous tensors expected");
++  TORCH_CHECK(w.dim() == 2 && x.dim() == 2 && x.size(0) == 1,
++              "expect x[1, K] and w[N, K]");
++
++  const int N = w.size(0);
++  const int K = w.size(1);
++  TORCH_CHECK(x.size(1) == K, "x/w K mismatch");
++  TORCH_CHECK(y.numel() >= N, "output too small");
++
++  hipStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
++  const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
++  const int blocks = (N + kWarps * ROWS_PER_WARP - 1) / (kWarps * ROWS_PER_WARP);
++ hipLaunchKernelGGL(( gemv_bf16_kernel<ROWS_PER_WARP>), dim3(blocks), dim3(kThreads), smem, stream, 
++      reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
++      reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
++      reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
++  const auto rc = hipGetLastError();
++  TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
++}
++
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<kRowsPerWarp>(y, x, w);
++}
++
++void gemv_bf16_rows1(at::Tensor y, at::Tensor x, at::Tensor w) {
++  gemv_bf16_impl<1>(y, x, w);
++}
++
++}  // namespace
++
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++  m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++  m.def("linear_rows1", &gemv_bf16_rows1,
++        "bf16 GEMV y = x @ w^T (one row per warp; RC7.4-PERF.2 G4)");
++}
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+index 6768e9c..e62b440 100644
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -30,6 +30,33 @@ def _fused_enabled() -> bool:
+     return os.environ.get("SGLANG_YUE2_FUSED_DECODE", "1") == "1"
+ 
+ 
++_PROJ_DISPATCH = {"gemv": 0, "linear": 0}
++
++
++def _proj_linear(x: torch.Tensor, weight: torch.Tensor, branches: int) -> torch.Tensor:
++    """Fused-projection linear (SAFE-00 Optimizations B/C).
++
++    Batch-1 bf16 decode streams the concatenated qkv [4096, 2048] and
++    gate/up [12288, 2048] blocks through the same JIT GEMV kernel; per-row
++    math is unchanged. Batch>1 (CFG) keeps rocBLAS. Default OFF: the caller
++    must set SGLANG_YUE2_FUSED_GEMV=1 and the profile must enable JIT GEMV.
++    """
++    if (branches == 1 and x.dim() == 3 and x.shape[0] == 1
++            and x.dtype is torch.bfloat16 and weight.dtype is torch.bfloat16
++            and x.is_contiguous() and weight.is_contiguous()):
++        from . import gemv_amdgpu
++        if gemv_amdgpu.enabled():
++            out = gemv_amdgpu.linear(x.reshape(1, weight.shape[1]), weight)
++            _PROJ_DISPATCH["gemv"] += 1
++            return out.reshape(1, 1, weight.shape[0])
++    _PROJ_DISPATCH["linear"] += 1
++    return F.linear(x, weight)
++
++
++def proj_dispatch_stats() -> dict:
++    return dict(_PROJ_DISPATCH)
++
++
+ def model_fused_weights(model):
+     """Persistent per-layer fused QKV / gate-up weights (AR expert), cached on the model.
+ 
+@@ -85,6 +112,12 @@ class GraphAR:
+                  fuse_projections=False, sampler=None):
+         if model.training:
+             raise ValueError("GraphAR requires model.eval()")
++        # SAFE-00 B/C: fused qkv + gate/up projections are explicit opt-in.
++        if (fuse_projections is False
++                and os.environ.get("SGLANG_YUE2_FUSED_GEMV", "0") == "1"):
++            from . import gemv_amdgpu
++            if gemv_amdgpu.enabled() and torch.version.hip is not None:
++                fuse_projections = True
+         if isinstance(max_tokens, bool) or not isinstance(max_tokens, Integral) or max_tokens < 1:
+             raise ValueError("max_tokens must be a positive integer")
+         prefixes = [list(prefix) for prefix in prefixes]
+@@ -234,7 +267,8 @@ class GraphAR:
+                 from .modeling_yue2 import _apply_rotary
+                 sizes = (config.num_attention_heads * config.head_dim,
+                          config.num_key_value_heads * config.head_dim, config.num_key_value_heads * config.head_dim)
+-                q, k, v = F.linear(normalized, self.fused_weights[index][0]).split(sizes, dim=-1)
++                qkv = _proj_linear(normalized, self.fused_weights[index][0], self.branches)
++                q, k, v = qkv.split(sizes, dim=-1)
+                 q = layer.self_attn.q_norm(q.view(self.branches, 1, config.num_attention_heads, config.head_dim))
+                 k = layer.self_attn.k_norm(k.view(self.branches, 1, config.num_key_value_heads, config.head_dim))
+                 v = v.view(self.branches, 1, config.num_key_value_heads, config.head_dim)
+@@ -265,7 +299,8 @@ class GraphAR:
+             x = x + layer.self_attn.o_proj(h.reshape(self.branches, 1, -1))
+             normalized = layer.post_attention_layernorm(x)
+             if self.fused_weights:
+-                gate, up = F.linear(normalized, self.fused_weights[index][1]).chunk(2, dim=-1)
++                gate_up = _proj_linear(normalized, self.fused_weights[index][1], self.branches)
++                gate, up = gate_up.chunk(2, dim=-1)
+                 x = x + layer.mlp.down_proj(F.silu(gate) * up)
+             else:
+                 x = x + layer.mlp(normalized)
+@@ -347,10 +382,17 @@ class GraphAR:
+         """Captured body for the fused decode+sample step graph.
+ 
+         The sampled token feeds the next replay's decode entirely on the GPU;
+-        the sampler keeps its ring/step state in graph buffers.
++        the sampler keeps its ring/step state in graph buffers. Optional
++        research instrumentation (SGLANG_YUE2_CAPTURE_LOGITS=1) copies this
++        replay's logits into a persistent graph-owned buffer so an external
++        observer can read the *actual* replay output instead of stale prefill
++        logits (RC807-R.2 ER-02).
+         """
+         self.tokens.copy_(self.sampler.token_buf.expand(self.branches, 1))
+         logits = self._decode()
++        buffer = getattr(self, "logits_buffer", None)
++        if buffer is not None:
++            buffer.copy_(logits)
+         token, done = self.sampler.sample_in_graph(logits)
+         self.sampler.advance_in_graph()
+         return token, done
+@@ -374,6 +416,10 @@ class GraphAR:
+             current.wait_stream(warmup)
+             torch.cuda.synchronize(self.device)
+             self.graph = torch.cuda.CUDAGraph()
++            if self.step_mode and os.environ.get("SGLANG_YUE2_CAPTURE_LOGITS", "0") == "1":
++                vocab = int(self.model.config.vocab_size)
++                self.logits_buffer = torch.empty(
++                    (self.branches, vocab), dtype=self.dtype, device=self.device)
+             if self.step_mode:
+                 # The in-graph multinomial draws from this generator; torch
+                 # requires its RNG state registered before capture_begin.
+@@ -392,13 +438,18 @@ class GraphAR:
+ 
+     @torch.inference_mode()
+     def replay_step(self):
+-        """One fused decode+sample replay; returns (token_buf, done_buf)."""
++        """One fused decode+sample replay.
++
++        Returns ``(token_buf, done_buf, logits_buffer)``. ``logits_buffer`` is
++        the graph-owned replay output when SGLANG_YUE2_CAPTURE_LOGITS=1, else
++        None. Callers must never substitute the prefill logits for this buffer.
++        """
+         if self.closed or not self.ready:
+             raise RuntimeError("Call prefill before replay_step")
+         if self.graph is None or not self.step_mode:
+             raise RuntimeError("replay_step requires a captured step graph")
+         self.graph.replay()
+-        return self.sampler.token_buf, self.sampler.done_buf
++        return self.sampler.token_buf, self.sampler.done_buf, getattr(self, "logits_buffer", None)
+ 
+     @torch.inference_mode()
+     def step_eager(self, token):
+diff --git a/python/sglang/srt/models/yue2/gemv_amdgpu.py b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+index fab8964..2eff6bc 100644
+--- a/python/sglang/srt/models/yue2/gemv_amdgpu.py
++++ b/python/sglang/srt/models/yue2/gemv_amdgpu.py
+@@ -21,6 +21,9 @@ import torch.nn.functional as F
+ _CSRC = Path(__file__).resolve().parent / "csrc" / "gemv_amdgpu.cu"
+ _MODULE = None
+ 
++# Dispatch receipt counters (SAFE-00/SAFE-02): prove which production entry ran.
++_DISPATCH = {"rows4": 0, "rows1": 0, "fallback": 0, "rows1_requests": 0}
++
+ 
+ def enabled() -> bool:
+     return (
+@@ -30,6 +33,25 @@ def enabled() -> bool:
+     )
+ 
+ 
++def rows1_enabled() -> bool:
++    """One-row-per-warp launch (SAFE-00 Optimization A).
++
++    Default OFF. The historical research patch defaulted this to "1", which
++    silently enabled rows1 in every fresh process and would contaminate the
++    frozen B3 (rows=4) baseline. B4-Safe opts in explicitly.
++    """
++    return os.environ.get("SGLANG_YUE2_JIT_GEMV_ROWS1", "0") == "1"
++
++
++def dispatch_stats() -> dict:
++    return dict(_DISPATCH)
++
++
++def reset_dispatch_stats() -> None:
++    for key in _DISPATCH:
++        _DISPATCH[key] = 0
++
++
+ def _module():
+     """Build/load the extension once (never inside graph capture)."""
+     global _MODULE
+@@ -37,7 +59,7 @@ def _module():
+         from torch.utils.cpp_extension import load
+ 
+         _MODULE = load(
+-            name="yue2_gemv_amdgpu",
++            name="yue2_gemv_amdgpu_safe1",
+             sources=[str(_CSRC)],
+             extra_cflags=["-O2"],
+             extra_cuda_cflags=[
+@@ -64,8 +86,15 @@ def linear(x: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
+         and weight.shape[1] % 8 == 0
+     ):
+         out = torch.empty((1, weight.shape[0]), dtype=torch.bfloat16, device=x.device)
+-        _module().linear(out, x, weight)
++        if rows1_enabled():
++            _DISPATCH["rows1"] += 1
++            _DISPATCH["rows1_requests"] += 1
++            _module().linear_rows1(out, x, weight)
++        else:
++            _DISPATCH["rows4"] += 1
++            _module().linear(out, x, weight)
+         return out
++    _DISPATCH["fallback"] += 1
+     return F.linear(x, weight)
+ 
+ 

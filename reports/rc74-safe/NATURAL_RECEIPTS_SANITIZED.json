@@ -1,0 +1,998 @@
+[
+ {
+  "arm": "S0",
+  "arm_config": {
+   "rows1": false,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_long",
+  "request": {
+   "style": "progressive rock, dynamic drums, layered guitars, 118 bpm",
+   "seed": 833001,
+   "cot": "full",
+   "lyrics_sha256": "11b6c862ccf8f39e95eb22e0f0824ec449e42c527fd4d20698311cfbd7c4797f"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 4096,
+   "semantic_max_tokens": 7000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 2242,
+   "abc_count": 2065,
+   "semantic_count": 5805,
+   "abc_sha256": "77bfed522bf3cca5aa77a85f3e732808326e630c78298dfab9ef92316057525d",
+   "semantic_sha256": "9f8b17af3edfd5653bfab88a1c27df4b6be377e2c164d0c12a7c22da10374663",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.268,
+   "abc_s": 43.956126403063536,
+   "semantic_s": 151.01032659807242,
+   "ar_s": 194.97,
+   "nar_s": 50.856,
+   "vae_s": 4.787,
+   "total_generation_s": 250.613,
+   "abc_ms_per_token": 21.286,
+   "semantic_ms_per_token": 26.014,
+   "ar_ms_per_token": 24.774,
+   "ar_nar_rtf": 1.058688,
+   "full_e2e_rtf": 1.079305,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 232.199,
+   "samples": 11145536,
+   "wav_sha256": "aa5a82cf163a0ac7b4b7b406c7b7285a8cc9ee08c837f5bd5c67d16b1b5f260e",
+   "pcm16_sha256": "569acdf70f91c037dfe0aa77dd4d19c29863a2b9ea3fa9900748aa4e1a2bd819",
+   "pcmf32_sha256": "c24bdbd36b48817bd144c9f849804feeb2552845d0d97956b12144d151f2d239",
+   "finite": true,
+   "peak": 1.077376365661621,
+   "rms": 0.16137650954304147
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 1550392,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S0",
+  "arm_config": {
+   "rows1": false,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_short",
+  "request": {
+   "style": "acoustic folk, fingerpicked guitar, warm male vocal, 92 bpm",
+   "seed": 831001,
+   "cot": "full",
+   "lyrics_sha256": "5ae7f7ddb13eb6f68258c677f322f8f8a2511d4bfeeaf62ebf9c3ff82b46191d"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1198,
+   "abc_count": 1116,
+   "semantic_count": 1588,
+   "abc_sha256": "f8e7ae5ee44b06e891478abcd24d34182b176634e8820d172eaec54886c9fa38",
+   "semantic_sha256": "452e5358dc33b9fc9856fb85ac7e4d36215240e2a62c681d02b4b4bf550dfc91",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.694,
+   "abc_s": 23.808345095952973,
+   "semantic_s": 34.92641429801006,
+   "ar_s": 58.738,
+   "nar_s": 10.976,
+   "vae_s": 2.726,
+   "total_generation_s": 72.439,
+   "abc_ms_per_token": 21.334,
+   "semantic_ms_per_token": 21.994,
+   "ar_ms_per_token": 21.723,
+   "ar_nar_rtf": 1.097529,
+   "full_e2e_rtf": 1.140443,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 63.519,
+   "samples": 3048896,
+   "wav_sha256": "cf08bea1b1b789e230d74b3289480dbe31be62bf37233c352f45fe7d3288a9eb",
+   "pcm16_sha256": "89ce82c39228b91b475e0ef6abbaf57d5d96de67b363525d1dcb49932c4c1826",
+   "pcmf32_sha256": "76b34fb6c3cfef31d814c96ea6846d45b44e9a8d2e1e81415e77a235301bf3a5",
+   "finite": true,
+   "peak": 0.8878247737884521,
+   "rms": 0.12027350800263241
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 532690,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S0",
+  "arm_config": {
+   "rows1": false,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_long",
+  "request": {
+   "style": "\u56fd\u98ce\u6d41\u884c, \u53e4\u7b5d\u4e0e\u5f26\u4e50, \u5973\u58f0, 96 bpm",
+   "seed": 834001,
+   "cot": "full",
+   "lyrics_sha256": "1bbe061dca2b8d65f0c49bb99bb7be5de456cb108a04392fd489cd0ba586331a"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 4096,
+   "semantic_max_tokens": 7000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1269,
+   "abc_count": 1098,
+   "semantic_count": 3307,
+   "abc_sha256": "4c05de0e25f1624a7a32e39ea61ebe5ab1c5e7b577fe6b80d69d64d996426a4d",
+   "semantic_sha256": "042957a517d32efc1ae17dc4bea4fb5cb4bc6147a13385d2efebcbcdcd31191b",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.17,
+   "abc_s": 23.606993600027636,
+   "semantic_s": 77.60185640398413,
+   "ar_s": 101.212,
+   "nar_s": 24.745,
+   "vae_s": 3.579,
+   "total_generation_s": 129.537,
+   "abc_ms_per_token": 21.5,
+   "semantic_ms_per_token": 23.466,
+   "ar_ms_per_token": 22.977,
+   "ar_nar_rtf": 0.952213,
+   "full_e2e_rtf": 0.979272,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 132.279,
+   "samples": 6349376,
+   "wav_sha256": "0e2a5ef3471ed56881c90969fa4304bf1767561d8f082b3dfa8963b9b44ad7bf",
+   "pcm16_sha256": "57c247ac6297c02ee666b76606b0d69bbf35e8d8f7dab546e136e0e450bda07f",
+   "pcmf32_sha256": "97aebcd6e957d6df3c9ed8ff943227e842223bcf24485d9e520224d2caa4930c",
+   "finite": true,
+   "peak": 0.7775628566741943,
+   "rms": 0.1467666761339296
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 867787,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S0",
+  "arm_config": {
+   "rows1": false,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_short",
+  "request": {
+   "style": "city pop, bright electric piano, female vocal, 108 bpm",
+   "seed": 832001,
+   "cot": "full",
+   "lyrics_sha256": "e6641ebc86391fc5c5ec816118697c93ba83eb7e31dd8680fb79cb82e7916078"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 579,
+   "abc_count": 498,
+   "semantic_count": 999,
+   "abc_sha256": "79648449a69eefe8fd3ba5f1fd70eb9a1a69c76f1f4ff67e8523aa037bb4862e",
+   "semantic_sha256": "a63df327d86031df664639041aa4d123a5007bbca2cd4b664e4c0bd5f7d3caa0",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.483,
+   "abc_s": 10.87439343589358,
+   "semantic_s": 20.57041080505587,
+   "ar_s": 31.448,
+   "nar_s": 6.829,
+   "vae_s": 1.955,
+   "total_generation_s": 40.231,
+   "abc_ms_per_token": 21.836,
+   "semantic_ms_per_token": 20.591,
+   "ar_ms_per_token": 21.007,
+   "ar_nar_rtf": 0.957904,
+   "full_e2e_rtf": 1.006822,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 39.959,
+   "samples": 1918016,
+   "wav_sha256": "2ce5d36d4a847a6d0664ff751ca71c8af866771fe3bc8ed35d97b8d849c55f03",
+   "pcm16_sha256": "fe24d355ee544a818c382add915c0ebca2d780dda873478ab9b44c6243a82bb2",
+   "pcmf32_sha256": "6cb89858c19a67c5ffc61a2e5e82b8e9e95cd85484f252f99e03dff0f9b27daa",
+   "finite": true,
+   "peak": 0.7439028024673462,
+   "rms": 0.1443382159429421
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 294911,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S1",
+  "arm_config": {
+   "rows1": true,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_short",
+  "request": {
+   "style": "acoustic folk, fingerpicked guitar, warm male vocal, 92 bpm",
+   "seed": 831001,
+   "cot": "full",
+   "lyrics_sha256": "5ae7f7ddb13eb6f68258c677f322f8f8a2511d4bfeeaf62ebf9c3ff82b46191d"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1198,
+   "abc_count": 1116,
+   "semantic_count": 1588,
+   "abc_sha256": "f8e7ae5ee44b06e891478abcd24d34182b176634e8820d172eaec54886c9fa38",
+   "semantic_sha256": "452e5358dc33b9fc9856fb85ac7e4d36215240e2a62c681d02b4b4bf550dfc91",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.483,
+   "abc_s": 20.006724181002937,
+   "semantic_s": 29.832969037932344,
+   "ar_s": 49.843,
+   "nar_s": 10.979,
+   "vae_s": 2.412,
+   "total_generation_s": 63.234,
+   "abc_ms_per_token": 17.927,
+   "semantic_ms_per_token": 18.787,
+   "ar_ms_per_token": 18.433,
+   "ar_nar_rtf": 0.957542,
+   "full_e2e_rtf": 0.99552,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 63.519,
+   "samples": 3048896,
+   "wav_sha256": "cf08bea1b1b789e230d74b3289480dbe31be62bf37233c352f45fe7d3288a9eb",
+   "pcm16_sha256": "89ce82c39228b91b475e0ef6abbaf57d5d96de67b363525d1dcb49932c4c1826",
+   "pcmf32_sha256": "76b34fb6c3cfef31d814c96ea6846d45b44e9a8d2e1e81415e77a235301bf3a5",
+   "finite": true,
+   "peak": 0.8878247737884521,
+   "rms": 0.12027350800263241
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 532690,
+    "fallback": 0,
+    "rows1_requests": 532690
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S1",
+  "arm_config": {
+   "rows1": true,
+   "fused": false,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_short",
+  "request": {
+   "style": "city pop, bright electric piano, female vocal, 108 bpm",
+   "seed": 832001,
+   "cot": "full",
+   "lyrics_sha256": "e6641ebc86391fc5c5ec816118697c93ba83eb7e31dd8680fb79cb82e7916078"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 579,
+   "abc_count": 498,
+   "semantic_count": 999,
+   "abc_sha256": "79648449a69eefe8fd3ba5f1fd70eb9a1a69c76f1f4ff67e8523aa037bb4862e",
+   "semantic_sha256": "a63df327d86031df664639041aa4d123a5007bbca2cd4b664e4c0bd5f7d3caa0",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.556,
+   "abc_s": 9.34635011991486,
+   "semantic_s": 17.46311218594201,
+   "ar_s": 26.813,
+   "nar_s": 6.846,
+   "vae_s": 1.906,
+   "total_generation_s": 35.565,
+   "abc_ms_per_token": 18.768,
+   "semantic_ms_per_token": 17.481,
+   "ar_ms_per_token": 17.911,
+   "ar_nar_rtf": 0.842334,
+   "full_e2e_rtf": 0.890045,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 39.959,
+   "samples": 1918016,
+   "wav_sha256": "2ce5d36d4a847a6d0664ff751ca71c8af866771fe3bc8ed35d97b8d849c55f03",
+   "pcm16_sha256": "fe24d355ee544a818c382add915c0ebca2d780dda873478ab9b44c6243a82bb2",
+   "pcmf32_sha256": "6cb89858c19a67c5ffc61a2e5e82b8e9e95cd85484f252f99e03dff0f9b27daa",
+   "finite": true,
+   "peak": 0.7439028024673462,
+   "rms": 0.1443382159429421
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 294911,
+    "fallback": 0,
+    "rows1_requests": 294911
+   },
+   "fused_projections": {
+    "gemv": 0,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S2",
+  "arm_config": {
+   "rows1": false,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_short",
+  "request": {
+   "style": "acoustic folk, fingerpicked guitar, warm male vocal, 92 bpm",
+   "seed": 831001,
+   "cot": "full",
+   "lyrics_sha256": "5ae7f7ddb13eb6f68258c677f322f8f8a2511d4bfeeaf62ebf9c3ff82b46191d"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1198,
+   "abc_count": 1116,
+   "semantic_count": 1588,
+   "abc_sha256": "f8e7ae5ee44b06e891478abcd24d34182b176634e8820d172eaec54886c9fa38",
+   "semantic_sha256": "452e5358dc33b9fc9856fb85ac7e4d36215240e2a62c681d02b4b4bf550dfc91",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.291,
+   "abc_s": 22.4793285849737,
+   "semantic_s": 33.30976676393766,
+   "ar_s": 55.793,
+   "nar_s": 10.982,
+   "vae_s": 2.437,
+   "total_generation_s": 69.212,
+   "abc_ms_per_token": 20.143,
+   "semantic_ms_per_token": 20.976,
+   "ar_ms_per_token": 20.633,
+   "ar_nar_rtf": 1.051266,
+   "full_e2e_rtf": 1.089629,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 63.519,
+   "samples": 3048896,
+   "wav_sha256": "cf08bea1b1b789e230d74b3289480dbe31be62bf37233c352f45fe7d3288a9eb",
+   "pcm16_sha256": "89ce82c39228b91b475e0ef6abbaf57d5d96de67b363525d1dcb49932c4c1826",
+   "pcmf32_sha256": "76b34fb6c3cfef31d814c96ea6846d45b44e9a8d2e1e81415e77a235301bf3a5",
+   "finite": true,
+   "peak": 0.8878247737884521,
+   "rms": 0.12027350800263241
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 305554,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 151424,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S2",
+  "arm_config": {
+   "rows1": false,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_short",
+  "request": {
+   "style": "city pop, bright electric piano, female vocal, 108 bpm",
+   "seed": 832001,
+   "cot": "full",
+   "lyrics_sha256": "e6641ebc86391fc5c5ec816118697c93ba83eb7e31dd8680fb79cb82e7916078"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 579,
+   "abc_count": 498,
+   "semantic_count": 999,
+   "abc_sha256": "79648449a69eefe8fd3ba5f1fd70eb9a1a69c76f1f4ff67e8523aa037bb4862e",
+   "semantic_sha256": "a63df327d86031df664639041aa4d123a5007bbca2cd4b664e4c0bd5f7d3caa0",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.269,
+   "abc_s": 10.684075557044707,
+   "semantic_s": 20.04502099507954,
+   "ar_s": 30.733,
+   "nar_s": 6.941,
+   "vae_s": 1.957,
+   "total_generation_s": 39.63,
+   "abc_ms_per_token": 21.454,
+   "semantic_ms_per_token": 20.065,
+   "ar_ms_per_token": 20.53,
+   "ar_nar_rtf": 0.94281,
+   "full_e2e_rtf": 0.991785,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 39.959,
+   "samples": 1918016,
+   "wav_sha256": "2ce5d36d4a847a6d0664ff751ca71c8af866771fe3bc8ed35d97b8d849c55f03",
+   "pcm16_sha256": "fe24d355ee544a818c382add915c0ebca2d780dda873478ab9b44c6243a82bb2",
+   "pcmf32_sha256": "6cb89858c19a67c5ffc61a2e5e82b8e9e95cd85484f252f99e03dff0f9b27daa",
+   "finite": true,
+   "peak": 0.7439028024673462,
+   "rms": 0.1443382159429421
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 169163,
+    "rows1": 0,
+    "fallback": 0,
+    "rows1_requests": 0
+   },
+   "fused_projections": {
+    "gemv": 83832,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S3",
+  "arm_config": {
+   "rows1": true,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_long",
+  "request": {
+   "style": "progressive rock, dynamic drums, layered guitars, 118 bpm",
+   "seed": 833001,
+   "cot": "full",
+   "lyrics_sha256": "11b6c862ccf8f39e95eb22e0f0824ec449e42c527fd4d20698311cfbd7c4797f"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 4096,
+   "semantic_max_tokens": 7000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 2242,
+   "abc_count": 2065,
+   "semantic_count": 5805,
+   "abc_sha256": "77bfed522bf3cca5aa77a85f3e732808326e630c78298dfab9ef92316057525d",
+   "semantic_sha256": "9f8b17af3edfd5653bfab88a1c27df4b6be377e2c164d0c12a7c22da10374663",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.176,
+   "abc_s": 35.85957165400032,
+   "semantic_s": 128.24027759197634,
+   "ar_s": 164.104,
+   "nar_s": 50.322,
+   "vae_s": 4.846,
+   "total_generation_s": 219.272,
+   "abc_ms_per_token": 17.365,
+   "semantic_ms_per_token": 22.091,
+   "ar_ms_per_token": 20.852,
+   "ar_nar_rtf": 0.92346,
+   "full_e2e_rtf": 0.944328,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 232.199,
+   "samples": 11145536,
+   "wav_sha256": "aa5a82cf163a0ac7b4b7b406c7b7285a8cc9ee08c837f5bd5c67d16b1b5f260e",
+   "pcm16_sha256": "569acdf70f91c037dfe0aa77dd4d19c29863a2b9ea3fa9900748aa4e1a2bd819",
+   "pcmf32_sha256": "c24bdbd36b48817bd144c9f849804feeb2552845d0d97956b12144d151f2d239",
+   "finite": true,
+   "peak": 1.077376365661621,
+   "rms": 0.16137650954304147
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 889312,
+    "fallback": 0,
+    "rows1_requests": 889312
+   },
+   "fused_projections": {
+    "gemv": 440720,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S3",
+  "arm_config": {
+   "rows1": true,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "en_short",
+  "request": {
+   "style": "acoustic folk, fingerpicked guitar, warm male vocal, 92 bpm",
+   "seed": 831001,
+   "cot": "full",
+   "lyrics_sha256": "5ae7f7ddb13eb6f68258c677f322f8f8a2511d4bfeeaf62ebf9c3ff82b46191d"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1198,
+   "abc_count": 1116,
+   "semantic_count": 1588,
+   "abc_sha256": "f8e7ae5ee44b06e891478abcd24d34182b176634e8820d172eaec54886c9fa38",
+   "semantic_sha256": "452e5358dc33b9fc9856fb85ac7e4d36215240e2a62c681d02b4b4bf550dfc91",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.673,
+   "abc_s": 19.531758113065735,
+   "semantic_s": 28.680984375998378,
+   "ar_s": 48.216,
+   "nar_s": 10.992,
+   "vae_s": 2.417,
+   "total_generation_s": 61.625,
+   "abc_ms_per_token": 17.502,
+   "semantic_ms_per_token": 18.061,
+   "ar_ms_per_token": 17.832,
+   "ar_nar_rtf": 0.93214,
+   "full_e2e_rtf": 0.97019,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 63.519,
+   "samples": 3048896,
+   "wav_sha256": "cf08bea1b1b789e230d74b3289480dbe31be62bf37233c352f45fe7d3288a9eb",
+   "pcm16_sha256": "89ce82c39228b91b475e0ef6abbaf57d5d96de67b363525d1dcb49932c4c1826",
+   "pcmf32_sha256": "76b34fb6c3cfef31d814c96ea6846d45b44e9a8d2e1e81415e77a235301bf3a5",
+   "finite": true,
+   "peak": 0.8878247737884521,
+   "rms": 0.12027350800263241
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 305554,
+    "fallback": 0,
+    "rows1_requests": 305554
+   },
+   "fused_projections": {
+    "gemv": 151424,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S3",
+  "arm_config": {
+   "rows1": true,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_long",
+  "request": {
+   "style": "\u56fd\u98ce\u6d41\u884c, \u53e4\u7b5d\u4e0e\u5f26\u4e50, \u5973\u58f0, 96 bpm",
+   "seed": 834001,
+   "cot": "full",
+   "lyrics_sha256": "1bbe061dca2b8d65f0c49bb99bb7be5de456cb108a04392fd489cd0ba586331a"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 4096,
+   "semantic_max_tokens": 7000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 1269,
+   "abc_count": 1098,
+   "semantic_count": 3307,
+   "abc_sha256": "4c05de0e25f1624a7a32e39ea61ebe5ab1c5e7b577fe6b80d69d64d996426a4d",
+   "semantic_sha256": "042957a517d32efc1ae17dc4bea4fb5cb4bc6147a13385d2efebcbcdcd31191b",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.235,
+   "abc_s": 19.426367530948482,
+   "semantic_s": 64.28127334907185,
+   "ar_s": 83.712,
+   "nar_s": 24.724,
+   "vae_s": 3.581,
+   "total_generation_s": 112.018,
+   "abc_ms_per_token": 17.693,
+   "semantic_ms_per_token": 19.438,
+   "ar_ms_per_token": 19.004,
+   "ar_nar_rtf": 0.819757,
+   "full_e2e_rtf": 0.84683,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 132.279,
+   "samples": 6349376,
+   "wav_sha256": "0e2a5ef3471ed56881c90969fa4304bf1767561d8f082b3dfa8963b9b44ad7bf",
+   "pcm16_sha256": "57c247ac6297c02ee666b76606b0d69bbf35e8d8f7dab546e136e0e450bda07f",
+   "pcmf32_sha256": "97aebcd6e957d6df3c9ed8ff943227e842223bcf24485d9e520224d2caa4930c",
+   "finite": true,
+   "peak": 0.7775628566741943,
+   "rms": 0.1467666761339296
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 497767,
+    "fallback": 0,
+    "rows1_requests": 497767
+   },
+   "fused_projections": {
+    "gemv": 246680,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ },
+ {
+  "arm": "S3",
+  "arm_config": {
+   "rows1": true,
+   "fused": true,
+   "step_graph": false,
+   "fast_sampler": false,
+   "fast_nar": false
+  },
+  "request_id": "zh_short",
+  "request": {
+   "style": "city pop, bright electric piano, female vocal, 108 bpm",
+   "seed": 832001,
+   "cot": "full",
+   "lyrics_sha256": "e6641ebc86391fc5c5ec816118697c93ba83eb7e31dd8680fb79cb82e7916078"
+  },
+  "device": "AMD Radeon Pro W7900D",
+  "gcn_arch": "gfx1100",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "hparams": {
+   "abc_max_tokens": 2048,
+   "semantic_max_tokens": 6000,
+   "ode_steps": 32,
+   "vae_core_frames": 1024,
+   "vae_halo_frames": 16,
+   "context": 24576,
+   "sample_rate": 48000
+  },
+  "tokens": {
+   "prefix_len": 579,
+   "abc_count": 498,
+   "semantic_count": 999,
+   "abc_sha256": "79648449a69eefe8fd3ba5f1fd70eb9a1a69c76f1f4ff67e8523aa037bb4862e",
+   "semantic_sha256": "a63df327d86031df664639041aa4d123a5007bbca2cd4b664e4c0bd5f7d3caa0",
+   "abc_eos": true,
+   "semantic_eos": true,
+   "abc_truncated": false,
+   "semantic_truncated": false
+  },
+  "timing": {
+   "model_load_s": 5.599,
+   "abc_s": 9.24692672106903,
+   "semantic_s": 16.685472509008832,
+   "ar_s": 25.936,
+   "nar_s": 6.905,
+   "vae_s": 1.906,
+   "total_generation_s": 34.747,
+   "abc_ms_per_token": 18.568,
+   "semantic_ms_per_token": 16.702,
+   "ar_ms_per_token": 17.325,
+   "ar_nar_rtf": 0.82186,
+   "full_e2e_rtf": 0.869565,
+   "nar_ode32_executed": true
+  },
+  "audio": {
+   "sample_rate": 48000,
+   "channels": 2,
+   "duration_s": 39.959,
+   "samples": 1918016,
+   "wav_sha256": "2ce5d36d4a847a6d0664ff751ca71c8af866771fe3bc8ed35d97b8d849c55f03",
+   "pcm16_sha256": "fe24d355ee544a818c382add915c0ebca2d780dda873478ab9b44c6243a82bb2",
+   "pcmf32_sha256": "6cb89858c19a67c5ffc61a2e5e82b8e9e95cd85484f252f99e03dff0f9b27daa",
+   "finite": true,
+   "peak": 0.7439028024673462,
+   "rms": 0.1443382159429421
+  },
+  "dispatch": {
+   "gemv": {
+    "rows4": 0,
+    "rows1": 169163,
+    "fallback": 0,
+    "rows1_requests": 169163
+   },
+   "fused_projections": {
+    "gemv": 83832,
+    "linear": 0
+   }
+  },
+  "raw_token_ids": "withheld from public git (authorized storage only)"
+ }
+]

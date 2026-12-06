@@ -1,0 +1,75 @@
+{
+  "schema": "rc74safe-freeze-manifest/1",
+  "candidate_codename": "B4-SAFE-RC74",
+  "status": "B4_SAFE_PERFORMANCE_PASS_QUALITY_PENDING",
+  "public_source_commit": "SEE_PR_B_EXACT_HEAD",
+  "runtime_source": {
+    "base_tarball_sha256": "6b0a829cf00cec77428c248905535922a70ac469e26c80c8ea373898c05b9683",
+    "base_commit": "875fecf5018cc09517f2b7b81a399b9bb73b967d",
+    "runtime_commit": "9bab0899e1f909d874ba0ed06392cd82a9e5d426",
+    "patch": "patches/rc74safe-0001-rows1-fused-projections.patch",
+    "patch_sha256": "8a95f6ae47e5fad20e5a185df45a87ca7be50b5d780b067ec76e9632ec8a4310",
+    "historical_measured_tree": "e14af062f2 (not locatable; reconstructed new identity, not claimed exact)"
+  },
+  "build_identity": {
+    "python": "3.12.3",
+    "torch": "2.12.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "jit_module": "yue2_gemv_amdgpu_safe1",
+    "extra_env": {"CPATH": "/opt/rocm/include", "MIOPEN_FIND_MODE": "2"},
+    "dependency_lock": "reports/rc74-recover/RUNTIME_ENVIRONMENT_LOCK.json (123-package freeze)"
+  },
+  "model_identity": {
+    "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+    "match_official_pins": true
+  },
+  "device_identity": {
+    "name": "AMD Radeon Pro W7900D",
+    "gcn": "gfx1100",
+    "unique_id": "0xb06d0be3ca5604d6",
+    "vram_bytes": 51522830336
+  },
+  "runtime_profile": {
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_JIT_GEMV_ROWS1": "1",
+    "SGLANG_YUE2_FUSED_GEMV": "1",
+    "SGLANG_YUE2_STEP_GRAPH": "0",
+    "SGLANG_YUE2_FAST_SAMPLER": "0",
+    "SGLANG_YUE2_FAST_NAR": "0",
+    "SGLANG_YUE2_FA3": "0",
+    "SGLANG_YUE2_SESSION": "1",
+    "SGLANG_YUE2_GRAPH_POOL": "0",
+    "SGLANG_YUE2_FUSED_DECODE": "0",
+    "SGLANG_YUE2_CAPTURE_LOGITS": "0",
+    "cot": "full",
+    "ode_steps": 32,
+    "vae_core_frames": 1024,
+    "vae_halo_frames": 16
+  },
+  "generation_contract": "official weights, reference sampler, natural dual EOS, no truncation, ODE32 midpoint",
+  "fallback_policy": "F.linear for non-batch-1/non-bf16/non-contiguous/K%8!=0; fusion only batch-1 bf16 and explicit env; step graph disabled",
+  "numerical_qualification_identity": "reports/rc74-safe/B4_SAFE_REAL_WEIGHT_NUMERICAL_GATE.json + B4_SAFE_FIXED_TRAJECTORY_REPLAY.json",
+  "performance_evidence_identity": "reports/rc74-safe/B3_B4_SAFE_MATCHED_BENCHMARK.json + B4_SAFE_KERNEL_PERFORMANCE.json + SERVER_CLIENT_E2E.json",
+  "sample_preservation_identity": "reports/rc74-safe/SAMPLE_PRESERVATION_MATRIX.csv (8/8 identical)",
+  "stability_identity": "reports/rc74-safe/B4_SAFE_SOAK.json + B4_SAFE_STABILITY_REPORT.md",
+  "quality_pilot_identity": "NOT_RUN (0/5, BLOCKED_MISSING_SOURCE)",
+  "evaluator_identity": "reports/rc74-recover/EVALUATOR_ENVIRONMENT_LOCK.json",
+  "excluded_unqualified": ["step graph", "graph-safe sampler", "fast NAR", "quantization", "ODE reduction"],
+  "reproduction_commands": [
+    "scripts/rc74safe_kernel_gate.py",
+    "scripts/rc74safe_trajectory.py",
+    "scripts/rc74safe_kernel_perf.py",
+    "scripts/rc74safe_song.py --arm S0|S3 --request en_short",
+    "scripts/rc74safe_ab_aggregate.py --raw <receipts>",
+    "scripts/rc74safe_server_e2e.py --arm S0|S3",
+    "scripts/rc74safe_soak.py"
+  ],
+  "declared_limitations": [
+    "runtime reconstructed on a different source base than the lost measured tree",
+    "one GPU/host; second-host reproduction NOT_RUN",
+    "raw receipts/audio live on ephemeral /data; public git holds hashes/sanitized copies",
+    "five official quality metrics blocked (evaluator+dataset missing)",
+    "stability: 3-request soak; cancellation/timeout NOT_RUN"
+  ]
+}

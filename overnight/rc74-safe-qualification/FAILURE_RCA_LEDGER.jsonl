@@ -1,0 +1,4 @@
+{"id": "F-01", "class": "MEASUREMENT_BUG", "summary": "historical D1/B4 harness compared prefill logits after replay", "status": "confirmed_fixed", "evidence": "reports/rc74-graph/GRAPH_LOGITS_OBSERVATION_RCA.md"}
+{"id": "F-02", "class": "HARNESS_CONFIG_ERROR", "summary": "rewritten D2 harness loaded model before JIT_GEMV=1, comparing rocBLAS vs GEMV", "status": "confirmed_fixed", "evidence": "D2 harness v3: bitwise, max_abs 0.0; guard added"}
+{"id": "F-03", "class": "PROTOCOL_DEVIATION", "summary": "en_long with abc_max=2048 hit ABC cap without EOS", "status": "excluded_and_rerun", "evidence": "natural4096/S0_en_long: ABC EOS true"}
+{"id": "F-04", "class": "SOURCE_LOSS", "summary": "wildsongbench evaluator+dataset 404", "status": "blocked", "evidence": "reports/rc74-recover/EVALUATOR_ENVIRONMENT_LOCK.json"}
