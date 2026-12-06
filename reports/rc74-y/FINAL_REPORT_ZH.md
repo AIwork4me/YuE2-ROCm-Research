@@ -16,7 +16,7 @@ GPU 执行；未使用历史成绩冒充新实验。
 7. **PER 仍有实质差距**：selected 22.67% vs 官方 192 首 8.44%；但对同 4 Prompt 的官方 per-prompt 参考为 14.32%，差距 +8.35pp，根因是 ASR 后端差异、空转写/4096 截断模式与运行时差异，而非 B4-Safe。
 8. **MuLan 0.3853 vs 0.5068、AllMusicCaps 0.3459 vs 0.4054**：在极端长度 Prompt 上低于官方聚合；无同 Prompt 官方参考，不能宣称等价，也不能归因于 B4-Safe。
 9. **生产 Worker 已接入真实生成入口**：`run_wsb.py` 使用 slot flock、quarantine、partial、验证后发布；NFS 不支持 `renameat2`，以带收据的两阶段提交实现 no-clobber 发布并通过真实 NFS 资格测试。
-10. **RC7.5 未授予**：12 次基础 Soak 进行中；100 次扩展 Soak、取消/超时矩阵、第二物理主机、外部独立评审、CUDA/vLLM 等价性未完成，且绝对质量仍有差距。诚实结论为 `RC75_ADMISSION_NOT_GRANTED_MULTIPLE_BLOCKERS`。
+10. **RC7.5 未授予**：12 次基础 Soak 已 12/12 通过；100 次扩展 Soak、取消/超时矩阵、第二物理主机、外部独立评审、CUDA/vLLM 等价性未完成，且绝对质量仍有差距。诚实结论为 `RC75_ADMISSION_NOT_GRANTED_MULTIPLE_BLOCKERS`。
 
 ## 1. 官方 Dataset 是否恢复？
 
@@ -101,7 +101,7 @@ S0 数值由音频逐字节相同映射（不冒充独立运行）；单候选�
   RENAME_NOREPLACE` 返回 EINVAL。实现 `TWO_PHASE_COMMIT_NFS`（独占 mkdir →
   硬链接/复制 → fsync → `PROMOTION_COMMIT.json`），失败 fail-closed；NFS
   资格测试与 11 项单元生命周期全部通过。
-* 12 次基础 Soak：结果见 `stability/BASIC_SOAK_RESULTS.json`（本轮 v3）。
+* 12 次基础 Soak：**12/12 PASS**（0 失败，1865.6s，峰值显存 27.6 GiB，全部 TWO_PHASE_COMMIT_NFS 发布，见 `stability/BASIC_SOAK_RESULTS.json`）。
 * 100 次扩展 Soak：NOT_RUN（资源/时间），未伪装为 PASS。
 * 取消/超时、服务端崩溃：NOT_RUN；Worker 崩溃/partial 恢复：PASS。
 * 并发：两进程同 slot 互斥 PASS；多 HTTP 客户端隔离 NOT_RUN。
@@ -151,7 +151,7 @@ S0 数值由音频逐字节相同映射（不冒充独立运行）；单候选�
 9. HTTP E2E：0.97799 RTF（1.022×）。
 10. PER/Q3O 差距：见 §6。
 11. Worker：已接入真实入口。
-12. 12/100：12 见 v3；100 未运行。
+12. 12/100：基础 Soak 12/12 PASS；扩展 100 未运行。
 13. 跨会话/主机：P1/P2 PASS，P3 无权限，第二主机 NOT_RUN。
 14. G30：B4-Safe 零差异闭合；Graph NOT_ESTABLISHED。
 15. 新瓶颈：Semantic AR（~75%，带宽受限）。

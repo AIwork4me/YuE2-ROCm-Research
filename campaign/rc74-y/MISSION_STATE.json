@@ -1,6 +1,6 @@
 {
   "schema": "rc74y-mission-state/1",
-  "updated_utc": "2026-12-06T04:39:03Z",
+  "updated_utc": "2026-12-06T07:32:41Z",
   "host": {
     "gpu": "AMD Radeon Pro W7900D",
     "gfx": "gfx1100",
@@ -16,7 +16,7 @@
     "assets_verified": "175/175",
     "nfs_atomic_rename": "NOT_SUPPORTED -> two-phase commit qualified",
     "restore_drill": "PASS",
-    "status": "IN_PROGRESS"
+    "status": "PASS"
   },
   "y01": {
     "pilot_prompts": [
@@ -25,28 +25,55 @@
       31,
       22
     ],
-    "S3_generation": "IN_PROGRESS",
-    "S0_generation": "PENDING",
-    "five_metric": "PENDING",
-    "status": "IN_PROGRESS"
+    "S3_generation": "PASS_8_OF_8",
+    "S0_generation": "PASS_8_OF_8",
+    "five_metric": "PASS_5_OF_5_SELECTED__Q3O_ALL8_S3",
+    "selected_means": {
+      "SongBench": 6.843632459640503,
+      "Q3O": 4.583333333333333,
+      "MuLan": 0.3853209465742111,
+      "AllMusicCaps": 0.3459309786558151,
+      "PER": 0.22670968856290927
+    },
+    "status": "PARTIAL_ABSOLUTE_GAPS"
   },
   "y02": {
-    "worker_integration": "ATOMIC_LIFECYCLE_IMPLEMENTED",
+    "worker_integration": "PASS",
     "nfs_fs_qualification": "PASS_TWO_PHASE",
-    "soak12": "PENDING",
-    "soak100": "PENDING",
-    "status": "IN_PROGRESS"
+    "soak12": "PASS_12_OF_12",
+    "soak100": "NOT_RUN",
+    "cancellation": "NOT_RUN",
+    "second_host": "NOT_RUN",
+    "status": "PARTIAL"
   },
   "y03": {
-    "status": "PENDING"
+    "b4_safe": "PASS_BITWISE",
+    "graph": "NOT_ESTABLISHED",
+    "status": "PARTIAL"
   },
   "y04": {
-    "status": "PENDING"
+    "rtf_S3": 0.9779900656364685,
+    "speedup": 1.1366207685628873,
+    "targets": "1.5x/2x NOT_ACHIEVED",
+    "trace": "PENDING",
+    "status": "NEGATIVE"
   },
   "y05": {
-    "status": "PENDING"
+    "abc_predictor_mae_s": 1.8593994706467227,
+    "duration_target": "NOT_ACHIEVED",
+    "status": "PARTIAL"
   },
   "y06": {
-    "status": "PENDING"
+    "admission": "RC75_ADMISSION_NOT_GRANTED_MULTIPLE_BLOCKERS",
+    "draft_prs": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "status": "PASS_INTERNAL_REVIEW"
   }
 }

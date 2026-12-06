@@ -1,0 +1,30 @@
+{
+  "schema": "rc74y-artifact-manifest/1",
+  "persistent_root": "/workspace/rc74y_evidence",
+  "entries": [
+    {
+      "path": "dataset/evaluation_wsb_metrics.tar.gz",
+      "sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd"
+    },
+    {
+      "path": "dataset/prompts.jsonl",
+      "sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326"
+    },
+    {
+      "path": "pilot/rc74y_pilot_all/scores_q3o_selected/per_song.jsonl"
+    },
+    {
+      "path": "pilot/rc74y_pilot_all/scores_s3_per_b1/per_song.jsonl"
+    },
+    {
+      "path": "qualification/WORKER_FILESYSTEM_QUALIFICATION.json"
+    },
+    {
+      "path": "qualification/RESTORE_DRILL_RESULTS.json"
+    },
+    {
+      "path": "manifests/STORAGE_TOPOLOGY.json"
+    }
+  ],
+  "note": "large weights/environments live on /data (ephemeral) and are reproducible from pinned public revisions + SHA-256 manifests"
+}
