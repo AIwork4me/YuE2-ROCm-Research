@@ -1,0 +1,42 @@
+{
+  "schema": "rc74y-evaluator-repeatability/1",
+  "q3o_selected_vs_all8_independent_processes": {
+    "wsb_022_r0_s831023": {
+      "selected_run": 4.833333333333333,
+      "all8_run": 4.833333333333333,
+      "identical": true
+    },
+    "wsb_031_r1_s831050": {
+      "selected_run": 3.5,
+      "all8_run": 3.5,
+      "identical": true
+    },
+    "wsb_101_r0_s831102": {
+      "selected_run": 5.0,
+      "all8_run": 5.0,
+      "identical": true
+    },
+    "wsb_120_r0_s831121": {
+      "selected_run": 5.0,
+      "all8_run": 5.0,
+      "identical": true
+    }
+  },
+  "q3o_exact": true,
+  "per_single_vs_full_candidate_set": {
+    "wsb_022_r0_s831023": {
+      "single_candidate_run": 0.2925026399155227,
+      "full_set_run": 0.2925026399155227,
+      "identical": true
+    }
+  },
+  "per_exact_for_shared_candidate": true,
+  "songbench_cross_arm_same_audio": "identical seven-dimension vectors (FIVE_METRIC_QUALIFICATION.json)",
+  "batch8_rocm_negative": {
+    "asr_truncated_repeats": 32,
+    "per_micro": 0.4988,
+    "status": "INVALID_ENGINE_PATH",
+    "fix": "patches/0011-wsb-per-rocm-batch1.patch; batch-1 gives natural EOS for 7/8 candidates and same score as single-candidate smoke for the shared candidate"
+  },
+  "scope": "within-host ROCm; cross-backend CUDA equivalence NOT_RUN"
+}
