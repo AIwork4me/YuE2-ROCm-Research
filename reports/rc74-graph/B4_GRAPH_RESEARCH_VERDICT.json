@@ -1,0 +1,47 @@
+{
+  "schema": "rc74graph-research-verdict/1",
+  "verdict": "RESEARCH_ONLY__NOT_QUALIFIED",
+  "logits_observation": {
+    "status": "PASS",
+    "finding": "historical D1/B4 harness read the prefill logits after replay_step(); the replay logits were never exposed",
+    "classification": ["MEASUREMENT_BUG", "STALE_BUFFER"],
+    "fix": "opt-in SGLANG_YUE2_CAPTURE_LOGITS=1 graph-owned buffer; replay_step returns it; harness fails closed if absent",
+    "negative_control": "in RC807-R.2 the unpatched step graph is MEASUREMENT_UNOBSERVABLE (DeepSelect does not support SM110)"
+  },
+  "eager_d2_numerics": {
+    "status": "PASS_BITWISE",
+    "result": "B3 rows4 unfused vs D2 rows1 fused: 96 steps, max_abs_err=0.0, max_per_element_ulp=0.0",
+    "speedup_ms_per_step": 1.1448,
+    "evidence": "reports/rc74-graph/D2_FUSED_GEMV_QUALIFICATION_RC807R2.json"
+  },
+  "rng_identity": {
+    "status": "PASS_SAMPLER_LEVEL",
+    "verdicts": {
+      "fresh_same_seed_identical": true,
+      "reuse_without_reseed_differs": true,
+      "reuse_with_reseed_identical": true,
+      "different_seed_differs": true
+    },
+    "scope": "graph-safe torch.topk backend, eager invocation; step-graph capture RNG NOT_RUN",
+    "evidence": "reports/rc74-graph/GRAPH_RNG_IDENTITY_MATRIX.json"
+  },
+  "step_graph": {
+    "status": "NOT_OBSERVABLE_IN_RECONSTRUCTED_TREE",
+    "reason": "DeepSelect/fast_topk_amdgpu unavailable or unsupported on gfx1100; the rc74p2 graph-safe top-k backend is not in the B4-Safe tree by design",
+    "first_divergence": "NOT_RUN",
+    "counterfactual_replay": "NOT_RUN",
+    "forward_intervention": "NOT_RUN",
+    "reverse_intervention": "NOT_RUN",
+    "g30_closure": "NOT_ESTABLISHED"
+  },
+  "incremental_performance_vs_b4_safe": {
+    "status": "NOT_RUN",
+    "reason": "no measurable step graph on this reconstructed runtime"
+  },
+  "blocking_of_b4_safe": false,
+  "next_steps": [
+    "reintroduce the graph-safe torch.topk backend in an isolated graph branch",
+    "run first-divergence with forced same prefix and recorded RNG consumption",
+    "compare graph vs frozen B4-Safe only after numerical and sample gates"
+  ]
+}
