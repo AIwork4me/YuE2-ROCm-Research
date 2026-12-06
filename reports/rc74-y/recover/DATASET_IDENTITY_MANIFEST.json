@@ -1,0 +1,50 @@
+{
+  "schema": "rc74y-dataset-identity/1",
+  "repo": "m-a-p/WildSongBench",
+  "api_type_used": "datasets",
+  "revision_full": "e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
+  "recovery_status": "EXACT_CONTENT_RECOVERED",
+  "files": {
+    "prompts.jsonl": {
+      "sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+      "bytes": 367690,
+      "official_sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326"
+    },
+    "benchmark/reproduction_manifest.jsonl": {
+      "sha256": "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0",
+      "bytes": 773862
+    },
+    "evaluation/wsb_metrics.tar.gz": {
+      "sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd",
+      "bytes": 505834965
+    },
+    "SHA256SUMS": {
+      "sha256": "adf5c3c428ca6de2b8b10b8bd3338750b573924874f10b6910b0d90ea91cd842"
+    }
+  },
+  "prompt_count": 192,
+  "manifest_count": 192,
+  "languages": {
+    "zh": 94,
+    "en": 98
+  },
+  "seed_formula": "candidate j seed = [831001,831019][j] + prompt_index",
+  "candidate_slots_per_prompt": 2,
+  "prompt_identity_unique": true,
+  "manifest_indices_exact": true,
+  "dataset_card_revision_note": "HF API reports main sha e361b85a...; SHA256SUMS verified prompts 1b554a82..., manifest 859e5225..., evaluator bd550b36...",
+  "official_reference_scores": {
+    "dataset": "WSB",
+    "system": "YuE2",
+    "n": "192",
+    "songbench_global_avg": "6.731599404761909",
+    "songbench_musicality": "5.907463020833336",
+    "songeval_global_avg": "4.262452916666666",
+    "songeval_musicality": "4.2151218749999995",
+    "audiobox_pq": "8.25979095697403",
+    "mulan": "0.5068482221880307",
+    "allmusiccaps": "0.40536119728009606",
+    "control_overall": "4.681896986601725",
+    "per": "0.08443630690279864"
+  }
+}

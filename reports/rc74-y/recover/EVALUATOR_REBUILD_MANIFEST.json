@@ -1,0 +1,82 @@
+{
+  "schema": "rc74y-evaluator-rebuild-manifest/1",
+  "release_version": "2026.09.09.2",
+  "metrics": {
+    "SongBench": {
+      "status": "R0_EXACT",
+      "model": "bundled models/songbench + MuQ-large-msd-iter"
+    },
+    "PER": {
+      "status": "R2_ROCM_QUALIFIED",
+      "model": "Qwen3-ASR-1.7B"
+    },
+    "MuLan": {
+      "status": "R0_WEIGHTS_R2_RUNTIME",
+      "models": [
+        "MuQ-MuLan-large",
+        "MuQ-large-msd-iter",
+        "xlm-roberta-base"
+      ]
+    },
+    "AllMusicCaps": {
+      "status": "R0_WEIGHTS_R2_RUNTIME",
+      "models": [
+        "allmusiccaps_te_trained_sigreg",
+        "clap_omarrq_mp_small_music",
+        "all-mpnet-base-v2"
+      ]
+    },
+    "Q3O": {
+      "status": "R2_ROCM_JUDGE_ENGINE",
+      "model": "Qwen3-Omni-30B-A3B-Instruct"
+    }
+  },
+  "assets": {
+    "files": 175,
+    "bytes": 83832985679,
+    "verified": 175
+  },
+  "models": {
+    "Qwen/Qwen3-ASR-1.7B": {
+      "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+      "files": 10,
+      "bytes": 4703055333
+    },
+    "OpenMuQ/MuQ-large-msd-iter": {
+      "revision": "0562a57814f6f8bbd9fdea0a25921a2fce1a841a",
+      "files": 4,
+      "bytes": 2667656458
+    },
+    "Qwen/Qwen3-Omni-30B-A3B-Instruct": {
+      "revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+      "files": 23,
+      "bytes": 70530503760
+    },
+    "OpenMuQ/MuQ-MuLan-large": {
+      "revision": "2e01c796b71dca71b45251384c04cd7b237c9020",
+      "files": 2,
+      "bytes": 2653955248
+    },
+    "xlm-roberta-base": {
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "files": 5,
+      "bytes": 1129734061
+    },
+    "mtg-upf/allmusiccaps_te_trained_sigreg": {
+      "revision": "5a71a39a603718993181504c76d56d733bc8e8c4",
+      "files": 4,
+      "bytes": 734282677
+    },
+    "mtg-upf/clap_omarrq_mp_small_music": {
+      "revision": "f01bbe5d4a30f02bc4bdb9145c54e204176f29a6",
+      "files": 2,
+      "bytes": 296234077
+    },
+    "sentence-transformers/all-mpnet-base-v2": {
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "files": 13,
+      "bytes": 438735310
+    }
+  },
+  "nginx": false
+}

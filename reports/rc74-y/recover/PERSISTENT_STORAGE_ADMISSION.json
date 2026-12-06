@@ -1,0 +1,21 @@
+{
+  "schema": "rc74y-persistent-storage-admission/1",
+  "persistent_root": "/workspace/rc74y_evidence (NFSv4.1, 25 GiB quota)",
+  "scratch_root": "/data/yue2 (container overlay; not persistent)",
+  "capacity": {
+    "quota_gib": 25,
+    "free_after_recovery_gib": 4.3,
+    "evidence_dataset_gib": 0.5,
+    "pilot_evidence_gib": 2.9
+  },
+  "policy": [
+    "content-addressed hashes for all assets",
+    "immutable experiment identities",
+    "atomic checkpoint/promotion",
+    "incremental copy to NFS",
+    "no deletion of historical evidence"
+  ],
+  "estimated_rc75_need_gib": "250-400",
+  "admission": "PARTIAL__PILOT_FITS__FULL_768_CAMPAIGN_NEEDS_ADDITIONAL_PERSISTENT_CAPACITY",
+  "incident": "/data loss on 2026-12-05; /workspace recovered from 98% to ~72-83% by moving a SHA-verified historical tarball to /data and storing hashes/manifests; no evidence deleted"
+}

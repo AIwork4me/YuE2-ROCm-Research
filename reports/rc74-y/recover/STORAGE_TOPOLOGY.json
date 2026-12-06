@@ -1,0 +1,25 @@
+{
+  "schema": "rc74y-storage-topology/1",
+  "host": "j-vpfm4lyecugyetymeliqeeb3rj",
+  "captured_utc": "2026-12-06T04:31:32Z",
+  "mounts": [
+    "/workspace nfs-ws-18.amd-oneclick-storage.svc.cluster.local:/disk0/pvc-a0063149-30fa-43ed-aca2-f6ddb6675c45 nfs4   rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.111.73.211,local_lock=none,addr=10.111.73.211",
+    "/      overlay overlay rw,relatime,lowerdir=/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32941/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32940/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32939/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32938/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32937/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32936/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32935/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/32934/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/210/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/209/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/208/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/207/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/206/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/204/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/203/fs:/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/202/fs,upperdir=/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/38933/fs,workdir=/nvme1/containerd/data/io.containerd.snapshotter.v1.overlayfs/snapshots/38933/work,uuid=on,nouserxattr",
+    "/tmp   tmpfs  tmpfs  rw,relatime,size=4194304k,inode64"
+  ],
+  "df_bytes": [
+    "Filesystem                                                                                           1B-blocks          Used     Available Use% Mounted on",
+    "nfs-ws-18.amd-oneclick-storage.svc.cluster.local:/disk0/pvc-a0063149-30fa-43ed-aca2-f6ddb6675c45   26843545600   19070451712    7773093888  72% /workspace",
+    "overlay                                                                                          3779301580800 1920265576448 1666981498880  54% /",
+    "tmpfs                                                                                               4294967296    1704804352    2590162944  40% /tmp",
+    "overlay                                                                                          3779301580800 1920265576448 1666981498880  54% /"
+  ],
+  "notes": [
+    "/data and / are container overlay storage: not guaranteed persistent across container recreation",
+    "/workspace is NFSv4.1 (25 GiB quota, ~98% used at mission start; recovered by moving a SHA-verified historical tarball to /data and archiving the immutable copy manifest)",
+    "persistent evidence root: /workspace/rc74y_evidence (dataset tar + prompts + manifests + qualification receipts)",
+    "large recoverable assets (models, evaluator weights, environments) live on /data and are reproducible from pinned public revisions + SHA-256 manifests"
+  ],
+  "persistent_root": "/workspace/rc74y_evidence",
+  "scratch_root": "/data/yue2"
+}

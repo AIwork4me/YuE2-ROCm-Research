@@ -1,0 +1,74 @@
+{
+  "schema": "rc74y-evaluator-qualification/1",
+  "bundle": "/data/yue2/evaluators/wsb_eval_rocm",
+  "release_version": "2026.09.09.2",
+  "candidate_identity": {
+    "id": "wsb_031_r0_s831032",
+    "flac_sha256": "590234661244f170cad9759b072f5b3e0fd12020905b3d698606ec16fb10de47",
+    "result_sha256": "a275f8a7754b870f74f16b81c084beebb7f34259ab1d949647727d0136250a1d"
+  },
+  "checks": {
+    "release_hashes": {
+      "passed": true,
+      "files": 104
+    },
+    "asset_hashes": {
+      "passed": true,
+      "files": 175
+    },
+    "candidate_verify": {
+      "passed": true
+    },
+    "mutation_corrupt_audio_rejected": {
+      "passed": true,
+      "error": "ValueError"
+    },
+    "official_verifier_identity_tamper_gap": {
+      "passed": true,
+      "note": "CONFIRMED_GAP: frozen verify_result does not recompute identity"
+    },
+    "wrapper_identity_tamper_rejected": {
+      "passed": true,
+      "expected_identity": "dbe228afca1d1e9104cf8dbf3f3a01281457a2c7b7e0f131dce82de40a0374e7",
+      "tampered_identity": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "mutation_seed_drift_rejected": {
+      "passed": true,
+      "error": "invalid literal for int() with base 10: 'seed'"
+    },
+    "mutation_cfg_drift_rejected": {
+      "passed": true,
+      "error": "invalid literal for int() with base 10: 'cfg'"
+    },
+    "truncation_audio_rejected_by_official_verifier": {
+      "passed": true,
+      "error": "ValueError"
+    },
+    "truncation_duration_consistency_wrapper": {
+      "passed": true,
+      "recorded_seconds": 179.95866666666666,
+      "decoded_seconds": 10.0
+    },
+    "cross_process_repeatability_same_audio": {
+      "passed": true,
+      "s3_per": 0.2925026399155227,
+      "s0_per": 0.2925026399155227,
+      "s3_edits": 277,
+      "s0_edits": 277
+    },
+    "songbench_cross_process_identity": {
+      "passed": true,
+      "values": {
+        "Melody": 7.152890205383301,
+        "Arrangement": 7.459341049194336,
+        "Musicality": 6.657310962677002,
+        "Vocal": 7.839118957519531,
+        "Instrumental": 7.247978687286377,
+        "Mixing": 7.290509223937988,
+        "Structure": 6.918596267700195
+      }
+    }
+  },
+  "failed": [],
+  "passed": true
+}
