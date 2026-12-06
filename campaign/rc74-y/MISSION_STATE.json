@@ -1,0 +1,79 @@
+{
+  "schema": "rc74y-mission-state/1",
+  "updated_utc": "2026-12-06T07:32:41Z",
+  "host": {
+    "gpu": "AMD Radeon Pro W7900D",
+    "gfx": "gfx1100",
+    "unique_id": "0xb06d0be3ca5604d6",
+    "vram_bytes": 51522830336,
+    "rocm_driver": "7.1.3.31500000",
+    "torch": "2.12.0+rocm7.14.1 (generation) / 2.10.0+rocm7.14.1 (evaluator)"
+  },
+  "y00": {
+    "dataset": "EXACT_CONTENT_RECOVERED",
+    "evaluator_bundle": "R0_EXACT",
+    "rocm_adaptation": "R2_DECLARED",
+    "assets_verified": "175/175",
+    "nfs_atomic_rename": "NOT_SUPPORTED -> two-phase commit qualified",
+    "restore_drill": "PASS",
+    "status": "PASS"
+  },
+  "y01": {
+    "pilot_prompts": [
+      120,
+      101,
+      31,
+      22
+    ],
+    "S3_generation": "PASS_8_OF_8",
+    "S0_generation": "PASS_8_OF_8",
+    "five_metric": "PASS_5_OF_5_SELECTED__Q3O_ALL8_S3",
+    "selected_means": {
+      "SongBench": 6.843632459640503,
+      "Q3O": 4.583333333333333,
+      "MuLan": 0.3853209465742111,
+      "AllMusicCaps": 0.3459309786558151,
+      "PER": 0.22670968856290927
+    },
+    "status": "PARTIAL_ABSOLUTE_GAPS"
+  },
+  "y02": {
+    "worker_integration": "PASS",
+    "nfs_fs_qualification": "PASS_TWO_PHASE",
+    "soak12": "PASS_12_OF_12",
+    "soak100": "NOT_RUN",
+    "cancellation": "NOT_RUN",
+    "second_host": "NOT_RUN",
+    "status": "PARTIAL"
+  },
+  "y03": {
+    "b4_safe": "PASS_BITWISE",
+    "graph": "NOT_ESTABLISHED",
+    "status": "PARTIAL"
+  },
+  "y04": {
+    "rtf_S3": 0.9779900656364685,
+    "speedup": 1.1366207685628873,
+    "targets": "1.5x/2x NOT_ACHIEVED",
+    "trace": "PENDING",
+    "status": "NEGATIVE"
+  },
+  "y05": {
+    "abc_predictor_mae_s": 1.8593994706467227,
+    "duration_target": "NOT_ACHIEVED",
+    "status": "PARTIAL"
+  },
+  "y06": {
+    "admission": "RC75_ADMISSION_NOT_GRANTED_MULTIPLE_BLOCKERS",
+    "draft_prs": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "status": "PASS_INTERNAL_REVIEW"
+  }
+}

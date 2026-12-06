@@ -1,0 +1,17 @@
+{
+  "schema": "rc74y-next-candidate/1",
+  "candidate": "B4-Safe (rows1+fused projections)",
+  "verdict": "KEEP_AS_BEST_QUALIFIED_CANDIDATE",
+  "new_candidate": "NONE",
+  "reason": "only kernel changes in this campaign that are bitwise-qualified and preserve samples; no 1.5x/2x candidate exists",
+  "next_research": [
+    "memory-bandwidth-aware weight streaming/KV layout",
+    "true GPU batching with a graph-safe sampler once available",
+    "NAR/VAE optimization after AR dominance is reduced"
+  ],
+  "targets": {
+    "realtime_1x": "ACHIEVED 1.022x (pilot)",
+    "realtime_1.5x": "NOT_ACHIEVED",
+    "realtime_2x": "NOT_ACHIEVED"
+  }
+}

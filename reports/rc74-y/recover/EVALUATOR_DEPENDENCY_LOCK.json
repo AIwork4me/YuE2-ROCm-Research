@@ -1,0 +1,14 @@
+{
+  "schema": "rc74y-evaluator-dependency-lock/1",
+  "python": "3.12.11 (eval/metrics) and 3.10.18 (key)",
+  "torch_family": {
+    "torch": "2.10.0+rocm7.14.1",
+    "torchaudio": "2.10.0+rocm7.14.1",
+    "torchvision": "0.25.0+rocm7.14.1"
+  },
+  "pins_source": "configs/{eval,metrics,key}.installed.lock.txt (official), torch family substituted under WSB_ROCM_TORCH_OVERRIDE=1",
+  "runtime_sha256": {
+    "wsb_eval.py": "efb890421c755c6e19fb841426a612dfa954f9b58a29eef2b8ce8ed7ff790015",
+    "eval_worker.py": "8482d2615a359e4aa8ef1f37e8dde1f7ce150cd6971b43871831ac03d4a9cff9"
+  }
+}

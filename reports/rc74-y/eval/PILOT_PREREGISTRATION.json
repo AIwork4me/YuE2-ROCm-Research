@@ -1,0 +1,59 @@
+{
+  "schema": "rc74y-pilot-preregistration/1",
+  "registered_utc": "2026-12-06T04:10:00Z",
+  "registered_before_pilot_generation": true,
+  "registered_before_any_pilot_score_was_seen": true,
+  "scope": "16-candidate matched pilot (4 prompts x 2 candidates x 2 arms); protocol/chain qualification only, not a population non-inferiority claim",
+  "arms": {
+    "S0": "B3_RECONSTRUCTED: SGLANG_YUE2_JIT_GEMV=1, ROWS1=0, FUSED_GEMV=0, STEP_GRAPH=0",
+    "S3": "B4-Safe: SGLANG_YUE2_JIT_GEMV=1, ROWS1=1, FUSED_GEMV=1, STEP_GRAPH=0"
+  },
+  "prompt_selection_rule": "For each language in {en, zh}, take the frozen WSB 192-prompt roster, sort by len(lyrics) ascending with prompt_index as the tie-breaker, and select the first (shortest) and last (longest) row. This yields English Short, English Long, Chinese Short, Chinese Long.",
+  "prompt_selection_source": "data/evaluation_targets.jsonl lang + benchmark/reproduction_manifest.jsonl lyrics from m-a-p/WildSongBench@e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
+  "selected_prompts": [
+    {"prompt_index": 120, "lang": "en", "class": "short", "lyrics_chars": 756},
+    {"prompt_index": 101, "lang": "en", "class": "long", "lyrics_chars": 2997},
+    {"prompt_index": 31, "lang": "zh", "class": "short", "lyrics_chars": 324},
+    {"prompt_index": 22, "lang": "zh", "class": "long", "lyrics_chars": 2626}
+  ],
+  "candidate_seeds": "frozen manifest candidate_ar_seeds[0:2] (seed = [831001,831019][j] + prompt_index)",
+  "generation_protocol": {
+    "model": "m-a-p/YuE2-3B@1a96eca688d6ae5d7f0feb88573fec89920fcd19",
+    "vae": "m-a-p/YuE2-Vae-legacy@b54118f0fc462f08999d1ec07e88817f4ee3f770",
+    "model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+    "cot": "full",
+    "abc": null,
+    "ode_steps": 32,
+    "ode_method": "midpoint",
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "vae_core_frames": 1024,
+    "vae_halo_frames": 16,
+    "cfg_scale": 1.0,
+    "audio": "48 kHz stereo; official decoder",
+    "no_parameter_may_be_reduced": true
+  },
+  "metric_acceptance_margins_for_pilot_screening": {
+    "note": "Descriptive screening margins fixed before scoring; the 4-prompt pilot cannot establish population non-inferiority. Margins only flag obvious quality regression.",
+    "SongBench_avg": {"direction": "higher_is_better", "max_allowed_S3_minus_S0": -0.30},
+    "Q3O_0_5": {"direction": "higher_is_better", "max_allowed_S3_minus_S0": -0.25},
+    "MuQ_MuLan": {"direction": "higher_is_better", "max_allowed_S3_minus_S0": -0.030},
+    "AllMusicCaps": {"direction": "higher_is_better", "max_allowed_S3_minus_S0": -0.030},
+    "PER": {"direction": "lower_is_better", "max_allowed_S3_minus_S0_pp": 3.0}
+  },
+  "evaluator_repeatability_tolerance": {
+    "same_audio_same_candidate_set": "bit-identical PER and edits; SongBench/MuLan/AllMusicCaps numeric fields identical to 4 decimals",
+    "cross_process": "same candidate set in a fresh process"
+  },
+  "statistical_protocol": {
+    "paired_unit": "prompt (prompt-clustered)",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 74074,
+    "confidence_interval": 0.95,
+    "multiple_comparisons": "none in pilot (descriptive); Holm correction required for the RC7.5 full campaign",
+    "missing_data_policy": "no deletion; failures reported and counted; no score imputation"
+  },
+  "selection_protocol": "Official lower-PER of the two candidates per prompt (key: per, edits, |delta phonemes|, candidate_index), computed from four ASR repeats per candidate; Q3O selected set follows the PER selection.",
+  "freshness": "All 16 candidates are generated after this registration; no historical audio may be used as a pilot candidate."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "rc74y-concurrency/1",
+  "worker_slot_flock_two_processes": {
+    "status": "PASS"
+  },
+  "http_multi_client": {
+    "status": "NOT_RUN"
+  },
+  "request_id_isolation": {
+    "status": "PASS",
+    "evidence": "server returns unique UUID per request; manifest records them"
+  },
+  "rng_cross_request": {
+    "status": "PASS_EAGER_SAMPLER_MATRIX",
+    "evidence": "GRAPH_RNG_IDENTITY_MATRIX: no-reseed differs, reseed identical"
+  }
+}

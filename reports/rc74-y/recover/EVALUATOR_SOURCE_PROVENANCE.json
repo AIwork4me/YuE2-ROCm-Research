@@ -1,0 +1,88 @@
+{
+  "schema": "rc74y-evaluator-provenance/1",
+  "bundle": "WildSongBench evaluation/wsb_metrics.tar.gz",
+  "tarball_sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd",
+  "release_version": "2026.09.09.2",
+  "release_schema": 1,
+  "code_files": 104,
+  "pristine_wsb_eval_sha256": "29310259f0ad3663bc2625ab80bf89c70d9206b513bcb2b4de5f47cb53cad9de",
+  "patched_wsb_eval_sha256": "efb890421c755c6e19fb841426a612dfa954f9b58a29eef2b8ce8ed7ff790015",
+  "patched_eval_worker_sha256": "8482d2615a359e4aa8ef1f37e8dde1f7ce150cd6971b43871831ac03d4a9cff9",
+  "patch_chain": [
+    {
+      "file": "patches/0006-0007-wsb-evaluator-rocm.patch",
+      "purpose": "torch-family env exemption + PER transformers ASR backend under WSB_ROCM_TORCH_OVERRIDE=1"
+    },
+    {
+      "file": "patches/0006-0007-0009-wsb-evaluator-rocm.patch",
+      "purpose": "PER-reuse hash gate extension (hunk 0009)"
+    },
+    {
+      "file": "patches/0010-wsb-torch-eager-backend-allowlist.patch",
+      "purpose": "explicit torch-eager backend label used by the SGLang YuE2 runtime"
+    },
+    {
+      "file": "patches/0011-wsb-per-rocm-batch1.patch",
+      "purpose": "PER ASR internal batch size 1 on ROCm; the qwen_asr batched transformers path capped 32/32 repeats at 4096 tokens on gfx1100"
+    }
+  ],
+  "scoring_math_modified": false,
+  "weights_modified": false,
+  "selection_modified": false,
+  "aggregation_modified": false,
+  "environment": {
+    "python": "3.12.11 (built from python.org source, SHA-checked by pip lock verification)",
+    "torch": "2.10.0+rocm7.14.1",
+    "torchaudio": "2.10.0+rocm7.14.1",
+    "torchvision": "0.25.0+rocm7.14.1",
+    "hip": "7.14.60850",
+    "gpu": "AMD Radeon Pro W7900D (gfx1100)",
+    "WSB_ROCM_TORCH_OVERRIDE": "1"
+  },
+  "models": {
+    "Qwen/Qwen3-ASR-1.7B": {
+      "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+      "files": 10,
+      "bytes": 4703055333
+    },
+    "OpenMuQ/MuQ-large-msd-iter": {
+      "revision": "0562a57814f6f8bbd9fdea0a25921a2fce1a841a",
+      "files": 4,
+      "bytes": 2667656458
+    },
+    "Qwen/Qwen3-Omni-30B-A3B-Instruct": {
+      "revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+      "files": 23,
+      "bytes": 70530503760
+    },
+    "OpenMuQ/MuQ-MuLan-large": {
+      "revision": "2e01c796b71dca71b45251384c04cd7b237c9020",
+      "files": 2,
+      "bytes": 2653955248
+    },
+    "xlm-roberta-base": {
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "files": 5,
+      "bytes": 1129734061
+    },
+    "mtg-upf/allmusiccaps_te_trained_sigreg": {
+      "revision": "5a71a39a603718993181504c76d56d733bc8e8c4",
+      "files": 4,
+      "bytes": 734282677
+    },
+    "mtg-upf/clap_omarrq_mp_small_music": {
+      "revision": "f01bbe5d4a30f02bc4bdb9145c54e204176f29a6",
+      "files": 2,
+      "bytes": 296234077
+    },
+    "sentence-transformers/all-mpnet-base-v2": {
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "files": 13,
+      "bytes": 438735310
+    }
+  },
+  "assets_files": 175,
+  "assets_bytes": 83832985679,
+  "recovery_level": "R0 exact evaluator bundle + R2 ROCm compatibility reconstruction (declared)",
+  "equivalence_status": "pending qualification"
+}

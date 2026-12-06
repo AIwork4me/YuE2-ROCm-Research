@@ -1,0 +1,31 @@
+{
+  "schema": "rc74y-b4safe-critical-path/1",
+  "n_candidates": 8,
+  "matched_audio_identical": 8,
+  "aggregate_server_s": {
+    "S0": 2050.6482138291467,
+    "S3": 1804.1621889611706
+  },
+  "aggregate_audio_s": 1844.9093333333333,
+  "speedup": {
+    "server": 1.1366207685628873,
+    "client": 1.136614526495827
+  },
+  "rtf": {
+    "S0": 1.1115977153710175,
+    "S3": 0.9779900656364685
+  },
+  "mean_stage_seconds_S3": {
+    "abc": 36.305146024242276,
+    "semantic_ar": 168.76949786551995,
+    "nar_plus_vae_residual": 20.4456297303841,
+    "total": 225.52027362014633
+  },
+  "critical_path_share_S3": {
+    "abc": 0.16098395696961873,
+    "semantic_ar": 0.7483562127535629,
+    "nar_plus_vae_residual": 0.09065983027681834
+  },
+  "finding": "Semantic AR decode dominates (about 75% of wall time); ABC planning 16%; NAR+VAE residual 9%. NAR+VAE attribution is a residual because the server does not expose their stage timers.",
+  "trace_status": "rocprofv3 kernel trace NOT_RUN in this pass (GPU lease prioritized for quality evaluation); stage timing is from the production HTTP path and is unaffected by profiler overhead."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "rc74y-five-metric-scoreboard/1",
+  "arms": {
+    "S0": "B3_RECONSTRUCTED (rows4/unfused)",
+    "S3": "B4-Safe (rows1/fused)"
+  },
+  "sample": {
+    "prompts": 4,
+    "candidates": 8,
+    "selected_per_arm": 4,
+    "note": "S0 audio is byte-identical to S3 for all pairs; S0 values are audio-identity mapped"
+  },
+  "selected_means": {
+    "SongBench": 6.843632459640503,
+    "Q3O": 4.583333333333333,
+    "MuLan": 0.3853209465742111,
+    "AllMusicCaps": 0.3459309786558151,
+    "PER": 0.22670968856290927
+  },
+  "all_candidate_means": {
+    "SongBench": 6.808051330702646,
+    "Q3O": 4.645833333333333,
+    "MuLan": 0.4069060683250427,
+    "AllMusicCaps": 0.3588435873389244,
+    "PER": 0.4335557442738013
+  },
+  "official_yue2_reference_192": {
+    "SongBench": 6.7316,
+    "Q3O": 4.6819,
+    "MuLan": 0.5068,
+    "AllMusicCaps": 0.4054,
+    "PER": 0.0844
+  },
+  "q3o_coverage": {
+    "selected": 4,
+    "all_s3": 8
+  },
+  "selection": {
+    "22": "wsb_022_r0_s831023",
+    "31": "wsb_031_r1_s831050",
+    "101": "wsb_101_r0_s831102",
+    "120": "wsb_120_r0_s831121"
+  }
+}

@@ -30,6 +30,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from rc807r_atomic_quarantine import slot_lease  # noqa: E402
+from rc74y_atomic_promote import promote as promote_slot  # noqa: E402
+
 WS = Path(os.environ.get("YUE2_WORKSPACE",
                          Path(__file__).resolve().parents[2]))
 MANIFEST = WS / "benchmark/WildSongBench/benchmark/reproduction_manifest.jsonl"
@@ -139,13 +143,23 @@ def post_generation(server: str, payload: dict, timeout: int) -> dict:
         return json.loads(resp.read())
 
 
+LAST_VERIFY_ERROR = {"msg": None}
+
+
 def candidate_complete(cand: Path) -> bool:
     try:
-        sys.path.insert(0, str(WS / "benchmark" / "wsb_metrics"))
-        from artifact_storage import verify_result
+        legacy = WS / "benchmark" / "wsb_metrics"
+        if (legacy / "artifact_storage.py").is_file():
+            sys.path.insert(0, str(legacy))
+            from artifact_storage import verify_result
+        else:
+            sys.path.insert(0, str(WS / "upstream" / "sglang" / "python"))
+            from sglang.srt.models.yue2.storage import verify_result
         verify_result(cand)
+        LAST_VERIFY_ERROR["msg"] = None
         return True
-    except Exception:
+    except Exception as exc:
+        LAST_VERIFY_ERROR["msg"] = f"{type(exc).__name__}: {exc}"
         return False
 
 
@@ -241,9 +255,18 @@ def main() -> int:
     # ---- immutable run identity -------------------------------------------------
     run_id = args.run_id or time.strftime("run%Y%m%dT%H%M%SZ", time.gmtime())
     ident = detect_platform()
+    runtime_tree = WS / "upstream/sglang-safe"
+    try:
+        runtime_commit = subprocess.run(
+            ["git", "-C", str(runtime_tree), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        runtime_commit = os.environ.get("YUE2_SGLANG_COMMIT", "unknown")
     ident.update({
         "run_id": run_id,
-        "sglang_commit": "ced0ef7d1bbbe703607b302ec86bb20a5c06bc8f",
+        "sglang_commit": runtime_commit,
+        "runtime_patchset_sha256": patchset_hash(),
+        "runtime_profile": {k: v for k, v in os.environ.items() if k.startswith("SGLANG_YUE2_")},
         "dataset_revision": "e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
         "model_revision": "m-a-p/YuE2-3B@1a96eca688d6ae5d7f0feb88573fec89920fcd19",
         "vae_revision": "m-a-p/YuE2-Vae-legacy@b54118f0fc462f08999d1ec07e88817f4ee3f770",
@@ -304,15 +327,6 @@ def main() -> int:
                     print(f"[skip] {ident_str} already complete", flush=True)
                     continue
 
-                if cand.exists():
-                    # quarantine stale/partial artifacts - never delete evidence,
-                    # never mix runs
-                    qdir = quarantine / time.strftime("%Y%m%dT%H%M%S")
-                    qdir.mkdir(parents=True, exist_ok=True)
-                    shutil.move(str(cand), str(qdir / ident_str))
-                    record["quarantined_from"] = str(qdir / ident_str)
-                    append(manifest_path, {**record, "status": "quarantined(partial)"})
-
                 free_gb = shutil.disk_usage(args.runs).free / 2**30
                 if free_gb < MIN_FREE_GB:
                     record["status"] = "skipped(disk)"
@@ -323,70 +337,88 @@ def main() -> int:
                           f"stopping to protect artifacts", flush=True)
                     break
 
+                wav_dir = args.runs / "wav_staging"
+                wav_dir.mkdir(parents=True, exist_ok=True)
                 wav_name = f"{ident_str}.wav"
-                payload = {
-                    "style": row["style"], "lyrics": row["lyrics"],
-                    "seed": seed, "output_path": str(songs),
-                    "output_file_name": wav_name,
-                    "artifacts_dir": str(cand), "id": ident_str, **OFFICIAL,
-                }
+                wav = wav_dir / wav_name
+                if wav.exists():
+                    wav.rename(wav_dir / f"{wav_name}.quarantine-{int(time.time())}")
                 t0 = time.time()
                 ok, err, retries = False, "", 0
-                wav = None
-                for attempt in range(args.max_retries + 1):
-                    if STOP.is_set():
-                        break
-                    try:
-                        resp = post_generation(args.server, payload, args.timeout)
-                        audio_field = resp.get("audio") or ""
-                        wav = (songs / wav_name) if audio_field else None
-                        ok = wav is not None and wav.is_file()
-                        if not ok:
-                            err = f"unexpected response: {str(resp)[:300]}"
-                        break
-                    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                        err = f"{type(exc).__name__}: {exc}"
-                        retries += 1
-                        print(f"[retry {attempt}] {ident_str}: {err}", flush=True)
-                        time.sleep(10)
-                record["wall_s"] = round(time.time() - t0, 2)
-                record["retries"] = retries
-
-                if ok and wav is not None and wav.is_file():
-                    record["status"] = "generated"
-                    fin = subprocess.run(
-                        [sys.executable, str(FINALIZE),
-                         str(cand), str(wav), str(MODEL_DIR), str(VAE_DIR)],
-                        capture_output=True, text=True)
-                    if fin.returncode == 0 and candidate_complete(cand):
-                        detail = json.loads(fin.stdout)
-                        record.update(status="complete",
-                                      audio_seconds=detail["audio_seconds"],
-                                      truncated=detail["truncated"],
-                                      codec_frames=detail["codec_frames"],
-                                      identity=detail["identity"])
-                        if args.wav_archive:
-                            # FLAC (official artifact) verified; archive the
-                            # bulky intermediate WAV to large storage
-                            arc = args.wav_archive / run_id
-                            arc.mkdir(parents=True, exist_ok=True)
-                            shutil.move(str(wav), str(arc / wav_name))
-                            record["wav_archived"] = str(arc / wav_name)
-                        done += 1
-                        print(f"[{done}/{len(inputs)}] {ident_str} ok "
-                              f"({record['wall_s']}s, {record['audio_seconds']:.1f}s audio"
-                              f"{' TRUNCATED' if record['truncated'] else ''})", flush=True)
+                def archive(q, label):
+                    if q is None:
+                        return None
+                    qdir = quarantine / time.strftime("%Y%m%dT%H%M%S")
+                    qdir.mkdir(parents=True, exist_ok=True)
+                    dest = qdir / ident_str
+                    shutil.move(str(q), str(dest))
+                    return dest
+                with slot_lease(songs, ident_str) as lease:
+                    q = archive(lease.quarantine_existing(cand), "final")
+                    if q is not None:
+                        record["quarantined_final"] = str(q)
+                        append(manifest_path, {**record, "status": "quarantined(partial)"})
+                    partial = songs / (ident_str + ".partial")
+                    q = archive(lease.quarantine_existing(partial), "partial")
+                    if q is not None:
+                        record["quarantined_partial"] = str(q)
+                    partial.mkdir(parents=False, exist_ok=False)
+                    payload = {
+                        "style": row["style"], "lyrics": row["lyrics"],
+                        "seed": seed, "output_path": str(wav_dir),
+                        "output_file_name": wav_name,
+                        "artifacts_dir": str(partial), "id": ident_str, **OFFICIAL,
+                    }
+                    for attempt in range(args.max_retries + 1):
+                        if STOP.is_set():
+                            break
+                        try:
+                            resp = post_generation(args.server, payload, args.timeout)
+                            audio_field = resp.get("audio") or ""
+                            ok = bool(audio_field) and wav.is_file()
+                            if not ok:
+                                err = f"unexpected response: {str(resp)[:300]}"
+                            break
+                        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                            err = f"{type(exc).__name__}: {exc}"
+                            retries += 1
+                            print(f"[retry {attempt}] {ident_str}: {err}", flush=True)
+                            time.sleep(10)
+                    record["wall_s"] = round(time.time() - t0, 2)
+                    record["retries"] = retries
+                    if ok:
+                        record["status"] = "generated"
+                        fin = subprocess.run(
+                            [sys.executable, str(FINALIZE),
+                             str(partial), str(wav), str(MODEL_DIR), str(VAE_DIR)],
+                            capture_output=True, text=True)
+                        if fin.returncode == 0 and candidate_complete(partial):
+                            record.update(promotion=promote_slot(lease))
+                            detail = json.loads(fin.stdout)
+                            record.update(status="complete",
+                                          audio_seconds=detail["audio_seconds"],
+                                          truncated=detail["truncated"],
+                                          codec_frames=detail["codec_frames"],
+                                          identity=detail["identity"])
+                            if args.wav_archive:
+                                arc = args.wav_archive / run_id
+                                arc.mkdir(parents=True, exist_ok=True)
+                                shutil.move(str(wav), str(arc / wav_name))
+                                record["wav_archived"] = str(arc / wav_name)
+                            done += 1
+                            print(f"[{done}/{len(inputs)}] {ident_str} ok "
+                                  f"({record['wall_s']}s, {record['audio_seconds']:.1f}s audio"
+                                  f"{' TRUNCATED' if record['truncated'] else ''})", flush=True)
+                        else:
+                            record.update(status="finalize_failed",
+                                          error=(fin.stderr[-500:] or LAST_VERIFY_ERROR["msg"] or f"verify failed rc={fin.returncode}"))
+                            fail += 1
+                            print(f"[FAIL-finalize] {ident_str}: {fin.stderr[-200:]}", flush=True)
                     else:
-                        record.update(status="finalize_failed", error=fin.stderr[-500:])
+                        record.update(status="interrupted" if STOP.is_set() else "generation_failed",
+                                      error=err)
                         fail += 1
-                        print(f"[FAIL-finalize] {ident_str}: {fin.stderr[-200:]}", flush=True)
-                else:
-                    if STOP.is_set() and not ok:
-                        record.update(status="interrupted", error=err)
-                    else:
-                        record.update(status="generation_failed", error=err)
-                    fail += 1
-                    print(f"[FAIL] {ident_str}: {err}", flush=True)
+                        print(f"[FAIL] {ident_str}: {err}", flush=True)
                 append(manifest_path, record)
     finally:
         mem = poller.stop()

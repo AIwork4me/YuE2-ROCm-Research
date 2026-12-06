@@ -1,0 +1,33 @@
+{
+  "schema": "rc74y-graph-logits-identity/1",
+  "status": "B4_SAFE_PATH_BITWISE_IDENTICAL__STEP_GRAPH_NOT_OBSERVABLE",
+  "runtime_commit": "9bab0899e1f909d874ba0ed06392cd82a9e5d426",
+  "capture_flag": "SGLANG_YUE2_CAPTURE_LOGITS=1 (default off; graph research only)",
+  "stale_prefill_bug": {
+    "classification": "MEASUREMENT_BUG",
+    "evidence": "reports/rc74-graph/GRAPH_LOGITS_OBSERVATION_RCA.md (branch mission/rc74-cause3-graph)",
+    "fix": "graph-owned logits buffer returned by replay_step; harness fails closed if absent"
+  },
+  "b4_safe_eager": {
+    "requests": [
+      "en_short",
+      "zh_short"
+    ],
+    "steps": 96,
+    "elements_per_step": 184704,
+    "arms": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "all_steps_bitwise_equal": true,
+    "max_abs_err": 0.0,
+    "max_ulp": 0.0,
+    "evidence_sha256": "7ff704dde9462d26c87180759263a2ab0febdda7ab6defe8995f82f3bc9ba2ff"
+  },
+  "step_graph": {
+    "observable": false,
+    "first_divergence": "NOT_RUN",
+    "reason": "DeepSelect unsupported on gfx1100; graph-safe topk not in B4-Safe tree"
+  }
+}
