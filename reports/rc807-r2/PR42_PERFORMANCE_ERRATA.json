@@ -1,0 +1,424 @@
+{
+ "schema": "rc807r2-pr42-errata/1",
+ "source_receipt": "reports/rc74p2/MATCHED_AB_SCOREBOARD.json",
+ "source_sha256": "934c359960587a9bd5381482313eaaba5650dcbe7baf7508f221046622af5b42",
+ "arms": {
+  "smoke_b3": {
+   "requests": 4,
+   "ar_tokens": 15234,
+   "semantic_tokens": 11480,
+   "abc_seconds": 70.9151,
+   "semantic_only_seconds": 245.7508,
+   "ar_total_seconds": 317.414,
+   "nar_seconds": 61.4954,
+   "audio_seconds": 459.04,
+   "aggregate_ar_ms_per_token": 20.8359,
+   "semantic_only_ms_per_token": 21.4069,
+   "abc_ms_per_token": 18.8905,
+   "ar_plus_nar_rtf": 0.825439,
+   "ar_nar_realtime_speed": 1.211477,
+   "mean_of_per_request_semantic_ms": 21.1402,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "786647f2575e774b3a184274d59c7638ecca061175f643ef8bd0fb374171e90d",
+    "p2_zh_short": "ae7163b6cb53641bbda4851c95c2620f093fc0c82c6a5f1c5ee795eda271081f",
+    "p2_en_long": "287e3ee316eee98680fea6540b4f5996c6a6279d09205221814d23890f63ded8",
+    "p2_zh_long": "79b7a0e275760dcad1675f5acb541bf592ca42c0d8362af710f450002d1f64c9"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 84.88,
+    "p2_zh_short": 102.68,
+    "p2_en_long": 171.08,
+    "p2_zh_long": 100.4
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 20.2972,
+    "p2_zh_short": 20.2168,
+    "p2_en_long": 21.7987,
+    "p2_zh_long": 20.323
+   }
+  },
+  "smoke_d1": {
+   "requests": 4,
+   "ar_tokens": 13554,
+   "semantic_tokens": 10280,
+   "abc_seconds": 60.4686,
+   "semantic_only_seconds": 212.1225,
+   "ar_total_seconds": 272.7154,
+   "nar_seconds": 53.8843,
+   "audio_seconds": 411.2,
+   "aggregate_ar_ms_per_token": 20.1207,
+   "semantic_only_ms_per_token": 20.6345,
+   "abc_ms_per_token": 18.4693,
+   "ar_plus_nar_rtf": 0.79426,
+   "ar_nar_realtime_speed": 1.259034,
+   "mean_of_per_request_semantic_ms": 20.3761,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "9e03bfe0381fff58690dd4d12e9f8329824babd056ccac4d8f3ea2b17416bc1d",
+    "p2_zh_short": "dba1e845df16d5230e93aefe5f5b7e45d2ce0440698e2a1c69aa7fd828ac19e1",
+    "p2_en_long": "d9152675462d4f2a69b3c492c93a1c54c9bfa21d8afb41d259c19eca6108a0c1",
+    "p2_zh_long": "ef621969aa0598e6b88a2836608b8b2769e3edbe2a2151db6f9ba8b90a84532e"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 67.8,
+    "p2_zh_short": 74.96,
+    "p2_en_long": 138.88,
+    "p2_zh_long": 129.56
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 19.616,
+    "p2_zh_short": 19.1855,
+    "p2_en_long": 20.752,
+    "p2_zh_long": 20.2519
+   }
+  },
+  "ab_b3_r1": {
+   "requests": 8,
+   "ar_tokens": 30468,
+   "semantic_tokens": 22960,
+   "abc_seconds": 116.8617,
+   "semantic_only_seconds": 419.2064,
+   "ar_total_seconds": 536.856,
+   "nar_seconds": 123.0234,
+   "audio_seconds": 918.08,
+   "aggregate_ar_ms_per_token": 17.6203,
+   "semantic_only_ms_per_token": 18.2581,
+   "abc_ms_per_token": 15.565,
+   "ar_plus_nar_rtf": 0.71876,
+   "ar_nar_realtime_speed": 1.391285,
+   "mean_of_per_request_semantic_ms": 18.0035,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "786647f2575e774b3a184274d59c7638ecca061175f643ef8bd0fb374171e90d",
+    "p2_zh_short": "ae7163b6cb53641bbda4851c95c2620f093fc0c82c6a5f1c5ee795eda271081f",
+    "p2_en_long": "287e3ee316eee98680fea6540b4f5996c6a6279d09205221814d23890f63ded8",
+    "p2_zh_long": "79b7a0e275760dcad1675f5acb541bf592ca42c0d8362af710f450002d1f64c9"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 84.88,
+    "p2_zh_short": 102.68,
+    "p2_en_long": 171.08,
+    "p2_zh_long": 100.4
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 16.765,
+    "p2_zh_short": 17.099,
+    "p2_en_long": 18.612,
+    "p2_zh_long": 17.1274
+   }
+  },
+  "ab_d2_r1": {
+   "requests": 8,
+   "ar_tokens": 27134,
+   "semantic_tokens": 20613,
+   "abc_seconds": 94.7917,
+   "semantic_only_seconds": 347.7536,
+   "ar_total_seconds": 442.6895,
+   "nar_seconds": 107.7731,
+   "audio_seconds": 824.52,
+   "aggregate_ar_ms_per_token": 16.3149,
+   "semantic_only_ms_per_token": 16.8706,
+   "abc_ms_per_token": 14.5364,
+   "ar_plus_nar_rtf": 0.667616,
+   "ar_nar_realtime_speed": 1.497867,
+   "mean_of_per_request_semantic_ms": 16.6132,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "8aa626b36b5abd3ccb8c5be5eda9242d7ec7099da397c323e6b46a77ffe7be4a",
+    "p2_zh_short": "dba1e845df16d5230e93aefe5f5b7e45d2ce0440698e2a1c69aa7fd828ac19e1",
+    "p2_en_long": "d9152675462d4f2a69b3c492c93a1c54c9bfa21d8afb41d259c19eca6108a0c1",
+    "p2_zh_long": "ef621969aa0598e6b88a2836608b8b2769e3edbe2a2151db6f9ba8b90a84532e"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 69.92,
+    "p2_zh_short": 74.96,
+    "p2_en_long": 138.88,
+    "p2_zh_long": 129.56
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 15.321,
+    "p2_zh_short": 15.414,
+    "p2_en_long": 17.0237,
+    "p2_zh_long": 16.4956
+   }
+  },
+  "ab_b4_r1": {
+   "requests": 8,
+   "ar_tokens": 27160,
+   "semantic_tokens": 20666,
+   "abc_seconds": 94.3291,
+   "semantic_only_seconds": 349.2483,
+   "ar_total_seconds": 443.7257,
+   "nar_seconds": 108.3244,
+   "audio_seconds": 826.64,
+   "aggregate_ar_ms_per_token": 16.3375,
+   "semantic_only_ms_per_token": 16.8997,
+   "abc_ms_per_token": 14.5256,
+   "ar_plus_nar_rtf": 0.667824,
+   "ar_nar_realtime_speed": 1.4974,
+   "mean_of_per_request_semantic_ms": 16.6448,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "8aa626b36b5abd3ccb8c5be5eda9242d7ec7099da397c323e6b46a77ffe7be4a",
+    "p2_zh_short": "dba1e845df16d5230e93aefe5f5b7e45d2ce0440698e2a1c69aa7fd828ac19e1",
+    "p2_en_long": "d9152675462d4f2a69b3c492c93a1c54c9bfa21d8afb41d259c19eca6108a0c1",
+    "p2_zh_long": "ef621969aa0598e6b88a2836608b8b2769e3edbe2a2151db6f9ba8b90a84532e"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 69.92,
+    "p2_zh_short": 74.96,
+    "p2_en_long": 138.88,
+    "p2_zh_long": 129.56
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 15.3545,
+    "p2_zh_short": 15.4501,
+    "p2_en_long": 17.0249,
+    "p2_zh_long": 16.5318
+   }
+  },
+  "ab_d2p_r1": {
+   "requests": 4,
+   "ar_tokens": 15234,
+   "semantic_tokens": 11480,
+   "abc_seconds": 56.5356,
+   "semantic_only_seconds": 201.8975,
+   "ar_total_seconds": 259.1518,
+   "nar_seconds": 61.523,
+   "audio_seconds": 459.04,
+   "aggregate_ar_ms_per_token": 17.0114,
+   "semantic_only_ms_per_token": 17.5869,
+   "abc_ms_per_token": 15.0601,
+   "ar_plus_nar_rtf": 0.698577,
+   "ar_nar_realtime_speed": 1.431482,
+   "mean_of_per_request_semantic_ms": 17.3195,
+   "dual_eos": true,
+   "ode32": true,
+   "truncated": 0,
+   "audio_sha256": {
+    "p2_en_short": "786647f2575e774b3a184274d59c7638ecca061175f643ef8bd0fb374171e90d",
+    "p2_zh_short": "ae7163b6cb53641bbda4851c95c2620f093fc0c82c6a5f1c5ee795eda271081f",
+    "p2_en_long": "287e3ee316eee98680fea6540b4f5996c6a6279d09205221814d23890f63ded8",
+    "p2_zh_long": "79b7a0e275760dcad1675f5acb541bf592ca42c0d8362af710f450002d1f64c9"
+   },
+   "audio_seconds_by_request": {
+    "p2_en_short": 84.88,
+    "p2_zh_short": 102.68,
+    "p2_en_long": 171.08,
+    "p2_zh_long": 100.4
+   },
+   "ar_ms_by_request": {
+    "p2_en_short": 16.4491,
+    "p2_zh_short": 16.4011,
+    "p2_en_long": 17.9825,
+    "p2_zh_long": 16.4965
+   }
+  }
+ },
+ "audio_equivalence": [
+  {
+   "pair": "smoke_b3_vs_smoke_d1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "smoke_b3_vs_ab_b3_r1",
+   "common_requests": 4,
+   "identical": 4,
+   "different": 0,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_en_short",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "smoke_b3_vs_ab_d2_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "smoke_b3_vs_ab_b4_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "smoke_b3_vs_ab_d2p_r1",
+   "common_requests": 4,
+   "identical": 4,
+   "different": 0,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_en_short",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "smoke_d1_vs_ab_b3_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "smoke_d1_vs_ab_d2_r1",
+   "common_requests": 4,
+   "identical": 3,
+   "different": 1,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "smoke_d1_vs_ab_b4_r1",
+   "common_requests": 4,
+   "identical": 3,
+   "different": 1,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "smoke_d1_vs_ab_d2p_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "ab_b3_r1_vs_ab_d2_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "ab_b3_r1_vs_ab_b4_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "ab_b3_r1_vs_ab_d2p_r1",
+   "common_requests": 4,
+   "identical": 4,
+   "different": 0,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_en_short",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "ab_d2_r1_vs_ab_b4_r1",
+   "common_requests": 4,
+   "identical": 4,
+   "different": 0,
+   "identical_ids": [
+    "p2_en_long",
+    "p2_en_short",
+    "p2_zh_long",
+    "p2_zh_short"
+   ]
+  },
+  {
+   "pair": "ab_d2_r1_vs_ab_d2p_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  },
+  {
+   "pair": "ab_b4_r1_vs_ab_d2p_r1",
+   "common_requests": 4,
+   "identical": 0,
+   "different": 4,
+   "identical_ids": []
+  }
+ ],
+ "corrected_claims": {
+  "aggregate_ar_ms_per_token": {
+   "b3": 20.8359,
+   "b4": 16.3149,
+   "speedup": 1.2771
+  },
+  "semantic_only_ms_per_token": {
+   "b3": 21.4069,
+   "b4": 16.8706,
+   "speedup": 1.2689
+  },
+  "rows1_only_vs_b3": {
+   "b3": 20.8359,
+   "b3_rows1": 17.6203,
+   "speedup": 1.1825,
+   "audio_identical_requests": 4
+  },
+  "fusion_only_vs_rows1": {
+   "b3_rows1": 17.6203,
+   "d2p": 17.0114,
+   "speedup": 1.0358
+  },
+  "ar_plus_nar_rtf": {
+   "b3": 0.825439,
+   "b4": 0.667616,
+   "improvement_fraction": 0.1912,
+   "scope": "AR+NAR compute proxy; NOT Server E2E (VAE/serialize/transport excluded)"
+  },
+  "b4_vs_d2p_unmatched": {
+   "b4_audio_seconds": 824.52,
+   "b4_requests": 8,
+   "d2p_audio_seconds": 459.04,
+   "d2p_requests": 4,
+   "warning": "different natural trajectories and audio duration; not a matched-workload pair"
+  }
+ },
+ "denominators": {
+  "matched_ab_rows": 36,
+  "matched_ab_breakdown": {
+   "smoke_b3": 4,
+   "smoke_d1": 4,
+   "ab_b3_r1": 8,
+   "ab_d2_r1": 8,
+   "ab_b4_r1": 8,
+   "ab_d2p_r1": 4
+  },
+  "song_audit_arm_requests": 22,
+  "note": "36 MATCHED_AB request-rows != 22 SONG-audit arm-requests; do not mix"
+ },
+ "uncorrected_claims": [
+  "20.836->16.315 ms/token labelled 'Semantic Decode' (actual: aggregate AR)",
+  "AR+NAR RTF labelled 'Server E2E' (actual: compute proxy)",
+  "22/22 used as if it were the MATCHED_AB denominator (actual: SONG audit subset)",
+  "B4-Graph vs D2-pure compared as matched workload (actual: different trajectories/durations)"
+ ],
+ "limitations": [
+  "sealed surviving receipt; raw per-request directories lost with /data",
+  "single-session, two-repeat-per-config; no multi-session variance",
+  "no hardware counters; bandwidth figures are logical"
+ ]
+}

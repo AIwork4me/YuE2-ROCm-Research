@@ -1,0 +1,27 @@
+{
+  "schema": "rc807r2-worker-integration/1",
+  "verdict": "STANDALONE_PASS__PRODUCTION_ENTRY_NOT_WIRED",
+  "implementation": {
+    "path": "scripts/rc807r1_gen_worker_atomic.py",
+    "lifecycle": ["slot_lease(flock)", "validate/quarantine existing final", "quarantine existing partial", "mkdir partial", "generate", "verify", "renameat2 RENAME_NOREPLACE promotion", "lease release"],
+    "primitive": "scripts/rc807r_atomic_quarantine.py",
+    "platform": "Linux fail-closed; non-Linux raises NotImplementedError"
+  },
+  "tests": {
+    "rc807r2_lifecycle": "10/10 PASS (tests/test_rc807r2_worker_lifecycle.py, isolated tempfile roots, real processes)",
+    "rc807r1_concurrency": "12/12 PASS (tests/test_rc807r1_worker_concurrency.py, retained)",
+    "cases": ["normal lifecycle", "two-process same-slot exclusion", "crash SIGKILL recovery", "existing-output quarantine/no-clobber", "dangling symlink refusal", "verification/hash mismatch no promotion", "stale partial quarantine", "unsupported filesystem fail-closed", "invalid slot names", "lease inode persistence"],
+    "ci": ".github/workflows/ci.yml + .github/workflows/rc807r2-cpu.yml run the lifecycle suite"
+  },
+  "integration_finding": {
+    "historical_gen_worker": "armA_wsb_full/_gen_worker.py (survives only inside /workspace/armA_state_20261116T1145Z.tar.gz)",
+    "current_repo_driver": "scripts/run_wsb.py is a server-based campaign driver, not the GEN_WORKER",
+    "wired_into_actual_entry": false,
+    "reason": "the production GEN_WORKER source is not in the clean repo; the historical file implements its own quarantine+os.replace and does not import the new atomic worker. The frozen WildSongBench/yue2 pipeline needed by the worker body is unavailable (evaluator bundle lost).",
+    "required_owner_action": "point the launch driver at scripts/rc807r1_gen_worker_atomic.py (or port its run_slot calls into the historical _gen_worker.py) and re-run the generation campaign on the restored evaluator/model environment"
+  },
+  "claims_not_made": [
+    "the new worker is not claimed to be in the production generation path",
+    "no full WSB generation was run through it this session"
+  ]
+}
