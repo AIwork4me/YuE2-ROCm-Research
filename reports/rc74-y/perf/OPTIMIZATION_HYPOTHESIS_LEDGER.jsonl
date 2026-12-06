@@ -1,0 +1,6 @@
+{"id": "H-01", "hypothesis": "rows1 GEMV removes wasted columns for decode", "status": "VERIFIED_BITWISE", "evidence": "D2 real-weight 96-step bitwise equal, 1.1448x step speedup"}
+{"id": "H-02", "hypothesis": "fused QKV/gate-up reduces launch+read traffic", "status": "VERIFIED_BITWISE", "evidence": "pilot 8/8 FLAC identity; AR stage 36.3s vs 44.7s mean"}
+{"id": "H-03", "hypothesis": "step graph yields additional decode speedup on gfx1100", "status": "STOPPED_NOT_OBSERVABLE", "evidence": "DeepSelect unsupported; stale-prefill measurement bug"}
+{"id": "H-04", "hypothesis": "fused decode/fast NAR are portable", "status": "STOPPED_HARDWARE_GAP", "evidence": "sgl_kernel absent on ROCm gfx1100"}
+{"id": "H-05", "hypothesis": "true GPU batching can raise aggregate throughput", "status": "NOT_RUN", "evidence": "no graph-safe sampler; service is single-client in this campaign"}
+{"id": "H-06", "hypothesis": "reach 1.5x realtime with kernel work alone", "status": "REFUTED_FOR_THIS_SCOPE", "evidence": "B4-Safe 0.978 RTF; semantic AR is memory-bound and dominates"}

@@ -1,0 +1,11 @@
+{
+  "schema": "rc74y-b4safe-trace-manifest/1",
+  "status": "BLOCKED_PROFILER_RUNTIME_ABI_MISMATCH",
+  "attempted_command": "rocprofv3 --kernel-trace --stats --output-format csv -o /tmp/rocprof_test -- python -c '<torch hip kernel>'",
+  "tool": "rocprofv3 1.1.0 (host /opt/rocm)",
+  "observed_error": "OSError: libamdhip64.so.7: undefined symbol hsa_amd_vmem_export_fabric_handle, version ROCR_1",
+  "root_cause": "host rocprofv3/ROCR userspace is older than the wheel-bundled ROCm 7.14.1 runtime loaded by the YuE2 venv; the profiler cannot attach to this runtime",
+  "fallback_evidence": "production HTTP stage timings (B4_SAFE_CRITICAL_PATH.md), prior D2 kernel microbenchmarks, and pilot kernel dispatch counters",
+  "not_a_performance_grade": true,
+  "next": "use a profiler built against the same ROCm 7.14.1 runtime or a host runtime matching the wheel; do not report profiler-under-run times as performance"
+}

@@ -1,0 +1,6 @@
+rank,kernel_family,evidence,status
+1,semantic AR projection GEMV/GEMM (rows1+fused),stage share 74.8%; 19.5 ms/token; ~370 GB/s effective,dominant_bandwidth_bound
+2,ABC AR decode,16.1% of wall time; 36.3 s mean,secondary
+3,NAR attention/GEMM,inside 9.1% residual; not separately timed in HTTP path,minor_in_pilot
+4,VAE decode,inside 9.1% residual; tiled halo decode,minor_in_pilot
+5,sampler/top-k,reference sampler; no DeepSelect on gfx1100,not_optimized
