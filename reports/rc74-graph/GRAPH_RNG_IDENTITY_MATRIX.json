@@ -1,0 +1,100 @@
+{
+ "schema": "rc74graph-rng-identity-matrix/1",
+ "timestamp_utc": "2026-12-06T00:28:17Z",
+ "device": "AMD Radeon Pro W7900D",
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "fixture": {
+  "kind": "fixed random fp32 logits",
+  "vocab": 184704,
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 100,
+   "repetition_penalty": 1.2,
+   "penalty_window": 50,
+   "min_tokens": 200,
+   "end_token": 151852
+  }
+ },
+ "sequences": {
+  "fresh_seed": [
+   55727,
+   177377,
+   50891,
+   636,
+   81713,
+   30636,
+   160728,
+   157207,
+   114206,
+   112903,
+   30636,
+   140616
+  ],
+  "fresh_seed_repeat": [
+   55727,
+   177377,
+   50891,
+   636,
+   81713,
+   30636,
+   160728,
+   157207,
+   114206,
+   112903,
+   30636,
+   140616
+  ],
+  "reuse_no_reseed": [
+   93515,
+   3663,
+   9407,
+   91278,
+   182381,
+   50891,
+   178566,
+   31254,
+   60111,
+   91278,
+   31254,
+   55727
+  ],
+  "reuse_reseed": [
+   55727,
+   177377,
+   50891,
+   636,
+   81713,
+   30636,
+   160728,
+   157207,
+   114206,
+   112903,
+   30636,
+   140616
+  ],
+  "other_seed": [
+   71761,
+   112178,
+   100369,
+   71761,
+   55727,
+   182381,
+   145014,
+   31254,
+   53652,
+   70102,
+   157207,
+   50891
+  ]
+ },
+ "verdicts": {
+  "fresh_same_seed_identical": true,
+  "reuse_without_reseed_differs": true,
+  "reuse_with_reseed_identical": true,
+  "different_seed_differs": true
+ },
+ "scope": "sampler-level eager invocation with the graph-safe torch.topk backend; NOT step-graph capture/replay; DeepSelect is unavailable on gfx1100",
+ "all_expected": true
+}
