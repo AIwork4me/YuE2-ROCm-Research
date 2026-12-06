@@ -1,0 +1,15 @@
+{
+ "schema": "rc75-gpu-preflight/1",
+ "gpu": "AMD Radeon PRO W7900D",
+ "gfx": "gfx1100",
+ "vram_bytes": 51522830336,
+ "rocm": "7.2.4 runtime / torch 2.10.0+rocm7.14.1 evaluator; generation torch 2.12.0+rocm7.14.1",
+ "torch_cuda_available": true,
+ "unique_id": "0xb06d0be3ca5604d6",
+ "host": "j-vpfm4lyecugyetymeliqeeb3rj",
+ "smoke": {
+  "asr_transformers_batch1": "PASS (wsb_120_r0 165 tokens natural EOS)",
+  "asr_transformers_batch8": "PASS content; instrumentation cap artifact reproduced",
+  "mulan_amc_rep2": "PASS exact repeatability"
+ }
+}

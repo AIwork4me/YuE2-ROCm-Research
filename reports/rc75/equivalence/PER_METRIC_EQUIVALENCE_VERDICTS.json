@@ -1,0 +1,33 @@
+{
+ "schema": "rc75-per-metric-equivalence-verdicts/1",
+ "SongBench": {
+  "E0": "PASS",
+  "E1": "PASS",
+  "E2": "PASS_WITHIN_ROCM_EXACT",
+  "cuda": "NOT_ESTABLISHED"
+ },
+ "PER": {
+  "E0": "PASS_WITH_ROCM_ENGINE_SUBSTITUTION",
+  "E1": "PASS",
+  "E2": "PASS_WITHIN_ROCM_SELECTED_EXACT; engine effect 7.75pp on pilot",
+  "cuda": "NOT_ESTABLISHED"
+ },
+ "MuLan": {
+  "E0": "PASS",
+  "E1": "PASS",
+  "E2": "PASS_WITHIN_ROCM_EXACT_128_OF_128",
+  "cuda": "NOT_ESTABLISHED"
+ },
+ "AllMusicCaps": {
+  "E0": "PASS",
+  "E1": "PASS",
+  "E2": "PASS_WITHIN_ROCM_EXACT_128_OF_128",
+  "cuda": "NOT_ESTABLISHED"
+ },
+ "Q3O": {
+  "E0": "PASS_ROCm_ADAPTED_ENGINE",
+  "E1": "PASS",
+  "E2": "PASS_SINGLE_AUDIO_EXACT; full-192 corrected not executed",
+  "cuda": "NOT_ESTABLISHED"
+ }
+}

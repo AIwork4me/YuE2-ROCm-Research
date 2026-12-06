@@ -1,0 +1,38 @@
+{
+ "schema": "rc75-embedding-equivalence/1",
+ "scope": "same 8 persisted RC7.4-Y S3 candidates re-scored in an independent process with the frozen bundle",
+ "cross_process": {
+  "pairs": 16,
+  "exact_equal": 16,
+  "max_abs_delta": 0.0,
+  "unit": "per candidate per metric",
+  "batch_geometry": "unchanged frozen evaluator"
+ },
+ "full_192_historical": {
+  "mulan": {
+   "rc5_1": 0.509395,
+   "official_paper": 0.5068,
+   "delta": 0.002595,
+   "coverage": 192
+  },
+  "allmusiccaps": {
+   "rc5_1": 0.405181,
+   "official_paper": 0.4054,
+   "delta": -0.000219,
+   "coverage": 192
+  }
+ },
+ "pilot_8": {
+  "mulan_mean": 0.4069060683250427,
+  "allmusiccaps_mean": 0.3588435873389244,
+  "note": "4 extreme-length prompts only; not population evidence"
+ },
+ "identity": {
+  "muq_mulan_revision": "2e01c796b71dca71b45251384c04cd7b237c9020",
+  "xlmr_revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "amc_text_revision": "5a71a39a603718993181504c76d56d733bc8e8c4",
+  "amc_audio_revision": "f01bbe5d4a30f02bc4bdb9145c54e204176f29a6",
+  "mpnet_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130"
+ },
+ "verdict": "E2_REPEATABILITY_PASS_SAME_AUDIO_EXACT; CUDA_CROSS_VENDOR_NOT_ESTABLISHED"
+}

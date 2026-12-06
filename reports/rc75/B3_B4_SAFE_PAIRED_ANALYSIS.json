@@ -1,0 +1,45 @@
+{
+ "schema": "rc75-b3-b4safe-paired-analysis/1",
+ "scope": "RC7.4-Y 8 prompt pairs (16 fresh generations), not the 768 campaign",
+ "pairs": 8,
+ "flac_byte_identical": 8,
+ "pcm_equal": true,
+ "seed_pairs": [
+  [
+   831023,
+   831041
+  ],
+  [
+   831032,
+   831050
+  ],
+  [
+   831102,
+   831120
+  ],
+  [
+   831121,
+   831139
+  ]
+ ],
+ "natural_dual_eos": "16/16 (historical receipt)",
+ "truncated": 0,
+ "quality_delta": {
+  "songbench": 0.0,
+  "mulan": 0.0,
+  "allmusiccaps": 0.0,
+  "per_transformers": 0.0,
+  "per_vllm": 0.0,
+  "q3o": 0.0
+ },
+ "performance_historical": {
+  "rtf_S3": 0.9779900656364685,
+  "realtime_multiplier": 1.022,
+  "speedup_vs_B3": 1.1366207685628873
+ },
+ "verdict": "B4_SAFE_QUALITY_NEUTRAL_WITHIN_8_PAIRED_SAMPLES",
+ "limitations": [
+  "no 768 fresh paired campaign",
+  "no full-population inference"
+ ]
+}

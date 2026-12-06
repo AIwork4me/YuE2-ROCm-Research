@@ -1,0 +1,80 @@
+{
+ "schema": "rc75-per-paired-attribution/1",
+ "audio": "same 8 official prepared MP3s (SHA in per_manifest/audio_manifest)",
+ "arms": {
+  "P0": "official CUDA vLLM 0.14.0 (not executed)",
+  "P1": "ROCm vLLM 0.19.1 native",
+  "P2": "ROCm transformers batch1",
+  "P3": "ROCm transformers batch8"
+ },
+ "selected_four_prompts": {
+  "22": {
+   "vllm_rocm": 0.1457233368532207,
+   "vllm_selected_candidate": "wsb_022_r1_s831041",
+   "transformers_batch1": 0.2925026399155227,
+   "official_same_prompt_reference": 0.1626,
+   "vllm_minus_official_pp": -1.688,
+   "transformers_minus_vllm_pp": 14.678
+  },
+  "31": {
+   "vllm_rocm": 0.03463203463203463,
+   "vllm_selected_candidate": "wsb_031_r1_s831050",
+   "transformers_batch1": 0.11255411255411256,
+   "official_same_prompt_reference": 0.0325,
+   "vllm_minus_official_pp": 0.213,
+   "transformers_minus_vllm_pp": 7.792
+  },
+  "101": {
+   "vllm_rocm": 0.3991683991683992,
+   "vllm_selected_candidate": "wsb_101_r0_s831102",
+   "transformers_batch1": 0.4303534303534304,
+   "official_same_prompt_reference": 0.3216,
+   "vllm_minus_official_pp": 7.757,
+   "transformers_minus_vllm_pp": 3.119
+  },
+  "120": {
+   "vllm_rocm": 0.017316017316017316,
+   "vllm_selected_candidate": "wsb_120_r0_s831121",
+   "transformers_batch1": 0.07142857142857142,
+   "official_same_prompt_reference": 0.0563,
+   "vllm_minus_official_pp": -3.898,
+   "transformers_minus_vllm_pp": 5.411
+  }
+ },
+ "means": {
+  "vllm_rocm_selected": 0.14920994699241796,
+  "transformers_batch1_selected": 0.22670968856290927,
+  "official_same_prompts": 0.14325
+ },
+ "selected_values_cross_process_exact": true,
+ "selection_identical_across_processes": true,
+ "vllm_intra_run_nondeterminism": {
+  "affected_candidates": [
+   "wsb_101_r0_s831102",
+   "wsb_022_r0_s831023"
+  ],
+  "max_repeat_span_pp": 0.34,
+  "selected_value_identical": true
+ },
+ "official_full_192": {
+  "transformers": 0.17769855,
+  "vllm_rocm": 0.084488,
+  "official": 0.0844
+ },
+ "attribution_pp": {
+  "prompt_composition_official_same4_vs_192": 5.88,
+  "transformers_engine_vs_vllm_same_audio_pilot": 7.75,
+  "vllm_vs_official_same_prompts": 0.6,
+  "batch8_vs_batch1": 0.46,
+  "b4safe_vs_b3": 0.0
+ },
+ "cuda_cross_vendor": "NOT_ESTABLISHED",
+ "official_same_prompts_used": {
+  "22": 0.1626,
+  "31": 0.0325,
+  "101": 0.3216,
+  "120": 0.0563
+ },
+ "engine_effect_same_audio_selected_pp": 7.75,
+ "vllm_vs_official_selected_pp": 0.596
+}

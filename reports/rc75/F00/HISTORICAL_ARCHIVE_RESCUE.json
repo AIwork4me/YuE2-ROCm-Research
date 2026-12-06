@@ -1,0 +1,38 @@
+{
+ "schema": "rc75-historical-archive-rescue/1",
+ "armA_state": {
+  "source": "/data/yue2/frozen-evidence/armA_state_20261116T1145Z.tar.gz (temporary overlay)",
+  "destination": "/workspace/rc75/recovery/historical_archives/armA_state_20261116T1145Z.tar.gz",
+  "bytes": 7670242173,
+  "sha256": "45e7c0f9a443cdbd4e822536214155c9c3905da611e55a04c15cf98fe4c32da7",
+  "receipt": "/workspace/armA_state_20261116T1145Z.tar.gz.sha256",
+  "sha_match": true,
+  "status": "RESCUED_VERIFIED"
+ },
+ "armB": {
+  "source": "/workspace/armB_full_20261119T015756Z (NFS, 384 WAV)",
+  "action": "lossless WAV->FLAC re-encode",
+  "receipt": "/workspace/rc75/recovery/armb_wav_to_flac_receipts.jsonl",
+  "files": 384,
+  "status": "REENCODED_VERIFIED_PCM_EQUAL",
+  "wav_remaining": 0,
+  "total_flac_bytes": 8248371620
+ },
+ "legacy_experiment_evidence": {
+  "destination": "/workspace/rc75/recovery/legacy_evidence",
+  "files": 90,
+  "bytes": 798689560,
+  "scope": [
+   "RC7.4 B4-Safe fixed trajectory/numerical gates",
+   "natural A/B raw song WAVs",
+   "natural4096",
+   "server E2E receipts",
+   "soak WAVs",
+   "armA partial candidate dirs",
+   "historical single-song outputs",
+   "model/pip identity manifests",
+   "recovery install scripts"
+  ],
+  "status": "RESCUED_TO_NFS"
+ }
+}

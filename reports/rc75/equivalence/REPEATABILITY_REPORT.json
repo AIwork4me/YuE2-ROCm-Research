@@ -1,0 +1,12 @@
+{
+ "schema": "rc75-repeatability-report/1",
+ "deterministic_metrics": "PASS_EXACT",
+ "units": {
+  "mulan_amc": "128/128 values exact across two independent processes on 64 unique audios",
+  "songbench": "64/64 dimension values exact across two independent processes on 8 audios",
+  "q3o": "1/1 score exact; 21984 audio frames and stop reason exact",
+  "per": "batch1 vs batch8: 0-1.08 pp per-candidate drift; 1/8 true truncation in both"
+ },
+ "environment": "AMD Radeon PRO W7900D gfx1100, torch 2.10.0+rocm7.14.1, frozen bundle 2026.09.09.2",
+ "verdict": "DETERMINISTIC_REPEATABILITY_PASS"
+}

@@ -1,0 +1,9 @@
+{"ts": "2026-12-06T13:06:00Z", "id": "F00-ARM-A-RESCUE", "kind": "asset_rescue", "result": "PASS", "sha256": "45e7c0f9a443cdbd4e822536214155c9c3905da611e55a04c15cf98fe4c32da7"}
+{"ts": "2026-12-06T13:06:00Z", "id": "F00-ARM-B-FLAC", "kind": "lossless_reencode", "result": "PASS", "files": 384, "pcm_equal": true}
+{"ts": "2026-12-06T13:06:00Z", "id": "F01-ASR-BATCH-REPRO", "kind": "gpu_repro", "result": "BATCH_TRUNCATION_RECEIPT_ARTIFACT", "true_truncated_both": 1}
+{"ts": "2026-12-06T13:06:00Z", "id": "F01-VLLM-ASR", "kind": "gpu_native_vllm", "result": "PASS", "selected_per": 0.14920994699241796, "rep2_exact": true}
+{"ts": "2026-12-06T13:06:00Z", "id": "F02-MULAN-AMC-REP", "kind": "gpu_repeatability", "result": "128/128_EXACT"}
+{"ts": "2026-12-06T13:06:00Z", "id": "F03-Q3O-REP", "kind": "gpu_repeatability", "result": "SCORE_4.8333_EXACT_21984_FRAMES"}
+{"ts": "2026-12-06T13:06:00Z", "id": "F03-SONGBENCH-REP", "kind": "gpu_repeatability", "result": "64/64_VALUES_EXACT"}
+{"ts": "2026-12-06T13:06:00Z", "id": "F03-CORPUS64", "kind": "preregistration", "result": "REGISTERED_AND_MULAN_AMC_EXECUTED"}
+{"ts": "2026-12-06T13:06:00Z", "id": "F04-FREEZE", "kind": "governance", "result": "RC75_EVALUATOR_FROZEN"}

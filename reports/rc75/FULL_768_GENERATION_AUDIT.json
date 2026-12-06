@@ -1,0 +1,44 @@
+{
+ "schema": "rc75-full-768-generation-audit/1",
+ "campaign_id": "RC7.5",
+ "generated_utc": "2026-12-06T12:55:00Z",
+ "campaign_shape": {
+  "S0": {
+   "runtime": "B3_RECONSTRUCTED",
+   "prompts": 192,
+   "candidates": 2,
+   "slots": 384
+  },
+  "S3": {
+   "runtime": "B4-Safe",
+   "prompts": 192,
+   "candidates": 2,
+   "slots": 384
+  },
+  "total_slots": 768
+ },
+ "expected_slots": 768,
+ "fresh_generated": 0,
+ "unique_audio_content": 0,
+ "historical_audio_reused_in_slots": 0,
+ "failed": 0,
+ "partial": 0,
+ "resume_pending": 0,
+ "reason": "GATE_A_FAIL_NFS_CAPACITY",
+ "capacity": {
+  "free_gib": 3.0,
+  "projected_fresh_flac_gib": 15.36,
+  "receipts_allowance_gib": 1.12,
+  "required_additional_gib": 13.5,
+  "recommended_quota_gib": 64
+ },
+ "bridge": {
+  "prompts_registered": 32,
+  "slots_expected": 128,
+  "generated": 0,
+  "status": "BLOCKED_NFS_CAPACITY"
+ },
+ "artifact_protection": "PASS (armA 7.67GB + armB 384 FLAC verified on NFS)",
+ "atomic_worker_qualified": "PASS_RC74Y",
+ "verdict": "NOT_STARTED_CAPACITY_BLOCKED"
+}

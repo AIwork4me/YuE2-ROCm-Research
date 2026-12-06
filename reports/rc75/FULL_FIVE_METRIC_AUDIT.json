@@ -1,0 +1,58 @@
+{
+ "schema": "rc75-full-five-metric-audit/1",
+ "generated_utc": "2026-12-06T12:55:00Z",
+ "fresh_campaign_expected": {
+  "per": 768,
+  "songbench": 768,
+  "mulan": 768,
+  "allmusiccaps": 768,
+  "q3o_selected": 384
+ },
+ "fresh_campaign_executed": {
+  "per": 0,
+  "songbench": 0,
+  "mulan": 0,
+  "allmusiccaps": 0,
+  "q3o": 0
+ },
+ "official_selected": {
+  "S0": {
+   "expected": 192,
+   "completed": 0
+  },
+  "S3": {
+   "expected": 192,
+   "completed": 0
+  }
+ },
+ "qualification_and_historical_executed": {
+  "per": {
+   "pilot_candidates": 8,
+   "vllm_engine_runs": 2,
+   "historical_full_192_analysis": true
+  },
+  "songbench": {
+   "pilot_candidates": 8,
+   "independent_processes": 2,
+   "historical_full_192": true
+  },
+  "mulan": {
+   "corpus64": 64,
+   "independent_processes": 2,
+   "historical_full_192": true
+  },
+  "allmusiccaps": {
+   "corpus64": 64,
+   "independent_processes": 2,
+   "historical_full_192": true
+  },
+  "q3o": {
+   "pilot_selected": 4,
+   "repeat_verification": 1,
+   "full_audio": true
+  }
+ },
+ "missing_evaluations": "ALL 768 FRESH SLOTS",
+ "failure_policy": "fail closed; no exclusions",
+ "verdict": "NOT_STARTED_CAPACITY_BLOCKED"
+}

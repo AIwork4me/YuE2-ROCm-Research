@@ -1,0 +1,88 @@
+{
+ "schema": "rc75-evaluator-frozen/1",
+ "status": "RC75_EVALUATOR_FROZEN",
+ "frozen_utc": "2026-12-06T12:48:00Z",
+ "official_bundle": {
+  "release": "2026.09.09.2",
+  "tarball_sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd",
+  "release_json_pristine_sha256": "8efe900ae5084953aa150012769164d0901c6f0ada7cd7c7b0ed42fa147ac2c2",
+  "release_json_patched_sha256": "a8f7c22123143195c89ef438e1ffa9424bff5bcb6345eae98b88a9c63ad47405",
+  "assets_lock_sha256": "de1b1b9f526027fd685e5d6432c5d28f363e6d21d56f88678f5f78bab3206b8c",
+  "code_files": "104/104 verified",
+  "assets": "175/175 verified"
+ },
+ "dataset": {
+  "repo": "m-a-p/WildSongBench",
+  "revision": "e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
+  "prompts_sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+  "reproduction_manifest_sha256": "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0",
+  "prompts": 192,
+  "languages": {
+   "zh": 94,
+   "en": 98
+  }
+ },
+ "models": {
+  "asr": "Qwen/Qwen3-ASR-1.7B@7278e1e70fe206f11671096ffdd38061171dd6e5",
+  "songbench": "frozen bundle assets",
+  "mulan": "OpenMuQ/MuQ-MuLan-large@2e01c796b71dca71b45251384c04cd7b237c9020",
+  "mulan_backbone": "OpenMuQ/MuQ-large-msd-iter@0562a57814f6f8bbd9fdea0a25921a2fce1a841a",
+  "amc_text": "mtg-upf/allmusiccaps_te_trained_sigreg@5a71a39a603718993181504c76d56d733bc8e8c4",
+  "amc_audio": "mtg-upf/clap_omarrq_mp_small_music@f01bbe5d4a30f02bc4bdb9145c54e204176f29a6",
+  "amc_sentence": "sentence-transformers/all-mpnet-base-v2@e8c3b32edf5434bc2275fc9bab85f82640a19130",
+  "q3o": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695",
+  "vae": "YuE2-Vae-legacy (runtime identity in generation receipts)",
+  "generator": "YuE2-3B (runtime identity in generation receipts)"
+ },
+ "source_patches": {
+  "evaluator_rocm": "39a3011c17c502bd893b700d5b6d50865138d009cac69f00ed51ae20ffb5636d",
+  "eager_allowlist": "dd3756e75bf1a4c7303545d7587be8819465d2b537ddf555093fa2294551ffe0",
+  "per_batch1": "98aed5c1af65969b9aee28f379fd467952a5a35686a24535ed92a7a085b212c8"
+ },
+ "asr_backend": {
+  "production": "vLLM 0.19.1+rocm724 native Qwen3ASRForConditionalGeneration on gfx1100",
+  "source_commit": "b1388b1fbf5aaef47937fabe98931211684666a6",
+  "torch": "2.10.0+rocm7.14.1",
+  "decoding": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "top_k": -1,
+   "max_new_tokens": 4096,
+   "seed": 0,
+   "repeats": 4,
+   "language": "auto"
+  },
+  "chunking": "qwen_asr 1200s / 16k mono",
+  "comparison_arm": "qwen_asr transformers 4.57.6 batch1 + batch8"
+ },
+ "q3o": {
+  "processor": "WhisperFeatureExtractor full-length hop-padded (no 30s truncation)",
+  "judge": "Qwen3-Omni-30B-A3B-Instruct thinker-only BF16 ROCm, hybrid 34 GPU/14 CPU",
+  "prompt_parser_weights": "official frozen files"
+ },
+ "dependencies": {
+  "evaluator_eval_lock": "e8c879b86b96de1c60bab5f7777cd6661d2fe2faf2f92e44f227b087ebd58aa4",
+  "evaluator_metrics_lock": "0b863d421042076f6b957a91fa08dc53df29e4e400d736e51e3d0a53860cd031",
+  "evaluator_key_lock": "0443804fc88768e7fa1a1d3689e0fa1d2ee68a28c978903bcda3fa37168cbb34",
+  "generation_torch": "2.12.0+rocm7.14.1"
+ },
+ "official_selection": {
+  "rule": "best-of-2 by minimum (PER, edits, |hypothesis-reference phonemes|, candidate_index)",
+  "aggregation": "PER micro=sum edits/sum reference phonemes; other metrics mean over selected songs"
+ },
+ "equivalence_evidence": {
+  "E0": "PASS",
+  "E1": "PASS",
+  "E2_deterministic": "EXACT within ROCm",
+  "E2_PER": "vLLM selected exact across processes; engine effect 7.75pp vs transformers",
+  "cuda": "NOT_ESTABLISHED"
+ },
+ "known_limitations": [
+  "vLLM 0.19.1 not official 0.14.0",
+  "no NVIDIA CUDA reference run",
+  "Q3O full-192 corrected engine not executed",
+  "official-selection-specific MuLan/AMC rescore of unselected candidates not executed",
+  "capacity prevents 768 fresh campaign"
+ ],
+ "selection_change_rule": "Any change of PER backend invalidates the selected set; PER must be recomputed for all candidates and all selected metrics recomputed before reporting. No mixing of selections across evaluator identities."
+}

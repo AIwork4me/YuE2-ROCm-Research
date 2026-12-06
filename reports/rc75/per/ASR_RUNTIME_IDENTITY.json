@@ -1,0 +1,98 @@
+{
+ "schema": "rc75-asr-runtime-identity/1",
+ "model": "Qwen/Qwen3-ASR-1.7B",
+ "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+ "model_files": [
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "chat_template.json",
+   "sha256": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "config.json",
+   "sha256": "2e74a751548b8ad7d7526d29365ad8144c345d8b412b1152d25dc6698452712f"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "generation_config.json",
+   "sha256": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "merges.txt",
+   "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "model-00001-of-00002.safetensors",
+   "sha256": "a4cd1f1a04d90b757dc7f7dd26254e69a013b19e80efe590a83c6a3bde8608d6"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "model-00002-of-00002.safetensors",
+   "sha256": "6e0b9d9e09e2e0238e7ef3cc8a484ab387e91b90f1900bedf88bc92d7929ccfc"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "model.safetensors.index.json",
+   "sha256": "f994739fe38e5210b9e3e8ce6c6307315e2ceac3cb630e7b7414d69dce520f60"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "preprocessor_config.json",
+   "sha256": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "tokenizer_config.json",
+   "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+  },
+  {
+   "repo": "Qwen/Qwen3-ASR-1.7B",
+   "revision": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+   "filename": "vocab.json",
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+ ],
+ "engine": "qwen_asr 0.0.6 transformers backend (ROCm)",
+ "torch": "2.10.0+rocm7.14.1",
+ "transformers": "4.57.6",
+ "tokenizers": "0.22.2",
+ "decoding": {
+  "temperature": 0.0,
+  "do_sample": false,
+  "max_new_tokens": 4096,
+  "language": "auto",
+  "repeats": 4,
+  "chunk_seconds": 1200
+ },
+ "gpu": {
+  "name": "AMD Radeon PRO W7900D",
+  "gfx": "gfx1100",
+  "unique_id": "0xb06d0be3ca5604d6"
+ },
+ "official_engine": "vllm 0.14.0 CUDA (not available on ROCm host)",
+ "vllm_rocm": {
+  "version": "0.19.1+rocm724",
+  "source_commit": "b1388b1fbf5aaef47937fabe98931211684666a6",
+  "torch": "2.10.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "build": "source, VLLM_TARGET_DEVICE=rocm, PYTORCH_ROCM_ARCH=gfx1100",
+  "venv": "/data/yue2/environments/per-asr-vllm",
+  "platform": "RocmPlatform registered directly; amdsmi via _rocm_sdk_core/share/amd_smi",
+  "run_identity_sha256": [
+   "15e4df6e864279214064aadaeb492de3a4e2ad285b9838967cc977f50f4607e5",
+   "da82c64c79ee0187b1d6ec35816650a2a1a168aa2f30ea183224fe601813c0b9"
+  ]
+ }
+}

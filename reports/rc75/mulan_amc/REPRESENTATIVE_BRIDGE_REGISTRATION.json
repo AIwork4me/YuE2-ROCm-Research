@@ -1,0 +1,303 @@
+{
+ "schema": "rc75-representative-bridge-registration/1",
+ "preregistered_utc": "2026-12-06T11:35:00Z",
+ "method": "within each language, sort prompts by lyric character length, split into 4 equal quartiles, select 4 per quartile by SHA-256(rc75-bridge-v1:prompt_index). Outcome-blind: no W7900 or pilot score is used.",
+ "framing": "32 prompts x 2 official candidate seeds x 2 arms = 128 fresh songs; each arm/candidate generated independently. Content addressing may dedupe identical S0/S3 bytes but receipts stay independent.",
+ "coverage": {
+  "prompts": 32,
+  "zh": 16,
+  "en": 16,
+  "lyric_quartiles_per_language": 4,
+  "selection_seed": "rc75-bridge-v1"
+ },
+ "prompts": [
+  {
+   "prompt_index": 7,
+   "lang": "zh",
+   "lyric_chars": 1218,
+   "style": "Hip hop,Pop,Blues,World,Male vocals,bpm 90",
+   "official_reference_songbench_global_avg": 6.2474,
+   "official_reference_per": 0.302383,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 8,
+   "lang": "zh",
+   "lyric_chars": 701,
+   "style": "Lofi Hip-Hop, fingerstyle acoustic guitar, dusty piano keys, melancholic, introspective, slow tempo, warm male vocals, intimate mic placement, vinyl crackle, laid-back drum loop, smooth diatonic chord",
+   "official_reference_songbench_global_avg": 6.9682,
+   "official_reference_per": 0.086319,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 12,
+   "lang": "zh",
+   "lyric_chars": 365,
+   "style": "Chinese Traditional Folk,Xiao,Pipe organ,Powerful rhythm,Slow pace,Female Vocals,Mandarin",
+   "official_reference_songbench_global_avg": 7.0951,
+   "official_reference_per": 0.075306,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 16,
+   "lang": "zh",
+   "lyric_chars": 934,
+   "style": "Country Pop, bright banjo riff, crisp percussion with tambourine, uplifting, scenic, dynamic build from serene to grand, mid-tempo groove, warm female vocals, lush strings in climax, clean modern prod",
+   "official_reference_songbench_global_avg": 6.8212,
+   "official_reference_per": 0.061111,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 20,
+   "lang": "zh",
+   "lyric_chars": 328,
+   "style": "Country",
+   "official_reference_songbench_global_avg": 7.0002,
+   "official_reference_per": 0.135881,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 21,
+   "lang": "zh",
+   "lyric_chars": 1629,
+   "style": "Funk Pop, groovy bassline, shimmering synths, punchy drums, playful, lively, fast-paced, male and female duet vocals, clean vibrant production",
+   "official_reference_songbench_global_avg": 6.7615,
+   "official_reference_per": 0.135028,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 26,
+   "lang": "zh",
+   "lyric_chars": 798,
+   "style": "Funk, slap bass groove, atmospheric synths, mysterious, suspenseful, dark, fast-paced, male vocals with low register, melodic motif in minor key, rhythmic groove with door unlock and footsteps samples",
+   "official_reference_songbench_global_avg": 6.7282,
+   "official_reference_per": 0.07438,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 30,
+   "lang": "zh",
+   "lyric_chars": 629,
+   "style": "hip-hop,aggressive,rap,pop,chinese rhythms,150bpm,Strong rhythm",
+   "official_reference_songbench_global_avg": 6.7388,
+   "official_reference_per": 0.085537,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 37,
+   "lang": "zh",
+   "lyric_chars": 1017,
+   "style": "Jazz Swing, upright bass, muted brass, noir storytelling atmosphere, slow tempo, smooth male vocals, vintage 1940s production, transition to Northeast Chinese Folk, driving percussion, suona accents, ",
+   "official_reference_songbench_global_avg": 5.852,
+   "official_reference_per": 0.092357,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 47,
+   "lang": "zh",
+   "lyric_chars": 576,
+   "style": "Pop,嘻哈说唱,Male vocals",
+   "official_reference_songbench_global_avg": 6.8949,
+   "official_reference_per": 0.016685,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 56,
+   "lang": "zh",
+   "lyric_chars": 591,
+   "style": "emotional, slow intro with bass and piano, builds anticipation in pre-chorus, slightly faster chorus, male vocals, urban rainy night scene in Nanjing with guitar accents,Mandarin",
+   "official_reference_songbench_global_avg": 7.0499,
+   "official_reference_per": 0.152253,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 71,
+   "lang": "zh",
+   "lyric_chars": 396,
+   "style": "Middle Eastern folk, mystical and melancholic mood, featuring oud, ney flute, darbuka, santoor, and subtle choir harmonies, evoking ancient desert ruins under moonlight",
+   "official_reference_songbench_global_avg": 6.5367,
+   "official_reference_per": 0.228774,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 75,
+   "lang": "zh",
+   "lyric_chars": 891,
+   "style": "Folk Rock, Celtic-Chinese Fusion, Festive, Upbeat, Narrative Style, Driving Fiddle, Uilleann Pipes, Bamboo Flute, Lively Guzheng, Hand Percussions (Bodhran, Tambourine), Acoustic Guitar, Joyful, Myste",
+   "official_reference_songbench_global_avg": 6.9633,
+   "official_reference_per": 0.182176,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 78,
+   "lang": "en",
+   "lyric_chars": 1372,
+   "style": "riff driven blues rock hip hop alternative",
+   "official_reference_songbench_global_avg": 6.9299,
+   "official_reference_per": 0.035152,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 85,
+   "lang": "en",
+   "lyric_chars": 1662,
+   "style": "Style Prompt: Cinematic Synthwave, 432Hz, 60 BPM, Breathy whispered female vocals, Storytelling intro, building to epic orchestral climax, analog warm synths, Roland Juno pads, Binaural 3D textures, h",
+   "official_reference_songbench_global_avg": 6.561,
+   "official_reference_per": 0.030837,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 86,
+   "lang": "en",
+   "lyric_chars": 1068,
+   "style": "Symphonic Black Metal, Melodic Black Metal, Dark Fantasy Black Metal, Atmospheric Black Metal, Epic Dark Metal, heavy low-tuned guitars, melodic blackened atmosphere, deep bass, slow but powerful drum",
+   "official_reference_songbench_global_avg": 6.8381,
+   "official_reference_per": 0.007924,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 90,
+   "lang": "en",
+   "lyric_chars": 1809,
+   "style": "High-energy club Amapiano 2026, mad heavy bass drops that shake the room, deep rolling log drum groove, explosive percussion, crisp shakers, hypnotic loops with big builds and breakdowns, smooth melod",
+   "official_reference_songbench_global_avg": 6.4568,
+   "official_reference_per": 0.520945,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 100,
+   "lang": "en",
+   "lyric_chars": 1999,
+   "style": "Funk Pop, driving slap bass, percussive rhythm guitar, warm plate reverb sax, sensual, energetic, danceable groove, fast-paced, male and female duet, punchy on-beat vocals, analog warmth",
+   "official_reference_songbench_global_avg": 6.8367,
+   "official_reference_per": 0.001178,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 114,
+   "lang": "en",
+   "lyric_chars": 2665,
+   "style": "playful jazz, light piano, gentle swing, flirty female vocal, giggling whisper, stolen glances, 84 BPM",
+   "official_reference_songbench_global_avg": 6.3218,
+   "official_reference_per": 0.102617,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 115,
+   "lang": "en",
+   "lyric_chars": 779,
+   "style": "Children's Folk, cheerful acoustic guitar strumming, handclaps rhythm, playful, bright, bouncy tempo, innocent young female vocals, lo-fi warmth, animal sound effects",
+   "official_reference_songbench_global_avg": 6.1633,
+   "official_reference_per": 0.245179,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 116,
+   "lang": "en",
+   "lyric_chars": 1441,
+   "style": "Pop, emotinal, depressing sad",
+   "official_reference_songbench_global_avg": 6.4954,
+   "official_reference_per": 0.002503,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 119,
+   "lang": "en",
+   "lyric_chars": 1235,
+   "style": "Ambient techno afroswing, metalcore, prog",
+   "official_reference_songbench_global_avg": 6.5639,
+   "official_reference_per": 0.00303,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 137,
+   "lang": "en",
+   "lyric_chars": 1154,
+   "style": "rock, fast raw punk rock, late 1970s New York style, snarling male vocal, simple, punk, raw, minimal, lo-fi, vocal",
+   "official_reference_songbench_global_avg": 6.8919,
+   "official_reference_per": 0.057839,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 143,
+   "lang": "en",
+   "lyric_chars": 2000,
+   "style": "Acoustic Ballad, slow arpeggiated guitar, melancholic piano chords, deep double bass, intimate, sorrowful, emotional, slow tempo, gentle male vocals, live-room intimacy, minimal production",
+   "official_reference_songbench_global_avg": 6.6104,
+   "official_reference_per": 0.0,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 144,
+   "lang": "en",
+   "lyric_chars": 1452,
+   "style": "A painfully intimate, sorrow-drenched ballad. The song unfolds slowly — minimal acoustic guitar and cello, with long, aching silences between phrases. The vocal is a deep, raspy male voice, recorded d",
+   "official_reference_songbench_global_avg": 6.5101,
+   "official_reference_per": 0.020833,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 166,
+   "lang": "en",
+   "lyric_chars": 1940,
+   "style": "Dance-pop track blending electronic production with contemporary R&B. Song flow unfolds in standard pop-EDM structure, 116 BPM in F minor.\nVerse 1 builds over sparse beats, leading to pre-chorus swell",
+   "official_reference_songbench_global_avg": 6.7372,
+   "official_reference_per": 0.133836,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 168,
+   "lang": "zh",
+   "lyric_chars": 797,
+   "style": "Minor Key Pop, melancholic piano melody, subtle jazz chords, soft strings, introspective, bittersweet, slow tempo, warm male vocals, lo-fi texture, intimate production",
+   "official_reference_songbench_global_avg": 6.5282,
+   "official_reference_per": 0.054523,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 179,
+   "lang": "zh",
+   "lyric_chars": 649,
+   "style": "Classical,Calm,Erhu,male singer",
+   "official_reference_songbench_global_avg": 6.2679,
+   "official_reference_per": 0.007442,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 181,
+   "lang": "en",
+   "lyric_chars": 1470,
+   "style": "Male singer,Country, key of C",
+   "official_reference_songbench_global_avg": 7.105,
+   "official_reference_per": 0.015642,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 185,
+   "lang": "zh",
+   "lyric_chars": 330,
+   "style": "温柔男声 口语化吟唱 深情缓慢 节奏平稳\n带一点回忆感与忏悔感\n风声与钢琴背景\n情绪从惭愧到释怀 从灰暗到温暖,Jazz,Classical,Male vocals,bpm 80",
+   "official_reference_songbench_global_avg": 6.4959,
+   "official_reference_per": 0.065099,
+   "official_reference_candidate_index": 1
+  },
+  {
+   "prompt_index": 186,
+   "lang": "en",
+   "lyric_chars": 975,
+   "style": "bouncy country",
+   "official_reference_songbench_global_avg": 6.9921,
+   "official_reference_per": 0.056367,
+   "official_reference_candidate_index": 0
+  },
+  {
+   "prompt_index": 190,
+   "lang": "en",
+   "lyric_chars": 1087,
+   "style": "Offbeat Hip Hip Meets 90s Nu-Metal, post-grunge, alternative metal, emo",
+   "official_reference_songbench_global_avg": 6.5326,
+   "official_reference_per": 0.031524,
+   "official_reference_candidate_index": 1
+  }
+ ]
+}
