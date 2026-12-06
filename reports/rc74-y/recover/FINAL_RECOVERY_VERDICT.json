@@ -1,0 +1,19 @@
+{
+  "schema": "rc74y-final-recovery-verdict/1",
+  "dataset": "EXACT_CONTENT_RECOVERED",
+  "evaluator_bundle": "R0_EXACT",
+  "rocm_adaptation": "R2_DECLARED_AND_QUALIFIED",
+  "five_metrics": {
+    "SongBench": "R0_EXACT",
+    "PER": "R2_ROCM_QUALIFIED",
+    "MuLan": "R0_WEIGHTS_R2_RUNTIME",
+    "AllMusicCaps": "R0_WEIGHTS_R2_RUNTIME",
+    "Q3O": "R2_ROCM_JUDGE_ENGINE"
+  },
+  "assets": "175/175",
+  "code_files": "104/104",
+  "restore": "PASS_P2",
+  "nfs_atomic": "TWO_PHASE_COMMIT_QUALIFIED",
+  "cross_backend_equivalence": "NOT_ESTABLISHED",
+  "verdict": "RECOVERY_PASS__EQUIVALENCE_SCOPED"
+}

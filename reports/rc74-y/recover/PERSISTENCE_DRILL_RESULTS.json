@@ -1,0 +1,27 @@
+{
+  "schema": "rc74y-persistence-drill/1",
+  "P1_fresh_process": {
+    "status": "PASS",
+    "evidence": "pilot and scoring run in multiple fresh processes"
+  },
+  "P2_new_directory_restore": {
+    "status": "PASS",
+    "evidence": "/workspace/rc74y_evidence/qualification/RESTORE_DRILL_RESULTS.json (104/104)"
+  },
+  "P3_new_container": {
+    "status": "NOT_RUN",
+    "reason": "no permission to create a second container/session"
+  },
+  "P4_checkpoint_resume": {
+    "status": "PASS",
+    "evidence": "run_wsb resume/quarantine logic; atomic lifecycle tests"
+  },
+  "P5_evaluator_replay": {
+    "status": "PASS_PARTIAL",
+    "evidence": "four metrics re-scored in independent processes; Q3O selected/all-8 repeat identical"
+  },
+  "nfs_filesystem": {
+    "status": "PASS_TWO_PHASE",
+    "evidence": "WORKER_FILESYSTEM_QUALIFICATION.json"
+  }
+}
