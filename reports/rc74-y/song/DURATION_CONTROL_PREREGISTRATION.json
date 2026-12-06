@@ -1,0 +1,43 @@
+{
+  "schema": "rc74y-duration-preregistration/1",
+  "registered_utc": "2026-12-06T04:47:00Z",
+  "status": "FRESH PILOT REGISTRATION; historical armA analysis is labelled exploratory/retrospective",
+  "targets": [
+    {
+      "seconds": 30,
+      "tolerance_s": 2
+    },
+    {
+      "seconds": 40,
+      "tolerance_s": 2
+    },
+    {
+      "seconds": 60,
+      "tolerance_s": 3
+    },
+    {
+      "seconds": 120,
+      "tolerance_s": 6
+    },
+    {
+      "seconds": 180,
+      "tolerance_s": 10
+    }
+  ],
+  "arms": {
+    "D0": "baseline first candidate",
+    "D1": "prompt-level duration instruction (NOT RUN this pass)",
+    "D2": "full-song bounded regeneration (historical PR36 only)",
+    "D3": "ABC-only plan selection",
+    "D4": "ABC-only plan regeneration (NOT RUN)",
+    "D5": "validated structured duration constraint (NOT RUN)"
+  },
+  "split": "prompt_index % 5 == 0 holdout; prompt-grouped",
+  "statistics": "hit rate with tolerance; expected attempts = 1/hit_rate; cost per accepted song = expected attempts * mean GPU seconds at measured RTF",
+  "non_negotiable": "no cut, pad, silence, or speed change may count as duration control",
+  "hypotheses": [
+    "H1 ABC meter/tempo/bar estimate predicts realized audio duration with MAE < 10 s",
+    "H2 selecting the closest of two existing plans raises 180 s hit rate over D0",
+    "H3 targets below the model's natural plan range cannot be reached by selection alone"
+  ]
+}
