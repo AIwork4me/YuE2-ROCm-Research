@@ -181,3 +181,17 @@ S0 数值由音频逐字节相同映射（不冒充独立运行）；单候选�
 `reports/rc74-y/recover/`, `eval/`, `stability/`, `cause/`, `perf/`, `song/`；
 持久化原始证据 `/workspace/rc74y_evidence/`；全局账本
 `campaign/rc74-y/`。
+
+## GitHub Draft PR 交付
+
+| PR | 范围 | 链接 |
+|---|---|---|
+| #47 | Y00 评测器恢复与持久环境 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/47 |
+| #48 | Y01 B4-Safe 五指标科学质量 Pilot | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/48 |
+| #49 | Y02 生产 Atomic Worker 与稳定性 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/49 |
+| #50 | Y03 数值因果 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/50 |
+| #51 | Y04 端到端性能 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/51 |
+| #52 | Y05 完整歌曲与时长控制 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/52 |
+| #53 | Y06 汇总、准入裁决与证据索引 | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/53 |
+
+全部为 Draft，未合并；未向用户产品仓库推广任何未完成 RC7.5 全量验证的 Runtime。
