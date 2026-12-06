@@ -26,3 +26,11 @@ jobs:
           YUE2_WORKSPACE: ${{ github.workspace }}
       - name: Shell syntax check
         run: bash -n scripts/*.sh
+
+      - name: RC807-R.2 errata/worker unit tests
+        run: |
+          python3 scripts/rc807r2_pr42_errata.py
+          python3 tests/test_rc807r2_errata.py
+          python3 tests/test_rc807r2_worker_lifecycle.py
+      - name: HIP shuffle static gate (physical SKIP without GPU; never PASS)
+        run: python3 tests/test_rc74p2_hip_shfl_overload.py
