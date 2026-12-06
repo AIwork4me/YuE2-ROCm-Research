@@ -1,0 +1,26 @@
+{
+  "schema": "rc74y-crash-recovery/1",
+  "worker_crash_partial": {
+    "status": "PASS",
+    "evidence": "tests/test_rc74y_worker_lifecycle.py crash_recovery_quarantines_stale_partial; NFS qualification crash_partial_quarantine_recovery"
+  },
+  "duplicate_slot_contention": {
+    "status": "PASS",
+    "evidence": "two_process_same_slot_exclusive"
+  },
+  "hash_mismatch": {
+    "status": "PASS",
+    "evidence": "hash_mismatch_no_promotion"
+  },
+  "publication_failure": {
+    "status": "PASS",
+    "evidence": "publication_failure_fail_closed"
+  },
+  "server_crash_mid_request": {
+    "status": "NOT_RUN"
+  },
+  "sigterm_cleanup": {
+    "status": "FAIL_THEN_FIXED",
+    "note": "SIGTERM left sglang alive; exact-PID SIGKILL + KFD check used for v3"
+  }
+}

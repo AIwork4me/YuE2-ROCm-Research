@@ -13,12 +13,20 @@ import ctypes
 import os
 import re
 import stat
+import errno
 import sys
 import uuid
 from pathlib import Path
 
 
-def rename_noreplace(source, destination):
+def rename_noreplace(source, destination, quarantine_fallback=False):
+    """RENAME_NOREPLACE where the kernel/filesystem supports it.
+
+    quarantine_fallback is only for unique, UUID-suffixed quarantine names on
+    filesystems (notably Linux NFSv4) that return EINVAL for renameat2 flags.
+    It is NEVER used for slot promotion; promotion on such filesystems goes
+    through the receipted two-phase commit in rc74y_atomic_promote.
+    """
     source, destination = Path(source), Path(destination)
     if sys.platform != "linux":
         raise NotImplementedError("atomic Linux no-clobber primitive required")
@@ -26,21 +34,33 @@ def rename_noreplace(source, destination):
         raise ValueError("same-parent rename required")
     if source.is_symlink():
         raise ValueError("source symlink refused")
-    libc = ctypes.CDLL(None, use_errno=True)
     try:
+        libc = ctypes.CDLL(None, use_errno=True)
         rename = libc.renameat2
     except AttributeError as exc:
-        raise NotImplementedError("renameat2 unavailable") from exc
-    rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
-    rename.restype = ctypes.c_int
-    # Use a directory descriptor so both names address the same parent.
-    fd = os.open(source.parent, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
-    try:
-        if rename(fd, os.fsencode(source.name), fd, os.fsencode(destination.name), 1) != 0:
-            error = ctypes.get_errno()
-            raise OSError(error, os.strerror(error))
-    finally:
-        os.close(fd)
+        if not quarantine_fallback:
+            raise NotImplementedError("renameat2 unavailable") from exc
+        rename = None
+    if rename is not None:
+        rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        rename.restype = ctypes.c_int
+        # Use a directory descriptor so both names address the same parent.
+        fd = os.open(source.parent, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            if rename(fd, os.fsencode(source.name), fd, os.fsencode(destination.name), 1) != 0:
+                error = ctypes.get_errno()
+                if quarantine_fallback and error in (errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP, errno.ENOSYS):
+                    if os.path.lexists(destination):
+                        raise FileExistsError(errno.EEXIST, "quarantine destination exists", destination)
+                    os.rename(source, destination)
+                    return
+                raise OSError(error, os.strerror(error))
+        finally:
+            os.close(fd)
+    else:
+        if os.path.lexists(destination):
+            raise FileExistsError(errno.EEXIST, "quarantine destination exists", destination)
+        os.rename(source, destination)
 
 
 class SlotLease:
@@ -64,7 +84,7 @@ class SlotLease:
         except FileNotFoundError:
             return None
         dest = path.with_name(path.name + ".quarantine-" + uuid.uuid4().hex)
-        rename_noreplace(path, dest)
+        rename_noreplace(path, dest, quarantine_fallback=True)
         return dest
 
     def promote(self):
