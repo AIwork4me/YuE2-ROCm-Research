@@ -1,0 +1,12 @@
+{
+ "schema": "rc75-nfs-persistence-qualification/1",
+ "mount": "nfs4 /workspace vers=4.1 hard timeo=600",
+ "probes": {
+  "write_fsync_atomic_rename_readback": "PASS",
+  "8MiB_sha256_roundtrip": "PASS",
+  "cross_process_readback": "PASS (evaluator repeatability)",
+  "two_phase_commit_required": "YES (RC7.4-Y: rename not guaranteed atomic; PROMOTION_COMMIT two-phase)",
+  "content_addressed_store": "/workspace/rc75/content_store/sha256"
+ },
+ "verdict": "NFS_PERSISTENT_WRITE_VERIFIED"
+}

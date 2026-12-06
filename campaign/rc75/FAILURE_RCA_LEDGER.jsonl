@@ -1,0 +1,4 @@
+{"ts": "2026-12-06T13:06:00Z", "id": "FAIL-BATCH8-RECEIPT", "severity": "evidence", "root_cause": "eval_worker.record used padded tensor width", "status": "DIAGNOSED", "impact": "truncation flags only"}
+{"ts": "2026-12-06T13:06:00Z", "id": "FAIL-NFS-CAPACITY", "severity": "blocker", "root_cause": "25GiB quota; 768 fresh FLAC needs ~15.4GiB + margin", "status": "OPEN_EXTERNAL", "impact": "F05/F06 blocked"}
+{"ts": "2026-12-06T13:06:00Z", "id": "FAIL-VLLM-BUILD", "severity": "engineering", "root_cause": "CUDA-only wheel; hf_hub/kernels conflict; GitHub/Triton fetch", "status": "MITIGATED_WITH_DISCLOSURE"}
+{"ts": "2026-12-06T13:06:00Z", "id": "RISK-VLLM-NONDET", "severity": "science", "root_cause": "intra-run greedy variation on 2/8", "status": "MEASURED", "impact": "selected values stable; disclosed"}

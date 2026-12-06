@@ -1,0 +1,63 @@
+{
+ "schema": "rc75-mission-state/1",
+ "updated_utc": "2026-12-06T13:00:00Z",
+ "campaign_id": "RC7.5",
+ "gpu": "AMD Radeon PRO W7900D gfx1100 0xb06d0be3ca5604d6",
+ "f00": {
+  "assets_rescued": "PASS",
+  "armA_sha256": "45e7c0f9a443cdbd4e822536214155c9c3905da611e55a04c15cf98fe4c32da7",
+  "armB": "384/384 lossless FLAC, PCM-equal",
+  "nfs_free_gib": 3.4,
+  "verdict": "FULL_768_NOT_ADMISSIBLE_AT_25GIB_QUOTA"
+ },
+ "f01": {
+  "transformers_batch8": "receipt artifact confirmed; 1/8 true truncation both batch modes",
+  "empty_mode": "wsb_120_r1 EOS at token 3",
+  "loop": "wsb_101_r1 4096 no EOS",
+  "vllm_rocm_build": "PASS",
+  "official_192_vllm_evidence": 0.084488,
+  "status": "PASS_SCIENTIFIC",
+  "vllm_native_selected_per": 0.14920994699241796
+ },
+ "f02": {
+  "mulan_amc_repeatability": "128/128 exact on 64 audios",
+  "full_192": "MuLan 0.509395 / AMC 0.405181 vs official 0.5068 / 0.4054",
+  "bridge_registered": 32,
+  "bridge_generated": 0,
+  "status": "PASS_WITHIN_ROCM"
+ },
+ "f03": {
+  "corpus64": "REGISTERED",
+  "songbench_repeat": "64/64 exact",
+  "per_batch": "observed",
+  "q3o_repeat": "1/1 exact",
+  "cuda": "NOT_ESTABLISHED",
+  "status": "PARTIAL"
+ },
+ "f04": {
+  "evaluator_freeze": "RC75_EVALUATOR_FROZEN",
+  "status": "PASS_WITH_SCOPE"
+ },
+ "f05": {
+  "fresh_generation": "0/768",
+  "blocker": "NFS_CAPACITY",
+  "status": "BLOCKED"
+ },
+ "f06": {
+  "coverage": "0/768 fresh; historical/qualification only",
+  "status": "BLOCKED"
+ },
+ "f07": {
+  "historical_full_192_scoreboard": "AVAILABLE",
+  "status": "PARTIAL"
+ },
+ "f08": {
+  "performance": "FROZEN_B4_SAFE_1.022x_HISTORICAL",
+  "status": "NOT_RERUN"
+ },
+ "gates": {
+  "A": "FAIL_NFS_CAPACITY_ONLY",
+  "B": "NOT_MET",
+  "C": "NOT_ATTEMPTED"
+ }
+}

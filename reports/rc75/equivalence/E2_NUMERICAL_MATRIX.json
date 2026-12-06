@@ -1,0 +1,106 @@
+{
+ "schema": "rc75-e2-numerical-matrix/1",
+ "generated_utc": "2026-12-06T12:35:00Z",
+ "same_audio_repeatability": {
+  "mulan": {
+   "pairs": 64,
+   "exact": 64,
+   "max_abs_delta": 0.0,
+   "means": {
+    "run1": 0.49026950309053063,
+    "run2": 0.49026950309053063
+   }
+  },
+  "allmusiccaps": {
+   "pairs": 64,
+   "exact": 64,
+   "max_abs_delta": 0.0,
+   "means": {
+    "run1": 0.3576554043320357,
+    "run2": 0.3576554043320357
+   }
+  },
+  "songbench": {
+   "candidates": 8,
+   "dimensions": 8,
+   "values": 64,
+   "exact": 64,
+   "max_abs_delta": 0.0
+  },
+  "q3o": {
+   "candidates_repeated": 1,
+   "score_run1": 4.833333333333333,
+   "score_run2": 4.833333333333333,
+   "exact": true,
+   "audio_frames": 21984,
+   "finish_reason": "stop",
+   "peak_vram_gib": 44.26
+  },
+  "per_batch_geometry": {
+   "pairs": 8,
+   "token_text_exact": 2,
+   "first_eos_exact": 5,
+   "max_abs_per_delta_pp": 1.0823,
+   "true_truncated_rows_batch1": 1,
+   "true_truncated_rows_batch8": 1
+  },
+  "per_vllm_cross_process": {
+   "selected_values_exact": true,
+   "selection_identical": true,
+   "intra_run_repeat_span_max_pp": 0.34,
+   "affected": [
+    "wsb_101_r0",
+    "wsb_022_r0"
+   ]
+  }
+ },
+ "full_192_aggregate_vs_official": {
+  "songbench": {
+   "w7900": 6.736891,
+   "official": 6.7316,
+   "delta": 0.005291
+  },
+  "mulan": {
+   "w7900": 0.509395,
+   "official": 0.5068,
+   "delta": 0.002595
+  },
+  "allmusiccaps": {
+   "w7900": 0.405181,
+   "official": 0.4054,
+   "delta": -0.000219
+  },
+  "per_vllm_rocm": {
+   "w7900": 0.084488,
+   "official": 0.0844,
+   "delta_pp": 0.0088
+  },
+  "per_transformers_rocm": {
+   "w7900": 0.17769855,
+   "official": 0.0844,
+   "delta_pp": 9.33
+  },
+  "q3o_rocm_judge": {
+   "w7900": 4.393986,
+   "official": 4.6819,
+   "delta": -0.287914,
+   "note": "RC5.1 HF judge; corrected full-length pilot judge 4.5833 on 4 prompts; cross-engine not equivalent"
+  }
+ },
+ "backend_pairs": {
+  "rocm_transformers_vs_rocm_vllm_per": {
+   "transformers_batch1_selected": 0.22670968856290927,
+   "vllm_selected": 0.14920994699241796,
+   "delta_pp": 7.75,
+   "audio": "same 8 official prepared MP3s",
+   "cuda": false
+  },
+  "official_cuda_vs_rocm": "NOT_EXECUTED_NO_CUDA"
+ },
+ "verdict": "E2_WITHIN_ROCM_PASS; PER_ENGINE_EFFECT_MEASURED_7.75pp; CUDA_CROSS_VENDOR_NOT_ESTABLISHED",
+ "pilot_vllm_vs_official": {
+  "vllm_selected": 0.14920994699241796,
+  "official_same_prompts": 0.14325,
+  "delta_pp": 0.596
+ }
+}

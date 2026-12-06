@@ -1,0 +1,32 @@
+{
+ "schema": "rc75-final-gate-ledger/1",
+ "generated_utc": "2026-12-06T13:00:00Z",
+ "verdict": "RC75_SCIENTIFIC_QUALIFICATION_NOT_MET__CAPACITY_BLOCKED",
+ "gates": {
+  "GATE_A_SCIENTIFIC_ADMISSION": {
+   "nfs_safety": "FAIL_25GIB_QUOTA_3.0GIB_FREE",
+   "runtime_identity": "PASS_FROZEN_B4_SAFE",
+   "dataset_identity": "PASS",
+   "model_identity": "PASS",
+   "generation_protocol": "PASS_FROZEN",
+   "atomic_worker": "PASS_RC74Y",
+   "basic_recovery": "PASS",
+   "gpu_execution": "PASS",
+   "verdict": "FAIL_CAPACITY_ONLY"
+  },
+  "GATE_B_SCIENTIFIC_QUALIFICATION": {
+   "fresh_768": "0/768",
+   "S0_completeness": "0/384",
+   "S3_completeness": "0/384",
+   "five_metric_coverage": "NOT_MET",
+   "evaluator_equivalence": "ROCM_PASS_CUDA_NOT_ESTABLISHED",
+   "B4_SAFE_neutrality": "8_PAIRS_ONLY",
+   "persistent_evidence": "PASS_RESCUED",
+   "independent_review": "INTERNAL_ONLY",
+   "verdict": "NOT_MET"
+  },
+  "GATE_C_PRODUCT_RELEASE": {
+   "status": "NOT_ATTEMPTED"
+  }
+ }
+}

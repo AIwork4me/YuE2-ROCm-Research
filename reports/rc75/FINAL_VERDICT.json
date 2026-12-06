@@ -1,0 +1,91 @@
+{
+ "schema": "rc75-final-verdict/1",
+ "generated_utc": "2026-12-06T13:00:00Z",
+ "campaign": "RC7.5",
+ "overall": "RC75_SCIENTIFIC_QUALIFICATION_NOT_MET__CAPACITY_BLOCKED",
+ "gate_a": {
+  "verdict": "FAIL_NFS_CAPACITY_ONLY",
+  "all_other_admission_checks": "PASS"
+ },
+ "gate_b": {
+  "verdict": "NOT_MET",
+  "reason": "0/768 fresh generations; 0/768 fresh five-metric evaluations",
+  "quality_alignment": "PARTIAL"
+ },
+ "gate_c": {
+  "verdict": "NOT_ATTEMPTED"
+ },
+ "task_status": {
+  "F00_ASSET_PROTECTION": {
+   "status": "PASS",
+   "gpu_evidence": "N/A",
+   "nfs_evidence": "armA SHA verified; armB 384 FLAC PCM-verified; legacy evidence copied",
+   "verdict": "RESCUED"
+  },
+  "F01_PER_ALIGNMENT": {
+   "status": "PASS_SCIENTIFIC",
+   "gpu_evidence": "ASR batch/empty repro; vLLM native 2x8 songs",
+   "nfs_evidence": "reports/rc75/per + evaluation/per_vllm",
+   "verdict": "PARTIALLY_ALIGNED"
+  },
+  "F02_MULAN_AMC": {
+   "status": "PASS_WITHIN_ROCm",
+   "gpu_evidence": "64-audio, 2-process scoring",
+   "nfs_evidence": "reports/rc75/mulan_amc",
+   "verdict": "EVALUATOR_ALIGNED"
+  },
+  "F03_EVALUATOR_EQUIVALENCE": {
+   "status": "PARTIAL",
+   "gpu_evidence": "exact repeats; Q3O full audio",
+   "nfs_evidence": "reports/rc75/equivalence",
+   "verdict": "ROCM_BACKEND_EQUIVALENCE_ESTABLISHED; CUDA_CROSS_VENDOR_NOT_ESTABLISHED"
+  },
+  "F04_EVALUATOR_FREEZE": {
+   "status": "FROZEN_WITH_DECLARED_SCOPE",
+   "evidence": "RC75_EVALUATOR_FROZEN.json",
+   "verdict": "ROCm-scope frozen"
+  },
+  "F05_768_GENERATION": {
+   "status": "BLOCKED",
+   "evidence": "FULL_768_GENERATION_AUDIT.json",
+   "verdict": "NOT_STARTED_CAPACITY_BLOCKED"
+  },
+  "F06_FULL_EVALUATION": {
+   "status": "BLOCKED",
+   "evidence": "FULL_FIVE_METRIC_AUDIT.json",
+   "verdict": "NOT_STARTED_CAPACITY_BLOCKED"
+  },
+  "F07_SCIENTIFIC_ANALYSIS": {
+   "status": "PARTIAL",
+   "evidence": "OFFICIAL_ALIGNMENT_REPORT.md",
+   "verdict": "historical alignment established; fresh 768 not"
+  },
+  "F08_PERFORMANCE": {
+   "status": "NOT_RERUN",
+   "evidence": "PERFORMANCE_CONFIRMATION.md",
+   "verdict": "historical 1.022x; no full-campaign stats"
+  }
+ },
+ "quality_verdicts": {
+  "SongBench": "EVALUATOR_ALIGNED",
+  "MuLan": "EVALUATOR_ALIGNED",
+  "AllMusicCaps": "EVALUATOR_ALIGNED",
+  "PER": "PARTIALLY_ALIGNED",
+  "Q3O": "PARTIALLY_ALIGNED",
+  "B4_SAFE_QUALITY_NEUTRALITY": "NON_INFERIOR_WITHIN_8_PAIRED_SAMPLES"
+ },
+ "remaining_uncertainty": [
+  "NFS capacity for 768",
+  "no NVIDIA CUDA reference",
+  "official-selection-specific rescore",
+  "Q3O corrected full-192",
+  "vLLM 0.19.1 vs 0.14.0",
+  "exact ASR kernel arithmetic at the knife edge",
+  "vLLM intra-run greedy non-determinism on 2/8"
+ ],
+ "evidence_roots": [
+  "/workspace/rc75",
+  "/workspace/rc74y_evidence",
+  "/workspace/YuE2-SGLang-ROCm/reports/rc75"
+ ]
+}

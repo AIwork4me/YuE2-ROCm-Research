@@ -1,0 +1,31 @@
+{
+ "schema": "rc75-equivalence-preregistration/1",
+ "frozen_utc": "2026-12-06T12:28:00Z",
+ "paired_unit": "candidate (prompt_index,candidate_index) for PER; clip-level audio identity is deterministic metric unit",
+ "metrics": {
+  "songbench": {
+   "statistic": "per-dimension and Global Avg",
+   "deterministic_same_backend": true,
+   "tolerance": "exact equality for cross-process; paired mean delta <=0.01 points",
+   "equivalence_test": "exact + TOST margin 0.05 points"
+  },
+  "mulan": {
+   "tolerance": "paired mean delta <=0.002; P95 |delta| <=0.005",
+   "note": "deterministic per song"
+  },
+  "allmusiccaps": {
+   "tolerance": "paired mean delta <=0.002; P95 |delta| <=0.005"
+  },
+  "per": {
+   "primary": "paired selected micro PER",
+   "tolerance": "mean delta <=0.5 pp; P95 |delta| <=2.0 pp; TOST margin 1.0 pp",
+   "bootstrap": "20,000 prompt-clustered resamples"
+  },
+  "q3o": {
+   "tolerance": "same-audio score exact; mean delta <=0.05 on 0-5"
+  }
+ },
+ "missing_data": "fail closed; no sample excluded; capped/empty retained",
+ "multiple_comparison": "Holm across five metrics for any equivalence claim",
+ "cuda": "not available; CUDA cross-vendor equivalence cannot be claimed"
+}

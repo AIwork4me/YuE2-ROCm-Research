@@ -1,0 +1,82 @@
+{
+ "schema": "rc75-e1-functional-matrix/1",
+ "checks": {
+  "release_hashes": {
+   "passed": true,
+   "files": 104
+  },
+  "asset_hashes": {
+   "passed": true,
+   "files": 175
+  },
+  "candidate_verify": {
+   "passed": true
+  },
+  "mutation_corrupt_audio_rejected": {
+   "passed": true,
+   "error": "ValueError"
+  },
+  "official_verifier_identity_tamper_gap": {
+   "passed": true,
+   "note": "CONFIRMED_GAP: frozen verify_result does not recompute identity"
+  },
+  "wrapper_identity_tamper_rejected": {
+   "passed": true,
+   "expected_identity": "dbe228afca1d1e9104cf8dbf3f3a01281457a2c7b7e0f131dce82de40a0374e7",
+   "tampered_identity": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "mutation_seed_drift_rejected": {
+   "passed": true,
+   "error": "invalid literal for int() with base 10: 'seed'"
+  },
+  "mutation_cfg_drift_rejected": {
+   "passed": true,
+   "error": "invalid literal for int() with base 10: 'cfg'"
+  },
+  "truncation_audio_rejected_by_official_verifier": {
+   "passed": true,
+   "error": "ValueError"
+  },
+  "truncation_duration_consistency_wrapper": {
+   "passed": true,
+   "recorded_seconds": 179.95866666666666,
+   "decoded_seconds": 10.0
+  },
+  "cross_process_repeatability_same_audio": {
+   "passed": true,
+   "s3_per": 0.2925026399155227,
+   "s0_per": 0.2925026399155227,
+   "s3_edits": 277,
+   "s0_edits": 277
+  },
+  "songbench_cross_process_identity": {
+   "passed": true,
+   "values": {
+    "Melody": 7.152890205383301,
+    "Arrangement": 7.459341049194336,
+    "Musicality": 6.657310962677002,
+    "Vocal": 7.839118957519531,
+    "Instrumental": 7.247978687286377,
+    "Mixing": 7.290509223937988,
+    "Structure": 6.918596267700195
+   }
+  }
+ },
+ "coverage": {
+  "expected_slots": 64,
+  "unique_audio": 64,
+  "physically_executed": {
+   "mulan": 64,
+   "allmusiccaps": 64,
+   "songbench": 8,
+   "per": 8,
+   "q3o": 1
+  },
+  "identity_mapped": 0,
+  "failed": 0
+ },
+ "input_contract": "official prepare_inputs + verify_result + audio SHA binding",
+ "output_contract": "per-metric receipt with status/complete and score",
+ "aggregation": "PER micro=sum(edits)/sum(reference phonemes); other metrics mean over selected songs",
+ "verdict": "E1_FUNCTIONAL_PASS_WITH_SCOPE"
+}

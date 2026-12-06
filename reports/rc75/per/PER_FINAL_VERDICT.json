@@ -1,0 +1,22 @@
+{
+ "schema": "rc75-per-final-verdict/1",
+ "official_alignment_score": {
+  "vllm_rocm_same4": 0.14921,
+  "official_same4": 0.14323,
+  "delta_pp": 0.0088,
+  "full192_vllm": 0.084488,
+  "official_full192": 0.0844
+ },
+ "verdict": "PARTIALLY_ALIGNED",
+ "detail": [
+  "PER gap on the pilot is dominated by the ROCm transformers ASR substitution (+7.75pp), not by B4-Safe or batch geometry.",
+  "vLLM-native ROCm reproduces the official same-prompt level within +0.60pp on 4 extreme prompts and +0.009pp on the historical full-192 selected set.",
+  "wsb_120_r1 empty is genuine both-engine model behaviour; wsb_101_r1 loop is escaped by vLLM."
+ ],
+ "limitations": [
+  "vLLM 0.19.1 vs official 0.14.0",
+  "no CUDA host",
+  "pilot 4 prompts"
+ ],
+ "cuda_cross_vendor": "NOT_ESTABLISHED"
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "rc75-per-evaluator-qualification/1",
+ "E0": "official release 2026.09.09.2, Qwen3-ASR-1.7B@7278e1e7, official scorer/phonemizer/selection; ROCm ASR engine substitution declared",
+ "E1": {
+  "scorer": "PASS official phoneme_result/edit distance",
+  "four_repeats": "PASS 4/4 ordered",
+  "empty_loop_retained": "PASS",
+  "selection_rule": "minimum (PER, edits, |phoneme diff|, repeat)",
+  "cross_process_selected_exact": "PASS 8/8 selected values, identical winners",
+  "truncation_detection": "PASS (101_r1 batch1 transformer; none in vLLM)"
+ },
+ "E2": {
+  "same_audio_transformers_vs_vllm": "P1 selected 14.921% vs P2 22.671% (+7.75pp engine effect)",
+  "cross_process_vllm": "exact selected values; intra-run greedy non-determinism localised (<=0.34pp repeat span) on 2/8",
+  "full_192_rocm_vllm": 0.084488,
+  "official": 0.0844,
+  "delta_pp": 0.0088
+ },
+ "verdict": "PER_EVALUATOR_QUALIFIED_WITHIN_ROCM_SCOPE",
+ "cuda": "NOT_ESTABLISHED"
+}

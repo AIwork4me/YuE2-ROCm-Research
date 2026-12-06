@@ -1,0 +1,69 @@
+{
+ "schema": "rc75-q3o-full-audio-qualification/1",
+ "engine": "Qwen3-Omni-30B-A3B-Instruct thinker-only, transformers/SDPA BF16 ROCm, hybrid 34 GPU / 14 CPU layers",
+ "model_revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+ "official_prompt_parser_weights": true,
+ "audio_retention": "full song (no 30s truncation); audio_frames at 100 Hz",
+ "selected_receipts": [
+  {
+   "id": "wsb_022_r0_s831023",
+   "score_0_5": 4.833333333333333,
+   "invalid_score_count": 0,
+   "judge": "qwen3-omni-30b-a3b-instruct-local-vllm",
+   "key_weight_reason": "No explicit musical key mentioned."
+  },
+  {
+   "id": "wsb_031_r1_s831050",
+   "score_0_5": 3.5,
+   "invalid_score_count": 0,
+   "judge": "qwen3-omni-30b-a3b-instruct-local-vllm",
+   "key_weight_reason": "No musical key or scale mentioned."
+  },
+  {
+   "id": "wsb_101_r0_s831102",
+   "score_0_5": 5.0,
+   "invalid_score_count": 0,
+   "judge": "qwen3-omni-30b-a3b-instruct-local-vllm",
+   "key_weight_reason": "No explicit musical key or scale mentioned."
+  },
+  {
+   "id": "wsb_120_r0_s831121",
+   "score_0_5": 5.0,
+   "invalid_score_count": 0,
+   "judge": "qwen3-omni-30b-a3b-instruct-local-vllm",
+   "key_weight_reason": "no explicit key or scale mentioned"
+  }
+ ],
+ "audio_frames": {
+  "022": 21984,
+  "031": 17860,
+  "101": 24940,
+  "120": 25416
+ },
+ "durations_s": {
+  "022": 219.84,
+  "031": 178.6,
+  "101": 249.4,
+  "120": 254.16
+ },
+ "finish_reason": "stop (4/4)",
+ "invalid_scores": 0,
+ "peak_vram_gib": 44.42,
+ "limit_gib": 47.98,
+ "repeatability": {
+  "candidate": "wsb_022_r0",
+  "score_run1": 4.833333333333333,
+  "score_run2": 4.833333333333333,
+  "frames_run1": 21984,
+  "frames_run2": 21984,
+  "generated_tokens_both": 347,
+  "peak_vram_gib_both": 44.26,
+  "exact": true
+ },
+ "selected_mean_0_5": 4.583333333333333,
+ "official_reference": 4.6819,
+ "delta": -0.0986,
+ "full_192_old_engine": 4.393986,
+ "full_192_note": "RC5.1 HF judge with historical 30s WhisperFE truncation; corrected full-length engine not run on all 192",
+ "verdict": "Q3O_FULL_AUDIO_PASS_WITHIN_ROCM; CUDA_EQUIVALENCE_NOT_ESTABLISHED"
+}

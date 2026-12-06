@@ -1,0 +1,26 @@
+{
+ "schema": "rc75-nfs-capacity/1",
+ "mount": "/workspace",
+ "fs_type": "nfs4",
+ "server": "nfs-ws-18.amd-oneclick-storage.svc.cluster.local",
+ "quota_bytes": 26843545600,
+ "used_bytes": 23644340224,
+ "free_bytes": 3199205376,
+ "free_gib": 2.979,
+ "inode_total": 214748352,
+ "inode_free": 213634022,
+ "armB_flac_candidates": 384,
+ "armB_flac_bytes": 8248371620,
+ "armB_mean_flac_bytes": 21480134.4,
+ "campaign_projection": {
+  "fresh_songs_768_no_dedup_bytes": 16496743240,
+  "fresh_songs_384_content_addressed_bytes": 8248371620,
+  "receipts_and_tokens_allowance_bytes": 1200000000,
+  "minimum_free_bytes_for_768": 17696743240,
+  "currently_free_bytes": 4485808128,
+  "additional_capacity_required_bytes": 13210935112,
+  "recommended_quota_gib": 64
+ },
+ "verdict": "FULL_768_NOT_ADMISSIBLE_AT_CURRENT_QUOTA",
+ "note": "armA state tarball rescued to NFS (7.67 GB) after lossless armB WAV->FLAC re-encode. Campaign is capacity-blocked; quota expansion requested."
+}

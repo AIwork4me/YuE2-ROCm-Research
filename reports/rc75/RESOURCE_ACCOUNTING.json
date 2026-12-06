@@ -1,0 +1,21 @@
+{
+ "schema": "rc75-resource-accounting/1",
+ "generated_utc": "2026-12-06T12:55:00Z",
+ "gpu_hours_observed_estimate": 2.0,
+ "gpu_hours_full_768_estimate": 116,
+ "actual_work": {
+  "asr_transformer_repro": 0.5,
+  "vllm_asr_runs": 0.1,
+  "mulan_amc_runs": 0.1,
+  "songbench_runs": 0.1,
+  "q3o_runs": 0.2,
+  "build_cpu_hours": 1.2
+ },
+ "nfs": {
+  "quota_gib": 25,
+  "used_gib": 22,
+  "free_gib": 3.0,
+  "growth_this_mission_gib": 0.3
+ },
+ "verdict": "GPU_UNDERUTILIZED_DUE_TO_CAPACITY_NOT_COMPUTE"
+}

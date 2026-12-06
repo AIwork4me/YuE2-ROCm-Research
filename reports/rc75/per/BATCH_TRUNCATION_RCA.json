@@ -1,0 +1,51 @@
+{
+ "schema": "rc75-batch-truncation-rca/1",
+ "audio_candidates": 8,
+ "batch1": {
+  "first_eos": [
+   386,
+   393,
+   227,
+   225,
+   422,
+   null,
+   164,
+   3
+  ],
+  "elapsed_s": 219.64741683006287,
+  "true_truncated": 1
+ },
+ "batch8": {
+  "first_eos": [
+   383,
+   393,
+   226,
+   224,
+   422,
+   null,
+   164,
+   3
+  ],
+  "elapsed_s": 477.6408908367157,
+  "true_truncated": 1
+ },
+ "receipt_artifact": {
+  "batch8_asis_flagged_truncated": 8,
+  "batch1_asis_flagged_truncated": 1,
+  "cause": "eval_worker.record() used padded batch length, not per-row first EOS",
+  "per_micro_batch8": 0.4987929993964997,
+  "per_micro_batch1": 0.49622812311406156,
+  "selected_mean_batch8": 0.23134629361739165,
+  "selected_mean_batch1": 0.22670968856290927
+ },
+ "token_level": {
+  "text_equal_rows": 2,
+  "first_eos_equal_rows": 5,
+  "max_abs_per_delta_pp": 1.0822510822510818
+ },
+ "verdict": "BATCH8_TRUNCATION_IS_RECEIPT_INSTRUMENTATION_ARTIFACT_NOT_FORCED_MODEL_TRUNCATION",
+ "vllm_same_audio": {
+  "wsb_101_r1": "full transcript 2118 chars, no cap, no EOS failure",
+  "wsb_120_r1": "empty 4/4 (genuine both-engine)"
+ }
+}
