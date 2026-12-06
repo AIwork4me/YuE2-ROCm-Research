@@ -1,0 +1,25 @@
+{
+ "schema": "rc74rec-evaluator-environment-lock/1",
+ "status": "BLOCKED_MISSING_SOURCE",
+ "evaluators": {
+  "SongBench": "BLOCKED_MISSING_SOURCE",
+  "PER": "BLOCKED_MISSING_SOURCE",
+  "MuLan": "BLOCKED_MISSING_SOURCE",
+  "AllMusicCaps": "BLOCKED_MISSING_SOURCE",
+  "Q3O": "BLOCKED_MISSING_SOURCE"
+ },
+ "historical_contract": {
+  "path": "wsb_metrics bundle from m-a-p/WildSongBench@e361b85a",
+  "prompts_sha256": "1b554a82...",
+  "reproduction_manifest_sha256": "859e5225...",
+  "wsb_metrics_tar_sha256": "bd550b36...",
+  "rocm_override": "WSB_ROCM_TORCH_OVERRIDE=1 scoped to torch-family quartet only"
+ },
+ "recovery_attempts": [
+  "huggingface.co API 404",
+  "hf-mirror.com API 404",
+  "GitHub repository search: 0 results",
+  "filesystem search: no wsb_metrics bundle"
+ ],
+ "verdict": "five-metric pilot NOT executable; no historical score may be substituted"
+}
