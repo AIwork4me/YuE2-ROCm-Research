@@ -1,0 +1,29 @@
+--- a/src/mot_infer/eval_worker.py	2026-12-06 06:10:56.159926085 +0000
++++ b/src/mot_infer/eval_worker.py	2026-12-06 06:10:56.160926072 +0000
+@@ -151,9 +151,15 @@
+         # receipt keeps the same fields: text, generated_tokens, finish_reason
+         # ("length" == cap). Enabled only under WSB_ROCM_TORCH_OVERRIDE=1.
+         if os.environ.get('WSB_ROCM_TORCH_OVERRIDE') == '1':
++            # ROCm fix 0011: qwen_asr's batched transformers path (left-padded
++            # batches of full-song chunks) generated to the 4096-token cap for
++            # every pass on gfx1100 (32/32 repeats truncated, PER collapsed to
++            # 0.499). Batch-1 reproduces the single-song behaviour exactly.
++            internal_batch = int(os.environ.get('WSB_ROCM_ASR_BATCH', '1'))
++            self.rocm_asr_internal_batch = internal_batch
+             self.model = Qwen3ASRModel.from_pretrained(
+                 str(model_path(root, 'asr')), dtype=torch.bfloat16,
+-                max_inference_batch_size=self.config['asr_batch_size'],
++                max_inference_batch_size=internal_batch,
+                 max_new_tokens=self.config['max_new_tokens'])
+             self.model.model.to('cuda')
+             self.model.device = self.model.model.device
+@@ -315,7 +321,8 @@
+                             'traceback':traceback.format_exc(),'raw_decode':scorer.raw} for _ in batch]
+             torch.cuda.synchronize(); elapsed = time.perf_counter()-started
+             for row, result in zip(batch, results):
+-                result.update(batch_seconds=elapsed, batch_size=len(batch))
++                result.update(batch_seconds=elapsed, batch_size=len(batch),
++                              asr_internal_batch=getattr(scorer, 'rocm_asr_internal_batch', None))
+                 failures += result['status'] == 'failed'
+                 save_result(Path(row['result_path']), row['identity'], result)
+                 print(f'per {row["id"]}: {result["status"]}', flush=True)

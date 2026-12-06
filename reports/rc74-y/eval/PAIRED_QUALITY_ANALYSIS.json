@@ -1,0 +1,65 @@
+{
+  "schema": "rc74y-paired-pilot/1",
+  "design": "4 prompts x 2 candidates x 2 arms; S0 and S3 are bitwise audio-identical pairs",
+  "matched_pairs": 8,
+  "audio_identical_pairs": 8,
+  "paired_delta_S3_minus_S0": {
+    "SongBench": 0.0,
+    "Q3O": 0.0,
+    "MuLan": 0.0,
+    "AllMusicCaps": 0.0,
+    "PER": 0.0
+  },
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 74074,
+  "bootstrap95": {
+    "SongBench": [
+      0.0,
+      0.0
+    ],
+    "Q3O": [
+      0.0,
+      0.0
+    ],
+    "MuLan": [
+      0.0,
+      0.0
+    ],
+    "AllMusicCaps": [
+      0.0,
+      0.0
+    ],
+    "PER": [
+      0.0,
+      0.0
+    ]
+  },
+  "interpretation": "The three B4-Safe optimizations are numerically neutral on this pilot; paired quality deltas are exactly zero because the decoded audio is byte-identical. This is not a population non-inferiority proof.",
+  "absolute_pilot_vs_official": {
+    "SongBench": {
+      "pilot_selected": 6.843632459640503,
+      "official_192": 6.7316,
+      "delta": 0.11203245964050268
+    },
+    "Q3O": {
+      "pilot_selected": 4.583333333333333,
+      "official_192": 4.6819,
+      "delta": -0.09856666666666669
+    },
+    "MuLan": {
+      "pilot_selected": 0.3853209465742111,
+      "official_192": 0.5068,
+      "delta": -0.12147905342578891
+    },
+    "AllMusicCaps": {
+      "pilot_selected": 0.3459309786558151,
+      "official_192": 0.4054,
+      "delta": -0.05946902134418486
+    },
+    "PER": {
+      "pilot_selected": 0.22670968856290927,
+      "official_192": 0.0844,
+      "delta": 0.14230968856290926
+    }
+  }
+}
