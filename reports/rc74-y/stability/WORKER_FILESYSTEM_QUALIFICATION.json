@@ -1,0 +1,70 @@
+{
+  "schema": "rc74y-worker-fs-qualification/1",
+  "target": "/workspace/rc74y_evidence/qualification/nfs_worker3",
+  "filesystem": "nfs4",
+  "host": "j-vpfm4lyecugyetymeliqeeb3rj",
+  "kernel": "6.8.0-79-generic",
+  "timestamp_utc": "2026-12-06T04:30:59Z",
+  "durability_fsync_roundtrip": {
+    "passed": true,
+    "value": {
+      "bytes": 1048576,
+      "sha_match": true
+    }
+  },
+  "cross_process_lease_exclusion": {
+    "passed": true,
+    "value": "BlockingIOError while holder alive"
+  },
+  "lease_after_release": {
+    "passed": true,
+    "value": "acquired"
+  },
+  "quarantine_then_atomic_promote": {
+    "passed": true,
+    "value": {
+      "quarantine": "/workspace/rc74y_evidence/qualification/nfs_worker3/lifecycle/slot.quarantine-e4b72b94953041f892060c0f661f9ca4",
+      "promoted": "/workspace/rc74y_evidence/qualification/nfs_worker3/lifecycle/slot",
+      "promotion": {
+        "primitive": "TWO_PHASE_COMMIT_NFS",
+        "files": 1,
+        "partial_quarantined": "/workspace/rc74y_evidence/qualification/nfs_worker3/lifecycle/slot.promoted-partial-1796531462"
+      },
+      "published": {
+        "committed": true,
+        "bad": [],
+        "files": 1
+      }
+    }
+  },
+  "rename_noreplace_refuses_existing": {
+    "passed": true,
+    "value": {
+      "errno": 17,
+      "destination_preserved": true
+    }
+  },
+  "symlink_source_fail_closed": {
+    "passed": true,
+    "value": "symlink source refused"
+  },
+  "crash_partial_quarantine_recovery": {
+    "passed": true,
+    "value": {
+      "quarantined_torn_partial": "/workspace/rc74y_evidence/qualification/nfs_worker3/crash/song.partial.quarantine-f1010d11b75346e79e4dbe20aee1fcc9",
+      "final": "/workspace/rc74y_evidence/qualification/nfs_worker3/crash/song",
+      "promotion": {
+        "primitive": "TWO_PHASE_COMMIT_NFS",
+        "files": 1,
+        "partial_quarantined": "/workspace/rc74y_evidence/qualification/nfs_worker3/crash/song.promoted-partial-1796531462"
+      },
+      "published": {
+        "committed": true,
+        "bad": [],
+        "files": 1
+      }
+    }
+  },
+  "failed_checks": [],
+  "passed": true
+}

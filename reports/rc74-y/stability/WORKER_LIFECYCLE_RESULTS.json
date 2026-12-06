@@ -1,0 +1,63 @@
+{
+ "schema": "rc807r2-worker-lifecycle/1",
+ "platform": "linux",
+ "isolated_root": "/tmp/rc807r2_worker_vy78fuab",
+ "results": [
+  {
+   "case": "normal_lifecycle_promotes",
+   "ok": true,
+   "detail": "status=complete"
+  },
+  {
+   "case": "two_process_same_slot_exclusive",
+   "ok": true,
+   "detail": "holder=0 contender=1"
+  },
+  {
+   "case": "crash_recovery_quarantines_stale_partial",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "case": "existing_output_quarantined",
+   "ok": true,
+   "detail": "quarantines=['song_c.quarantine-2ccd8e22101243c88f0ed90c1f8d2945']"
+  },
+  {
+   "case": "dangling_symlink_refused",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "case": "hash_mismatch_no_promotion",
+   "ok": true,
+   "detail": "rc=1"
+  },
+  {
+   "case": "stale_partial_quarantined",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "no_renameat2_capability_two_phase_commit",
+   "ok": true,
+   "detail": "receipted two-phase commit, no silent check-then-rename"
+  },
+  {
+   "case": "publication_failure_fail_closed",
+   "ok": true,
+   "detail": "no final slot on publication failure"
+  },
+  {
+   "case": "invalid_slot_names_refused",
+   "ok": true,
+   "detail": "accepted=[]"
+  },
+  {
+   "case": "lease_inode_persists",
+   "ok": true,
+   "detail": "117910 -> 117910"
+  }
+ ],
+ "all_pass": true
+}
