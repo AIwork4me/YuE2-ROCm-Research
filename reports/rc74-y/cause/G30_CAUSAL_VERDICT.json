@@ -1,0 +1,41 @@
+{
+  "schema": "rc74y-g30-causal-verdict/1",
+  "verdict": "PARTIAL",
+  "edges": [
+    {
+      "edge": "kernel_implementation -> numerical_difference",
+      "status": "NOT_APPLICABLE_BITWISE",
+      "detail": "rows1/fused kernels produce bitwise-identical logits vs rows4/unfused across 96 steps x 2 requests x 3 arms; max ULP 0"
+    },
+    {
+      "edge": "numerical_difference -> logits_difference",
+      "status": "NO_DIFFERENCE_OBSERVED"
+    },
+    {
+      "edge": "logits_difference -> sampling_divergence",
+      "status": "NO_DIFFERENCE_ON_B4_SAFE",
+      "detail": "sampler receives identical logits and identical RNG policy"
+    },
+    {
+      "edge": "sampling_divergence -> token_trajectory",
+      "status": "NO_DIFFERENCE_ON_B4_SAFE"
+    },
+    {
+      "edge": "token_trajectory -> audio",
+      "status": "NO_DIFFERENCE_ON_B4_SAFE",
+      "detail": "8/8 paired natural songs exactly FLAC-identical (reports/rc74-safe/SAMPLE_PRESERVATION_MATRIX.csv)"
+    },
+    {
+      "edge": "audio -> PER_quality",
+      "status": "NO_DIFFERENCE_IF_AUDIO_IDENTICAL",
+      "detail": "fresh five-metric pilot tests the maintained equivalence separately"
+    },
+    {
+      "edge": "step_graph_kernels -> numerical_difference",
+      "status": "NOT_ESTABLISHED",
+      "reason": "step graph not observable on gfx1100 in the reconstructed tree; historical F02 numbers were stale-prefill measurement artifacts"
+    }
+  ],
+  "closure": "B4-Safe causal chain is closed by bitwise identity (no divergence to explain). B4-Graph causal chain is NOT closed.",
+  "blocking_of_b4_safe": false
+}

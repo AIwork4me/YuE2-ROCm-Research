@@ -1,0 +1,16 @@
+{
+  "schema": "rc74y-counterfactual-results/1",
+  "status": "NOT_RUN_FOR_STEP_GRAPH",
+  "reason": "The gfx1100 reconstructed tree has no observable step-graph logits buffer (DeepSelect unsupported); forced-prefix replay and intervention would measure the stale prefill buffer again. Fail-closed rather than fabricate.",
+  "b4_safe": {
+    "forced_prefix_replay": "PASS bitwise (fixed trajectory 96 steps)",
+    "first_divergence_replay": "NOT_APPLICABLE (no divergence)",
+    "single_layer_intervention": "NOT_RUN",
+    "forward_intervention": "NOT_RUN",
+    "reverse_intervention": "NOT_RUN",
+    "fixed_logits_sampling": "NOT_RUN",
+    "fixed_rng_sampling": "PASS sampler-level identity matrix",
+    "token_to_audio_reconstruction": "PASS via exact FLAC preservation",
+    "audio_to_per": "PASS 8/8 identical audio -> identical PER inputs"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "rc74y-b4safe-quality-verdict/1",
+  "verdict": "PILOT_5of5_COMPLETE_WITH_DECLARED_SCOPE__B4_SAFE_NUMERICALLY_NEUTRAL__ABSOLUTE_QUALITY_GAP_REMAINS",
+  "five_metric_completeness": "5/5 on the official selected set (4 prompts x 1 selected candidate per arm); Q3O additionally scored on all 8 S3 candidates",
+  "sample_preservation": "8/8 exact FLAC identity",
+  "natural_dual_eos": "16/16",
+  "truncated": "0/16",
+  "b4_safe_vs_b3": {
+    "paired_quality_delta": 0.0,
+    "reason": "byte-identical audio"
+  },
+  "pilot_vs_official_192": {
+    "SongBench": {
+      "pilot_selected": 6.843632459640503,
+      "official_192": 6.7316,
+      "delta": 0.11203245964050268
+    },
+    "Q3O": {
+      "pilot_selected": 4.583333333333333,
+      "official_192": 4.6819,
+      "delta": -0.09856666666666669
+    },
+    "MuLan": {
+      "pilot_selected": 0.3853209465742111,
+      "official_192": 0.5068,
+      "delta": -0.12147905342578891
+    },
+    "AllMusicCaps": {
+      "pilot_selected": 0.3459309786558151,
+      "official_192": 0.4054,
+      "delta": -0.05946902134418486
+    },
+    "PER": {
+      "pilot_selected": 0.22670968856290927,
+      "official_192": 0.0844,
+      "delta": 0.14230968856290926
+    }
+  },
+  "pilot_margin_screen": {
+    "SongBench": true,
+    "Q3O": true,
+    "MuLan": false,
+    "AllMusicCaps": false,
+    "PER": false
+  },
+  "screening_note": "Margins were registered before scoring; MuLan/AllMusicCaps/PER fail the absolute margin on these extreme prompts. These are descriptive, not population claims.",
+  "quality_admission": "NOT_GRANTED_BY_PILOT; RC7.5 full 768-song campaign required",
+  "no_historical_scores_substituted": true
+}

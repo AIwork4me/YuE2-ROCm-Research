@@ -1,0 +1,27 @@
+{
+  "schema": "rc74y-duration-verdict/1",
+  "verdict": "PARTIAL__ABC_PREDICTION_VALIDATED__PRODUCT_TARGET_NOT_ACHIEVED",
+  "D0": "NO_CONTROL",
+  "D3": {
+    "result": "IMPROVES_180s_HIT_RATE_FROM_11.4%_TO_14.8%",
+    "scope": "88 paired historical prompts (armA), exploratory",
+    "limitation": "oracle equals D3 at 180s; no headroom from the second candidate pool"
+  },
+  "targets_below_natural_range": {
+    "status": "UNREACHABLE_BY_SELECTION",
+    "reason": "min generated duration in paired set 130.0 s"
+  },
+  "abc_predictor": {
+    "mae_s": 1.8593994706467227,
+    "r2": 0.9949071892022832,
+    "status": "VALIDATED_ON_ARM_A"
+  },
+  "product_95pct": {
+    "status": "NOT_ACHIEVED",
+    "reason": "requires plan generation/editing toward the target and a fresh holdout"
+  },
+  "next": {
+    "preregister": "ABC plan regeneration conditioned on target bars/BPM; bounded attempts; fresh holdout; then duration-conditioned post-training research"
+  },
+  "no_fake_control": true
+}

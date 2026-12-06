@@ -1,0 +1,5 @@
+{"engine": "graph-safe_torch_topk_eager", "fixture_sha": "fixed-random-fp32", "verdict": "fresh_same_seed_identical", "sequences_equal": true}
+{"engine": "graph-safe_torch_topk_eager", "fixture_sha": "fixed-random-fp32", "verdict": "reuse_without_reseed_differs", "sequences_equal": false, "implication": "RNG must be reseeded per request"}
+{"engine": "graph-safe_torch_topk_eager", "fixture_sha": "fixed-random-fp32", "verdict": "reuse_with_reseed_identical", "sequences_equal": true}
+{"engine": "graph-safe_torch_topk_eager", "fixture_sha": "fixed-random-fp32", "verdict": "different_seed_differs", "sequences_equal": false}
+{"engine": "step_graph_capture", "fixture_sha": null, "verdict": "NOT_RUN", "reason": "DeepSelect/fast_topk_amdgpu unsupported on gfx1100; no graph-owned logits buffer in B4-Safe tree"}
