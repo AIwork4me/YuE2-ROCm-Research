@@ -1,0 +1,34 @@
+{
+  "schema": "rc74y-duration-holdout/1",
+  "split": "prompt_index % 5 == 0; prompt-grouped, no candidate leakage",
+  "n_train_prompts": 70,
+  "n_holdout_prompts": 18,
+  "results": {
+    "30": {
+      "n_prompts": 18,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0
+    },
+    "40": {
+      "n_prompts": 18,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0
+    },
+    "60": {
+      "n_prompts": 18,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0
+    },
+    "120": {
+      "n_prompts": 18,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0
+    },
+    "180": {
+      "n_prompts": 18,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0
+    }
+  },
+  "note": "historical armA artifacts only; this is not a fresh 768-song holdout"
+}

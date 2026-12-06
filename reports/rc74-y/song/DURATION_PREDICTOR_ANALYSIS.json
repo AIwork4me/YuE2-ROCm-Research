@@ -1,0 +1,113 @@
+{
+  "schema": "rc74y-duration-predictor/1",
+  "source": "armA recovered complete artifacts (historical runtime, not the current pilot)",
+  "n_candidates": 176,
+  "n_prompts_paired": 88,
+  "duration_seconds": {
+    "mean": 217.74662121212123,
+    "median": 213.83866666666665,
+    "min": 129.95866666666666,
+    "max": 359.9986666666667
+  },
+  "predictors": {
+    "abc_bars_bpm_linear": {
+      "slope": 0.9816116892520397,
+      "intercept": 2.154818530105274,
+      "r2": 0.9949071892022832,
+      "mae": 1.8593994706467227,
+      "resid_std": 2.7326807826155197,
+      "n": 176
+    },
+    "lyric_lines_linear": {
+      "slope": 0.5518461640257974,
+      "intercept": 193.2082798503832,
+      "r2": 0.03445271387015758,
+      "mae": 29.023056562224337,
+      "resid_std": 37.62676711192867,
+      "n": 176
+    },
+    "semantic_tokens_linear": {
+      "slope": 0.04000088174555242,
+      "intercept": -0.045906894603405135,
+      "r2": 0.9999999943211937,
+      "mae": 0.0008426086812979798,
+      "resid_std": 0.0028856168120482526,
+      "n": 176
+    }
+  },
+  "interpretation": "ABC bar/BPM estimate is a weak covariate; semantic codec token count is the causal duration variable (25 frames/s). ABC-only planning cannot fix the target without a regeneration/selection policy.",
+  "selection_ab": {
+    "30": {
+      "tolerance_s": 2,
+      "n_prompts": 88,
+      "D0_hit_rate": 0.0,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0,
+      "expected_attempts_D3": null
+    },
+    "40": {
+      "tolerance_s": 2,
+      "n_prompts": 88,
+      "D0_hit_rate": 0.0,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0,
+      "expected_attempts_D3": null
+    },
+    "60": {
+      "tolerance_s": 3,
+      "n_prompts": 88,
+      "D0_hit_rate": 0.0,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0,
+      "expected_attempts_D3": null
+    },
+    "120": {
+      "tolerance_s": 6,
+      "n_prompts": 88,
+      "D0_hit_rate": 0.0,
+      "D3_hit_rate": 0.0,
+      "oracle_hit_rate": 0.0,
+      "expected_attempts_D3": null
+    },
+    "180": {
+      "tolerance_s": 10,
+      "n_prompts": 88,
+      "D0_hit_rate": 0.11363636363636363,
+      "D3_hit_rate": 0.14772727272727273,
+      "oracle_hit_rate": 0.14772727272727273,
+      "expected_attempts_D3": 6.769230769230769
+    }
+  },
+  "holdout": {
+    "split_rule": "prompt_index % 5 == 0; prompt-grouped, no candidate leakage",
+    "train_prompts": 70,
+    "holdout_prompts": 18,
+    "results": {
+      "30": {
+        "n_prompts": 18,
+        "D3_hit_rate": 0.0,
+        "oracle_hit_rate": 0.0
+      },
+      "40": {
+        "n_prompts": 18,
+        "D3_hit_rate": 0.0,
+        "oracle_hit_rate": 0.0
+      },
+      "60": {
+        "n_prompts": 18,
+        "D3_hit_rate": 0.0,
+        "oracle_hit_rate": 0.0
+      },
+      "120": {
+        "n_prompts": 18,
+        "D3_hit_rate": 0.0,
+        "oracle_hit_rate": 0.0
+      },
+      "180": {
+        "n_prompts": 18,
+        "D3_hit_rate": 0.0,
+        "oracle_hit_rate": 0.0
+      }
+    }
+  }
+}
