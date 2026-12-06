@@ -148,8 +148,13 @@ LAST_VERIFY_ERROR = {"msg": None}
 
 def candidate_complete(cand: Path) -> bool:
     try:
-        sys.path.insert(0, str(WS / "upstream" / "sglang" / "python"))
-        from sglang.srt.models.yue2.storage import verify_result
+        legacy = WS / "benchmark" / "wsb_metrics"
+        if (legacy / "artifact_storage.py").is_file():
+            sys.path.insert(0, str(legacy))
+            from artifact_storage import verify_result
+        else:
+            sys.path.insert(0, str(WS / "upstream" / "sglang" / "python"))
+            from sglang.srt.models.yue2.storage import verify_result
         verify_result(cand)
         LAST_VERIFY_ERROR["msg"] = None
         return True
@@ -340,13 +345,21 @@ def main() -> int:
                     wav.rename(wav_dir / f"{wav_name}.quarantine-{int(time.time())}")
                 t0 = time.time()
                 ok, err, retries = False, "", 0
+                def archive(q, label):
+                    if q is None:
+                        return None
+                    qdir = quarantine / time.strftime("%Y%m%dT%H%M%S")
+                    qdir.mkdir(parents=True, exist_ok=True)
+                    dest = qdir / ident_str
+                    shutil.move(str(q), str(dest))
+                    return dest
                 with slot_lease(songs, ident_str) as lease:
-                    q = lease.quarantine_existing(cand)
+                    q = archive(lease.quarantine_existing(cand), "final")
                     if q is not None:
                         record["quarantined_final"] = str(q)
                         append(manifest_path, {**record, "status": "quarantined(partial)"})
                     partial = songs / (ident_str + ".partial")
-                    q = lease.quarantine_existing(partial)
+                    q = archive(lease.quarantine_existing(partial), "partial")
                     if q is not None:
                         record["quarantined_partial"] = str(q)
                     partial.mkdir(parents=False, exist_ok=False)
