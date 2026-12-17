@@ -1,0 +1,66 @@
+{
+  "arm_results": [
+    {
+      "arm": "vae-4500",
+      "metrics": [
+        {
+          "repeat": "0",
+          "latent_frames": "4500",
+          "output_frames": "8639936",
+          "graph_bytes": "14376853504",
+          "gpu_free_before": "83601317888",
+          "gpu_free_after_decode": "60039823360",
+          "process_peak_working_set": "19218112512",
+          "decode_ms": "16083.088800"
+        },
+        {
+          "repeat": "1",
+          "latent_frames": "4500",
+          "output_frames": "8639936",
+          "graph_bytes": "14376853504",
+          "gpu_free_before": "83601317888",
+          "gpu_free_after_decode": "60038840320",
+          "process_peak_working_set": "19219726336",
+          "decode_ms": "16037.603700"
+        }
+      ],
+      "wav_sha256": [
+        "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a",
+        "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a"
+      ],
+      "trace_sha256": "ab95bb5ec60a83090abb4ddfbc9508702aae97249d5dbe5bf9e1ddd46c41e1ee"
+    },
+    {
+      "arm": "vae-4500-restore",
+      "metrics": [
+        {
+          "repeat": "0",
+          "latent_frames": "4500",
+          "output_frames": "8639936",
+          "graph_bytes": "14376853504",
+          "gpu_free_before": "83601317888",
+          "gpu_free_after_decode": "60039823360",
+          "process_peak_working_set": "19218198528",
+          "decode_ms": "16132.337000"
+        },
+        {
+          "repeat": "1",
+          "latent_frames": "4500",
+          "output_frames": "8639936",
+          "graph_bytes": "14376853504",
+          "gpu_free_before": "83601317888",
+          "gpu_free_after_decode": "60038840320",
+          "process_peak_working_set": "19219726336",
+          "decode_ms": "15806.086300"
+        }
+      ],
+      "wav_sha256": [
+        "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a",
+        "a6c87f9aa6537b877e37e54199bf6e81f2a1697ee1543d15da5c9329c411813a"
+      ],
+      "trace_sha256": "8f0a709381fabe366debf31bf7b789ee19eb8c542d3c3a7191ed169f26e73204"
+    }
+  ],
+  "over_cap_exit": 3,
+  "over_cap_log_sha256": "1ff573777a9b102fc77065319f017b812eec710f5b3e70a29a4f958560c00611"
+}

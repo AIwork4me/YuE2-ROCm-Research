@@ -1,0 +1,90 @@
+{
+  "scope": "Frozen cold process, start to exit after WAV write",
+  "samples_per_platform_and_request": 1,
+  "budgets": [
+    {
+      "environment": "Windows Native HIP",
+      "slot": "A1-en",
+      "process_wall_seconds": 117.18857480003498,
+      "disjoint_host_seconds": {
+        "ABC AR": 11.7,
+        "Semantic AR": 51.1,
+        "NAR step callbacks": 42.884,
+        "VAE decode": 4.333
+      },
+      "remaining_host_seconds": 7.171574800034989,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 74.87866666666666
+    },
+    {
+      "environment": "Windows Native HIP",
+      "slot": "C-Q8-zh",
+      "process_wall_seconds": 285.50818180001806,
+      "disjoint_host_seconds": {
+        "ABC AR": 17.8,
+        "Semantic AR": 121.6,
+        "NAR step callbacks": 132.019,
+        "VAE decode": 8.865
+      },
+      "remaining_host_seconds": 5.224181800018073,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 166.63866666666667
+    },
+    {
+      "environment": "Windows Native HIP",
+      "slot": "C-Q8-en",
+      "process_wall_seconds": 447.81496660003904,
+      "disjoint_host_seconds": {
+        "ABC AR": 40.8,
+        "Semantic AR": 167.3,
+        "NAR step callbacks": 222.7,
+        "VAE decode": 11.704
+      },
+      "remaining_host_seconds": 5.310966600039023,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 222.95866666666666
+    },
+    {
+      "environment": "WSL2",
+      "slot": "A1-en",
+      "process_wall_seconds": 92.54763404399999,
+      "disjoint_host_seconds": {
+        "ABC AR": 12.1,
+        "Semantic AR": 28.7,
+        "NAR step callbacks": 38.459,
+        "VAE decode": 4.569
+      },
+      "remaining_host_seconds": 8.719634043999989,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 74.87866666666666
+    },
+    {
+      "environment": "WSL2",
+      "slot": "C-Q8-zh",
+      "process_wall_seconds": 227.241668811,
+      "disjoint_host_seconds": {
+        "ABC AR": 19.1,
+        "Semantic AR": 65.3,
+        "NAR step callbacks": 125.34,
+        "VAE decode": 9.451
+      },
+      "remaining_host_seconds": 8.050668811000008,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 166.63866666666667
+    },
+    {
+      "environment": "WSL2",
+      "slot": "C-Q8-en",
+      "process_wall_seconds": 357.42820184100003,
+      "disjoint_host_seconds": {
+        "ABC AR": 41.2,
+        "Semantic AR": 95.3,
+        "NAR step callbacks": 200.983,
+        "VAE decode": 12.242
+      },
+      "remaining_host_seconds": 7.703201841000009,
+      "device_scope": "UNMEASURED",
+      "audio_seconds": 222.95866666666666
+    }
+  ]
+}
