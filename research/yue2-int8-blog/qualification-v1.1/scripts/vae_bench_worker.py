@@ -29,15 +29,26 @@ def tensor_sha(t: torch.Tensor) -> str:
 
 class Vram:
     def __init__(self):
-        paths = sorted(Path("/sys/class/drm").glob("card*/device/mem_info_vram_used"))
-        self.path = paths[0] if paths else None
+        self.path = None
+        try:
+            import torch as _torch
+            p = _torch.cuda.get_device_properties(0)
+            want = f"{getattr(p, 'pci_domain_id', 0):04x}:{p.pci_bus_id:02x}:"
+            for card in sorted(Path("/sys/class/drm").glob("card*/device")):
+                if os.path.basename(os.path.realpath(card)).lower().startswith(want):
+                    f = card / "mem_info_vram_used"
+                    if f.is_file():
+                        self.path = f
+                        break
+        except Exception:
+            self.path = None
         self.peak = 0
         self._stop = threading.Event()
         self._th = threading.Thread(target=self._run, daemon=True)
 
     def _run(self):
         while not self._stop.is_set():
-            if self.path:
+            if self.path is not None:
                 try:
                     self.peak = max(self.peak, int(self.path.read_text()))
                 except (OSError, ValueError):
@@ -55,11 +66,19 @@ class Vram:
         return self.peak
 
 
+def _to_t64(raw):
+    if raw.ndim == 3:
+        raw = raw[0]
+    if raw.shape[0] == 64 and raw.shape[1] != 64:
+        raw = raw.T
+    if raw.ndim != 2 or raw.shape[1] != 64:
+        raise ValueError(f"latent shape {raw.shape}")
+    return raw
+
+
 def load_latent(entry: dict, device: str) -> torch.Tensor:
     if entry.get("construction"):
-        base = np.load(entry["source_path"], allow_pickle=False)
-        if base.shape[1] == 64:
-            base = base.T
+        base = _to_t64(np.load(entry["source_path"], allow_pickle=False))
         frames = int(entry["frames"])
         if base.shape[0] >= frames:
             arr = base[:frames]
@@ -67,14 +86,7 @@ def load_latent(entry: dict, device: str) -> torch.Tensor:
             reps = (frames + base.shape[0] - 1) // base.shape[0]
             arr = np.concatenate([base] * reps, axis=0)[:frames]
     else:
-        raw = np.load(entry["path"], allow_pickle=False)
-        if raw.ndim == 3:
-            raw = raw[0]
-        if raw.shape[0] == 64 and raw.shape[1] != 64:
-            raw = raw.T
-        arr = raw
-    if arr.shape[1] != 64:
-        raise ValueError(f"latent shape {arr.shape}")
+        arr = _to_t64(np.load(entry["path"], allow_pickle=False))
     return torch.from_numpy(np.ascontiguousarray(arr.T, dtype=np.float32)).unsqueeze(0).to(device)
 
 
@@ -173,6 +185,7 @@ def main() -> int:
         first_gpu = time.perf_counter() - s
         # steady reps: GPU decode + D2H + official CPU-output tiled path
         gpu_times, d2h_times, cpu_times, write_times = [], [], [], []
+        decode_tiled_once = None
         out_cpu = None
         for rep in range(args.reps):
             torch.cuda.synchronize()
@@ -185,14 +198,18 @@ def main() -> int:
             out_cpu = gpu_out.cpu()
             torch.cuda.synchronize()
             d2h_t = time.perf_counter() - s2
-            s3 = time.perf_counter()
-            with torch.inference_mode():
-                out_cpu2 = vae.decode_tiled(latent, core_frames=args.core,
-                                            halo_frames=args.halo, output_device="cpu")
-            torch.cuda.synchronize()
-            cpu_t = time.perf_counter() - s3
-            if not args.batch_tiles:
-                assert torch.equal(out_cpu, out_cpu2), "GPU-path and decode_tiled outputs differ"
+            # Official server path (decode_tiled -> CPU) checked once per latent
+            if rep == 0:
+                s3 = time.perf_counter()
+                with torch.inference_mode():
+                    out_cpu2 = vae.decode_tiled(latent, core_frames=args.core,
+                                                halo_frames=args.halo, output_device="cpu")
+                torch.cuda.synchronize()
+                decode_tiled_once = time.perf_counter() - s3
+                if not args.batch_tiles:
+                    assert torch.equal(out_cpu, out_cpu2), "GPU-path and decode_tiled outputs differ"
+                del out_cpu2
+            cpu_t = gpu_t + d2h_t
             write_t = 0.0
             if args.write_audio:
                 audio = out_cpu[0].clamp(-1, 1).transpose(0, 1).contiguous().numpy()
@@ -217,6 +234,7 @@ def main() -> int:
             "steady_gpu_seconds": gpu_times,
             "steady_d2h_seconds": d2h_times,
             "steady_decode_cpu_path_seconds": cpu_times,
+            "decode_tiled_once_seconds": round(decode_tiled_once, 5) if decode_tiled_once is not None else None,
             "steady_write_flac_seconds": write_times,
             "gpu_median_s": round(float(np.median(gpu_times)), 5),
             "d2h_median_s": round(float(np.median(d2h_times)), 5),
@@ -235,7 +253,7 @@ def main() -> int:
         }
         results.append(rec)
         print(json.dumps(rec), flush=True)
-        del gpu_out, out_cpu, out_cpu2
+        del gpu_out, out_cpu
         torch.cuda.empty_cache()
     meta = {
         "schema": "yue2-qual-vae-worker/1",

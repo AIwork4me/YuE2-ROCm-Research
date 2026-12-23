@@ -1,0 +1,108 @@
+{
+  "schema": "yue2-qual-vae-latents/1",
+  "real_count": 8,
+  "boundary_count": 3,
+  "latents": [
+    {
+      "id": "real_01_warmup_natural_ode32_4096_3499f",
+      "kind": "real",
+      "frames": 3499,
+      "group": "warmup_natural_ode32_4096",
+      "language": "zh",
+      "source_run": "B/natural_ode32_4096_w1",
+      "seed": 999001,
+      "sha256": "87ddc99b0ca19933b2f225f5875269712cf56daed838aa5e5b2d9caf6af75e58"
+    },
+    {
+      "id": "real_02_main_ode32_1024_1024f",
+      "kind": "real",
+      "frames": 1024,
+      "group": "main_ode32_1024",
+      "language": "en",
+      "source_run": "A/M01",
+      "seed": 831001,
+      "sha256": "605bcd702bec8070c16b7050bb8f27e8eb6f19125f4c654ab737bb84a9d5b1de"
+    },
+    {
+      "id": "real_03_main_ode32_1024_1024f",
+      "kind": "real",
+      "frames": 1024,
+      "group": "main_ode32_1024",
+      "language": "en",
+      "source_run": "B/M01",
+      "seed": 831001,
+      "sha256": "3fe8f91bfd87366db7e9d2197edbe551987c156c4c4887beed67740fd151f6e0"
+    },
+    {
+      "id": "real_04_length_ode32_2048_2048f",
+      "kind": "real",
+      "frames": 2048,
+      "group": "length_ode32_2048",
+      "language": "en",
+      "source_run": "B/M22",
+      "seed": 831002,
+      "sha256": "4c7cf91f56a3fdd00c54ec286ac20dc850f34b4d602d2d05152b35a190f38fc0"
+    },
+    {
+      "id": "real_05_warmup_length_ode32_2048_1964f",
+      "kind": "real",
+      "frames": 1964,
+      "group": "warmup_length_ode32_2048",
+      "language": "en",
+      "source_run": "B/length_ode32_2048_w1",
+      "seed": 999001,
+      "sha256": "7690f80b0ab14251a1c52b35b1307313e6d8197ad6ae02e6824b653dcbc8a353"
+    },
+    {
+      "id": "real_06_warmup_natural_ode32_4096_3550f",
+      "kind": "real",
+      "frames": 3550,
+      "group": "warmup_natural_ode32_4096",
+      "language": "zh",
+      "source_run": "B/natural_ode32_4096_w2",
+      "seed": 999001,
+      "sha256": "eaeb22d9a4420638fb33d397ee2b8f29df625dad7e7eccf84c1f957a2652ccf3"
+    },
+    {
+      "id": "real_07_aux_ode2_1024_1024f",
+      "kind": "real",
+      "frames": 1024,
+      "group": "aux_ode2_1024",
+      "language": "en",
+      "source_run": "A/M11",
+      "seed": 831001,
+      "sha256": "ecc77d1722f65266cccd967b5172f1df103ae7821c7249272d7906f9d82b2dd6"
+    },
+    {
+      "id": "real_08_warmup_aux_ode2_1024_1024f",
+      "kind": "real",
+      "frames": 1024,
+      "group": "warmup_aux_ode2_1024",
+      "language": "en",
+      "source_run": "A/aux_ode2_1024_w1",
+      "seed": 999001,
+      "sha256": "207db63898dec4a0844da53e20f7d6c99354ac715f0ddae2c554e8464d242128"
+    },
+    {
+      "id": "boundary_1023",
+      "kind": "boundary",
+      "frames": 1023,
+      "construction": "crop/pad-1-frame from fixed real latent B/natural_ode32_4096_w1",
+      "sha256": "8717b7bcbc85a400af1928ffe7c358a98591c4a5f8fa27f426a45215a57860bf"
+    },
+    {
+      "id": "boundary_1024",
+      "kind": "boundary",
+      "frames": 1024,
+      "construction": "crop/pad-1-frame from fixed real latent B/natural_ode32_4096_w1",
+      "sha256": "c42a41b094a5d7e0c762e4d4b76d10d7b36c1f05a2d9d0e17690c5744fe4dfc1"
+    },
+    {
+      "id": "boundary_1025",
+      "kind": "boundary",
+      "frames": 1025,
+      "construction": "crop/pad-1-frame from fixed real latent B/natural_ode32_4096_w1",
+      "sha256": "ecd4da2c4e68106f26fec8424d805fb184b1797f456c069775e93e616d0a35ad"
+    }
+  ]
+}

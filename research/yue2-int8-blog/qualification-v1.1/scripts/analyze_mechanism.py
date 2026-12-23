@@ -80,7 +80,7 @@ def row_from_run(r: dict) -> dict:
         "rtf_server": (server / audio_s) if audio_s else None,
         "rtf_client": (client / audio_s) if audio_s else None,
         "peak_memory_mb": resp.get("peak_memory_mb"),
-        "peak_vram_bytes": (r.get("peak_vram") or {}).get("peak_vram_bytes"),
+        "peak_vram_bytes": None,  # pre-fix sampler selected wrong DRM card; use peak_memory_mb (torch) instead
         "audio_sha256": audio.get("sha256"),
         "audio_peak": audio.get("peak"), "audio_rms": audio.get("rms"),
         "audio_clip_fraction": audio.get("clip_fraction"),

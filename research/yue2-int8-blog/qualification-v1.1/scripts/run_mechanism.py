@@ -33,6 +33,28 @@ EXPECTED = {
 }
 
 
+def active_vram_path():
+    try:
+        import torch
+        p = torch.cuda.get_device_properties(0)
+        bus = p.pci_bus_id
+        domain = getattr(p, "pci_domain_id", 0)
+        want = f"{domain:04x}:{bus:02x}:"
+        for card in sorted(Path("/sys/class/drm").glob("card*/device")):
+            try:
+                target = os.path.basename(os.path.realpath(card))
+                if target.lower().startswith(want):
+                    f = card / "mem_info_vram_used"
+                    if f.is_file():
+                        return f
+            except OSError:
+                pass
+    except Exception:
+        pass
+    paths = sorted(Path("/sys/class/drm").glob("card*/device/mem_info_vram_used"))
+    return paths[0] if paths else None
+
+
 def utcnow() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -75,8 +97,7 @@ def http_json(url: str, payload: dict | None = None, timeout: float = 60.0) -> t
 
 class VramSampler:
     def __init__(self):
-        paths = sorted(Path("/sys/class/drm").glob("card*/device/mem_info_vram_used"))
-        self.path = paths[0] if paths else None
+        self.path = active_vram_path()
         self.peak = 0
         self.samples = 0
         self._stop = threading.Event()

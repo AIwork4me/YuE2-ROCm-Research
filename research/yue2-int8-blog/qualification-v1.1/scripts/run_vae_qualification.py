@@ -75,6 +75,7 @@ def main() -> int:
     ap.add_argument("--reps", type=int, default=5)
     ap.add_argument("--starts", type=int, default=2)
     ap.add_argument("--python", default=sys.executable)
+    ap.add_argument("--candidates", default="V0,V1,V2")
     args = ap.parse_args()
     args.root.mkdir(parents=True, exist_ok=True)
     configs = {
@@ -84,8 +85,11 @@ def main() -> int:
     }
     worker = Q / "scripts" / "vae_bench_worker.py"
     summary = {"schema": "yue2-qual-vae-qualification/1", "runs": []}
+    wanted = {x.strip() for x in args.candidates.split(",") if x.strip()}
     for vae_label, vae_dir in (("legacy", args.legacy_vae), ("default", args.default_vae)):
         for cand, cfg in configs.items():
+            if cand not in wanted:
+                continue
             for start in range(1, args.starts + 1):
                 out_dir = args.root / vae_label / cand / f"start{start}"
                 out_dir.mkdir(parents=True, exist_ok=True)

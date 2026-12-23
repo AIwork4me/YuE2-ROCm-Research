@@ -33,7 +33,8 @@ def main() -> int:
     from sglang.srt.model_loader.yue2_loader import Yue2Runtime
     from sglang.srt.models.yue2 import int8_h128 as m
     from sglang.srt.models.yue2.cuda_graph import GraphAR
-    from sglang.srt.models.yue2.protocol import CODEC_OFFSET, SongRequest, token_prefixes
+    from sglang.srt.models.yue2.protocol import (ABC_END, CODEC_OFFSET, MUSIC_START,
+                                                 SongRequest, token_prefixes)
     from sglang.srt.models.yue2.tokenization_yue2 import YuE2TextTokenizer
 
     rt = Yue2Runtime.from_paths(args.int8_model, args.vae_dir, torch.device("cuda"))
@@ -48,6 +49,9 @@ def main() -> int:
     prefix = token_prefixes(request, tokenizer)
     abc_ids = [int(x) for x in np.load(args.trajectory_dir / "abc_tokens.npy",
                                        allow_pickle=False)][:args.steps]
+    sem_rel = [int(x) for x in np.load(args.trajectory_dir / "semantic.npy",
+                                       allow_pickle=False)][:max(4, args.steps // 2)]
+    phase_box = {"phase": "abc"}
     # Hook every Int8H128Linear to capture its real decode input.
     captures = []
     handles = []
@@ -65,14 +69,22 @@ def main() -> int:
                     if x.numel() == x.shape[-1] and getattr(module, "_qw", None) is not None:
                         captures.append({
                             "layer": li, "alias": alias, "key": key,
+                            "phase": phase_box["phase"],
                             "K": int(x.shape[-1]), "x": x.detach().reshape(1, -1).to(torch.bfloat16).cpu(),
                         })
                 handles.append(modu.register_forward_hook(hook))
-    g = GraphAR(model, [prefix], max_tokens=len(abc_ids) + 4, capture=True)
+    g = GraphAR(model, [prefix], max_tokens=len(abc_ids) + len(sem_rel) + 8, capture=False)
     with torch.inference_mode():
         g.prefill()
+        phase_box["phase"] = "abc"
         for token in abc_ids:
             g.step(token)
+        phase_box["phase"] = "transition"
+        for token in (ABC_END, MUSIC_START):
+            g.step(token)
+        phase_box["phase"] = "semantic"
+        for rid in sem_rel:
+            g.step(CODEC_OFFSET + rid)
     torch.cuda.synchronize()
     for hh in handles:
         hh.remove()
@@ -92,7 +104,7 @@ def main() -> int:
     edge_results = {}
     for name, x in edge_tests.items():
         qp, sp = m._quantize_activation(x, h)
-        qf, sf = m._quantize_activation_fused(x, h, mod)
+        qf, sf = m._quantize_activation_fused(x, h, m._module)
         sdiff = (sp - sf).abs()
         rel = float((sdiff / sp.clamp_min(1e-30)).max()) if sp.numel() else 0.0
         code_diff = int((qp != qf).sum())
@@ -111,7 +123,7 @@ def main() -> int:
     for c in captures:
         x = c["x"].cuda()
         qp, sp = m._quantize_activation(x, h)
-        qf, sf = m._quantize_activation_fused(x, h, mod)
+        qf, sf = m._quantize_activation_fused(x, h, m._module)
         sdiff = (sp - sf).abs()
         rel = float((sdiff / sp.clamp_min(1e-30)).max())
         code_diff = int((qp != qf).sum())
@@ -122,7 +134,8 @@ def main() -> int:
         modu = modules[c["key"]]
         w = m._quantize_activation(x, h)
         per_activation.append({
-            "key": c["key"], "layer": c["layer"], "alias": c["alias"], "K": c["K"],
+            "key": c["key"], "layer": c["layer"], "alias": c["alias"],
+            "phase": c.get("phase"), "K": c["K"],
             "scale_max_rel_diff": rel, "code_mismatch": code_diff,
             "code_agreement": 1.0 - code_diff / qp.numel(),
             "code_max_abs_diff": max_int, "dequant_relative_l2": deq_l2,
@@ -143,7 +156,7 @@ def main() -> int:
         if c is None:
             continue
         x = c["x"].cuda()
-        xq, xs = m._quantize_activation_fused(x, h, mod)
+        xq, xs = m._quantize_activation_fused(x, h, m._module)
         yk = torch.empty((1, modu.out_features), dtype=torch.bfloat16, device="cuda")
         mod.linear(yk, xq, modu._qw, xs, modu._sw)
         # exact blockwise int32 dot for first 16 output rows on CPU

@@ -45,6 +45,38 @@ def main() -> int:
             "frames": int(arr.shape[0]), "sha256": sha_file(lat_p),
             "path": str(lat_p), "seed": spec.get("seed"),
         })
+    # include real NAR warmup latents (current round) for zh/en/long coverage
+    for wdir in sorted((args.mechanism_root / "warmups").glob("*/*")):
+        lat_p = wdir / "artifacts" / "latent.npy"
+        resp_p = wdir / "response.json"
+        if not lat_p.is_file() or not resp_p.is_file():
+            continue
+        try:
+            resp = json.loads(resp_p.read_text())
+            arr = np.load(lat_p, allow_pickle=False)
+        except Exception:
+            continue
+        if arr.ndim != 2 or arr.shape[1] != 64:
+            continue
+        arm = wdir.parent.name
+        group = wdir.name.rsplit("_w", 1)[0]
+        lang = "zh" if "span" in json.dumps(resp) else None
+        # infer language from group/warmup source: natural warmup uses first natural spec (zh_short)
+        if group == "natural_ode32_4096":
+            lang = "zh"
+        elif group == "length_ode32_2048":
+            lang = "en"
+        elif group == "main_ode32_1024":
+            lang = "en"
+        elif group == "aux_ode2_1024":
+            lang = "en"
+        pool.append({
+            "source": "mechanism_warmup", "run_alias": f"{arm}/{wdir.name}",
+            "arm": arm, "spec_id": wdir.name, "group": "warmup_"+group,
+            "language": lang, "natural_case": "warmup",
+            "frames": int(arr.shape[0]), "sha256": sha_file(lat_p),
+            "path": str(lat_p), "seed": 999001,
+        })
     # deduplicate identical latent bytes while retaining diversity
     dedup = {}
     for item in pool:
@@ -61,17 +93,17 @@ def main() -> int:
             chosen.append(x); used.add(x["sha256"])
 
     # natural varied zh/en short/long where available
-    take(lambda x: x["group"] == "natural_ode32_4096" and x.get("language") == "zh"
+    take(lambda x: x["group"] in ("natural_ode32_4096", "warmup_natural_ode32_4096") and x.get("language") == "zh"
          and x["frames"] >= 1500, 1, lambda x: abs(x["frames"] - max(1500, x["frames"])))
-    take(lambda x: x["group"] == "natural_ode32_4096" and x.get("language") == "en"
+    take(lambda x: x["group"] in ("natural_ode32_4096", "warmup_natural_ode32_4096") and x.get("language") == "en"
          and x["frames"] >= 1500, 1)
-    take(lambda x: x["group"] == "natural_ode32_4096" and x.get("language") == "zh"
+    take(lambda x: x["group"] in ("natural_ode32_4096", "warmup_natural_ode32_4096") and x.get("language") == "zh"
          and x["frames"] < 1500, 1)
-    take(lambda x: x["group"] == "natural_ode32_4096" and x.get("language") == "en"
+    take(lambda x: x["group"] in ("natural_ode32_4096", "warmup_natural_ode32_4096") and x.get("language") == "en"
          and x["frames"] < 1500, 1)
     # near 1024 and near 2048 from any real runs
-    take(lambda x: 950 <= x["frames"] <= 1100, 2, lambda x: min(abs(x["frames"] - 1024), x["spec_id"]))
-    take(lambda x: 1850 <= x["frames"] <= 2150, 2, lambda x: min(abs(x["frames"] - 2048), x["spec_id"]))
+    take(lambda x: 950 <= x["frames"] <= 1100, 2, lambda x: (abs(x["frames"] - 1024), x["spec_id"]))
+    take(lambda x: 1850 <= x["frames"] <= 2150, 2, lambda x: (abs(x["frames"] - 2048), x["spec_id"]))
     # longest multi-tile real latent
     take(lambda x: x["frames"] >= 2200, 2, lambda x: -x["frames"])
     # fill up to at least 8 with diverse frame counts

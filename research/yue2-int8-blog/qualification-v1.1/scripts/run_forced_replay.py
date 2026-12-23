@@ -65,8 +65,8 @@ def compare_pair(ref_dir: Path, cand_dir: Path, out_path: Path) -> dict:
                 "relative_l2_max": max(r["relative_l2"] for r in rows),
                 "top1_match_rate": sum(r["top1_match"] for r in rows) / len(rows),
                 "top5_overlap_mean": float(np.mean([r["top5_overlap"] for r in rows])),
-                "ref_time_median_s": float(np.median([r["ref_time_s"] for r in rows])),
-                "cand_time_median_s": float(np.median([r["cand_time_s"] for r in rows])),
+                "ref_time_median_s": float(np.median([r["ref_time_s"] for r in rows if r["ref_time_s"] is not None])),
+                "cand_time_median_s": float(np.median([r["cand_time_s"] for r in rows if r["cand_time_s"] is not None])),
             }
     result = {
         "ref_arm": rm["arm"], "cand_arm": cm["arm"],
@@ -99,9 +99,10 @@ def main() -> int:
     ap.add_argument("--vae-dir", type=Path, default=Path(os.environ.get("MODEL_ROOT", "models")) / "YuE2-Vae")
     ap.add_argument("--max-semantic", type=int, default=0)
     ap.add_argument("--python", default=sys.executable)
+    ap.add_argument("--skip-workers", action="store_true")
     args = ap.parse_args()
     args.root.mkdir(parents=True, exist_ok=True)
-    for arm in ("A", "R", "B"):
+    for arm in (() if args.skip_workers else ("A", "R", "B")):
         out_dir = args.root / arm
         out_dir.mkdir(parents=True, exist_ok=True)
         cmd = [args.python, str(Q / "scripts" / "forced_replay_worker.py"),
