@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "protocol_id": "yue2-int8-w7900-blog-v1",
+  "evidence_data_commit": "bda1543647f9e0aa5627c508afabadb2cbb0e663",
+  "branch": "validation/yue2-int8-blog-w7900",
+  "gpu": "AMD Radeon PRO W7900D (gfx1100, 48 GB)",
+  "software": {
+    "torch": "2.14.0+rocm10.1.0",
+    "hip": "7.16.26385",
+    "rocm": "10.1.0",
+    "sglang_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
+    "flash_float_commit": "ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0"
+  },
+  "verdict": "RESEARCH_READY_FOR_BLOG_DRAFT_HUMAN_LISTENING_PENDING",
+  "w7900_supports_yue2_int8_h128": {
+    "value": true,
+    "claims": ["C001", "C003", "C004", "C005", "C030"],
+    "formal_success_total": 62,
+    "formal_success_bf16": 31,
+    "formal_success_int8": 31
+  },
+  "int8_model_load": {
+    "verdict": "PASS",
+    "quantized_modules": 165,
+    "weight_int8_tensors": 165,
+    "weight_scale_tensors": 165,
+    "total_tensors": 330,
+    "lm_head_dtype": "torch.bfloat16",
+    "nar_untouched": true,
+    "claims": ["C030", "C031", "C032", "C033", "C034", "C035", "C036", "C037"]
+  },
+  "int8_kernel_execution_proof": {
+    "verified": true,
+    "torch_profiler_decode_steps": 4,
+    "int8_gemv_launches": 660,
+    "fused_quant_launches": 436,
+    "bf16_trace_int8_gemv_launches": 0,
+    "bf16_trace_int8_quant_launches": 0,
+    "bf16_gemv_launches": 788,
+    "rocprofv3_kernel_dispatches": 10286,
+    "rocprofv3_int8_gemv_launches": 660,
+    "rocprofv3_quant_launches": 437,
+    "claims": ["C052", "C053", "C054", "C055", "C056", "C058", "C059", "C060"]
+  },
+  "performance_40_96s": {
+    "ode2": {
+      "bf16_server_mean_s": 22.075113,
+      "int8_server_mean_s": 19.748936,
+      "mean_ratio_bf16_over_int8": 1.117787,
+      "bf16_client_mean_s": 22.085375,
+      "int8_client_mean_s": 19.757901,
+      "bf16_rtf_mean": 0.538961,
+      "int8_rtf_mean": 0.482167,
+      "claims": ["C100", "C101", "C104", "C105", "C106", "C113", "C114"]
+    },
+    "ode32": {
+      "bf16_server_mean_s": 28.544197,
+      "int8_server_mean_s": 26.074629,
+      "mean_ratio_bf16_over_int8": 1.094712,
+      "bf16_rtf_mean": 0.696903,
+      "int8_rtf_mean": 0.636608,
+      "claims": ["C120", "C121", "C122", "C131", "C132"]
+    },
+    "paired_median_ratios": {
+      "server": 1.103725,
+      "client": 1.103746,
+      "ar_total": 1.128256,
+      "semantic": 1.127594,
+      "abc": 1.134211,
+      "nar": 1.004145,
+      "vae": 1.014259,
+      "rtf": 1.103725,
+      "claims": ["C133", "C134", "C135", "C136", "C137", "C138", "C139", "C140"]
+    }
+  },
+  "memory": {
+    "fresh_idle_bf16_gib": 8.2783,
+    "fresh_idle_int8_gib": 9.4942,
+    "fresh_idle_delta_gib": 1.2159,
+    "fresh_idle_delta_percent": 14.688,
+    "official_interpretation": "INT8 adds delta memory because BF16 base weights remain resident; no memory reduction claimed",
+    "claims": ["C180", "C181", "C182", "C183", "C184", "C185", "C186", "C187"]
+  },
+  "quality": {
+    "human_listening_status": "PENDING",
+    "mos_status": "NOT_RUN",
+    "official_wildsongbench_scoring": "NOT_RUN_FOR_INT8",
+    "objective_audio": {
+      "bf16_rms_mean": 0.141789,
+      "int8_rms_mean": 0.149826,
+      "bf16_spectral_centroid_hz": 3390.117581,
+      "int8_spectral_centroid_hz": 3340.346774,
+      "claims": ["C220", "C221", "C222", "C223", "C224", "C225", "C226", "C227"]
+    },
+    "asr_lyric_diagnostic": {
+      "model": "openai/whisper-small",
+      "raw_transcripts": "restricted, archived on persistent NFS only",
+      "bf16_median_error_rate": 0.693333,
+      "int8_median_error_rate": 0.706667,
+      "bf16_median_coverage": 0.306667,
+      "int8_median_coverage": 0.293333,
+      "claims": ["C228", "C229", "C230", "C231", "C232", "C233"]
+    }
+  },
+  "eos": {
+    "formal_early_eos_total": 9,
+    "formal_early_eos_bf16": 5,
+    "formal_early_eos_int8": 4,
+    "formal_full_song_requests_all_early_eos": true,
+    "long_2048_requests_all_reached_budget": true,
+    "status": "UNRESOLVED_LIMITATION",
+    "claims": ["C008", "C009", "C010", "C235"]
+  },
+  "ablations": {
+    "fused_quant_vs_author_python_quant": {
+      "author_python_server_mean_s": 25.232144,
+      "fused_server_mean_s": 19.761845,
+      "speedup": 1.276811,
+      "claims": ["C200", "C201", "C202"]
+    },
+    "bf16_jit_gemv_vs_no_jit": {
+      "no_jit_server_mean_s": 21.998319,
+      "jit_server_mean_s": 22.085407,
+      "no_jit_over_jit_ratio": 0.996057,
+      "interpretation": "neutral to slightly slower end-to-end on W7900; negative result retained",
+      "claims": ["C207", "C208", "C209"]
+    },
+    "vae_miopen": {
+      "default_find_1024_first_s": 106.4326,
+      "fast_find_1024_first_s": 2.2875,
+      "default_find_1024_steady_s": 8.1287,
+      "fast_find_1024_steady_s": 0.4686,
+      "cudnn_benchmark_true_256_first_s": 38.9591,
+      "claims": ["C210", "C211", "C212", "C213", "C214", "C215", "C216", "C217"]
+    }
+  },
+  "source_fixes": [
+    "optional AITER import guards in three SGLang quantization modules",
+    "Flash Float ROCM_HOME/rocminfo/hipcc discovery and C++20 compile flags",
+    "YuE2 VAE platform optimize_vae hook",
+    "fused H128 rotation plus int8 activation quantization kernel with SGLANG_YUE2_INT8_FUSED_QUANT=0 fallback",
+    "MIOPEN_FIND_MODE=FAST runtime configuration (default exhaustive find is much slower)",
+    "documented yue2-3b symlink required by the INT8 delta model registry lookup"
+  ],
+  "blog_ready_claims": [
+    "W7900 gfx1100 supports YuE2 INT8 H128 end-to-end with 165 modules and 330 weight/scale tensors",
+    "INT8 kernels execute during real decode, proven by torch.profiler and rocprofv3 launch counts",
+    "40.96 s ODE2 BF16/INT8 server time 22.075/19.749 s and ODE32 28.544/26.075 s",
+    "AR median paired speedup 1.128x; NAR/VAE unchanged (~1.00x); end-to-end ~1.10x",
+    "INT8 increases resident VRAM by 1.216 GiB because BF16 base weights remain resident",
+    "MIOpen FAST reduces 1024-frame VAE first decode from 106.433 s to 2.288 s",
+    "fused activation quantization improves author INT8 server time from 25.232 s to 19.762 s",
+    "long-song early EOS remains unresolved; 9/62 formal requests early-EOS'd"
+  ],
+  "insufficient_evidence_or_pending": [
+    "human listening and MOS",
+    "official WildSongBench/MuQ/PER/Q3O INT8 scoring",
+    "population-level quality equivalence claim",
+    "cross-GPU gfx1151 confirmation of W7900 timings",
+    "multi-GPU and batched serving scaling",
+    "long-song early EOS fix"
+  ],
+  "archive": {
+    "archive_id": "nfs-yue2-int8-blog-w7900-20261223",
+    "manifest": "evidence/manifests/NFS_RAW_ARCHIVE.json",
+    "nfs_roundtrip_sha256_match": true,
+    "claims": ["C240"]
+  },
+  "evidence_links": {
+    "claims": "blog/CLAIMS.csv",
+    "citations": "blog/CITATIONS.md",
+    "methodology": "blog/METHODOLOGY.md",
+    "technical_brief_en": "blog/TECHNICAL_BRIEF_EN.md",
+    "final_report_zh": "FINAL_REPORT_ZH.md",
+    "preregistration": "protocol/PREREGISTRATION.json",
+    "formal_summary": "evidence/formal/performance_summary.json",
+    "kernel_trace_int8": "evidence/kernel/trace_summary_int8.json",
+    "kernel_rocprof_int8": "evidence/kernel/rocprof_summary_int8.json",
+    "quality_summary": "evidence/quality/quality_summary.json",
+    "ablation_summary": "evidence/ablations/ablation_summary.json",
+    "figures": "blog/FIGURES/"
+  }
+}

@@ -170,7 +170,13 @@ def main() -> int:
                     errors.append(f"claim {claim.get('claim_id')} evidence_file must be JSON")
                     continue
                 raw = resolve_pointer(obj, ptr)
-                if not close(val, raw, 1e-4) and not (isinstance(raw, str) and str(val) == raw):
+                if isinstance(raw, bool):
+                    ok = str(val).strip().lower() == str(raw).lower()
+                elif isinstance(raw, str):
+                    ok = str(val) == raw
+                else:
+                    ok = close(val, raw, 1e-4)
+                if not ok:
                     errors.append(f"claim {claim.get('claim_id')} value {val} != evidence {raw}")
             except Exception as exc:
                 errors.append(f"claim {claim.get('claim_id')} pointer error: {exc}")

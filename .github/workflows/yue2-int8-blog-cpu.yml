@@ -1,0 +1,32 @@
+name: yue2-int8-blog-cpu
+
+on:
+  push:
+    branches: ["main", "validation/**"]
+  pull_request:
+    paths:
+      - '.github/workflows/yue2-int8-blog-cpu.yml'
+      - 'research/yue2-int8-blog/**'
+      - 'tests/test_yue2_int8_blog_package.py'
+      - 'scripts/public_evidence_guard.py'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install pytest
+      - name: Public evidence guard
+        run: python3 scripts/public_evidence_guard.py
+      - name: Syntax check package scripts
+        run: python3 -m compileall -q research/yue2-int8-blog/scripts
+      - name: Shell syntax check
+        run: bash -n research/yue2-int8-blog/scripts/serve_yue2_w7900.sh
+      - name: Verify 62-request evidence, hashes and claims
+        run: python3 research/yue2-int8-blog/scripts/verify_public_package.py --package research/yue2-int8-blog
+      - name: Pytest package checks
+        run: python3 -m pytest -q tests/test_yue2_int8_blog_package.py
