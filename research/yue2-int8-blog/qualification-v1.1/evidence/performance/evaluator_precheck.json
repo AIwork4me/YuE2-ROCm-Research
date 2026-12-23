@@ -1,0 +1,298 @@
+{
+  "schema": "yue2-qual-evaluator-precheck/1",
+  "note": "Diagnostic synthetic audio and VAE V0/V1 paired boundary_1024 audio; pipeline smoke check, not WSB benchmark scores.",
+  "runtime": "frozen patched evaluator wsb_eval_rocm; Python 3.12.11; ROCm torch override; PER uses patch-0007 transformers backend (primary native vLLM PER not rebuilt)",
+  "runs": [
+    {
+      "job": "precheck_diag_per",
+      "label": "diag",
+      "metric": "per",
+      "receipt_sha256": "4568e4e16dd965aa2f6e965438ad74b319779ac9625fddb3a08fd83114610e88",
+      "result": {
+        "status": "complete",
+        "metric": "per",
+        "batch_seconds": 25.402234540088102,
+        "batch_size": 1,
+        "truncated": false,
+        "truncated_repeats": 0,
+        "asr_all_terminated": true,
+        "per": 1.0,
+        "edits": 634,
+        "reference_phoneme_count": 634
+      }
+    },
+    {
+      "job": "precheck_diag_songbench",
+      "label": "diag",
+      "metric": "songbench",
+      "receipt_sha256": "2faadab1512003cca2a7ef9f75446a93e16c3219e6c867a8f6b5a1de91077984",
+      "result": {
+        "status": "complete",
+        "metric": "songbench",
+        "seconds": 23.221680755959824,
+        "score_seconds": 23.21390775218606,
+        "input_format": ".flac",
+        "sample_rate": 24000,
+        "mono": true,
+        "muq_layer": 6,
+        "scores": {
+          "Melody": 5.068803787,
+          "Arrangement": 5.07413435,
+          "Musicality": 4.73077631,
+          "Vocal": 6.181716442,
+          "Instrumental": 5.491722584,
+          "Mixing": 5.608454704,
+          "Structure": 4.818961143,
+          "Global Avg": 5.282081332
+        },
+        "songbench": {
+          "Melody": 5.0688,
+          "Arrangement": 5.0741,
+          "Musicality": 4.7308,
+          "Vocal": 6.1817,
+          "Instrumental": 5.4917,
+          "Mixing": 5.6085,
+          "Structure": 4.819
+        }
+      }
+    },
+    {
+      "job": "precheck_diag_mulan",
+      "label": "diag",
+      "metric": "mulan",
+      "receipt_sha256": "1af755553a10d260b56d267dea55de6df5b365ed38709194fe573601d4d2fadf",
+      "result": {
+        "status": "complete",
+        "metric": "mulan",
+        "seconds": 4.946097553009167,
+        "input_samples_24k": 983008,
+        "clips": 5,
+        "scores": {
+          "mulan": 0.268963337
+        }
+      }
+    },
+    {
+      "job": "precheck_diag_allmusiccaps",
+      "label": "diag",
+      "metric": "allmusiccaps",
+      "receipt_sha256": "def84fa098eb3215d179955f04485aa5b12927b45dca7b191e1a6245e85b66e1",
+      "result": {
+        "status": "complete",
+        "metric": "allmusiccaps",
+        "seconds": 2.3325666252058,
+        "input_samples_24k": 983008,
+        "clips": 4,
+        "scores": {
+          "allmusiccaps": 0.228138417
+        },
+        "weight_load": {
+          "verified_tensors": 611,
+          "missing": 0,
+          "mismatches": 0
+        }
+      }
+    },
+    {
+      "job": "vae_v0_per",
+      "label": "vae_v0",
+      "metric": "per",
+      "receipt_sha256": "20482c451813a44d849eace6dbf1286a810f73bb14255dfc55ea69cdb4f91766",
+      "result": {
+        "status": "complete",
+        "metric": "per",
+        "batch_seconds": 8.988681601826102,
+        "batch_size": 1,
+        "truncated": false,
+        "truncated_repeats": 0,
+        "asr_all_terminated": true,
+        "per": 0.9148264984227129,
+        "edits": 580,
+        "reference_phoneme_count": 634
+      }
+    },
+    {
+      "job": "vae_v0_songbench",
+      "label": "vae_v0",
+      "metric": "songbench",
+      "receipt_sha256": "8cfbb49e5e372f867b00a70dcd8dbb12a94ab0f2176ed9f7db3207eef84fd9e8",
+      "result": {
+        "status": "complete",
+        "metric": "songbench",
+        "seconds": 6.182503430871293,
+        "score_seconds": 6.17509553511627,
+        "input_format": ".flac",
+        "sample_rate": 24000,
+        "mono": true,
+        "muq_layer": 6,
+        "scores": {
+          "Melody": 6.615489483,
+          "Arrangement": 6.764448166,
+          "Musicality": 5.934540272,
+          "Vocal": 6.506347179,
+          "Instrumental": 6.814673901,
+          "Mixing": 6.535507679,
+          "Structure": 5.993824959,
+          "Global Avg": 6.452118805
+        },
+        "songbench": {
+          "Melody": 6.6155,
+          "Arrangement": 6.7644,
+          "Musicality": 5.9345,
+          "Vocal": 6.5063,
+          "Instrumental": 6.8147,
+          "Mixing": 6.5355,
+          "Structure": 5.9938
+        }
+      }
+    },
+    {
+      "job": "vae_v0_mulan",
+      "label": "vae_v0",
+      "metric": "mulan",
+      "receipt_sha256": "afc47e721f5d68c0b5db8638f7ad346da786cd89b8b96a9c6670ba322931a11b",
+      "result": {
+        "status": "complete",
+        "metric": "mulan",
+        "seconds": 3.15108241699636,
+        "input_samples_24k": 983008,
+        "clips": 5,
+        "scores": {
+          "mulan": 0.585843563
+        }
+      }
+    },
+    {
+      "job": "vae_v0_allmusiccaps",
+      "label": "vae_v0",
+      "metric": "allmusiccaps",
+      "receipt_sha256": "57f830e21db09f9f9ca9477417c23b3aa9e1f2ec0a08e117a25b0af71e83d5f5",
+      "result": {
+        "status": "complete",
+        "metric": "allmusiccaps",
+        "seconds": 1.8452656329609454,
+        "input_samples_24k": 983008,
+        "clips": 4,
+        "scores": {
+          "allmusiccaps": 0.432430565
+        },
+        "weight_load": {
+          "verified_tensors": 611,
+          "missing": 0,
+          "mismatches": 0
+        }
+      }
+    },
+    {
+      "job": "vae_v1_per",
+      "label": "vae_v1",
+      "metric": "per",
+      "receipt_sha256": "34964c665881ff13a1f1e25bf5e47e79b78070c5ff7875333e99205aa9cfa996",
+      "result": {
+        "status": "complete",
+        "metric": "per",
+        "batch_seconds": 9.131756040966138,
+        "batch_size": 1,
+        "truncated": false,
+        "truncated_repeats": 0,
+        "asr_all_terminated": true,
+        "per": 0.9148264984227129,
+        "edits": 580,
+        "reference_phoneme_count": 634
+      }
+    },
+    {
+      "job": "vae_v1_songbench",
+      "label": "vae_v1",
+      "metric": "songbench",
+      "receipt_sha256": "5014e795b755ef56e46c578e89487968eff0b361e5f30f6714e9ef98302f5fc0",
+      "result": {
+        "status": "complete",
+        "metric": "songbench",
+        "seconds": 2.974210711894557,
+        "score_seconds": 2.967451863223687,
+        "input_format": ".flac",
+        "sample_rate": 24000,
+        "mono": true,
+        "muq_layer": 6,
+        "scores": {
+          "Melody": 6.61549139,
+          "Arrangement": 6.764445305,
+          "Musicality": 5.934538841,
+          "Vocal": 6.506347179,
+          "Instrumental": 6.814674377,
+          "Mixing": 6.535503864,
+          "Structure": 5.99381876,
+          "Global Avg": 6.452117102
+        },
+        "songbench": {
+          "Melody": 6.6155,
+          "Arrangement": 6.7644,
+          "Musicality": 5.9345,
+          "Vocal": 6.5063,
+          "Instrumental": 6.8147,
+          "Mixing": 6.5355,
+          "Structure": 5.9938
+        }
+      }
+    },
+    {
+      "job": "vae_v1_mulan",
+      "label": "vae_v1",
+      "metric": "mulan",
+      "receipt_sha256": "1ea362102eb44370d6202b1f73d5d7541334540a299d87321598df7ed504c9ea",
+      "result": {
+        "status": "complete",
+        "metric": "mulan",
+        "seconds": 3.16111011011526,
+        "input_samples_24k": 983008,
+        "clips": 5,
+        "scores": {
+          "mulan": 0.58584559
+        }
+      }
+    },
+    {
+      "job": "vae_v1_allmusiccaps",
+      "label": "vae_v1",
+      "metric": "allmusiccaps",
+      "receipt_sha256": "89f9d24e0ae6b18fb5b9d5d582e833843947898d00ccd17c60ea8845a4fc80d7",
+      "result": {
+        "status": "complete",
+        "metric": "allmusiccaps",
+        "seconds": 1.8494459299836308,
+        "input_samples_24k": 983008,
+        "clips": 4,
+        "scores": {
+          "allmusiccaps": 0.432430625
+        },
+        "weight_load": {
+          "verified_tensors": 611,
+          "missing": 0,
+          "mismatches": 0
+        }
+      }
+    }
+  ],
+  "vae_v0_vs_v1_paired_boundary_1024_deltas": {
+    "per": {
+      "per_delta": 0.0
+    },
+    "songbench": {
+      "Melody": 1.907e-06,
+      "Arrangement": -2.861e-06,
+      "Musicality": -1.431e-06,
+      "Vocal": 0.0,
+      "Instrumental": 4.76e-07,
+      "Mixing": -3.815e-06,
+      "Structure": -6.199e-06,
+      "Global Avg": -1.703e-06
+    },
+    "mulan": {
+      "mulan": 2.027e-06
+    },
+    "allmusiccaps": {
+      "allmusiccaps": 6e-08
+    }
+  }
+}
