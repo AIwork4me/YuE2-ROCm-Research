@@ -1,6 +1,6 @@
 # QUICKSTART
 
-Public checkpoint: data commit `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6` on branch
+Public checkpoint: data commit `2cf3ec818e7e65577d4935260cf17ab9fc7b5192` on branch
 `validation/yue2-int8-blog-w7900` (Draft PR #55), root
 `research/yue2-int8-blog/qualification-v1.1/`.
 

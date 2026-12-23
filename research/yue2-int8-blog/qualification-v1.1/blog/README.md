@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 on W7900D — Blog and Evidence Entry
 
-Data commit `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`; claims commit `PENDING_SELF`.
+Data commit `2cf3ec818e7e65577d4935260cf17ab9fc7b5192`; claims commit `self (commit C containing these reports; data parent D=2cf3ec818e7e65577d4935260cf17ab9fc7b5192)`.
 Hardware: AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm internal comparison only.
 No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
 

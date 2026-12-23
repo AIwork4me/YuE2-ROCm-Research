@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 — W7900D 科学资格认证报告
 
-数据提交 `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`，结论提交 `PENDING_SELF`。
+数据提交 `2cf3ec818e7e65577d4935260cf17ab9fc7b5192`，结论提交 `self (commit C containing these reports; data parent D=2cf3ec818e7e65577d4935260cf17ab9fc7b5192)`。
 硬件：AMD Radeon PRO W7900D (gfx1100, 48 GB)，ROCm 10.1.0 / PyTorch 2.14.0+rocm10.1.0。
 仅 ROCm 内部对照，不建立 NVIDIA/CUDA 跨厂商等效声明；人工听评/MOS 仍为 pending。
 
@@ -37,7 +37,7 @@
 ## 1. GitHub 实际交付
 
 - 分支 `validation/yue2-int8-blog-w7900`，Draft PR #55；固定数据提交
-  [`a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/a99d84e2da4b06c0e0fd3aab83b52be26c484ab6/research/yue2-int8-blog/qualification-v1.1/)。
+  [`2cf3ec818e7e65577d4935260cf17ab9fc7b5192`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/2cf3ec818e7e65577d4935260cf17ab9fc7b5192/research/yue2-int8-blog/qualification-v1.1/)。
 - 公开根：`research/yue2-int8-blog/qualification-v1.1/`；逐行证据、分片、逐首评分表、
   复算脚本与声明索引均由公开文件构成。
 - 复算入口：`analysis/recompute_from_public.py --mode PARTIAL|FINAL`；
