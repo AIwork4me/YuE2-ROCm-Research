@@ -1,6 +1,6 @@
 # Scoreboard (provisional until all formal slots close)
 
-Updated: `2026-12-23T16:19:09Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-23T16:54:10Z`. Missing values are `PENDING`, never zero.
 Generation: A 3/384, B 2/384, total 5/768; ASR repeats 20/3072; metric results 20/3840.
 
 ## Standard selected-192 per arm (provisional coverage shown)
