@@ -57,5 +57,57 @@
       "output_rms": 0.16374066
     }
   ],
-  "parity_note": "output_sha256 equal across configs indicates bit-identical VAE waveform for the fixed latent"
+  "by_label": {
+    "benchmark_true_frames256": {
+      "frames": 256,
+      "cudnn_benchmark": true,
+      "miopen_find_mode": "FAST",
+      "first_call_seconds": 38.9591,
+      "steady_seconds": 1.9675,
+      "audio_seconds": 10.238667,
+      "output_sha256": "d35b4b8862bedd399b724a7ddf50e094847bebdc927d5a98c24ee78a754e396d",
+      "output_rms": 0.16374066
+    },
+    "default_find_frames1024": {
+      "frames": 1024,
+      "cudnn_benchmark": false,
+      "miopen_find_mode": "default",
+      "first_call_seconds": 106.4326,
+      "steady_seconds": 8.1287,
+      "audio_seconds": 40.958667,
+      "output_sha256": "ec0a0221dfe3c57adc0b4ee7b2fcad94b6f9e5fae5c907661d4a9c16284d2364",
+      "output_rms": 0.1655288
+    },
+    "default_find_frames256": {
+      "frames": 256,
+      "cudnn_benchmark": false,
+      "miopen_find_mode": "default",
+      "first_call_seconds": 23.3531,
+      "steady_seconds": 1.9649,
+      "audio_seconds": 10.238667,
+      "output_sha256": "d35b4b8862bedd399b724a7ddf50e094847bebdc927d5a98c24ee78a754e396d",
+      "output_rms": 0.16374066
+    },
+    "fast_find_frames1024": {
+      "frames": 1024,
+      "cudnn_benchmark": false,
+      "miopen_find_mode": "FAST",
+      "first_call_seconds": 2.2875,
+      "steady_seconds": 0.4686,
+      "audio_seconds": 40.958667,
+      "output_sha256": "4b2bfd9c27ebb9a6221029ab5cc595f01e72e403b4f9f20be94e782c02d07924",
+      "output_rms": 0.1655288
+    },
+    "fast_find_frames256": {
+      "frames": 256,
+      "cudnn_benchmark": false,
+      "miopen_find_mode": "FAST",
+      "first_call_seconds": 1.7713,
+      "steady_seconds": 0.1107,
+      "audio_seconds": 10.238667,
+      "output_sha256": "8a28253b9ce455947ca734c037b4f1a3ca32434f9dd2f1a2025c9eff02486914",
+      "output_rms": 0.16374066
+    }
+  },
+  "parity_note": "RMS is identical across configs; output hashes can differ due to convolution algorithm/rounding differences; compare saved waveform if bit-exactness is required."
 }

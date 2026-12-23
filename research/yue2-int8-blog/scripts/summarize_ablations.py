@@ -126,10 +126,12 @@ def main() -> int:
                 "output_rms": d["output_rms"],
             })
     if runs:
+        by_label = {r["label"]: {k: v for k, v in r.items() if k != "label"} for r in runs}
         (out / "vae_miopen_summary.json").write_text(json.dumps({
             "schema": 1,
             "runs": runs,
-            "parity_note": "output_sha256 equal across configs indicates bit-identical VAE waveform for the fixed latent"
+            "by_label": by_label,
+            "parity_note": "RMS is identical across configs; output hashes can differ due to convolution algorithm/rounding differences; compare saved waveform if bit-exactness is required."
         }, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"wrote ablations: labels={labels}, vae_runs={len(runs)}")
     return 0

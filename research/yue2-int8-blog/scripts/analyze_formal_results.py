@@ -293,6 +293,13 @@ def main() -> int:
                 "metrics": {name: describe([val(r, key) for r in rows])
                             for name, key in metrics.items()},
             }
+        ratio = {}
+        for name in metrics:
+            b = summary["full_40s"][ode_key].get("bf16", {}).get("metrics", {}).get(name, {}).get("mean")
+            i = summary["full_40s"][ode_key].get("int8", {}).get("metrics", {}).get(name, {}).get("mean")
+            if b is not None and i not in (None, 0):
+                ratio[name] = round(float(b) / float(i), 6)
+        summary["full_40s"][ode_key]["ratio_bf16_mean_over_int8_mean"] = ratio
     # paired ratios restricted to full 40.96 s pairs (both variants reach 1024 tokens)
     full_by_spec = defaultdict(dict)
     for r in full_rows:
