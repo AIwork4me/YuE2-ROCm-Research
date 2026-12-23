@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 — W7900D 科学资格认证报告
 
-数据提交 `abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`，结论提交 `self (claims/reports commit; data parent D1=abf9a3c09e1a4c6dbf46f73d8254a25571c2348f)`。
+数据提交 `91750537372592373c9136cea22f38c84d3c0564`，结论提交 `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`。
 硬件：AMD Radeon PRO W7900D (gfx1100, 48 GB)，ROCm 10.1.0 / PyTorch 2.14.0+rocm10.1.0。
 仅 ROCm 内部对照，不建立 NVIDIA/CUDA 跨厂商等效声明；人工听评/MOS 仍为 pending。
 
@@ -10,14 +10,14 @@
   B 2/384）；配对完成
   2/384；失败
   0。
-- 机制 93 槽：77/93；失败
-  0；实际尝试记录 77，
-  预热记录 22（预热不计正式）。
+- 机制 93 槽：93/93；失败
+  0；实际尝试记录 93，
+  预热记录 26（预热不计正式）。
 - ASR 真实重复：20/3072；候选表 5/768；独立选优 A/B 各
   1/192、1/192；候选×指标有效结果 20/3840；
   选优子集有效结果 8/1920。
 - Q3O：0/768；冻结 30B 权重（约 70.5 GB）未下载、未运行，全部保持 PENDING，绝不以短片或替代模型补齐。
-- 门槛：`{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PARTIAL", "BLOG_READY": "BLOCKED"}`。
+- 门槛：`{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`。
 - 数值验收：融合激活量化与作者 Python 路径的激活 code 一致率
   0.999889，最大 code 差 1，
   scale 最大相对差 0.000000106；但 dequant 相对 L2 最大
@@ -29,7 +29,7 @@
 ## 1. GitHub 实际交付
 
 - 分支 `validation/yue2-int8-blog-w7900`，Draft PR #55；固定数据提交
-  [`abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/abf9a3c09e1a4c6dbf46f73d8254a25571c2348f/research/yue2-int8-blog/qualification-v1.1/)。
+  [`91750537372592373c9136cea22f38c84d3c0564`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/91750537372592373c9136cea22f38c84d3c0564/research/yue2-int8-blog/qualification-v1.1/)。
 - 公开根：`research/yue2-int8-blog/qualification-v1.1/`；逐行证据、分片、逐首评分表、
   复算脚本与声明索引均由公开文件构成。
 - 复算入口：`analysis/recompute_from_public.py --mode PARTIAL|FINAL`；
@@ -42,9 +42,9 @@
   B 2/384，共 5/768；
   失败 0，成功重试与失败均记录在本地逐尝试账本；
   已完成候选均为 server FLOAT WAV → native FP32 clamp → PCM24 FLAC，48 kHz 立体声。
-- 机制：77/93；每臂完成数
-  `{"A": 23, "R": 23, "B": 31}`；正式停止分布
-  `{"A": {"n": 23, "abc_eos": 0, "abc_cap": 23, "semantic_eos": 3, "semantic_cap": 20, "rtf_gt1": 0, "rtf_denominator": 23}, "R": {"n": 23, "abc_eos": 0, "abc_cap": 23, "semantic_eos": 3, "semantic_cap": 20, "rtf_gt1": 0, "rtf_denominator": 23}, "B": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 10, "semantic_cap": 21, "rtf_gt1": 4, "rtf_denominator": 31}}`。
+- 机制：93/93；每臂完成数
+  `{"A": 31, "R": 31, "B": 31}`；正式停止分布
+  `{"A": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 11, "semantic_cap": 20, "rtf_gt1": 6, "rtf_denominator": 31}, "R": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 11, "semantic_cap": 20, "rtf_gt1": 8, "rtf_denominator": 31}, "B": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 10, "semantic_cap": 21, "rtf_gt1": 4, "rtf_denominator": 31}}`。
 - 评分：ASR 20/3072；候选表 5/768；
   PER/SongBench/MuQ-MuLan/AllMusicCaps/Q3O 有效候选数分别为
   `20`（总计 20），Q3O 全为 PENDING；
@@ -108,6 +108,7 @@
 | aux_ode2_1024 | 10 | 21.694 | 24.880 | 19.307 | 0.872× | 1.289× | 1.124× |
 | length_ode32_2048 | 3 | 44.275 | 47.419 | 46.653 | 0.934× | 1.016× | 0.949× |
 | main_ode32_1024 | 10 | 28.010 | 31.173 | 25.602 | 0.899× | 1.218× | 1.094× |
+| natural_ode32_4096 | 8 | 177.170 | 202.861 | 173.534 | 0.873× | 1.169× | 1.021× |
 
 - A=BF16，R=公开 INT8 delta + 作者 Python 激活量化（FUSED_QUANT=0），
   B=同 delta + 融合 HIP 激活量化（FUSED_QUANT=1）；全程独立身份校验。
@@ -116,7 +117,12 @@
   A/B=1.094×；
   辅助 ODE2 组 A/R=0.872×，
   R/B=1.289×，
-  A/B=1.124×。
+  A/B=1.124×；
+  自然完整预算组（真实 prompt latent）A/R=0.873×，
+  R/B=1.169×，
+  A/B=1.021×，
+  且该组三臂组合 RTF 均>1（A 1.091、R 1.195、B 1.035），
+  说明全长完整生成时融合的端到端收益大幅缩小，不能把短片段加速比推广到整曲。
 - 旧的 1.277× 来自历史独立探针/消融，不与本轮冻结矩阵拼接；本轮分组 R/B 与 A/B
   的可复算数值见 `evidence/performance/mechanism_summary.json`，逐对比值与等长音频子集
   也在该文件 `comparisons.*.paired_ratio_median` / `equal_audio_*` 中列出。
@@ -134,6 +140,9 @@
 | main_ode32_1024 | A | 10 | 28.010 | 2.191 | 18.515 | 0.0360 | 6.756 | 0.465 | 0.0409 | 28.018 |
 | main_ode32_1024 | R | 10 | 31.173 | 2.532 | 21.290 | 0.0414 | 6.793 | 0.466 | 0.0459 | 31.182 |
 | main_ode32_1024 | B | 10 | 25.602 | 1.925 | 16.372 | 0.0317 | 6.755 | 0.465 | 0.0463 | 25.611 |
+| natural_ode32_4096 | A | 8 | 177.170 | 33.079 | 99.775 | 0.0006 | 41.973 | 2.270 | 0.1033 | 177.187 |
+| natural_ode32_4096 | R | 8 | 202.861 | 41.170 | 116.015 | 0.0006 | 43.573 | 2.396 | 0.1054 | 202.880 |
+| natural_ode32_4096 | B | 8 | 173.534 | 31.841 | 95.502 | 0.0006 | 43.851 | 2.296 | 0.1079 | 173.554 |
 
 | 分组 | 臂 | n | 组合 RTF (Σ耗时/Σ音频秒) | attempts 均值 | 重试 | 音频均值 s |
 |---|---|---:|---:|---:|---:|---:|
@@ -146,6 +155,9 @@
 | main_ode32_1024 | A | 10 | 0.6839 | 1.00 | 0 | 40.96 |
 | main_ode32_1024 | R | 10 | 0.7726 | 1.00 | 0 | 40.96 |
 | main_ode32_1024 | B | 10 | 0.6268 | 1.00 | 0 | 40.96 |
+| natural_ode32_4096 | A | 8 | 1.0909 | 1.00 | 0 | 172.09 |
+| natural_ode32_4096 | R | 8 | 1.1946 | 1.00 | 0 | 175.30 |
+| natural_ode32_4096 | B | 8 | 1.0346 | 1.00 | 0 | 180.44 |
 
 - 组合 RTF 与逐阶段时间来自公开逐请求行；RTF>1 计数见 `mechanism_summary.json`；
   单曲 RTF 不代表流式首音频延迟。
@@ -227,4 +239,4 @@
 
 门槛：`GEN_FULL=PARTIAL`，`STANDARD_EVAL=PARTIAL`，
 `EXTENDED_EVAL=PARTIAL`，`KERNEL_ATTRIBUTION=PASS`，
-`REMOTE_VERIFIED=PARTIAL`，`BLOG_READY=BLOCKED`。
+`REMOTE_VERIFIED=PASS`，`BLOG_READY=BLOCKED`。

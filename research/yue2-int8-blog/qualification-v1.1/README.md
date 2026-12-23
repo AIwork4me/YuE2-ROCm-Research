@@ -6,14 +6,14 @@ PyTorch 2.14.0+rocm10.1.0. ROCm internal comparison only; no NVIDIA/CUDA
 equivalence claimed. Branch `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
 **Current stage:** partial formal coverage — WSB generation/scoring and Q3O
-remain incomplete. Data commit `abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`; see [`STATUS.json`](STATUS.json)
+remain incomplete. Data commit `91750537372592373c9136cea22f38c84d3c0564`; see [`STATUS.json`](STATUS.json)
 for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
 
 ## Top-line coverage and scores (provisional)
 
 | Area | Completed / planned | Key numbers (current commit) |
 |---|---|---|
-| Mechanism A/R/B formal slots | 77/93 | Main ODE32 medians A/R/B: 28.01 / 31.17 / 25.60 s; R/B 1.218× |
+| Mechanism A/R/B formal slots | 93/93 | Main ODE32 medians A/R/B: 28.01 / 31.17 / 25.60 s; R/B 1.218× |
 | WSB fresh generation A/B | 5/768 | A 3/384, B 2/384, pairs 2/384, failures 0 |
 | ASR repeats (4/candidate) | 20/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
 | Candidate scores | 5/768 | four metrics complete; Q3O PENDING |
@@ -22,7 +22,7 @@ for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
 | Kernel attribution | A/R/B complete | INT8 GEMV A=0, R=16500, B=16500; fused quant A=0, R=0, B=10900 |
 | VAE optimization | V0/V1/V2 complete | V1 selected for default and legacy VAE; V0 anchor + parity disclosed |
 
-Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PARTIAL", "BLOG_READY": "BLOCKED"}`.
+Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`.
 
 ## Direct entry points
 
@@ -44,14 +44,17 @@ Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PA
 | Performance correctness/mechanism | [`evidence/performance/`](evidence/performance/) |
 | Reports/figures/scripts | [`analysis/`](analysis/) · [`blog/`](blog/) · [`scripts/`](scripts/) |
 
-## Live partial mechanism results (provisional)
+## Mechanism results (93/93 complete)
 
-Completed groups (same upstream prompt/seed, default VAE, ABC128/semantic 1024 for main/aux; repeats are run-to-run not independent lyrics; natural group uses real prompt latents and full budgets):
+Groups (same upstream prompt/seed, default VAE, ABC128/semantic 1024 for main/aux/length; repeats are run-to-run not independent lyrics; natural group uses real prompt latents and full budgets ODE32/ABC4096/SEM9000):
 
 | Group | A BF16 median | R INT8-Python median | B INT8-fused median | A/R | R/B | A/B |
 |---|---:|---:|---:|---:|---:|---:|
 | Main ODE32 | 28.01 s | 31.17 s | 25.60 s | 0.899× | 1.218× | 1.094× |
 | Aux ODE2 | 21.69 s | 24.88 s | 19.31 s | 0.872× | 1.289× | 1.124× |
+| Natural ODE32 full budgets | 177.17 s | 202.86 s | 173.53 s | 0.873× | 1.169× | 1.021× |
+
+Natural full-length RTF is >1 for all arms (A 1.091, R 1.195, B 1.035); short-clip acceleration does not translate unchanged to complete-song end-to-end gains. Length group n=3 only (disclosed small n) and is in `mechanism_summary.json`.
 
 Full rows and all groups: [`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
 [`mechanism_summary.json`](evidence/performance/mechanism_summary.json) ·

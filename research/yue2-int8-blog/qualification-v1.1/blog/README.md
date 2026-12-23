@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 on W7900D — Blog and Evidence Entry
 
-Data commit `abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`; claims commit `self (claims/reports commit; data parent D1=abf9a3c09e1a4c6dbf46f73d8254a25571c2348f)`.
+Data commit `91750537372592373c9136cea22f38c84d3c0564`; claims commit `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`.
 Hardware: AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm internal comparison only.
 No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
 
@@ -17,6 +17,8 @@ No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
    R/B 1.218×,
    A/B 1.094×; aux ODE2
    R/B 1.289×.
+   Natural full-budget full-length group is much tighter (A/B 1.021×;
+   RTF > 1 for A/R/B), so short-clip gains do not transfer unchanged to complete songs.
    VAE V1 (`MIOPEN_FIND_MODE=FAST`) cuts cold start from ~89 s to ~3.7 s and
    steady decode by ~17× on boundary_1024 (legacy/default VAE, parity within tolerance).
 3. **Correctness has disclosed numerical limits.** Activation code exact agreement is
@@ -29,7 +31,7 @@ No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
 
 ## Coverage and what cannot be written yet
 
-- Mechanism formal slots: 77/93.
+- Mechanism formal slots: 93/93.
 - WildSongBench: 5/768 candidates; ASR repeats 20/3072;
   metric results 20/3840; selected A/B 1/192 and
   1/192 (provisional).

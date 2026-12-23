@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 — W7900D Scientific Qualification (English Technical Brief)
 
-Data commit `abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`; claims commit `self (claims/reports commit; data parent D1=abf9a3c09e1a4c6dbf46f73d8254a25571c2348f)`.
+Data commit `91750537372592373c9136cea22f38c84d3c0564`; claims commit `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`.
 Single AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm 10.1.0 /
 PyTorch 2.14.0+rocm10.1.0. A=BF16, R=published INT8 H128 delta + author Python
 activation quantization, B=same delta + fused HIP activation quantization.
@@ -8,9 +8,9 @@ ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
 
 ## Coverage at this report
 
-- Mechanism formal slots: **77/93**;
-  failures 0; attempt rows 77;
-  warmup rows 22 (excluded from formal).
+- Mechanism formal slots: **93/93**;
+  failures 0; attempt rows 93;
+  warmup rows 26 (excluded from formal).
 - WildSongBench fresh candidates: **5/768** (A 3/384,
   B 2/384, paired
   2/384), failures
@@ -21,7 +21,7 @@ ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
   8/1920.
 - Q3O: **0/768 PENDING** (frozen 30B weights ~70.5 GB not downloaded; not run;
   no truncation/substitution/zero-fill).
-- Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PARTIAL", "BLOG_READY": "BLOCKED"}`.
+- Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`.
 
 ## Mechanism performance (median server inference seconds)
 
@@ -30,7 +30,14 @@ ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
 | aux_ode2_1024 | 10 | 21.694 | 24.880 | 19.307 | 0.872× | 1.289× | 1.124× |
 | length_ode32_2048 | 3 | 44.275 | 47.419 | 46.653 | 0.934× | 1.016× | 0.949× |
 | main_ode32_1024 | 10 | 28.010 | 31.173 | 25.602 | 0.899× | 1.218× | 1.094× |
+| natural_ode32_4096 | 8 | 177.170 | 202.861 | 173.534 | 0.873× | 1.169× | 1.021× |
 
+Natural full-budget group medians A/R/B: 177.17 /
+202.86 /
+173.53 s
+(A/R 0.873x, R/B 1.169x,
+A/B 1.021x; RTF > 1 for all arms), showing that
+full-length end-to-end fused gain is much smaller than short-clip gains.
 Per-stage medians and aggregate RTF are in `evidence/performance/mechanism_summary.json`.
 The historical 1.277x probe result is superseded and not stitched to this matrix.
 
