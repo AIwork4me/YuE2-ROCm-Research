@@ -62,6 +62,9 @@ def main() -> int:
     replay = {k: read_json(root / f"evidence/performance/forced_replay_{k}.json", {})
               for k in ("A_R", "A_B", "R_B")}
     precheck = read_json(root / "evidence/performance/evaluator_precheck.json", {})
+    isa_ver = read_json(root / "evidence/isa/verification.json", {})
+    perf_r2 = read_json(root / "evidence/performance/r2_performance_report.json", {})
+    wmma_probe = read_json(root / "evidence/isa/wmma_probe.json", {})
     candidates = read_csv(root / "evidence/scoring/candidate_scores.csv")
     selected = {a: read_csv(root / "evidence/scoring" / f"selected_192_{a}.csv") for a in ("A", "B")}
     metric_rows = read_jsonl(root / "evidence/scoring/metric_results.jsonl")
@@ -273,13 +276,57 @@ def main() -> int:
         f"({kernel_idx.get('arms', {}).get(a, {}).get('events_sha256', 'PENDING')[:12]}…)"
         for a in ("A", "R", "B"))
 
+    r2_zh = (f"## R2 三个核心问题（实测摘要）\n\n"
+             f"1. **INT8 硬件指令：** 实际派发的 YuE2 INT8 GEMV 为 **DOT4** "
+             f"(`v_dot4_i32_i8`, signed int8×int8→int32)；真实代码对象静态计数 16 条 DOT4、0 条 WMMA；"
+             f"真实 HTTP graph-replay 窗口 R/B 各 16,500 次 INT8 GEMV 分派（不是指令执行次数），"
+             f"融合量化 B 10,900 次、R 0 次。正式主路径**未使用 WMMA**；独立 WMMA 硬件能力测试 "
+             f"`all_exact={((wmma_probe.get('signed_int8_wmma') or {}).get('all_exact'))}`，"
+             f"但 M=1 补齐 WMMA 比 DOT4 慢 77%–596%，计算浪费 93.75%。无 PC 级动态指令计数，"
+             f"执行操作码为可达反汇编+真实分派推断（动态执行数 UNVERIFIED）。"
+             f"详见 [`evidence/isa/`](evidence/isa/)。\n\n"
+             f"2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组中位 A/B="
+             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B')}×**，"
+             f"耗时下降见 `evidence/performance/r2_performance_report.json`；R/B="
+             f"**{(perf_r2.get('end_to_end') or {}).get('R_over_B')}×**（融合激活量化的系统收益）；"
+             f"A/R={(perf_r2.get('end_to_end') or {}).get('A_over_R')}×。"
+             f"全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，"
+             f"目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.31–1.36×，"
+             f"但计入融合量化后单层 A/B 约 0.79–1.08×（不能把单核倍数当作端到端倍数）。\n\n"
+             f"3. **音乐质量：** 当前公开有效候选×指标 "
+             f"{metric_n}/3840、ASR 重复 {asr_n}/3072、标准选优配对各指标约 1/192；"
+             f"Q3O 因 70.5 GB 冻结权重缺失全部 PENDING；联合非劣性 "
+             f"**{boot.get('all_five_joint_status', 'INCOMPLETE')}**，不得宣称无损或全量通过。\n\n")
+    r2_en = ("## R2 three core answers (measured summary)\n\n"
+             "1. **INT8 instruction:** the dispatched formal YuE2 INT8 GEMV uses **DOT4** "
+             "(`v_dot4_i32_i8`, signed int8×int8→int32); the actual code object has 16 static DOT4 "
+             "instructions and 0 WMMA. Real HTTP graph-replay dispatch counts are 16,500 INT8 GEMV "
+             "launches for R and B (launches, not dynamic instruction executions), with 10,900 fused "
+             "quant launches for B and 0 for R. Formal main path WMMA used = **false**. Independent "
+             "WMMA hardware boundaries/random tests matched CPU int32 exactly, but M=1 padded WMMA was "
+             "slower than DOT4 by 77%–596% with 93.75% wasted compute. No PC-level dynamic instruction "
+             "trace was available; executed opcode is path-inferred from reachable disassembly plus "
+             "real dispatch, dynamic count UNVERIFIED. See `evidence/isa/`.\n\n"
+             "2. **Actual gain (A/B primary):** fixed 1024 ODE32 mechanism A/B ratio = "
+             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B')}×**, R/B = "
+             f"**{(perf_r2.get('end_to_end') or {}).get('R_over_B')}×**, A/R = "
+             f"{(perf_r2.get('end_to_end') or {}).get('A_over_R')}×; full-song and full-WSB status are "
+             "in `evidence/performance/r2_performance_report.json` (full WSB remains pending). "
+             "Controlled one-layer tests show single GEMV kernel A/B ≈ 1.31–1.36× but full linear "
+             "A/B ≈ 0.79–1.08× after activation-quantization overhead; single-kernel ratio is not an "
+             "end-to-end speedup.\n\n"
+             "3. **Music quality:** public valid candidate-metric values "
+             f"{metric_n}/3840, ASR repeats {asr_n}/3072, selected paired intersections ≈ 1/192 per "
+             "reported metric; Q3O is PENDING because ~70.5 GB frozen weights are absent; joint "
+             f"non-inferiority is **{boot.get('all_five_joint_status', 'INCOMPLETE')}**. No lossless "
+             "or complete-coverage claim is made.\n\n")
     zh = f"""# YuE2 INT8 1.1 — W7900D 科学资格认证报告
 
 数据提交 `{data_commit}`，结论提交 `{args.claims_commit}`。
 硬件：AMD Radeon PRO W7900D (gfx1100, 48 GB)，ROCm 10.1.0 / PyTorch 2.14.0+rocm10.1.0。
 仅 ROCm 内部对照，不建立 NVIDIA/CUDA 跨厂商等效声明；人工听评/MOS 仍为 pending。
 
-## 结论摘要
+{r2_zh}## 结论摘要
 
 - 正式 WSB 生成覆盖：{gen_n}/768（A {status['generation'].get('wsb_arm_A_completed', 0)}/384，
   B {status['generation'].get('wsb_arm_B_completed', 0)}/384）；配对完成
@@ -338,8 +385,8 @@ def main() -> int:
 |---|---:|---:|---:|---|---|
 {qtext}
 
-- 主表仅使用独立选优结果；当前有效配对 n={boot.get('complete_prompts', 0)}/192，
-  非劣性五项联合判断保持 PENDING；仅当 192/192 完整且区间不跨界才可判定通过。
+- 主表仅使用独立选优结果；当前逐指标两臂同时有效配对数见上表，联合判断为
+  **{boot.get('all_five_joint_status', 'INCOMPLETE')}**；仅当 192/192 完整且区间不跨界才可判定通过。
 - 工程参考界限（PER 增加 ≤3 pp；SongBench 0.30；Q3O 0.25；MuQ-MuLan 0.03；
   AllMusicCaps 0.03）为研究参考值，未获作者或 AMD 认证。
 - 扩展（全部已完成候选，不替代标准表）：
@@ -478,7 +525,7 @@ PyTorch 2.14.0+rocm10.1.0. A=BF16, R=published INT8 H128 delta + author Python
 activation quantization, B=same delta + fused HIP activation quantization.
 ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
 
-## Coverage at this report
+{r2_en}## Coverage at this report
 
 - Mechanism formal slots: **{mech.get('completed_formal_slots', 'PENDING')}/93**;
   failures {mech.get('failed_slots', 'PENDING')}; attempt rows {mech.get('attempt_records', 'PENDING')};
@@ -537,8 +584,8 @@ V2 batched-tile tie note recorded. V0 coverage note: {vae_note}
 |---|---:|---:|---:|---|---|
 {qtext}
 
-Only {len(selected['A'])}/{len(selected['B'])} complete selected prompt pairs per arm exist;
-the five-metric joint non-inferiority verdict remains PENDING and no full-coverage
+Only {len(selected['A'])}/{len(selected['B'])} provisional selected rows per arm exist;
+the five-metric joint non-inferiority verdict is **{boot.get('all_five_joint_status', 'INCOMPLETE')}** and no full-coverage
 quality conclusion is drawn. Engineering limits are research references, not author/AMD
 certified.
 
@@ -779,6 +826,46 @@ Runtime paths are supplied via environment variables (`MODEL_ROOT`,
     add_claim(claims, "C049", "gates", "BLOG_READY gate status", gates.get("BLOG_READY"), "",
               "STATUS.json", "gates.BLOG_READY", "scripts/validate_public.py --mode PARTIAL",
               f"GEN_FULL={gates.get('GEN_FULL')}, STANDARD_EVAL={gates.get('STANDARD_EVAL')}, EXTENDED_EVAL={gates.get('EXTENDED_EVAL')}")
+    if isa_ver:
+        add_claim(claims, "C050", "isa", "Dispatched formal INT8 GEMV static DOT4 instruction count",
+                  isa_ver.get("static_isa", {}).get("static_dot4_instruction_count"), "instructions",
+                  "evidence/isa/verification.json", "static_isa.static_dot4_instruction_count",
+                  "scripts/inspect_int8_isa.py + scripts/isa/build_verification.py",
+                  "opcode v_dot4_i32_i8; 16,500 is kernel launches, not instruction executions")
+        add_claim(claims, "C051", "isa", "Formal INT8 GEMV static WMMA instruction count",
+                  isa_ver.get("static_isa", {}).get("static_wmma_int8_instruction_count"), "instructions",
+                  "evidence/isa/verification.json", "static_isa.static_wmma_int8_instruction_count",
+                  "scripts/inspect_int8_isa.py", "formal main path WMMA used=false")
+        add_claim(claims, "C052", "isa", "Independent signed INT8 WMMA hardware exactness",
+                  str((wmma_probe.get("signed_int8_wmma") or {}).get("all_exact")).lower(), "boolean",
+                  "evidence/isa/wmma_probe.json", "signed_int8_wmma.all_exact",
+                  "scripts/wmma_probe/run_wmma_probe.py", "separate hardware test; not mixed into formal B")
+        ws = wmma_probe.get("real_shapes") or []
+        if ws:
+            add_claim(claims, "C053", "isa", "Padded M=1 WMMA vs DOT4 time increase range",
+                  json.dumps({"min_pct": min(x["ratios"]["single_kernel_wmma_time_increase_pct"] for x in ws),
+                              "max_pct": max(x["ratios"]["single_kernel_wmma_time_increase_pct"] for x in ws)}),
+                  "percent", "evidence/isa/wmma_probe.json", "real_shapes[*].ratios.single_kernel_wmma_time_increase_pct",
+                  "scripts/wmma_probe/run_wmma_probe.py", "wasted compute fraction 15/16=93.75% at M=1")
+    if perf_r2:
+        lr = (perf_r2.get("full_linear") or {}).get("by_shape") or []
+        if lr:
+            add_claim(claims, "C054", "performance", "Controlled same-shape single GEMV kernel A/B range",
+                      json.dumps({"min": min(x["single_kernel_speedup_A_over_B"] for x in lr),
+                                  "max": max(x["single_kernel_speedup_A_over_B"] for x in lr)}),
+                      "ratio", "evidence/performance/r2_performance_report.json",
+                      "single_kernel.rows[*].single_kernel_speedup_A_over_B",
+                      "scripts/benchmark_layers.py", "does not include activation quantization")
+            add_claim(claims, "C055", "performance", "Controlled same-shape full linear A/B range",
+                      json.dumps({"min": min(x["full_linear_A_over_B"] for x in lr),
+                                  "max": max(x["full_linear_A_over_B"] for x in lr)}),
+                      "ratio", "evidence/performance/r2_performance_report.json",
+                      "full_linear.by_shape[*].full_linear_A_over_B",
+                      "scripts/benchmark_layers.py", "includes fused quant kernel and allocation")
+        add_claim(claims, "C056", "performance", "Full WSB end-to-end acceleration status",
+                  (perf_r2.get("full_wsb") or {}).get("status"),
+                  "status", "evidence/performance/r2_performance_report.json", "full_wsb.status",
+                  "analysis/build_r2_performance.py", f"pairs={(perf_r2.get('full_wsb') or {}).get('pairs_completed')}/384")
     claims.sort(key=lambda r: (int("".join(ch for ch in r["claim_id"] if ch.isdigit()) or 999),
                                r["claim_id"]))
     cols = ["claim_id", "category", "statement", "value", "unit", "evidence_file",
@@ -822,6 +909,13 @@ Machine-readable claim ledger: [`blog/CLAIMS.csv`](CLAIMS.csv).
 - Mechanism rows/summary: [evidence/performance/mechanism_runs.jsonl]({ptr_link('evidence/performance/mechanism_runs.jsonl', data_commit)}),
   [evidence/performance/mechanism_summary.json]({ptr_link('evidence/performance/mechanism_summary.json', data_commit)}),
   [evidence/performance/mechanism_pairs.csv]({ptr_link('evidence/performance/mechanism_pairs.csv', data_commit)}).
+- ISA/WMMA verification: [evidence/isa/README.md]({ptr_link('evidence/isa/README.md', data_commit)}),
+  [verification.json]({ptr_link('evidence/isa/verification.json', data_commit)}),
+  [static_isa.json]({ptr_link('evidence/isa/static_isa.json', data_commit)}),
+  [wmma_probe.json]({ptr_link('evidence/isa/wmma_probe.json', data_commit)}).
+- R2 performance: [evidence/performance/r2_performance_report.json]({ptr_link('evidence/performance/r2_performance_report.json', data_commit)}),
+  [evidence/performance/layer_bench.json]({ptr_link('evidence/performance/layer_bench.json', data_commit)}),
+  execution record [R2_EXECUTION_RECORD.md]({ptr_link('R2_EXECUTION_RECORD.md', data_commit)}).
 - Kernel: [evidence/kernel/kernel_index.json]({ptr_link('evidence/kernel/kernel_index.json', data_commit)}),
   [A summary]({ptr_link('evidence/kernel/A_summary.json', data_commit)}),
   [R summary]({ptr_link('evidence/kernel/R_summary.json', data_commit)}),

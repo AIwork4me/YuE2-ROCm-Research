@@ -260,6 +260,29 @@ def test_wsb_reconcile_promotes_partial_and_appends_missing_ledger(tmp_path):
     assert len((ledger / "completed.jsonl").read_text().splitlines()) == 2
 
 
+def test_int8_isa_classifier_real_disassembly_and_synthetic_controls():
+    mod = load_script("inspect_int8_isa.py")
+    static = json.loads((Q / "evidence/isa/static_isa.json").read_text())
+    b = (Q / "evidence/isa/B_int8_gemv.disasm.txt").read_text()
+    rec = mod.classify(b, static["B_int8_gemv"]["symbol"])
+    assert rec["static_dot4"] == 16
+    assert rec["static_wmma_int8"] == 0
+    assert rec["histogram"] == {"v_dot4_i32_i8": 16}
+    w = (Q / "evidence/isa/wmma_probe_gfx1100.disasm.txt").read_text()
+    sym = "_ZN12_GLOBAL__N_122probe_wmma_gemv_kernelEPKaS1_PKfS3_P14__hip_bfloat16ii"
+    wrec = mod.classify(w, sym)
+    assert wrec["static_dot4"] == 0
+    assert wrec["static_wmma_int8"] == 8
+    assert wrec["histogram"].get("v_wmma_i32_16x16x16_iu8") == 8
+    # Synthetic minimal controls (not device evidence).
+    dot = "0000000000001000 <sym>:\n  1000: v_dot4_i32_i8 v1, v2, v3, v4\n"
+    assert mod.classify(dot, "sym")["static_dot4"] == 1
+    wm = "0000000000001000 <sym>:\n  1000: v_wmma_i32_16x16x16_iu8 v[0:7], v[8:11], v[12:15], v[0:7]\n"
+    assert mod.classify(wm, "sym")["static_wmma_int8"] == 1
+    with pytest.raises(ValueError):
+        mod.classify("0000000000001000 <sym>:\n  1000: <unknown>\n", "sym")
+
+
 def test_mechanism_entry_accepts_resume_flag():
     p = subprocess.run([sys.executable, str(Q / "scripts" / "run_mechanism.py"), "--help"],
                        capture_output=True, text=True)

@@ -1,0 +1,104 @@
+{
+  "schema": "yue2-qual-mechanism-confirmation-summary/1",
+  "planned_slots": 93,
+  "completed_slots": 6,
+  "status": "PARTIAL",
+  "specs_completed": [
+    "M01",
+    "M02"
+  ],
+  "order_sequence": [
+    [
+      1,
+      "A",
+      "M01",
+      "AB",
+      1
+    ],
+    [
+      2,
+      "R",
+      "M01",
+      "AB",
+      2
+    ],
+    [
+      3,
+      "B",
+      "M01",
+      "AB",
+      3
+    ],
+    [
+      4,
+      "B",
+      "M02",
+      "BA",
+      1
+    ],
+    [
+      5,
+      "R",
+      "M02",
+      "BA",
+      2
+    ],
+    [
+      6,
+      "A",
+      "M02",
+      "BA",
+      3
+    ]
+  ],
+  "by_spec": {
+    "M01": {
+      "actual_order": [
+        "A",
+        "R",
+        "B"
+      ],
+      "A_s": 28.571529061999172,
+      "R_s": 31.73509536497295,
+      "B_s": 26.23123564105481,
+      "A_over_B": 1.0892178108941823,
+      "R_over_B": 1.2098208334228826,
+      "A_over_R": 0.9003133197934075,
+      "independent_server_pids": {
+        "A": 431830,
+        "R": 439455,
+        "B": 440186
+      },
+      "hw_samples_present": true,
+      "warmup_count": {
+        "A": 1,
+        "R": 1,
+        "B": 1
+      }
+    },
+    "M02": {
+      "actual_order": [
+        "B",
+        "R",
+        "A"
+      ],
+      "A_s": 28.5893520899117,
+      "R_s": 31.77123577101156,
+      "B_s": 26.17632447183132,
+      "A_over_B": 1.0921835921111487,
+      "R_over_B": 1.2137393775509238,
+      "A_over_R": 0.8998501756735868,
+      "independent_server_pids": {
+        "B": 440992,
+        "R": 441812,
+        "A": 442545
+      },
+      "hw_samples_present": true,
+      "warmup_count": {
+        "B": 1,
+        "R": 1,
+        "A": 1
+      }
+    }
+  }
+}
