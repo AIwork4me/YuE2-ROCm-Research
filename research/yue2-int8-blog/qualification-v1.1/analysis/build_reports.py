@@ -261,8 +261,10 @@ def main() -> int:
 
     main_g = mech.get("groups", {}).get("main_ode32_1024", {})
     aux_g = mech.get("groups", {}).get("aux_ode2_1024", {})
+    natural_g = mech.get("groups", {}).get("natural_ode32_4096", {})
     main_cmp = main_g.get("comparisons", {})
     aux_cmp = aux_g.get("comparisons", {})
+    natural_cmp = natural_g.get("comparisons", {})
 
     vae_note = vae.get("v0_coverage_note", "PENDING")
     kernel_idx = read_json(root / "evidence/kernel/kernel_index.json", {})
@@ -373,7 +375,12 @@ def main() -> int:
   A/B={fmt(main_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×；
   辅助 ODE2 组 A/R={fmt(aux_cmp.get('A_over_R', {}).get('median_ratio'), 3)}×，
   R/B={fmt(aux_cmp.get('R_over_B', {}).get('median_ratio'), 3)}×，
-  A/B={fmt(aux_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×。
+  A/B={fmt(aux_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×；
+  自然完整预算组（真实 prompt latent）A/R={fmt(natural_cmp.get('A_over_R', {}).get('median_ratio'), 3)}×，
+  R/B={fmt(natural_cmp.get('R_over_B', {}).get('median_ratio'), 3)}×，
+  A/B={fmt(natural_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×，
+  且该组三臂组合 RTF 均>1（A {fmt(natural_g.get('A', {}).get('rtf_sum'), 3)}、R {fmt(natural_g.get('R', {}).get('rtf_sum'), 3)}、B {fmt(natural_g.get('B', {}).get('rtf_sum'), 3)}），
+  说明全长完整生成时融合的端到端收益大幅缩小，不能把短片段加速比推广到整曲。
 - 旧的 1.277× 来自历史独立探针/消融，不与本轮冻结矩阵拼接；本轮分组 R/B 与 A/B
   的可复算数值见 `evidence/performance/mechanism_summary.json`，逐对比值与等长音频子集
   也在该文件 `comparisons.*.paired_ratio_median` / `equal_audio_*` 中列出。
@@ -494,6 +501,12 @@ ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
 |---|---:|---:|---:|---:|---:|---:|---:|
 {mtext}
 
+Natural full-budget group medians A/R/B: {fmt(natural_g.get('A', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} /
+{fmt(natural_g.get('R', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} /
+{fmt(natural_g.get('B', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s
+(A/R {fmt(natural_cmp.get('A_over_R', {}).get('median_ratio'), 3)}x, R/B {fmt(natural_cmp.get('R_over_B', {}).get('median_ratio'), 3)}x,
+A/B {fmt(natural_cmp.get('A_over_B', {}).get('median_ratio'), 3)}x; RTF > 1 for all arms), showing that
+full-length end-to-end fused gain is much smaller than short-clip gains.
 Per-stage medians and aggregate RTF are in `evidence/performance/mechanism_summary.json`.
 The historical 1.277x probe result is superseded and not stitched to this matrix.
 
@@ -691,6 +704,24 @@ Runtime paths are supplied via environment variables (`MODEL_ROOT`,
                   aux_cmp.get("A_over_B", {}).get("median_ratio"), "ratio",
                   "evidence/performance/mechanism_summary.json", "groups.aux_ode2_1024.comparisons.A_over_B.median_ratio",
                   "scripts/analyze_mechanism.py --state-root <state>", "")
+    natural_g = mech.get("groups", {}).get("natural_ode32_4096", {})
+    natural_cmp = natural_g.get("comparisons", {})
+    if natural_cmp:
+        add_claim(claims, "C016", "performance", "Natural full-budget A/R median server inference ratio",
+                  natural_cmp.get("A_over_R", {}).get("median_ratio"), "ratio",
+                  "evidence/performance/mechanism_summary.json",
+                  "groups.natural_ode32_4096.comparisons.A_over_R.median_ratio",
+                  "scripts/analyze_mechanism.py --state-root <state>", "real prompt latents, full budgets")
+        add_claim(claims, "C017", "performance", "Natural full-budget R/B median server inference ratio",
+                  natural_cmp.get("R_over_B", {}).get("median_ratio"), "ratio",
+                  "evidence/performance/mechanism_summary.json",
+                  "groups.natural_ode32_4096.comparisons.R_over_B.median_ratio",
+                  "scripts/analyze_mechanism.py --state-root <state>", "real prompt latents, full budgets")
+        add_claim(claims, "C018", "performance", "Natural full-budget A/B median server inference ratio",
+                  natural_cmp.get("A_over_B", {}).get("median_ratio"), "ratio",
+                  "evidence/performance/mechanism_summary.json",
+                  "groups.natural_ode32_4096.comparisons.A_over_B.median_ratio",
+                  "scripts/analyze_mechanism.py --state-root <state>", "real prompt latents, full budgets")
     if kernel_summaries:
         for idx, arm in enumerate(("A", "R", "B")):
             dc = kernel_summaries.get(arm, {}).get("decode_counts", {})
@@ -860,6 +891,8 @@ No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
    R/B {fmt(main_cmp.get('R_over_B', {}).get('median_ratio'), 3)}×,
    A/B {fmt(main_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×; aux ODE2
    R/B {fmt(aux_cmp.get('R_over_B', {}).get('median_ratio'), 3)}×.
+   Natural full-budget full-length group is much tighter (A/B {fmt(natural_cmp.get('A_over_B', {}).get('median_ratio'), 3)}×;
+   RTF > 1 for A/R/B), so short-clip gains do not transfer unchanged to complete songs.
    VAE V1 (`MIOPEN_FIND_MODE=FAST`) cuts cold start from ~89 s to ~3.7 s and
    steady decode by ~17× on boundary_1024 (legacy/default VAE, parity within tolerance).
 3. **Correctness has disclosed numerical limits.** Activation code exact agreement is
@@ -940,14 +973,17 @@ Gates: `{json.dumps(gates, ensure_ascii=False)}`.
 | Performance correctness/mechanism | [`evidence/performance/`](evidence/performance/) |
 | Reports/figures/scripts | [`analysis/`](analysis/) · [`blog/`](blog/) · [`scripts/`](scripts/) |
 
-## Live partial mechanism results (provisional)
+## Mechanism results (93/93 complete)
 
-Completed groups (same upstream prompt/seed, default VAE, ABC128/semantic 1024 for main/aux; repeats are run-to-run not independent lyrics; natural group uses real prompt latents and full budgets):
+Groups (same upstream prompt/seed, default VAE, ABC128/semantic 1024 for main/aux/length; repeats are run-to-run not independent lyrics; natural group uses real prompt latents and full budgets ODE32/ABC4096/SEM9000):
 
 | Group | A BF16 median | R INT8-Python median | B INT8-fused median | A/R | R/B | A/B |
 |---|---:|---:|---:|---:|---:|---:|
 | Main ODE32 | {fmt(main_g.get('A', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(main_g.get('R', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(main_g.get('B', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(main_cmp.get('A_over_R', {}).get('median_ratio'), 3)}× | {fmt(main_cmp.get('R_over_B', {}).get('median_ratio'), 3)}× | {fmt(main_cmp.get('A_over_B', {}).get('median_ratio'), 3)}× |
 | Aux ODE2 | {fmt(aux_g.get('A', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(aux_g.get('R', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(aux_g.get('B', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(aux_cmp.get('A_over_R', {}).get('median_ratio'), 3)}× | {fmt(aux_cmp.get('R_over_B', {}).get('median_ratio'), 3)}× | {fmt(aux_cmp.get('A_over_B', {}).get('median_ratio'), 3)}× |
+| Natural ODE32 full budgets | {fmt(natural_g.get('A', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(natural_g.get('R', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(natural_g.get('B', {}).get('metrics', {}).get('server_inference_s', {}).get('median'), 2)} s | {fmt(natural_cmp.get('A_over_R', {}).get('median_ratio'), 3)}× | {fmt(natural_cmp.get('R_over_B', {}).get('median_ratio'), 3)}× | {fmt(natural_cmp.get('A_over_B', {}).get('median_ratio'), 3)}× |
+
+Natural full-length RTF is >1 for all arms (A {fmt(natural_g.get('A', {}).get('rtf_sum'), 3)}, R {fmt(natural_g.get('R', {}).get('rtf_sum'), 3)}, B {fmt(natural_g.get('B', {}).get('rtf_sum'), 3)}); short-clip acceleration does not translate unchanged to complete-song end-to-end gains. Length group n=3 only (disclosed small n) and is in `mechanism_summary.json`.
 
 Full rows and all groups: [`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
 [`mechanism_summary.json`](evidence/performance/mechanism_summary.json) ·

@@ -1,15 +1,15 @@
 {
   "schema": "yue2-qualification-status/1",
-  "updated_utc": "2026-12-23T16:54:10Z",
-  "stage": "PREREGISTERED_FORMAL_RUNS_STARTING",
+  "updated_utc": "2026-12-23T17:25:17Z",
+  "stage": "PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE",
   "protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
   "wsb_plan_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
   "remote": {
     "repository": "AIwork4me/YuE2-ROCm-Research",
     "pr": 55,
     "branch": "validation/yue2-int8-blog-w7900",
-    "last_verified_remote_sha": "7e03e23d36b4cbb36fb8954bb4df72a6a7fe67d9",
-    "last_uploaded_previous_commit": "6f4bbd8e67591af7f8f80ccf03c1611e31bf295f"
+    "last_verified_remote_sha": "2ba6051e3475a1b9303448ef0a70db28c1d7652f",
+    "last_uploaded_previous_commit": "2eb3537a11fd422273a561bdf5c8eb50af6c0a6c"
   },
   "generation": {
     "wsb_planned_slots": 768,
@@ -22,9 +22,9 @@
     "shards_completed": 1,
     "shards_planned": 12,
     "mechanism_planned": 93,
-    "mechanism_completed": 85,
+    "mechanism_completed": 93,
     "mechanism_failed": 0,
-    "warmups_completed": 24
+    "warmups_completed": 26
   },
   "scoring": {
     "asr_repeats_planned": 3072,
@@ -84,10 +84,14 @@
     "STANDARD_EVAL": "PARTIAL",
     "EXTENDED_EVAL": "PARTIAL",
     "KERNEL_ATTRIBUTION": "PASS",
-    "REMOTE_VERIFIED": "PARTIAL",
+    "REMOTE_VERIFIED": "PASS",
     "BLOG_READY": "BLOCKED"
   },
   "blockers": [
-    "Formal GPU runs and full evaluation not yet complete; counts above are live placeholders."
+    "WSB generation/evaluation partial: 5/768 candidates, 20/3072 ASR repeats, 20/3840 metric results, selected A=1/192 B=1/192; full shards and standard evaluation incomplete.",
+    "Q3O frozen 30B weights (~70.5 GB) not downloaded and Q3O judge not run; value PENDING, no truncation/substitution.",
+    "Native vLLM 0.19.1 primary PER environment not rebuilt; frozen evaluator patch-0007 transformers ROCm fallback used and disclosed in receipts.",
+    "Numerical tolerance exceedances disclosed: dequant relative L2 max 1.674e-3 > 1e-4; forced replay R/B top-1 0.9489 < 0.99; INT8 not bit-equivalent.",
+    "Human listening/MOS pending; local overlay artifacts ephemeral and WSB full-scale resume requires local state."
   ]
 }
