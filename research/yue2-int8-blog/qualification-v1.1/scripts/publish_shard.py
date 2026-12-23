@@ -18,6 +18,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
+
+def push_with_retry(repo: Path, branch: str, attempts: int = 8):
+    """Push through the configured remote; retry transient proxy/TLS errors."""
+    last = None
+    for i in range(attempts):
+        r = subprocess.run(["git", "push", "origin", f"HEAD:{branch}"],
+                           cwd=repo, capture_output=True, text=True,
+                           timeout=90)
+        if r.returncode == 0:
+            return True, ""
+        last = (r.stdout or "") + (r.stderr or "")
+        time.sleep(4 + 2 * i)
+    return False, last or "push failed"
+
 REPO = Q.parents[2]
 
 
@@ -146,11 +160,9 @@ def main() -> int:
                        cwd=REPO, check=True)
     new_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     if not args.no_push:
-        r = subprocess.run(["git", "push", "origin",
-                            "HEAD:validation/yue2-int8-blog-w7900"], cwd=REPO,
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            print("PUSH_FAILED", r.stderr[-1000:])
+        ok_push, err = push_with_retry(REPO, "validation/yue2-int8-blog-w7900")
+        if not ok_push:
+            print("PUSH_FAILED", err[-1000:])
             return 2
         # remote readback of this shard via GitHub API
         out = subprocess.check_output(
