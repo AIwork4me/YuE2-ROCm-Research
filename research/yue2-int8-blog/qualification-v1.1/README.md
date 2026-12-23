@@ -6,7 +6,7 @@ PyTorch 2.14.0+rocm10.1.0. ROCm internal comparison only; no NVIDIA/CUDA
 equivalence claimed. Branch `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
 **Current stage:** partial formal coverage — WSB generation/scoring and Q3O
-remain incomplete. Data commit `91750537372592373c9136cea22f38c84d3c0564`; see [`STATUS.json`](STATUS.json)
+remain incomplete. Data commit `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`; see [`STATUS.json`](STATUS.json)
 for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
 
 ## Top-line coverage and scores (provisional)
@@ -14,15 +14,15 @@ for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
 | Area | Completed / planned | Key numbers (current commit) |
 |---|---|---|
 | Mechanism A/R/B formal slots | 93/93 | Main ODE32 medians A/R/B: 28.01 / 31.17 / 25.60 s; R/B 1.218× |
-| WSB fresh generation A/B | 5/768 | A 3/384, B 2/384, pairs 2/384, failures 0 |
-| ASR repeats (4/candidate) | 20/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
-| Candidate scores | 5/768 | four metrics complete; Q3O PENDING |
-| Metric results (extended) | 20/3840 | Q3O 0; missing=PENDING |
-| Selected per arm | A 1/192 · B 1/192 | provisional best-of-2 per arm; selection_id frozen per arm |
+| WSB fresh generation A/B | 10/768 | A 6/384, B 4/384, pairs 4/384, failures 0 |
+| ASR repeats (4/candidate) | 40/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
+| Candidate scores | 10/768 | four metrics complete; Q3O PENDING |
+| Metric results (extended) | 40/3840 | Q3O 0; missing=PENDING |
+| Selected per arm | A 3/192 · B 2/192 | provisional best-of-2 per arm; selection_id frozen per arm |
 | Kernel attribution | A/R/B complete | INT8 GEMV A=0, R=16500, B=16500; fused quant A=0, R=0, B=10900 |
 | VAE optimization | V0/V1/V2 complete | V1 selected for default and legacy VAE; V0 anchor + parity disclosed |
 
-Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`.
+Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED", "NUMERICS": "FAIL"}`.
 
 ## Direct entry points
 
@@ -64,8 +64,8 @@ Full rows and all groups: [`evidence/performance/mechanism_runs.jsonl`](evidence
 
 | Arm | Selected n | PER micro | SongBench | MuQ-MuLan | AllMusicCaps | Q3O |
 |---|---:|---|---|---|---|---|
-| A | 1/192 | 0.1299638989169675 | 7.201466083526611 | 0.3618811368942261 | 0.1893576979637146 | PENDING |
-| B | 1/192 | 0.1299638989169675 | 7.165392875671387 | 0.33328357338905334 | 0.21511685848236084 | PENDING |
+| A | 3/192 | 0.07567567567567568 | 6.81820045198713 | 0.5911890864372253 | 0.4551210105419159 | PENDING |
+| B | 2/192 | 0.05837837837837838 | 6.824361869267055 | 0.580546498298645 | 0.44962477684020996 | PENDING |
 
 No full-coverage quality, Q3O, lossless, or cross-vendor equivalence conclusion is possible
 at this coverage.

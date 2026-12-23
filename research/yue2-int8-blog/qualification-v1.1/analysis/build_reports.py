@@ -94,8 +94,9 @@ def main() -> int:
               if d.get("ci95_low") is not None else "PENDING")
         ni = boot.get("noninferiority_reference", {}).get(metric, {})
         verdict = ("PASS" if ni.get("passed") is True else
-                   "FAIL" if ni.get("passed") is False else "PENDING")
-        q_rows.append(f"| {label} | {fmt(a)} | {fmt(b)} | {fmt(change)} | {ci} | {verdict} |")
+                   "FAIL" if ni.get("passed") is False else "INCOMPLETE")
+        n = m.get("paired_prompt_count", 0)
+        q_rows.append(f"| {label} | {fmt(a)} | {fmt(b)} | {fmt(change)} | {ci} | {n}/192 | {ni.get('limit', 'PENDING')} | {verdict} |")
     qtext = "\n".join(q_rows)
 
     # ---- mechanism performance tables ----
@@ -285,16 +286,20 @@ def main() -> int:
              f"但 M=1 补齐 WMMA 比 DOT4 慢 77%–596%，计算浪费 93.75%。无 PC 级动态指令计数，"
              f"执行操作码为可达反汇编+真实分派推断（动态执行数 UNVERIFIED）。"
              f"详见 [`evidence/isa/`](evidence/isa/)。\n\n"
-             f"2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组中位 A/B="
-             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B')}×**，"
-             f"耗时下降见 `evidence/performance/r2_performance_report.json`；R/B="
-             f"**{(perf_r2.get('end_to_end') or {}).get('R_over_B')}×**（融合激活量化的系统收益）；"
-             f"A/R={(perf_r2.get('end_to_end') or {}).get('A_over_R')}×。"
+             f"2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组 A/B="
+             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B'):.4f}×**，"
+             f"服务端耗时下降约 8.3%（10 个同轨迹请求总节省约 23.4 s，平均每请求约 2.3 s），"
+             f"中位 A/B 约 1.094×；R/B="
+             f"**{(perf_r2.get('end_to_end') or {}).get('R_over_B'):.4f}×**（融合激活量化的系统收益）；"
+             f"A/R={(perf_r2.get('end_to_end') or {}).get('A_over_R'):.4f}×。"
+             f"完整 768 WSB/384 对的端到端加速尚未完成，已生成的完整歌曲配对结果见 "
+             f"`evidence/performance/r2_performance_report.json`。"
              f"全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，"
              f"目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.31–1.36×，"
              f"但计入融合量化后单层 A/B 约 0.79–1.08×（不能把单核倍数当作端到端倍数）。\n\n"
              f"3. **音乐质量：** 当前公开有效候选×指标 "
-             f"{metric_n}/3840、ASR 重复 {asr_n}/3072、标准选优配对各指标约 1/192；"
+             f"{metric_n}/3840、ASR 重复 {asr_n}/3072、逐指标两臂同时有效配对 "
+             f"{boot.get('paired_selected_intersections', 'PENDING')}；"
              f"Q3O 因 70.5 GB 冻结权重缺失全部 PENDING；联合非劣性 "
              f"**{boot.get('all_five_joint_status', 'INCOMPLETE')}**，不得宣称无损或全量通过。\n\n")
     r2_en = ("## R2 three core answers (measured summary)\n\n"
@@ -308,16 +313,17 @@ def main() -> int:
              "trace was available; executed opcode is path-inferred from reachable disassembly plus "
              "real dispatch, dynamic count UNVERIFIED. See `evidence/isa/`.\n\n"
              "2. **Actual gain (A/B primary):** fixed 1024 ODE32 mechanism A/B ratio = "
-             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B')}×**, R/B = "
-             f"**{(perf_r2.get('end_to_end') or {}).get('R_over_B')}×**, A/R = "
-             f"{(perf_r2.get('end_to_end') or {}).get('A_over_R')}×; full-song and full-WSB status are "
+             f"**{(perf_r2.get('end_to_end') or {}).get('A_over_B'):.4f}×** (about 8.3% server time "
+             "reduction and ~23.4 s saved over 10 same-trajectory requests, ~2.3 s/request; median "
+             f"A/B ~1.094×), R/B = **{(perf_r2.get('end_to_end') or {}).get('R_over_B'):.4f}×**, A/R = "
+             f"{(perf_r2.get('end_to_end') or {}).get('A_over_R'):.4f}×; full-song and full-WSB status are "
              "in `evidence/performance/r2_performance_report.json` (full WSB remains pending). "
              "Controlled one-layer tests show single GEMV kernel A/B ≈ 1.31–1.36× but full linear "
              "A/B ≈ 0.79–1.08× after activation-quantization overhead; single-kernel ratio is not an "
              "end-to-end speedup.\n\n"
              "3. **Music quality:** public valid candidate-metric values "
-             f"{metric_n}/3840, ASR repeats {asr_n}/3072, selected paired intersections ≈ 1/192 per "
-             "reported metric; Q3O is PENDING because ~70.5 GB frozen weights are absent; joint "
+             f"{metric_n}/3840, ASR repeats {asr_n}/3072, per-metric paired selected intersections "
+             f"{boot.get('paired_selected_intersections', 'PENDING')}; Q3O is PENDING because ~70.5 GB frozen weights are absent; joint "
              f"non-inferiority is **{boot.get('all_five_joint_status', 'INCOMPLETE')}**. No lossless "
              "or complete-coverage claim is made.\n\n")
     zh = f"""# YuE2 INT8 1.1 — W7900D 科学资格认证报告
@@ -372,7 +378,8 @@ def main() -> int:
   `{coverage.get('metric_results', 'PENDING')}`（总计 {metric_n}），Q3O 全为 PENDING；
   选优 A/B 各 {len(selected['A'])}/192、{len(selected['B'])}/192；缺失值保持空/PENDING，
   不补 0、不跨臂复制、不以 768 输出充当独立输入。
-- 当前标准选优仅 1 个完整 prompt（两候选×两臂），分数为 provisional，不能作最终总体结论：
+- 当前 provisional 选优 A {len(selected['A'])}/192、B {len(selected['B'])}/192；逐指标两臂同时有效配对
+  {boot.get('paired_selected_intersections')}，不能作最终总体结论：
 {arm_selected_line('A')}
 {arm_selected_line('B')}
 - 阶段上限（cap）与提前 EOS 完整保留并分中英文统计于 `analysis/quality_summary.json`：
@@ -381,8 +388,8 @@ def main() -> int:
 
 ## 3. 质量（provisional；配对 bootstrap 20,000 次，seed 74074，prompt 分层）
 
-| 指标 | A BF16 | B INT8 | B−A | 95% CI | 非劣性参考 |
-|---|---:|---:|---:|---|---|
+| 指标 | A BF16 | B INT8 | B−A | 95% CI | 配对 n | 阈值 | 非劣性 |
+|---|---:|---:|---:|---|---:|---:|---|
 {qtext}
 
 - 主表仅使用独立选优结果；当前逐指标两臂同时有效配对数见上表，联合判断为
@@ -505,8 +512,8 @@ def main() -> int:
 - 已验证可引用：三臂真实分派与 rocprof 计数证据；融合激活量化相对作者 Python 路径的
   实测加速（主/辅/自然组）；VAE MIOpen FAST 冷/稳态收益与误差界；四项评测器 ROCm 回退
   预检通过；评分缓存与部分 WSB 候选真实数值（标注 provisional）。
-- 有限范围可引用：已完成 5 个 WSB 候选的四项指标与停止/时长分布（明确 n=1 选优配对，
-  非全量结论）；机制 natural 组小样本结果；数值容差超标是应引用的负面发现。
+- 有限范围可引用：已完成 {gen_n} 个 WSB 候选的四项指标与停止/时长分布（逐指标配对
+  {boot.get('paired_selected_intersections')}，非全量结论）；机制 natural 组小样本结果；数值容差超标是应引用的负面发现。
 - 不可写：任何基于全量 768 的最终质量结论；未跑 Q3O 的 Q3O 分数；任何“无损”/位等价声明；
   任何 NVIDIA/CUDA 等效声明；未经人工听评的 MOS；历史 1.277× 作为本轮最终加速比。
 - 仍需人工判断：盲听音质/人声/MOS、复杂编曲偏好、可接受的质量下降与产品回退阈值。
@@ -661,11 +668,15 @@ Public checkpoint: data commit `{data_commit}` on branch
 
 ```bash
 cd research/yue2-int8-blog/qualification-v1.1
-python3 analysis/recompute_from_public.py --mode PARTIAL
-python3 scripts/validate_public.py --mode PARTIAL
 python3 -m pytest tests -q
+python3 scripts/validate_public.py --mode PARTIAL
+python3 analysis/recompute_from_public.py --mode PARTIAL
+# FINAL modes must fail closed on the current partial 768/3072/3840 denominators:
+python3 scripts/validate_public.py --mode FINAL || true
+python3 analysis/recompute_from_public.py --mode FINAL || true
 python3 analysis/bootstrap_paired.py --scoring-root evidence/scoring --out analysis/bootstrap_results.json
 python3 analysis/analyze_wsb_quality.py --root . --out analysis/quality_summary.json
+python3 analysis/build_r2_performance.py --root . --out evidence/performance/r2_performance_report.json
 ```
 
 ## Resume experiments on the W7900D host
@@ -676,7 +687,12 @@ bash run_all.sh status
 bash resume.sh mechanism   # 93-slot A/R/B with hash-validated skip
 bash resume.sh wsb         # 768-slot WSB generator, durable per-slot ledger
 bash resume.sh score       # frozen wsb_eval + projection/selection
+bash run_all.sh publish --force  # serial publisher, retry, remote readback
 ```
+
+Single supervisor entry: `bash run_all.sh all` starts the serial publisher daemon and runs
+stages; interrupted WSB slots are reconciled from committed `public_record.json` and pending
+publish requests replay from the durable local outbox.
 
 Runtime paths are supplied via environment variables (`MODEL_ROOT`,
 `INT8_LINK_ROOT`, `SGLANG_REPO`, `FLASH_FLOAT_REPO`, `TORCH_EXTENSIONS_DIR`,
@@ -689,6 +705,11 @@ Runtime paths are supplied via environment variables (`MODEL_ROOT`,
 - `evidence/scoring/*` -> candidate, selected and coverage tables (missing=PENDING).
 - `evidence/kernel/` -> rocprofv3 A/R/B summaries + full gzip event exports.
 - `evidence/vae/` -> V0/V1/V2 selection and parity evidence.
+- `evidence/isa/` -> source/static ISA/dispatch/executed-opcode verification, exact-symbol
+  disassembly, registry-load traces and independent signed INT8 WMMA probe
+  (`python3 scripts/inspect_int8_isa.py LLVM_OBJDUMP AMDGPU_ELF EXACT_SYMBOL`).
+- `evidence/performance/r2_performance_report.json` + `layer_bench.json` -> BF16/R/B
+  single-kernel, full-linear, AR, end-to-end and paired full-song performance.
 - `blog/CLAIMS.csv` + `blog/CITATIONS.md` -> D-pinned claim ledger and links.
 """
     (root / "QUICKSTART.md").write_text(quick)
@@ -814,13 +835,13 @@ Runtime paths are supplied via environment variables (`MODEL_ROOT`,
                 return 100.0 * int(c["asr_edits"]) / int(c["asr_ref_phonemes"])
             except Exception:
                 return None
-        add_claim(claims, "C046", "quality", "Provisional selected micro PER arm A (n=1)",
+        add_claim(claims, "C046", "quality", f"Provisional selected micro PER arm A (n={len(selected['A'])})",
                   _selected_per("A", ra0), "percent",
                   "SCOREBOARD.md", "selected A row", "analysis/recompute_from_public.py --mode PARTIAL", "provisional only")
-        add_claim(claims, "C047", "quality", "Provisional selected SongBench arm A (n=1)",
+        add_claim(claims, "C047", "quality", f"Provisional selected SongBench arm A (n={len(selected['A'])})",
                   ra0.get("songbench"), "0-10", "evidence/scoring/selected_192_A.csv", "column songbench",
                   "analysis/recompute_from_public.py --mode PARTIAL", "provisional only")
-        add_claim(claims, "C048", "quality", "Provisional selected SongBench arm B (n=1)",
+        add_claim(claims, "C048", "quality", f"Provisional selected SongBench arm B (n={len(selected['B'])})",
                   rb0.get("songbench"), "0-10", "evidence/scoring/selected_192_B.csv", "column songbench",
                   "analysis/recompute_from_public.py --mode PARTIAL", "provisional only")
     add_claim(claims, "C049", "gates", "BLOG_READY gate status", gates.get("BLOG_READY"), "",

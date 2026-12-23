@@ -1,12 +1,12 @@
 {
   "schema": "yue2-qualification-final-verdict/1",
-  "data_commit": "91750537372592373c9136cea22f38c84d3c0564",
-  "claims_commit": "self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)",
-  "generation_completed": 5,
+  "data_commit": "a99d84e2da4b06c0e0fd3aab83b52be26c484ab6",
+  "claims_commit": "PENDING_SELF",
+  "generation_completed": 10,
   "generation_planned": 768,
-  "asr_repeats_completed": 20,
+  "asr_repeats_completed": 40,
   "asr_repeats_planned": 3072,
-  "metric_results_completed": 20,
+  "metric_results_completed": 40,
   "metric_results_planned": 3840,
   "mechanism_completed": 93,
   "gates": {
@@ -15,7 +15,8 @@
     "EXTENDED_EVAL": "PARTIAL",
     "KERNEL_ATTRIBUTION": "PASS",
     "REMOTE_VERIFIED": "PASS",
-    "BLOG_READY": "BLOCKED"
+    "BLOG_READY": "BLOCKED",
+    "NUMERICS": "FAIL"
   },
   "selected": {
     "per": {
@@ -23,7 +24,7 @@
       "passed": null,
       "complete": false,
       "reason": "incomplete paired coverage: assessed only at 192/192",
-      "provisional_pair_count": 1,
+      "provisional_pair_count": 2,
       "provisional_bound": 0.0
     },
     "songbench": {
@@ -31,21 +32,23 @@
       "passed": null,
       "complete": false,
       "reason": "incomplete paired coverage: assessed only at 192/192",
-      "provisional_pair_count": 1,
+      "provisional_pair_count": 2,
       "provisional_bound": -0.03607320785522461
     },
     "q3o": {
       "limit": 0.25,
       "passed": null,
       "complete": false,
-      "reason": "incomplete paired coverage"
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 0,
+      "provisional_bound": null
     },
     "mulan": {
       "limit": 0.03,
       "passed": null,
       "complete": false,
       "reason": "incomplete paired coverage: assessed only at 192/192",
-      "provisional_pair_count": 1,
+      "provisional_pair_count": 2,
       "provisional_bound": -0.02859756350517273
     },
     "allmusiccaps": {
@@ -53,8 +56,8 @@
       "passed": null,
       "complete": false,
       "reason": "incomplete paired coverage: assessed only at 192/192",
-      "provisional_pair_count": 1,
-      "provisional_bound": 0.02575916051864624
+      "provisional_pair_count": 2,
+      "provisional_bound": -0.005496233701705933
     }
   },
   "joint_five_metric_reference_pass": false,

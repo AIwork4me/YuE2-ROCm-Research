@@ -103,6 +103,7 @@ def main() -> int:
             selected_all5[(arm, metric)] = sum(
                 1 for r in sel_rows[arm] if _row_metric_ok(arm, r, metric))
     scoring["selected_results_completed_total"] = selected_total
+    scoring["failures"] = len(count_jsonl(Q / "evidence/scoring/failures.jsonl"))
     scoring["selected_complete_five_A"] = sum(
         1 for r in sel_rows["A"]
         if all(_row_metric_ok("A", r, m) for m in col_map))
@@ -160,6 +161,18 @@ def main() -> int:
                             ("GEN_FULL", "STANDARD_EVAL", "EXTENDED_EVAL",
                              "KERNEL_ATTRIBUTION", "NUMERICS", "REMOTE_VERIFIED"))
                            else "BLOCKED")
+    # Rolling ETA projection from actually generated local slots (honest order-of-magnitude only).
+    try:
+        infs = [float(r["server_inference_s"]) for r in wsb_completed
+                if isinstance(r.get("server_inference_s"), (int, float)) and r["server_inference_s"] > 0]
+        if infs:
+            avg_s = sum(infs) / len(infs)
+            remaining = max(0, 768 - len(wsb_completed))
+            status["eta"] = (f"PROVISIONAL: {len(wsb_completed)}/768 done, mean {avg_s:.1f}s/candidate; "
+                             f"remaining generation-only estimate {remaining * avg_s / 3600:.1f} h "
+                             f"(plus scoring/ASR/Q3O; not a completion promise)")
+    except Exception:
+        pass
     status["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     atomic_text(status_path, json.dumps(status, indent=2) + "\n")
     if args.print:

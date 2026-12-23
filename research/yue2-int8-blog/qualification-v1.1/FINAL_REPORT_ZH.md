@@ -1,23 +1,31 @@
 # YuE2 INT8 1.1 — W7900D 科学资格认证报告
 
-数据提交 `91750537372592373c9136cea22f38c84d3c0564`，结论提交 `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`。
+数据提交 `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`，结论提交 `PENDING_SELF`。
 硬件：AMD Radeon PRO W7900D (gfx1100, 48 GB)，ROCm 10.1.0 / PyTorch 2.14.0+rocm10.1.0。
 仅 ROCm 内部对照，不建立 NVIDIA/CUDA 跨厂商等效声明；人工听评/MOS 仍为 pending。
 
+## R2 三个核心问题（实测摘要）
+
+1. **INT8 硬件指令：** 实际派发的 YuE2 INT8 GEMV 为 **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32)；真实代码对象静态计数 16 条 DOT4、0 条 WMMA；真实 HTTP graph-replay 窗口 R/B 各 16,500 次 INT8 GEMV 分派（不是指令执行次数），融合量化 B 10,900 次、R 0 次。正式主路径**未使用 WMMA**；独立 WMMA 硬件能力测试 `all_exact=True`，但 M=1 补齐 WMMA 比 DOT4 慢 77%–596%，计算浪费 93.75%。无 PC 级动态指令计数，执行操作码为可达反汇编+真实分派推断（动态执行数 UNVERIFIED）。详见 [`evidence/isa/`](evidence/isa/)。
+
+2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组 A/B=**1.0910×**，服务端耗时下降约 8.3%（10 个同轨迹请求总节省约 23.4 s，平均每请求约 2.3 s），中位 A/B 约 1.094×；R/B=**1.2326×**（融合激活量化的系统收益）；A/R=0.8852×。完整 768 WSB/384 对的端到端加速尚未完成，已生成的完整歌曲配对结果见 `evidence/performance/r2_performance_report.json`。全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.31–1.36×，但计入融合量化后单层 A/B 约 0.79–1.08×（不能把单核倍数当作端到端倍数）。
+
+3. **音乐质量：** 当前公开有效候选×指标 40/3840、ASR 重复 40/3072、逐指标两臂同时有效配对 {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}；Q3O 因 70.5 GB 冻结权重缺失全部 PENDING；联合非劣性 **INCOMPLETE**，不得宣称无损或全量通过。
+
 ## 结论摘要
 
-- 正式 WSB 生成覆盖：5/768（A 3/384，
-  B 2/384）；配对完成
-  2/384；失败
+- 正式 WSB 生成覆盖：10/768（A 6/384，
+  B 4/384）；配对完成
+  4/384；失败
   0。
 - 机制 93 槽：93/93；失败
   0；实际尝试记录 93，
   预热记录 26（预热不计正式）。
-- ASR 真实重复：20/3072；候选表 5/768；独立选优 A/B 各
-  1/192、1/192；候选×指标有效结果 20/3840；
-  选优子集有效结果 8/1920。
+- ASR 真实重复：40/3072；候选表 10/768；独立选优 A/B 各
+  3/192、2/192；候选×指标有效结果 40/3840；
+  选优子集有效结果 20/1920。
 - Q3O：0/768；冻结 30B 权重（约 70.5 GB）未下载、未运行，全部保持 PENDING，绝不以短片或替代模型补齐。
-- 门槛：`{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`。
+- 门槛：`{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED", "NUMERICS": "FAIL"}`。
 - 数值验收：融合激活量化与作者 Python 路径的激活 code 一致率
   0.999889，最大 code 差 1，
   scale 最大相对差 0.000000106；但 dequant 相对 L2 最大
@@ -29,7 +37,7 @@
 ## 1. GitHub 实际交付
 
 - 分支 `validation/yue2-int8-blog-w7900`，Draft PR #55；固定数据提交
-  [`91750537372592373c9136cea22f38c84d3c0564`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/91750537372592373c9136cea22f38c84d3c0564/research/yue2-int8-blog/qualification-v1.1/)。
+  [`a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/a99d84e2da4b06c0e0fd3aab83b52be26c484ab6/research/yue2-int8-blog/qualification-v1.1/)。
 - 公开根：`research/yue2-int8-blog/qualification-v1.1/`；逐行证据、分片、逐首评分表、
   复算脚本与声明索引均由公开文件构成。
 - 复算入口：`analysis/recompute_from_public.py --mode PARTIAL|FINAL`；
@@ -38,60 +46,61 @@
 
 ## 2. 全量执行
 
-- WSB：A 3/384，
-  B 2/384，共 5/768；
+- WSB：A 6/384，
+  B 4/384，共 10/768；
   失败 0，成功重试与失败均记录在本地逐尝试账本；
   已完成候选均为 server FLOAT WAV → native FP32 clamp → PCM24 FLAC，48 kHz 立体声。
 - 机制：93/93；每臂完成数
   `{"A": 31, "R": 31, "B": 31}`；正式停止分布
   `{"A": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 11, "semantic_cap": 20, "rtf_gt1": 6, "rtf_denominator": 31}, "R": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 11, "semantic_cap": 20, "rtf_gt1": 8, "rtf_denominator": 31}, "B": {"n": 31, "abc_eos": 8, "abc_cap": 23, "semantic_eos": 10, "semantic_cap": 21, "rtf_gt1": 4, "rtf_denominator": 31}}`。
-- 评分：ASR 20/3072；候选表 5/768；
+- 评分：ASR 40/3072；候选表 10/768；
   PER/SongBench/MuQ-MuLan/AllMusicCaps/Q3O 有效候选数分别为
-  `20`（总计 20），Q3O 全为 PENDING；
-  选优 A/B 各 1/192、1/192；缺失值保持空/PENDING，
+  `40`（总计 40），Q3O 全为 PENDING；
+  选优 A/B 各 3/192、2/192；缺失值保持空/PENDING，
   不补 0、不跨臂复制、不以 768 输出充当独立输入。
-- 当前标准选优仅 1 个完整 prompt（两候选×两臂），分数为 provisional，不能作最终总体结论：
-- A: n=1/192; provisional PER=0.1299638989169675, SongBench=7.201466083526611, MuQ-MuLan=0.3618811368942261, AllMusicCaps=0.1893576979637146, Q3O=PENDING
-- B: n=1/192; provisional PER=0.1299638989169675, SongBench=7.165392875671387, MuQ-MuLan=0.33328357338905334, AllMusicCaps=0.21511685848236084, Q3O=PENDING
+- 当前 provisional 选优 A 3/192、B 2/192；逐指标两臂同时有效配对
+  {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}，不能作最终总体结论：
+- A: n=3/192; provisional PER=0.07567567567567568, SongBench=6.81820045198713, MuQ-MuLan=0.5911890864372253, AllMusicCaps=0.4551210105419159, Q3O=PENDING
+- B: n=2/192; provisional PER=0.05837837837837838, SongBench=6.824361869267055, MuQ-MuLan=0.580546498298645, AllMusicCaps=0.44962477684020996, Q3O=PENDING
 - 阶段上限（cap）与提前 EOS 完整保留并分中英文统计于 `analysis/quality_summary.json`：
-  5 个 WSB 候选中 ABC/语义停止原因见 `evidence/generation/runs.jsonl`；本轮样本均为 EOS，
+  10 个 WSB 候选中 ABC/语义停止原因见 `evidence/generation/runs.jsonl`；本轮样本均为 EOS，
   但只代表已完成候选，不推广到全量 768。
 
 ## 3. 质量（provisional；配对 bootstrap 20,000 次，seed 74074，prompt 分层）
 
-| 指标 | A BF16 | B INT8 | B−A | 95% CI | 非劣性参考 |
-|---|---:|---:|---:|---|---|
-| PER (micro %, pp change) | 12.9964 | 12.9964 | 0 | [0, 0] | PENDING |
-| SongBench | 7.2015 | 7.1654 | -0.0361 | [-0.0361, -0.0361] | PENDING |
-| MuQ-MuLan | 0.3619 | 0.3333 | -0.0286 | [-0.0286, -0.0286] | PENDING |
-| AllMusicCaps | 0.1894 | 0.2151 | 0.0258 | [0.0258, 0.0258] | PENDING |
-| Q3O | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 指标 | A BF16 | B INT8 | B−A | 95% CI | 配对 n | 阈值 | 非劣性 |
+|---|---:|---:|---:|---|---:|---:|---|
+| PER (micro %, pp change) | 9.6011 | 8.5193 | -1.0818 | [-1.7297, 0] | 2/192 | 3.0 | INCOMPLETE |
+| SongBench | 7.0098 | 6.9949 | -0.0150 | [-0.0361, 0.0062] | 2/192 | 0.3 | INCOMPLETE |
+| MuQ-MuLan | 0.4765 | 0.4569 | -0.0196 | [-0.0286, -0.0106] | 2/192 | 0.03 | INCOMPLETE |
+| AllMusicCaps | 0.3222 | 0.3324 | 0.0101 | [-0.0055, 0.0258] | 2/192 | 0.03 | INCOMPLETE |
+| Q3O | PENDING | PENDING | PENDING | PENDING | 0/192 | 0.25 | INCOMPLETE |
 
-- 主表仅使用独立选优结果；当前有效配对 n=1/192，
-  非劣性五项联合判断保持 PENDING；仅当 192/192 完整且区间不跨界才可判定通过。
+- 主表仅使用独立选优结果；当前逐指标两臂同时有效配对数见上表，联合判断为
+  **INCOMPLETE**；仅当 192/192 完整且区间不跨界才可判定通过。
 - 工程参考界限（PER 增加 ≤3 pp；SongBench 0.30；Q3O 0.25；MuQ-MuLan 0.03；
   AllMusicCaps 0.03）为研究参考值，未获作者或 AMD 认证。
 - 扩展（全部已完成候选，不替代标准表）：
 
 | 臂 | 指标 | n / 计划 | 合计/均值 |
 |---|---|---:|---|
-| A | PER | 3/384 | 35.1084% micro (edits 745 / ref 2122) |
-| A | SongBench | 3/384 | 6.831682 |
-| A | MuQ-MuLan | 3/384 | 0.386470 |
-| A | AllMusicCaps | 3/384 | 0.217021 |
+| A | PER | 6/384 | 27.5973% micro (edits 1376 / ref 4986) |
+| A | SongBench | 6/384 | 6.751109 |
+| A | MuQ-MuLan | 6/384 | 0.444952 |
+| A | AllMusicCaps | 6/384 | 0.293167 |
 | A | Q3O | 0/384 | PENDING |
-| B | PER | 2/384 | 14.1697% micro (edits 157 / ref 1108) |
-| B | SongBench | 2/384 | 7.008908 |
-| B | MuQ-MuLan | 2/384 | 0.351562 |
-| B | AllMusicCaps | 2/384 | 0.242059 |
+| B | PER | 4/384 | 10.0068% micro (edits 296 / ref 2958) |
+| B | SongBench | 4/384 | 6.886432 |
+| B | MuQ-MuLan | 4/384 | 0.465250 |
+| B | AllMusicCaps | 4/384 | 0.347713 |
 | B | Q3O | 0/384 | PENDING |
 
 ### 已完成 WSB 候选的音频与停止概况（partial）
 
 | 臂 | n | 音频均值 s | 音频中位 s | 客户端中位 s | 语义 EOS | 语义 cap | <10s 数 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A | 3 | 205.2 | 168.6 | 193.9 | 3 | 0 | 0 |
-| B | 2 | 168.4 | 168.4 | 182.0 | 2 | 0 | 0 |
+| A | 6 | 230.0 | 229.6 | 237.2 | 6 | 0 | 0 |
+| B | 4 | 203.3 | 210.2 | 215.5 | 4 | 0 | 0 |
 
 - 语言分组、逐 prompt 配对、异常样本 ID 与可复核指标见 `analysis/quality_summary.json`。
 - Q3O 因冻结 30B 权重未下载而未运行（不截断、不替代、不填 0）；native vLLM 0.19.1 PER
@@ -231,8 +240,8 @@
 - 已验证可引用：三臂真实分派与 rocprof 计数证据；融合激活量化相对作者 Python 路径的
   实测加速（主/辅/自然组）；VAE MIOpen FAST 冷/稳态收益与误差界；四项评测器 ROCm 回退
   预检通过；评分缓存与部分 WSB 候选真实数值（标注 provisional）。
-- 有限范围可引用：已完成 5 个 WSB 候选的四项指标与停止/时长分布（明确 n=1 选优配对，
-  非全量结论）；机制 natural 组小样本结果；数值容差超标是应引用的负面发现。
+- 有限范围可引用：已完成 10 个 WSB 候选的四项指标与停止/时长分布（逐指标配对
+  {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}，非全量结论）；机制 natural 组小样本结果；数值容差超标是应引用的负面发现。
 - 不可写：任何基于全量 768 的最终质量结论；未跑 Q3O 的 Q3O 分数；任何“无损”/位等价声明；
   任何 NVIDIA/CUDA 等效声明；未经人工听评的 MOS；历史 1.277× 作为本轮最终加速比。
 - 仍需人工判断：盲听音质/人声/MOS、复杂编曲偏好、可接受的质量下降与产品回退阈值。

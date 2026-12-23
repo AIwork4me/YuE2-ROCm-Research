@@ -75,6 +75,33 @@ files; every correction below is additive and separately versioned.
 See `STATUS.json` and `SCOREBOARD.md`. Every remote data commit is read back
 from the GitHub branch by fixed SHA; local commits are never called uploaded.
 
+R2 evidence checkpoint:
+- ISA/WMMA: actual loaded B extension `2d10ce…` (extracted gfx1100 code object
+  `fb5f8f…`) has 16 static `v_dot4_i32_i8` and 0 WMMA in the dispatched
+  `gemv_int8_block_kernel`; fresh A/R/B HTTP traces with registry/hash capture
+  reproduce 0/16500/16500 INT8 GEMV and 0/0/10900 fused-quant launch counts.
+  Signed INT8 WMMA hardware test matched CPU int32 exactly on boundaries and
+  random inputs; padded M=1 WMMA was 77–596% slower than DOT4 with 93.75%
+  wasted compute. No PC-level dynamic instruction trace exists; executed
+  opcode is path-inferred and dynamic instruction count is UNVERIFIED.
+- Performance: controlled same-shape layer bench completed for four real
+  (N,K) shapes; single GEMV A/B 1.31–1.36×, full linear A/B 0.79–1.08× after
+  activation-quantization overhead; mechanism A/B fixed 1024 ODE32 1.091×
+  over sums (8.34% time reduction, 23.37 s saved over 10 requests), natural
+  full-budget 1.006× over sums; paired full-song partial evidence and CI are
+  in `evidence/performance/r2_performance_report.json`. Independent in-plan
+  confirmation pilot M01/M02 (6/93 slots, exact A→R→B / B→R→A order, fresh
+  server per slot, warmup and hardware samples) reproduced A/B ≈1.089–1.092×;
+  full 93-slot confirmation remains pending.
+- Quality: public scoring tables contain the first newly generated lower-index
+  `p059` A/B candidates and old 5 candidates; all four non-Q3O metrics and
+  four real ASR repeats per scored candidate are present; Q3O remains blocked
+  by 24 missing frozen model files totaling 70,530,503,800 bytes. Native vLLM
+  PER primary environment is still not rebuilt; current PER receipts are the
+  disclosed frozen-evaluator Transformers ROCm fallback. Full denominators
+  remain incomplete, so FINAL gates stay PARTIAL/BLOCKED and joint
+  non-inferiority stays INCOMPLETE (never PASS).
+
 ## Unique resume command
 
 ```bash

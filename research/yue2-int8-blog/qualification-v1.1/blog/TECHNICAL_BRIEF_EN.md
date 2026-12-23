@@ -1,27 +1,35 @@
 # YuE2 INT8 1.1 — W7900D Scientific Qualification (English Technical Brief)
 
-Data commit `91750537372592373c9136cea22f38c84d3c0564`; claims commit `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`.
+Data commit `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`; claims commit `PENDING_SELF`.
 Single AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm 10.1.0 /
 PyTorch 2.14.0+rocm10.1.0. A=BF16, R=published INT8 H128 delta + author Python
 activation quantization, B=same delta + fused HIP activation quantization.
 ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
+
+## R2 three core answers (measured summary)
+
+1. **INT8 instruction:** the dispatched formal YuE2 INT8 GEMV uses **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32); the actual code object has 16 static DOT4 instructions and 0 WMMA. Real HTTP graph-replay dispatch counts are 16,500 INT8 GEMV launches for R and B (launches, not dynamic instruction executions), with 10,900 fused quant launches for B and 0 for R. Formal main path WMMA used = **false**. Independent WMMA hardware boundaries/random tests matched CPU int32 exactly, but M=1 padded WMMA was slower than DOT4 by 77%–596% with 93.75% wasted compute. No PC-level dynamic instruction trace was available; executed opcode is path-inferred from reachable disassembly plus real dispatch, dynamic count UNVERIFIED. See `evidence/isa/`.
+
+2. **Actual gain (A/B primary):** fixed 1024 ODE32 mechanism A/B ratio = **1.0910×** (about 8.3% server time reduction and ~23.4 s saved over 10 same-trajectory requests, ~2.3 s/request; median A/B ~1.094×), R/B = **1.2326×**, A/R = 0.8852×; full-song and full-WSB status are in `evidence/performance/r2_performance_report.json` (full WSB remains pending). Controlled one-layer tests show single GEMV kernel A/B ≈ 1.31–1.36× but full linear A/B ≈ 0.79–1.08× after activation-quantization overhead; single-kernel ratio is not an end-to-end speedup.
+
+3. **Music quality:** public valid candidate-metric values 40/3840, ASR repeats 40/3072, per-metric paired selected intersections {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}; Q3O is PENDING because ~70.5 GB frozen weights are absent; joint non-inferiority is **INCOMPLETE**. No lossless or complete-coverage claim is made.
 
 ## Coverage at this report
 
 - Mechanism formal slots: **93/93**;
   failures 0; attempt rows 93;
   warmup rows 26 (excluded from formal).
-- WildSongBench fresh candidates: **5/768** (A 3/384,
-  B 2/384, paired
-  2/384), failures
+- WildSongBench fresh candidates: **10/768** (A 6/384,
+  B 4/384, paired
+  4/384), failures
   0.
-- Standard evaluation: ASR repeats **20/3072**; candidates **5/768**;
-  selected A/B **1/192** and **1/192**;
-  extended metric results **20/3840**; selected metric results
-  8/1920.
+- Standard evaluation: ASR repeats **40/3072**; candidates **10/768**;
+  selected A/B **3/192** and **2/192**;
+  extended metric results **40/3840**; selected metric results
+  20/1920.
 - Q3O: **0/768 PENDING** (frozen 30B weights ~70.5 GB not downloaded; not run;
   no truncation/substitution/zero-fill).
-- Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED"}`.
+- Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PASS", "BLOG_READY": "BLOCKED", "NUMERICS": "FAIL"}`.
 
 ## Mechanism performance (median server inference seconds)
 
@@ -73,14 +81,14 @@ V2 batched-tile tie note recorded. V0 coverage note: V0 default-MIOpen baseline 
 
 | Metric | A BF16 | B INT8 | B−A | 95% CI | NI reference |
 |---|---:|---:|---:|---|---|
-| PER (micro %, pp change) | 12.9964 | 12.9964 | 0 | [0, 0] | PENDING |
-| SongBench | 7.2015 | 7.1654 | -0.0361 | [-0.0361, -0.0361] | PENDING |
-| MuQ-MuLan | 0.3619 | 0.3333 | -0.0286 | [-0.0286, -0.0286] | PENDING |
-| AllMusicCaps | 0.1894 | 0.2151 | 0.0258 | [0.0258, 0.0258] | PENDING |
-| Q3O | PENDING | PENDING | PENDING | PENDING | PENDING |
+| PER (micro %, pp change) | 9.6011 | 8.5193 | -1.0818 | [-1.7297, 0] | 2/192 | 3.0 | INCOMPLETE |
+| SongBench | 7.0098 | 6.9949 | -0.0150 | [-0.0361, 0.0062] | 2/192 | 0.3 | INCOMPLETE |
+| MuQ-MuLan | 0.4765 | 0.4569 | -0.0196 | [-0.0286, -0.0106] | 2/192 | 0.03 | INCOMPLETE |
+| AllMusicCaps | 0.3222 | 0.3324 | 0.0101 | [-0.0055, 0.0258] | 2/192 | 0.03 | INCOMPLETE |
+| Q3O | PENDING | PENDING | PENDING | PENDING | 0/192 | 0.25 | INCOMPLETE |
 
-Only 1/1 complete selected prompt pairs per arm exist;
-the five-metric joint non-inferiority verdict remains PENDING and no full-coverage
+Only 3/2 provisional selected rows per arm exist;
+the five-metric joint non-inferiority verdict is **INCOMPLETE** and no full-coverage
 quality conclusion is drawn. Engineering limits are research references, not author/AMD
 certified.
 
@@ -88,8 +96,8 @@ certified.
 
 | Arm | n | mean audio s | median audio s | median client s | semantic EOS | semantic cap | <10s |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A | 3 | 205.2 | 168.6 | 193.9 | 3 | 0 | 0 |
-| B | 2 | 168.4 | 168.4 | 182.0 | 2 | 0 | 0 |
+| A | 6 | 230.0 | 229.6 | 237.2 | 6 | 0 | 0 |
+| B | 4 | 203.3 | 210.2 | 215.5 | 4 | 0 | 0 |
 
 ## Numerical correctness and disclosed tolerance exceedances
 

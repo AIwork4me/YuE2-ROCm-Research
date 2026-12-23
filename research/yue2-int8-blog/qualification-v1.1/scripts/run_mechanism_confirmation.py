@@ -70,7 +70,14 @@ def public_row(meta: dict) -> dict:
         "yue2_timing": resp.get("yue2_timing"),
         "yue2_stage_seconds": resp.get("yue2_stage_seconds"),
         "audio_seconds": (meta.get("audio") or {}).get("duration_s"),
-        "runtime_identity": resp.get("yue2_runtime_identity"),
+        "runtime_identity": {
+            "int8_enabled": (resp.get("yue2_runtime_identity") or {}).get("int8_enabled"),
+            "quant_dispatch": {k: ((resp.get("yue2_runtime_identity") or {}).get("quant_dispatch") or {}).get(k)
+                               for k in ("mode", "fused", "requested", "symbol", "extension_name", "extension_version")}
+            if (resp.get("yue2_runtime_identity") or {}).get("quant_dispatch") else None,
+            "patched_modules": ((resp.get("yue2_runtime_identity") or {}).get("patch_info") or {}).get("patched_modules"),
+            "extension_symbols": (resp.get("yue2_runtime_identity") or {}).get("extension_symbols"),
+        },
         "effective_request": resp.get("yue2_effective_request"),
         "identity_digest": meta.get("identity_digest"),
         "spec": {k: meta["spec"].get(k) for k in

@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 on W7900D — Blog and Evidence Entry
 
-Data commit `91750537372592373c9136cea22f38c84d3c0564`; claims commit `self (commit containing these reports; data parent D2=91750537372592373c9136cea22f38c84d3c0564)`.
+Data commit `a99d84e2da4b06c0e0fd3aab83b52be26c484ab6`; claims commit `PENDING_SELF`.
 Hardware: AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm internal comparison only.
 No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
 
@@ -32,9 +32,9 @@ No NVIDIA/CUDA equivalence; no "lossless" claim; human listening/MOS pending.
 ## Coverage and what cannot be written yet
 
 - Mechanism formal slots: 93/93.
-- WildSongBench: 5/768 candidates; ASR repeats 20/3072;
-  metric results 20/3840; selected A/B 1/192 and
-  1/192 (provisional).
+- WildSongBench: 10/768 candidates; ASR repeats 40/3072;
+  metric results 40/3840; selected A/B 3/192 and
+  2/192 (provisional).
 - Q3O: 0/768, PENDING (30B frozen weights ~70.5 GB not downloaded; not run).
 - Do not write full-coverage five-metric quality claims, Q3O numbers, "lossless",
   NVIDIA equivalence, MOS, or the historical 1.277× as this round's final speedup.

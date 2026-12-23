@@ -17,7 +17,7 @@ The formal main path does **not** use WMMA. The reported 16,500 count for R/B is
 
 ## 2. Loaded objects and trace correlation
 
-- B loaded extension: `alias:ext/yue2_int8_block_gemv_12c4e7fc6b19df56.so`, host .so sha256 `2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9`, extracted gfx1100 code object sha256 `fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df`; downloaded/loaded object hash matches the registered build.
+- B loaded extension: `alias:ext/yue2_int8_block_gemv_12c4e7fc6b19df56.so`, host .so sha256 `2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9`, extracted gfx1100 code object sha256 `fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df`; loaded object hash matches the registered build.
 - A loaded extension: `alias:ext/yue2_gemv.so`, host .so sha256 `6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1`.
 - Each arm provides the real request UUID, launcher/worker PIDs, request window, device `gfx1100`, identity digest, registered symbol handle, device symbol name and per-symbol dispatch count in `verification.json`; full dispatch event exports are under `evidence/kernel/` and fresh totals are identical to the earlier preserved traces.
 - Relevant disassembly: `B_int8_gemv.disasm.txt`, `B_fused_quant.disasm.txt`, `A_bf16_gemv.disasm.txt`, and `wmma_probe_gfx1100.disasm.txt`.
