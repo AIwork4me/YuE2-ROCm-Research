@@ -31,6 +31,20 @@ executed. See [`STATUS.json`](STATUS.json) for live coverage and ETA.
 | Incremental immutable shards | [`evidence/shards/`](evidence/shards/) |
 | Analysis and reports | [`analysis/`](analysis/) · [`blog/`](blog/) |
 
+## Live partial mechanism results (provisional, from pushed ledger)
+
+Main ODE32 10 repeats (same upstream prompt/seed 831001, default VAE, ABC128/semantic1024):
+server inference median **A 28.01 s / R 31.17 s / B 25.60 s**; paired median ratios
+**A/R 0.898×** (INT8 Python path 11.3% slower than BF16), **R/B 1.218×**
+(fused HIP activation quantization 17.9% faster than author Python path),
+**A/B 1.094×**. Full rows and all groups:
+[`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
+[`mechanism_summary.json`](evidence/performance/mechanism_summary.json) ·
+[`mechanism_pairs.csv`](evidence/performance/mechanism_pairs.csv).
+Formal mechanism coverage at this commit: 31/93 slots (main group complete;
+aux/length/natural groups continuing). The historical 1.277× is superseded by
+this frozen measurement and will be discussed with its changed context.
+
 ## Scope and non-negotiables
 
 - Mechanism/perf: 31 specs × arms A (BF16), R (published INT8 delta + author

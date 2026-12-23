@@ -1,5 +1,5 @@
 diff --git a/experimental/yue2/http_api.py b/experimental/yue2/http_api.py
-index 3070507..29aa14c 100644
+index 3070507..8a37c80 100644
 --- a/experimental/yue2/http_api.py
 +++ b/experimental/yue2/http_api.py
 @@ -6,7 +6,12 @@ audio-generation request schema is upstreamed.
@@ -225,7 +225,65 @@ index 3070507..29aa14c 100644
  
  class Yue2AudioGenerationsRequest(BaseModel):
      model_config = ConfigDict(extra="allow")
-@@ -111,7 +319,14 @@ async def generate_audio(
+@@ -44,6 +252,7 @@ class Yue2AudioGenerationsRequest(BaseModel):
+     cfg_scale: Optional[float] = Field(None, description="classifier-free guidance scale")
+     artifacts_dir: Optional[str] = Field(
+         None, description="export plan/semantic/latent/request/config artifacts here")
++    trace_profile: bool = Field(False, description="capture a torch profiler trace for this request")
+ 
+ 
+ @router.post("/generations")
+@@ -90,13 +299,46 @@ async def generate_audio(
+         sampling_params=sampling,
+         external_trace_header=trace_headers,
+     )
+-    save_file_path_list, result = await process_generation_batch(
+-        async_scheduler_client, batch
+-    )
++    trace_dir = os.environ.get("SGLANG_YUE2_HTTP_TRACE_DIR", "")
++    trace_info = None
++    if request.trace_profile and trace_dir:
++        from torch.profiler import ProfilerActivity, profile as torch_profile
++
++        Path(trace_dir).mkdir(parents=True, exist_ok=True)
++        with torch_profile(
++            activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
++            record_shapes=False,
++            profile_memory=False,
++        ) as prof:
++            save_file_path_list, result = await process_generation_batch(
++                async_scheduler_client, batch
++            )
++        trace_path = Path(trace_dir) / f"{request_id}.json"
++        prof.export_chrome_trace(str(trace_path))
++        trace_info = {
++            "file_name": trace_path.name,
++            "sha256": _sha256_file(trace_path),
++            "bytes": trace_path.stat().st_size,
++            "profiler": "torch.profiler CPU+CUDA (HIP events)",
++        }
++    else:
++        save_file_path_list, result = await process_generation_batch(
++            async_scheduler_client, batch
++        )
+     if not save_file_path_list:
+         raise HTTPException(status_code=500, detail="YuE2 returned no audio output")
+     audio_path = save_file_path_list[0]
+     extra = getattr(result, "extra", None) or {}
++    req_obj = extra.get("yue2_request")
++    effective_request = None
++    if req_obj is not None:
++        effective_request = {
++            "cot": req_obj.cot,
++            "seed": req_obj.seed,
++            "cfg_scale": float(req_obj.guidance),
++            "external_abc": req_obj.abc is not None,
++            "request_id": req_obj.id,
++        }
+     return {
+         "id": request_id,
+         "object": "audio.generation",
+@@ -111,7 +353,16 @@ async def generate_audio(
          "yue2_timing": extra.get("yue2_timing"),
          "yue2_stage_seconds": {
              key: extra.get(key)
@@ -240,7 +298,21 @@ index 3070507..29aa14c 100644
 +        "yue2_vae_write_seconds": extra.get("yue2_vae_write_seconds"),
 +        "yue2_request_id": extra.get("yue2_request_id"),
 +        "yue2_runtime_identity": extra.get("yue2_runtime_identity"),
++        "yue2_effective_request": effective_request,
++        "yue2_trace": trace_info,
      }
+diff --git a/python/sglang/multimodal_gen/configs/sample/yue2.py b/python/sglang/multimodal_gen/configs/sample/yue2.py
+index a9a80f3..f39a98f 100644
+--- a/python/sglang/multimodal_gen/configs/sample/yue2.py
++++ b/python/sglang/multimodal_gen/configs/sample/yue2.py
+@@ -24,6 +24,7 @@ class Yue2SamplingParams(SamplingParams):
+     top_p: float = 0.95
+     top_k: int = 100
+     repetition_penalty: float = 1.2
++    cfg_scale: float | None = None
+     style: str | None = field(default=None, metadata={"batch_sig_exclude": True})
+     lyrics: str | None = field(default=None, metadata={"batch_sig_exclude": True})
+     request_abc: str | None = None
 diff --git a/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py b/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py
 index 92b9fd4..70232c4 100644
 --- a/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py

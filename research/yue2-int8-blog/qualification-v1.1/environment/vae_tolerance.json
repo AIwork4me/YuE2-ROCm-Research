@@ -1,0 +1,19 @@
+{
+  "schema": "yue2-qual-vae-tolerance/1",
+  "registered_before_vae_selection": true,
+  "rationale": "Pre-registered engineering tolerance anchored by V0 repeatability and FP32 convolution reorder floor; no score favorability used.",
+  "thresholds_vs_V0": {
+    "max_abs_error": 0.0005,
+    "nrmse": 0.00001,
+    "snr_db_min": 80.0,
+    "multires_logmag_nrmse_max": 0.0001,
+    "peak_relative_diff_max": 0.0001,
+    "rms_relative_diff_max": 0.0001,
+    "silence_fraction_abs_diff_max": 0.0001,
+    "clip_fraction_abs_diff_max": 0.0001,
+    "finite_required": true,
+    "shape_required": true
+  },
+  "pcm24_rule": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+  "selection_rule": "among candidates passing tolerance, choose minimum audio-duration-weighted steady-state decode time across real latents (same input bytes, core 1024, halo 16); cold-start separately reported"
+}
