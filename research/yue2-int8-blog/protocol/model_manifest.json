@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "base_repo": "m-a-p/YuE2-3B",
+  "base_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "vae_repo": "m-a-p/YuE2-Vae",
+  "vae_revision": "9a63959a7e34304bd31ef7bf9940ba03ee978c51",
+  "int8_repo": "yiakwy-xpu-team/YuE2-3B-INT8-H128",
+  "int8_revision": "039ec60a5fafdef914b47962234648cc12e81611",
+  "int8_base_revision_required": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "license_note": "base and INT8 delta weights are CC-BY-NC-4.0; weights are not redistributed in this repository",
+  "files": {
+    "base_model": {
+      "bytes": 7261441640,
+      "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+      "path_basename": "model.safetensors"
+    },
+    "vae": {
+      "bytes": 530512720,
+      "sha256": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346",
+      "path_basename": "model.safetensors"
+    },
+    "int8_delta": {
+      "bytes": 1315008944,
+      "sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+      "path_basename": "ar_int8.safetensors"
+    },
+    "base_config": {
+      "bytes": 959,
+      "sha256": "ad3477bbef890bf98ae196c1e4b44779494a6231c4ab66f32708eabadf265329",
+      "path_basename": "config.json"
+    },
+    "int8_quant_config": {
+      "bytes": 14999,
+      "sha256": "22ad41c2c59ef7a8baba9acd5692ac3f2295a254d841851477c363968ed8f8dd",
+      "path_basename": "quant_config.json"
+    },
+    "int8_readme": {
+      "bytes": 5162,
+      "sha256": "902a57dacba9dd32412f4ed81a4fe02884a1a5774e240a7bb294ef3d924541a3",
+      "path_basename": "README.md"
+    },
+    "int8_checksums": {
+      "bytes": 1403,
+      "sha256": "fd88f2575ce20b46bcf9356581eb188acfcae6488fe0b10aebcbc52337bc74e1",
+      "path_basename": "checksums.sha256"
+    }
+  },
+  "int8_structure_verified": {
+    "total_keys": 330,
+    "weight_int8_tensors": 165,
+    "weight_scale_tensors": 165,
+    "quant_modules": 165,
+    "lm_head": "bf16",
+    "keep_bf16": [
+      "*.v",
+      "16.down",
+      "17.down",
+      "9.down"
+    ]
+  }
+}
