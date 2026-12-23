@@ -227,10 +227,12 @@ def main() -> int:
     if health.status_code != 200 or health.json().get("status") != "ok":
         raise SystemExit(f"server not healthy: {health.status_code} {health.text[:200]}")
 
+    package_root = proto_dir.parent
+
     def get_prompt(prompt_id: str) -> dict:
         if prompt_id not in prompt_cache:
             meta = protocol["prompt_files"][prompt_id]
-            prompt_cache[prompt_id] = parse_prompt(proto_dir / meta["file"])
+            prompt_cache[prompt_id] = parse_prompt(package_root / meta["file"])
         return prompt_cache[prompt_id]
 
     if args.mode == "warmup":
