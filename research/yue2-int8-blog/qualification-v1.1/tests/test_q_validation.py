@@ -28,7 +28,7 @@ def base_fixture():
     for arm in ("A", "B"):
         for j in (0, 1):
             p = selected_slots[(arm, j)]
-            audio_hash = f"{arm}{j}" * 32
+            audio_hash = (("a" if arm == "A" else "b") + str(j)) * 32
             stop = {"abc": {"truncated": False, "stop_reason": "eos", "eos": True},
                     "semantic": {"truncated": True, "stop_reason": "cap", "eos": False}}
             gen.append({
@@ -54,7 +54,8 @@ def base_fixture():
                 ref = 100
                 asr.append({"arm": arm, "prompt_index": 0, "candidate_index": j,
                             "seed": int(p["seed"]), "slot_id": p["slot_id"],
-                            "audio_sha256": audio_hash, "evaluator_id": "eval",
+                            "audio_sha256": audio_hash, "prepared_mp3_sha256": audio_hash,
+                            "evaluator_id": "eval",
                             "repeat_index": rep, "status": "complete", "finish_reason": "stop",
                             "eos": True, "truncated": False, "generated_tokens": 100 + rep,
                             "valid_tokens": 100 + rep, "chunks": 1, "edits": edits,
@@ -76,11 +77,14 @@ def base_fixture():
                                       ("SongBench", 6.0, "0-10"),
                                       ("MuQ-MuLan", 0.5, "cosine"),
                                       ("AllMusicCaps", 0.4, "cosine"),
-                                      ("Q3O", 0.8, "0-1")):
+                                      ("Q3O", 0.8, "0-5")):
                 mres.append({"arm": arm, "prompt_index": 0, "candidate_index": j,
                              "slot_id": p["slot_id"], "seed": int(p["seed"]),
-                             "audio_sha256": audio_hash, "metric": metric,
-                             "value": val, "unit": unit, "status": "complete",
+                             "audio_sha256": audio_hash, "prepared_mp3_sha256": audio_hash,
+                             "metric": metric, "value": val, "unit": unit,
+                             "numerator": (best["edits"] if metric == "PER" else None),
+                             "denominator": (100 if metric == "PER" else None),
+                             "status": "complete",
                              "sub_scores": ({"audio_seconds": 40.0} if metric == "Q3O" else {}),
                              "evaluator_id": "eval", "config_id": "q"})
     for arm in ("A", "B"):

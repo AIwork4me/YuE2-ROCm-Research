@@ -335,6 +335,8 @@ def main() -> int:
     ap.add_argument("--upstream-song", type=Path,
                     default=Path(os.environ.get("YUE2_UPSTREAM_SONG", "inputs/upstream_song.json")))
     ap.add_argument("--max-retries", type=int, default=2)
+    ap.add_argument("--resume", action="store_true",
+                    help="resume: skip hash-valid completed runs (default behavior; accepted by resume.sh)")
     args = ap.parse_args()
 
     protocol = json.loads((Q / "protocol" / "PREREGISTRATION.json").read_text())

@@ -1,6 +1,6 @@
 {
   "schema": "yue2-qualification-status/1",
-  "updated_utc": "2026-12-23T17:25:17Z",
+  "updated_utc": "2026-12-23T21:17:28Z",
   "stage": "PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE",
   "protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
   "wsb_plan_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
@@ -37,31 +37,36 @@
         "planned": 768,
         "completed": 5,
         "selected_planned": 384,
-        "selected_completed": 2
+        "selected_completed": 2,
+        "paired_selected_completed": 1
       },
       "SongBench": {
         "planned": 768,
         "completed": 5,
         "selected_planned": 384,
-        "selected_completed": 2
+        "selected_completed": 2,
+        "paired_selected_completed": 1
       },
       "MuQ-MuLan": {
         "planned": 768,
         "completed": 5,
         "selected_planned": 384,
-        "selected_completed": 2
+        "selected_completed": 2,
+        "paired_selected_completed": 1
       },
       "AllMusicCaps": {
         "planned": 768,
         "completed": 5,
         "selected_planned": 384,
-        "selected_completed": 2
+        "selected_completed": 2,
+        "paired_selected_completed": 1
       },
       "Q3O": {
         "planned": 768,
         "completed": 0,
         "selected_planned": 384,
-        "selected_completed": 0
+        "selected_completed": 0,
+        "paired_selected_completed": 0
       }
     },
     "metric_results_planned_total": 3840,
@@ -69,7 +74,9 @@
     "selected_results_planned_total": 1920,
     "selected_results_completed_total": 8,
     "failures": 0,
-    "retry_pending": 0
+    "retry_pending": 0,
+    "selected_complete_five_A": 0,
+    "selected_complete_five_B": 0
   },
   "scores": {
     "PER": "PENDING",
@@ -83,9 +90,10 @@
     "GEN_FULL": "PARTIAL",
     "STANDARD_EVAL": "PARTIAL",
     "EXTENDED_EVAL": "PARTIAL",
-    "KERNEL_ATTRIBUTION": "PASS",
+    "KERNEL_ATTRIBUTION": "PARTIAL",
     "REMOTE_VERIFIED": "PASS",
-    "BLOG_READY": "BLOCKED"
+    "BLOG_READY": "BLOCKED",
+    "NUMERICS": "FAIL"
   },
   "blockers": [
     "WSB generation/evaluation partial: 5/768 candidates, 20/3072 ASR repeats, 20/3840 metric results, selected A=1/192 B=1/192; full shards and standard evaluation incomplete.",

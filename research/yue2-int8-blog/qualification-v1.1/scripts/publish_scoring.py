@@ -60,17 +60,18 @@ def main() -> int:
               "evidence/scoring/selected_192_B.csv",
               "SCOREBOARD.md", "STATUS.json"]
     receipts = []
+    sys.path.insert(0, str(Q / "scripts"))
+    from remote_readback import readback_path, remote_branch_sha
+    if remote_branch_sha() != new_sha:
+        print("REMOTE_REF_MISMATCH", flush=True)
+        return 2
     for rel in checks:
         p = Q / rel
-        out = subprocess.check_output(
-            ["gh", "api", f"repos/AIwork4me/YuE2-ROCm-Research/contents/"
-                          f"research/yue2-int8-blog/qualification-v1.1/{rel}?ref={new_sha}"])
-        d = json.loads(out)
-        remote = base64.b64decode(d["content"])
+        remote = readback_path(rel, new_sha)
         local = p.read_bytes()
         receipts.append({"path": rel, "sha256": hashlib.sha256(local).hexdigest(),
                          "remote_sha256": hashlib.sha256(remote).hexdigest(),
-                         "match": local == remote})
+                         "bytes": len(local), "match": local == remote})
     ok = all(x["match"] for x in receipts)
     status_path = Q / "STATUS.json"
     status = json.loads(status_path.read_text())

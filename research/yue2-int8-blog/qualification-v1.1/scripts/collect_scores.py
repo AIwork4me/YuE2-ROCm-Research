@@ -36,6 +36,37 @@ def load_jsonl(path: Path):
     return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
 
 
+SHA_RE = __import__("re").compile(r"^[0-9a-f]{64}$")
+
+
+def require_sha(value, label: str) -> str:
+    if not isinstance(value, str) or not SHA_RE.fullmatch(value):
+        raise SystemExit(f"{label}: invalid sha256 {value!r}")
+    return value
+
+
+def finite_number(value, label: str):
+    if value is None:
+        return None
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        raise SystemExit(f"{label}: non-numeric value {value!r}")
+    if not math.isfinite(v):
+        raise SystemExit(f"{label}: non-finite value {value!r}")
+    return v
+
+
+def write_text_atomic(path: Path, text: str) -> None:
+    import os
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    with tmp.open("rb") as fh:
+        os.fsync(fh.fileno())
+    tmp.replace(path)
+
+
 def sanitize_per(value: dict, base: dict, arm: str, out_repeats: list) -> dict:
     repeats = value.get("asr_repeats", [])
     clean_repeats = []
@@ -104,48 +135,107 @@ def main() -> int:
     ap.add_argument("--out-root", type=Path, default=Q / "evidence" / "scoring")
     ap.add_argument("--evaluator-id", default="wsb_metrics-2026.09.09.2-rocm-patched")
     ap.add_argument("--config-id", default="qualification-v1.1")
+    ap.add_argument("--run-failures", type=Path, default=None)
     args = ap.parse_args()
     out = args.out_root
     out.mkdir(parents=True, exist_ok=True)
+    # frozen plan is the sole authority for slot_id zero-padding and seed binding.
+    plan_rows = list(csv.DictReader((Q / "protocol" / "wsb_slots.csv").open()))
+    plan = {}
+    for p in plan_rows:
+        key = (p["arm"], int(p["prompt_index"]), int(p["candidate_index"]))
+        if key in plan:
+            raise SystemExit(f"duplicate plan key {key}")
+        plan[key] = p
+    if len(plan) != 768:
+        raise SystemExit(f"plan roster invalid: {len(plan)}")
     # load generation candidate metadata from public records + local results
     gen_records = load_jsonl(args.state_root / "ledger" / "completed.jsonl")
     gen_by_slot = {}
     for r in gen_records:
-        gen_by_slot[f"{r['arm']}:{r['slot_id']}"] = r
+        if r.get("arm") not in ("A", "B"):
+            raise SystemExit(f"invalid generation arm {r.get('arm')!r}")
+        key = f"{r['arm']}:{r['slot_id']}"
+        if key in gen_by_slot:
+            raise SystemExit(f"duplicate generation record {key}")
+        gen_by_slot[key] = r
     rows_by_arm = {}
     asr_repeats = []
     metric_results = []
     candidate_rows = {}
+    failures = []
     for arm in ("A", "B"):
         score_dir = args.scores_root / arm
         per_song = score_dir / "per_song.jsonl"
         rows = load_jsonl(per_song)
         rows_by_arm[arm] = rows
+        # optional pre-processing manifest binds the prepared evaluator audio hash
+        manifest_by_id = {}
+        manifest_path = score_dir / "audio_manifest.jsonl"
+        for m in load_jsonl(manifest_path):
+            mid = (int(m.get("prompt_index", -1)), int(m.get("candidate_index", -1)))
+            if mid in manifest_by_id:
+                raise SystemExit(f"duplicate audio manifest row {arm}:{mid}")
+            manifest_by_id[mid] = m
+        seen_rows = set()
         for row in rows:
             i = int(row["prompt_index"]); j = int(row["candidate_index"])
             seed = int(row["seed"])
-            slot_id = f"{arm}_p{i}_c{j}"
+            rkey = (arm, i, j)
+            if rkey in seen_rows:
+                raise SystemExit(f"duplicate scoring row {rkey}")
+            seen_rows.add(rkey)
+            p = plan.get(rkey)
+            if p is None:
+                raise SystemExit(f"unknown plan row {rkey}")
+            slot_id = p["slot_id"]
+            if slot_id != f"{arm}_p{i:03d}_c{j}":
+                raise SystemExit(f"plan slot_id format mismatch {slot_id!r} for {rkey}")
+            if seed != int(p["seed"]):
+                raise SystemExit(f"seed mismatch {rkey}: got {seed}, plan {p['seed']}")
             gen = gen_by_slot.get(f"{arm}:{slot_id}", {})
             if not gen:
-                raise SystemExit(f"missing generation record for {arm} prompt={i} candidate={j}")
+                raise SystemExit(f"missing generation record for {arm} prompt={i:03d} candidate={j}")
+            if int(gen.get("seed", -1)) != seed or int(gen.get("prompt_index", -1)) != i \
+                    or int(gen.get("candidate_index", -1)) != j:
+                raise SystemExit(f"generation identity mismatch {rkey}")
+            flac_sha = require_sha(gen.get("flac_pcm24_sha256"), f"generation flac {rkey}")
+            if (gen.get("audio") or {}).get("flac_sha256") != flac_sha:
+                raise SystemExit(f"generation FLAC hash cross-check mismatch {rkey}")
+            prepared_sha = require_sha(row.get("audio_sha256"), f"prepared audio {rkey}")
+            if manifest_by_id:
+                m = manifest_by_id.get((i, j))
+                if m is None:
+                    raise SystemExit(f"missing audio manifest binding {rkey}")
+                if int(m.get("seed", -1)) != seed:
+                    raise SystemExit(f"audio manifest seed mismatch {rkey}")
+                if m.get("audio_sha256") != prepared_sha:
+                    raise SystemExit(f"prepared audio hash mismatch {rkey}")
             base = {
                 "arm": arm, "prompt_index": i, "candidate_index": j, "seed": seed,
                 "slot_id": slot_id,
-                "audio_flac_sha256": gen.get("flac_pcm24_sha256"),
-                "prepared_mp3_sha256": row.get("audio_sha256"),
+                "audio_flac_sha256": flac_sha,
+                "prepared_mp3_sha256": prepared_sha,
                 "evaluator_id": args.evaluator_id,
             }
             metrics = row.get("metrics", {})
+            metric_vals = {}
             per_clean = None
             if "per" in metrics:
                 per_clean = sanitize_per(metrics["per"], base, arm, asr_repeats)
+                per_clean["per"] = finite_number(per_clean["per"], f"PER {rkey}")
+                if per_clean["status"] != "complete" or per_clean["per"] is None:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": "PER",
+                                     "status": per_clean["status"], "reason": "per_incomplete"})
+                metric_vals["PER"] = per_clean["per"] if per_clean["status"] == "complete" else None
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,
                     "seed": seed, "audio_sha256": base["audio_flac_sha256"],
                     "prepared_mp3_sha256": base["prepared_mp3_sha256"],
-                    "metric": "PER", "value": per_clean["per"],
-                    "value_percent": (100.0 * per_clean["per"]) if per_clean["per"] is not None else None,
+                    "metric": "PER", "value": metric_vals["PER"],
+                    "value_percent": (100.0 * per_clean["per"]) if metric_vals["PER"] is not None else None,
                     "unit": "fraction", "numerator": per_clean["edits"],
                     "denominator": per_clean["reference_phonemes"],
                     "sub_scores": {"best_repeat": per_clean["best_repeat"],
@@ -169,11 +259,17 @@ def main() -> int:
                     vals = [sub.get(k) for k in ("Melody", "Arrangement", "Musicality",
                                                  "Vocal", "Instrumental", "Mixing", "Structure")]
                     sb_val = sum(vals) / 7 if all(isinstance(x, (int, float)) for x in vals) else None
+                sb_val = finite_number(sb_val, f"SongBench {rkey}")
+                if v.get("status") != "complete" or sb_val is None:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": "SongBench",
+                                     "status": v.get("status"), "reason": "songbench_incomplete"})
+                metric_vals["SongBench"] = sb_val if v.get("status") == "complete" else None
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,
                     "seed": seed, "audio_sha256": base["audio_flac_sha256"],
-                    "metric": "SongBench", "value": sb_val, "unit": "0-10",
+                    "metric": "SongBench", "value": metric_vals["SongBench"], "unit": "0-10",
                     "numerator": None, "denominator": None,
                     "sub_scores": sub, "status": v.get("status"),
                     "evaluator_id": args.evaluator_id, "config_id": args.config_id,
@@ -183,12 +279,17 @@ def main() -> int:
             ml_val = None
             if "mulan" in metrics:
                 v = metrics["mulan"]
-                ml_val = (v.get("scores") or {}).get("mulan")
+                ml_val = finite_number((v.get("scores") or {}).get("mulan"), f"MuQ-MuLan {rkey}")
+                if v.get("status") != "complete" or ml_val is None:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": "MuQ-MuLan",
+                                     "status": v.get("status"), "reason": "mulan_incomplete"})
+                metric_vals["MuQ-MuLan"] = ml_val if v.get("status") == "complete" else None
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,
                     "seed": seed, "audio_sha256": base["audio_flac_sha256"],
-                    "metric": "MuQ-MuLan", "value": ml_val, "unit": "cosine",
+                    "metric": "MuQ-MuLan", "value": metric_vals["MuQ-MuLan"], "unit": "cosine",
                     "numerator": None, "denominator": None,
                     "sub_scores": v.get("scores") or {}, "status": v.get("status"),
                     "evaluator_id": args.evaluator_id, "config_id": args.config_id,
@@ -198,12 +299,17 @@ def main() -> int:
             amc_val = None
             if "allmusiccaps" in metrics:
                 v = metrics["allmusiccaps"]
-                amc_val = (v.get("scores") or {}).get("allmusiccaps")
+                amc_val = finite_number((v.get("scores") or {}).get("allmusiccaps"), f"AllMusicCaps {rkey}")
+                if v.get("status") != "complete" or amc_val is None:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": "AllMusicCaps",
+                                     "status": v.get("status"), "reason": "allmusiccaps_incomplete"})
+                metric_vals["AllMusicCaps"] = amc_val if v.get("status") == "complete" else None
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,
                     "seed": seed, "audio_sha256": base["audio_flac_sha256"],
-                    "metric": "AllMusicCaps", "value": amc_val, "unit": "cosine",
+                    "metric": "AllMusicCaps", "value": metric_vals["AllMusicCaps"], "unit": "cosine",
                     "numerator": None, "denominator": None,
                     "sub_scores": v.get("scores") or {}, "status": v.get("status"),
                     "evaluator_id": args.evaluator_id, "config_id": args.config_id,
@@ -213,14 +319,21 @@ def main() -> int:
             q3o_val = None
             if "q3o" in metrics:
                 v = metrics["q3o"]
-                q3o_val = (v.get("scores") or {}).get("q3o")
+                q3o_val = finite_number((v.get("scores") or {}).get("q3o"), f"Q3O {rkey}")
+                if q3o_val is not None and not (0.0 <= q3o_val <= 5.0):
+                    raise SystemExit(f"Q3O {rkey}: value {q3o_val} outside frozen 0-5 scale")
+                if v.get("status") != "complete" or q3o_val is None:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": "Q3O",
+                                     "status": v.get("status"), "reason": "q3o_incomplete"})
+                metric_vals["Q3O"] = q3o_val if v.get("status") == "complete" else None
                 sub = {k: x for k, x in (v.get("q3o") or {}).items()
-                       if not isinstance(x, str) or len(x) < 200}
+                       if isinstance(x, (int, float, bool, type(None)))}
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,
                     "seed": seed, "audio_sha256": base["audio_flac_sha256"],
-                    "metric": "Q3O", "value": q3o_val, "unit": "0-1",
+                    "metric": "Q3O", "value": metric_vals["Q3O"], "unit": "0-5",
                     "numerator": None, "denominator": None,
                     "sub_scores": sub, "status": v.get("status"),
                     "evaluator_id": args.evaluator_id, "config_id": args.config_id,
@@ -235,14 +348,30 @@ def main() -> int:
                 "asr_edits": per_clean["best_edits"] if per_clean else None,
                 "asr_ref_phonemes": per_clean["reference_phonemes"] if per_clean else None,
                 "asr_hyp_phonemes": per_clean["best_hyp_phonemes"] if per_clean else None,
-                "per": per_clean["per"] if per_clean else None,
-                "songbench": sb_val, "mulan": ml_val, "allmusiccaps": amc_val, "q3o": q3o_val,
+                "per": metric_vals.get("PER"),
+                "songbench": metric_vals.get("SongBench"),
+                "mulan": metric_vals.get("MuQ-MuLan"),
+                "allmusiccaps": metric_vals.get("AllMusicCaps"),
+                "q3o": metric_vals.get("Q3O"),
                 "selected": False, "selection_id": None,
                 "evaluator_id": args.evaluator_id, "config_id": args.config_id,
-                "status": "complete" if all(v is not None for v in
-                                            [per_clean and per_clean["per"], sb_val, ml_val, amc_val]) else "partial",
+                "status": "complete" if all(metric_vals.get(m) is not None and
+                                            any(x.get("metric") == m and x.get("status") == "complete"
+                                                for x in metric_results
+                                                if x["arm"] == arm and x["prompt_index"] == i
+                                                and x["candidate_index"] == j)
+                                            for m in ("PER", "SongBench", "MuQ-MuLan",
+                                                      "AllMusicCaps", "Q3O")) else "partial",
                 "missing_reason": None,
             }
+            missing = [m for m in ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
+                       if metric_vals.get(m) is None]
+            if missing:
+                candidate_rows[(arm, i, j)]["missing_reason"] = "missing_metrics:" + ",".join(missing)
+                for m in missing:
+                    failures.append({"arm": arm, "prompt_index": i, "candidate_index": j,
+                                     "slot_id": slot_id, "metric": m,
+                                     "status": "pending", "reason": "metric_absent"})
     # selection per arm
     selected_rows = {a: [] for a in ("A", "B")}
     for arm in ("A", "B"):
@@ -286,56 +415,74 @@ def main() -> int:
         for r in selected_rows[arm]:
             r["selection_id"] = sel_id
             candidate_rows[(arm, r["prompt_index"], r["candidate_index"])]["selection_id"] = sel_id
-    # write tables
+    # merge orchestration-level failures, then deduplicate deterministically
+    if args.run_failures and args.run_failures.is_file():
+        failures.extend(load_jsonl(args.run_failures))
+    dedup = {}
+    for item in failures:
+        k = json.dumps(item, sort_keys=True, ensure_ascii=False)
+        dedup[k] = item
+    failures = sorted(dedup.values(), key=lambda x: (
+        str(x.get("arm", "")), int(x.get("prompt_index", -1)),
+        int(x.get("candidate_index", -1)), str(x.get("metric", "")),
+        str(x.get("reason", "")), str(x.get("detail", ""))))
+    # write tables atomically; never replace valid tables with an empty projection
+    if not candidate_rows and (out / "candidate_scores.csv").is_file() \
+            and (out / "candidate_scores.csv").stat().st_size > 0:
+        raise SystemExit("refusing to overwrite existing scoring tables with empty projection")
     cols = ["arm", "prompt_index", "candidate_index", "seed", "slot_id", "audio_sha256",
             "audio_seconds", "asr_best_repeat", "asr_edits", "asr_ref_phonemes",
             "asr_hyp_phonemes", "per", "songbench", "mulan", "allmusiccaps", "q3o",
             "selected", "selection_id", "evaluator_id", "config_id", "status", "missing_reason"]
-    with (out / "candidate_scores.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-        w.writeheader()
-        for r in sorted(candidate_rows.values(), key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"])):
-            w.writerow(r)
-    with (out / "asr_repeats.jsonl").open("w") as f:
-        for r in sorted(asr_repeats, key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"], x["repeat_index"])):
-            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    with (out / "metric_results.jsonl").open("w") as f:
-        for r in sorted(metric_results, key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"], x["metric"])):
-            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+    import io
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
+    w.writeheader()
+    for r in sorted(candidate_rows.values(), key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"])):
+        w.writerow(r)
+    write_text_atomic(out / "candidate_scores.csv", buf.getvalue())
+    write_text_atomic(out / "asr_repeats.jsonl", "".join(
+        json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
+        for r in sorted(asr_repeats, key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"], x["repeat_index"]))))
+    write_text_atomic(out / "metric_results.jsonl", "".join(
+        json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
+        for r in sorted(metric_results, key=lambda x: (x["arm"], x["prompt_index"], x["candidate_index"], x["metric"]))))
+    write_text_atomic(out / "failures.jsonl", "".join(
+        json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in failures))
     sel_cols = ["arm", "prompt_index", "candidate_index", "seed", "slot_id", "audio_sha256",
                 "per_tuple_c0", "per_tuple_c1", "winner_candidate_index", "selection_tuple",
                 "selection_id", "per", "songbench", "mulan", "allmusiccaps", "q3o",
                 "evaluator_id", "config_id"]
     for arm in ("A", "B"):
-        with (out / f"selected_192_{arm}.csv").open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=sel_cols, extrasaction="ignore")
-            w.writeheader()
-            for r in sorted(selected_rows[arm], key=lambda x: x["prompt_index"]):
-                w.writerow(r)
+        buf = io.StringIO(newline="")
+        w = csv.DictWriter(buf, fieldnames=sel_cols, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        for r in sorted(selected_rows[arm], key=lambda x: x["prompt_index"]):
+            w.writerow(r)
+        write_text_atomic(out / f"selected_192_{arm}.csv", buf.getvalue())
     # coverage
-    plan = list(csv.DictReader((Q / "protocol" / "wsb_slots.csv").open()))
     complete_idx = {(r["arm"], int(r["prompt_index"]), int(r["candidate_index"])) for r in candidate_rows.values()}
-    with (out / "coverage.csv").open("w", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["arm", "metric", "planned", "completed", "selected_planned",
-                    "selected_completed", "missing", "missing_reason", "status"])
-        for arm in ("A", "B"):
-            planned = sum(1 for p in plan if p["arm"] == arm)
-            done = sum(1 for (a, i, j) in complete_idx if a == arm)
-            sel_done = len(selected_rows[arm])
-            for m in ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O"):
-                md = sum(1 for r in metric_results if r["arm"] == arm and r["metric"] == m and r["value"] is not None)
-                ms = sum(1 for r in selected_rows[arm] if r[{"PER": "per", "SongBench": "songbench",
-                                                             "MuQ-MuLan": "mulan", "AllMusicCaps": "allmusiccaps",
-                                                             "Q3O": "q3o"}[m]] is not None)
-                w.writerow([arm, m, planned, md, 192, ms, planned - md, "pending_generation_or_scoring",
-                            "COMPLETE" if md == planned and ms == 192 else "PARTIAL"])
+    buf = io.StringIO(newline="")
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["arm", "metric", "planned", "completed", "selected_planned",
+                "selected_completed", "missing", "missing_reason", "status"])
+    for arm in ("A", "B"):
+        planned = sum(1 for p in plan_rows if p["arm"] == arm)
+        for m in ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O"):
+            md = sum(1 for r in metric_results if r["arm"] == arm and r["metric"] == m
+                     and r["value"] is not None and r.get("status") == "complete")
+            ms = sum(1 for r in selected_rows[arm]
+                     if r[{"PER": "per", "SongBench": "songbench", "MuQ-MuLan": "mulan",
+                           "AllMusicCaps": "allmusiccaps", "Q3O": "q3o"}[m]] is not None)
+            w.writerow([arm, m, planned, md, 192, ms, planned - md, "pending_generation_or_scoring",
+                        "COMPLETE" if md == planned and ms == 192 else "PARTIAL"])
+    write_text_atomic(out / "coverage.csv", buf.getvalue())
     # summary json for bootstrap/analysis
     summary = {"schema": "yue2-qual-scores-summary/1", "evaluator_id": args.evaluator_id,
                "candidates": len(candidate_rows), "asr_repeats": len(asr_repeats),
-               "metric_results": len(metric_results),
+               "metric_results": len(metric_results), "failures": len(failures),
                "selected": {a: len(selected_rows[a]) for a in ("A", "B")}}
-    (out / "coverage_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    write_text_atomic(out / "coverage_summary.json", json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))
     return 0
 

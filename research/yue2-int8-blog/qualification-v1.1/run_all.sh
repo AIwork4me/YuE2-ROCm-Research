@@ -37,14 +37,32 @@ case "$cmd" in
       --upstream-song "${STATE}/inputs/upstream_song.json" \
       "${@:2}" 2>&1 | tee -a "${LOG_DIR}/wsb.log"
     ;;
+  publish)
+    python3 "${Q}/scripts/publisher.py" --state-root "${STATE}" "${@:2}"
+    ;;
   score)
+    set +e
     python3 "${Q}/scripts/score_and_collect.py" --state-root "${STATE}/wsb" "${@:2}"
+    rc=$?
+    set -e
+    python3 "${Q}/scripts/publisher.py" --state-root "${STATE}" --force || true
+    exit "${rc}"
     ;;
   all)
     bash "$0" vae
     bash "$0" mechanism
+    # Single GPU owner plus a serial publisher consumer: generation writes
+    # publish_requests.jsonl and the outbox consumer commits/pushes/reads back
+    # without blocking the GPU. The daemon is stopped at stage end.
+    python3 "${Q}/scripts/publisher.py" --state-root "${STATE}" --daemon --interval 30 > "${LOG_DIR}/publisher.log" 2>&1 &
+    pubpid=$!
+    trap 'kill ${pubpid} 2>/dev/null || true' EXIT
     bash "$0" wsb
     bash "$0" score
+    kill ${pubpid} 2>/dev/null || true
+    wait ${pubpid} 2>/dev/null || true
+    trap - EXIT
+    python3 "${Q}/scripts/publisher.py" --state-root "${STATE}" --force
     ;;
   *)
     echo "usage: $0 {status|vae|mechanism|wsb|score|all}" >&2

@@ -1,14 +1,9 @@
 {
   "schema": "yue2-qual-bootstrap/1",
-  "resamples": 20000,
+  "resamples": 2000,
   "seed": 74074,
   "unit": "prompt (both arms + both candidates resampled together)",
-  "strata": {
-    "zh": 1,
-    "en": 0
-  },
   "candidate_prompt_count": 2,
-  "complete_prompts": 1,
   "metrics": {
     "per": {
       "selected": {
@@ -37,7 +32,18 @@
         "ci95_high": 0.0,
         "ci98_one_sided99_low": 0.0,
         "ci98_one_sided99_high": 0.0,
-        "bootstrap_n": 20000
+        "bootstrap_n": 2000
+      },
+      "paired_prompt_count": 1,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 1,
+        "B": 1
+      },
+      "bootstrap_strata": {
+        "zh": 1,
+        "en": 0
       }
     },
     "songbench": {
@@ -67,7 +73,18 @@
         "ci95_high": -0.03607320785522461,
         "ci98_one_sided99_low": -0.03607320785522461,
         "ci98_one_sided99_high": -0.03607320785522461,
-        "bootstrap_n": 20000
+        "bootstrap_n": 2000
+      },
+      "paired_prompt_count": 1,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 1,
+        "B": 1
+      },
+      "bootstrap_strata": {
+        "zh": 1,
+        "en": 0
       }
     },
     "mulan": {
@@ -97,7 +114,18 @@
         "ci95_high": -0.02859756350517273,
         "ci98_one_sided99_low": -0.02859756350517273,
         "ci98_one_sided99_high": -0.02859756350517273,
-        "bootstrap_n": 20000
+        "bootstrap_n": 2000
+      },
+      "paired_prompt_count": 1,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 1,
+        "B": 1
+      },
+      "bootstrap_strata": {
+        "zh": 1,
+        "en": 0
       }
     },
     "allmusiccaps": {
@@ -127,7 +155,18 @@
         "ci95_high": 0.02575916051864624,
         "ci98_one_sided99_low": 0.02575916051864624,
         "ci98_one_sided99_high": 0.02575916051864624,
-        "bootstrap_n": 20000
+        "bootstrap_n": 2000
+      },
+      "paired_prompt_count": 1,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 1,
+        "B": 1
+      },
+      "bootstrap_strata": {
+        "zh": 1,
+        "en": 0
       }
     },
     "q3o": {
@@ -151,7 +190,14 @@
           "n": 0
         }
       },
-      "delta_selected": {}
+      "delta_selected": {},
+      "paired_prompt_count": 0,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 0,
+        "B": 0
+      }
     }
   },
   "noninferiority_reference": {
@@ -175,7 +221,9 @@
       "limit": 0.25,
       "passed": null,
       "complete": false,
-      "reason": "incomplete paired coverage"
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 0,
+      "provisional_bound": null
     },
     "mulan": {
       "limit": 0.03,
@@ -194,5 +242,13 @@
       "provisional_bound": 0.02575916051864624
     }
   },
-  "all_five_joint_pass": false
+  "all_five_joint_pass": false,
+  "all_five_joint_status": "INCOMPLETE",
+  "paired_selected_intersections": {
+    "per": 1,
+    "songbench": 1,
+    "mulan": 1,
+    "allmusiccaps": 1,
+    "q3o": 0
+  }
 }

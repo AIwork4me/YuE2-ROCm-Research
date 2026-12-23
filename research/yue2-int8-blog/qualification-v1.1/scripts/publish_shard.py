@@ -111,7 +111,11 @@ def main() -> int:
         "arm_counts": {a: sum(1 for r in batch if r["arm"] == a) for a in ("A", "B")},
     })
     index["published_slot_ids"] = sorted(published | {f"{r['arm']}:{r['slot_id']}" for r in batch})
-    index_path.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    tmp_index = index_path.with_suffix(".json.tmp")
+    tmp_index.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    with tmp_index.open("rb") as _f:
+        os.fsync(_f.fileno())
+    tmp_index.replace(index_path)
     # deterministically rebuild complete generation views from immutable shards
     all_rows = []
     for sh in index["shards"]:
@@ -121,10 +125,14 @@ def main() -> int:
         all_rows.extend(json.loads(x) for x in p.read_text().splitlines() if x.strip())
     gen_dir = Q / "evidence" / "generation"
     gen_dir.mkdir(parents=True, exist_ok=True)
-    with (gen_dir / "runs.jsonl").open("w") as f:
+    runs_tmp = gen_dir / "runs.jsonl.tmp"
+    with runs_tmp.open("w") as f:
         for r in all_rows:
             f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    with (gen_dir / "slots.csv").open("w", newline="") as f:
+        f.flush(); os.fsync(f.fileno())
+    runs_tmp.replace(gen_dir / "runs.jsonl")
+    slots_tmp = gen_dir / "slots.csv.tmp"
+    with slots_tmp.open("w", newline="") as f:
         cols = ["arm", "slot_id", "block", "slot_ordinal", "prompt_index",
                 "candidate_index", "seed", "pair_id", "status", "attempts_used",
                 "client_wall_s", "server_inference_s", "peak_vram_bytes",
@@ -133,6 +141,8 @@ def main() -> int:
         w.writeheader()
         for r in sorted(all_rows, key=lambda x: (x["arm"], x["slot_ordinal"])):
             w.writerow(r)
+        f.flush(); os.fsync(f.fileno())
+    slots_tmp.replace(gen_dir / "slots.csv")
     # status update
     status_path = Q / "STATUS.json"
     status = json.loads(status_path.read_text())
@@ -164,13 +174,10 @@ def main() -> int:
         if not ok_push:
             print("PUSH_FAILED", err[-1000:])
             return 2
-        # remote readback of this shard via GitHub API
-        out = subprocess.check_output(
-            ["gh", "api", f"repos/AIwork4me/YuE2-ROCm-Research/contents/"
-                          f"research/yue2-int8-blog/qualification-v1.1/evidence/shards/{fname}?ref={new_sha}"])
-        meta = json.loads(out)
-        import base64
-        remote_bytes = base64.b64decode(meta["content"])
+        # Remote readback using raw media type (no base64 content limit).
+        sys.path.insert(0, str(Q / "scripts"))
+        from remote_readback import readback_path
+        remote_bytes = readback_path(f"evidence/shards/{fname}", new_sha)
         remote_sha = hashlib.sha256(remote_bytes).hexdigest()
         ok = remote_sha == fsha and len(remote_bytes.splitlines()) == len(batch)
         receipt = {

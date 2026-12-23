@@ -20,6 +20,29 @@ METRICS = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
 FORBIDDEN_TEXT_KEYS = {"lyrics", "reference_lyrics", "transcript", "asr_text",
                        "text", "phonemes", "raw_text", "raw_chunks",
                        "generation_prompt", "lyrics_raw"}
+METRIC_UNITS = {"PER": "fraction", "SongBench": "0-10", "MuQ-MuLan": "cosine",
+                "AllMusicCaps": "cosine", "Q3O": "0-5"}
+METRIC_RANGES = {"PER": (0.0, None), "SongBench": (0.0, 10.0),
+                 "MuQ-MuLan": (-1.000001, 1.000001),
+                 "AllMusicCaps": (-1.000001, 1.000001), "Q3O": (0.0, 5.0)}
+
+
+def finite_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
+
+
+def sha_ok(v) -> bool:
+    return isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+
+
+def parse_finite(v):
+    if v in ("", "None", None) or isinstance(v, bool):
+        return None
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
 
 
 def read_jsonl(path: Path):
@@ -151,10 +174,20 @@ def validate(root: Path, mode: str) -> dict:
         per = r.get("per")
         if not isinstance(ref, int) or ref <= 0 or not isinstance(edits, int):
             errors.append(f"bad PER denominator {key}")
-        elif per is None or abs(float(per) - edits / ref) > 1e-9:
+        elif not finite_num(per) or abs(float(per) - edits / ref) > 1e-9:
             errors.append(f"wrong PER denominator/arithmetic {key}")
+        if r.get("status") != "complete":
+            errors.append(f"ASR repeat not complete {key}: {r.get('status')}")
+        if not sha_ok(r.get("audio_sha256")) or not sha_ok(r.get("prepared_mp3_sha256")):
+            errors.append(f"ASR audio hashes missing/invalid {key}")
+        if r.get("truncated") and r.get("eos"):
+            errors.append(f"ASR truncated/EOS contradiction {key}")
         if r.get("arm") not in ("A", "B"):
             errors.append(f"bad ASR arm {key}")
+        p = plan.get((r.get("arm"), int(r.get("prompt_index", -1)),
+                      int(r.get("candidate_index", -1))))
+        if not p or p["slot_id"] != r.get("slot_id") or int(p["seed"]) != int(r.get("seed", -1)):
+            errors.append(f"ASR roster/seed mismatch {key}")
     for ckey, rows in asr_by_cand.items():
         reps = sorted(r.get("repeat_index") for r in rows)
         if reps != [0, 1, 2, 3]:
@@ -179,13 +212,37 @@ def validate(root: Path, mode: str) -> dict:
         cand[key] = r
         if key not in plan:
             errors.append(f"candidate not in plan {key}")
+            continue
+        p = plan[key]
+        if r.get("slot_id") != p["slot_id"] or int(r.get("seed", -1)) != int(p["seed"]):
+            errors.append(f"candidate roster/seed mismatch {key}")
+        if not sha_ok(r.get("audio_sha256")):
+            errors.append(f"candidate audio hash invalid {key}")
         reps = asr_by_cand.get(key, [])
+        for rep in reps:
+            if rep.get("audio_sha256") != r.get("audio_sha256"):
+                errors.append(f"candidate/ASR audio hash mismatch {key}")
+            if rep.get("slot_id") != p["slot_id"] or int(rep.get("seed", -1)) != int(p["seed"]):
+                errors.append(f"candidate/ASR identity mismatch {key}")
         if len(reps) == 4 and r.get("per") not in ("", "None"):
-            best = min(reps, key=lambda x: (float(x["per"]), int(x["edits"]),
-                                            abs(int(x["hyp_phonemes"]) - int(x["reference_phonemes"])),
-                                            int(x["repeat_index"])))
-            if abs(float(r["per"]) - float(best["per"])) > 1e-12 or int(r["asr_edits"]) != int(best["edits"]):
-                errors.append(f"candidate PER not independent best repeat {key}")
+            if parse_finite(r.get("per")) is None:
+                errors.append(f"candidate PER non-finite {key}")
+            else:
+                best = min(reps, key=lambda x: (float(x["per"]), int(x["edits"]),
+                                                abs(int(x["hyp_phonemes"]) - int(x["reference_phonemes"])),
+                                                int(x["repeat_index"])))
+                if abs(float(r["per"]) - float(best["per"])) > 1e-12 or int(r["asr_edits"]) != int(best["edits"]):
+                    errors.append(f"candidate PER not independent best repeat {key}")
+        for col in ("songbench", "mulan", "allmusiccaps", "q3o"):
+            v = r.get(col)
+            if v not in ("", "None", None) and parse_finite(v) is None:
+                errors.append(f"candidate {col} non-finite {key}")
+        present_vals = [r.get(c) not in ("", "None", None)
+                        for c in ("per", "songbench", "mulan", "allmusiccaps", "q3o")]
+        if r.get("status") == "complete" and not all(present_vals):
+            errors.append(f"candidate marked complete with missing metrics {key}")
+        if all(present_vals) and r.get("status") != "complete":
+            errors.append(f"candidate has all metrics but status not complete {key}")
     counts["candidate_scores"] = len(cand)
     if mode == "FINAL" and len(cand) != 768:
         errors.append(f"candidate scores {len(cand)} != 768")
@@ -193,6 +250,7 @@ def validate(root: Path, mode: str) -> dict:
     # metric results
     mres = read_jsonl(root / "evidence/scoring/metric_results.jsonl")
     mseen = {}
+    valid_metric_keys = set()
     for r in mres:
         for fk in forbidden_keys(r):
             errors.append(f"forbidden text field metric:{fk}")
@@ -201,22 +259,90 @@ def validate(root: Path, mode: str) -> dict:
         if key in mseen:
             errors.append(f"duplicate metric result {key}")
         mseen[key] = r
-        if r.get("metric") not in METRICS:
-            errors.append(f"unknown metric {r.get('metric')}")
-        if r.get("metric") == "Q3O" and r.get("value") is not None:
-            # reject silent 30-second audio truncation if duration metadata is present
+        metric = r.get("metric")
+        if metric not in METRICS:
+            errors.append(f"unknown metric {metric}")
+            continue
+        ckey = key[:3]
+        p = plan.get(ckey)
+        c = cand.get(ckey)
+        if not p:
+            errors.append(f"metric result not in plan {key}")
+        if c is None:
+            errors.append(f"metric result missing candidate row {key}")
+        elif p is None:
+            errors.append(f"metric result lacks plan row {key}")
+        else:
+            if r.get("slot_id") != p["slot_id"] or int(r.get("seed", -1)) != int(p["seed"]):
+                errors.append(f"metric roster/seed mismatch {key}")
+            if r.get("audio_sha256") != c.get("audio_sha256") or not sha_ok(r.get("audio_sha256")):
+                errors.append(f"metric audio hash binding mismatch {key}")
+        if r.get("unit") != METRIC_UNITS[metric]:
+            errors.append(f"metric unit mismatch {key}: {r.get('unit')!r} != {METRIC_UNITS[metric]!r}")
+        status = r.get("status")
+        val = r.get("value")
+        if val is None:
+            if status == "complete":
+                errors.append(f"metric complete with empty value {key}")
+        else:
+            if status != "complete":
+                errors.append(f"metric has value but status not complete {key}: {status}")
+            if not finite_num(val):
+                errors.append(f"metric non-finite value {key}")
+            else:
+                lo, hi = METRIC_RANGES[metric]
+                if float(val) < lo or (hi is not None and float(val) > hi):
+                    errors.append(f"metric value out of range/unit mismatch {key}: {val}")
+                if status == "complete":
+                    valid_metric_keys.add(key)
+        if metric == "PER" and val is not None:
+            num, den = r.get("numerator"), r.get("denominator")
+            if not isinstance(num, int) or not isinstance(den, int) or den <= 0 \
+                    or abs(float(val) - num / den) > 1e-12:
+                errors.append(f"metric PER numerator/denominator mismatch {key}")
+        if metric == "Q3O" and val is not None:
+            # reject silent 30-second audio truncation and full-audio mismatch
             aud_s = (r.get("sub_scores") or {}).get("audio_seconds")
-            if aud_s is not None and float(aud_s) <= 30.0:
-                errors.append(f"Q3O truncated to <=30s {key}")
+            if aud_s is not None:
+                if not finite_num(aud_s) or float(aud_s) <= 30.0:
+                    errors.append(f"Q3O truncated to <=30s {key}")
+                else:
+                    gen = gen_by_slot.get((key[0], p["slot_id"])) if p else None
+                    frames = ((gen or {}).get("audio") or {}).get("frames")
+                    if isinstance(frames, int) and frames > 30 * 48000:
+                        expected_s = frames / 48000.0
+                        if float(aud_s) < expected_s - 1.0:
+                            errors.append(f"Q3O audio shorter than generated full duration {key}: "
+                                          f"{aud_s} < {expected_s}")
+    # candidate table metric values must be the exact values from metric_results
+    col_for = {"PER": "per", "SongBench": "songbench", "MuQ-MuLan": "mulan",
+               "AllMusicCaps": "allmusiccaps", "Q3O": "q3o"}
+    for (arm, i, j), c in cand.items():
+        for metric, col in col_for.items():
+            mr = mseen.get((arm, i, j, metric))
+            cv = parse_finite(c.get(col))
+            mv = parse_finite(mr.get("value")) if mr else None
+            if cv is not None and mv is None:
+                errors.append(f"candidate metric missing from metric_results {arm}:{i}:{j}:{metric}")
+            elif cv is not None and abs(cv - mv) > 1e-9:
+                errors.append(f"candidate/metric result value mismatch {arm}:{i}:{j}:{metric}")
+            elif mr and mr.get("status") == "complete" and cv is None:
+                errors.append(f"metric complete but candidate value empty {arm}:{i}:{j}:{metric}")
     counts["metric_results"] = len(mres)
-    counts["metric_results_valid_values"] = sum(1 for r in mres if r.get("value") is not None and r.get("status") == "complete")
+    counts["metric_results_valid_values"] = len(valid_metric_keys)
     if mode == "FINAL" and len(mres) != 3840:
         errors.append(f"metric results {len(mres)} != 3840")
     for m in METRICS:
-        had = sum(1 for k in mseen if k[3] == m)
+        had = sum(1 for k in valid_metric_keys if k[3] == m)
         counts[f"metric_{m}"] = had
+        counts[f"metric_{m}_rows"] = sum(1 for k in mseen if k[3] == m)
+        if mode == "FINAL" and had != 768:
+            errors.append(f"FINAL metric {m} valid values {had} != 768")
+    if mode == "FINAL" and len(valid_metric_keys) != 3840:
+        errors.append(f"FINAL valid metric values {len(valid_metric_keys)} != 3840")
 
-    # selection consistency
+    # selection consistency and complete per-metric selected intersections
+    selected_valid_prompts = {a: {m: set() for m in METRICS} for a in ("A", "B")}
     for arm in ("A", "B"):
         sel = read_csv(root / "evidence/scoring" / f"selected_192_{arm}.csv")
         sel_seen = set()
@@ -228,9 +354,11 @@ def validate(root: Path, mode: str) -> dict:
                 continue
             if i in sel_seen:
                 errors.append(f"duplicate selected prompt {arm}:{i}")
+                continue
             sel_seen.add(i)
             opts = [cand.get((arm, i, c)) for c in (0, 1)]
             if any(x is None or x.get("per") in ("", "None") for x in opts):
+                errors.append(f"selected row lacks complete PER candidate pair {arm}:{i}")
                 continue
             def sk(x):
                 return (float(x["per"]), int(x["asr_edits"]),
@@ -239,9 +367,39 @@ def validate(root: Path, mode: str) -> dict:
             win = min(opts, key=sk)
             if int(win["candidate_index"]) != j:
                 errors.append(f"selection differs from frozen best-of-2 {arm}:{i}")
+            if win.get("selected") not in ("True", True, "true"):
+                errors.append(f"selected winner not flagged in candidate table {arm}:{i}")
+            for metric, col in col_for.items():
+                sv = parse_finite(r.get(col))
+                cv = parse_finite(win.get(col))
+                mr = mseen.get((arm, i, j, metric))
+                mv = parse_finite(mr.get("value")) if mr else None
+                if sv is not None:
+                    if cv is None or abs(sv - cv) > 1e-9:
+                        errors.append(f"selected value differs from candidate {arm}:{i}:{metric}")
+                    if mv is None or abs(sv - mv) > 1e-9:
+                        errors.append(f"selected value differs from metric result {arm}:{i}:{metric}")
+                    if mr and mr.get("status") == "complete":
+                        selected_valid_prompts[arm][metric].add(i)
+                    else:
+                        errors.append(f"selected value has non-complete metric {arm}:{i}:{metric}")
+                elif mr and mr.get("status") == "complete":
+                    errors.append(f"selected row empty despite complete metric {arm}:{i}:{metric}")
         counts[f"selected_{arm}"] = len(sel)
         if mode == "FINAL" and len(sel) != 192:
             errors.append(f"selected {arm} {len(sel)} != 192")
+        for metric in METRICS:
+            nvp = len(selected_valid_prompts[arm][metric])
+            counts[f"selected_{arm}_{metric}_valid"] = nvp
+            if mode == "FINAL" and nvp != 192:
+                errors.append(f"FINAL selected {arm} {metric} complete values {nvp} != 192")
+    for metric in METRICS:
+        pa = selected_valid_prompts["A"][metric]
+        pb = selected_valid_prompts["B"][metric]
+        inter = pa & pb
+        counts[f"paired_selected_{metric}"] = len(inter)
+        if mode == "FINAL" and len(inter) != 192:
+            errors.append(f"FINAL paired selected {metric} intersection {len(inter)} != 192")
 
     # cross-arm copy detection (two arms must not be wholesale copies)
     by_audio = {a: set() for a in ("A", "B")}

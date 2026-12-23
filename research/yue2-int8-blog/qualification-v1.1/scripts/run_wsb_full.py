@@ -58,6 +58,80 @@ def stop_process(proc: subprocess.Popen) -> None:
             proc.wait(timeout=10)
 
 
+def _load_jsonl(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+
+
+def reconcile_completed(state: Path, ledger: Path) -> int:
+    """Repair crash window after candidate rename / before ledger append.
+
+    A promoted candidate directory is accepted only when both result.json and
+    public_record.json exist. Missing ledger rows are re-appended from the
+    committed public_record (never synthesized from partial output), and a
+    completed .partial directory with public_record is promoted first.
+    """
+    completed_path = ledger / "completed.jsonl"
+    rows = _load_jsonl(completed_path)
+    seen = set()
+    clean = []
+    for r in rows:
+        key = (r.get("arm"), r.get("slot_id"))
+        if key in seen:
+            continue
+        seen.add(key)
+        clean.append(r)
+    if len(clean) != len(rows):
+        tmp = completed_path.with_name(completed_path.name + f".{os.getpid()}.tmp")
+        tmp.write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
+                               for r in clean))
+        with tmp.open("rb") as f:
+            os.fsync(f.fileno())
+        tmp.replace(completed_path)
+    # Promote an already-complete partial (crash before rename).
+    for arm in ("A", "B"):
+        croot = state / "candidates" / arm
+        if not croot.is_dir():
+            continue
+        for pdir in sorted(croot.glob("*.partial")):
+            final_dir = croot / pdir.name[:-len(".partial")]
+            if (pdir / "result.json").is_file() and (pdir / "public_record.json").is_file():
+                if final_dir.exists():
+                    qdir = state / "quarantine" / f"{final_dir.name}_reconcile_{int(time.time())}"
+                    qdir.parent.mkdir(parents=True, exist_ok=True)
+                    final_dir.rename(qdir)
+                pdir.rename(final_dir)
+                print(f"[reconcile] promoted completed partial {arm} {final_dir.name}", flush=True)
+    repaired = 0
+    for arm in ("A", "B"):
+        croot = state / "candidates" / arm
+        if not croot.is_dir():
+            continue
+        for fdir in sorted(croot.iterdir()):
+            if not fdir.is_dir() or fdir.name.endswith(".partial"):
+                continue
+            pub = fdir / "public_record.json"
+            res = fdir / "result.json"
+            if not (pub.is_file() and res.is_file()):
+                continue
+            rec = json.loads(pub.read_text())
+            if rec.get("arm") != arm or rec.get("slot_id") != fdir.name or rec.get("status") != "success":
+                raise RuntimeError(f"invalid public_record during reconciliation: {fdir}")
+            key = (arm, rec["slot_id"])
+            if key in seen:
+                continue
+            append_jsonl(completed_path, rec)
+            seen.add(key)
+            repaired += 1
+            print(f"[reconcile] appended missing completed ledger row {arm} {rec['slot_id']}", flush=True)
+    if repaired:
+        append_jsonl(ledger / "publish_requests.jsonl", {
+            "timestamp_utc": utcnow(), "reason": "crash_reconcile",
+            "repaired_slots": repaired, "completed_total": len(seen)})
+    return len(seen)
+
+
 def public_run_record(meta: dict) -> dict:
     keep = {
         "schema": "yue2-qual-wsb-generation-record/1",
@@ -150,9 +224,10 @@ def main() -> int:
     runtime_env = dict(os.environ)
     base_url = f"http://127.0.0.1:{args.port}"
     warm_prompt = parse_prompt(args.upstream_song)
-    published_count = 0
-    if (ledger / "completed.jsonl").is_file():
-        published_count = sum(1 for _ in (ledger / "completed.jsonl").open())
+    # Repair any crash between candidate promotion and durable ledger commit,
+    # then count cumulative and this-invocation additions separately.
+    published_count = reconcile_completed(state, ledger)
+    batch_published_count = 0
     try:
         for block in range(1, 13):
             if args.only_block and block != args.only_block:
@@ -310,7 +385,36 @@ def main() -> int:
                             }
                             append_jsonl(ledger / "attempts.jsonl", attempt_rec)
                             if not errs:
-                                # atomic promote
+                                # Persist the public record inside the candidate
+                                # directory before the atomic directory rename.
+                                # A crash after rename is then repairable from the
+                                # committed public_record on restart.
+                                res_partial = json.loads((partial / "result.json").read_text())
+                                meta = {
+                                    "schema": "yue2-qual-wsb-meta/1", "status": "success",
+                                    "arm": arm, "block": block, "slot_ordinal": int(s["ordinal"]),
+                                    "prompt_index": i, "candidate_index": j, "seed": seed,
+                                    "pair_id": s["pair_id"], "slot_id": s["slot_id"],
+                                    "attempts_used": attempts,
+                                    "started_utc": started, "finished_utc": finished,
+                                    "client_wall_s": round(wall, 6),
+                                    "server_inference_s": resp.get("inference_time_s"),
+                                    "peak_memory_mb": resp.get("peak_memory_mb"),
+                                    "yue2_timing": resp.get("yue2_timing"),
+                                    "yue2_stage_seconds": resp.get("yue2_stage_seconds"),
+                                    "vae_decode_seconds": resp.get("yue2_vae_decode_seconds"),
+                                    "vae_write_seconds": resp.get("yue2_vae_write_seconds"),
+                                    "peak_vram": vpeak,
+                                    "audio": res_partial["audio"],
+                                    "stop": res_partial["stop"],
+                                    "artifacts": {k: v["sha256"] for k, v in res_partial["artifacts"].items()},
+                                    "identity_digest": identity_digest,
+                                    "runtime_identity": rt,
+                                    "effective_request": eff,
+                                    "config_hash": sha256_file(partial / "config.json"),
+                                }
+                                pub = public_run_record(meta)
+                                atomic_json(partial / "public_record.json", pub)
                                 os.sync()
                                 partial.rename(final_dir)
                                 ok = True
@@ -332,40 +436,19 @@ def main() -> int:
                                 "errors": last_err})
                             continue
                         res = json.loads((final_dir / "result.json").read_text())
-                        meta = {
-                            "schema": "yue2-qual-wsb-meta/1", "status": "success",
-                            "arm": arm, "block": block, "slot_ordinal": int(s["ordinal"]),
-                            "prompt_index": i, "candidate_index": j, "seed": seed,
-                            "pair_id": s["pair_id"], "slot_id": s["slot_id"],
-                            "attempts_used": attempts,
-                            "started_utc": started, "finished_utc": finished,
-                            "client_wall_s": round(wall, 6),
-                            "server_inference_s": resp.get("inference_time_s"),
-                            "peak_memory_mb": resp.get("peak_memory_mb"),
-                            "yue2_timing": resp.get("yue2_timing"),
-                            "yue2_stage_seconds": resp.get("yue2_stage_seconds"),
-                            "vae_decode_seconds": resp.get("yue2_vae_decode_seconds"),
-                            "vae_write_seconds": resp.get("yue2_vae_write_seconds"),
-                            "peak_vram": vpeak,
-                            "audio": res["audio"],
-                            "stop": res["stop"],
-                            "artifacts": {k: v["sha256"] for k, v in res["artifacts"].items()},
-                            "identity_digest": identity_digest,
-                            "runtime_identity": rt,
-                            "effective_request": eff,
-                            "config_hash": sha256_file(final_dir / "config.json"),
-                        }
-                        atomic_json(final_dir / "public_record.json", public_run_record(meta))
-                        append_jsonl(ledger / "completed.jsonl", public_run_record(meta))
+                        append_jsonl(ledger / "completed.jsonl", pub)
                         published_count += 1
-                        print(f"  [ok #{published_count}] {arm} {s['slot_id']} "
+                        batch_published_count += 1
+                        print(f"  [ok #{published_count} (+{batch_published_count} this run)] {arm} {s['slot_id']} "
                               f"{wall:.1f}s audio={res['audio_seconds']:.1f}s "
                               f"stop={res['stop']['abc']['stop_reason']}/{res['stop']['semantic']['stop_reason']}", flush=True)
-                        if published_count == 1 or published_count % 16 == 0:
+                        if batch_published_count == 1 or batch_published_count % 16 == 0:
                             append_jsonl(ledger / "publish_requests.jsonl", {
-                                "timestamp_utc": utcnow(), "reason": "first_valid" if published_count == 1 else "count_16",
+                                "timestamp_utc": utcnow(),
+                                "reason": "first_valid_this_run" if batch_published_count == 1 else "count_16_this_run",
+                                "batch_added": batch_published_count,
                                 "completed_total": published_count})
-                        if args.max_slots and published_count >= args.max_slots:
+                        if args.max_slots and batch_published_count >= args.max_slots:
                             raise SystemExit(0)
                 finally:
                     stop_process(proc)
