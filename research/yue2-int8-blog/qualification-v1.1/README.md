@@ -33,17 +33,20 @@ executed. See [`STATUS.json`](STATUS.json) for live coverage and ETA.
 
 ## Live partial mechanism results (provisional, from pushed ledger)
 
-Main ODE32 10 repeats (same upstream prompt/seed 831001, default VAE, ABC128/semantic1024):
-server inference median **A 28.01 s / R 31.17 s / B 25.60 s**; paired median ratios
-**A/R 0.898×** (INT8 Python path 11.3% slower than BF16), **R/B 1.218×**
-(fused HIP activation quantization 17.9% faster than author Python path),
-**A/B 1.094×**. Full rows and all groups:
-[`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
+Completed groups (each 10 repeats, same upstream prompt/seed, default VAE, ABC128/semantic 1024; repeats are run-to-run not independent lyrics):
+
+| Group | A BF16 median | R INT8-Python median | B INT8-fused median | A/R | R/B | A/B |
+|---|---:|---:|---:|---:|---:|---:|
+| Main ODE32 | 28.01 s | 31.17 s | 25.60 s | 0.899× | 1.218× | 1.094× |
+| Aux ODE2 | 21.69 s | 24.88 s | 19.31 s | 0.872× | 1.289× | 1.124× |
+
+Full rows and all groups: [`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
 [`mechanism_summary.json`](evidence/performance/mechanism_summary.json) ·
 [`mechanism_pairs.csv`](evidence/performance/mechanism_pairs.csv).
-Formal mechanism coverage at this commit: 31/93 slots (main group complete;
-aux/length/natural groups continuing). The historical 1.277× is superseded by
-this frozen measurement and will be discussed with its changed context.
+Formal mechanism coverage at this commit: 60/93 slots (main + aux groups
+complete; length/natural groups continuing). The historical 1.277× is
+superseded by this frozen measurement (aux R/B 1.289×, main R/B 1.218×) and
+will be discussed with its changed context.
 
 ## Scope and non-negotiables
 

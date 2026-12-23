@@ -133,8 +133,8 @@ def main() -> int:
                     cnd = np.load(cand_p)
                     m = cmp_audio(ref, cnd)
                     # PCM24 hashes from written FLACs
-                    rall = list(v0_dir.glob(f"{lid}_r*.flac"))
-                    call = list(d.glob(f"{lid}_r*.flac"))
+                    rall = list(v0_dir.glob(f"{lid}.flac"))
+                    call = list(d.glob(f"{lid}.flac"))
                     if rall and call:
                         rinfo = sf.read(str(rall[0]), dtype="int32", always_2d=True)[0]
                         cinfo = sf.read(str(call[0]), dtype="int32", always_2d=True)[0]

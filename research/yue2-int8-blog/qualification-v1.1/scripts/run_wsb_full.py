@@ -121,9 +121,15 @@ def main() -> int:
                     default=Path(os.environ.get("YUE2_UPSTREAM_SONG", "inputs/upstream_song.json")))
     args = ap.parse_args()
     vae_sha = "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
-    manifest_rows = [json.loads(x) for x in args.manifest.read_text().splitlines() if x.strip()]
+    manifest_raw = args.manifest.read_bytes()
+    if hashlib.sha256(manifest_raw).hexdigest() != "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0":
+        raise ValueError("reproduction_manifest hash mismatch")
+    manifest_rows = [json.loads(x) for x in manifest_raw.decode("utf-8").splitlines() if x.strip()]
     if len(manifest_rows) != 192 or [r["prompt_index"] for r in manifest_rows] != list(range(192)):
         raise ValueError("manifest shape invalid")
+    for r in manifest_rows:
+        if r["candidate_ar_seeds"][:2] != [831001 + r["prompt_index"], 831019 + r["prompt_index"]]:
+            raise ValueError(f"manifest seed mismatch at {r['prompt_index']}")
     slots = list(csv.DictReader((Q / "protocol" / "wsb_slots.csv").open()))
     if len(slots) != 768:
         raise ValueError("plan roster invalid")

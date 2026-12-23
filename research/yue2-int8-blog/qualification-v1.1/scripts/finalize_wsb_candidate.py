@@ -142,6 +142,8 @@ def main() -> int:
     flac_path = cand / "audio.flac"
     tmp_flac = cand / "audio.flac.tmp"
     sf.write(str(tmp_flac), clamped, sr, subtype="PCM_24", format="FLAC")
+    with tmp_flac.open("rb") as _f:
+        os.fsync(_f.fileno())
     tmp_flac.replace(flac_path)
     finfo = sf.info(str(flac_path))
     if finfo.format != "FLAC" or finfo.subtype != "PCM_24" or finfo.samplerate != 48000 or finfo.channels != 2:
@@ -297,6 +299,11 @@ def main() -> int:
         raise ValueError(f"semantic token count {len(sem)} vs timing "
                          f"{sem_stop['output_tokens']}/{sem_stop['content_tokens']}")
 
+    mono_clamped = clamped.mean(axis=1)
+    audio_rms = float(np.sqrt(np.mean(mono_clamped * mono_clamped)))
+    audio_peak = float(np.max(np.abs(clamped)))
+    audio_silence = float(np.mean(np.abs(mono_clamped) < 1e-4))
+    audio_clip = float(np.mean(np.abs(clamped) >= 0.999))
     result = {
         "status": "complete",
         "identity": request_identity,
@@ -317,7 +324,10 @@ def main() -> int:
             "pcm24_int32_samples_sha256": pcm24_samples_sha,
             "pcm24_subtype": finfo.subtype,
             "sample_rate": sr, "channels": 2, "frames": len(float_audio),
-            "peak_clamped": float(np.max(np.abs(clamped))),
+            "peak_clamped": audio_peak,
+            "rms_clamped": round(audio_rms, 8),
+            "silence_fraction_clamped": round(audio_silence, 10),
+            "clip_fraction_clamped": round(audio_clip, 10),
             "clip_fraction_pre_clamp": float(np.mean(np.abs(float_audio) >= 1.0)),
             "clamp_changed_samples": int(np.sum(clamped != float_audio)),
         },
@@ -343,6 +353,12 @@ def main() -> int:
     sys.path.insert(0, os.environ.get("WSB_EVAL_ROOT", "evaluator/wsb_eval_rocm"))
     from artifact_storage import verify_result
     verify_result(cand)
+    try:
+        dfd = os.open(str(cand), os.O_RDONLY)
+        os.fsync(dfd)
+        os.close(dfd)
+    except OSError:
+        pass
     print(json.dumps({"status": "complete", "identity": request_identity,
                       "audio_seconds": result["audio_seconds"],
                       "truncated": truncated, "quantization": quantization,

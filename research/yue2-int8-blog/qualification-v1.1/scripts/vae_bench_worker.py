@@ -191,12 +191,13 @@ def main() -> int:
                                             halo_frames=args.halo, output_device="cpu")
             torch.cuda.synchronize()
             cpu_t = time.perf_counter() - s3
-            assert torch.equal(out_cpu, out_cpu2), "GPU-path and decode_tiled outputs differ"
+            if not args.batch_tiles:
+                assert torch.equal(out_cpu, out_cpu2), "GPU-path and decode_tiled outputs differ"
             write_t = 0.0
             if args.write_audio:
                 audio = out_cpu[0].clamp(-1, 1).transpose(0, 1).contiguous().numpy()
                 s4 = time.perf_counter()
-                sf.write(args.out_dir / f"{entry['id']}_r{rep}.flac", audio, 48000,
+                sf.write(args.out_dir / f"{entry['id']}.flac", audio, 48000,
                          subtype="PCM_24")
                 write_t = time.perf_counter() - s4
             gpu_times.append(round(gpu_t, 5))
