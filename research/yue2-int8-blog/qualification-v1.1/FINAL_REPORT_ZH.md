@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 — W7900D 科学资格认证报告
 
-数据提交 `2cf3ec818e7e65577d4935260cf17ab9fc7b5192`，结论提交 `self (commit containing these reports; data parent D=2cf3ec818e7e65577d4935260cf17ab9fc7b5192)`。
+数据提交 `ba647b13226fff4696710743de825c0b4a8e88e5`，结论提交 `self (commit containing these reports; data parent D=ba647b13226fff4696710743de825c0b4a8e88e5)`。
 硬件：AMD Radeon PRO W7900D (gfx1100, 48 GB)，ROCm 10.1.0 / PyTorch 2.14.0+rocm10.1.0。
 仅 ROCm 内部对照，不建立 NVIDIA/CUDA 跨厂商等效声明；人工听评/MOS 仍为 pending。
 
@@ -8,7 +8,7 @@
 
 1. **INT8 硬件指令：** 实际派发的 YuE2 INT8 GEMV 为 **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32)；真实代码对象静态计数 16 条 DOT4、0 条 WMMA；真实 HTTP graph-replay 窗口 R/B 各 16,500 次 INT8 GEMV 分派（不是指令执行次数），融合量化 B 10,900 次、R 0 次。正式主路径**未使用 WMMA**；独立 WMMA 硬件能力测试 `all_exact=True`，但 M=1 补齐 WMMA 比 DOT4 慢 230%–596%，计算浪费 93.75%。无 PC 级动态指令计数，执行操作码为可达反汇编+真实分派推断（动态执行数 UNVERIFIED）。详见 [`evidence/isa/`](evidence/isa/)。
 
-2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组 A/B=**1.0910×**，服务端耗时下降约 8.3%（10 个同轨迹请求总节省约 23.4 s，平均每请求约 2.3 s），中位 A/B 约 1.094×；R/B=**1.2326×**（融合激活量化的系统收益）；A/R=0.8852×。完整 768 WSB/384 对的端到端加速尚未完成，已生成的完整歌曲配对结果见 `evidence/performance/r2_performance_report.json`。全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.31–1.36×，但计入融合量化后单层 A/B 约 0.79–1.08×（不能把单核倍数当作端到端倍数）。
+2. **实际性能收益（A/B 主结论）：** 固定 1024 ODE32 机制主组 A/B=**1.0910×**，服务端耗时下降约 8.3%（10 个同轨迹请求总节省约 23.4 s，平均每请求约 2.3 s），中位 A/B 约 1.094×；R/B=**1.2326×**（融合激活量化的系统收益）；A/R=0.8852×。完整 768 WSB/384 对的端到端加速尚未完成，已生成的完整歌曲配对结果见 `evidence/performance/r2_performance_report.json`。全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.28–1.48×，但计入融合量化后单层 A/B 约 0.76–1.33×（不能把单核倍数当作端到端倍数）。
 
 3. **音乐质量：** 当前公开有效候选×指标 40/3840、ASR 重复 40/3072、逐指标两臂同时有效配对 {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}；Q3O 因 70.5 GB 冻结权重缺失全部 PENDING；联合非劣性 **INCOMPLETE**，不得宣称无损或全量通过。
 
@@ -37,7 +37,7 @@
 ## 1. GitHub 实际交付
 
 - 分支 `validation/yue2-int8-blog-w7900`，Draft PR #55；固定数据提交
-  [`2cf3ec818e7e65577d4935260cf17ab9fc7b5192`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/2cf3ec818e7e65577d4935260cf17ab9fc7b5192/research/yue2-int8-blog/qualification-v1.1/)。
+  [`ba647b13226fff4696710743de825c0b4a8e88e5`](https://github.com/AIwork4me/YuE2-ROCm-Research/blob/ba647b13226fff4696710743de825c0b4a8e88e5/research/yue2-int8-blog/qualification-v1.1/)。
 - 公开根：`research/yue2-int8-blog/qualification-v1.1/`；逐行证据、分片、逐首评分表、
   复算脚本与声明索引均由公开文件构成。
 - 复算入口：`analysis/recompute_from_public.py --mode PARTIAL|FINAL`；

@@ -1,6 +1,6 @@
 # YuE2 INT8 1.1 — W7900D Scientific Qualification (English Technical Brief)
 
-Data commit `2cf3ec818e7e65577d4935260cf17ab9fc7b5192`; claims commit `self (commit containing these reports; data parent D=2cf3ec818e7e65577d4935260cf17ab9fc7b5192)`.
+Data commit `ba647b13226fff4696710743de825c0b4a8e88e5`; claims commit `self (commit containing these reports; data parent D=ba647b13226fff4696710743de825c0b4a8e88e5)`.
 Single AMD Radeon PRO W7900D (gfx1100, 48 GB), ROCm 10.1.0 /
 PyTorch 2.14.0+rocm10.1.0. A=BF16, R=published INT8 H128 delta + author Python
 activation quantization, B=same delta + fused HIP activation quantization.
@@ -10,7 +10,7 @@ ROCm internal comparison only; no NVIDIA/CUDA equivalence is claimed.
 
 1. **INT8 instruction:** the dispatched formal YuE2 INT8 GEMV uses **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32); the actual code object has 16 static DOT4 instructions and 0 WMMA. Real HTTP graph-replay dispatch counts are 16,500 INT8 GEMV launches for R and B (launches, not dynamic instruction executions), with 10,900 fused quant launches for B and 0 for R. Formal main path WMMA used = **false**. Independent WMMA hardware boundaries/random tests matched CPU int32 exactly, but M=1 padded WMMA was slower than DOT4 by 230%–596% with 93.75% wasted compute. No PC-level dynamic instruction trace was available; executed opcode is path-inferred from reachable disassembly plus real dispatch, dynamic count UNVERIFIED. See `evidence/isa/`.
 
-2. **Actual gain (A/B primary):** fixed 1024 ODE32 mechanism A/B ratio = **1.0910×** (about 8.3% server time reduction and ~23.4 s saved over 10 same-trajectory requests, ~2.3 s/request; median A/B ~1.094×), R/B = **1.2326×**, A/R = 0.8852×; full-song and full-WSB status are in `evidence/performance/r2_performance_report.json` (full WSB remains pending). Controlled one-layer tests show single GEMV kernel A/B ≈ 1.31–1.36× but full linear A/B ≈ 0.79–1.08× after activation-quantization overhead; single-kernel ratio is not an end-to-end speedup.
+2. **Actual gain (A/B primary):** fixed 1024 ODE32 mechanism A/B ratio = **1.0910×** (about 8.3% server time reduction and ~23.4 s saved over 10 same-trajectory requests, ~2.3 s/request; median A/B ~1.094×), R/B = **1.2326×**, A/R = 0.8852×; full-song and full-WSB status are in `evidence/performance/r2_performance_report.json` (full WSB remains pending). Controlled one-layer tests show single GEMV kernel A/B ≈ 1.28–1.48× but full linear A/B ≈ 0.76–1.33× after activation-quantization overhead; single-kernel ratio is not an end-to-end speedup.
 
 3. **Music quality:** public valid candidate-metric values 40/3840, ASR repeats 40/3072, per-metric paired selected intersections {'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}; Q3O is PENDING because ~70.5 GB frozen weights are absent; joint non-inferiority is **INCOMPLETE**. No lossless or complete-coverage claim is made.
 

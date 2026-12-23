@@ -6,7 +6,7 @@ PyTorch 2.14.0+rocm10.1.0. ROCm internal comparison only; no NVIDIA/CUDA
 equivalence claimed. Branch `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
 **Current stage:** partial formal coverage — WSB generation/scoring and Q3O
-remain incomplete. Data commit `2cf3ec818e7e65577d4935260cf17ab9fc7b5192`; see [`STATUS.json`](STATUS.json)
+remain incomplete. Data commit `ba647b13226fff4696710743de825c0b4a8e88e5`; see [`STATUS.json`](STATUS.json)
 for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
 
 ## Top-line coverage and scores (provisional)
