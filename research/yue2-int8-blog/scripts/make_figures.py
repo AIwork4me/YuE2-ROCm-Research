@@ -10,6 +10,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.hashsalt"] = "yue2-int8-blog"
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -73,7 +74,7 @@ def main() -> int:
         ax.set_title("40.96 s request stage time (W7900D, 31-seed paired design)")
         ax.legend(); ax.grid(axis="y", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig1_stage_breakdown_40s.png", dpi=160)
-        fig.savefig(fig_dir / "fig1_stage_breakdown_40s.svg")
+        fig.savefig(fig_dir / "fig1_stage_breakdown_40s.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
 
     # ---- Figure 2: paired speedup ----------------------------------------
@@ -102,7 +103,7 @@ def main() -> int:
         ax.set_title("Paired BF16 vs INT8 ratios (62 formal requests)")
         ax.grid(axis="x", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig2_paired_speedup.png", dpi=160)
-        fig.savefig(fig_dir / "fig2_paired_speedup.svg")
+        fig.savefig(fig_dir / "fig2_paired_speedup.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
 
     # ---- Figure 3: peak memory -------------------------------------------
@@ -131,7 +132,7 @@ def main() -> int:
         ax.set_ylabel("GiB"); ax.set_title("Peak GPU memory by variant")
         ax.legend(); ax.grid(axis="y", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig3_peak_memory.png", dpi=160)
-        fig.savefig(fig_dir / "fig3_peak_memory.svg")
+        fig.savefig(fig_dir / "fig3_peak_memory.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
 
     # ---- Figure 4: audio duration and early EOS --------------------------
@@ -164,7 +165,7 @@ def main() -> int:
         ax.set_title("Actual generated audio duration and early EOS by group")
         ax.grid(axis="y", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig4_audio_duration_eos.png", dpi=160)
-        fig.savefig(fig_dir / "fig4_audio_duration_eos.svg")
+        fig.savefig(fig_dir / "fig4_audio_duration_eos.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
 
     # ---- Figure 5: kernel microbenchmark ---------------------------------
@@ -180,7 +181,7 @@ def main() -> int:
         ax.set_title("Decode GEMV microbenchmark on W7900D")
         ax.legend(); ax.grid(axis="y", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig5_kernel_microbench.png", dpi=160)
-        fig.savefig(fig_dir / "fig5_kernel_microbench.svg")
+        fig.savefig(fig_dir / "fig5_kernel_microbench.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
 
     # ---- Figure 6: VAE MIOpen ablation -----------------------------------
@@ -203,7 +204,7 @@ def main() -> int:
         ax.set_title("YuE2 VAE decode MIOpen configuration ablation")
         ax.legend(); ax.grid(axis="y", alpha=0.3)
         fig.tight_layout(); fig.savefig(fig_dir / "fig6_vae_miopen.png", dpi=160)
-        fig.savefig(fig_dir / "fig6_vae_miopen.svg")
+        fig.savefig(fig_dir / "fig6_vae_miopen.svg", metadata={"Date": None, "Creator": None})
         plt.close(fig)
     print("figures written to", fig_dir)
     return 0
