@@ -52,7 +52,43 @@ def time_fn(fn, warmup=10, repeats=50, rounds=3):
             "samples": len(arr), "warmup": warmup, "rounds": rounds}
 
 
-def bench_shape(a_mod, b_mod, W_bf, W_int8, ws, x_bf, H):
+def interleaved_time(funcs: dict, repeats=100, rounds=5, warmup=20):
+    """Measure all functions interleaved in rotating order so GPU clock drift
+    and warmup order affect every variant equally."""
+    names = list(funcs)
+    for _ in range(warmup):
+        for n in names:
+            funcs[n]()
+    torch.cuda.synchronize()
+    per = {n: [] for n in names}
+    round_medians = {n: [] for n in names}
+    for rnd in range(rounds):
+        starts = {n: [] for n in names}; ends = {n: [] for n in names}
+        for rep in range(repeats):
+            shift = (rnd + rep) % len(names)
+            order = names[shift:] + names[:shift]
+            for n in order:
+                s_ev = torch.cuda.Event(enable_timing=True); e_ev = torch.cuda.Event(enable_timing=True)
+                s_ev.record(); funcs[n](); e_ev.record()
+                starts[n].append(s_ev); ends[n].append(e_ev)
+        torch.cuda.synchronize()
+        for n in names:
+            vals = [s_ev.elapsed_time(e_ev) * 1000.0 for s_ev, e_ev in zip(starts[n], ends[n])]
+            per[n].extend(vals); round_medians[n].append(float(np.median(vals)))
+    out = {}
+    for n in names:
+        arr = np.asarray(per[n])
+        out[n] = {"median_us": float(np.median(round_medians[n])),
+                  "round_medians_us": round_medians[n],
+                  "mean_us": float(arr.mean()),
+                  "p05_us": float(np.percentile(arr, 5)),
+                  "p95_us": float(np.percentile(arr, 95)),
+                  "samples": len(arr), "warmup": warmup, "rounds": rounds,
+                  "order": "interleaved rotating order"}
+    return out
+
+
+def bench_shape(a_mod, b_mod, W_bf, W_int8, ws, x_bf, H, repeats=50, rounds=5):
     N, K = W_bf.shape
     y_bf = torch.empty((1, N), dtype=torch.bfloat16, device="cuda")
     y_dot = torch.empty((1, N), dtype=torch.bfloat16, device="cuda")
@@ -107,14 +143,14 @@ def bench_shape(a_mod, b_mod, W_bf, W_int8, ws, x_bf, H):
         rel = float(torch.linalg.vector_norm(diff) / torch.linalg.vector_norm(u).clamp_min(1e-12))
         return {"max_abs": float(diff.abs().max()), "rel_l2": rel,
                 "exact_equal_fraction": float((u == v).float().mean())}
-    timings = {
-        "A_bf16_single_gemv_kernel": time_fn(bf16_gemv),
-        "B_dot4_single_gemv_kernel_prepacked": time_fn(dot4_gemv),
-        "R_python_quant_only": time_fn(quant_python),
-        "A_bf16_linear_full": time_fn(bf16_linear_full),
-        "R_int8_python_quant_linear_full": time_fn(r_linear_full),
-        "B_int8_fused_quant_linear_full": time_fn(b_linear_full),
-    }
+    timings = interleaved_time({
+        "A_bf16_single_gemv_kernel": bf16_gemv,
+        "B_dot4_single_gemv_kernel_prepacked": dot4_gemv,
+        "R_python_quant_only": quant_python,
+        "A_bf16_linear_full": bf16_linear_full,
+        "R_int8_python_quant_linear_full": r_linear_full,
+        "B_int8_fused_quant_linear_full": b_linear_full,
+    }, repeats=repeats, rounds=rounds)
     ratios = {
         "single_kernel_A_over_B": timings["A_bf16_single_gemv_kernel"]["median_us"] /
                                  timings["B_dot4_single_gemv_kernel_prepacked"]["median_us"],
@@ -141,12 +177,21 @@ def main() -> int:
     ap.add_argument("--int8-delta", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=Q / "evidence/performance/layer_bench.json")
     ap.add_argument("--repeats", type=int, default=50)
-    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--rounds", type=int, default=5)
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise SystemExit("GPU unavailable")
     a_mod = load_ext(args.a_ext, "yue2_gemv")
     b_mod = load_ext(args.b_ext, "yue2_int8_block_gemv_12c4e7fc6b19df56")
+    # Raise and stabilize GPU clocks before microbenchmarking tiny kernels;
+    # otherwise the first timed function runs at idle clocks and is biased slow.
+    warm = torch.randn(1024, 1024, dtype=torch.bfloat16, device="cuda")
+    t_end = time.monotonic() + 2.0
+    while time.monotonic() < t_end:
+        warm = (warm @ warm) * 0.0001
+    torch.cuda.synchronize()
+    del warm
+    torch.cuda.empty_cache()
     from safetensors import safe_open
     specs = [
         ("self_attn.q_proj", "model.layers.0.self_attn.q_proj", 2048, 2048),
@@ -175,7 +220,8 @@ def main() -> int:
             while h.shape[0] < 128:
                 h = torch.cat([torch.cat([h, h], 1), torch.cat([h, -h], 1)], 0)
             H = (h / math.sqrt(128)).to(torch.bfloat16).to("cuda")
-            row = bench_shape(a_mod, b_mod, W_bf, W_i8, ws, x_bf, H)
+            row = bench_shape(a_mod, b_mod, W_bf, W_i8, ws, x_bf, H,
+                              repeats=args.repeats, rounds=args.rounds)
             row["label"] = label
             report["shapes"].append(row)
             print(label, row["ratios"], flush=True)

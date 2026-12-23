@@ -85,8 +85,9 @@ R2 evidence checkpoint:
   wasted compute. No PC-level dynamic instruction trace exists; executed
   opcode is path-inferred and dynamic instruction count is UNVERIFIED.
 - Performance: controlled same-shape layer bench completed for four real
-  (N,K) shapes; single GEMV A/B 1.31–1.36×, full linear A/B 0.79–1.08× after
-  activation-quantization overhead; mechanism A/B fixed 1024 ODE32 1.091×
+  (N,K) shapes with rotating interleaved event timing; single GEMV A/B
+  1.28–1.48×, full linear A/B 0.76–1.33× after activation-quantization
+  overhead; mechanism A/B fixed 1024 ODE32 1.091×
   over sums (8.34% time reduction, 23.37 s saved over 10 requests), natural
   full-budget 1.006× over sums; paired full-song partial evidence and CI are
   in `evidence/performance/r2_performance_report.json`. Independent in-plan

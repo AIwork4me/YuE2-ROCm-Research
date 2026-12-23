@@ -277,6 +277,14 @@ def main() -> int:
         f"({kernel_idx.get('arms', {}).get(a, {}).get('events_sha256', 'PENDING')[:12]}…)"
         for a in ("A", "R", "B"))
 
+    lr_rows = (perf_r2.get("full_linear") or {}).get("by_shape") or []
+    if lr_rows:
+        sk_lo = min(x["single_kernel_speedup_A_over_B"] for x in lr_rows)
+        sk_hi = max(x["single_kernel_speedup_A_over_B"] for x in lr_rows)
+        fl_lo = min(x["full_linear_A_over_B"] for x in lr_rows)
+        fl_hi = max(x["full_linear_A_over_B"] for x in lr_rows)
+    else:
+        sk_lo = sk_hi = fl_lo = fl_hi = float("nan")
     r2_zh = (f"## R2 三个核心问题（实测摘要）\n\n"
              f"1. **INT8 硬件指令：** 实际派发的 YuE2 INT8 GEMV 为 **DOT4** "
              f"(`v_dot4_i32_i8`, signed int8×int8→int32)；真实代码对象静态计数 16 条 DOT4、0 条 WMMA；"
@@ -295,8 +303,8 @@ def main() -> int:
              f"完整 768 WSB/384 对的端到端加速尚未完成，已生成的完整歌曲配对结果见 "
              f"`evidence/performance/r2_performance_report.json`。"
              f"全长自然预算组 A/B 见性能报告（显著小于短轨迹），完整 768 WSB 加速尚未完成，"
-             f"目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈1.31–1.36×，"
-             f"但计入融合量化后单层 A/B 约 0.79–1.08×（不能把单核倍数当作端到端倍数）。\n\n"
+             f"目前仅报告已生成完整歌曲的配对实测。单层受控试验显示单 GEMV 内核 INT8/BF16≈{sk_lo:.2f}–{sk_hi:.2f}×，"
+             f"但计入融合量化后单层 A/B 约 {fl_lo:.2f}–{fl_hi:.2f}×（不能把单核倍数当作端到端倍数）。\n\n"
              f"3. **音乐质量：** 当前公开有效候选×指标 "
              f"{metric_n}/3840、ASR 重复 {asr_n}/3072、逐指标两臂同时有效配对 "
              f"{boot.get('paired_selected_intersections', 'PENDING')}；"
@@ -318,8 +326,8 @@ def main() -> int:
              f"A/B ~1.094×), R/B = **{(perf_r2.get('end_to_end') or {}).get('R_over_B'):.4f}×**, A/R = "
              f"{(perf_r2.get('end_to_end') or {}).get('A_over_R'):.4f}×; full-song and full-WSB status are "
              "in `evidence/performance/r2_performance_report.json` (full WSB remains pending). "
-             "Controlled one-layer tests show single GEMV kernel A/B ≈ 1.31–1.36× but full linear "
-             "A/B ≈ 0.79–1.08× after activation-quantization overhead; single-kernel ratio is not an "
+             f"Controlled one-layer tests show single GEMV kernel A/B ≈ {sk_lo:.2f}–{sk_hi:.2f}× but full linear "
+             f"A/B ≈ {fl_lo:.2f}–{fl_hi:.2f}× after activation-quantization overhead; single-kernel ratio is not an "
              "end-to-end speedup.\n\n"
              "3. **Music quality:** public valid candidate-metric values "
              f"{metric_n}/3840, ASR repeats {asr_n}/3072, per-metric paired selected intersections "
