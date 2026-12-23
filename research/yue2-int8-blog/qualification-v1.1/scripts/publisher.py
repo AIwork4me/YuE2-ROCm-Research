@@ -195,14 +195,23 @@ class Publisher:
             time.sleep(min(30, 3 * (2 ** i)))
         raise RuntimeError(f"push failed after {attempts} attempts: {last[-1200:]}")
 
-    def verify_remote(self, head: str) -> dict:
+    def verify_remote(self, head: str, base_commit: str | None = None) -> dict:
         remote_ref = self.remote_head()
         if remote_ref != head:
             raise RuntimeError(f"remote ref {remote_ref} != local HEAD {head}")
         files = []
-        # Verify every Q file changed in the head commit plus mandatory views.
-        p = git(self.repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD",
-                check=False)
+        # Verify every Q file changed since the last verified commit when it is
+        # an ancestor, otherwise every Q file changed in HEAD.
+        diff_range = "HEAD"
+        if base_commit and base_commit != head:
+            anc = git(self.repo, "merge-base", "--is-ancestor", base_commit, head, check=False)
+            if anc.returncode == 0:
+                diff_range = f"{base_commit}..{head}"
+        if diff_range == "HEAD":
+            p = git(self.repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD",
+                    check=False)
+        else:
+            p = git(self.repo, "diff", "--name-only", diff_range, check=False)
         paths = [ln for ln in p.stdout.splitlines()
                  if ln.startswith(PUB_Q_REL + "/") and (self.q / ln[len(PUB_Q_REL) + 1:]).is_file()]
         for mandatory in ("STATUS.json", "SCOREBOARD.md", "SCOREBOARD.csv"):
@@ -219,18 +228,20 @@ class Publisher:
                           "remote_sha256": sha256(remote), "bytes": len(local),
                           "match": True})
         receipt = {"verified_utc": utcnow(), "commit": head,
+                   "verified_range_from": base_commit or "HEAD",
                    "remote_branch": self.branch, "remote_ref_sha": remote_ref,
                    "files": files, "all_files_match": True}
         append_jsonl(self.receipts, receipt)
         return receipt
 
-    def push_and_verify(self, head: str, allow_noop: bool = True) -> dict:
+    def push_and_verify(self, head: str, allow_noop: bool = True,
+                        base_commit: str | None = None) -> dict:
         remote = self.remote_head()
         pushed = False
         if remote != head:
             self.retry_push(head)
             pushed = True
-        receipt = self.verify_remote(head)
+        receipt = self.verify_remote(head, base_commit)
         receipt["pushed"] = pushed
         return receipt
 
@@ -246,9 +257,10 @@ class Publisher:
                 self.stage_reviewed()
                 changed = True
             head = self.current_head()
+            prior_verified = st.get("last_verified_commit")
             # Even with empty outbox, repair a local commit that was never
             # pushed or crashed before readback (local ahead of remote).
-            receipt = self.push_and_verify(head)
+            receipt = self.push_and_verify(head, base_commit=prior_verified)
             st = self._state()
             st["pending_outbox"] = []
             st["last_verified_commit"] = head

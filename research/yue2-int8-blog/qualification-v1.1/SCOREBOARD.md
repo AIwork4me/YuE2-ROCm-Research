@@ -1,12 +1,12 @@
 # Scoreboard — YuE2 INT8 1.1-R2 (provisional until all formal slots close)
 
-Updated: `2026-12-23T21:23:26Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-23T21:44:04Z`. Missing values are `PENDING`, never zero.
 
 ## Three core questions (top-line status)
 
-1. **INT8 hardware instruction:** static extraction present; real-dispatch correlation and independent WMMA experiment PENDING. See `evidence/isa/`.
-2. **Actual INT8 gain:** provisional mechanism main ODE32 median A/B=1.0941×, R/B=1.2176×; single-kernel/WMMA and full WSB breakdown pending report.
-3. **Music quality:** WSB scored candidate metrics 20/3840, selected paired metric intersections `{'per': 1, 'songbench': 1, 'mulan': 1, 'allmusiccaps': 1, 'q3o': 0}`, joint non-inferiority **INCOMPLETE**. No lossless or full-coverage claim is possible until complete.
+1. **INT8 hardware instruction:** actual YuE2 INT8 GEMV dispatch is **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32); formal main path uses WMMA: **False**. Independent WMMA hardware test: **PASS**. [ISA evidence](evidence/isa/).
+2. **Actual INT8 gain (A/B primary):** see performance report: A/B=1.0910411856659448. Full WSB gain: **PENDING**; report [`evidence/performance/r2_performance_report.json`](evidence/performance/r2_performance_report.json).
+3. **Music quality:** WSB scored candidate metrics 32/3840, selected paired metric intersections `{'per': 1, 'songbench': 1, 'mulan': 1, 'allmusiccaps': 1, 'q3o': 0}`, joint non-inferiority **INCOMPLETE**. No lossless or full-coverage claim is possible until complete.
 
 ## Standard selected-192 per arm (paired intersection, provisional)
 
@@ -24,10 +24,10 @@ Joint five-metric non-inferiority (Bonferroni one-sided 99%): **INCOMPLETE** (PA
 
 | Arm | Metric | Valid n / 384 | Mean/aggregate |
 |---|---|---:|---|
-| A | PER | 3/384 | 35.1084% micro |
-| A | SongBench | 3/384 | 6.831682 |
-| A | MuQ-MuLan | 3/384 | 0.386470 |
-| A | AllMusicCaps | 3/384 | 0.217021 |
+| A | PER | 6/384 | 27.5973% micro |
+| A | SongBench | 6/384 | 6.751109 |
+| A | MuQ-MuLan | 6/384 | 0.444952 |
+| A | AllMusicCaps | 6/384 | 0.293167 |
 | A | Q3O | 0/384 | PENDING |
 | B | PER | 2/384 | 14.1697% micro |
 | B | SongBench | 2/384 | 7.008908 |
@@ -37,7 +37,7 @@ Joint five-metric non-inferiority (Bonferroni one-sided 99%): **INCOMPLETE** (PA
 
 ## Coverage / upload
 
-- Generation: A 4/384, B 2/384, total 6/768; ASR repeats 20/3072; valid metric results 20/3840.
+- Generation: A 4/384, B 2/384, total 6/768; ASR repeats 32/3072; valid metric results 32/3840.
 - Generation shards published: 2/12; pairs complete: 2/384.
 - Last verified remote SHA: `2ba6051e3475a1b9303448ef0a70db28c1d7652f`; previous upload: `2ba6051e3475a1b9303448ef0a70db28c1d7652f`.
 - Failures recorded: 0; full details in `evidence/scoring/failures.jsonl` and generation ledger.

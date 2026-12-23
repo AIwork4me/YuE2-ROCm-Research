@@ -1,6 +1,6 @@
 {
   "schema": "yue2-qualification-status/1",
-  "updated_utc": "2026-12-23T21:23:26Z",
+  "updated_utc": "2026-12-23T21:44:08Z",
   "stage": "PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE",
   "protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
   "wsb_plan_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
@@ -13,13 +13,13 @@
   },
   "generation": {
     "wsb_planned_slots": 768,
-    "wsb_completed_slots": 6,
+    "wsb_completed_slots": 8,
     "wsb_failed_slots": 0,
     "wsb_retrying_slots": 0,
-    "wsb_arm_A_completed": 4,
+    "wsb_arm_A_completed": 6,
     "wsb_arm_B_completed": 2,
     "wsb_pairs_completed": 2,
-    "shards_completed": 2,
+    "shards_completed": 3,
     "shards_planned": 12,
     "mechanism_planned": 93,
     "mechanism_completed": 93,
@@ -28,37 +28,37 @@
   },
   "scoring": {
     "asr_repeats_planned": 3072,
-    "asr_repeats_completed": 20,
+    "asr_repeats_completed": 32,
     "selected_planned_per_arm": 192,
-    "selected_A_completed": 1,
+    "selected_A_completed": 3,
     "selected_B_completed": 1,
     "metrics": {
       "PER": {
         "planned": 768,
-        "completed": 5,
+        "completed": 8,
         "selected_planned": 384,
-        "selected_completed": 2,
+        "selected_completed": 4,
         "paired_selected_completed": 1
       },
       "SongBench": {
         "planned": 768,
-        "completed": 5,
+        "completed": 8,
         "selected_planned": 384,
-        "selected_completed": 2,
+        "selected_completed": 4,
         "paired_selected_completed": 1
       },
       "MuQ-MuLan": {
         "planned": 768,
-        "completed": 5,
+        "completed": 8,
         "selected_planned": 384,
-        "selected_completed": 2,
+        "selected_completed": 4,
         "paired_selected_completed": 1
       },
       "AllMusicCaps": {
         "planned": 768,
-        "completed": 5,
+        "completed": 8,
         "selected_planned": 384,
-        "selected_completed": 2,
+        "selected_completed": 4,
         "paired_selected_completed": 1
       },
       "Q3O": {
@@ -70,9 +70,9 @@
       }
     },
     "metric_results_planned_total": 3840,
-    "metric_results_completed_total": 20,
+    "metric_results_completed_total": 32,
     "selected_results_planned_total": 1920,
-    "selected_results_completed_total": 8,
+    "selected_results_completed_total": 16,
     "failures": 0,
     "retry_pending": 0,
     "selected_complete_five_A": 0,
@@ -90,7 +90,7 @@
     "GEN_FULL": "PARTIAL",
     "STANDARD_EVAL": "PARTIAL",
     "EXTENDED_EVAL": "PARTIAL",
-    "KERNEL_ATTRIBUTION": "PARTIAL",
+    "KERNEL_ATTRIBUTION": "PASS",
     "REMOTE_VERIFIED": "PASS",
     "BLOG_READY": "BLOCKED",
     "NUMERICS": "FAIL"

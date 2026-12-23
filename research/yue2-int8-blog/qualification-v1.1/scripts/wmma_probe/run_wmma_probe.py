@@ -173,7 +173,7 @@ def main() -> int:
         q_cpu = q[0].cpu().to(torch.int64).numpy()
         W_cpu_i64 = W_cpu.to(torch.int64).numpy()
         idx = np.linspace(0, N - 1, 8, dtype=np.int64)
-        cpu_dot = W_cpu_i64[idx] @ q_cpu
+        cpu_dot = (W_cpu_i64[idx] @ q_cpu)[:, None]
         ref_float = np.zeros(len(idx), dtype=np.float64)
         xs_cpu = xs.cpu().numpy()
         for kk in range(K // 128):

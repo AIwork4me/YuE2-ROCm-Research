@@ -9,7 +9,7 @@ import shutil
 import time
 from pathlib import Path
 
-Q = Path(__file__).resolve().parents[1].parents[1]
+Q = Path(__file__).resolve().parents[2]
 
 
 def sha(p: Path) -> str:
@@ -62,7 +62,10 @@ def main() -> int:
             "stage_timing_response": summary.get("stage_timing_response"),
             "registry_file": f"evidence/isa/registry_load_{arm}.jsonl" if rows else None,
             "registry_sha256": sha(reg_dst) if rows else None,
-            "registered_symbols": (summary.get("isa_registry") or {}).get("symbols"),
+            "registered_symbols": [x for x in ((summary.get("isa_registry") or {}).get("symbols") or [])
+                                   if x.get("mangled")],
+            "worker_pids": sorted({json.loads(ln).get("pid") for ln in (sdir / "registry_filtered.jsonl").read_text().splitlines() if ln.strip()}) if (sdir / "registry_filtered.jsonl").is_file() else [],
+            "registry_loaded_events_count": (summary.get("isa_registry") or {}).get("loaded_events_count"),
             "top_kernels_by_time": summary.get("top_kernels_by_time", [])[:8],
         }
     # Classify real dispatch from formal-window counts only.

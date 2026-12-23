@@ -159,8 +159,7 @@ def main() -> int:
                     "audio_s_mean": (md.get("audio_seconds") or {}).get("mean"),
                 }
             groups_out[group] = gblock
-        report["ar_stage"] = {g: {k: v.get("ar") for k in ("ar_stage",)} if False else v.get("ar")
-                              for g, v in groups_out.items()}
+        report["ar_stage"] = {g: v.get("ar") for g, v in groups_out.items()}
         report["end_to_end"] = {
             "groups": {g: {"end_to_end": v.get("end_to_end"),
                            "stage_medians_s": v.get("stage_medians_s")}

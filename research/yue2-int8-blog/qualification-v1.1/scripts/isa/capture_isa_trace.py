@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-Q = Path(__file__).resolve().parents[1].parents[1]
+Q = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Q / "scripts"))
 from run_mechanism import (EXPECTED, http_json, identity_checks, parse_prompt,  # noqa: E402
                            utcnow, sha256_file)

@@ -86,12 +86,15 @@
       "loaded_path_alias": "alias:ext/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
       "bytes": 281168,
       "sha256": "2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9",
-      "elf_fatbin_extract": "llvm-objcopy --dump-section .hip_fatbin=...; clang-offload-bundler --unbundle -targets=hip-amdgcn-amd-amdhsa--gfx1100"
+      "gfx1100_code_object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+      "elf_fatbin_extract": "llvm-objcopy --dump-section .hip_fatbin=...; clang-offload-bundler --unbundle -targets=hip-amdgcn-amd-amdhsa--gfx1100",
+      "note": "Actual loaded path under deployed TORCH_EXTENSIONS_DIR. An unused duplicate cached build has a different host .so hash but the identical extracted gfx1100 code object sha256."
     },
     "A": {
       "loaded_path_alias": "alias:ext/yue2_gemv.so",
       "bytes": 265784,
-      "sha256": "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1"
+      "sha256": "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1",
+      "gfx1100_code_object_sha256": "ecfdcbf05331557e9e27c2a6407ffef51cafacfb5541c746dbfa29a868d9783a"
     }
   }
 }

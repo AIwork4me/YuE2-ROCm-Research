@@ -1,0 +1,406 @@
+{
+  "schema": "yue2-qual-wmma-probe/1",
+  "recorded_utc": "2026-12-23T21:29:58Z",
+  "device": {
+    "name": "AMD Radeon Pro W7900D",
+    "gcn_arch": "gfx1100",
+    "multi_processor_count": 48,
+    "torch": "2.14.0+rocm10.1.0",
+    "hip": "7.16.26385"
+  },
+  "source": {
+    "path": "scripts/wmma_probe/wmma_probe.cu",
+    "sha256": "d3a13dcc6aa8ec743370bf2d2916c8bfa2e88bfb3dd4d2f2875d4918e7570e30"
+  },
+  "scope": "standalone hardware/operator experiment; not mixed into formal B",
+  "signed_int8_wmma": {
+    "all_exact": true,
+    "checks": {
+      "min_x_min": {
+        "a": -128,
+        "b": -128,
+        "expected": 262144,
+        "got": 262144,
+        "exact_match": true
+      },
+      "max_x_max": {
+        "a": 127,
+        "b": 127,
+        "expected": 258064,
+        "got": 258064,
+        "exact_match": true
+      },
+      "min_x_max": {
+        "a": -128,
+        "b": 127,
+        "expected": -260096,
+        "got": -260096,
+        "exact_match": true
+      },
+      "max_x_min": {
+        "a": 127,
+        "b": -128,
+        "expected": -260096,
+        "got": -260096,
+        "exact_match": true
+      },
+      "random_5x_16x16x64": {
+        "exact_match": true,
+        "max_abs_error": 0,
+        "trials": 5
+      }
+    }
+  },
+  "real_shapes": [
+    {
+      "label": "self_attn.q_proj",
+      "N": 2048,
+      "K": 2048,
+      "prefix": "model.layers.0.self_attn.q_proj",
+      "dot4_vs_wmma_max_abs": 0.0,
+      "dot4_vs_wmma_rel_l2": 0.0,
+      "dot4_vs_cpu_int32_sample_max_abs_after_bf16": 0.19921875,
+      "same_bf16_output": true,
+      "timings": {
+        "dot4_gemv_prepacked": {
+          "median_us": 26.09999943524599,
+          "round_medians_us": [
+            26.140499860048294,
+            25.980000384151936,
+            26.09999943524599
+          ],
+          "mean_us": 26.075439949830372,
+          "p05_us": 25.55999904870987,
+          "p95_us": 26.58244948834181,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_gemv_padded_m1": {
+          "median_us": 87.60099858045578,
+          "round_medians_us": [
+            87.64100074768066,
+            87.60099858045578,
+            87.52100169658661
+          ],
+          "mean_us": 87.61671955386798,
+          "p05_us": 87.04099804162979,
+          "p95_us": 88.36100250482559,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "dot4_linear_full_quant_plus_gemv": {
+          "median_us": 30.841000378131866,
+          "round_medians_us": [
+            31.000499613583088,
+            30.841000378131866,
+            30.700000002980232
+          ],
+          "mean_us": 30.862666654090088,
+          "p05_us": 30.298549868166447,
+          "p95_us": 31.448001042008396,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_linear_full_quant_plus_padded_gemv": {
+          "median_us": 91.4199985563755,
+          "round_medians_us": [
+            91.4199985563755,
+            91.5210023522377,
+            91.24049916863441
+          ],
+          "mean_us": 91.3748795290788,
+          "p05_us": 90.69899916648865,
+          "p95_us": 92.12054833769798,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        }
+      },
+      "ratios": {
+        "single_kernel_dot4_over_wmma": 0.29794180269845727,
+        "single_kernel_wmma_time_increase_pct": 235.63601714932432,
+        "full_linear_dot4_over_wmma": 0.337355074000721,
+        "full_linear_wmma_time_increase_pct": 196.4235836565075
+      },
+      "wasted_compute_fraction_m1": 0.9375
+    },
+    {
+      "label": "mlp.gate_proj",
+      "N": 6144,
+      "K": 2048,
+      "prefix": "model.layers.0.mlp.gate_proj",
+      "dot4_vs_wmma_max_abs": 0.00390625,
+      "dot4_vs_wmma_rel_l2": 2.9839320632163435e-05,
+      "dot4_vs_cpu_int32_sample_max_abs_after_bf16": 0.341796875,
+      "same_bf16_output": false,
+      "timings": {
+        "dot4_gemv_prepacked": {
+          "median_us": 38.080500438809395,
+          "round_medians_us": [
+            52.88049951195717,
+            38.080500438809395,
+            37.939999252557755
+          ],
+          "mean_us": 45.14039988319079,
+          "p05_us": 36.695001274347305,
+          "p95_us": 57.00099840760231,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_gemv_padded_m1": {
+          "median_us": 125.78149884939194,
+          "round_medians_us": [
+            126.06099992990494,
+            125.78149884939194,
+            125.2409964799881
+          ],
+          "mean_us": 125.61257948478062,
+          "p05_us": 122.52699919044971,
+          "p95_us": 128.21700051426888,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "dot4_linear_full_quant_plus_gemv": {
+          "median_us": 38.660500198602676,
+          "round_medians_us": [
+            41.70049913227558,
+            38.160499185323715,
+            38.660500198602676
+          ],
+          "mean_us": 41.92838658889135,
+          "p05_us": 36.80045008659363,
+          "p95_us": 61.73499971628188,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_linear_full_quant_plus_padded_gemv": {
+          "median_us": 128.4409984946251,
+          "round_medians_us": [
+            128.9609968662262,
+            128.4015029668808,
+            128.4409984946251
+          ],
+          "mean_us": 128.6598334213098,
+          "p05_us": 126.15755051374435,
+          "p95_us": 131.18300139904022,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        }
+      },
+      "ratios": {
+        "single_kernel_dot4_over_wmma": 0.3027512057588546,
+        "single_kernel_wmma_time_increase_pct": 230.30421711896113,
+        "full_linear_dot4_over_wmma": 0.3009981287261677,
+        "full_linear_wmma_time_increase_pct": 232.22797903496186
+      },
+      "wasted_compute_fraction_m1": 0.9375
+    },
+    {
+      "label": "mlp.down_proj",
+      "N": 2048,
+      "K": 6144,
+      "prefix": "model.layers.0.mlp.down_proj",
+      "dot4_vs_wmma_max_abs": 1.52587890625e-05,
+      "dot4_vs_wmma_rel_l2": 1.2790827952358086e-07,
+      "dot4_vs_cpu_int32_sample_max_abs_after_bf16": 0.625,
+      "same_bf16_output": false,
+      "timings": {
+        "dot4_gemv_prepacked": {
+          "median_us": 34.57999974489212,
+          "round_medians_us": [
+            35.160500556230545,
+            34.57999974489212,
+            32.15999901294708
+          ],
+          "mean_us": 35.00027988106012,
+          "p05_us": 31.759999692440033,
+          "p95_us": 46.84455022215843,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_gemv_padded_m1": {
+          "median_us": 240.66200107336044,
+          "round_medians_us": [
+            240.76199531555176,
+            240.66200107336044,
+            240.42199552059174
+          ],
+          "mean_us": 240.63987324635187,
+          "p05_us": 239.85999524593353,
+          "p95_us": 241.48200452327728,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "dot4_linear_full_quant_plus_gemv": {
+          "median_us": 36.84050031006336,
+          "round_medians_us": [
+            39.499999955296516,
+            36.84050031006336,
+            36.34000010788441
+          ],
+          "mean_us": 41.090199848016105,
+          "p05_us": 35.64000129699707,
+          "p95_us": 52.78299879282713,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_linear_full_quant_plus_padded_gemv": {
+          "median_us": 246.2019920349121,
+          "round_medians_us": [
+            246.28199636936188,
+            246.02199345827103,
+            246.2019920349121
+          ],
+          "mean_us": 246.17967883745828,
+          "p05_us": 244.65200155973434,
+          "p95_us": 247.42455184459686,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        }
+      },
+      "ratios": {
+        "single_kernel_dot4_over_wmma": 0.14368699499989274,
+        "single_kernel_wmma_time_increase_pct": 595.9572089323369,
+        "full_linear_dot4_over_wmma": 0.1496352649528493,
+        "full_linear_wmma_time_increase_pct": 568.2916626071429
+      },
+      "wasted_compute_fraction_m1": 0.9375
+    },
+    {
+      "label": "self_attn.k_proj",
+      "N": 1024,
+      "K": 2048,
+      "prefix": "model.layers.0.self_attn.k_proj",
+      "dot4_vs_wmma_max_abs": 0.0,
+      "dot4_vs_wmma_rel_l2": 0.0,
+      "dot4_vs_cpu_int32_sample_max_abs_after_bf16": 0.328125,
+      "same_bf16_output": true,
+      "timings": {
+        "dot4_gemv_prepacked": {
+          "median_us": 20.380500704050064,
+          "round_medians_us": [
+            20.360500551760197,
+            20.400499925017357,
+            20.380500704050064
+          ],
+          "mean_us": 20.420726649463177,
+          "p05_us": 20.240449625998735,
+          "p95_us": 20.680549275130033,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_gemv_padded_m1": {
+          "median_us": 86.15999668836594,
+          "round_medians_us": [
+            86.22049912810326,
+            86.15999668836594,
+            85.9609991312027
+          ],
+          "mean_us": 86.11405317982037,
+          "p05_us": 85.53854934871197,
+          "p95_us": 86.74300014972687,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "dot4_linear_full_quant_plus_gemv": {
+          "median_us": 25.06049908697605,
+          "round_medians_us": [
+            25.260000489652157,
+            25.04049986600876,
+            25.06049908697605
+          ],
+          "mean_us": 25.16181322435538,
+          "p05_us": 24.91999976336956,
+          "p95_us": 25.541999749839306,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        },
+        "wmma_linear_full_quant_plus_padded_gemv": {
+          "median_us": 87.92100101709366,
+          "round_medians_us": [
+            88.02049979567528,
+            87.92100101709366,
+            87.92100101709366
+          ],
+          "mean_us": 87.99780661861102,
+          "p05_us": 87.71999925374985,
+          "p95_us": 88.32055106759071,
+          "samples": 150,
+          "warmup": 10,
+          "rounds": 3
+        }
+      },
+      "ratios": {
+        "single_kernel_dot4_over_wmma": 0.23654249637177638,
+        "single_kernel_wmma_time_increase_pct": 322.7570163241574,
+        "full_linear_dot4_over_wmma": 0.28503427846668594,
+        "full_linear_wmma_time_increase_pct": 250.83499619042394
+      },
+      "wasted_compute_fraction_m1": 0.9375
+    }
+  ],
+  "m_gt_1_throughput": [
+    {
+      "M": 16,
+      "N": 2048,
+      "K": 2048,
+      "median_us": 32.51999989151955,
+      "tops_effective": 4.12723642213175,
+      "note": "batched M>1 microbenchmark; not a single-request gain"
+    },
+    {
+      "M": 64,
+      "N": 2048,
+      "K": 2048,
+      "median_us": 41.3610003888607,
+      "tops_effective": 12.980123956203668,
+      "note": "batched M>1 microbenchmark; not a single-request gain"
+    },
+    {
+      "M": 256,
+      "N": 2048,
+      "K": 2048,
+      "median_us": 86.40000224113464,
+      "tops_effective": 24.85513417009604,
+      "note": "batched M>1 microbenchmark; not a single-request gain"
+    },
+    {
+      "M": 16,
+      "N": 6144,
+      "K": 2048,
+      "median_us": 57.16099962592125,
+      "tops_effective": 7.044194234444523,
+      "note": "batched M>1 microbenchmark; not a single-request gain"
+    },
+    {
+      "M": 64,
+      "N": 6144,
+      "K": 2048,
+      "median_us": 137.28199899196625,
+      "tops_effective": 11.732148044364164,
+      "note": "batched M>1 microbenchmark; not a single-request gain"
+    }
+  ],
+  "probe_binary": {
+    "code_object_sha256": "294c87440dd4ad784df3ee212e4e477879c92724cb4f746edc0c2104ad3c5c7a",
+    "disassembly_file": "evidence/isa/wmma_probe_gfx1100.disasm.txt",
+    "disassembly_sha256": "01afbe57161651f546f59ea1baf78beb5ab525ed2d5ab7e9bd60899b632dd0c3",
+    "static_wmma_int8_count": 9,
+    "static_dot4_i32_i8_count": 16,
+    "note": "Separate probe extension compiled for this experiment; contains both kernels in one code object so they cannot be optimized into each other."
+  }
+}

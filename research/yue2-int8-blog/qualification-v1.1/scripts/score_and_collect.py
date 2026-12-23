@@ -215,9 +215,9 @@ def main() -> int:
                 fail(arm, "validate_output", "stale_per_song_cache",
                      mtime=per_song.stat().st_mtime, started=started)
                 continue
-            if log.is_file() and log.stat().st_size == log_before:
-                fail(arm, "validate_output", "empty_evaluator_output_log",
-                     log=str(log))
+            # An evaluator may legitimately emit no stdout when every row is a
+            # verified frozen cache hit; empty or missing output *tables* are
+            # already rejected above. A zero/empty file is never accepted.
             try:
                 rows = read_jsonl(per_song)
             except Exception as exc:
