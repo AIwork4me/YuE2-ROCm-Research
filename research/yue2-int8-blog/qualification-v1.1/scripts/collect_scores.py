@@ -123,8 +123,11 @@ def main() -> int:
         rows_by_arm[arm] = rows
         for row in rows:
             i = int(row["prompt_index"]); j = int(row["candidate_index"])
-            seed = int(row["seed"]); slot_id = row["id"]
+            seed = int(row["seed"])
+            slot_id = f"{arm}_p{i}_c{j}"
             gen = gen_by_slot.get(f"{arm}:{slot_id}", {})
+            if not gen:
+                raise SystemExit(f"missing generation record for {arm} prompt={i} candidate={j}")
             base = {
                 "arm": arm, "prompt_index": i, "candidate_index": j, "seed": seed,
                 "slot_id": slot_id,

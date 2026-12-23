@@ -154,14 +154,19 @@ def main() -> int:
                                ("mulan", "mulan", LIMITS["mulan"]),
                                ("allmusiccaps", "allmusiccaps", LIMITS["allmusiccaps"])):
         d = results["metrics"][metric].get("delta_selected", {})
-        if "ci98_one_sided99_high" in d:
+        if "ci98_one_sided99_high" in d and len(prompts) == 192 and len(avail) == 192:
             if metric == "per":
                 passed = d["ci98_one_sided99_high"] < limit
             else:
                 passed = d["ci98_one_sided99_low"] > -limit
             ni[metric] = {"limit": limit, "direction": "upper" if metric == "per" else "lower",
                           "bound": d["ci98_one_sided99_high"] if metric == "per" else d["ci98_one_sided99_low"],
-                          "passed": bool(passed), "complete": len(prompts) == 192}
+                          "passed": bool(passed), "complete": True}
+        elif "ci98_one_sided99_high" in d:
+            ni[metric] = {"limit": limit, "passed": None, "complete": False,
+                          "reason": "incomplete paired coverage: assessed only at 192/192",
+                          "provisional_pair_count": len(avail),
+                          "provisional_bound": d["ci98_one_sided99_high"] if metric == "per" else d["ci98_one_sided99_low"]}
         else:
             ni[metric] = {"limit": limit, "passed": None, "complete": False,
                           "reason": "incomplete paired coverage"}

@@ -43,8 +43,9 @@ def main() -> int:
         res = json.loads((d / "result.json").read_text())
         if res.get("status") != "complete":
             continue
-        prompt_index = int(d.name.split("_")[1])
-        candidate_index = int(d.name.split("_")[2][1:])
+        parts = d.name.split("_")
+        prompt_index = int(parts[1].lstrip("p"))
+        candidate_index = int(parts[2].lstrip("c"))
         seed = int(req["seed"])
         if args.arm == "B":
             if args.adapter_root is None:

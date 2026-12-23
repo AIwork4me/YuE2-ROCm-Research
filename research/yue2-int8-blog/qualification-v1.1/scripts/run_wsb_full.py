@@ -76,6 +76,7 @@ def public_run_record(meta: dict) -> dict:
         "peak_vram_bytes": meta["peak_vram"]["peak_vram_bytes"],
         "vram_samples": meta["peak_vram"]["samples"],
         "audio": meta["audio"],
+        "stop": meta.get("stop"),
         "artifacts": meta["artifacts"],
         "identity_digest": meta["identity_digest"],
         "runtime_identity": meta["runtime_identity"],

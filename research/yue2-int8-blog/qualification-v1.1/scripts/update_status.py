@@ -50,9 +50,38 @@ def main() -> int:
     scoring["asr_repeats_completed"] = len(asr)
     scoring["metric_results_completed_total"] = len(
         [r for r in mres if r.get("value") is not None and r.get("status") == "complete"])
+    import csv as _csv
+    sel_rows = {}
+    for arm in ("A", "B"):
+        sp = Q / "evidence/scoring" / f"selected_192_{arm}.csv"
+        sel_rows[arm] = list(_csv.DictReader(sp.open())) if sp.is_file() else []
+    scoring["selected_A_completed"] = len(sel_rows["A"])
+    scoring["selected_B_completed"] = len(sel_rows["B"])
+    col_map = {"PER": "per", "SongBench": "songbench", "MuQ-MuLan": "mulan",
+               "AllMusicCaps": "allmusiccaps", "Q3O": "q3o"}
+    selected_total = 0
     for metric in ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O"):
-        rows = [r for r in mres if r.get("metric") == metric and r.get("value") is not None]
+        rows = [r for r in mres if r.get("metric") == metric
+                and r.get("value") is not None and r.get("status") == "complete"]
         scoring["metrics"][metric]["completed"] = len(rows)
+        scol = col_map[metric]
+        sel_done = sum(1 for arm in ("A", "B") for r in sel_rows[arm]
+                       if r.get(scol) not in ("", None, "None"))
+        scoring["metrics"][metric]["selected_completed"] = sel_done
+        selected_total += sel_done
+    scoring["selected_results_completed_total"] = selected_total
+    gen_n = gen.get("wsb_completed_slots", 0)
+    mech_n = gen.get("mechanism_completed", 0)
+    gates = status.setdefault("gates", {})
+    gates["GEN_FULL"] = "PASS" if gen_n == 768 else ("PARTIAL" if gen_n > 0 else "BLOCKED")
+    gates["STANDARD_EVAL"] = "PASS" if (scoring["selected_A_completed"] == 192
+                                        and scoring["selected_B_completed"] == 192) else (
+                                        "PARTIAL" if selected_total > 0 else "BLOCKED")
+    gates["EXTENDED_EVAL"] = "PASS" if scoring["metric_results_completed_total"] == 3840 else (
+                                        "PARTIAL" if scoring["metric_results_completed_total"] > 0 else "BLOCKED")
+    kern_ok = all((Q / "evidence/kernel" / f"{a}_summary.json").is_file() for a in ("A", "R", "B"))
+    gates["KERNEL_ATTRIBUTION"] = "PASS" if kern_ok else "PARTIAL"
+    gates["BLOG_READY"] = "BLOCKED"
     status["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     status_path.write_text(json.dumps(status, indent=2) + "\n")
     if args.print:

@@ -51,9 +51,7 @@ def main() -> int:
         srows = sel[arm]
         # selected rows include only complete PER candidate pairs
         n = len(srows)
-        per_e = sum(int(r["asr_edits"]) for r in srows
-                    if r.get("per") not in ("", "None") and r.get("asr_edits") not in ("", "None"))
-        # selected CSV does not carry edits/ref; use asr repeats+candidate table
+        # selected CSV does not carry edits/ref; use candidate table for micro PER
         cand_by = {(r["arm"], int(r["prompt_index"]), int(r["candidate_index"])): r for r in cand}
         edits = ref = 0
         refc = 0
