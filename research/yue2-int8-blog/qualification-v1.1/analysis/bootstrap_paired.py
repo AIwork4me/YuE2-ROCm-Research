@@ -67,8 +67,6 @@ def main() -> int:
         print("no candidate data")
         return 0
     rng = np.random.default_rng(args.seed)
-    by_lang = {"zh": [i for i in prompts if languages.get(i) == "zh"],
-               "en": [i for i in prompts if languages.get(i) == "en"]}
     # per-prompt selected candidate per arm from current selected flag
     chosen = {"A": {}, "B": {}}
     for arm in ("A", "B"):
@@ -77,6 +75,9 @@ def main() -> int:
             sel = [x for x in opts if x["selected"]]
             if sel:
                 chosen[arm][i] = sel[0]
+    paired_prompts = [i for i in prompts if i in chosen["A"] and i in chosen["B"]]
+    by_lang = {"zh": [i for i in paired_prompts if languages.get(i) == "zh"],
+               "en": [i for i in paired_prompts if languages.get(i) == "en"]}
     def point_selected(arm, metric):
         rows = [chosen[arm][i] for i in prompts if i in chosen[arm]]
         if metric == "per":
@@ -105,7 +106,8 @@ def main() -> int:
     results = {"schema": "yue2-qual-bootstrap/1", "resamples": P, "seed": args.seed,
                "unit": "prompt (both arms + both candidates resampled together)",
                "strata": {k: len(v) for k, v in by_lang.items()},
-               "complete_prompts": len(prompts), "metrics": {}}
+               "candidate_prompt_count": len(prompts),
+               "complete_prompts": len(paired_prompts), "metrics": {}}
     for metric in ("per", "songbench", "mulan", "allmusiccaps", "q3o"):
         block = {"selected": {}, "all_candidates": {}, "delta_selected": {}}
         for arm in ("A", "B"):
@@ -114,7 +116,7 @@ def main() -> int:
             pt2, n2 = point_all(arm, metric)
             block["all_candidates"][arm] = {"point": pt2, "n": n2}
         # bootstrap for metrics with paired prompts available
-        avail = [i for i in prompts if i in chosen["A"] and i in chosen["B"]]
+        avail = paired_prompts
         if avail and block["selected"]["A"]["point"] is not None and block["selected"]["B"]["point"] is not None:
             diffs = []
             for drawn in samples:

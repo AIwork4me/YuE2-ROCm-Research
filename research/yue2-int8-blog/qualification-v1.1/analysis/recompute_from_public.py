@@ -139,7 +139,7 @@ def main() -> int:
                 float(x["per"]), int(x["asr_edits"]),
                 abs(int(x["asr_hyp_phonemes"]) - int(x["asr_ref_phonemes"])),
                 int(x["candidate_index"])))
-            selection[arm][i] = win["candidate_index"]
+            selection[arm][i] = int(win["candidate_index"])
         committed = read_csv(root / "evidence/scoring" / f"selected_192_{arm}.csv")
         com_map = {}
         for r in committed:

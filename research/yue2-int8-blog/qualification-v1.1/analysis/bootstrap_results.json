@@ -1,0 +1,198 @@
+{
+  "schema": "yue2-qual-bootstrap/1",
+  "resamples": 20000,
+  "seed": 74074,
+  "unit": "prompt (both arms + both candidates resampled together)",
+  "strata": {
+    "zh": 1,
+    "en": 0
+  },
+  "candidate_prompt_count": 2,
+  "complete_prompts": 1,
+  "metrics": {
+    "per": {
+      "selected": {
+        "A": {
+          "point": 12.99638989169675,
+          "n": 1
+        },
+        "B": {
+          "point": 12.99638989169675,
+          "n": 1
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 35.108388312912346,
+          "n": 3
+        },
+        "B": {
+          "point": 14.169675090252708,
+          "n": 2
+        }
+      },
+      "delta_selected": {
+        "point": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "ci98_one_sided99_low": 0.0,
+        "ci98_one_sided99_high": 0.0,
+        "bootstrap_n": 20000
+      }
+    },
+    "songbench": {
+      "selected": {
+        "A": {
+          "point": 7.201466083526611,
+          "n": 1
+        },
+        "B": {
+          "point": 7.165392875671387,
+          "n": 1
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 6.831681705656506,
+          "n": 3
+        },
+        "B": {
+          "point": 7.008907522474017,
+          "n": 2
+        }
+      },
+      "delta_selected": {
+        "point": -0.03607320785522461,
+        "ci95_low": -0.03607320785522461,
+        "ci95_high": -0.03607320785522461,
+        "ci98_one_sided99_low": -0.03607320785522461,
+        "ci98_one_sided99_high": -0.03607320785522461,
+        "bootstrap_n": 20000
+      }
+    },
+    "mulan": {
+      "selected": {
+        "A": {
+          "point": 0.3618811368942261,
+          "n": 1
+        },
+        "B": {
+          "point": 0.33328357338905334,
+          "n": 1
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 0.3864704767862956,
+          "n": 3
+        },
+        "B": {
+          "point": 0.3515615016222,
+          "n": 2
+        }
+      },
+      "delta_selected": {
+        "point": -0.02859756350517273,
+        "ci95_low": -0.02859756350517273,
+        "ci95_high": -0.02859756350517273,
+        "ci98_one_sided99_low": -0.02859756350517273,
+        "ci98_one_sided99_high": -0.02859756350517273,
+        "bootstrap_n": 20000
+      }
+    },
+    "allmusiccaps": {
+      "selected": {
+        "A": {
+          "point": 0.1893576979637146,
+          "n": 1
+        },
+        "B": {
+          "point": 0.21511685848236084,
+          "n": 1
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 0.2170211374759674,
+          "n": 3
+        },
+        "B": {
+          "point": 0.24205923080444336,
+          "n": 2
+        }
+      },
+      "delta_selected": {
+        "point": 0.02575916051864624,
+        "ci95_low": 0.02575916051864624,
+        "ci95_high": 0.02575916051864624,
+        "ci98_one_sided99_low": 0.02575916051864624,
+        "ci98_one_sided99_high": 0.02575916051864624,
+        "bootstrap_n": 20000
+      }
+    },
+    "q3o": {
+      "selected": {
+        "A": {
+          "point": null,
+          "n": 0
+        },
+        "B": {
+          "point": null,
+          "n": 0
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": null,
+          "n": 0
+        },
+        "B": {
+          "point": null,
+          "n": 0
+        }
+      },
+      "delta_selected": {}
+    }
+  },
+  "noninferiority_reference": {
+    "per": {
+      "limit": 3.0,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": 0.0
+    },
+    "songbench": {
+      "limit": 0.3,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": -0.03607320785522461
+    },
+    "q3o": {
+      "limit": 0.25,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage"
+    },
+    "mulan": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": -0.02859756350517273
+    },
+    "allmusiccaps": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": 0.02575916051864624
+    }
+  },
+  "all_five_joint_pass": false
+}

@@ -1,6 +1,6 @@
 # Scoreboard (provisional until all formal slots close)
 
-Updated: `2026-12-23T15:47:52Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-23T16:19:09Z`. Missing values are `PENDING`, never zero.
 Generation: A 3/384, B 2/384, total 5/768; ASR repeats 20/3072; metric results 20/3840.
 
 ## Standard selected-192 per arm (provisional coverage shown)
@@ -28,6 +28,6 @@ Generation: A 3/384, B 2/384, total 5/768; ASR repeats 20/3072; metric results 2
 ## Coverage / upload
 
 - Generation shards published: 1/12; pairs complete: 2/384.
-- Last verified remote SHA: `6f4bbd8e67591af7f8f80ccf03c1611e31bf295f`; previous upload: `6394a6dc2c402fa13f337d26d76eefab3949883c`.
+- Last verified remote SHA: `7e03e23d36b4cbb36fb8954bb4df72a6a7fe67d9`; previous upload: `6f4bbd8e67591af7f8f80ccf03c1611e31bf295f`.
 - Failures recorded: 0; full details in `evidence/scoring/failures.jsonl` and generation ledger.
 - Recompute entry: `analysis/recompute_from_public.py --mode PARTIAL|FINAL`; paired bootstrap: `analysis/bootstrap_paired.py`.

@@ -25,8 +25,18 @@ def read_csv(p: Path):
         return list(csv.DictReader(f))
 
 
+def _finite(v):
+    if v is None or v in ("", "None"):
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
+
+
 def dist(vals):
-    vals = sorted(float(v) for v in vals if v is not None and math.isfinite(float(v)))
+    vals = sorted(x for x in (_finite(v) for v in vals) if x is not None)
     if not vals:
         return None
     import numpy as np
@@ -164,7 +174,6 @@ def main() -> int:
         for lang in ("zh", "en"):
             rows = [r for r in sel_rows if targets.get(int(r["prompt_index"])) == lang]
             if rows:
-                per_e = sum(int(r["per"]) * 0 + 0 for r in rows)
                 # use candidate table for edits/ref
                 edits = ref = 0
                 for r in rows:

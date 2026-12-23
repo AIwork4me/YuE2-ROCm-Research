@@ -76,9 +76,12 @@ def main() -> int:
         for vtype, v in vae.get("by_vae", {}).items():
             for cand, c in v.get("candidates", {}).items():
                 t = c.get("timing", {}).get("1", {})
+                sum_s = t.get("sum_decode_cpu_s")
+                if sum_s is None:
+                    sum_s = t.get("audio_duration_weighted_mean_decode_cpu_s")
                 rows.append({"vae": vtype, "candidate": cand,
                              "tolerance_pass": c.get("tolerance_pass"),
-                             "sum_decode_cpu_s": t.get("sum_decode_cpu_s_real_latents"),
+                             "sum_decode_cpu_s": sum_s,
                              "audio_weighted_s": t.get("audio_duration_weighted_mean_decode_cpu_s"),
                              "peak_vram_bytes": t.get("peak_vram_bytes_max")})
         if rows:
@@ -96,6 +99,62 @@ def main() -> int:
             fig.savefig(fig_dir / "fig_vae_timing.svg")
             fig.savefig(fig_dir / "fig_vae_timing.png", dpi=150)
             plt.close(fig)
+    # kernel launch count figure (rocprofv3 HTTP trace)
+    kdir = root / "evidence/kernel"
+    krows = []
+    for arm in ("A", "R", "B"):
+        kp = kdir / f"{arm}_summary.json"
+        if kp.is_file():
+            d = json.loads(kp.read_text())
+            dc = d.get("decode_counts", {})
+            krows.append({"arm": arm,
+                          "int8_gemv": dc.get("int8_gemv_launches_total") or 0,
+                          "fused_quant": dc.get("fused_quant_launches_total") or 0,
+                          "bf16_gemv": dc.get("bf16_gemv_launches_total") or 0})
+    if krows:
+        with (data_dir / "fig_kernel_counts.csv").open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(krows[0]))
+            w.writeheader(); w.writerows(krows)
+        arms = [r["arm"] for r in krows]
+        x = list(range(len(arms)))
+        fig, ax = plt.subplots(figsize=(7, 4))
+        for k, off in (("int8_gemv", -0.2), ("fused_quant", 0.0), ("bf16_gemv", 0.2)):
+            ax.bar([i + off for i in x], [r[k] for r in krows], 0.2, label=k)
+        ax.set_xticks(x); ax.set_xticklabels(arms)
+        ax.set_ylabel("launches in formal HTTP window")
+        ax.set_title("rocprofv3 HTTP graph-replay kernel launch counts")
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_kernel_counts.svg")
+        fig.savefig(fig_dir / "fig_kernel_counts.png", dpi=150)
+        plt.close(fig)
+    # coverage figure from status
+    status_path = root / "STATUS.json"
+    if status_path.is_file():
+        st = json.loads(status_path.read_text())
+        gen = st.get("generation", {})
+        sc = st.get("scoring", {})
+        labels = ["mechanism", "WSB gen", "ASR", "metric", "sel A", "sel B"]
+        vals = [gen.get("mechanism_completed", 0) / 93.0,
+                gen.get("wsb_completed_slots", 0) / 768.0,
+                sc.get("asr_repeats_completed", 0) / 3072.0,
+                sc.get("metric_results_completed_total", 0) / 3840.0,
+                sc.get("selected_A_completed", 0) / 192.0,
+                sc.get("selected_B_completed", 0) / 192.0]
+        crows = [{"stage": l, "fraction": v} for l, v in zip(labels, vals)]
+        with (data_dir / "fig_coverage.csv").open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["stage", "fraction"])
+            w.writeheader(); w.writerows(crows)
+        fig, ax = plt.subplots(figsize=(7, 3.5))
+        ax.bar(labels, [100 * v for v in vals])
+        ax.set_ylabel("completed % of planned denominator")
+        ax.set_ylim(0, 100)
+        ax.set_title("Qualification coverage at this commit")
+        ax.tick_params(axis="x", labelrotation=25)
+        fig.tight_layout()
+        fig.savefig(fig_dir / "fig_coverage.svg")
+        fig.savefig(fig_dir / "fig_coverage.png", dpi=150)
+        plt.close(fig)
     print("figures written")
     return 0
 

@@ -73,13 +73,17 @@ def row_from_run(r: dict) -> dict:
                             ((abc.get("output_tokens") or 0) + (sem.get("output_tokens") or 0)) else None),
         "nar_seconds": stage.get("yue2_nar_seconds"),
         "nar_fast": resp.get("yue2_nar_fast"),
-        "vae_seconds": stage.get("yue2_vae_seconds"),
-        "vae_decode_seconds": resp.get("yue2_vae_decode_seconds"),
-        "vae_write_seconds": resp.get("yue2_vae_write_seconds"),
+        "vae_seconds": stage.get("yue2_vae_seconds") or r.get("vae_seconds"),
+        "vae_decode_seconds": (r.get("vae_decode_seconds")
+                               or stage.get("yue2_vae_decode_seconds")
+                               or resp.get("yue2_vae_decode_seconds")),
+        "vae_write_seconds": (r.get("vae_write_seconds")
+                              or stage.get("yue2_vae_write_seconds")
+                              or resp.get("yue2_vae_write_seconds")),
         "audio_seconds": audio_s,
         "rtf_server": (server / audio_s) if audio_s else None,
         "rtf_client": (client / audio_s) if audio_s else None,
-        "peak_memory_mb": resp.get("peak_memory_mb"),
+        "peak_memory_mb": r.get("peak_memory_mb") or resp.get("peak_memory_mb"),
         "peak_vram_bytes": None,  # pre-fix sampler selected wrong DRM card; use peak_memory_mb (torch) instead
         "audio_sha256": audio.get("sha256"),
         "audio_peak": audio.get("peak"), "audio_rms": audio.get("rms"),
@@ -153,7 +157,16 @@ def main() -> int:
                 },
                 "audio_seconds_sum": sum(r["audio_seconds"] or 0 for r in subset),
                 "server_seconds_sum": sum(r["server_inference_s"] or 0 for r in subset),
+                "client_wall_seconds_sum": sum(r["client_wall_s"] or 0 for r in subset),
+                "attempts_used": dist([r.get("attempts_used") for r in subset]),
+                "retry_count": sum(max(0, int(r.get("attempts_used") or 1) - 1) for r in subset),
             }
+            groups[group][arm]["rtf_sum"] = (
+                groups[group][arm]["server_seconds_sum"] / groups[group][arm]["audio_seconds_sum"]
+                if groups[group][arm]["audio_seconds_sum"] else None)
+            groups[group][arm]["client_rtf_sum"] = (
+                groups[group][arm]["client_wall_seconds_sum"] / groups[group][arm]["audio_seconds_sum"]
+                if groups[group][arm]["audio_seconds_sum"] else None)
         if all(a in groups[group] for a in ("A", "R", "B")):
             comb = {}
             for a, b in (("A", "R"), ("R", "B"), ("A", "B")):
@@ -164,9 +177,21 @@ def main() -> int:
                 by_spec = {}
                 for r in rows:
                     if r["group"] == group and r["arm"] in (a, b):
-                        by_spec.setdefault(r["spec_id"], {})[r["arm"]] = r["server_inference_s"]
-                paired = [v[a] / v[b] for v in by_spec.values()
-                          if a in v and b in v and v[a] and v[b]]
+                        by_spec.setdefault(r["spec_id"], {})[r["arm"]] = r
+                def _ratio(v):
+                    x = v[a].get("server_inference_s"); y = v[b].get("server_inference_s")
+                    return (x / y) if x and y else None
+                paired = [_ratio(v) for v in by_spec.values()
+                          if a in v and b in v and _ratio(v) is not None]
+                # equal-audio-duration subset: exact same measured audio length
+                eq_exact = [_ratio(v) for v in by_spec.values()
+                            if a in v and b in v and _ratio(v) is not None
+                            and abs(v[a].get("audio_seconds", 0) - v[b].get("audio_seconds", 0)) < 1e-6]
+                eq_1pct = [_ratio(v) for v in by_spec.values()
+                           if a in v and b in v and _ratio(v) is not None
+                           and v[a].get("audio_seconds") and v[b].get("audio_seconds")
+                           and abs(v[a]["audio_seconds"] - v[b]["audio_seconds"]) /
+                               max(v[a]["audio_seconds"], v[b]["audio_seconds"]) <= 0.01]
                 comb[f"{a}_over_{b}"] = {
                     "median_ratio": ratio,
                     "time_reduction_pct": 100 * (1 - 1 / ratio) if ratio else None,
@@ -176,6 +201,10 @@ def main() -> int:
                         groups[group][b]["metrics"]["server_inference_s"]["mean"]
                         if groups[group][b]["metrics"]["server_inference_s"]["mean"] else None),
                     "n_pairs": len(paired),
+                    "equal_audio_exact_pairs": len(eq_exact),
+                    "equal_audio_exact_ratio_median": med(eq_exact),
+                    "equal_audio_within_1pct_pairs": len(eq_1pct),
+                    "equal_audio_within_1pct_ratio_median": med(eq_1pct),
                 }
             groups[group]["comparisons"] = comb
     # overall paired comparisons across all completed specs
