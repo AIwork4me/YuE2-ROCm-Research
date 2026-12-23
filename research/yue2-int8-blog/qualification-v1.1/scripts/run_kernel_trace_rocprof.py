@@ -253,6 +253,7 @@ def analyze(arm: str, out_dir: Path, rec: dict):
                                        rec["warmup_monotonic_end_ns"]],
         "warmup_not_counted": True,
         "reconciliation": {
+            "raw_trace_events": len(rows_all),
             "raw_kernel_csv_rows": len(rows_all),
             "rows_outside_formal_window": skipped_window,
             "gpu_events_filtered": len(events),
