@@ -23,7 +23,9 @@ import numpy as np
 import requests
 import soundfile as sf
 
-VRAM_SYSFS = Path("/sys/class/drm/card3/device/mem_info_vram_used")
+import glob
+_VRAM_CANDIDATES = sorted(glob.glob("/sys/class/drm/card*/device/mem_info_vram_used"))
+VRAM_SYSFS = Path(_VRAM_CANDIDATES[0]) if _VRAM_CANDIDATES else None
 
 
 def utcnow() -> str:
@@ -59,7 +61,7 @@ class VramSampler:
         self.samples = 0
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
-        self.available = VRAM_SYSFS.exists()
+        self.available = bool(VRAM_SYSFS and VRAM_SYSFS.exists())
 
     def _read(self) -> int:
         try:

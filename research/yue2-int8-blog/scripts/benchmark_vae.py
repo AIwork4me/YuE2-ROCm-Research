@@ -20,7 +20,7 @@ def tensor_sha(t: torch.Tensor) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--vae-dir", default="/root/models/YuE2-Vae")
+    ap.add_argument("--vae-dir", default=os.environ.get("SGLANG_YUE2_VAE_DIR", "models/YuE2-Vae"))
     ap.add_argument("--frames", type=int, default=1024)
     ap.add_argument("--benchmark", type=int, default=0)
     ap.add_argument("--iters", type=int, default=2)

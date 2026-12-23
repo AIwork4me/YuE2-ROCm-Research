@@ -73,7 +73,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", required=True)
     ap.add_argument("--protocol", required=True)
-    ap.add_argument("--model-dir", default="/root/models/whisper-small")
+    ap.add_argument("--model-dir", default=os.environ.get("YUE2_WHISPER_DIR", "models/whisper-small"))
     ap.add_argument("--private-transcript-dir", required=True)
     ap.add_argument("--output", required=True)
     ap.add_argument("--device", default="cuda:0")

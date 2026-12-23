@@ -1,10 +1,11 @@
 {
   "schema": 1,
-  "nfs_mount": "nfs-ws-18.amd-oneclick-storage.svc.cluster.local:/disk0/pvc-a0063149-30fa-43ed-aca2-f6ddb6675c45 on /workspace type nfs4 (rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,clientaddr=10.111.73.211,local_lock=none,addr=10.111.73.211)",
-  "persistent_root": "/workspace/yue2-int8-blog-persistent",
   "test_bytes": 1048576,
   "roundtrip_sha256_match": true,
   "sha256": "5362576cab8dc51f0570a74219c86cecb158c99c92a676f865fdeb2917d1069e",
-  "free_bytes": 8078229504,
-  "verified_utc": "2026-12-23T11:01:04.436081+00:00"
+  "verified_utc": "2026-12-23T11:01:04.436081+00:00",
+  "volume_alias": "volume_workspace_nfs",
+  "archive_root_alias": "volume_archive:yue2-int8-blog-w7900-20261223",
+  "volume_free_bytes_at_capture": 8078229504,
+  "redaction_note": "Retrospective redaction of mount line/local path; roundtrip hash and byte counts unchanged."
 }

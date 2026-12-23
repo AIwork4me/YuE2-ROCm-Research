@@ -31,9 +31,9 @@ def sha256_file(path: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--int8-dir", default="/root/models/YuE2-3B-int8-h128")
-    ap.add_argument("--base-dir", default="/root/models/YuE2-3B")
-    ap.add_argument("--vae-dir", default="/root/models/YuE2-Vae")
+    ap.add_argument("--int8-dir", default=os.environ.get("YUE2_INT8_DIR", "models/YuE2-3B-int8-h128"))
+    ap.add_argument("--base-dir", default=os.environ.get("SGLANG_YUE2_BASE_MODEL", "models/YuE2-3B"))
+    ap.add_argument("--vae-dir", default=os.environ.get("SGLANG_YUE2_VAE_DIR", "models/YuE2-Vae"))
     ap.add_argument("--output", required=True)
     args = ap.parse_args()
     os.environ.setdefault("SGLANG_YUE2_INT8", "1")

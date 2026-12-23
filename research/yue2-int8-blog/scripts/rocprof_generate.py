@@ -5,7 +5,7 @@ from sglang.srt.model_loader.yue2_loader import Yue2Runtime
 from sglang.srt.models.yue2.cuda_graph import GraphAR
 from sglang.srt.models.yue2.protocol import SongRequest, token_prefixes
 
-rt = Yue2Runtime.from_paths('/root/models/YuE2-3B-int8-h128', '/root/models/YuE2-Vae', torch.device('cuda'))
+rt = Yue2Runtime.from_paths(os.environ.get('YUE2_INT8_DIR', 'models/YuE2-3B-int8-h128'), os.environ.get('SGLANG_YUE2_VAE_DIR', 'models/YuE2-Vae'), torch.device('cuda'))
 req = SongRequest(style="lo-fi pop", lyrics="Hello world\nSing a song", cot="full", seed=1, id="rp")
 prefix = token_prefixes(req, rt.tokenizer)
 g = GraphAR(rt.model, [prefix], max_tokens=8, capture=False)

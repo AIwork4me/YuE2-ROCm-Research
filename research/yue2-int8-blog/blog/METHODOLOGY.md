@@ -88,7 +88,7 @@ Measurement definitions:
   requested semantic token budget (for the 4096-token full requests this is
   identical to the previously reported long-song early EOS issue).
 - **Memory**: server `peak_memory_mb` (PyTorch peak reserved) and board VRAM
-  sampled from `/sys/class/drm/card3/device/mem_info_vram_used` at ≥20 Hz during
+  sampled from the selected DRM GPU device `mem_info_vram_used` attribute at ≥20 Hz during
   each request (peak sample). Both are reported; the board value includes the
   server process plus CUDA/ROCm context overhead.
 - **Audio**: SHA-256, bytes, sample rate, channels, duration, RMS, peak,

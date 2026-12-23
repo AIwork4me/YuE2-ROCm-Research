@@ -85,7 +85,7 @@ python "$PKG/scripts/benchmark_kernels.py" --iters 50 \
 ## 5. Serve and generate (HTTP)
 
 ```bash
-LOG=/tmp/yue2_bf16.log bash "$PKG/scripts/serve_yue2_w7900.sh" bf16
+LOG=logs/yue2_bf16.log bash "$PKG/scripts/serve_yue2_w7900.sh" bf16
 # wait for /health, then POST /v1/audio/generations
 curl -s http://127.0.0.1:30065/health
 ```
@@ -93,7 +93,7 @@ curl -s http://127.0.0.1:30065/health
 For INT8 stop the BF16 server first, then:
 
 ```bash
-LOG=/tmp/yue2_int8.log bash "$PKG/scripts/serve_yue2_w7900.sh" int8
+LOG=logs/yue2_int8.log bash "$PKG/scripts/serve_yue2_w7900.sh" int8
 ```
 
 The serve script sets the tested W7900 configuration: `MIOPEN_FIND_MODE=FAST`,
@@ -108,13 +108,13 @@ original Python activation-quantization path.
 ## 6. Formal protocol, analysis and figures
 
 ```bash
-export RAW=/workspace/yue2-int8-blog-persistent/raw
+export RAW=volume_archive:yue2-int8-blog-w7900-20261223/raw
 python "$PKG/scripts/run_formal_experiments.py" \
   --protocol "$PKG/protocol/PREREGISTRATION.json" --variant bf16 \
-  --raw-dir "$RAW" --server-log /tmp/yue2_bf16.log --mode warmup
+  --raw-dir "$RAW" --server-log logs/yue2_bf16.log --mode warmup
 python "$PKG/scripts/run_formal_experiments.py" \
   --protocol "$PKG/protocol/PREREGISTRATION.json" --variant bf16 \
-  --raw-dir "$RAW" --server-log /tmp/yue2_bf16.log --mode formal
+  --raw-dir "$RAW" --server-log logs/yue2_bf16.log --mode formal
 # repeat with --variant int8 after restarting the INT8 server
 
 python "$PKG/scripts/analyze_formal_results.py" --raw-dir "$RAW" \

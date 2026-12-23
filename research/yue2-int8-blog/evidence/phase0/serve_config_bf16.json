@@ -1,6 +1,6 @@
 {
   "python_paths": [
-    "/root/work/sglang-yue2/python:/root/work/flash-float-jit-kernels"
+    "runtime/sglang/python:runtime/flash-float-jit"
   ],
   "sglang_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
   "flash_float_commit": "ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0",
@@ -8,9 +8,9 @@
     "patches/0001-sglang-gfx1100-compat-and-fused-int8-quant.patch",
     "patches/0002-flash-float-gfx1100.patch"
   ],
-  "model_root": "/root/models",
-  "vae_dir": "/root/models/YuE2-Vae",
-  "base_model_dir": "/root/models/YuE2-3B",
+  "model_root": "models",
+  "vae_dir": "models/YuE2-Vae",
+  "base_model_dir": "models/YuE2-3B",
   "env": {
     "SGLANG_YUE2_JIT_GEMV": "1",
     "SGLANG_YUE2_FAST_SAMPLER": "1",
@@ -30,8 +30,9 @@
   "port": 30065,
   "variant": "bf16",
   "model": {
-    "MODEL_PATH": "/root/models/YuE2-3B",
+    "MODEL_PATH": "models/YuE2-3B",
     "SGLANG_YUE2_INT8": "0"
   },
-  "schema": 1
+  "schema": 1,
+  "path_aliases_note": "Machine-local absolute paths replaced by logical aliases; numeric fields unchanged."
 }
