@@ -1,39 +1,52 @@
 # YuE2 INT8 1.1 — AMD Blog Scientific Qualification (W7900D)
 
-Root: `research/yue2-int8-blog/qualification-v1.1/` (Q). This is the
-pre-registered qualification of the YuE2 BF16 / published INT8 H128 / fused
-INT8 stack on one AMD Radeon PRO W7900D (gfx1100, 48 GB, ROCm 10.1.0,
-PyTorch 2.14.0+rocm10.1.0).
+Root: `research/yue2-int8-blog/qualification-v1.1/` (Q). Hardware:
+**AMD Radeon PRO W7900D** (gfx1100, 48 GB), ROCm 10.1.0,
+PyTorch 2.14.0+rocm10.1.0. ROCm internal comparison only; no NVIDIA/CUDA
+equivalence claimed. Branch `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
-**Current stage:** pre-registration and PR #55 critical fixes committed;
-formal experiments and full-scale WildSongBench generation/scoring are being
-executed. See [`STATUS.json`](STATUS.json) for live coverage and ETA.
+**Current stage:** partial formal coverage — WSB generation/scoring and Q3O
+remain incomplete. Data commit `abf9a3c09e1a4c6dbf46f73d8254a25571c2348f`; see [`STATUS.json`](STATUS.json)
+for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
+
+## Top-line coverage and scores (provisional)
+
+| Area | Completed / planned | Key numbers (current commit) |
+|---|---|---|
+| Mechanism A/R/B formal slots | 77/93 | Main ODE32 medians A/R/B: 28.01 / 31.17 / 25.60 s; R/B 1.218× |
+| WSB fresh generation A/B | 5/768 | A 3/384, B 2/384, pairs 2/384, failures 0 |
+| ASR repeats (4/candidate) | 20/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
+| Candidate scores | 5/768 | four metrics complete; Q3O PENDING |
+| Metric results (extended) | 20/3840 | Q3O 0; missing=PENDING |
+| Selected per arm | A 1/192 · B 1/192 | provisional best-of-2 per arm; selection_id frozen per arm |
+| Kernel attribution | A/R/B complete | INT8 GEMV A=0, R=16500, B=16500; fused quant A=0, R=0, B=10900 |
+| VAE optimization | V0/V1/V2 complete | V1 selected for default and legacy VAE; V0 anchor + parity disclosed |
+
+Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PARTIAL", "KERNEL_ATTRIBUTION": "PASS", "REMOTE_VERIFIED": "PARTIAL", "BLOG_READY": "BLOCKED"}`.
 
 ## Direct entry points
 
 | What | Link |
 |---|---|
-| Live status, coverage, failures, ETA | [`STATUS.json`](STATUS.json) |
 | One-page scoreboard | [`SCOREBOARD.md`](SCOREBOARD.md) · [`SCOREBOARD.csv`](SCOREBOARD.csv) |
-| Frozen protocol and matrices | [`protocol/PREREGISTRATION.json`](protocol/PREREGISTRATION.json) · [`PREREGISTRATION.md`](PREREGISTRATION.md) |
-| 93-slot mechanism roster | [`protocol/mechanism_slots.csv`](protocol/mechanism_slots.csv) |
-| 768-slot WildSongBench roster | [`protocol/wsb_slots.csv`](protocol/wsb_slots.csv) |
-| Data dictionary / inclusion rules | [`protocol/data_dictionary.md`](protocol/data_dictionary.md) · [`protocol/inclusion_failure_rules.md`](protocol/inclusion_failure_rules.md) |
-| Environment and storage | [`environment/environment.json`](environment/environment.json) |
-| Candidate scores (768 rows) | [`evidence/scoring/candidate_scores.csv`](evidence/scoring/candidate_scores.csv) |
-| ASR repeats (3,072 rows) | [`evidence/scoring/asr_repeats.jsonl`](evidence/scoring/asr_repeats.jsonl) |
-| Metric results (3,840 rows) | [`evidence/scoring/metric_results.jsonl`](evidence/scoring/metric_results.jsonl) |
-| Standard selection A/B | [`evidence/scoring/selected_192_A.csv`](evidence/scoring/selected_192_A.csv) · [`evidence/scoring/selected_192_B.csv`](evidence/scoring/selected_192_B.csv) |
-| Coverage / failures | [`evidence/scoring/coverage.csv`](evidence/scoring/coverage.csv) · [`evidence/scoring/failures.jsonl`](evidence/scoring/failures.jsonl) |
-| Kernel mechanism evidence | [`evidence/kernel/`](evidence/kernel/) |
-| VAE optimization evidence | [`evidence/vae/`](evidence/vae/) |
-| Performance evidence | [`evidence/performance/`](evidence/performance/) |
-| Incremental immutable shards | [`evidence/shards/`](evidence/shards/) |
-| Analysis and reports | [`analysis/`](analysis/) · [`blog/`](blog/) |
+| Live status/coverage/gates | [`STATUS.json`](STATUS.json) |
+| Chinese report / English brief | [`FINAL_REPORT_ZH.md`](FINAL_REPORT_ZH.md) · [`blog/TECHNICAL_BRIEF_EN.md`](blog/TECHNICAL_BRIEF_EN.md) |
+| Claims / citations / verdict | [`blog/CLAIMS.csv`](blog/CLAIMS.csv) · [`blog/CITATIONS.md`](blog/CITATIONS.md) · [`FINAL_VERDICT.json`](FINAL_VERDICT.json) |
+| Protocol and matrices | [`protocol/PREREGISTRATION.json`](protocol/PREREGISTRATION.json) · [`protocol/wsb_slots.csv`](protocol/wsb_slots.csv) · [`protocol/mechanism_slots.csv`](protocol/mechanism_slots.csv) |
+| Candidate scores | [`evidence/scoring/candidate_scores.csv`](evidence/scoring/candidate_scores.csv) |
+| ASR repeats (sanitized) | [`evidence/scoring/asr_repeats.jsonl`](evidence/scoring/asr_repeats.jsonl) |
+| Metric results | [`evidence/scoring/metric_results.jsonl`](evidence/scoring/metric_results.jsonl) |
+| Selected A / B | [`selected_192_A.csv`](evidence/scoring/selected_192_A.csv) · [`selected_192_B.csv`](evidence/scoring/selected_192_B.csv) |
+| Coverage / failures | [`coverage.csv`](evidence/scoring/coverage.csv) · [`failures.jsonl`](evidence/scoring/failures.jsonl) |
+| Generation ledger/shards | [`evidence/generation/runs.jsonl`](evidence/generation/runs.jsonl) · [`evidence/shards/shard_index.json`](evidence/shards/shard_index.json) |
+| Kernel traces (rocprofv3) | [`evidence/kernel/kernel_index.json`](evidence/kernel/kernel_index.json) |
+| VAE evidence | [`evidence/vae/vae_selection.json`](evidence/vae/vae_selection.json) |
+| Performance correctness/mechanism | [`evidence/performance/`](evidence/performance/) |
+| Reports/figures/scripts | [`analysis/`](analysis/) · [`blog/`](blog/) · [`scripts/`](scripts/) |
 
-## Live partial mechanism results (provisional, from pushed ledger)
+## Live partial mechanism results (provisional)
 
-Completed groups (each 10 repeats, same upstream prompt/seed, default VAE, ABC128/semantic 1024; repeats are run-to-run not independent lyrics):
+Completed groups (same upstream prompt/seed, default VAE, ABC128/semantic 1024 for main/aux; repeats are run-to-run not independent lyrics; natural group uses real prompt latents and full budgets):
 
 | Group | A BF16 median | R INT8-Python median | B INT8-fused median | A/R | R/B | A/B |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,48 +56,46 @@ Completed groups (each 10 repeats, same upstream prompt/seed, default VAE, ABC12
 Full rows and all groups: [`evidence/performance/mechanism_runs.jsonl`](evidence/performance/mechanism_runs.jsonl) ·
 [`mechanism_summary.json`](evidence/performance/mechanism_summary.json) ·
 [`mechanism_pairs.csv`](evidence/performance/mechanism_pairs.csv).
-Formal mechanism coverage at this commit: 60/93 slots (main + aux groups
-complete; length/natural groups continuing). The historical 1.277× is
-superseded by this frozen measurement (aux R/B 1.289×, main R/B 1.218×) and
-will be discussed with its changed context.
+
+## Current WSB partial scores (provisional, n=1 selected pair per arm)
+
+| Arm | Selected n | PER micro | SongBench | MuQ-MuLan | AllMusicCaps | Q3O |
+|---|---:|---|---|---|---|---|
+| A | 1/192 | 0.1299638989169675 | 7.201466083526611 | 0.3618811368942261 | 0.1893576979637146 | PENDING |
+| B | 1/192 | 0.1299638989169675 | 7.165392875671387 | 0.33328357338905334 | 0.21511685848236084 | PENDING |
+
+No full-coverage quality, Q3O, lossless, or cross-vendor equivalence conclusion is possible
+at this coverage.
 
 ## Scope and non-negotiables
 
-- Mechanism/perf: 31 specs × arms A (BF16), R (published INT8 delta + author
-  Python activation quantization), B (same delta + fused HIP activation
-  quantization) = **93 formal slots**, with warmups/diagnostics/failures
-  logged separately.
-- WildSongBench: 192 inputs × 2 candidates × 2 arms A/B = **768 fresh formal
-  candidates** (384 pairs), legacy VAE, frozen seeds and official budgets.
-- Evaluation: 4 real ASR repeats per candidate (**3,072** records), independent
-  best-of-2 selection per arm (192 + 192), five metrics across selected
-  (**1,920**) and all candidates (**3,840** extended results).
-- No sample filtering by quality/score/length/latency. Early EOS and caps are
-  retained and reported separately.
-- Public repo contains only numeric results, hashes, code and redacted
-  configuration; no lyrics, transcripts, phoneme sequences, weights or audio.
-- Historical PR #55 62-request data and ablations remain as historical
-  exploration only. The old 1.277× result is marked **pending re-verification**
-  until replaced by this qualification's frozen evidence.
-- W7900D is reported as W7900D, never abbreviated as W7900.
+- Mechanism: 31 specs × A (BF16), R (published INT8 delta + Python activation
+  quant, `FUSED_QUANT=0`), B (same delta + fused HIP quant, `=1`) = 93 formal slots;
+  default VAE, batch=1, CFG=1, core/halo=1024/16.
+- WildSongBench: 192 inputs × 2 candidates × 2 arms = 768 fresh slots, legacy VAE,
+  official seeds/budgets, native FP32 clamp → PCM24 FLAC 48 kHz stereo.
+- Evaluation: 4 real ASR repeats/candidate (3072), independent best-of-2 per arm
+  (2×192), five metrics × 768 (3840 extended, 1920 selected); micro PER by
+  Σedits/Σreference_phonemes; bootstrap 20,000 prompt-stratified seed 74074.
+- Public repo contains only numeric results, hashes, code and redacted configuration;
+  no lyrics, transcripts, phoneme sequences, audio binaries, weights or private infra data.
+- Historical PR #55 62-request data and ablations remain historical only; historical
+  1.277× is not this round's final result.
+- Reporting requires **W7900D**, never W7900, and no NVIDIA/CUDA equivalence claim;
+  human listening/MOS is pending.
 
 ## PR #55 critical fixes landed before formal runs
 
-1. `SGLANG_YUE2_INT8_FUSED_QUANT=0/1` now selects and freezes one dispatch
-   before graph capture; disabled mode never warms/launches fused symbols;
-   enabled mode fails closed if the compiled extension lacks
-   `quantize_act_h128`; extension build names are source/contract-versioned;
-   activation cache is invalidated on mode change.
+1. `SGLANG_YUE2_INT8_FUSED_QUANT=0/1` freezes one dispatch before graph capture;
+   disabled mode never launches fused symbols; enabled mode fails closed if the
+   compiled extension lacks `quantize_act_h128`; extension cache is versioned and
+   activation cache invalidated on mode change.
 2. HIP and Python activation scales share `max(amax, 1e-8) / 127`.
 3. Server VAE writes explicit FLOAT WAV; WSB finalizer clamps native FP32 and
-   emits true PCM24 FLAC (no PCM16 intermediate); server reports decode vs
-   write timing and real per-process identity (base/delta/VAE hashes, runtime
-   source digest, dispatch state, extension symbols).
-4. Public environment/NFS/archive evidence and the archive manifest tool no
-   longer publish mount lines, private DNS/IP/PVC, hostnames or internal
-   absolute paths; old public JSON was retrospectively redacted with numeric
-   fields preserved. Historical Git blobs require owner-level history risk
-   handling (documented in [`protocol/redaction_change_log.md`](protocol/redaction_change_log.md)).
-5. Historical hard-coded model revisions, `quantization: none` finalizer and
-   cross-arm score substitution are not reused; Q has independent identity,
-   scoring, selection and evidence pipelines.
+   emits true PCM24 FLAC; server reports decode/write timing and live per-process
+   identity (base/delta/VAE hashes, runtime digest, dispatch, extension symbols).
+4. Public environment/NFS/archive evidence and archive manifest tool exclude
+   mounts, private DNS/IP/PVC, hostnames and absolute paths; old public JSON redacted
+   with numeric fields preserved and history risk disclosed.
+5. Q has independent identity, scoring, selection, validation and recomputation
+   paths; old buggy finalizer/score substitution paths are not reused.

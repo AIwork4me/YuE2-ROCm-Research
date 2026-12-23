@@ -1,0 +1,120 @@
+{
+  "schema": "yue2-qualification-final-verdict/1",
+  "data_commit": "abf9a3c09e1a4c6dbf46f73d8254a25571c2348f",
+  "claims_commit": "self (claims/reports commit; data parent D1=abf9a3c09e1a4c6dbf46f73d8254a25571c2348f)",
+  "generation_completed": 5,
+  "generation_planned": 768,
+  "asr_repeats_completed": 20,
+  "asr_repeats_planned": 3072,
+  "metric_results_completed": 20,
+  "metric_results_planned": 3840,
+  "mechanism_completed": 77,
+  "gates": {
+    "GEN_FULL": "PARTIAL",
+    "STANDARD_EVAL": "PARTIAL",
+    "EXTENDED_EVAL": "PARTIAL",
+    "KERNEL_ATTRIBUTION": "PASS",
+    "REMOTE_VERIFIED": "PARTIAL",
+    "BLOG_READY": "BLOCKED"
+  },
+  "selected": {
+    "per": {
+      "limit": 3.0,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": 0.0
+    },
+    "songbench": {
+      "limit": 0.3,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": -0.03607320785522461
+    },
+    "q3o": {
+      "limit": 0.25,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage"
+    },
+    "mulan": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": -0.02859756350517273
+    },
+    "allmusiccaps": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 1,
+      "provisional_bound": 0.02575916051864624
+    }
+  },
+  "joint_five_metric_reference_pass": false,
+  "vae_selected": {
+    "default_vae": "V1",
+    "legacy_vae": "V1"
+  },
+  "numeric_acceptance": {
+    "activation_code_exact_agreement": 0.9998885550768273,
+    "activation_dequant_relative_l2_max": 0.0016741016879677773,
+    "activation_tolerance_check": {
+      "scale_rel_diff_ok": true,
+      "edge_scale_rel_diff_ok": true,
+      "code_agreement_ok": true,
+      "code_max_diff_ok": true,
+      "dequant_rel_l2_ok": false,
+      "gemv_exact_ok": true,
+      "gemv_rel_l2_ok": true
+    },
+    "gemv_same_quant_input_exact": 1.0,
+    "forced_replay": {
+      "A_R": {
+        "steps": 1154,
+        "top1_match_rate": 0.9428076256499134,
+        "first_top1_divergence": {
+          "index": 134,
+          "phase": "semantic",
+          "ref_top1": 172340,
+          "cand_top1": 157281
+        }
+      },
+      "A_B": {
+        "steps": 1154,
+        "top1_match_rate": 0.9488734835355286,
+        "first_top1_divergence": {
+          "index": 134,
+          "phase": "semantic",
+          "ref_top1": 172340,
+          "cand_top1": 157281
+        }
+      },
+      "R_B": {
+        "steps": 1154,
+        "top1_match_rate": 0.9488734835355286,
+        "first_top1_divergence": {
+          "index": 143,
+          "phase": "semantic",
+          "ref_top1": 183641,
+          "cand_top1": 154505
+        }
+      }
+    }
+  },
+  "notes": [
+    "W7900D (gfx1100), ROCm internal comparison only; no NVIDIA/CUDA equivalence claimed.",
+    "Engineering non-inferiority limits are research reference values, not author/AMD certified.",
+    "WSB generation/scoring is partial; no full five-metric standard conclusion is made.",
+    "Q3O weights (~70.5 GB) were not downloaded and Q3O was not run; value remains PENDING.",
+    "Native vLLM PER primary environment not rebuilt; PER used the frozen evaluator's patch-0007 transformers ROCm fallback with exact receipts (separately disclosed).",
+    "Forced replay/activation numerics show disclosed tolerance exceedances; INT8 arms are not bit-equivalent to BF16 or to each other.",
+    "Human listening/MOS remains pending."
+  ]
+}
