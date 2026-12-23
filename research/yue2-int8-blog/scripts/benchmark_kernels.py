@@ -128,7 +128,8 @@ def main() -> int:
         torch.cuda.synchronize()
     for evt in prof.key_averages():
         if "quantize_act_h128_kernel" in evt.key:
-            kernel_profile["quantize_act_h128_kernel_avg_us"] = round(float(evt.self_device_time_total) / max(evt.count, 1), 3)
+            dev_us = float(getattr(evt, "self_device_time_total", getattr(evt, "self_cuda_time_total", 0.0)))
+            kernel_profile["quantize_act_h128_kernel_avg_us"] = round(dev_us / max(evt.count, 1), 3)
             kernel_profile["quantize_act_h128_launches"] = int(evt.count)
     w = torch.randn(2048, 2048, device="cuda", dtype=torch.bfloat16) * 0.02
     qw, sw = q._quantize_weight(w, h)
@@ -143,13 +144,40 @@ def main() -> int:
         torch.cuda.synchronize()
     for evt in prof.key_averages():
         if "gemv_int8_block_kernel" in evt.key:
-            kernel_profile["gemv_int8_block_kernel_2048x2048_avg_us"] = round(float(evt.self_device_time_total) / max(evt.count, 1), 3)
+            dev_us = float(getattr(evt, "self_device_time_total", getattr(evt, "self_cuda_time_total", 0.0)))
+            kernel_profile["gemv_int8_block_kernel_2048x2048_avg_us"] = round(dev_us / max(evt.count, 1), 3)
             kernel_profile["gemv_int8_block_kernel_launches"] = int(evt.count)
 
+    # Flash Float AMDGPU radix TopK vs torch.topk on YuE2 vocab shape
+    topk_result = {}
+    try:
+        from sglang.kernels.ops import fast_topk_amdgpu as ft
+        logits = torch.randn(1, 184960, device="cuda", dtype=torch.float32)
+        ft.topk(logits, 100, sorted=True, indices_type=torch.int64, return_value=True)
+        torch.cuda.synchronize()
+        vals, idx = ft.topk(logits, 100, sorted=True, indices_type=torch.int64, return_value=True)
+        tv, ti = torch.topk(logits, 100, dim=-1)
+        torch.cuda.synchronize()
+        us_adapter = timed_us(lambda: ft.topk(logits, 100, sorted=True, indices_type=torch.int64, return_value=True), args.iters, 20)
+        us_torch = timed_us(lambda: torch.topk(logits, 100, dim=-1), args.iters, 20)
+        topk_result = {
+            "shape": "1x184960_vocab", "k": 100,
+            "adapter_topk_us": round(us_adapter, 3),
+            "torch_topk_us": round(us_torch, 3),
+            "speedup": round(us_torch / us_adapter, 4),
+            "indices_exact_match": bool(torch.equal(idx.long(), ti)),
+            "values_exact_match": bool(torch.equal(vals, tv)),
+            "backend": "flash-float-jit-kernels AMDGPU radix (padded k=512 bucket)",
+        }
+        print(f"topk vocab: adapter={us_adapter:.1f}us torch={us_torch:.1f}us "
+              f"speedup={us_torch/us_adapter:.2f}x exact={torch.equal(idx.long(), ti)}", flush=True)
+    except Exception as exc:
+        topk_result = {"error": f"{type(exc).__name__}: {exc}"}
+        print("topk benchmark skipped/error:", topk_result["error"], flush=True)
     result = {"schema": 1, "device": torch.cuda.get_device_name(0),
               "gcn_arch": torch.cuda.get_device_properties(0).gcnArchName,
               "gemv_shapes": rows, "activation_quant": quant_rows,
-              "kernel_profile": kernel_profile}
+              "kernel_profile": kernel_profile, "topk": topk_result}
     outj, outc = Path(args.out_json), Path(args.out_csv)
     outj.parent.mkdir(parents=True, exist_ok=True)
     outc.parent.mkdir(parents=True, exist_ok=True)

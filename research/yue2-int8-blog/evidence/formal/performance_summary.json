@@ -1,0 +1,5084 @@
+{
+  "schema": 1,
+  "protocol_id": "yue2-int8-w7900-blog-v1",
+  "formal_success_count": 62,
+  "variants": {
+    "bf16": {
+      "n": 31,
+      "metrics": {
+        "client_wall_s": {
+          "n": 31,
+          "mean": 32.037394,
+          "median": 28.45346,
+          "stdev": 13.174474,
+          "min": 19.448564,
+          "max": 59.806885
+        },
+        "server_inference_s": {
+          "n": 31,
+          "mean": 32.026539,
+          "median": 28.442839,
+          "stdev": 13.173241,
+          "min": 19.439337,
+          "max": 59.792223
+        },
+        "abc_seconds": {
+          "n": 31,
+          "mean": 3.118529,
+          "median": 2.226216,
+          "stdev": 2.350251,
+          "min": 2.219762,
+          "max": 9.134853
+        },
+        "semantic_seconds": {
+          "n": 31,
+          "mean": 22.18706,
+          "median": 18.761018,
+          "stdev": 7.389259,
+          "min": 15.882809,
+          "max": 39.7241
+        },
+        "ar_total_seconds": {
+          "n": 31,
+          "mean": 25.34378,
+          "median": 21.025435,
+          "stdev": 8.106198,
+          "min": 18.148654,
+          "max": 42.026478
+        },
+        "nar_seconds": {
+          "n": 31,
+          "mean": 5.922747,
+          "median": 6.840682,
+          "stdev": 5.357279,
+          "min": 0.466982,
+          "max": 16.378661
+        },
+        "vae_seconds": {
+          "n": 31,
+          "mean": 0.694661,
+          "median": 0.551312,
+          "stdev": 0.22831,
+          "min": 0.540319,
+          "max": 1.324688
+        },
+        "audio_duration_s": {
+          "n": 31,
+          "mean": 47.425764,
+          "median": 40.958667,
+          "stdev": 14.391354,
+          "min": 34.878667,
+          "max": 81.918667
+        },
+        "semantic_output_tokens": {
+          "n": 31,
+          "mean": 1185.677419,
+          "median": 1024.0,
+          "stdev": 359.78386,
+          "min": 872.0,
+          "max": 2048.0
+        },
+        "rtf_server": {
+          "n": 31,
+          "mean": 0.662324,
+          "median": 0.694428,
+          "stdev": 0.112687,
+          "min": 0.538521,
+          "max": 0.915517
+        },
+        "rtf_client": {
+          "n": 31,
+          "mean": 0.662561,
+          "median": 0.694687,
+          "stdev": 0.112672,
+          "min": 0.538769,
+          "max": 0.915783
+        },
+        "semantic_ms_per_token": {
+          "n": 31,
+          "mean": 18.594865,
+          "median": 18.321888,
+          "stdev": 0.491236,
+          "min": 18.21423,
+          "max": 19.603748
+        },
+        "ar_ms_per_token": {
+          "n": 31,
+          "mean": 21.336803,
+          "median": 20.53048,
+          "stdev": 2.170908,
+          "min": 20.482939,
+          "max": 28.74715
+        },
+        "torch_peak_memory_mb": {
+          "n": 31,
+          "mean": 22729.483871,
+          "median": 22736.0,
+          "stdev": 552.125823,
+          "min": 20872.0,
+          "max": 23918.0
+        },
+        "peak_vram_sysfs_gib": {
+          "n": 31,
+          "mean": 25.319163,
+          "median": 23.821777,
+          "stdev": 3.95712,
+          "min": 23.360519,
+          "max": 36.443188
+        }
+      },
+      "early_eos_count": 5,
+      "early_eos_rate": 0.1613,
+      "semantic_truncated_count": 26
+    },
+    "int8": {
+      "n": 31,
+      "metrics": {
+        "client_wall_s": {
+          "n": 31,
+          "mean": 37.486202,
+          "median": 26.025974,
+          "stdev": 29.079583,
+          "min": 19.666314,
+          "max": 130.431048
+        },
+        "server_inference_s": {
+          "n": 31,
+          "mean": 37.475907,
+          "median": 26.016438,
+          "stdev": 29.077304,
+          "min": 19.657223,
+          "max": 130.414613
+        },
+        "abc_seconds": {
+          "n": 31,
+          "mean": 2.753573,
+          "median": 1.962695,
+          "stdev": 2.080816,
+          "min": 1.957126,
+          "max": 8.084132
+        },
+        "semantic_seconds": {
+          "n": 31,
+          "mean": 25.247809,
+          "median": 16.639191,
+          "stdev": 17.027871,
+          "min": 16.626261,
+          "max": 80.547666
+        },
+        "ar_total_seconds": {
+          "n": 31,
+          "mean": 28.035398,
+          "median": 18.63524,
+          "stdev": 18.934723,
+          "min": 18.617042,
+          "max": 88.666031
+        },
+        "nar_seconds": {
+          "n": 31,
+          "mean": 8.52451,
+          "median": 6.819485,
+          "stdev": 9.917521,
+          "min": 0.46215,
+          "max": 39.106846
+        },
+        "vae_seconds": {
+          "n": 31,
+          "mean": 0.837684,
+          "median": 0.551749,
+          "stdev": 0.565802,
+          "min": 0.532637,
+          "max": 2.561086
+        },
+        "audio_duration_s": {
+          "n": 31,
+          "mean": 58.393506,
+          "median": 40.958667,
+          "stdev": 33.670264,
+          "min": 40.958667,
+          "max": 163.758667
+        },
+        "semantic_output_tokens": {
+          "n": 31,
+          "mean": 1459.870968,
+          "median": 1024.0,
+          "stdev": 841.756605,
+          "min": 1024.0,
+          "max": 4094.0
+        },
+        "rtf_server": {
+          "n": 31,
+          "mean": 0.598767,
+          "median": 0.635188,
+          "stdev": 0.103379,
+          "min": 0.479928,
+          "max": 0.796383
+        },
+        "rtf_client": {
+          "n": 31,
+          "mean": 0.598965,
+          "median": 0.63542,
+          "stdev": 0.10335,
+          "min": 0.48015,
+          "max": 0.796483
+        },
+        "semantic_ms_per_token": {
+          "n": 31,
+          "mean": 16.745775,
+          "median": 16.24921,
+          "stdev": 0.986627,
+          "min": 16.236583,
+          "max": 19.674564
+        },
+        "ar_ms_per_token": {
+          "n": 31,
+          "mean": 18.633167,
+          "median": 18.198476,
+          "stdev": 1.126426,
+          "min": 18.180705,
+          "max": 21.657555
+        },
+        "torch_peak_memory_mb": {
+          "n": 31,
+          "mean": 23828.83871,
+          "median": 23078.0,
+          "stdev": 2108.447124,
+          "min": 22982.0,
+          "max": 30090.0
+        },
+        "peak_vram_sysfs_gib": {
+          "n": 31,
+          "mean": 25.505946,
+          "median": 24.039883,
+          "stdev": 4.079947,
+          "min": 23.971523,
+          "max": 38.696888
+        }
+      },
+      "early_eos_count": 4,
+      "early_eos_rate": 0.129,
+      "semantic_truncated_count": 27
+    }
+  },
+  "groups": {
+    "full_ode32_en": {
+      "bf16": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 43.147633,
+            "median": 43.147633,
+            "stdev": 11.651993,
+            "min": 34.90843,
+            "max": 51.386837
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 43.137146,
+            "median": 43.137146,
+            "stdev": 11.651488,
+            "min": 34.8983,
+            "max": 51.375992
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 9.116891,
+            "median": 9.116891,
+            "stdev": 0.000924,
+            "min": 9.116238,
+            "max": 9.117545
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 24.008938,
+            "median": 24.008938,
+            "stdev": 8.158818,
+            "min": 18.239782,
+            "max": 29.778093
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 33.165638,
+            "median": 33.165638,
+            "stdev": 8.159452,
+            "min": 27.396034,
+            "max": 38.935241
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 8.887002,
+            "median": 8.887002,
+            "stdev": 3.521883,
+            "min": 6.396655,
+            "max": 11.377349
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 0.988573,
+            "median": 0.988573,
+            "stdev": 0.062001,
+            "min": 0.944732,
+            "max": 1.032415
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 49.438667,
+            "median": 49.438667,
+            "stdev": 16.008898,
+            "min": 38.118667,
+            "max": 60.758667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 1236.0,
+            "median": 1236.0,
+            "stdev": 400.222438,
+            "min": 953.0,
+            "max": 1519.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.880546,
+            "median": 0.880546,
+            "stdev": 0.049456,
+            "min": 0.845575,
+            "max": 0.915517
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.880768,
+            "median": 0.880768,
+            "stdev": 0.049519,
+            "min": 0.845753,
+            "max": 0.915783
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 19.371539,
+            "median": 19.371539,
+            "stdev": 0.328393,
+            "min": 19.13933,
+            "max": 19.603748
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 27.189652,
+            "median": 27.189652,
+            "stdev": 2.202636,
+            "min": 25.632153,
+            "max": 28.74715
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 22790.0,
+            "median": 22790.0,
+            "stdev": 1595.232898,
+            "min": 21662.0,
+            "max": 23918.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 35.930496,
+            "median": 35.930496,
+            "stdev": 0.725055,
+            "min": 35.417805,
+            "max": 36.443188
+          }
+        },
+        "early_eos_count": 2
+      },
+      "int8": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 96.984887,
+            "median": 96.984887,
+            "stdev": 9.542308,
+            "min": 90.237456,
+            "max": 103.732318
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 96.969992,
+            "median": 96.969992,
+            "stdev": 9.541808,
+            "min": 90.222915,
+            "max": 103.717069
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 8.060152,
+            "median": 8.060152,
+            "stdev": 0.004073,
+            "min": 8.057272,
+            "max": 8.063032
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 59.417136,
+            "median": 59.417136,
+            "stdev": 6.849282,
+            "min": 54.573963,
+            "max": 64.26031
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 67.51309,
+            "median": 67.51309,
+            "stdev": 6.845418,
+            "min": 62.672648,
+            "max": 72.353531
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 27.207327,
+            "median": 27.207327,
+            "stdev": 2.445006,
+            "min": 25.478446,
+            "max": 28.936207
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 2.137234,
+            "median": 2.137234,
+            "stdev": 0.308598,
+            "min": 1.919022,
+            "max": 2.355446
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 125.898667,
+            "median": 125.898667,
+            "stdev": 12.812775,
+            "min": 116.838667,
+            "max": 134.958667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 3147.5,
+            "median": 3147.5,
+            "stdev": 320.319372,
+            "min": 2921.0,
+            "max": 3374.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.770355,
+            "median": 0.770355,
+            "stdev": 0.00261,
+            "min": 0.76851,
+            "max": 0.772201
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.770474,
+            "median": 0.770474,
+            "stdev": 0.002618,
+            "min": 0.768623,
+            "max": 0.772325
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 18.864525,
+            "median": 18.864525,
+            "stdev": 0.25627,
+            "min": 18.683315,
+            "max": 19.045735
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 21.450163,
+            "median": 21.450163,
+            "stdev": 0.008097,
+            "min": 21.444437,
+            "max": 21.455888
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 28324.0,
+            "median": 28324.0,
+            "stdev": 806.101731,
+            "min": 27754.0,
+            "max": 28894.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 36.33927,
+            "median": 36.33927,
+            "stdev": 2.047004,
+            "min": 34.891819,
+            "max": 37.78672
+          }
+        },
+        "early_eos_count": 2
+      }
+    },
+    "full_ode32_zh": {
+      "bf16": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 46.072291,
+            "median": 46.072291,
+            "stdev": 4.394555,
+            "min": 42.964872,
+            "max": 49.179711
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 46.061775,
+            "median": 46.061775,
+            "stdev": 4.394183,
+            "min": 42.954619,
+            "max": 49.168932
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 9.133667,
+            "median": 9.133667,
+            "stdev": 0.001677,
+            "min": 9.132481,
+            "max": 9.134853
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 26.243147,
+            "median": 26.243147,
+            "stdev": 2.824551,
+            "min": 24.245888,
+            "max": 28.240407
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 35.417189,
+            "median": 35.417189,
+            "stdev": 2.822795,
+            "min": 33.421171,
+            "max": 37.413206
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 9.720081,
+            "median": 9.720081,
+            "stdev": 1.464796,
+            "min": 8.684314,
+            "max": 10.755848
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 0.893721,
+            "median": 0.893721,
+            "stdev": 0.109942,
+            "min": 0.81598,
+            "max": 0.971461
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 53.838667,
+            "median": 53.838667,
+            "stdev": 5.487149,
+            "min": 49.958667,
+            "max": 57.718667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 1346.0,
+            "median": 1346.0,
+            "stdev": 137.178716,
+            "min": 1249.0,
+            "max": 1443.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.855838,
+            "median": 0.855838,
+            "stdev": 0.005608,
+            "min": 0.851872,
+            "max": 0.859803
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.856034,
+            "median": 0.856034,
+            "stdev": 0.005621,
+            "min": 0.852059,
+            "max": 0.860008
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 19.491431,
+            "median": 19.491431,
+            "stdev": 0.111993,
+            "min": 19.41224,
+            "max": 19.570622
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 26.342861,
+            "median": 26.342861,
+            "stdev": 0.587581,
+            "min": 25.927378,
+            "max": 26.758343
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 23815.0,
+            "median": 23815.0,
+            "stdev": 128.693434,
+            "min": 23724.0,
+            "max": 23906.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 30.406082,
+            "median": 30.406082,
+            "stdev": 3.488578,
+            "min": 27.939285,
+            "max": 32.872879
+          }
+        },
+        "early_eos_count": 2
+      },
+      "int8": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 111.87841,
+            "median": 111.87841,
+            "stdev": 26.237393,
+            "min": 93.325771,
+            "max": 130.431048
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 111.862648,
+            "median": 111.862648,
+            "stdev": 26.236441,
+            "min": 93.310683,
+            "max": 130.414613
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 8.083206,
+            "median": 8.083206,
+            "stdev": 0.001309,
+            "min": 8.082281,
+            "max": 8.084132
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 69.754781,
+            "median": 69.754781,
+            "stdev": 15.263444,
+            "min": 58.961896,
+            "max": 80.547666
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 77.874202,
+            "median": 77.874202,
+            "stdev": 15.26195,
+            "min": 67.082374,
+            "max": 88.666031
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 31.739574,
+            "median": 31.739574,
+            "stdev": 10.418896,
+            "min": 24.372302,
+            "max": 39.106846
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 2.190313,
+            "median": 2.190313,
+            "stdev": 0.524353,
+            "min": 1.819539,
+            "max": 2.561086
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 144.338667,
+            "median": 144.338667,
+            "stdev": 27.464027,
+            "min": 124.918667,
+            "max": 163.758667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 3608.5,
+            "median": 3608.5,
+            "stdev": 686.600685,
+            "min": 3123.0,
+            "max": 4094.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.771677,
+            "median": 0.771677,
+            "stdev": 0.03494,
+            "min": 0.746971,
+            "max": 0.796383
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.771788,
+            "median": 0.771788,
+            "stdev": 0.034925,
+            "min": 0.747092,
+            "max": 0.796483
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 19.277227,
+            "median": 19.277227,
+            "stdev": 0.561919,
+            "min": 18.87989,
+            "max": 19.674564
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 21.568831,
+            "median": 21.568831,
+            "stdev": 0.125475,
+            "min": 21.480107,
+            "max": 21.657555
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 29971.0,
+            "median": 29971.0,
+            "stdev": 168.291414,
+            "min": 29852.0,
+            "max": 30090.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 34.699821,
+            "median": 34.699821,
+            "stdev": 5.652706,
+            "min": 30.702755,
+            "max": 38.696888
+          }
+        },
+        "early_eos_count": 2
+      }
+    },
+    "long2048_ode32_en": {
+      "bf16": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 59.444305,
+            "median": 59.444305,
+            "stdev": 0.087794,
+            "min": 59.382226,
+            "max": 59.506385
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 59.430228,
+            "median": 59.430228,
+            "stdev": 0.088452,
+            "min": 59.367683,
+            "max": 59.492773
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 2.254461,
+            "median": 2.254461,
+            "stdev": 0.000532,
+            "min": 2.254084,
+            "max": 2.254837
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 39.657798,
+            "median": 39.657798,
+            "stdev": 0.003306,
+            "min": 39.655461,
+            "max": 39.660136
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 41.950736,
+            "median": 41.950736,
+            "stdev": 0.002372,
+            "min": 41.949059,
+            "max": 41.952414
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 16.320512,
+            "median": 16.320512,
+            "stdev": 0.014223,
+            "min": 16.310455,
+            "max": 16.33057
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 1.118237,
+            "median": 1.118237,
+            "stdev": 0.073981,
+            "min": 1.065925,
+            "max": 1.17055
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 81.918667,
+            "median": 81.918667,
+            "stdev": 0.0,
+            "min": 81.918667,
+            "max": 81.918667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 2048.0,
+            "median": 2048.0,
+            "stdev": 0.0,
+            "min": 2048.0,
+            "max": 2048.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.725479,
+            "median": 0.725479,
+            "stdev": 0.00108,
+            "min": 0.724715,
+            "max": 0.726242
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.72565,
+            "median": 0.72565,
+            "stdev": 0.001072,
+            "min": 0.724892,
+            "max": 0.726408
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 19.364159,
+            "median": 19.364159,
+            "stdev": 0.001614,
+            "min": 19.363018,
+            "max": 19.365301
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 20.483758,
+            "median": 20.483758,
+            "stdev": 0.001158,
+            "min": 20.482939,
+            "max": 20.484577
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 22938.0,
+            "median": 22938.0,
+            "stdev": 0.0,
+            "min": 22938.0,
+            "max": 22938.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 23.942871,
+            "median": 23.942871,
+            "stdev": 0.0,
+            "min": 23.942871,
+            "max": 23.942871
+          }
+        },
+        "early_eos_count": 0
+      },
+      "int8": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 55.115316,
+            "median": 55.115316,
+            "stdev": 0.233276,
+            "min": 54.950365,
+            "max": 55.280267
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 55.103185,
+            "median": 55.103185,
+            "stdev": 0.231851,
+            "min": 54.939242,
+            "max": 55.267129
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 1.991421,
+            "median": 1.991421,
+            "stdev": 0.001351,
+            "min": 1.990466,
+            "max": 1.992377
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 35.402273,
+            "median": 35.402273,
+            "stdev": 0.007068,
+            "min": 35.397276,
+            "max": 35.407271
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 37.427869,
+            "median": 37.427869,
+            "stdev": 0.005257,
+            "min": 37.424152,
+            "max": 37.431587
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 16.40898,
+            "median": 16.40898,
+            "stdev": 0.00101,
+            "min": 16.408266,
+            "max": 16.409695
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 1.175296,
+            "median": 1.175296,
+            "stdev": 0.152455,
+            "min": 1.067494,
+            "max": 1.283098
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 81.918667,
+            "median": 81.918667,
+            "stdev": 0.0,
+            "min": 81.918667,
+            "max": 81.918667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 2048.0,
+            "median": 2048.0,
+            "stdev": 0.0,
+            "min": 2048.0,
+            "max": 2048.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.672658,
+            "median": 0.672658,
+            "stdev": 0.002831,
+            "min": 0.670656,
+            "max": 0.674659
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.672805,
+            "median": 0.672805,
+            "stdev": 0.002848,
+            "min": 0.670792,
+            "max": 0.674819
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 17.286266,
+            "median": 17.286266,
+            "stdev": 0.003451,
+            "min": 17.283826,
+            "max": 17.288707
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 18.275327,
+            "median": 18.275327,
+            "stdev": 0.002567,
+            "min": 18.273512,
+            "max": 18.277142
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 23080.0,
+            "median": 23080.0,
+            "stdev": 0.0,
+            "min": 23080.0,
+            "max": 23080.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 24.076992,
+            "median": 24.076992,
+            "stdev": 0.0,
+            "min": 24.076992,
+            "max": 24.076992
+          }
+        },
+        "early_eos_count": 0
+      }
+    },
+    "long2048_ode32_zh": {
+      "bf16": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 59.671153,
+            "median": 59.671153,
+            "stdev": 0.191955,
+            "min": 59.53542,
+            "max": 59.806885
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 59.656336,
+            "median": 59.656336,
+            "stdev": 0.192173,
+            "min": 59.52045,
+            "max": 59.792223
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 2.262763,
+            "median": 2.262763,
+            "stdev": 0.000586,
+            "min": 2.262348,
+            "max": 2.263177
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 39.721441,
+            "median": 39.721441,
+            "stdev": 0.00376,
+            "min": 39.718782,
+            "max": 39.7241
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 42.023411,
+            "median": 42.023411,
+            "stdev": 0.004337,
+            "min": 42.020344,
+            "max": 42.026478
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 16.375596,
+            "median": 16.375596,
+            "stdev": 0.004335,
+            "min": 16.372531,
+            "max": 16.378661
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 1.199545,
+            "median": 1.199545,
+            "stdev": 0.17698,
+            "min": 1.074401,
+            "max": 1.324688
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 81.918667,
+            "median": 81.918667,
+            "stdev": 0.0,
+            "min": 81.918667,
+            "max": 81.918667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 2048.0,
+            "median": 2048.0,
+            "stdev": 0.0,
+            "min": 2048.0,
+            "max": 2048.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.728239,
+            "median": 0.728239,
+            "stdev": 0.002345,
+            "min": 0.72658,
+            "max": 0.729897
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.728419,
+            "median": 0.728419,
+            "stdev": 0.002343,
+            "min": 0.726763,
+            "max": 0.730076
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 19.395235,
+            "median": 19.395235,
+            "stdev": 0.001836,
+            "min": 19.393937,
+            "max": 19.396533
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 20.519244,
+            "median": 20.519244,
+            "stdev": 0.002118,
+            "min": 20.517746,
+            "max": 20.520741
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 22892.0,
+            "median": 22892.0,
+            "stdev": 67.882251,
+            "min": 22844.0,
+            "max": 22940.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 23.897949,
+            "median": 23.897949,
+            "stdev": 0.066291,
+            "min": 23.851074,
+            "max": 23.944824
+          }
+        },
+        "early_eos_count": 0
+      },
+      "int8": {
+        "n": 2,
+        "metrics": {
+          "client_wall_s": {
+            "n": 2,
+            "mean": 55.049729,
+            "median": 55.049729,
+            "stdev": 0.003695,
+            "min": 55.047117,
+            "max": 55.052342
+          },
+          "server_inference_s": {
+            "n": 2,
+            "mean": 55.036658,
+            "median": 55.036658,
+            "stdev": 0.0037,
+            "min": 55.034041,
+            "max": 55.039274
+          },
+          "abc_seconds": {
+            "n": 2,
+            "mean": 1.99943,
+            "median": 1.99943,
+            "stdev": 0.000602,
+            "min": 1.999005,
+            "max": 1.999856
+          },
+          "semantic_seconds": {
+            "n": 2,
+            "mean": 35.472383,
+            "median": 35.472383,
+            "stdev": 0.011898,
+            "min": 35.46397,
+            "max": 35.480796
+          },
+          "ar_total_seconds": {
+            "n": 2,
+            "mean": 37.506518,
+            "median": 37.506518,
+            "stdev": 0.012429,
+            "min": 37.49773,
+            "max": 37.515307
+          },
+          "nar_seconds": {
+            "n": 2,
+            "mean": 16.419501,
+            "median": 16.419501,
+            "stdev": 0.002267,
+            "min": 16.417898,
+            "max": 16.421104
+          },
+          "vae_seconds": {
+            "n": 2,
+            "mean": 1.07693,
+            "median": 1.07693,
+            "stdev": 0.003319,
+            "min": 1.074583,
+            "max": 1.079277
+          },
+          "audio_duration_s": {
+            "n": 2,
+            "mean": 81.918667,
+            "median": 81.918667,
+            "stdev": 0.0,
+            "min": 81.918667,
+            "max": 81.918667
+          },
+          "semantic_output_tokens": {
+            "n": 2,
+            "mean": 2048.0,
+            "median": 2048.0,
+            "stdev": 0.0,
+            "min": 2048.0,
+            "max": 2048.0
+          },
+          "rtf_server": {
+            "n": 2,
+            "mean": 0.671845,
+            "median": 0.671845,
+            "stdev": 4.5e-05,
+            "min": 0.671813,
+            "max": 0.671877
+          },
+          "rtf_client": {
+            "n": 2,
+            "mean": 0.672005,
+            "median": 0.672005,
+            "stdev": 4.5e-05,
+            "min": 0.671973,
+            "max": 0.672037
+          },
+          "semantic_ms_per_token": {
+            "n": 2,
+            "mean": 17.3205,
+            "median": 17.3205,
+            "stdev": 0.005809,
+            "min": 17.316392,
+            "max": 17.324607
+          },
+          "ar_ms_per_token": {
+            "n": 2,
+            "mean": 18.31373,
+            "median": 18.31373,
+            "stdev": 0.006069,
+            "min": 18.309438,
+            "max": 18.318021
+          },
+          "torch_peak_memory_mb": {
+            "n": 2,
+            "mean": 23080.0,
+            "median": 23080.0,
+            "stdev": 0.0,
+            "min": 23080.0,
+            "max": 23080.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 2,
+            "mean": 24.076996,
+            "median": 24.076996,
+            "stdev": 0.0,
+            "min": 24.076996,
+            "max": 24.076996
+          }
+        },
+        "early_eos_count": 0
+      }
+    },
+    "short_ode2_en": {
+      "bf16": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 22.075267,
+            "median": 22.073503,
+            "stdev": 0.006765,
+            "min": 22.067275,
+            "max": 22.084182
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 22.064998,
+            "median": 22.063184,
+            "stdev": 0.006705,
+            "min": 22.057121,
+            "max": 22.073703
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 2.221107,
+            "median": 2.221037,
+            "stdev": 0.000841,
+            "min": 2.220315,
+            "max": 2.222604
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 18.756424,
+            "median": 18.756418,
+            "stdev": 0.005694,
+            "min": 18.748807,
+            "max": 18.764604
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 21.015244,
+            "median": 21.014943,
+            "stdev": 0.006446,
+            "min": 21.007586,
+            "max": 21.025565
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 0.468547,
+            "median": 0.468357,
+            "stdev": 0.000564,
+            "min": 0.467995,
+            "max": 0.46949
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.544937,
+            "median": 0.545452,
+            "stdev": 0.002448,
+            "min": 0.540319,
+            "max": 0.547703
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.538714,
+            "median": 0.538669,
+            "stdev": 0.000164,
+            "min": 0.538521,
+            "max": 0.538926
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.538964,
+            "median": 0.538922,
+            "stdev": 0.000165,
+            "min": 0.538769,
+            "max": 0.539182
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 18.31682,
+            "median": 18.316814,
+            "stdev": 0.00556,
+            "min": 18.309381,
+            "max": 18.324808
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 20.5227,
+            "median": 20.522405,
+            "stdev": 0.006295,
+            "min": 20.515221,
+            "max": 20.532778
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 22460.0,
+            "median": 22460.0,
+            "stdev": 52.581366,
+            "min": 22412.0,
+            "max": 22508.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 23.422043,
+            "median": 23.422043,
+            "stdev": 0.061202,
+            "min": 23.360519,
+            "max": 23.483566
+          }
+        },
+        "early_eos_count": 0
+      },
+      "int8": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 19.816693,
+            "median": 19.725392,
+            "stdev": 0.206872,
+            "min": 19.666314,
+            "max": 20.181861
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 19.807678,
+            "median": 19.716393,
+            "stdev": 0.206778,
+            "min": 19.657223,
+            "max": 20.172547
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 1.958709,
+            "median": 1.957378,
+            "stdev": 0.00275,
+            "min": 1.957126,
+            "max": 1.964168
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 16.628253,
+            "median": 16.628381,
+            "stdev": 0.001218,
+            "min": 16.626261,
+            "max": 16.629677
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 18.62054,
+            "median": 18.620226,
+            "stdev": 0.002957,
+            "min": 18.617042,
+            "max": 18.625512
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 0.46272,
+            "median": 0.462368,
+            "stdev": 0.000725,
+            "min": 0.46215,
+            "max": 0.463778
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.567134,
+            "median": 0.544218,
+            "stdev": 0.042826,
+            "min": 0.538673,
+            "max": 0.644474
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.483602,
+            "median": 0.481372,
+            "stdev": 0.005049,
+            "min": 0.479928,
+            "max": 0.49251
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.483822,
+            "median": 0.481592,
+            "stdev": 0.005051,
+            "min": 0.48015,
+            "max": 0.492737
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 16.238529,
+            "median": 16.238654,
+            "stdev": 0.00119,
+            "min": 16.236583,
+            "max": 16.239919
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 18.184121,
+            "median": 18.183815,
+            "stdev": 0.002888,
+            "min": 18.180705,
+            "max": 18.188977
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 23081.333333,
+            "median": 23082.0,
+            "stdev": 1.032796,
+            "min": 23080.0,
+            "max": 23082.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 24.031097,
+            "median": 24.031094,
+            "stdev": 0.010956,
+            "min": 24.016468,
+            "max": 24.045742
+          }
+        },
+        "early_eos_count": 0
+      }
+    },
+    "short_ode2_zh": {
+      "bf16": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 21.656015,
+            "median": 22.084438,
+            "stdev": 1.081743,
+            "min": 19.448564,
+            "max": 22.149244
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 21.645932,
+            "median": 22.074184,
+            "stdev": 1.081324,
+            "min": 19.439337,
+            "max": 22.138979
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 2.226357,
+            "median": 2.226341,
+            "stdev": 0.0006,
+            "min": 2.225724,
+            "max": 2.227319
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 18.282199,
+            "median": 18.7614,
+            "stdev": 1.175458,
+            "min": 15.882809,
+            "max": 18.765624
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 20.546464,
+            "median": 21.02498,
+            "stdev": 1.174684,
+            "min": 18.148654,
+            "max": 21.029945
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 0.484169,
+            "median": 0.468669,
+            "stdev": 0.038993,
+            "min": 0.466982,
+            "max": 0.56375
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.582205,
+            "median": 0.549986,
+            "stdev": 0.058256,
+            "min": 0.544301,
+            "max": 0.689743
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 39.945334,
+            "median": 40.958667,
+            "stdev": 2.48215,
+            "min": 34.878667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 998.666667,
+            "median": 1024.0,
+            "stdev": 62.05374,
+            "min": 872.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.542271,
+            "median": 0.539029,
+            "stdev": 0.007411,
+            "min": 0.538782,
+            "max": 0.557342
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.542524,
+            "median": 0.539278,
+            "stdev": 0.007416,
+            "min": 0.539033,
+            "max": 0.557606
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 18.304322,
+            "median": 18.32168,
+            "stdev": 0.044181,
+            "min": 18.21423,
+            "max": 18.325805
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 20.579803,
+            "median": 20.533303,
+            "stdev": 0.114106,
+            "min": 20.530716,
+            "max": 20.812677
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 22403.666667,
+            "median": 22738.0,
+            "stdev": 766.591851,
+            "min": 20872.0,
+            "max": 22838.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 25.727973,
+            "median": 23.773926,
+            "stdev": 4.975223,
+            "min": 23.391769,
+            "max": 35.878414
+          }
+        },
+        "early_eos_count": 1
+      },
+      "int8": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 19.69911,
+            "median": 19.699764,
+            "stdev": 0.017419,
+            "min": 19.674803,
+            "max": 19.72746
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 19.690194,
+            "median": 19.690851,
+            "stdev": 0.017447,
+            "min": 19.665886,
+            "max": 19.718627
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 1.962688,
+            "median": 1.962675,
+            "stdev": 0.00051,
+            "min": 1.962064,
+            "max": 1.963598
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 16.639834,
+            "median": 16.639552,
+            "stdev": 0.001828,
+            "min": 16.637533,
+            "max": 16.642894
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 18.636186,
+            "median": 18.635739,
+            "stdev": 0.001665,
+            "min": 18.634734,
+            "max": 18.63908
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 0.465173,
+            "median": 0.46505,
+            "stdev": 0.000896,
+            "min": 0.463823,
+            "max": 0.466557
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.551767,
+            "median": 0.548057,
+            "stdev": 0.018844,
+            "min": 0.532637,
+            "max": 0.587729
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.480733,
+            "median": 0.480749,
+            "stdev": 0.000426,
+            "min": 0.48014,
+            "max": 0.481427
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.480951,
+            "median": 0.480967,
+            "stdev": 0.000425,
+            "min": 0.480358,
+            "max": 0.481643
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 16.249838,
+            "median": 16.249563,
+            "stdev": 0.001785,
+            "min": 16.247591,
+            "max": 16.252827
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 18.1994,
+            "median": 18.198963,
+            "stdev": 0.001626,
+            "min": 18.197982,
+            "max": 18.202226
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 23078.333333,
+            "median": 23078.0,
+            "stdev": 0.816497,
+            "min": 23078.0,
+            "max": 23080.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 24.054206,
+            "median": 24.054531,
+            "stdev": 0.005043,
+            "min": 24.047695,
+            "max": 24.061367
+          }
+        },
+        "early_eos_count": 0
+      }
+    },
+    "short_ode32_en": {
+      "bf16": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 28.516657,
+            "median": 28.450653,
+            "stdev": 0.113565,
+            "min": 28.430565,
+            "max": 28.686937
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 28.506264,
+            "median": 28.440193,
+            "stdev": 0.113494,
+            "min": 28.420268,
+            "max": 28.676286
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 2.220304,
+            "median": 2.220366,
+            "stdev": 0.000419,
+            "min": 2.219762,
+            "max": 2.220918
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 18.748371,
+            "median": 18.749461,
+            "stdev": 0.002487,
+            "min": 18.744003,
+            "max": 18.750433
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 21.006278,
+            "median": 21.007238,
+            "stdev": 0.002458,
+            "min": 21.002069,
+            "max": 21.008499
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 6.839866,
+            "median": 6.840822,
+            "stdev": 0.004881,
+            "min": 6.833952,
+            "max": 6.846319
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.569128,
+            "median": 0.549242,
+            "stdev": 0.033202,
+            "min": 0.54608,
+            "max": 0.621129
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.695976,
+            "median": 0.694364,
+            "stdev": 0.002771,
+            "min": 0.693877,
+            "max": 0.700127
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.69623,
+            "median": 0.694619,
+            "stdev": 0.002772,
+            "min": 0.694128,
+            "max": 0.700387
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 18.308956,
+            "median": 18.310021,
+            "stdev": 0.002429,
+            "min": 18.30469,
+            "max": 18.31097
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 20.513944,
+            "median": 20.514882,
+            "stdev": 0.0024,
+            "min": 20.509833,
+            "max": 20.516112
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 22768.0,
+            "median": 22736.0,
+            "stdev": 49.574187,
+            "min": 22736.0,
+            "max": 22832.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 23.773926,
+            "median": 23.745605,
+            "stdev": 0.04866,
+            "min": 23.733887,
+            "max": 23.839355
+          }
+        },
+        "early_eos_count": 0
+      },
+      "int8": {
+        "n": 6,
+        "metrics": {
+          "client_wall_s": {
+            "n": 6,
+            "mean": 26.052522,
+            "median": 26.02273,
+            "stdev": 0.06356,
+            "min": 26.013068,
+            "max": 26.176923
+          },
+          "server_inference_s": {
+            "n": 6,
+            "mean": 26.043405,
+            "median": 26.013341,
+            "stdev": 0.063666,
+            "min": 26.003946,
+            "max": 26.167978
+          },
+          "abc_seconds": {
+            "n": 6,
+            "mean": 1.957903,
+            "median": 1.957877,
+            "stdev": 0.000476,
+            "min": 1.957447,
+            "max": 1.958706
+          },
+          "semantic_seconds": {
+            "n": 6,
+            "mean": 16.627935,
+            "median": 16.627414,
+            "stdev": 0.001512,
+            "min": 16.626319,
+            "max": 16.630484
+          },
+          "ar_total_seconds": {
+            "n": 6,
+            "mean": 18.619364,
+            "median": 18.619541,
+            "stdev": 0.001525,
+            "min": 18.617398,
+            "max": 18.621316
+          },
+          "nar_seconds": {
+            "n": 6,
+            "mean": 6.818232,
+            "median": 6.818396,
+            "stdev": 0.001731,
+            "min": 6.815747,
+            "max": 6.819916
+          },
+          "vae_seconds": {
+            "n": 6,
+            "mean": 0.552537,
+            "median": 0.539074,
+            "stdev": 0.021937,
+            "min": 0.537691,
+            "max": 0.583726
+          },
+          "audio_duration_s": {
+            "n": 6,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 6,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 6,
+            "mean": 0.635846,
+            "median": 0.635112,
+            "stdev": 0.001554,
+            "min": 0.634883,
+            "max": 0.638887
+          },
+          "rtf_client": {
+            "n": 6,
+            "mean": 0.636069,
+            "median": 0.635341,
+            "stdev": 0.001552,
+            "min": 0.635105,
+            "max": 0.639106
+          },
+          "semantic_ms_per_token": {
+            "n": 6,
+            "mean": 16.238218,
+            "median": 16.237708,
+            "stdev": 0.001476,
+            "min": 16.23664,
+            "max": 16.240707
+          },
+          "ar_ms_per_token": {
+            "n": 6,
+            "mean": 18.182973,
+            "median": 18.183146,
+            "stdev": 0.00149,
+            "min": 18.181053,
+            "max": 18.184879
+          },
+          "torch_peak_memory_mb": {
+            "n": 6,
+            "mean": 22985.666667,
+            "median": 22986.0,
+            "stdev": 0.816497,
+            "min": 22984.0,
+            "max": 22986.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 6,
+            "mean": 23.981289,
+            "median": 23.984219,
+            "stdev": 0.005661,
+            "min": 23.971523,
+            "max": 23.985195
+          }
+        },
+        "early_eos_count": 0
+      }
+    },
+    "short_ode32_zh": {
+      "bf16": {
+        "n": 5,
+        "metrics": {
+          "client_wall_s": {
+            "n": 5,
+            "mean": 28.600164,
+            "median": 28.5704,
+            "stdev": 0.117534,
+            "min": 28.480905,
+            "max": 28.797424
+          },
+          "server_inference_s": {
+            "n": 5,
+            "mean": 28.589716,
+            "median": 28.560073,
+            "stdev": 0.117513,
+            "min": 28.470306,
+            "max": 28.786882
+          },
+          "abc_seconds": {
+            "n": 5,
+            "mean": 2.226443,
+            "median": 2.2264,
+            "stdev": 0.000592,
+            "min": 2.225565,
+            "max": 2.227033
+          },
+          "semantic_seconds": {
+            "n": 5,
+            "mean": 18.762851,
+            "median": 18.762571,
+            "stdev": 0.002275,
+            "min": 18.759883,
+            "max": 18.765434
+          },
+          "ar_total_seconds": {
+            "n": 5,
+            "mean": 21.027062,
+            "median": 21.02671,
+            "stdev": 0.002651,
+            "min": 21.023211,
+            "max": 21.0296
+          },
+          "nar_seconds": {
+            "n": 5,
+            "mean": 6.848656,
+            "median": 6.847787,
+            "stdev": 0.002903,
+            "min": 6.844926,
+            "max": 6.852405
+          },
+          "vae_seconds": {
+            "n": 5,
+            "mean": 0.591344,
+            "median": 0.581783,
+            "stdev": 0.048861,
+            "min": 0.548947,
+            "max": 0.667562
+          },
+          "audio_duration_s": {
+            "n": 5,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 5,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 5,
+            "mean": 0.698014,
+            "median": 0.69729,
+            "stdev": 0.002869,
+            "min": 0.695098,
+            "max": 0.702828
+          },
+          "rtf_client": {
+            "n": 5,
+            "mean": 0.698269,
+            "median": 0.697542,
+            "stdev": 0.00287,
+            "min": 0.695357,
+            "max": 0.703085
+          },
+          "semantic_ms_per_token": {
+            "n": 5,
+            "mean": 18.323097,
+            "median": 18.322823,
+            "stdev": 0.002222,
+            "min": 18.320198,
+            "max": 18.325619
+          },
+          "ar_ms_per_token": {
+            "n": 5,
+            "mean": 20.53424,
+            "median": 20.533897,
+            "stdev": 0.002589,
+            "min": 20.53048,
+            "max": 20.536719
+          },
+          "torch_peak_memory_mb": {
+            "n": 5,
+            "mean": 22790.8,
+            "median": 22828.0,
+            "stdev": 51.857497,
+            "min": 22734.0,
+            "max": 22830.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 5,
+            "mean": 23.799121,
+            "median": 23.835449,
+            "stdev": 0.050642,
+            "min": 23.743652,
+            "max": 23.837402
+          }
+        },
+        "early_eos_count": 0
+      },
+      "int8": {
+        "n": 5,
+        "metrics": {
+          "client_wall_s": {
+            "n": 5,
+            "mean": 26.121127,
+            "median": 26.068034,
+            "stdev": 0.114065,
+            "min": 26.053914,
+            "max": 26.323366
+          },
+          "server_inference_s": {
+            "n": 5,
+            "mean": 26.112096,
+            "median": 26.058946,
+            "stdev": 0.114012,
+            "min": 26.044956,
+            "max": 26.314255
+          },
+          "abc_seconds": {
+            "n": 5,
+            "mean": 1.963306,
+            "median": 1.963627,
+            "stdev": 0.000675,
+            "min": 1.962293,
+            "max": 1.963987
+          },
+          "semantic_seconds": {
+            "n": 5,
+            "mean": 16.642558,
+            "median": 16.642832,
+            "stdev": 0.004837,
+            "min": 16.63526,
+            "max": 16.647488
+          },
+          "ar_total_seconds": {
+            "n": 5,
+            "mean": 18.639485,
+            "median": 18.640032,
+            "stdev": 0.005241,
+            "min": 18.631917,
+            "max": 18.644721
+          },
+          "nar_seconds": {
+            "n": 5,
+            "mean": 6.846462,
+            "median": 6.844801,
+            "stdev": 0.003279,
+            "min": 6.844325,
+            "max": 6.852065
+          },
+          "vae_seconds": {
+            "n": 5,
+            "mean": 0.556008,
+            "median": 0.541388,
+            "stdev": 0.030082,
+            "min": 0.53468,
+            "max": 0.60778
+          },
+          "audio_duration_s": {
+            "n": 5,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 5,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 5,
+            "mean": 0.637523,
+            "median": 0.636225,
+            "stdev": 0.002784,
+            "min": 0.635884,
+            "max": 0.642459
+          },
+          "rtf_client": {
+            "n": 5,
+            "mean": 0.637744,
+            "median": 0.636447,
+            "stdev": 0.002785,
+            "min": 0.636103,
+            "max": 0.642681
+          },
+          "semantic_ms_per_token": {
+            "n": 5,
+            "mean": 16.252498,
+            "median": 16.252766,
+            "stdev": 0.004723,
+            "min": 16.245371,
+            "max": 16.257312
+          },
+          "ar_ms_per_token": {
+            "n": 5,
+            "mean": 18.202623,
+            "median": 18.203156,
+            "stdev": 0.005118,
+            "min": 18.195232,
+            "max": 18.207736
+          },
+          "torch_peak_memory_mb": {
+            "n": 5,
+            "mean": 22982.4,
+            "median": 22982.0,
+            "stdev": 0.894427,
+            "min": 22982.0,
+            "max": 22984.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 5,
+            "mean": 23.979726,
+            "median": 23.979336,
+            "stdev": 0.002547,
+            "min": 23.977383,
+            "max": 23.983242
+          }
+        },
+        "early_eos_count": 0
+      }
+    }
+  },
+  "paired": {
+    "n_pairs": 31,
+    "metrics": {
+      "server_inference_s": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.013215,
+          "median": 1.093579,
+          "stdev": 0.228965,
+          "min": 0.32937,
+          "max": 1.124381
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 5.449368,
+          "median": -2.407798,
+          "stdev": 22.457077,
+          "min": -4.758182,
+          "max": 87.459994
+        }
+      },
+      "client_wall_s": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.013233,
+          "median": 1.093579,
+          "stdev": 0.228958,
+          "min": 0.329407,
+          "max": 1.12439
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 5.448808,
+          "median": -2.409189,
+          "stdev": 22.459191,
+          "min": -4.759768,
+          "max": 87.466176
+        }
+      },
+      "abc_seconds": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.133349,
+          "median": 1.134009,
+          "stdev": 0.001523,
+          "min": 1.12968,
+          "max": 1.135192
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.364956,
+          "median": -0.263293,
+          "stdev": 0.269447,
+          "min": -1.058966,
+          "max": -0.256966
+        }
+      },
+      "semantic_seconds": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.027474,
+          "median": 1.127438,
+          "stdev": 0.249932,
+          "min": 0.283842,
+          "max": 1.128434
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 3.060749,
+          "median": -2.121642,
+          "stdev": 14.975601,
+          "min": -4.258185,
+          "max": 56.301778
+        }
+      },
+      "ar_total_seconds": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.039141,
+          "median": 1.128136,
+          "stdev": 0.222624,
+          "min": 0.376933,
+          "max": 1.129082
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 2.691618,
+          "median": -2.388053,
+          "stdev": 14.719494,
+          "min": -4.524907,
+          "max": 55.24486
+        }
+      },
+      "nar_seconds": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 0.924391,
+          "median": 1.003108,
+          "stdev": 0.23801,
+          "min": 0.221061,
+          "max": 1.212097
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 2.601763,
+          "median": -0.004,
+          "stdev": 7.3212,
+          "min": -0.098647,
+          "max": 30.422532
+        }
+      },
+      "vae_seconds": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 0.953747,
+          "median": 1.012612,
+          "stdev": 0.218072,
+          "min": 0.318607,
+          "max": 1.227385
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.143023,
+          "median": -0.006794,
+          "stdev": 0.449973,
+          "min": -0.245411,
+          "max": 1.745106
+        }
+      },
+      "audio_duration_s": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 0.916811,
+          "median": 1.0,
+          "stdev": 0.210165,
+          "min": 0.282447,
+          "max": 1.0
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 10.967742,
+          "median": 0.0,
+          "stdev": 29.606962,
+          "min": 0.0,
+          "max": 113.8
+        }
+      },
+      "semantic_output_tokens": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 0.916812,
+          "median": 1.0,
+          "stdev": 0.210163,
+          "min": 0.282454,
+          "max": 1.0
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 274.193548,
+          "median": 0.0,
+          "stdev": 740.174052,
+          "min": 0.0,
+          "max": 2845.0
+        }
+      },
+      "rtf_server": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.10728,
+          "median": 1.098714,
+          "stdev": 0.024868,
+          "min": 1.074195,
+          "max": 1.191288
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.063557,
+          "median": -0.0589,
+          "stdev": 0.018447,
+          "min": -0.147007,
+          "max": -0.046088
+        }
+      },
+      "rtf_client": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.107307,
+          "median": 1.098732,
+          "stdev": 0.024883,
+          "min": 1.074202,
+          "max": 1.191459
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.063596,
+          "median": -0.05893,
+          "stdev": 0.018469,
+          "min": -0.14716,
+          "max": -0.04611
+        }
+      },
+      "semantic_ms_per_token": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.112453,
+          "median": 1.127438,
+          "stdev": 0.037639,
+          "min": 0.986667,
+          "max": 1.128434
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -1.849089,
+          "median": -2.071916,
+          "stdev": 0.607424,
+          "min": -2.085664,
+          "max": 0.262324
+        }
+      },
+      "ar_ms_per_token": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 1.142785,
+          "median": 1.128262,
+          "stdev": 0.045134,
+          "min": 1.120249,
+          "max": 1.340541
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -2.703636,
+          "median": -2.333811,
+          "stdev": 1.097138,
+          "min": -7.302713,
+          "max": -2.20272
+        }
+      },
+      "torch_peak_memory_mb": {
+        "ratio_bf16_over_int8": {
+          "n": 31,
+          "mean": 0.959146,
+          "median": 0.989124,
+          "stdev": 0.064985,
+          "min": 0.7805,
+          "max": 0.993934
+        },
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 1099.354839,
+          "median": 250.0,
+          "stdev": 1905.188522,
+          "min": 140.0,
+          "max": 6366.0
+        }
+      }
+    }
+  },
+  "full_40s": {
+    "n": 45,
+    "variants": {
+      "bf16": {
+        "n": 22,
+        "metrics": {
+          "client_wall_s": {
+            "n": 22,
+            "mean": 25.319995,
+            "median": 25.289904,
+            "stdev": 3.311773,
+            "min": 22.067275,
+            "max": 28.797424
+          },
+          "server_inference_s": {
+            "n": 22,
+            "mean": 25.309655,
+            "median": 25.279623,
+            "stdev": 3.311692,
+            "min": 22.057121,
+            "max": 28.786882
+          },
+          "abc_seconds": {
+            "n": 22,
+            "mean": 2.22325,
+            "median": 2.221959,
+            "stdev": 0.002924,
+            "min": 2.219762,
+            "max": 2.227033
+          },
+          "semantic_seconds": {
+            "n": 22,
+            "mean": 18.756973,
+            "median": 18.759504,
+            "stdev": 0.006844,
+            "min": 18.744003,
+            "max": 18.765624
+          },
+          "ar_total_seconds": {
+            "n": 22,
+            "mean": 21.017935,
+            "median": 21.020549,
+            "stdev": 0.009496,
+            "min": 21.002069,
+            "max": 21.029945
+          },
+          "nar_seconds": {
+            "n": 22,
+            "mean": 3.656137,
+            "median": 3.651721,
+            "stdev": 3.262742,
+            "min": 0.466982,
+            "max": 6.852405
+          },
+          "vae_seconds": {
+            "n": 22,
+            "mean": 0.565663,
+            "median": 0.548956,
+            "stdev": 0.033984,
+            "min": 0.540319,
+            "max": 0.667562
+          },
+          "audio_duration_s": {
+            "n": 22,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 22,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 22,
+            "mean": 0.617932,
+            "median": 0.617198,
+            "stdev": 0.080855,
+            "min": 0.538521,
+            "max": 0.702828
+          },
+          "rtf_client": {
+            "n": 22,
+            "mean": 0.618184,
+            "median": 0.617449,
+            "stdev": 0.080856,
+            "min": 0.538769,
+            "max": 0.703085
+          },
+          "semantic_ms_per_token": {
+            "n": 22,
+            "mean": 18.317356,
+            "median": 18.319828,
+            "stdev": 0.006683,
+            "min": 18.30469,
+            "max": 18.325805
+          },
+          "ar_ms_per_token": {
+            "n": 22,
+            "mean": 20.525327,
+            "median": 20.52788,
+            "stdev": 0.009273,
+            "min": 20.509833,
+            "max": 20.537055
+          },
+          "torch_peak_memory_mb": {
+            "n": 22,
+            "mean": 22676.0,
+            "median": 22736.0,
+            "stdev": 163.645377,
+            "min": 22408.0,
+            "max": 22838.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 22,
+            "mean": 23.666402,
+            "median": 23.743652,
+            "stdev": 0.180999,
+            "min": 23.360519,
+            "max": 23.839355
+          }
+        }
+      },
+      "int8": {
+        "n": 23,
+        "metrics": {
+          "client_wall_s": {
+            "n": 23,
+            "mean": 22.783286,
+            "median": 20.181861,
+            "stdev": 3.233335,
+            "min": 19.666314,
+            "max": 26.323366
+          },
+          "server_inference_s": {
+            "n": 23,
+            "mean": 22.774267,
+            "median": 20.172547,
+            "stdev": 3.233276,
+            "min": 19.657223,
+            "max": 26.314255
+          },
+          "abc_seconds": {
+            "n": 23,
+            "mean": 1.960536,
+            "median": 1.962064,
+            "stdev": 0.002779,
+            "min": 1.957126,
+            "max": 1.964168
+          },
+          "semantic_seconds": {
+            "n": 23,
+            "mean": 16.634301,
+            "median": 16.630484,
+            "stdev": 0.007123,
+            "min": 16.626261,
+            "max": 16.647488
+          },
+          "ar_total_seconds": {
+            "n": 23,
+            "mean": 18.628433,
+            "median": 18.625512,
+            "stdev": 0.009577,
+            "min": 18.617042,
+            "max": 18.644721
+          },
+          "nar_seconds": {
+            "n": 23,
+            "mean": 3.509089,
+            "median": 0.466557,
+            "stdev": 3.252046,
+            "min": 0.46215,
+            "max": 6.852065
+          },
+          "vae_seconds": {
+            "n": 23,
+            "mean": 0.556898,
+            "median": 0.542372,
+            "stdev": 0.028505,
+            "min": 0.532637,
+            "max": 0.644474
+          },
+          "audio_duration_s": {
+            "n": 23,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 23,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 23,
+            "mean": 0.55603,
+            "median": 0.49251,
+            "stdev": 0.07894,
+            "min": 0.479928,
+            "max": 0.642459
+          },
+          "rtf_client": {
+            "n": 23,
+            "mean": 0.556251,
+            "median": 0.492737,
+            "stdev": 0.078941,
+            "min": 0.48015,
+            "max": 0.642681
+          },
+          "semantic_ms_per_token": {
+            "n": 23,
+            "mean": 16.244435,
+            "median": 16.240707,
+            "stdev": 0.006956,
+            "min": 16.236583,
+            "max": 16.257312
+          },
+          "ar_ms_per_token": {
+            "n": 23,
+            "mean": 18.19183,
+            "median": 18.188977,
+            "stdev": 0.009352,
+            "min": 18.180705,
+            "max": 18.207736
+          },
+          "torch_peak_memory_mb": {
+            "n": 23,
+            "mean": 23034.086957,
+            "median": 23078.0,
+            "stdev": 48.887545,
+            "min": 22982.0,
+            "max": 23082.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 23,
+            "mean": 24.012964,
+            "median": 24.016468,
+            "stdev": 0.033463,
+            "min": 23.971523,
+            "max": 24.061367
+          }
+        }
+      }
+    },
+    "groups": {
+      "full_ode32_en": {
+        "bf16": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        },
+        "int8": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "full_ode32_zh": {
+        "bf16": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        },
+        "int8": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "long2048_ode32_en": {
+        "bf16": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        },
+        "int8": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "long2048_ode32_zh": {
+        "bf16": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        },
+        "int8": {
+          "n": 0,
+          "metrics": {
+            "client_wall_s": {
+              "n": 0
+            },
+            "server_inference_s": {
+              "n": 0
+            },
+            "abc_seconds": {
+              "n": 0
+            },
+            "semantic_seconds": {
+              "n": 0
+            },
+            "ar_total_seconds": {
+              "n": 0
+            },
+            "nar_seconds": {
+              "n": 0
+            },
+            "vae_seconds": {
+              "n": 0
+            },
+            "audio_duration_s": {
+              "n": 0
+            },
+            "semantic_output_tokens": {
+              "n": 0
+            },
+            "rtf_server": {
+              "n": 0
+            },
+            "rtf_client": {
+              "n": 0
+            },
+            "semantic_ms_per_token": {
+              "n": 0
+            },
+            "ar_ms_per_token": {
+              "n": 0
+            },
+            "torch_peak_memory_mb": {
+              "n": 0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 0
+            }
+          }
+        }
+      },
+      "short_ode2_en": {
+        "bf16": {
+          "n": 6,
+          "metrics": {
+            "client_wall_s": {
+              "n": 6,
+              "mean": 22.075267,
+              "median": 22.073503,
+              "stdev": 0.006765,
+              "min": 22.067275,
+              "max": 22.084182
+            },
+            "server_inference_s": {
+              "n": 6,
+              "mean": 22.064998,
+              "median": 22.063184,
+              "stdev": 0.006705,
+              "min": 22.057121,
+              "max": 22.073703
+            },
+            "abc_seconds": {
+              "n": 6,
+              "mean": 2.221107,
+              "median": 2.221037,
+              "stdev": 0.000841,
+              "min": 2.220315,
+              "max": 2.222604
+            },
+            "semantic_seconds": {
+              "n": 6,
+              "mean": 18.756424,
+              "median": 18.756418,
+              "stdev": 0.005694,
+              "min": 18.748807,
+              "max": 18.764604
+            },
+            "ar_total_seconds": {
+              "n": 6,
+              "mean": 21.015244,
+              "median": 21.014943,
+              "stdev": 0.006446,
+              "min": 21.007586,
+              "max": 21.025565
+            },
+            "nar_seconds": {
+              "n": 6,
+              "mean": 0.468547,
+              "median": 0.468357,
+              "stdev": 0.000564,
+              "min": 0.467995,
+              "max": 0.46949
+            },
+            "vae_seconds": {
+              "n": 6,
+              "mean": 0.544937,
+              "median": 0.545452,
+              "stdev": 0.002448,
+              "min": 0.540319,
+              "max": 0.547703
+            },
+            "audio_duration_s": {
+              "n": 6,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 6,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 6,
+              "mean": 0.538714,
+              "median": 0.538669,
+              "stdev": 0.000164,
+              "min": 0.538521,
+              "max": 0.538926
+            },
+            "rtf_client": {
+              "n": 6,
+              "mean": 0.538964,
+              "median": 0.538922,
+              "stdev": 0.000165,
+              "min": 0.538769,
+              "max": 0.539182
+            },
+            "semantic_ms_per_token": {
+              "n": 6,
+              "mean": 18.31682,
+              "median": 18.316814,
+              "stdev": 0.00556,
+              "min": 18.309381,
+              "max": 18.324808
+            },
+            "ar_ms_per_token": {
+              "n": 6,
+              "mean": 20.5227,
+              "median": 20.522405,
+              "stdev": 0.006295,
+              "min": 20.515221,
+              "max": 20.532778
+            },
+            "torch_peak_memory_mb": {
+              "n": 6,
+              "mean": 22460.0,
+              "median": 22460.0,
+              "stdev": 52.581366,
+              "min": 22412.0,
+              "max": 22508.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 6,
+              "mean": 23.422043,
+              "median": 23.422043,
+              "stdev": 0.061202,
+              "min": 23.360519,
+              "max": 23.483566
+            }
+          }
+        },
+        "int8": {
+          "n": 6,
+          "metrics": {
+            "client_wall_s": {
+              "n": 6,
+              "mean": 19.816693,
+              "median": 19.725392,
+              "stdev": 0.206872,
+              "min": 19.666314,
+              "max": 20.181861
+            },
+            "server_inference_s": {
+              "n": 6,
+              "mean": 19.807678,
+              "median": 19.716393,
+              "stdev": 0.206778,
+              "min": 19.657223,
+              "max": 20.172547
+            },
+            "abc_seconds": {
+              "n": 6,
+              "mean": 1.958709,
+              "median": 1.957378,
+              "stdev": 0.00275,
+              "min": 1.957126,
+              "max": 1.964168
+            },
+            "semantic_seconds": {
+              "n": 6,
+              "mean": 16.628253,
+              "median": 16.628381,
+              "stdev": 0.001218,
+              "min": 16.626261,
+              "max": 16.629677
+            },
+            "ar_total_seconds": {
+              "n": 6,
+              "mean": 18.62054,
+              "median": 18.620226,
+              "stdev": 0.002957,
+              "min": 18.617042,
+              "max": 18.625512
+            },
+            "nar_seconds": {
+              "n": 6,
+              "mean": 0.46272,
+              "median": 0.462368,
+              "stdev": 0.000725,
+              "min": 0.46215,
+              "max": 0.463778
+            },
+            "vae_seconds": {
+              "n": 6,
+              "mean": 0.567134,
+              "median": 0.544218,
+              "stdev": 0.042826,
+              "min": 0.538673,
+              "max": 0.644474
+            },
+            "audio_duration_s": {
+              "n": 6,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 6,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 6,
+              "mean": 0.483602,
+              "median": 0.481372,
+              "stdev": 0.005049,
+              "min": 0.479928,
+              "max": 0.49251
+            },
+            "rtf_client": {
+              "n": 6,
+              "mean": 0.483822,
+              "median": 0.481592,
+              "stdev": 0.005051,
+              "min": 0.48015,
+              "max": 0.492737
+            },
+            "semantic_ms_per_token": {
+              "n": 6,
+              "mean": 16.238529,
+              "median": 16.238654,
+              "stdev": 0.00119,
+              "min": 16.236583,
+              "max": 16.239919
+            },
+            "ar_ms_per_token": {
+              "n": 6,
+              "mean": 18.184121,
+              "median": 18.183815,
+              "stdev": 0.002888,
+              "min": 18.180705,
+              "max": 18.188977
+            },
+            "torch_peak_memory_mb": {
+              "n": 6,
+              "mean": 23081.333333,
+              "median": 23082.0,
+              "stdev": 1.032796,
+              "min": 23080.0,
+              "max": 23082.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 6,
+              "mean": 24.031097,
+              "median": 24.031094,
+              "stdev": 0.010956,
+              "min": 24.016468,
+              "max": 24.045742
+            }
+          }
+        }
+      },
+      "short_ode2_zh": {
+        "bf16": {
+          "n": 5,
+          "metrics": {
+            "client_wall_s": {
+              "n": 5,
+              "mean": 22.097505,
+              "median": 22.084884,
+              "stdev": 0.029303,
+              "min": 22.078065,
+              "max": 22.149244
+            },
+            "server_inference_s": {
+              "n": 5,
+              "mean": 22.087251,
+              "median": 22.074684,
+              "stdev": 0.029299,
+              "min": 22.0678,
+              "max": 22.138979
+            },
+            "abc_seconds": {
+              "n": 5,
+              "mean": 2.226165,
+              "median": 2.226216,
+              "stdev": 0.000415,
+              "min": 2.225724,
+              "max": 2.226656
+            },
+            "semantic_seconds": {
+              "n": 5,
+              "mean": 18.762077,
+              "median": 18.761782,
+              "stdev": 0.002294,
+              "min": 18.759422,
+              "max": 18.765624
+            },
+            "ar_total_seconds": {
+              "n": 5,
+              "mean": 21.026025,
+              "median": 21.025435,
+              "stdev": 0.002507,
+              "min": 21.023453,
+              "max": 21.029945
+            },
+            "nar_seconds": {
+              "n": 5,
+              "mean": 0.468253,
+              "median": 0.468619,
+              "stdev": 0.000793,
+              "min": 0.466982,
+              "max": 0.468949
+            },
+            "vae_seconds": {
+              "n": 5,
+              "mean": 0.560697,
+              "median": 0.549783,
+              "stdev": 0.0278,
+              "min": 0.544301,
+              "max": 0.610248
+            },
+            "audio_duration_s": {
+              "n": 5,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 5,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 5,
+              "mean": 0.539257,
+              "median": 0.53895,
+              "stdev": 0.000715,
+              "min": 0.538782,
+              "max": 0.54052
+            },
+            "rtf_client": {
+              "n": 5,
+              "mean": 0.539508,
+              "median": 0.539199,
+              "stdev": 0.000716,
+              "min": 0.539033,
+              "max": 0.540771
+            },
+            "semantic_ms_per_token": {
+              "n": 5,
+              "mean": 18.32234,
+              "median": 18.322052,
+              "stdev": 0.00224,
+              "min": 18.319748,
+              "max": 18.325805
+            },
+            "ar_ms_per_token": {
+              "n": 5,
+              "mean": 20.533228,
+              "median": 20.532652,
+              "stdev": 0.002448,
+              "min": 20.530716,
+              "max": 20.537055
+            },
+            "torch_peak_memory_mb": {
+              "n": 5,
+              "mean": 22710.0,
+              "median": 22742.0,
+              "stdev": 175.436598,
+              "min": 22408.0,
+              "max": 22838.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 5,
+              "mean": 23.697885,
+              "median": 23.726074,
+              "stdev": 0.177822,
+              "min": 23.391769,
+              "max": 23.82373
+            }
+          }
+        },
+        "int8": {
+          "n": 6,
+          "metrics": {
+            "client_wall_s": {
+              "n": 6,
+              "mean": 19.69911,
+              "median": 19.699764,
+              "stdev": 0.017419,
+              "min": 19.674803,
+              "max": 19.72746
+            },
+            "server_inference_s": {
+              "n": 6,
+              "mean": 19.690194,
+              "median": 19.690851,
+              "stdev": 0.017447,
+              "min": 19.665886,
+              "max": 19.718627
+            },
+            "abc_seconds": {
+              "n": 6,
+              "mean": 1.962688,
+              "median": 1.962675,
+              "stdev": 0.00051,
+              "min": 1.962064,
+              "max": 1.963598
+            },
+            "semantic_seconds": {
+              "n": 6,
+              "mean": 16.639834,
+              "median": 16.639552,
+              "stdev": 0.001828,
+              "min": 16.637533,
+              "max": 16.642894
+            },
+            "ar_total_seconds": {
+              "n": 6,
+              "mean": 18.636186,
+              "median": 18.635739,
+              "stdev": 0.001665,
+              "min": 18.634734,
+              "max": 18.63908
+            },
+            "nar_seconds": {
+              "n": 6,
+              "mean": 0.465173,
+              "median": 0.46505,
+              "stdev": 0.000896,
+              "min": 0.463823,
+              "max": 0.466557
+            },
+            "vae_seconds": {
+              "n": 6,
+              "mean": 0.551767,
+              "median": 0.548057,
+              "stdev": 0.018844,
+              "min": 0.532637,
+              "max": 0.587729
+            },
+            "audio_duration_s": {
+              "n": 6,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 6,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 6,
+              "mean": 0.480733,
+              "median": 0.480749,
+              "stdev": 0.000426,
+              "min": 0.48014,
+              "max": 0.481427
+            },
+            "rtf_client": {
+              "n": 6,
+              "mean": 0.480951,
+              "median": 0.480967,
+              "stdev": 0.000425,
+              "min": 0.480358,
+              "max": 0.481643
+            },
+            "semantic_ms_per_token": {
+              "n": 6,
+              "mean": 16.249838,
+              "median": 16.249563,
+              "stdev": 0.001785,
+              "min": 16.247591,
+              "max": 16.252827
+            },
+            "ar_ms_per_token": {
+              "n": 6,
+              "mean": 18.1994,
+              "median": 18.198963,
+              "stdev": 0.001626,
+              "min": 18.197982,
+              "max": 18.202226
+            },
+            "torch_peak_memory_mb": {
+              "n": 6,
+              "mean": 23078.333333,
+              "median": 23078.0,
+              "stdev": 0.816497,
+              "min": 23078.0,
+              "max": 23080.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 6,
+              "mean": 24.054206,
+              "median": 24.054531,
+              "stdev": 0.005043,
+              "min": 24.047695,
+              "max": 24.061367
+            }
+          }
+        }
+      },
+      "short_ode32_en": {
+        "bf16": {
+          "n": 6,
+          "metrics": {
+            "client_wall_s": {
+              "n": 6,
+              "mean": 28.516657,
+              "median": 28.450653,
+              "stdev": 0.113565,
+              "min": 28.430565,
+              "max": 28.686937
+            },
+            "server_inference_s": {
+              "n": 6,
+              "mean": 28.506264,
+              "median": 28.440193,
+              "stdev": 0.113494,
+              "min": 28.420268,
+              "max": 28.676286
+            },
+            "abc_seconds": {
+              "n": 6,
+              "mean": 2.220304,
+              "median": 2.220366,
+              "stdev": 0.000419,
+              "min": 2.219762,
+              "max": 2.220918
+            },
+            "semantic_seconds": {
+              "n": 6,
+              "mean": 18.748371,
+              "median": 18.749461,
+              "stdev": 0.002487,
+              "min": 18.744003,
+              "max": 18.750433
+            },
+            "ar_total_seconds": {
+              "n": 6,
+              "mean": 21.006278,
+              "median": 21.007238,
+              "stdev": 0.002458,
+              "min": 21.002069,
+              "max": 21.008499
+            },
+            "nar_seconds": {
+              "n": 6,
+              "mean": 6.839866,
+              "median": 6.840822,
+              "stdev": 0.004881,
+              "min": 6.833952,
+              "max": 6.846319
+            },
+            "vae_seconds": {
+              "n": 6,
+              "mean": 0.569128,
+              "median": 0.549242,
+              "stdev": 0.033202,
+              "min": 0.54608,
+              "max": 0.621129
+            },
+            "audio_duration_s": {
+              "n": 6,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 6,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 6,
+              "mean": 0.695976,
+              "median": 0.694364,
+              "stdev": 0.002771,
+              "min": 0.693877,
+              "max": 0.700127
+            },
+            "rtf_client": {
+              "n": 6,
+              "mean": 0.69623,
+              "median": 0.694619,
+              "stdev": 0.002772,
+              "min": 0.694128,
+              "max": 0.700387
+            },
+            "semantic_ms_per_token": {
+              "n": 6,
+              "mean": 18.308956,
+              "median": 18.310021,
+              "stdev": 0.002429,
+              "min": 18.30469,
+              "max": 18.31097
+            },
+            "ar_ms_per_token": {
+              "n": 6,
+              "mean": 20.513944,
+              "median": 20.514882,
+              "stdev": 0.0024,
+              "min": 20.509833,
+              "max": 20.516112
+            },
+            "torch_peak_memory_mb": {
+              "n": 6,
+              "mean": 22768.0,
+              "median": 22736.0,
+              "stdev": 49.574187,
+              "min": 22736.0,
+              "max": 22832.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 6,
+              "mean": 23.773926,
+              "median": 23.745605,
+              "stdev": 0.04866,
+              "min": 23.733887,
+              "max": 23.839355
+            }
+          }
+        },
+        "int8": {
+          "n": 6,
+          "metrics": {
+            "client_wall_s": {
+              "n": 6,
+              "mean": 26.052522,
+              "median": 26.02273,
+              "stdev": 0.06356,
+              "min": 26.013068,
+              "max": 26.176923
+            },
+            "server_inference_s": {
+              "n": 6,
+              "mean": 26.043405,
+              "median": 26.013341,
+              "stdev": 0.063666,
+              "min": 26.003946,
+              "max": 26.167978
+            },
+            "abc_seconds": {
+              "n": 6,
+              "mean": 1.957903,
+              "median": 1.957877,
+              "stdev": 0.000476,
+              "min": 1.957447,
+              "max": 1.958706
+            },
+            "semantic_seconds": {
+              "n": 6,
+              "mean": 16.627935,
+              "median": 16.627414,
+              "stdev": 0.001512,
+              "min": 16.626319,
+              "max": 16.630484
+            },
+            "ar_total_seconds": {
+              "n": 6,
+              "mean": 18.619364,
+              "median": 18.619541,
+              "stdev": 0.001525,
+              "min": 18.617398,
+              "max": 18.621316
+            },
+            "nar_seconds": {
+              "n": 6,
+              "mean": 6.818232,
+              "median": 6.818396,
+              "stdev": 0.001731,
+              "min": 6.815747,
+              "max": 6.819916
+            },
+            "vae_seconds": {
+              "n": 6,
+              "mean": 0.552537,
+              "median": 0.539074,
+              "stdev": 0.021937,
+              "min": 0.537691,
+              "max": 0.583726
+            },
+            "audio_duration_s": {
+              "n": 6,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 6,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 6,
+              "mean": 0.635846,
+              "median": 0.635112,
+              "stdev": 0.001554,
+              "min": 0.634883,
+              "max": 0.638887
+            },
+            "rtf_client": {
+              "n": 6,
+              "mean": 0.636069,
+              "median": 0.635341,
+              "stdev": 0.001552,
+              "min": 0.635105,
+              "max": 0.639106
+            },
+            "semantic_ms_per_token": {
+              "n": 6,
+              "mean": 16.238218,
+              "median": 16.237708,
+              "stdev": 0.001476,
+              "min": 16.23664,
+              "max": 16.240707
+            },
+            "ar_ms_per_token": {
+              "n": 6,
+              "mean": 18.182973,
+              "median": 18.183146,
+              "stdev": 0.00149,
+              "min": 18.181053,
+              "max": 18.184879
+            },
+            "torch_peak_memory_mb": {
+              "n": 6,
+              "mean": 22985.666667,
+              "median": 22986.0,
+              "stdev": 0.816497,
+              "min": 22984.0,
+              "max": 22986.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 6,
+              "mean": 23.981289,
+              "median": 23.984219,
+              "stdev": 0.005661,
+              "min": 23.971523,
+              "max": 23.985195
+            }
+          }
+        }
+      },
+      "short_ode32_zh": {
+        "bf16": {
+          "n": 5,
+          "metrics": {
+            "client_wall_s": {
+              "n": 5,
+              "mean": 28.600164,
+              "median": 28.5704,
+              "stdev": 0.117534,
+              "min": 28.480905,
+              "max": 28.797424
+            },
+            "server_inference_s": {
+              "n": 5,
+              "mean": 28.589716,
+              "median": 28.560073,
+              "stdev": 0.117513,
+              "min": 28.470306,
+              "max": 28.786882
+            },
+            "abc_seconds": {
+              "n": 5,
+              "mean": 2.226443,
+              "median": 2.2264,
+              "stdev": 0.000592,
+              "min": 2.225565,
+              "max": 2.227033
+            },
+            "semantic_seconds": {
+              "n": 5,
+              "mean": 18.762851,
+              "median": 18.762571,
+              "stdev": 0.002275,
+              "min": 18.759883,
+              "max": 18.765434
+            },
+            "ar_total_seconds": {
+              "n": 5,
+              "mean": 21.027062,
+              "median": 21.02671,
+              "stdev": 0.002651,
+              "min": 21.023211,
+              "max": 21.0296
+            },
+            "nar_seconds": {
+              "n": 5,
+              "mean": 6.848656,
+              "median": 6.847787,
+              "stdev": 0.002903,
+              "min": 6.844926,
+              "max": 6.852405
+            },
+            "vae_seconds": {
+              "n": 5,
+              "mean": 0.591344,
+              "median": 0.581783,
+              "stdev": 0.048861,
+              "min": 0.548947,
+              "max": 0.667562
+            },
+            "audio_duration_s": {
+              "n": 5,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 5,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 5,
+              "mean": 0.698014,
+              "median": 0.69729,
+              "stdev": 0.002869,
+              "min": 0.695098,
+              "max": 0.702828
+            },
+            "rtf_client": {
+              "n": 5,
+              "mean": 0.698269,
+              "median": 0.697542,
+              "stdev": 0.00287,
+              "min": 0.695357,
+              "max": 0.703085
+            },
+            "semantic_ms_per_token": {
+              "n": 5,
+              "mean": 18.323097,
+              "median": 18.322823,
+              "stdev": 0.002222,
+              "min": 18.320198,
+              "max": 18.325619
+            },
+            "ar_ms_per_token": {
+              "n": 5,
+              "mean": 20.53424,
+              "median": 20.533897,
+              "stdev": 0.002589,
+              "min": 20.53048,
+              "max": 20.536719
+            },
+            "torch_peak_memory_mb": {
+              "n": 5,
+              "mean": 22790.8,
+              "median": 22828.0,
+              "stdev": 51.857497,
+              "min": 22734.0,
+              "max": 22830.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 5,
+              "mean": 23.799121,
+              "median": 23.835449,
+              "stdev": 0.050642,
+              "min": 23.743652,
+              "max": 23.837402
+            }
+          }
+        },
+        "int8": {
+          "n": 5,
+          "metrics": {
+            "client_wall_s": {
+              "n": 5,
+              "mean": 26.121127,
+              "median": 26.068034,
+              "stdev": 0.114065,
+              "min": 26.053914,
+              "max": 26.323366
+            },
+            "server_inference_s": {
+              "n": 5,
+              "mean": 26.112096,
+              "median": 26.058946,
+              "stdev": 0.114012,
+              "min": 26.044956,
+              "max": 26.314255
+            },
+            "abc_seconds": {
+              "n": 5,
+              "mean": 1.963306,
+              "median": 1.963627,
+              "stdev": 0.000675,
+              "min": 1.962293,
+              "max": 1.963987
+            },
+            "semantic_seconds": {
+              "n": 5,
+              "mean": 16.642558,
+              "median": 16.642832,
+              "stdev": 0.004837,
+              "min": 16.63526,
+              "max": 16.647488
+            },
+            "ar_total_seconds": {
+              "n": 5,
+              "mean": 18.639485,
+              "median": 18.640032,
+              "stdev": 0.005241,
+              "min": 18.631917,
+              "max": 18.644721
+            },
+            "nar_seconds": {
+              "n": 5,
+              "mean": 6.846462,
+              "median": 6.844801,
+              "stdev": 0.003279,
+              "min": 6.844325,
+              "max": 6.852065
+            },
+            "vae_seconds": {
+              "n": 5,
+              "mean": 0.556008,
+              "median": 0.541388,
+              "stdev": 0.030082,
+              "min": 0.53468,
+              "max": 0.60778
+            },
+            "audio_duration_s": {
+              "n": 5,
+              "mean": 40.958667,
+              "median": 40.958667,
+              "stdev": 0.0,
+              "min": 40.958667,
+              "max": 40.958667
+            },
+            "semantic_output_tokens": {
+              "n": 5,
+              "mean": 1024.0,
+              "median": 1024.0,
+              "stdev": 0.0,
+              "min": 1024.0,
+              "max": 1024.0
+            },
+            "rtf_server": {
+              "n": 5,
+              "mean": 0.637523,
+              "median": 0.636225,
+              "stdev": 0.002784,
+              "min": 0.635884,
+              "max": 0.642459
+            },
+            "rtf_client": {
+              "n": 5,
+              "mean": 0.637744,
+              "median": 0.636447,
+              "stdev": 0.002785,
+              "min": 0.636103,
+              "max": 0.642681
+            },
+            "semantic_ms_per_token": {
+              "n": 5,
+              "mean": 16.252498,
+              "median": 16.252766,
+              "stdev": 0.004723,
+              "min": 16.245371,
+              "max": 16.257312
+            },
+            "ar_ms_per_token": {
+              "n": 5,
+              "mean": 18.202623,
+              "median": 18.203156,
+              "stdev": 0.005118,
+              "min": 18.195232,
+              "max": 18.207736
+            },
+            "torch_peak_memory_mb": {
+              "n": 5,
+              "mean": 22982.4,
+              "median": 22982.0,
+              "stdev": 0.894427,
+              "min": 22982.0,
+              "max": 22984.0
+            },
+            "peak_vram_sysfs_gib": {
+              "n": 5,
+              "mean": 23.979726,
+              "median": 23.979336,
+              "stdev": 0.002547,
+              "min": 23.977383,
+              "max": 23.983242
+            }
+          }
+        }
+      }
+    },
+    "short_ode2": {
+      "bf16": {
+        "n": 11,
+        "metrics": {
+          "client_wall_s": {
+            "n": 11,
+            "mean": 22.085375,
+            "median": 22.082673,
+            "stdev": 0.022388,
+            "min": 22.067275,
+            "max": 22.149244
+          },
+          "server_inference_s": {
+            "n": 11,
+            "mean": 22.075113,
+            "median": 22.072528,
+            "stdev": 0.022381,
+            "min": 22.057121,
+            "max": 22.138979
+          },
+          "abc_seconds": {
+            "n": 11,
+            "mean": 2.223406,
+            "median": 2.222604,
+            "stdev": 0.00272,
+            "min": 2.220315,
+            "max": 2.226656
+          },
+          "semantic_seconds": {
+            "n": 11,
+            "mean": 18.758993,
+            "median": 18.759586,
+            "stdev": 0.005199,
+            "min": 18.748807,
+            "max": 18.765624
+          },
+          "ar_total_seconds": {
+            "n": 11,
+            "mean": 21.020145,
+            "median": 21.023453,
+            "stdev": 0.007416,
+            "min": 21.007586,
+            "max": 21.029945
+          },
+          "nar_seconds": {
+            "n": 11,
+            "mean": 0.468413,
+            "median": 0.468465,
+            "stdev": 0.000659,
+            "min": 0.466982,
+            "max": 0.46949
+          },
+          "vae_seconds": {
+            "n": 11,
+            "mean": 0.552101,
+            "median": 0.545598,
+            "stdev": 0.01949,
+            "min": 0.540319,
+            "max": 0.610248
+          },
+          "audio_duration_s": {
+            "n": 11,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 11,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 11,
+            "mean": 0.538961,
+            "median": 0.538898,
+            "stdev": 0.000546,
+            "min": 0.538521,
+            "max": 0.54052
+          },
+          "rtf_client": {
+            "n": 11,
+            "mean": 0.539211,
+            "median": 0.539145,
+            "stdev": 0.000547,
+            "min": 0.538769,
+            "max": 0.540771
+          },
+          "semantic_ms_per_token": {
+            "n": 11,
+            "mean": 18.319329,
+            "median": 18.319908,
+            "stdev": 0.005077,
+            "min": 18.309381,
+            "max": 18.325805
+          },
+          "ar_ms_per_token": {
+            "n": 11,
+            "mean": 20.527485,
+            "median": 20.530716,
+            "stdev": 0.007241,
+            "min": 20.515221,
+            "max": 20.537055
+          },
+          "torch_peak_memory_mb": {
+            "n": 11,
+            "mean": 22573.636364,
+            "median": 22508.0,
+            "stdev": 175.325567,
+            "min": 22408.0,
+            "max": 22838.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 11,
+            "mean": 23.547426,
+            "median": 23.477707,
+            "stdev": 0.18781,
+            "min": 23.360519,
+            "max": 23.82373
+          }
+        }
+      },
+      "int8": {
+        "n": 12,
+        "metrics": {
+          "client_wall_s": {
+            "n": 12,
+            "mean": 19.757901,
+            "median": 19.699764,
+            "stdev": 0.152844,
+            "min": 19.666314,
+            "max": 20.181861
+          },
+          "server_inference_s": {
+            "n": 12,
+            "mean": 19.748936,
+            "median": 19.690851,
+            "stdev": 0.152767,
+            "min": 19.657223,
+            "max": 20.172547
+          },
+          "abc_seconds": {
+            "n": 12,
+            "mean": 1.960699,
+            "median": 1.962234,
+            "stdev": 0.002806,
+            "min": 1.957126,
+            "max": 1.964168
+          },
+          "semantic_seconds": {
+            "n": 12,
+            "mean": 16.634044,
+            "median": 16.633605,
+            "stdev": 0.006227,
+            "min": 16.626261,
+            "max": 16.642894
+          },
+          "ar_total_seconds": {
+            "n": 12,
+            "mean": 18.628363,
+            "median": 18.630123,
+            "stdev": 0.008485,
+            "min": 18.617042,
+            "max": 18.63908
+          },
+          "nar_seconds": {
+            "n": 12,
+            "mean": 0.463946,
+            "median": 0.463801,
+            "stdev": 0.001498,
+            "min": 0.46215,
+            "max": 0.466557
+          },
+          "vae_seconds": {
+            "n": 12,
+            "mean": 0.55945,
+            "median": 0.547532,
+            "stdev": 0.032549,
+            "min": 0.532637,
+            "max": 0.644474
+          },
+          "audio_duration_s": {
+            "n": 12,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 12,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 12,
+            "mean": 0.482167,
+            "median": 0.480749,
+            "stdev": 0.00373,
+            "min": 0.479928,
+            "max": 0.49251
+          },
+          "rtf_client": {
+            "n": 12,
+            "mean": 0.482386,
+            "median": 0.480967,
+            "stdev": 0.003732,
+            "min": 0.48015,
+            "max": 0.492737
+          },
+          "semantic_ms_per_token": {
+            "n": 12,
+            "mean": 16.244184,
+            "median": 16.243755,
+            "stdev": 0.006081,
+            "min": 16.236583,
+            "max": 16.252827
+          },
+          "ar_ms_per_token": {
+            "n": 12,
+            "mean": 18.191761,
+            "median": 18.19348,
+            "stdev": 0.008286,
+            "min": 18.180705,
+            "max": 18.202226
+          },
+          "torch_peak_memory_mb": {
+            "n": 12,
+            "mean": 23079.833333,
+            "median": 23080.0,
+            "stdev": 1.800673,
+            "min": 23078.0,
+            "max": 23082.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 12,
+            "mean": 24.042651,
+            "median": 24.046719,
+            "stdev": 0.014552,
+            "min": 24.016468,
+            "max": 24.061367
+          }
+        }
+      }
+    },
+    "short_ode32": {
+      "bf16": {
+        "n": 11,
+        "metrics": {
+          "client_wall_s": {
+            "n": 11,
+            "mean": 28.554615,
+            "median": 28.569972,
+            "stdev": 0.117797,
+            "min": 28.430565,
+            "max": 28.797424
+          },
+          "server_inference_s": {
+            "n": 11,
+            "mean": 28.544197,
+            "median": 28.559842,
+            "stdev": 0.117744,
+            "min": 28.420268,
+            "max": 28.786882
+          },
+          "abc_seconds": {
+            "n": 11,
+            "mean": 2.223094,
+            "median": 2.220918,
+            "stdev": 0.003241,
+            "min": 2.219762,
+            "max": 2.227033
+          },
+          "semantic_seconds": {
+            "n": 11,
+            "mean": 18.754953,
+            "median": 18.750433,
+            "stdev": 0.007896,
+            "min": 18.744003,
+            "max": 18.765434
+          },
+          "ar_total_seconds": {
+            "n": 11,
+            "mean": 21.015725,
+            "median": 21.008499,
+            "stdev": 0.011119,
+            "min": 21.002069,
+            "max": 21.0296
+          },
+          "nar_seconds": {
+            "n": 11,
+            "mean": 6.843862,
+            "median": 6.844926,
+            "stdev": 0.00603,
+            "min": 6.833952,
+            "max": 6.852405
+          },
+          "vae_seconds": {
+            "n": 11,
+            "mean": 0.579226,
+            "median": 0.551312,
+            "stdev": 0.040506,
+            "min": 0.54608,
+            "max": 0.667562
+          },
+          "audio_duration_s": {
+            "n": 11,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 11,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 11,
+            "mean": 0.696903,
+            "median": 0.697284,
+            "stdev": 0.002875,
+            "min": 0.693877,
+            "max": 0.702828
+          },
+          "rtf_client": {
+            "n": 11,
+            "mean": 0.697157,
+            "median": 0.697532,
+            "stdev": 0.002876,
+            "min": 0.694128,
+            "max": 0.703085
+          },
+          "semantic_ms_per_token": {
+            "n": 11,
+            "mean": 18.315384,
+            "median": 18.31097,
+            "stdev": 0.007711,
+            "min": 18.30469,
+            "max": 18.325619
+          },
+          "ar_ms_per_token": {
+            "n": 11,
+            "mean": 20.523169,
+            "median": 20.516112,
+            "stdev": 0.010859,
+            "min": 20.509833,
+            "max": 20.536719
+          },
+          "torch_peak_memory_mb": {
+            "n": 11,
+            "mean": 22778.363636,
+            "median": 22736.0,
+            "stdev": 49.459625,
+            "min": 22734.0,
+            "max": 22832.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 11,
+            "mean": 23.785378,
+            "median": 23.745605,
+            "stdev": 0.048815,
+            "min": 23.733887,
+            "max": 23.839355
+          }
+        }
+      },
+      "int8": {
+        "n": 11,
+        "metrics": {
+          "client_wall_s": {
+            "n": 11,
+            "mean": 26.083706,
+            "median": 26.062749,
+            "stdev": 0.092238,
+            "min": 26.013068,
+            "max": 26.323366
+          },
+          "server_inference_s": {
+            "n": 11,
+            "mean": 26.074629,
+            "median": 26.05385,
+            "stdev": 0.092266,
+            "min": 26.003946,
+            "max": 26.314255
+          },
+          "abc_seconds": {
+            "n": 11,
+            "mean": 1.960359,
+            "median": 1.958706,
+            "stdev": 0.002874,
+            "min": 1.957447,
+            "max": 1.963987
+          },
+          "semantic_seconds": {
+            "n": 11,
+            "mean": 16.634582,
+            "median": 16.630484,
+            "stdev": 0.008295,
+            "min": 16.626319,
+            "max": 16.647488
+          },
+          "ar_total_seconds": {
+            "n": 11,
+            "mean": 18.62851,
+            "median": 18.621316,
+            "stdev": 0.011071,
+            "min": 18.617398,
+            "max": 18.644721
+          },
+          "nar_seconds": {
+            "n": 11,
+            "mean": 6.831064,
+            "median": 6.819916,
+            "stdev": 0.014938,
+            "min": 6.815747,
+            "max": 6.852065
+          },
+          "vae_seconds": {
+            "n": 11,
+            "mean": 0.554115,
+            "median": 0.539562,
+            "stdev": 0.024615,
+            "min": 0.53468,
+            "max": 0.60778
+          },
+          "audio_duration_s": {
+            "n": 11,
+            "mean": 40.958667,
+            "median": 40.958667,
+            "stdev": 0.0,
+            "min": 40.958667,
+            "max": 40.958667
+          },
+          "semantic_output_tokens": {
+            "n": 11,
+            "mean": 1024.0,
+            "median": 1024.0,
+            "stdev": 0.0,
+            "min": 1024.0,
+            "max": 1024.0
+          },
+          "rtf_server": {
+            "n": 11,
+            "mean": 0.636608,
+            "median": 0.636101,
+            "stdev": 0.002253,
+            "min": 0.634883,
+            "max": 0.642459
+          },
+          "rtf_client": {
+            "n": 11,
+            "mean": 0.63683,
+            "median": 0.636318,
+            "stdev": 0.002252,
+            "min": 0.635105,
+            "max": 0.642681
+          },
+          "semantic_ms_per_token": {
+            "n": 11,
+            "mean": 16.244709,
+            "median": 16.240707,
+            "stdev": 0.008101,
+            "min": 16.23664,
+            "max": 16.257312
+          },
+          "ar_ms_per_token": {
+            "n": 11,
+            "mean": 18.191905,
+            "median": 18.184879,
+            "stdev": 0.010812,
+            "min": 18.181053,
+            "max": 18.207736
+          },
+          "torch_peak_memory_mb": {
+            "n": 11,
+            "mean": 22984.181818,
+            "median": 22984.0,
+            "stdev": 1.88776,
+            "min": 22982.0,
+            "max": 22986.0
+          },
+          "peak_vram_sysfs_gib": {
+            "n": 11,
+            "mean": 23.980579,
+            "median": 23.981289,
+            "stdev": 0.004391,
+            "min": 23.971523,
+            "max": 23.985195
+          }
+        }
+      }
+    },
+    "paired": {
+      "n_pairs": 22,
+      "metrics": {
+        "server_inference_s": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.106212,
+            "median": 1.103725,
+            "stdev": 0.014012,
+            "min": 1.085346,
+            "max": 1.124381
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.396495,
+            "median": -2.410119,
+            "stdev": 0.172339,
+            "min": -2.727936,
+            "max": -1.887721
+          }
+        },
+        "client_wall_s": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.106227,
+            "median": 1.103746,
+            "stdev": 0.01401,
+            "min": 1.085363,
+            "max": 1.12439
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.397808,
+            "median": -2.41145,
+            "stdev": 0.172429,
+            "min": -2.72939,
+            "max": -1.888607
+          }
+        },
+        "abc_seconds": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.134042,
+            "median": 1.134211,
+            "stdev": 0.000796,
+            "min": 1.130827,
+            "max": 1.134878
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -0.262783,
+            "median": -0.263008,
+            "stdev": 0.001448,
+            "min": -0.263999,
+            "max": -0.256966
+          }
+        },
+        "semantic_seconds": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.127623,
+            "median": 1.127594,
+            "stdev": 0.00034,
+            "min": 1.127051,
+            "max": 1.128434
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.122894,
+            "median": -2.122291,
+            "stdev": 0.005199,
+            "min": -2.135721,
+            "max": -2.115083
+          }
+        },
+        "ar_total_seconds": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.128289,
+            "median": 1.128256,
+            "stdev": 0.000301,
+            "min": 1.127757,
+            "max": 1.129082
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.389793,
+            "median": -2.388937,
+            "stdev": 0.005096,
+            "min": -2.403745,
+            "max": -2.381989
+          }
+        },
+        "nar_seconds": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.005871,
+            "median": 1.004145,
+            "stdev": 0.004876,
+            "min": 0.998958,
+            "max": 1.014284
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -0.008685,
+            "median": -0.005822,
+            "stdev": 0.008861,
+            "min": -0.026403,
+            "max": 0.007139
+          }
+        },
+        "vae_seconds": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.020296,
+            "median": 1.014259,
+            "stdev": 0.072515,
+            "min": 0.846579,
+            "max": 1.199292
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -0.010166,
+            "median": -0.007717,
+            "stdev": 0.041914,
+            "min": -0.110932,
+            "max": 0.098876
+          }
+        },
+        "audio_duration_s": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.0,
+            "median": 1.0,
+            "stdev": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "semantic_output_tokens": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.0,
+            "median": 1.0,
+            "stdev": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rtf_server": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.106212,
+            "median": 1.103725,
+            "stdev": 0.014012,
+            "min": 1.085346,
+            "max": 1.12438
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -0.05851,
+            "median": -0.058843,
+            "stdev": 0.004208,
+            "min": -0.066603,
+            "max": -0.046088
+          }
+        },
+        "rtf_client": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.106227,
+            "median": 1.103746,
+            "stdev": 0.01401,
+            "min": 1.085363,
+            "max": 1.12439
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -0.058542,
+            "median": -0.058875,
+            "stdev": 0.00421,
+            "min": -0.066638,
+            "max": -0.04611
+          }
+        },
+        "semantic_ms_per_token": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.127623,
+            "median": 1.127594,
+            "stdev": 0.00034,
+            "min": 1.127051,
+            "max": 1.128434
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.073139,
+            "median": -2.07255,
+            "stdev": 0.005077,
+            "min": -2.085664,
+            "max": -2.065511
+          }
+        },
+        "ar_ms_per_token": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 1.128289,
+            "median": 1.128256,
+            "stdev": 0.000301,
+            "min": 1.127757,
+            "max": 1.129082
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": -2.333782,
+            "median": -2.332947,
+            "stdev": 0.004977,
+            "min": -2.347407,
+            "max": -2.326161
+          }
+        },
+        "torch_peak_memory_mb": {
+          "ratio_bf16_over_int8": {
+            "n": 22,
+            "mean": 0.984553,
+            "median": 0.989124,
+            "stdev": 0.008614,
+            "min": 0.970968,
+            "max": 0.993386
+          },
+          "delta_int8_minus_bf16": {
+            "n": 22,
+            "mean": 356.090909,
+            "median": 250.0,
+            "stdev": 199.131904,
+            "min": 152.0,
+            "max": 670.0
+          }
+        }
+      }
+    }
+  },
+  "eos": {
+    "total_success": 62,
+    "early_eos_total": 9,
+    "by_variant": {
+      "bf16": {
+        "n": 31,
+        "early_eos": 5
+      },
+      "int8": {
+        "n": 31,
+        "early_eos": 4
+      }
+    },
+    "by_group": {
+      "full_ode32_en": {
+        "bf16": {
+          "n": 2,
+          "early_eos": 2
+        },
+        "int8": {
+          "n": 2,
+          "early_eos": 2
+        }
+      },
+      "full_ode32_zh": {
+        "bf16": {
+          "n": 2,
+          "early_eos": 2
+        },
+        "int8": {
+          "n": 2,
+          "early_eos": 2
+        }
+      },
+      "long2048_ode32_en": {
+        "bf16": {
+          "n": 2,
+          "early_eos": 0
+        },
+        "int8": {
+          "n": 2,
+          "early_eos": 0
+        }
+      },
+      "long2048_ode32_zh": {
+        "bf16": {
+          "n": 2,
+          "early_eos": 0
+        },
+        "int8": {
+          "n": 2,
+          "early_eos": 0
+        }
+      },
+      "short_ode2_en": {
+        "bf16": {
+          "n": 6,
+          "early_eos": 0
+        },
+        "int8": {
+          "n": 6,
+          "early_eos": 0
+        }
+      },
+      "short_ode2_zh": {
+        "bf16": {
+          "n": 6,
+          "early_eos": 1
+        },
+        "int8": {
+          "n": 6,
+          "early_eos": 0
+        }
+      },
+      "short_ode32_en": {
+        "bf16": {
+          "n": 6,
+          "early_eos": 0
+        },
+        "int8": {
+          "n": 6,
+          "early_eos": 0
+        }
+      },
+      "short_ode32_zh": {
+        "bf16": {
+          "n": 5,
+          "early_eos": 0
+        },
+        "int8": {
+          "n": 5,
+          "early_eos": 0
+        }
+      }
+    }
+  }
+}

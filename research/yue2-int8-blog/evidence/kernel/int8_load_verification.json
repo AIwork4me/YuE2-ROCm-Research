@@ -1,0 +1,62 @@
+{
+  "quantized_modules_count": 165,
+  "quantized_modules_expected": 165,
+  "weight_int8_tensors": 165,
+  "weight_scale_tensors": 165,
+  "total_keys": 330,
+  "total_keys_expected": 330,
+  "config_manifest_count": 165,
+  "lm_head_class": "Linear",
+  "lm_head_is_int8": false,
+  "lm_head_weight_dtype": "torch.bfloat16",
+  "v_layer_keep_count": 0,
+  "down_keep_verified": true,
+  "nar_untouched": true,
+  "module_class_counts": {
+    "YuE2ForCausalLM": 1,
+    "Backbone": 1,
+    "Embedding": 1,
+    "ModuleList": 1,
+    "DecoderLayer": 28,
+    "RMSNorm": 225,
+    "Attention": 56,
+    "Int8H128Linear": 165,
+    "Linear": 232,
+    "MLP": 56,
+    "RotaryEmbedding": 1,
+    "TimestepEmbedder": 1,
+    "Sequential": 1,
+    "SiLU": 1,
+    "AudioPositionEmbedding": 1
+  },
+  "problems": [],
+  "sha256_delta": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+  "sha256_matches_published": true,
+  "sample_tensor_check": {
+    "int8_key": "model.layers.0.mlp.down_proj.weight_int8",
+    "int8_shape": [
+      2048,
+      6144
+    ],
+    "int8_dtype": "torch.int8",
+    "int8_min": -127,
+    "int8_max": 127,
+    "scale_key": "model.layers.0.mlp.down_proj.weight_scale",
+    "scale_shape": [
+      2048
+    ],
+    "scale_dtype": "torch.float32",
+    "scale_min": 0.000599778548348695,
+    "scale_max": 0.01310285460203886
+  },
+  "quant_config_scope": "ar_linears_only",
+  "quant_config_lm_head": "bf16",
+  "quant_config_keep_bf16": [
+    "*.v",
+    "16.down",
+    "17.down",
+    "9.down"
+  ],
+  "quant_config_base_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "verdict": "PASS"
+}

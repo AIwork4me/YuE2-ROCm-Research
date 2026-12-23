@@ -262,7 +262,7 @@ def main() -> int:
                 print(json.dumps(rec, ensure_ascii=False)[:1000], file=sys.stderr)
         return 0
 
-    requests_list = protocol["formal_requests"]
+    requests_list = [r for r in protocol["formal_requests"] if r["variant"] == args.variant]
     formal_out = raw_dir / f"formal_records_{args.variant}.jsonl"
     attempts_out = raw_dir / f"formal_attempts_{args.variant}.jsonl"
     done = set()
@@ -274,7 +274,7 @@ def main() -> int:
                     done.add(rec["request_id"])
     if args.only:
         allowed = set(args.only.split(","))
-        requests_list = [r for r in requests_list if r["spec_id"] in allowed and r["variant"] == args.variant]
+        requests_list = [r for r in requests_list if r["spec_id"] in allowed]
 
     for spec in requests_list:
         rid = spec["formal_request_id"]

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "measurement": "board VRAM via /sys/class/drm/card3/device/mem_info_vram_used after fresh server model load, before any request",
+  "bf16_idle_bytes": 8888717312,
+  "bf16_idle_gib": 8.2783,
+  "int8_idle_bytes": 10194272256,
+  "int8_idle_gib": 9.4942,
+  "delta_int8_minus_bf16_bytes": 1305554944,
+  "delta_int8_minus_bf16_gib": 1.2159,
+  "delta_pct_of_bf16": 14.688,
+  "base_model_safetensors_bytes": 7261441640,
+  "vae_safetensors_bytes": 530512720,
+  "int8_delta_safetensors_bytes": 1315008944,
+  "formal_torch_peak_median_mb": {
+    "bf16": 22736.0,
+    "int8": 23078.0
+  },
+  "formal_torch_peak_mean_mb": {
+    "bf16": 22729.483871,
+    "int8": 23828.83871
+  },
+  "note": "formal peak includes GraphSessionPool graph pools and MIOpen workspace transients; fresh idle isolates resident model memory. INT8 delta adds to resident base because original BF16 weights remain for prefill/keep-list.",
+  "formal_board_vram_peak_median_gib": {
+    "bf16": 23.821777,
+    "int8": 24.039883
+  },
+  "formal_board_vram_peak_mean_gib": {
+    "bf16": 25.319163,
+    "int8": 25.505946
+  },
+  "full40s_torch_peak_mean_mb": {
+    "bf16": 22573.636364,
+    "int8": 23079.833333
+  },
+  "full40s_board_vram_peak_mean_gib": {
+    "bf16": 23.547426,
+    "int8": 24.042651
+  }
+}

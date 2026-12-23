@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-23T11:01:04.411982+00:00",
+  "protocol_id": "yue2-int8-w7900-blog-v1",
+  "expected_formal_requests": 62,
+  "formal_success_by_variant": {
+    "bf16": 31,
+    "int8": 31
+  },
+  "formal_success_total": 62,
+  "formal_status_counts": {
+    "success": 62,
+    "failed": 0
+  },
+  "formal_attempt_rows": {
+    "bf16": 35,
+    "int8": 31,
+    "note": "bf16 includes 31 formal + 3 excluded completed + 1 excluded cancelled attempt"
+  },
+  "formal_retries_used": 0,
+  "warmup_rows": {
+    "bf16": 7,
+    "int8": 7,
+    "note": "warmups excluded from the 62 formal requests"
+  },
+  "excluded_records": {
+    "count": 4,
+    "successful_archived": 3,
+    "failed_cancelled": 1,
+    "reason": "requests for INT8 spec IDs accidentally sent to the BF16 server before the formal runner variant filter was fixed; 3 completed responses archived and excluded, 1 cancelled attempt recorded as failed in attempts log; formal count impact 0",
+    "formal_records_file": "raw/excluded_driver_bug_records.jsonl",
+    "attempts_file": "raw/formal_attempts_bf16.jsonl"
+  },
+  "early_eos_formal": {
+    "bf16": 5,
+    "int8": 4
+  },
+  "pre_registered_specs": 31,
+  "paired_specs_present": 31,
+  "raw_wav_count": {
+    "bf16": 31,
+    "int8": 31
+  }
+}

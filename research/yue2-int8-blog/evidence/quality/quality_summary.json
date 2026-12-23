@@ -1,0 +1,3617 @@
+{
+  "schema": 1,
+  "n_requests": 62,
+  "variants": {
+    "bf16": {
+      "n": 31,
+      "objective": {
+        "rms": {
+          "n": 31,
+          "mean": 0.141789,
+          "median": 0.139999,
+          "stdev": 0.015706,
+          "min": 0.119879,
+          "max": 0.187664
+        },
+        "peak": {
+          "n": 31,
+          "mean": 0.88518,
+          "median": 0.881012,
+          "stdev": 0.083696,
+          "min": 0.708679,
+          "max": 1.0
+        },
+        "rms_db": {
+          "n": 31,
+          "mean": -17.016006,
+          "median": -17.0775,
+          "stdev": 0.924534,
+          "min": -18.4252,
+          "max": -14.5324
+        },
+        "crest_db": {
+          "n": 31,
+          "mean": 15.917935,
+          "median": 16.0594,
+          "stdev": 0.894223,
+          "min": 14.2861,
+          "max": 17.6721
+        },
+        "clip_fraction": {
+          "n": 31,
+          "mean": 0.0,
+          "median": 0.0,
+          "stdev": 1e-06,
+          "min": 0.0,
+          "max": 2e-06
+        },
+        "silence_fraction": {
+          "n": 31,
+          "mean": 0.003275,
+          "median": 0.001338,
+          "stdev": 0.006006,
+          "min": 0.000596,
+          "max": 0.032497
+        },
+        "stereo_correlation": {
+          "n": 31,
+          "mean": 0.889349,
+          "median": 0.892239,
+          "stdev": 0.046794,
+          "min": 0.772455,
+          "max": 0.956508
+        },
+        "spectral_centroid_hz": {
+          "n": 31,
+          "mean": 3390.117581,
+          "median": 3253.59,
+          "stdev": 539.500817,
+          "min": 2422.688,
+          "max": 4587.927
+        },
+        "spectral_bandwidth_hz": {
+          "n": 31,
+          "mean": 3746.767613,
+          "median": 3677.688,
+          "stdev": 338.837394,
+          "min": 3157.873,
+          "max": 4575.263
+        },
+        "spectral_rolloff85_hz": {
+          "n": 31,
+          "mean": 7573.084968,
+          "median": 7256.939,
+          "stdev": 1175.331783,
+          "min": 5575.791,
+          "max": 10035.241
+        },
+        "spectral_flatness": {
+          "n": 31,
+          "mean": 0.000702,
+          "median": 0.000634,
+          "stdev": 0.000335,
+          "min": 0.000167,
+          "max": 0.001507
+        },
+        "zero_crossing_rate": {
+          "n": 31,
+          "mean": 0.05995,
+          "median": 0.058264,
+          "stdev": 0.013025,
+          "min": 0.037356,
+          "max": 0.092547
+        },
+        "onset_density_per_s": {
+          "n": 31,
+          "mean": 4.209552,
+          "median": 4.1261,
+          "stdev": 0.609143,
+          "min": 2.9625,
+          "max": 5.8351
+        },
+        "chroma_entropy": {
+          "n": 31,
+          "mean": 0.996543,
+          "median": 0.997166,
+          "stdev": 0.00301,
+          "min": 0.982955,
+          "max": 0.999367
+        },
+        "dynamic_range_db": {
+          "n": 31,
+          "mean": 13.761526,
+          "median": 12.5216,
+          "stdev": 5.583779,
+          "min": 6.5601,
+          "max": 23.3693
+        },
+        "low_energy_ratio": {
+          "n": 31,
+          "mean": 0.548238,
+          "median": 0.556881,
+          "stdev": 0.090135,
+          "min": 0.286233,
+          "max": 0.683137
+        },
+        "mid_energy_ratio": {
+          "n": 31,
+          "mean": 0.408327,
+          "median": 0.378297,
+          "stdev": 0.084611,
+          "min": 0.296431,
+          "max": 0.639285
+        },
+        "high_energy_ratio": {
+          "n": 31,
+          "mean": 0.043435,
+          "median": 0.038324,
+          "stdev": 0.025744,
+          "min": 0.015556,
+          "max": 0.118459
+        }
+      },
+      "asr": {
+        "asr_error_rate": {
+          "n": 31,
+          "mean": 0.780445,
+          "median": 0.693333,
+          "stdev": 0.427859,
+          "min": 0.391111,
+          "max": 2.662162
+        },
+        "lyric_coverage": {
+          "n": 31,
+          "mean": 0.301177,
+          "median": 0.306667,
+          "stdev": 0.175207,
+          "min": 0.0,
+          "max": 0.608889
+        },
+        "token_recall": {
+          "n": 31,
+          "mean": 0.370865,
+          "median": 0.36,
+          "stdev": 0.147403,
+          "min": 0.097345,
+          "max": 0.755556
+        },
+        "token_precision": {
+          "n": 31,
+          "mean": 0.791655,
+          "median": 0.918367,
+          "stdev": 0.261807,
+          "min": 0.154023,
+          "max": 1.0
+        }
+      },
+      "early_eos": 5
+    },
+    "int8": {
+      "n": 31,
+      "objective": {
+        "rms": {
+          "n": 31,
+          "mean": 0.149826,
+          "median": 0.142498,
+          "stdev": 0.024308,
+          "min": 0.102058,
+          "max": 0.216174
+        },
+        "peak": {
+          "n": 31,
+          "mean": 0.9097,
+          "median": 0.921844,
+          "stdev": 0.089184,
+          "min": 0.611237,
+          "max": 1.0
+        },
+        "rms_db": {
+          "n": 31,
+          "mean": -16.59319,
+          "median": -16.9238,
+          "stdev": 1.358797,
+          "min": -19.8231,
+          "max": -13.3039
+        },
+        "crest_db": {
+          "n": 31,
+          "mean": 15.725429,
+          "median": 15.8036,
+          "stdev": 1.145944,
+          "min": 13.0163,
+          "max": 17.5343
+        },
+        "clip_fraction": {
+          "n": 31,
+          "mean": 0.0,
+          "median": 0.0,
+          "stdev": 1e-06,
+          "min": 0.0,
+          "max": 4e-06
+        },
+        "silence_fraction": {
+          "n": 31,
+          "mean": 0.002709,
+          "median": 0.001694,
+          "stdev": 0.003389,
+          "min": 0.000469,
+          "max": 0.014665
+        },
+        "stereo_correlation": {
+          "n": 31,
+          "mean": 0.899427,
+          "median": 0.9134,
+          "stdev": 0.044329,
+          "min": 0.806802,
+          "max": 0.964583
+        },
+        "spectral_centroid_hz": {
+          "n": 31,
+          "mean": 3340.346774,
+          "median": 3201.178,
+          "stdev": 606.476827,
+          "min": 2426.308,
+          "max": 5060.185
+        },
+        "spectral_bandwidth_hz": {
+          "n": 31,
+          "mean": 3752.160935,
+          "median": 3803.132,
+          "stdev": 420.61842,
+          "min": 2963.642,
+          "max": 4747.979
+        },
+        "spectral_rolloff85_hz": {
+          "n": 31,
+          "mean": 7531.557581,
+          "median": 7544.0,
+          "stdev": 1394.76686,
+          "min": 5322.931,
+          "max": 10925.879
+        },
+        "spectral_flatness": {
+          "n": 31,
+          "mean": 0.000719,
+          "median": 0.000671,
+          "stdev": 0.000381,
+          "min": 0.000199,
+          "max": 0.001746
+        },
+        "zero_crossing_rate": {
+          "n": 31,
+          "mean": 0.057371,
+          "median": 0.054595,
+          "stdev": 0.013842,
+          "min": 0.038511,
+          "max": 0.093737
+        },
+        "onset_density_per_s": {
+          "n": 31,
+          "mean": 4.1987,
+          "median": 4.1716,
+          "stdev": 0.465518,
+          "min": 3.4425,
+          "max": 5.591
+        },
+        "chroma_entropy": {
+          "n": 31,
+          "mean": 0.996826,
+          "median": 0.997465,
+          "stdev": 0.002063,
+          "min": 0.990395,
+          "max": 0.99943
+        },
+        "dynamic_range_db": {
+          "n": 31,
+          "mean": 13.992642,
+          "median": 13.2594,
+          "stdev": 6.105731,
+          "min": 5.8574,
+          "max": 29.3831
+        },
+        "low_energy_ratio": {
+          "n": 31,
+          "mean": 0.586194,
+          "median": 0.587954,
+          "stdev": 0.092961,
+          "min": 0.334343,
+          "max": 0.767732
+        },
+        "mid_energy_ratio": {
+          "n": 31,
+          "mean": 0.376854,
+          "median": 0.373542,
+          "stdev": 0.093575,
+          "min": 0.187138,
+          "max": 0.622642
+        },
+        "high_energy_ratio": {
+          "n": 31,
+          "mean": 0.036952,
+          "median": 0.027911,
+          "stdev": 0.02005,
+          "min": 0.012296,
+          "max": 0.074915
+        }
+      },
+      "asr": {
+        "asr_error_rate": {
+          "n": 31,
+          "mean": 0.939485,
+          "median": 0.706667,
+          "stdev": 0.546008,
+          "min": 0.443804,
+          "max": 2.824324
+        },
+        "lyric_coverage": {
+          "n": 31,
+          "mean": 0.246067,
+          "median": 0.293333,
+          "stdev": 0.191565,
+          "min": 0.0,
+          "max": 0.556196
+        },
+        "token_recall": {
+          "n": 31,
+          "mean": 0.387391,
+          "median": 0.378378,
+          "stdev": 0.158162,
+          "min": 0.155405,
+          "max": 0.797297
+        },
+        "token_precision": {
+          "n": 31,
+          "mean": 0.70159,
+          "median": 0.875,
+          "stdev": 0.321461,
+          "min": 0.081967,
+          "max": 1.0
+        }
+      },
+      "early_eos": 4
+    }
+  },
+  "groups": {
+    "full_ode32_en": {
+      "bf16": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.138263,
+            "median": 0.138263,
+            "stdev": 0.023242,
+            "min": 0.121828,
+            "max": 0.154697
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.790298,
+            "median": 0.790298,
+            "stdev": 0.104163,
+            "min": 0.716644,
+            "max": 0.863953
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -17.2477,
+            "median": -17.2477,
+            "stdev": 1.467105,
+            "min": -18.2851,
+            "max": -16.2103
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 15.1656,
+            "median": 15.1656,
+            "stdev": 0.318905,
+            "min": 14.9401,
+            "max": 15.3911
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.005545,
+            "median": 0.005545,
+            "stdev": 0.001533,
+            "min": 0.004461,
+            "max": 0.006629
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.833583,
+            "median": 0.833583,
+            "stdev": 0.086447,
+            "min": 0.772455,
+            "max": 0.89471
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 2568.259,
+            "median": 2568.259,
+            "stdev": 205.868482,
+            "min": 2422.688,
+            "max": 2713.83
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3228.9275,
+            "median": 3228.9275,
+            "stdev": 100.486238,
+            "min": 3157.873,
+            "max": 3299.982
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 5788.7715,
+            "median": 5788.7715,
+            "stdev": 301.199912,
+            "min": 5575.791,
+            "max": 6001.752
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000519,
+            "median": 0.000519,
+            "stdev": 0.000142,
+            "min": 0.000418,
+            "max": 0.000619
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.040917,
+            "median": 0.040917,
+            "stdev": 0.005037,
+            "min": 0.037356,
+            "max": 0.044479
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 3.7505,
+            "median": 3.7505,
+            "stdev": 1.1144,
+            "min": 2.9625,
+            "max": 4.5385
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.996692,
+            "median": 0.996692,
+            "stdev": 0.001381,
+            "min": 0.995715,
+            "max": 0.997668
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 10.19895,
+            "median": 10.19895,
+            "stdev": 3.284723,
+            "min": 7.8763,
+            "max": 12.5216
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.593888,
+            "median": 0.593888,
+            "stdev": 0.052336,
+            "min": 0.556881,
+            "max": 0.630895
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.387246,
+            "median": 0.387246,
+            "stdev": 0.055926,
+            "min": 0.3477,
+            "max": 0.426791
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.018867,
+            "median": 0.018867,
+            "stdev": 0.003591,
+            "min": 0.016327,
+            "max": 0.021406
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 1.307522,
+            "median": 1.307522,
+            "stdev": 0.51625,
+            "min": 0.942478,
+            "max": 1.672566
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.028761,
+            "median": 0.028761,
+            "stdev": 0.040674,
+            "min": 0.0,
+            "max": 0.057522
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.243363,
+            "median": 0.243363,
+            "stdev": 0.206501,
+            "min": 0.097345,
+            "max": 0.389381
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.541382,
+            "median": 0.541382,
+            "stdev": 0.478877,
+            "min": 0.202765,
+            "max": 0.88
+          }
+        },
+        "early_eos": 2
+      },
+      "int8": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.147247,
+            "median": 0.147247,
+            "stdev": 0.006715,
+            "min": 0.142498,
+            "max": 0.151995
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.967026,
+            "median": 0.967026,
+            "stdev": 0.024061,
+            "min": 0.950012,
+            "max": 0.984039
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -16.6436,
+            "median": -16.6436,
+            "stdev": 0.396263,
+            "min": -16.9238,
+            "max": -16.3634
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 16.35105,
+            "median": 16.35105,
+            "stdev": 0.612425,
+            "min": 15.918,
+            "max": 16.7841
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.002053,
+            "median": 0.002053,
+            "stdev": 0.000168,
+            "min": 0.001934,
+            "max": 0.002172
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.8395,
+            "median": 0.8395,
+            "stdev": 0.0441,
+            "min": 0.808317,
+            "max": 0.870684
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3623.7695,
+            "median": 3623.7695,
+            "stdev": 741.652483,
+            "min": 3099.342,
+            "max": 4148.197
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3854.7775,
+            "median": 3854.7775,
+            "stdev": 473.40304,
+            "min": 3520.031,
+            "max": 4189.524
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 7835.385,
+            "median": 7835.385,
+            "stdev": 1692.387956,
+            "min": 6638.686,
+            "max": 9032.084
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000872,
+            "median": 0.000872,
+            "stdev": 0.00062,
+            "min": 0.000434,
+            "max": 0.001311
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.06458,
+            "median": 0.06458,
+            "stdev": 0.014122,
+            "min": 0.054595,
+            "max": 0.074566
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 3.9944,
+            "median": 3.9944,
+            "stdev": 0.250599,
+            "min": 3.8172,
+            "max": 4.1716
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.99651,
+            "median": 0.99651,
+            "stdev": 0.000802,
+            "min": 0.995943,
+            "max": 0.997077
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 9.07335,
+            "median": 9.07335,
+            "stdev": 1.79796,
+            "min": 7.802,
+            "max": 10.3447
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.574094,
+            "median": 0.574094,
+            "stdev": 0.068949,
+            "min": 0.525339,
+            "max": 0.622848
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.375121,
+            "median": 0.375121,
+            "stdev": 0.092782,
+            "min": 0.309515,
+            "max": 0.440728
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.050785,
+            "median": 0.050785,
+            "stdev": 0.023832,
+            "min": 0.033933,
+            "max": 0.067637
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 0.84292,
+            "median": 0.84292,
+            "stdev": 0.384841,
+            "min": 0.570796,
+            "max": 1.115044
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.214602,
+            "median": 0.214602,
+            "stdev": 0.303493,
+            "min": 0.0,
+            "max": 0.429204
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.471239,
+            "median": 0.471239,
+            "stdev": 0.021902,
+            "min": 0.455752,
+            "max": 0.486726
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.645979,
+            "median": 0.645979,
+            "stdev": 0.447794,
+            "min": 0.329341,
+            "max": 0.962617
+          }
+        },
+        "early_eos": 2
+      }
+    },
+    "full_ode32_zh": {
+      "bf16": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.134271,
+            "median": 0.134271,
+            "stdev": 0.011839,
+            "min": 0.125899,
+            "max": 0.142643
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.85434,
+            "median": 0.85434,
+            "stdev": 0.205995,
+            "min": 0.708679,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -17.45725,
+            "median": -17.45725,
+            "stdev": 0.766857,
+            "min": -17.9995,
+            "max": -16.915
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 15.96175,
+            "median": 15.96175,
+            "stdev": 1.348099,
+            "min": 15.0085,
+            "max": 16.915
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.005569,
+            "median": 0.005569,
+            "stdev": 0.005729,
+            "min": 0.001518,
+            "max": 0.00962
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.920087,
+            "median": 0.920087,
+            "stdev": 0.018504,
+            "min": 0.907002,
+            "max": 0.933171
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3224.194,
+            "median": 3224.194,
+            "stdev": 703.589632,
+            "min": 2726.681,
+            "max": 3721.707
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3742.8535,
+            "median": 3742.8535,
+            "stdev": 338.86749,
+            "min": 3503.238,
+            "max": 3982.469
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 7230.266,
+            "median": 7230.266,
+            "stdev": 1748.583146,
+            "min": 5993.831,
+            "max": 8466.701
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000779,
+            "median": 0.000779,
+            "stdev": 7.9e-05,
+            "min": 0.000724,
+            "max": 0.000835
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.054823,
+            "median": 0.054823,
+            "stdev": 0.018299,
+            "min": 0.041884,
+            "max": 0.067762
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 4.27535,
+            "median": 4.27535,
+            "stdev": 0.299743,
+            "min": 4.0634,
+            "max": 4.4873
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.999123,
+            "median": 0.999123,
+            "stdev": 0.000346,
+            "min": 0.998878,
+            "max": 0.999367
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 14.49655,
+            "median": 14.49655,
+            "stdev": 0.576787,
+            "min": 14.0887,
+            "max": 14.9044
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.591827,
+            "median": 0.591827,
+            "stdev": 0.069825,
+            "min": 0.542453,
+            "max": 0.6412
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.374118,
+            "median": 0.374118,
+            "stdev": 0.048059,
+            "min": 0.340135,
+            "max": 0.408101
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.034055,
+            "median": 0.034055,
+            "stdev": 0.021765,
+            "min": 0.018665,
+            "max": 0.049445
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 0.881844,
+            "median": 0.881844,
+            "stdev": 0.069284,
+            "min": 0.832853,
+            "max": 0.930836
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.118155,
+            "median": 0.118155,
+            "stdev": 0.069284,
+            "min": 0.069164,
+            "max": 0.167147
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.18732,
+            "median": 0.18732,
+            "stdev": 0.028529,
+            "min": 0.167147,
+            "max": 0.207493
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.573527,
+            "median": 0.573527,
+            "stdev": 0.470542,
+            "min": 0.240803,
+            "max": 0.90625
+          }
+        },
+        "early_eos": 2
+      },
+      "int8": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.153887,
+            "median": 0.153887,
+            "stdev": 0.011635,
+            "min": 0.14566,
+            "max": 0.162113
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.940918,
+            "median": 0.940918,
+            "stdev": 0.083555,
+            "min": 0.881836,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -16.2684,
+            "median": -16.2684,
+            "stdev": 0.657326,
+            "min": -16.7332,
+            "max": -15.8036
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 15.7223,
+            "median": 15.7223,
+            "stdev": 0.114976,
+            "min": 15.641,
+            "max": 15.8036
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 1e-06,
+            "median": 1e-06,
+            "stdev": 2e-06,
+            "min": 0.0,
+            "max": 2e-06
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.002569,
+            "median": 0.002569,
+            "stdev": 0.002048,
+            "min": 0.001121,
+            "max": 0.004018
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.877457,
+            "median": 0.877457,
+            "stdev": 0.014073,
+            "min": 0.867506,
+            "max": 0.887408
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3075.423,
+            "median": 3075.423,
+            "stdev": 708.153299,
+            "min": 2574.683,
+            "max": 3576.163
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3626.76,
+            "median": 3626.76,
+            "stdev": 500.999297,
+            "min": 3272.5,
+            "max": 3981.02
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 7032.4815,
+            "median": 7032.4815,
+            "stdev": 1729.729558,
+            "min": 5809.378,
+            "max": 8255.585
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000912,
+            "median": 0.000912,
+            "stdev": 1.6e-05,
+            "min": 0.000901,
+            "max": 0.000924
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.051564,
+            "median": 0.051564,
+            "stdev": 0.014169,
+            "min": 0.041545,
+            "max": 0.061583
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 3.8694,
+            "median": 3.8694,
+            "stdev": 0.109177,
+            "min": 3.7922,
+            "max": 3.9466
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.998571,
+            "median": 0.998571,
+            "stdev": 0.000474,
+            "min": 0.998236,
+            "max": 0.998907
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 18.1507,
+            "median": 18.1507,
+            "stdev": 2.94411,
+            "min": 16.0689,
+            "max": 20.2325
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.539104,
+            "median": 0.539104,
+            "stdev": 0.193607,
+            "min": 0.402204,
+            "max": 0.676005
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.438392,
+            "median": 0.438392,
+            "stdev": 0.186029,
+            "min": 0.306849,
+            "max": 0.569934
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.022504,
+            "median": 0.022504,
+            "stdev": 0.007577,
+            "min": 0.017146,
+            "max": 0.027862
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 0.989913,
+            "median": 0.989913,
+            "stdev": 0.772315,
+            "min": 0.443804,
+            "max": 1.536023
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.278098,
+            "median": 0.278098,
+            "stdev": 0.39329,
+            "min": 0.0,
+            "max": 0.556196
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.538905,
+            "median": 0.538905,
+            "stdev": 0.044831,
+            "min": 0.507205,
+            "max": 0.570605
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.575593,
+            "median": 0.575593,
+            "stdev": 0.430497,
+            "min": 0.271186,
+            "max": 0.88
+          }
+        },
+        "early_eos": 2
+      }
+    },
+    "long2048_ode32_en": {
+      "bf16": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.140351,
+            "median": 0.140351,
+            "stdev": 0.002636,
+            "min": 0.138487,
+            "max": 0.142215
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.904846,
+            "median": 0.904846,
+            "stdev": 0.019637,
+            "min": 0.890961,
+            "max": 0.918732
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -17.05645,
+            "median": -17.05645,
+            "stdev": 0.16313,
+            "min": -17.1718,
+            "max": -16.9411
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 16.18695,
+            "median": 16.18695,
+            "stdev": 0.351644,
+            "min": 15.9383,
+            "max": 16.4356
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.001883,
+            "median": 0.001883,
+            "stdev": 0.001357,
+            "min": 0.000924,
+            "max": 0.002843
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.836264,
+            "median": 0.836264,
+            "stdev": 0.027314,
+            "min": 0.81695,
+            "max": 0.855578
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3520.256,
+            "median": 3520.256,
+            "stdev": 799.712314,
+            "min": 2954.774,
+            "max": 4085.738
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3830.5805,
+            "median": 3830.5805,
+            "stdev": 474.31238,
+            "min": 3495.191,
+            "max": 4165.97
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 7854.725,
+            "median": 7854.725,
+            "stdev": 1633.675466,
+            "min": 6699.542,
+            "max": 9009.908
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000567,
+            "median": 0.000567,
+            "stdev": 0.000325,
+            "min": 0.000338,
+            "max": 0.000797
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.064037,
+            "median": 0.064037,
+            "stdev": 0.016533,
+            "min": 0.052347,
+            "max": 0.075728
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 4.7059,
+            "median": 4.7059,
+            "stdev": 1.59693,
+            "min": 3.5767,
+            "max": 5.8351
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.994058,
+            "median": 0.994058,
+            "stdev": 0.003733,
+            "min": 0.991419,
+            "max": 0.996698
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 9.7474,
+            "median": 9.7474,
+            "stdev": 0.443922,
+            "min": 9.4335,
+            "max": 10.0613
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.513359,
+            "median": 0.513359,
+            "stdev": 0.10802,
+            "min": 0.436977,
+            "max": 0.589741
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.434639,
+            "median": 0.434639,
+            "stdev": 0.143891,
+            "min": 0.332892,
+            "max": 0.536385
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.052003,
+            "median": 0.052003,
+            "stdev": 0.035871,
+            "min": 0.026638,
+            "max": 0.077367
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 0.568584,
+            "median": 0.568584,
+            "stdev": 0.209629,
+            "min": 0.420354,
+            "max": 0.716814
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.431416,
+            "median": 0.431416,
+            "stdev": 0.209629,
+            "min": 0.283186,
+            "max": 0.579646
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.442477,
+            "median": 0.442477,
+            "stdev": 0.212758,
+            "min": 0.292035,
+            "max": 0.59292
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.956832,
+            "median": 0.956832,
+            "stdev": 0.000439,
+            "min": 0.956522,
+            "max": 0.957143
+          }
+        },
+        "early_eos": 0
+      },
+      "int8": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.12806,
+            "median": 0.12806,
+            "stdev": 0.036772,
+            "min": 0.102058,
+            "max": 0.154061
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.786713,
+            "median": 0.786713,
+            "stdev": 0.248161,
+            "min": 0.611237,
+            "max": 0.962189
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -18.0346,
+            "median": -18.0346,
+            "stdev": 2.529321,
+            "min": -19.8231,
+            "max": -16.2461
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 15.72925,
+            "median": 15.72925,
+            "stdev": 0.257458,
+            "min": 15.5472,
+            "max": 15.9113
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.002253,
+            "median": 0.002253,
+            "stdev": 0.001691,
+            "min": 0.001057,
+            "max": 0.003449
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.82817,
+            "median": 0.82817,
+            "stdev": 0.016395,
+            "min": 0.816577,
+            "max": 0.839763
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3948.127,
+            "median": 3948.127,
+            "stdev": 1572.687506,
+            "min": 2836.069,
+            "max": 5060.185
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 4036.668,
+            "median": 4036.668,
+            "stdev": 1005.945663,
+            "min": 3325.357,
+            "max": 4747.979
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 8614.0505,
+            "median": 8614.0505,
+            "stdev": 3269.419219,
+            "min": 6302.222,
+            "max": 10925.879
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000972,
+            "median": 0.000972,
+            "stdev": 0.001094,
+            "min": 0.000199,
+            "max": 0.001746
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.071034,
+            "median": 0.071034,
+            "stdev": 0.032107,
+            "min": 0.048331,
+            "max": 0.093737
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 4.18705,
+            "median": 4.18705,
+            "stdev": 0.086338,
+            "min": 4.126,
+            "max": 4.2481
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.995506,
+            "median": 0.995506,
+            "stdev": 0.003165,
+            "min": 0.993268,
+            "max": 0.997744
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 11.89345,
+            "median": 11.89345,
+            "stdev": 1.691612,
+            "min": 10.6973,
+            "max": 13.0896
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.613115,
+            "median": 0.613115,
+            "stdev": 0.059403,
+            "min": 0.57111,
+            "max": 0.655119
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.337622,
+            "median": 0.337622,
+            "stdev": 0.026184,
+            "min": 0.319107,
+            "max": 0.356137
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.049264,
+            "median": 0.049264,
+            "stdev": 0.033218,
+            "min": 0.025775,
+            "max": 0.072753
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 1.132743,
+            "median": 1.132743,
+            "stdev": 0.851031,
+            "min": 0.530973,
+            "max": 1.734513
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.234514,
+            "median": 0.234514,
+            "stdev": 0.331652,
+            "min": 0.0,
+            "max": 0.469027
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.522124,
+            "median": 0.522124,
+            "stdev": 0.031288,
+            "min": 0.5,
+            "max": 0.544248
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.615164,
+            "median": 0.615164,
+            "stdev": 0.495891,
+            "min": 0.264516,
+            "max": 0.965812
+          }
+        },
+        "early_eos": 0
+      }
+    },
+    "long2048_ode32_zh": {
+      "bf16": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.139732,
+            "median": 0.139732,
+            "stdev": 0.004972,
+            "min": 0.136217,
+            "max": 0.143248
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.926498,
+            "median": 0.926498,
+            "stdev": 0.103947,
+            "min": 0.852997,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -17.0968,
+            "median": -17.0968,
+            "stdev": 0.309147,
+            "min": -17.3154,
+            "max": -16.8782
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 16.4063,
+            "median": 16.4063,
+            "stdev": 1.285662,
+            "min": 15.4972,
+            "max": 17.3154
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.002017,
+            "median": 0.002017,
+            "stdev": 0.001173,
+            "min": 0.001188,
+            "max": 0.002846
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.896327,
+            "median": 0.896327,
+            "stdev": 0.04938,
+            "min": 0.86141,
+            "max": 0.931244
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3491.827,
+            "median": 3491.827,
+            "stdev": 336.917996,
+            "min": 3253.59,
+            "max": 3730.064
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3827.7535,
+            "median": 3827.7535,
+            "stdev": 91.011007,
+            "min": 3763.399,
+            "max": 3892.108
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 7961.7375,
+            "median": 7961.7375,
+            "stdev": 647.332924,
+            "min": 7504.004,
+            "max": 8419.471
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000756,
+            "median": 0.000756,
+            "stdev": 0.000466,
+            "min": 0.000426,
+            "max": 0.001086
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.061321,
+            "median": 0.061321,
+            "stdev": 0.012683,
+            "min": 0.052352,
+            "max": 0.070289
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 4.34575,
+            "median": 4.34575,
+            "stdev": 1.312037,
+            "min": 3.418,
+            "max": 5.2735
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.995838,
+            "median": 0.995838,
+            "stdev": 0.001878,
+            "min": 0.99451,
+            "max": 0.997166
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 19.1888,
+            "median": 19.1888,
+            "stdev": 5.885957,
+            "min": 15.0268,
+            "max": 23.3508
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.508409,
+            "median": 0.508409,
+            "stdev": 0.019301,
+            "min": 0.494761,
+            "max": 0.522057
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.460627,
+            "median": 0.460627,
+            "stdev": 0.02971,
+            "min": 0.439619,
+            "max": 0.481635
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.030964,
+            "median": 0.030964,
+            "stdev": 0.010409,
+            "min": 0.023604,
+            "max": 0.038324
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 0.711815,
+            "median": 0.711815,
+            "stdev": 0.281213,
+            "min": 0.512968,
+            "max": 0.910663
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.288185,
+            "median": 0.288185,
+            "stdev": 0.281213,
+            "min": 0.089337,
+            "max": 0.487032
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.537464,
+            "median": 0.537464,
+            "stdev": 0.059096,
+            "min": 0.495677,
+            "max": 0.579251
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.638617,
+            "median": 0.638617,
+            "stdev": 0.249677,
+            "min": 0.462069,
+            "max": 0.815166
+          }
+        },
+        "early_eos": 0
+      },
+      "int8": {
+        "n": 2,
+        "objective": {
+          "rms": {
+            "n": 2,
+            "mean": 0.138289,
+            "median": 0.138289,
+            "stdev": 0.00076,
+            "min": 0.137751,
+            "max": 0.138826
+          },
+          "peak": {
+            "n": 2,
+            "mean": 0.948746,
+            "median": 0.948746,
+            "stdev": 0.0235,
+            "min": 0.932129,
+            "max": 0.965363
+          },
+          "rms_db": {
+            "n": 2,
+            "mean": -17.18435,
+            "median": -17.18435,
+            "stdev": 0.04773,
+            "min": -17.2181,
+            "max": -17.1506
+          },
+          "crest_db": {
+            "n": 2,
+            "mean": 16.726,
+            "median": 16.726,
+            "stdev": 0.262902,
+            "min": 16.5401,
+            "max": 16.9119
+          },
+          "clip_fraction": {
+            "n": 2,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 2,
+            "mean": 0.002343,
+            "median": 0.002343,
+            "stdev": 0.000637,
+            "min": 0.001892,
+            "max": 0.002793
+          },
+          "stereo_correlation": {
+            "n": 2,
+            "mean": 0.871372,
+            "median": 0.871372,
+            "stdev": 0.012612,
+            "min": 0.862454,
+            "max": 0.88029
+          },
+          "spectral_centroid_hz": {
+            "n": 2,
+            "mean": 3563.0425,
+            "median": 3563.0425,
+            "stdev": 461.287473,
+            "min": 3236.863,
+            "max": 3889.222
+          },
+          "spectral_bandwidth_hz": {
+            "n": 2,
+            "mean": 3965.905,
+            "median": 3965.905,
+            "stdev": 334.960725,
+            "min": 3729.052,
+            "max": 4202.758
+          },
+          "spectral_rolloff85_hz": {
+            "n": 2,
+            "mean": 8326.111,
+            "median": 8326.111,
+            "stdev": 963.407534,
+            "min": 7644.879,
+            "max": 9007.343
+          },
+          "spectral_flatness": {
+            "n": 2,
+            "mean": 0.000733,
+            "median": 0.000733,
+            "stdev": 0.000444,
+            "min": 0.000419,
+            "max": 0.001047
+          },
+          "zero_crossing_rate": {
+            "n": 2,
+            "mean": 0.05849,
+            "median": 0.05849,
+            "stdev": 0.012137,
+            "min": 0.049908,
+            "max": 0.067072
+          },
+          "onset_density_per_s": {
+            "n": 2,
+            "mean": 4.2237,
+            "median": 4.2237,
+            "stdev": 0.241689,
+            "min": 4.0528,
+            "max": 4.3946
+          },
+          "chroma_entropy": {
+            "n": 2,
+            "mean": 0.996609,
+            "median": 0.996609,
+            "stdev": 0.002144,
+            "min": 0.995093,
+            "max": 0.998125
+          },
+          "dynamic_range_db": {
+            "n": 2,
+            "mean": 13.8777,
+            "median": 13.8777,
+            "stdev": 0.443356,
+            "min": 13.5642,
+            "max": 14.1912
+          },
+          "low_energy_ratio": {
+            "n": 2,
+            "mean": 0.469256,
+            "median": 0.469256,
+            "stdev": 0.190796,
+            "min": 0.334343,
+            "max": 0.604169
+          },
+          "mid_energy_ratio": {
+            "n": 2,
+            "mean": 0.498092,
+            "median": 0.498092,
+            "stdev": 0.17614,
+            "min": 0.373542,
+            "max": 0.622642
+          },
+          "high_energy_ratio": {
+            "n": 2,
+            "mean": 0.032652,
+            "median": 0.032652,
+            "stdev": 0.014655,
+            "min": 0.022289,
+            "max": 0.043015
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 2,
+            "mean": 1.014409,
+            "median": 1.014409,
+            "stdev": 0.729522,
+            "min": 0.498559,
+            "max": 1.530259
+          },
+          "lyric_coverage": {
+            "n": 2,
+            "mean": 0.250721,
+            "median": 0.250721,
+            "stdev": 0.354572,
+            "min": 0.0,
+            "max": 0.501441
+          },
+          "token_recall": {
+            "n": 2,
+            "mean": 0.572046,
+            "median": 0.572046,
+            "stdev": 0.136531,
+            "min": 0.475504,
+            "max": 0.668588
+          },
+          "token_precision": {
+            "n": 2,
+            "mean": 0.575784,
+            "median": 0.575784,
+            "stdev": 0.452505,
+            "min": 0.255814,
+            "max": 0.895753
+          }
+        },
+        "early_eos": 0
+      }
+    },
+    "short_ode2_en": {
+      "bf16": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.152368,
+            "median": 0.147087,
+            "stdev": 0.023152,
+            "min": 0.129555,
+            "max": 0.187664
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.917684,
+            "median": 0.964081,
+            "stdev": 0.105164,
+            "min": 0.742676,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -16.423333,
+            "median": -16.66995,
+            "stdev": 1.291843,
+            "min": -17.7509,
+            "max": -14.5324
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 15.626167,
+            "median": 15.54795,
+            "stdev": 0.880112,
+            "min": 14.5324,
+            "max": 16.9971
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 1e-06,
+            "median": 0.0,
+            "stdev": 1e-06,
+            "min": 0.0,
+            "max": 2e-06
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.001093,
+            "median": 0.000682,
+            "stdev": 0.001032,
+            "min": 0.000624,
+            "max": 0.003197
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.892901,
+            "median": 0.882542,
+            "stdev": 0.044028,
+            "min": 0.841566,
+            "max": 0.956508
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 3640.883667,
+            "median": 3526.818,
+            "stdev": 565.31493,
+            "min": 2969.416,
+            "max": 4521.153
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3915.882833,
+            "median": 3918.1925,
+            "stdev": 454.8207,
+            "min": 3398.616,
+            "max": 4575.263
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 8114.290333,
+            "median": 8055.1145,
+            "stdev": 1302.945099,
+            "min": 6666.113,
+            "max": 10035.241
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.000658,
+            "median": 0.000634,
+            "stdev": 0.000415,
+            "min": 0.000167,
+            "max": 0.001197
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.06423,
+            "median": 0.067802,
+            "stdev": 0.008827,
+            "min": 0.050513,
+            "max": 0.072854
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.134233,
+            "median": 4.05285,
+            "stdev": 0.444492,
+            "min": 3.6134,
+            "max": 4.7853
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.994207,
+            "median": 0.996225,
+            "stdev": 0.005576,
+            "min": 0.982955,
+            "max": 0.997491
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 9.75525,
+            "median": 9.2499,
+            "stdev": 2.003195,
+            "min": 7.0614,
+            "max": 12.8127
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.555036,
+            "median": 0.591874,
+            "stdev": 0.111296,
+            "min": 0.331255,
+            "max": 0.630445
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.39007,
+            "median": 0.365194,
+            "stdev": 0.09807,
+            "min": 0.309438,
+            "max": 0.58373
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.054894,
+            "median": 0.053134,
+            "stdev": 0.017174,
+            "min": 0.036034,
+            "max": 0.085015
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 0.592342,
+            "median": 0.584459,
+            "stdev": 0.093103,
+            "min": 0.493243,
+            "max": 0.72973
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.407658,
+            "median": 0.41554,
+            "stdev": 0.093103,
+            "min": 0.27027,
+            "max": 0.506757
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.422297,
+            "median": 0.435811,
+            "stdev": 0.100287,
+            "min": 0.277027,
+            "max": 0.540541
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.94557,
+            "median": 0.9421,
+            "stdev": 0.022046,
+            "min": 0.921053,
+            "max": 0.973684
+          }
+        },
+        "early_eos": 0
+      },
+      "int8": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.161156,
+            "median": 0.155579,
+            "stdev": 0.03109,
+            "min": 0.125947,
+            "max": 0.201037
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.911519,
+            "median": 0.922852,
+            "stdev": 0.075485,
+            "min": 0.775513,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -15.9885,
+            "median": -16.161,
+            "stdev": 1.663912,
+            "min": -17.9962,
+            "max": -13.9345
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 15.15765,
+            "median": 14.768,
+            "stdev": 1.782939,
+            "min": 13.0163,
+            "max": 17.5343
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 1e-06,
+            "min": 0.0,
+            "max": 1e-06
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.001663,
+            "median": 0.000713,
+            "stdev": 0.001689,
+            "min": 0.000469,
+            "max": 0.004266
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.898852,
+            "median": 0.925599,
+            "stdev": 0.057845,
+            "min": 0.806802,
+            "max": 0.954856
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 3447.016833,
+            "median": 3285.1625,
+            "stdev": 626.050966,
+            "min": 2881.74,
+            "max": 4467.837
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3788.006333,
+            "median": 3708.4065,
+            "stdev": 444.307555,
+            "min": 3297.156,
+            "max": 4435.618
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 7768.929167,
+            "median": 7507.9195,
+            "stdev": 1518.791228,
+            "min": 6352.643,
+            "max": 10080.413
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.000682,
+            "median": 0.000501,
+            "stdev": 0.000391,
+            "min": 0.000355,
+            "max": 0.001252
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.06312,
+            "median": 0.058827,
+            "stdev": 0.01393,
+            "min": 0.046608,
+            "max": 0.085485
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.31735,
+            "median": 4.35805,
+            "stdev": 0.775688,
+            "min": 3.5157,
+            "max": 5.591
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.99502,
+            "median": 0.996115,
+            "stdev": 0.002945,
+            "min": 0.990395,
+            "max": 0.997955
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 9.651017,
+            "median": 8.91625,
+            "stdev": 3.122371,
+            "min": 5.8574,
+            "max": 14.7242
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.564399,
+            "median": 0.562161,
+            "stdev": 0.039962,
+            "min": 0.523855,
+            "max": 0.619676
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.385309,
+            "median": 0.384661,
+            "stdev": 0.04752,
+            "min": 0.331342,
+            "max": 0.439085
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.050292,
+            "median": 0.051819,
+            "stdev": 0.01932,
+            "min": 0.017857,
+            "max": 0.070905
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 0.778153,
+            "median": 0.77027,
+            "stdev": 0.277255,
+            "min": 0.5,
+            "max": 1.22973
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.260135,
+            "median": 0.229729,
+            "stdev": 0.210167,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.406531,
+            "median": 0.408784,
+            "stdev": 0.245835,
+            "min": 0.155405,
+            "max": 0.797297
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.866496,
+            "median": 0.966434,
+            "stdev": 0.234672,
+            "min": 0.394649,
+            "max": 1.0
+          }
+        },
+        "early_eos": 0
+      }
+    },
+    "short_ode2_zh": {
+      "bf16": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.138312,
+            "median": 0.135483,
+            "stdev": 0.011321,
+            "min": 0.125588,
+            "max": 0.153247
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.854111,
+            "median": 0.851151,
+            "stdev": 0.027571,
+            "min": 0.820435,
+            "max": 0.900208
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -17.206867,
+            "median": -17.36795,
+            "stdev": 0.705831,
+            "min": -18.0211,
+            "max": -16.2922
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 15.8334,
+            "median": 15.97485,
+            "stdev": 0.915337,
+            "min": 14.573,
+            "max": 16.7678
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.002018,
+            "median": 0.001774,
+            "stdev": 0.000781,
+            "min": 0.001161,
+            "max": 0.003129
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.901471,
+            "median": 0.90561,
+            "stdev": 0.050862,
+            "min": 0.818527,
+            "max": 0.951981
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 3135.1635,
+            "median": 3119.9755,
+            "stdev": 387.905437,
+            "min": 2608.54,
+            "max": 3798.032
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3543.044667,
+            "median": 3491.9515,
+            "stdev": 293.538226,
+            "min": 3232.952,
+            "max": 4086.866
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 6977.837167,
+            "median": 6848.6755,
+            "stdev": 937.761246,
+            "min": 5835.772,
+            "max": 8702.051
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.000749,
+            "median": 0.000888,
+            "stdev": 0.00037,
+            "min": 0.000182,
+            "max": 0.001133
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.054986,
+            "median": 0.055399,
+            "stdev": 0.008378,
+            "min": 0.044471,
+            "max": 0.065457
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.089517,
+            "median": 4.0895,
+            "stdev": 0.353675,
+            "min": 3.6134,
+            "max": 4.4923
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.997807,
+            "median": 0.997654,
+            "stdev": 0.00107,
+            "min": 0.996591,
+            "max": 0.999084
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 20.423667,
+            "median": 20.90025,
+            "stdev": 3.146435,
+            "min": 16.205,
+            "max": 23.3693
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.604858,
+            "median": 0.618966,
+            "stdev": 0.088809,
+            "min": 0.432636,
+            "max": 0.683137
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.369893,
+            "median": 0.350657,
+            "stdev": 0.08548,
+            "min": 0.296431,
+            "max": 0.535183
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.025249,
+            "median": 0.022195,
+            "stdev": 0.008619,
+            "min": 0.015556,
+            "max": 0.038935
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 0.781482,
+            "median": 0.711112,
+            "stdev": 0.215387,
+            "min": 0.613333,
+            "max": 1.195556
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.251111,
+            "median": 0.288888,
+            "stdev": 0.142742,
+            "min": 0.0,
+            "max": 0.386667
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.299259,
+            "median": 0.291111,
+            "stdev": 0.077627,
+            "min": 0.2,
+            "max": 0.404444
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.712595,
+            "median": 0.800234,
+            "stdev": 0.280005,
+            "min": 0.164835,
+            "max": 0.920455
+          }
+        },
+        "early_eos": 1
+      },
+      "int8": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.142915,
+            "median": 0.136183,
+            "stdev": 0.015452,
+            "min": 0.128225,
+            "max": 0.163727
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.926387,
+            "median": 0.913727,
+            "stdev": 0.036782,
+            "min": 0.900513,
+            "max": 0.999969
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -16.9394,
+            "median": -17.31795,
+            "stdev": 0.916395,
+            "min": -17.8405,
+            "max": -15.7176
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 16.26975,
+            "median": 16.4463,
+            "stdev": 0.717772,
+            "min": 15.1491,
+            "max": 17.0876
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 1e-06,
+            "min": 0.0,
+            "max": 2e-06
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.007107,
+            "median": 0.004465,
+            "stdev": 0.00582,
+            "min": 0.002168,
+            "max": 0.014665
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.92227,
+            "median": 0.917108,
+            "stdev": 0.025716,
+            "min": 0.887144,
+            "max": 0.964583
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 2948.8025,
+            "median": 2812.5995,
+            "stdev": 527.144197,
+            "min": 2426.308,
+            "max": 3698.949
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3404.782167,
+            "median": 3297.1325,
+            "stdev": 397.301656,
+            "min": 2963.642,
+            "max": 3949.404
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 6515.8135,
+            "median": 6135.007,
+            "stdev": 1265.492625,
+            "min": 5322.931,
+            "max": 8071.57
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.000726,
+            "median": 0.000721,
+            "stdev": 0.000367,
+            "min": 0.00026,
+            "max": 0.001225
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.050697,
+            "median": 0.048889,
+            "stdev": 0.012354,
+            "min": 0.038511,
+            "max": 0.072213
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.00405,
+            "median": 4.11395,
+            "stdev": 0.444868,
+            "min": 3.4425,
+            "max": 4.4923
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.997571,
+            "median": 0.997881,
+            "stdev": 0.001108,
+            "min": 0.99548,
+            "max": 0.998652
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 22.871817,
+            "median": 22.02675,
+            "stdev": 4.724128,
+            "min": 17.4706,
+            "max": 29.3831
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.629474,
+            "median": 0.646781,
+            "stdev": 0.10901,
+            "min": 0.494081,
+            "max": 0.767732
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.346076,
+            "median": 0.313435,
+            "stdev": 0.110553,
+            "min": 0.218133,
+            "max": 0.493623
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.02445,
+            "median": 0.020349,
+            "stdev": 0.015401,
+            "min": 0.012296,
+            "max": 0.05429
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 0.972593,
+            "median": 0.766667,
+            "stdev": 0.585868,
+            "min": 0.626667,
+            "max": 2.16
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.220741,
+            "median": 0.233333,
+            "stdev": 0.128649,
+            "min": 0.0,
+            "max": 0.373333
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.261482,
+            "median": 0.26,
+            "stdev": 0.074285,
+            "min": 0.177778,
+            "max": 0.373333
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.671076,
+            "median": 0.734127,
+            "stdev": 0.304615,
+            "min": 0.081967,
+            "max": 0.923077
+          }
+        },
+        "early_eos": 0
+      }
+    },
+    "short_ode32_en": {
+      "bf16": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.13774,
+            "median": 0.138036,
+            "stdev": 0.014226,
+            "min": 0.119879,
+            "max": 0.15771
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.871618,
+            "median": 0.863403,
+            "stdev": 0.062374,
+            "min": 0.780823,
+            "max": 0.9487
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -17.2574,
+            "median": -17.2104,
+            "stdev": 0.897234,
+            "min": -18.4252,
+            "max": -16.0428
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 16.0452,
+            "median": 16.1826,
+            "stdev": 0.839855,
+            "min": 14.9424,
+            "max": 17.3528
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.000716,
+            "median": 0.000713,
+            "stdev": 8.9e-05,
+            "min": 0.000596,
+            "max": 0.00084
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.891823,
+            "median": 0.875393,
+            "stdev": 0.041335,
+            "min": 0.854213,
+            "max": 0.946057
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 3515.242333,
+            "median": 3333.686,
+            "stdev": 451.043989,
+            "min": 3032.868,
+            "max": 4124.242
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3856.4985,
+            "median": 3843.7545,
+            "stdev": 252.975503,
+            "min": 3581.566,
+            "max": 4185.409
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 7878.378333,
+            "median": 7653.958,
+            "stdev": 1043.938598,
+            "min": 6613.831,
+            "max": 9238.916
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.000543,
+            "median": 0.000533,
+            "stdev": 0.000126,
+            "min": 0.000401,
+            "max": 0.000721
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.064155,
+            "median": 0.063378,
+            "stdev": 0.014534,
+            "min": 0.04513,
+            "max": 0.083072
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.3784,
+            "median": 4.4679,
+            "stdev": 0.401965,
+            "min": 3.7599,
+            "max": 4.9318
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.996425,
+            "median": 0.996675,
+            "stdev": 0.001293,
+            "min": 0.993963,
+            "max": 0.997603
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 8.443667,
+            "median": 8.37605,
+            "stdev": 1.642898,
+            "min": 6.5601,
+            "max": 10.4029
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.50735,
+            "median": 0.542182,
+            "stdev": 0.115165,
+            "min": 0.286233,
+            "max": 0.602579
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.428233,
+            "median": 0.377039,
+            "stdev": 0.110798,
+            "min": 0.345127,
+            "max": 0.639285
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.064417,
+            "median": 0.061984,
+            "stdev": 0.033964,
+            "min": 0.018402,
+            "max": 0.118459
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 0.947072,
+            "median": 0.662162,
+            "stdev": 0.846365,
+            "min": 0.472973,
+            "max": 2.662162
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.329955,
+            "median": 0.337838,
+            "stdev": 0.191034,
+            "min": 0.0,
+            "max": 0.527027
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.411036,
+            "median": 0.429054,
+            "stdev": 0.102241,
+            "min": 0.283784,
+            "max": 0.527027
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.842978,
+            "median": 0.975731,
+            "stdev": 0.337993,
+            "min": 0.154023,
+            "max": 1.0
+          }
+        },
+        "early_eos": 0
+      },
+      "int8": {
+        "n": 6,
+        "objective": {
+          "rms": {
+            "n": 6,
+            "mean": 0.155664,
+            "median": 0.147791,
+            "stdev": 0.033239,
+            "min": 0.127577,
+            "max": 0.216174
+          },
+          "peak": {
+            "n": 6,
+            "mean": 0.902735,
+            "median": 0.952225,
+            "stdev": 0.112601,
+            "min": 0.734344,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 6,
+            "mean": -16.305667,
+            "median": -16.6356,
+            "stdev": 1.72303,
+            "min": -17.8845,
+            "max": -13.3039
+          },
+          "crest_db": {
+            "n": 6,
+            "mean": 15.3572,
+            "median": 15.4742,
+            "stdev": 1.433304,
+            "min": 13.1701,
+            "max": 17.4976
+          },
+          "clip_fraction": {
+            "n": 6,
+            "mean": 1e-06,
+            "median": 0.0,
+            "stdev": 2e-06,
+            "min": 0.0,
+            "max": 4e-06
+          },
+          "silence_fraction": {
+            "n": 6,
+            "mean": 0.000903,
+            "median": 0.000792,
+            "stdev": 0.000408,
+            "min": 0.000584,
+            "max": 0.001694
+          },
+          "stereo_correlation": {
+            "n": 6,
+            "mean": 0.918318,
+            "median": 0.92943,
+            "stdev": 0.029601,
+            "min": 0.865806,
+            "max": 0.941768
+          },
+          "spectral_centroid_hz": {
+            "n": 6,
+            "mean": 3246.840833,
+            "median": 3079.476,
+            "stdev": 467.023476,
+            "min": 2740.499,
+            "max": 3856.737
+          },
+          "spectral_bandwidth_hz": {
+            "n": 6,
+            "mean": 3697.719167,
+            "median": 3693.0765,
+            "stdev": 266.756349,
+            "min": 3330.175,
+            "max": 4001.256
+          },
+          "spectral_rolloff85_hz": {
+            "n": 6,
+            "mean": 7328.8075,
+            "median": 7179.8735,
+            "stdev": 1017.975974,
+            "min": 6086.523,
+            "max": 8509.79
+          },
+          "spectral_flatness": {
+            "n": 6,
+            "mean": 0.00051,
+            "median": 0.000459,
+            "stdev": 0.000231,
+            "min": 0.000279,
+            "max": 0.00087
+          },
+          "zero_crossing_rate": {
+            "n": 6,
+            "mean": 0.054748,
+            "median": 0.050202,
+            "stdev": 0.010502,
+            "min": 0.0451,
+            "max": 0.070164
+          },
+          "onset_density_per_s": {
+            "n": 6,
+            "mean": 4.2848,
+            "median": 4.24815,
+            "stdev": 0.295306,
+            "min": 3.9552,
+            "max": 4.7609
+          },
+          "chroma_entropy": {
+            "n": 6,
+            "mean": 0.996433,
+            "median": 0.996635,
+            "stdev": 0.001548,
+            "min": 0.994514,
+            "max": 0.998527
+          },
+          "dynamic_range_db": {
+            "n": 6,
+            "mean": 8.9369,
+            "median": 7.55795,
+            "stdev": 2.757118,
+            "min": 6.7184,
+            "max": 13.8043
+          },
+          "low_energy_ratio": {
+            "n": 6,
+            "mean": 0.58763,
+            "median": 0.569678,
+            "stdev": 0.092381,
+            "min": 0.47249,
+            "max": 0.740507
+          },
+          "mid_energy_ratio": {
+            "n": 6,
+            "mean": 0.369249,
+            "median": 0.384111,
+            "stdev": 0.104608,
+            "min": 0.187138,
+            "max": 0.50006
+          },
+          "high_energy_ratio": {
+            "n": 6,
+            "mean": 0.043122,
+            "median": 0.029366,
+            "stdev": 0.023715,
+            "min": 0.025277,
+            "max": 0.074915
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 6,
+            "mean": 1.022522,
+            "median": 0.662162,
+            "stdev": 0.88523,
+            "min": 0.581081,
+            "max": 2.824324
+          },
+          "lyric_coverage": {
+            "n": 6,
+            "mean": 0.281532,
+            "median": 0.337838,
+            "stdev": 0.153286,
+            "min": 0.0,
+            "max": 0.418919
+          },
+          "token_recall": {
+            "n": 6,
+            "mean": 0.377252,
+            "median": 0.381756,
+            "stdev": 0.101254,
+            "min": 0.222973,
+            "max": 0.5
+          },
+          "token_precision": {
+            "n": 6,
+            "mean": 0.822186,
+            "median": 0.961925,
+            "stdev": 0.32856,
+            "min": 0.152577,
+            "max": 0.970588
+          }
+        },
+        "early_eos": 0
+      }
+    },
+    "short_ode32_zh": {
+      "bf16": {
+        "n": 5,
+        "objective": {
+          "rms": {
+            "n": 5,
+            "mean": 0.143939,
+            "median": 0.139999,
+            "stdev": 0.018297,
+            "min": 0.126587,
+            "max": 0.171038
+          },
+          "peak": {
+            "n": 5,
+            "mean": 0.925629,
+            "median": 0.928864,
+            "stdev": 0.073513,
+            "min": 0.823669,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 5,
+            "mean": -16.89084,
+            "median": -17.0775,
+            "stdev": 1.078503,
+            "min": -17.9522,
+            "max": -15.3381
+          },
+          "crest_db": {
+            "n": 5,
+            "mean": 16.19724,
+            "median": 16.3242,
+            "stdev": 1.215107,
+            "min": 14.2861,
+            "max": 17.6721
+          },
+          "clip_fraction": {
+            "n": 5,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "silence_fraction": {
+            "n": 5,
+            "mean": 0.009706,
+            "median": 0.002404,
+            "stdev": 0.013447,
+            "min": 0.000894,
+            "max": 0.032497
+          },
+          "stereo_correlation": {
+            "n": 5,
+            "mean": 0.896029,
+            "median": 0.906311,
+            "stdev": 0.04599,
+            "min": 0.820973,
+            "max": 0.94366
+          },
+          "spectral_centroid_hz": {
+            "n": 5,
+            "mean": 3547.3672,
+            "median": 3154.252,
+            "stdev": 638.060963,
+            "min": 3104.793,
+            "max": 4587.927
+          },
+          "spectral_bandwidth_hz": {
+            "n": 5,
+            "mean": 3799.402,
+            "median": 3679.484,
+            "stdev": 240.205408,
+            "min": 3570.813,
+            "max": 4173.784
+          },
+          "spectral_rolloff85_hz": {
+            "n": 5,
+            "mean": 7854.3198,
+            "median": 7256.939,
+            "stdev": 1114.699914,
+            "min": 6872.461,
+            "max": 9603.119
+          },
+          "spectral_flatness": {
+            "n": 5,
+            "mean": 0.000962,
+            "median": 0.001014,
+            "stdev": 0.000435,
+            "min": 0.000445,
+            "max": 0.001507
+          },
+          "zero_crossing_rate": {
+            "n": 5,
+            "mean": 0.063209,
+            "median": 0.055291,
+            "stdev": 0.017798,
+            "min": 0.049895,
+            "max": 0.092547
+          },
+          "onset_density_per_s": {
+            "n": 5,
+            "mean": 4.14564,
+            "median": 4.2482,
+            "stdev": 0.677349,
+            "min": 3.296,
+            "max": 4.8097
+          },
+          "chroma_entropy": {
+            "n": 5,
+            "mean": 0.998156,
+            "median": 0.998166,
+            "stdev": 0.000439,
+            "min": 0.997562,
+            "max": 0.998737
+          },
+          "dynamic_range_db": {
+            "n": 5,
+            "mean": 17.52168,
+            "median": 19.6104,
+            "stdev": 4.630199,
+            "min": 10.9374,
+            "max": 22.1903
+          },
+          "low_energy_ratio": {
+            "n": 5,
+            "mean": 0.515388,
+            "median": 0.515029,
+            "stdev": 0.044376,
+            "min": 0.44532,
+            "max": 0.556711
+          },
+          "mid_energy_ratio": {
+            "n": 5,
+            "mean": 0.443143,
+            "median": 0.425176,
+            "stdev": 0.055575,
+            "min": 0.395098,
+            "max": 0.531215
+          },
+          "high_energy_ratio": {
+            "n": 5,
+            "mean": 0.041469,
+            "median": 0.029041,
+            "stdev": 0.027894,
+            "min": 0.023466,
+            "max": 0.089872
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 5,
+            "mean": 0.665778,
+            "median": 0.693333,
+            "stdev": 0.173629,
+            "min": 0.391111,
+            "max": 0.822222
+          },
+          "lyric_coverage": {
+            "n": 5,
+            "mean": 0.334222,
+            "median": 0.306667,
+            "stdev": 0.173629,
+            "min": 0.177778,
+            "max": 0.608889
+          },
+          "token_recall": {
+            "n": 5,
+            "mean": 0.376,
+            "median": 0.333333,
+            "stdev": 0.226287,
+            "min": 0.2,
+            "max": 0.755556
+          },
+          "token_precision": {
+            "n": 5,
+            "mean": 0.822744,
+            "median": 0.87037,
+            "stdev": 0.11774,
+            "min": 0.657895,
+            "max": 0.924731
+          }
+        },
+        "early_eos": 0
+      },
+      "int8": {
+        "n": 5,
+        "objective": {
+          "rms": {
+            "n": 5,
+            "mean": 0.150244,
+            "median": 0.141484,
+            "stdev": 0.023021,
+            "min": 0.122605,
+            "max": 0.181347
+          },
+          "peak": {
+            "n": 5,
+            "mean": 0.894012,
+            "median": 0.881134,
+            "stdev": 0.079424,
+            "min": 0.797943,
+            "max": 1.0
+          },
+          "rms_db": {
+            "n": 5,
+            "mean": -16.54512,
+            "median": -16.9858,
+            "stdev": 1.325137,
+            "min": -18.2298,
+            "max": -14.8298
+          },
+          "crest_db": {
+            "n": 5,
+            "mean": 15.5447,
+            "median": 15.1398,
+            "stdev": 0.81484,
+            "min": 14.8298,
+            "max": 16.793
+          },
+          "clip_fraction": {
+            "n": 5,
+            "mean": 0.0,
+            "median": 0.0,
+            "stdev": 0.0,
+            "min": 0.0,
+            "max": 1e-06
+          },
+          "silence_fraction": {
+            "n": 5,
+            "mean": 0.0015,
+            "median": 0.00154,
+            "stdev": 0.000626,
+            "min": 0.000757,
+            "max": 0.002444
+          },
+          "stereo_correlation": {
+            "n": 5,
+            "mean": 0.92252,
+            "median": 0.938536,
+            "stdev": 0.032193,
+            "min": 0.875187,
+            "max": 0.953351
+          },
+          "spectral_centroid_hz": {
+            "n": 5,
+            "mean": 3454.813,
+            "median": 3278.235,
+            "stdev": 391.156032,
+            "min": 3130.149,
+            "max": 3996.656
+          },
+          "spectral_bandwidth_hz": {
+            "n": 5,
+            "mean": 4001.1444,
+            "median": 4135.441,
+            "stdev": 229.681519,
+            "min": 3676.514,
+            "max": 4207.792
+          },
+          "spectral_rolloff85_hz": {
+            "n": 5,
+            "mean": 8036.1856,
+            "median": 8241.712,
+            "stdev": 978.277092,
+            "min": 6869.904,
+            "max": 8961.975
+          },
+          "spectral_flatness": {
+            "n": 5,
+            "mean": 0.00076,
+            "median": 0.000733,
+            "stdev": 0.000297,
+            "min": 0.000483,
+            "max": 0.001201
+          },
+          "zero_crossing_rate": {
+            "n": 5,
+            "mean": 0.055155,
+            "median": 0.049613,
+            "stdev": 0.014196,
+            "min": 0.042875,
+            "max": 0.07452
+          },
+          "onset_density_per_s": {
+            "n": 5,
+            "mean": 4.39468,
+            "median": 4.3947,
+            "stdev": 0.51875,
+            "min": 3.7355,
+            "max": 5.005
+          },
+          "chroma_entropy": {
+            "n": 5,
+            "mean": 0.998613,
+            "median": 0.998585,
+            "stdev": 0.000514,
+            "min": 0.99809,
+            "max": 0.99943
+          },
+          "dynamic_range_db": {
+            "n": 5,
+            "mean": 15.80462,
+            "median": 17.2149,
+            "stdev": 3.786987,
+            "min": 10.5552,
+            "max": 19.6902
+          },
+          "low_energy_ratio": {
+            "n": 5,
+            "mean": 0.61837,
+            "median": 0.59201,
+            "stdev": 0.059594,
+            "min": 0.552439,
+            "max": 0.697119
+          },
+          "mid_energy_ratio": {
+            "n": 5,
+            "mean": 0.356043,
+            "median": 0.38216,
+            "stdev": 0.054693,
+            "min": 0.282218,
+            "max": 0.411129
+          },
+          "high_energy_ratio": {
+            "n": 5,
+            "mean": 0.025587,
+            "median": 0.021842,
+            "stdev": 0.007622,
+            "min": 0.018409,
+            "max": 0.036432
+          }
+        },
+        "asr": {
+          "asr_error_rate": {
+            "n": 5,
+            "mean": 0.904889,
+            "median": 0.706667,
+            "stdev": 0.388662,
+            "min": 0.533333,
+            "max": 1.448889
+          },
+          "lyric_coverage": {
+            "n": 5,
+            "mean": 0.219556,
+            "median": 0.293333,
+            "stdev": 0.210293,
+            "min": 0.0,
+            "max": 0.466667
+          },
+          "token_recall": {
+            "n": 5,
+            "mean": 0.305778,
+            "median": 0.293333,
+            "stdev": 0.11359,
+            "min": 0.173333,
+            "max": 0.475556
+          },
+          "token_precision": {
+            "n": 5,
+            "mean": 0.553143,
+            "median": 0.741573,
+            "stdev": 0.36531,
+            "min": 0.145522,
+            "max": 0.875
+          }
+        },
+        "early_eos": 0
+      }
+    }
+  },
+  "paired": {
+    "n_pairs": 31,
+    "metrics": {
+      "rms": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.008037,
+          "median": 0.007892,
+          "stdev": 0.024875,
+          "min": -0.048433,
+          "max": 0.071451
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.063188,
+          "median": 1.054953,
+          "stdev": 0.16951,
+          "min": 0.716827,
+          "max": 1.49371
+        }
+      },
+      "peak": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.02452,
+          "median": 0.049713,
+          "stdev": 0.121028,
+          "min": -0.307495,
+          "max": 0.233368
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.036849,
+          "median": 1.057754,
+          "stdev": 0.142306,
+          "min": 0.665305,
+          "max": 1.32564
+        }
+      },
+      "clip_fraction": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.0,
+          "median": 0.0,
+          "stdev": 1e-06,
+          "min": -2e-06,
+          "max": 4e-06
+        },
+        "ratio_int8_over_bf16": {
+          "n": 5,
+          "mean": 2.382647,
+          "median": 0.0,
+          "stdev": 4.985733,
+          "min": 0.0,
+          "max": 11.288249
+        }
+      },
+      "silence_fraction": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.000566,
+          "median": 2.7e-05,
+          "stdev": 0.007107,
+          "min": -0.03174,
+          "max": 0.013199
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.851172,
+          "median": 1.041194,
+          "stdev": 2.171466,
+          "min": 0.023306,
+          "max": 10.00088
+        }
+      },
+      "spectral_centroid_hz": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -49.770806,
+          "median": -138.095,
+          "stdev": 753.455713,
+          "min": -1529.613,
+          "max": 1725.509
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.0055,
+          "median": 0.960893,
+          "stdev": 0.228152,
+          "min": 0.661676,
+          "max": 1.712229
+        }
+      },
+      "spectral_flatness": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 1.7e-05,
+          "median": -5e-05,
+          "stdev": 0.000536,
+          "min": -0.001024,
+          "max": 0.00095
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.305939,
+          "median": 0.93045,
+          "stdev": 0.950323,
+          "min": 0.320281,
+          "max": 3.567329
+        }
+      },
+      "onset_density_per_s": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.010852,
+          "median": -0.1221,
+          "stdev": 0.690054,
+          "min": -1.7091,
+          "max": 1.6114
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.014821,
+          "median": 0.966209,
+          "stdev": 0.170375,
+          "min": 0.7071,
+          "max": 1.451851
+        }
+      },
+      "chroma_entropy": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.000283,
+          "median": -0.000345,
+          "stdev": 0.003202,
+          "min": -0.004952,
+          "max": 0.014144
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.000291,
+          "median": 0.999654,
+          "stdev": 0.003242,
+          "min": 0.995025,
+          "max": 1.014389
+        }
+      },
+      "dynamic_range_db": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.231116,
+          "median": -0.0743,
+          "stdev": 5.107068,
+          "min": -9.7285,
+          "max": 13.1781
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.062985,
+          "median": 0.990567,
+          "stdev": 0.365998,
+          "min": 0.520378,
+          "max": 1.974299
+        }
+      },
+      "asr_error_rate": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.15904,
+          "median": 0.087838,
+          "stdev": 0.667292,
+          "min": -2.027027,
+          "max": 2.108108
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.349276,
+          "median": 1.144445,
+          "stdev": 0.780165,
+          "min": 0.238579,
+          "max": 3.943397
+        }
+      },
+      "lyric_coverage": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.05511,
+          "median": -0.084445,
+          "stdev": 0.242371,
+          "min": -0.608889,
+          "max": 0.487032
+        },
+        "ratio_int8_over_bf16": {
+          "n": 28,
+          "mean": 1.218079,
+          "median": 0.738809,
+          "stdev": 1.94637,
+          "min": 0.0,
+          "max": 8.041698
+        }
+      },
+      "token_recall": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": 0.016526,
+          "median": 0.033784,
+          "stdev": 0.213535,
+          "min": -0.582223,
+          "max": 0.363112
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.266128,
+          "median": 1.071429,
+          "stdev": 0.904495,
+          "min": 0.229411,
+          "max": 4.681822
+        }
+      },
+      "token_precision": {
+        "delta_int8_minus_bf16": {
+          "n": 31,
+          "mean": -0.090064,
+          "median": -0.012261,
+          "stdev": 0.361779,
+          "min": -0.847423,
+          "max": 0.812079
+        },
+        "ratio_int8_over_bf16": {
+          "n": 31,
+          "mean": 1.105662,
+          "median": 0.98746,
+          "stdev": 1.141007,
+          "min": 0.152577,
+          "max": 6.272453
+        }
+      }
+    }
+  },
+  "audit_flags": {
+    "early_eos": {
+      "count": 9,
+      "request_ids": [
+        "bf16_S07_02",
+        "bf16_S28_01",
+        "bf16_S28_02",
+        "bf16_S30_01",
+        "bf16_S30_02",
+        "int8_S28_01",
+        "int8_S28_02",
+        "int8_S30_01",
+        "int8_S30_02"
+      ]
+    },
+    "asr_error_rate_gt_0.8": {
+      "count": 21,
+      "request_ids": [
+        "bf16_S07_02",
+        "bf16_S07_05",
+        "bf16_S13_04",
+        "bf16_S19_03",
+        "bf16_S26_02",
+        "bf16_S28_01",
+        "bf16_S28_02",
+        "bf16_S30_01",
+        "bf16_S30_02",
+        "int8_S01_02",
+        "int8_S01_03",
+        "int8_S01_06",
+        "int8_S07_04",
+        "int8_S07_05",
+        "int8_S13_03",
+        "int8_S19_02",
+        "int8_S19_04",
+        "int8_S24_01",
+        "int8_S26_02",
+        "int8_S28_02",
+        "int8_S30_01"
+      ]
+    }
+  }
+}

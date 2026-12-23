@@ -112,6 +112,32 @@ def main() -> int:
         if r.get("asr_error_rate") is not None and r["asr_error_rate"] > 0.8:
             flags["asr_error_rate_gt_0.8"].append(r["formal_request_id"])
     summary["audit_flags"] = {k: {"count": len(v), "request_ids": v} for k, v in flags.items()}
+    # paired BF16 vs INT8 deltas for objective/ASR metrics
+    by_spec = defaultdict(dict)
+    for r in rows:
+        by_spec[r["spec_id"]][r["variant"]] = r
+    paired_metrics = ["rms", "peak", "clip_fraction", "silence_fraction",
+                      "spectral_centroid_hz", "spectral_flatness", "onset_density_per_s",
+                      "chroma_entropy", "dynamic_range_db", "asr_error_rate",
+                      "lyric_coverage", "token_recall", "token_precision"]
+    summary["paired"] = {"n_pairs": 0, "metrics": {}}
+    for m in paired_metrics:
+        deltas = []
+        ratios = []
+        for sid, pair in sorted(by_spec.items()):
+            if "bf16" not in pair or "int8" not in pair:
+                continue
+            b, i = pair["bf16"].get(m), pair["int8"].get(m)
+            if b is None or i is None:
+                continue
+            deltas.append(float(i) - float(b))
+            if abs(float(b)) > 1e-12:
+                ratios.append(float(i) / float(b))
+        summary["paired"]["metrics"][m] = {
+            "delta_int8_minus_bf16": stats(deltas),
+            "ratio_int8_over_bf16": stats(ratios),
+        }
+    summary["paired"]["n_pairs"] = sum(1 for pair in by_spec.values() if "bf16" in pair and "int8" in pair)
     Path(args.out_json).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out_json).write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {len(rows)} quality rows and {args.out_json}")

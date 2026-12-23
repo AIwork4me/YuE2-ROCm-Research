@@ -60,7 +60,7 @@ def project_record(rec: dict, protocol: dict) -> dict:
     nar_s = safe_float(stage.get("yue2_nar_seconds"))
     vae_s = safe_float(stage.get("yue2_vae_seconds"))
     row = {
-        "formal_index": int(rec.get("formal_index", 0)),
+        "formal_index": int(spec.get("formal_index", rec.get("formal_index", 0))),
         "formal_request_id": rec.get("request_id"),
         "variant": rec.get("variant"),
         "spec_id": spec.get("spec_id"),
@@ -179,7 +179,7 @@ def main() -> int:
         "semantic_ms_per_token": "semantic_ms_per_token",
         "ar_ms_per_token": "ar_ms_per_token",
         "torch_peak_memory_mb": "torch_peak_memory_mb",
-        "peak_vram_sysfs_gib": None,
+        "peak_vram_sysfs_gib": "peak_vram_sysfs_gib",
     }
 
     def val(row, key):
@@ -270,6 +270,52 @@ def main() -> int:
             "metrics": {name: describe([val(r, key) for r in rows])
                         for name, key in metrics.items()},
         }
+    # 40.96 s full-budget rows by group and paired ratios
+    summary["full_40s"]["groups"] = {}
+    for g in groups:
+        summary["full_40s"]["groups"][g] = {}
+        for variant in ("bf16", "int8"):
+            rows = [r for r in full_rows if r["variant"] == variant and r["group"] == g]
+            summary["full_40s"]["groups"][g][variant] = {
+                "n": len(rows),
+                "metrics": {name: describe([val(r, key) for r in rows])
+                            for name, key in metrics.items()},
+            }
+    # combined short ODE2/ODE32 full-40.96s stats
+    summary["full_40s"]["short_ode2"] = {}
+    summary["full_40s"]["short_ode32"] = {}
+    for ode_key, groups_sel in (("short_ode2", {"short_ode2_en", "short_ode2_zh"}),
+                                ("short_ode32", {"short_ode32_en", "short_ode32_zh"})):
+        for variant in ("bf16", "int8"):
+            rows = [r for r in full_rows if r["variant"] == variant and r["group"] in groups_sel]
+            summary["full_40s"][ode_key][variant] = {
+                "n": len(rows),
+                "metrics": {name: describe([val(r, key) for r in rows])
+                            for name, key in metrics.items()},
+            }
+    # paired ratios restricted to full 40.96 s pairs (both variants reach 1024 tokens)
+    full_by_spec = defaultdict(dict)
+    for r in full_rows:
+        full_by_spec[r["spec_id"]][r["variant"]] = r
+    full_pairs = []
+    for sid, pair in sorted(full_by_spec.items()):
+        if "bf16" in pair and "int8" in pair:
+            out = {"spec_id": sid, "group": pair["bf16"]["group"]}
+            for m in pair_metrics:
+                bv, iv = pair["bf16"].get(m), pair["int8"].get(m)
+                if bv is not None and iv not in (None, 0):
+                    out[f"ratio_bf16_over_int8_{m}"] = round(float(bv) / float(iv), 6)
+                if bv is not None and iv is not None:
+                    out[f"delta_int8_minus_bf16_{m}"] = round(float(iv) - float(bv), 6)
+            full_pairs.append(out)
+    summary["full_40s"]["paired"] = {
+        "n_pairs": len(full_pairs),
+        "metrics": {
+            m: {"ratio_bf16_over_int8": describe([p.get(f"ratio_bf16_over_int8_{m}") for p in full_pairs]),
+                "delta_int8_minus_bf16": describe([p.get(f"delta_int8_minus_bf16_{m}") for p in full_pairs])}
+            for m in pair_metrics
+        },
+    }
     summary["eos"] = {
         "total_success": len(all_rows),
         "early_eos_total": sum(1 for r in all_rows if r["early_eos"]),

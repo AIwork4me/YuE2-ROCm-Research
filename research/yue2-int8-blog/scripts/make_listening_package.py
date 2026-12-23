@@ -24,7 +24,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", required=True)
     ap.add_argument("--package", required=True)
-    ap.add_argument("--pairs", default="S01,S07,S13,S19,S28,S30")
+    ap.add_argument("--pairs", default="S01_01,S07_01,S13_01,S19_01,S28_01,S30_01")
     args = ap.parse_args()
     raw = Path(args.raw_dir)
     pkg = Path(args.package)
@@ -66,7 +66,12 @@ def main() -> int:
             dur = info.duration
             start = 0.0
             length = dur
-            if dur > 90.0:
+            if spec_id.startswith(("S28", "S30")):
+                # Long-song formal rows early-EOS at different lengths by variant;
+                # compare the same 30 s opening window for both.
+                start = 0.0
+                length = min(30.0, dur)
+            elif dur > 90.0:
                 start = 15.0
                 length = 60.0
             sub = out_root / variant

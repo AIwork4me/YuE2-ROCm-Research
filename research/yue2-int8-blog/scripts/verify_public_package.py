@@ -97,8 +97,10 @@ def main() -> int:
     if by_variant != {"bf16": 31, "int8": 31}:
         errors.append(f"variant counts {by_variant}, expected 31 each")
     specs = {(r.get("variant"), r.get("spec_id")) for r in rows}
-    for s in range(1, 32):
-        sid = f"S{s:02d}"
+    spec_ids = sorted({r.get("spec_id") for r in rows})
+    if len(spec_ids) != 31:
+        errors.append(f"unique spec_id count {len(spec_ids)}, expected 31")
+    for sid in spec_ids:
         if ("bf16", sid) not in specs or ("int8", sid) not in specs:
             errors.append(f"missing paired spec {sid}")
 
