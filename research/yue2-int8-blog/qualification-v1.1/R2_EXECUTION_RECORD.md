@@ -81,7 +81,7 @@ R2 evidence checkpoint:
   `gemv_int8_block_kernel`; fresh A/R/B HTTP traces with registry/hash capture
   reproduce 0/16500/16500 INT8 GEMV and 0/0/10900 fused-quant launch counts.
   Signed INT8 WMMA hardware test matched CPU int32 exactly on boundaries and
-  random inputs; padded M=1 WMMA was 77–596% slower than DOT4 with 93.75%
+  random inputs; padded M=1 WMMA was 230–596% slower than DOT4 with 93.75%
   wasted compute. No PC-level dynamic instruction trace exists; executed
   opcode is path-inferred and dynamic instruction count is UNVERIFIED.
 - Performance: controlled same-shape layer bench completed for four real
