@@ -1,8 +1,8 @@
 # YuE2 INT8 1.2 — LIVE PROGRESS (B-only, execution-v1.2/int8-only)
 
-- Updated UTC: `2026-12-24T09:17:17Z`
-- Supervisor: pid=77797 phase=`RECOVERING` status=`RUNNING` heartbeat=`2026-12-24T08:07:14Z`
-- Task: supervisor exiting
+- Updated UTC: `2026-12-24T09:17:48Z`
+- Supervisor: pid=137563 phase=`INIT` status=`RUNNING` heartbeat=`2026-12-24T09:17:47Z`
+- Task: initializing
 - Arm: **B only** (A/R jobs: 0)
 - Generation B: local valid 5/384; public unique 9/384
 - ASR B: 36/1536 (backends {'transformers-rocm-fallback': 36}; native_vllm=False)

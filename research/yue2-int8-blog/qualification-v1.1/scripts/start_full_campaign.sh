@@ -52,7 +52,9 @@ for _ in $(seq 1 30); do
     exit 1
   fi
   if [ -f "${STATE_FILE}" ]; then
-    hb="$(python3 -c "import json;print(json.load(open('${STATE_FILE}')).get('heartbeat_utc',''))" 2>/dev/null || true)"
+    # Only accept a state file written by THIS new PID; a stale heartbeat from
+    # a previous run must not make a failed/lock-rejected start look successful.
+    hb="$(python3 -c "import json;d=json.load(open('${STATE_FILE}'));assert int(d.get('pid',-1))==int('${PID}');print(d.get('heartbeat_utc',''))" 2>/dev/null || true)"
     if [ -n "${hb}" ]; then
       echo "supervisor started pid=${PID} heartbeat=${hb} log=${LOG}"
       exit 0
