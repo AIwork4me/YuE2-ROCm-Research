@@ -1,8 +1,8 @@
 # YuE2 INT8 1.2 — LIVE PROGRESS (B-only, execution-v1.2/int8-only)
 
-- Updated UTC: `2026-12-24T09:17:48Z`
-- Supervisor: pid=137563 phase=`INIT` status=`RUNNING` heartbeat=`2026-12-24T09:17:47Z`
-- Task: initializing
+- Updated UTC: `2026-12-24T09:18:32Z`
+- Supervisor: pid=137563 phase=`RUNNING` status=`RUNNING` heartbeat=`2026-12-24T09:18:27Z`
+- Task: WSB generation batch: B_p004_c1,B_p189_c0,B_p189_c1,B_p177_c0...
 - Arm: **B only** (A/R jobs: 0)
 - Generation B: local valid 5/384; public unique 9/384
 - ASR B: 36/1536 (backends {'transformers-rocm-fallback': 36}; native_vllm=False)
