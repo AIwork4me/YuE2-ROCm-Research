@@ -1,6 +1,6 @@
 {
   "schema": "yue2-qualification-status/1",
-  "updated_utc": "2026-12-24T09:53:02Z",
+  "updated_utc": "2026-12-24T10:39:51Z",
   "stage": "PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE",
   "protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
   "wsb_plan_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
@@ -8,9 +8,9 @@
     "repository": "AIwork4me/YuE2-ROCm-Research",
     "pr": 55,
     "branch": "validation/yue2-int8-blog-w7900",
-    "last_verified_remote_sha": "e14a4aaff99b0ea9b9f028ff5ea67df734408abe",
-    "last_uploaded_previous_commit": "e14a4aaff99b0ea9b9f028ff5ea67df734408abe",
-    "readback_commit_note": "e14a4aaff99b0ea9b9f028ff5ea67df734408abe verified by raw GitHub API readback; local_unique=5 remote_unique=9"
+    "last_verified_remote_sha": "865a4dabfb171eb7f463254f8808301c1d823e7b",
+    "last_uploaded_previous_commit": "865a4dabfb171eb7f463254f8808301c1d823e7b",
+    "readback_commit_note": "865a4dabfb171eb7f463254f8808301c1d823e7b verified by raw GitHub API readback; local_unique=13 remote_unique=17"
   },
   "generation": {
     "wsb_planned_slots": 768,
@@ -29,55 +29,55 @@
   },
   "scoring": {
     "asr_repeats_planned": 3072,
-    "asr_repeats_completed": 68,
+    "asr_repeats_completed": 100,
     "selected_planned_per_arm": 192,
     "selected_A_completed": 4,
-    "selected_B_completed": 4,
+    "selected_B_completed": 8,
     "metrics": {
       "PER": {
         "planned": 768,
-        "completed": 17,
+        "completed": 25,
         "selected_planned": 384,
-        "selected_completed": 8,
+        "selected_completed": 12,
         "paired_selected_completed": 4
       },
       "SongBench": {
         "planned": 768,
-        "completed": 17,
+        "completed": 25,
         "selected_planned": 384,
-        "selected_completed": 8,
+        "selected_completed": 12,
         "paired_selected_completed": 4
       },
       "MuQ-MuLan": {
         "planned": 768,
-        "completed": 17,
+        "completed": 25,
         "selected_planned": 384,
-        "selected_completed": 8,
+        "selected_completed": 12,
         "paired_selected_completed": 4
       },
       "AllMusicCaps": {
         "planned": 768,
-        "completed": 17,
+        "completed": 25,
         "selected_planned": 384,
-        "selected_completed": 8,
+        "selected_completed": 12,
         "paired_selected_completed": 4
       },
       "Q3O": {
         "planned": 768,
-        "completed": 7,
+        "completed": 15,
         "selected_planned": 384,
-        "selected_completed": 3,
+        "selected_completed": 7,
         "paired_selected_completed": 1
       }
     },
     "metric_results_planned_total": 3840,
-    "metric_results_completed_total": 75,
+    "metric_results_completed_total": 115,
     "selected_results_planned_total": 1920,
-    "selected_results_completed_total": 35,
+    "selected_results_completed_total": 55,
     "failures": 10,
     "retry_pending": 0,
     "selected_complete_five_A": 1,
-    "selected_complete_five_B": 2
+    "selected_complete_five_B": 6
   },
   "scores": {
     "PER": "PENDING",
@@ -97,8 +97,8 @@
     "NUMERICS": "FAIL"
   },
   "blockers": [
-    "WSB generation/evaluation partial: 28/768 generation (A 11/384, B 17/384), 68/3072 ASR repeats, 75/3840 metric results, Q3O 7/768, selected A=4/192 B=4/192; full shards and standard evaluation incomplete.",
-    "Q3O frozen 30B weights (70,530,503,800-byte pinned set) are downloaded and SHA-verified; Q3O scoring completed for 7/768 candidates.",
+    "WSB generation/evaluation partial: 28/768 generation (A 11/384, B 17/384), 100/3072 ASR repeats, 115/3840 metric results, Q3O 15/768, selected A=4/192 B=8/192; full shards and standard evaluation incomplete.",
+    "Q3O frozen 30B weights (70,530,503,800-byte pinned set) are downloaded and SHA-verified; Q3O scoring completed for 15/768 candidates.",
     "Native vLLM 0.19.1 primary PER environment not rebuilt on this host; the frozen evaluator patch-0007 Transformers ROCm fallback is used and disclosed in receipts (all candidates must be re-scored if native vLLM is restored).",
     "Numerical tolerance exceedances disclosed: dequant relative L2 max 1.674e-3 > 1e-4; forced replay R/B top-1 0.9489 < 0.99; INT8 not bit-equivalent.",
     "AR attention fallback on this host's ROCm 7.2.4 PyTorch uses native FlashAttention on a per-step visible-KV slice (attention=flash_sliced) instead of seqused_k; NAR uses the in-tree Triton fallback (sgl_kernel absent); disclosed in RECOVERY_LOG.",
