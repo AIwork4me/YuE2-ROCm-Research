@@ -62,3 +62,15 @@ A candidates). Campaign focus is now **INT8 arm B** (`YUE2_ARMS=B`):
 - Automatic five-metric scoring targets B only, hash-cached and merged with
   historical public rows; estimated B scoring cost ~48 h serial => combined
   serial completion estimate ~80–85 h (~3.4 days) from 2026-12-24 15:24 Beijing.
+
+
+## B formal timing update (2026-12-24 15:53 Beijing)
+
+First three formal INT8 B candidates completed and published:
+`B_p187_c0` 526.6 s (audio 316.9 s), `B_p187_c1` 354.9 s (251.2 s),
+`B_p175_c0` 406.7 s (262.4 s); mean 429.4 s/candidate.
+Remaining B generation 381 slots → ~45.5 h generation-only at this mean.
+B evaluation adapter and `wsb_eval.prepare_inputs` passed CPU-only preflight
+on the three real B candidates (3 rows prepared, INT8 schema mapping hash-bound).
+Combined B generation + five-metric scoring estimate ~93–95 h serial,
+i.e. around 2026-12-28 evening Beijing if uninterrupted.
