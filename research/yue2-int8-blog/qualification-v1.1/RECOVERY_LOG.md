@@ -64,3 +64,5 @@
 - `2026-12-24 07:04 UTC` — Validated full-length Q3O scoring through the frozen evaluator worker call path with hybrid 34 GPU / 14 CPU expert placement (streamed layers 34–47): both local candidates `status=complete`, `q3o=5.0`, `finish_reason=stop`, `truncated=false`, full audio 259.92s/248.12s (25,992/24,812 valid feature frames, 4,158,699/3,969,899 input samples at 16 kHz), zero invalid subscores, model identity `Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f79…`.
 - `2026-12-24 15:04:46 +08:00` — supervisor started pid=51936
 - `2026-12-24 07:05 UTC` — Fixed publisher readback race against live heartbeat files: `verify_remote` now compares the exact committed Git blob (`git show <head>:<path>`) against the remote raw readback instead of the moving working tree. Real push at `579358f6…` verified 13 changed files and remote unique records 12 with zero pending.
+- `2026-12-24 15:07:29 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 15:07:39 +08:00` — supervisor started pid=53638

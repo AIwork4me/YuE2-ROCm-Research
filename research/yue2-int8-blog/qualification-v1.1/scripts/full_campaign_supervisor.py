@@ -148,6 +148,10 @@ class Supervisor:
             if r.get("status") == "success" and r.get("slot_id"):
                 historical.add(r["slot_id"])
         self.historical_slots = historical
+        _completed = read_jsonl(self.ledger / "completed.jsonl")
+        if _completed:
+            _latest = max(_completed, key=lambda r: r.get("finished_utc") or "")
+            self.last_success_slot = _latest.get("slot_id")
         self.lock_path = self.locks / "supervisor.lock"
         self._lf = None
         self._hb_thread = None
