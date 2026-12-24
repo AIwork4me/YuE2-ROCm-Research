@@ -1,0 +1,1 @@
+../scripts/full_campaign_status.sh
