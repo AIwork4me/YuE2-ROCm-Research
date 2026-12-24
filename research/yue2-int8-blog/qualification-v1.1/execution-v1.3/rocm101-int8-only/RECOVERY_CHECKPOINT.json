@@ -2,6 +2,13 @@
   "acceleration_verified": true,
   "data_protected": true,
   "environment_verified": true,
+  "evaluator_fixes": [
+    {
+      "fix": "installed pyarrow==26.0.1 and multiprocess==0.70.19 into isolated metrics venv (previously leaked from old /opt/venv); lock updated",
+      "issue": "allmusiccaps import failed: no pyarrow in isolated metrics venv; datasets then needed multiprocess",
+      "utc": "2026-12-24T14:32:54Z"
+    }
+  ],
   "gpu_idle_verified": true,
   "historical_4_rtf_recovery": {
     "audio_hash_match": "4/4 FLAC + 4/4 PCM24 bit-identical",

@@ -2,6 +2,7 @@
 """Commit/push new scoring evidence and verify remote readback by hash."""
 from __future__ import annotations
 
+import os
 import argparse
 import base64
 import hashlib

@@ -1,19 +1,19 @@
 {
   "aggregates": {
     "all_384": {
-      "AllMusicCaps_mean": null,
-      "AllMusicCaps_n": 0,
-      "MuQ-MuLan_mean": null,
-      "MuQ-MuLan_n": 0,
-      "PER_edits": 0,
-      "PER_micro_pct": null,
-      "PER_n": 0,
-      "PER_ref_phonemes": 0,
-      "Q3O_mean": null,
-      "Q3O_n": 0,
-      "SongBench_mean": null,
-      "SongBench_n": 0,
-      "n": 0,
+      "AllMusicCaps_mean": 0.34771278500556946,
+      "AllMusicCaps_n": 4,
+      "MuQ-MuLan_mean": 0.46525029838085175,
+      "MuQ-MuLan_n": 4,
+      "PER_edits": 290,
+      "PER_micro_pct": 9.803922,
+      "PER_n": 4,
+      "PER_ref_phonemes": 2958,
+      "Q3O_mean": 4.804347826086957,
+      "Q3O_n": 4,
+      "SongBench_mean": 6.886431881359646,
+      "SongBench_n": 4,
+      "n": 4,
       "n_expected": 384
     },
     "lang_en_candidates": {
@@ -49,85 +49,86 @@
       "n_expected": 0
     },
     "lang_zh_candidates": {
-      "AllMusicCaps_mean": null,
-      "AllMusicCaps_n": 0,
-      "MuQ-MuLan_mean": null,
-      "MuQ-MuLan_n": 0,
-      "PER_edits": 0,
-      "PER_micro_pct": null,
-      "PER_n": 0,
-      "PER_ref_phonemes": 0,
-      "Q3O_mean": null,
-      "Q3O_n": 0,
-      "SongBench_mean": null,
-      "SongBench_n": 0,
-      "n": 0,
+      "AllMusicCaps_mean": 0.34771278500556946,
+      "AllMusicCaps_n": 4,
+      "MuQ-MuLan_mean": 0.46525029838085175,
+      "MuQ-MuLan_n": 4,
+      "PER_edits": 290,
+      "PER_micro_pct": 9.803922,
+      "PER_n": 4,
+      "PER_ref_phonemes": 2958,
+      "Q3O_mean": 4.804347826086957,
+      "Q3O_n": 4,
+      "SongBench_mean": 6.886431881359646,
+      "SongBench_n": 4,
+      "n": 4,
       "n_expected": 188
     },
     "lang_zh_selected": {
-      "AllMusicCaps_mean": null,
-      "AllMusicCaps_n": 0,
-      "MuQ-MuLan_mean": null,
-      "MuQ-MuLan_n": 0,
-      "PER_edits": 0,
-      "PER_micro_pct": null,
-      "PER_n": 0,
-      "PER_ref_phonemes": 0,
-      "Q3O_mean": null,
-      "Q3O_n": 0,
-      "SongBench_mean": null,
-      "SongBench_n": 0,
-      "n": 0,
-      "n_expected": 0
+      "AllMusicCaps_mean": 0.3323708325624466,
+      "AllMusicCaps_n": 2,
+      "MuQ-MuLan_mean": 0.4569150358438492,
+      "MuQ-MuLan_n": 2,
+      "PER_edits": 118,
+      "PER_micro_pct": 7.978364,
+      "PER_n": 2,
+      "PER_ref_phonemes": 1479,
+      "Q3O_mean": 4.695652173913043,
+      "Q3O_n": 2,
+      "SongBench_mean": 6.994877474648613,
+      "SongBench_n": 2,
+      "n": 2,
+      "n_expected": 2
     },
     "selected_192": {
-      "AllMusicCaps_mean": null,
-      "AllMusicCaps_n": 0,
-      "MuQ-MuLan_mean": null,
-      "MuQ-MuLan_n": 0,
-      "PER_edits": 0,
-      "PER_micro_pct": null,
-      "PER_n": 0,
-      "PER_ref_phonemes": 0,
-      "Q3O_mean": null,
-      "Q3O_n": 0,
-      "SongBench_mean": null,
-      "SongBench_n": 0,
-      "n": 0,
-      "n_expected": 0
+      "AllMusicCaps_mean": 0.3323708325624466,
+      "AllMusicCaps_n": 2,
+      "MuQ-MuLan_mean": 0.4569150358438492,
+      "MuQ-MuLan_n": 2,
+      "PER_edits": 118,
+      "PER_micro_pct": 7.978364,
+      "PER_n": 2,
+      "PER_ref_phonemes": 1479,
+      "Q3O_mean": 4.695652173913043,
+      "Q3O_n": 2,
+      "SongBench_mean": 6.994877474648613,
+      "SongBench_n": 2,
+      "n": 2,
+      "n_expected": 2
     }
   },
   "arms": [
     "B"
   ],
   "asr": {
-    "backends": {},
+    "backends": {
+      "transformers-rocm-fallback": 16
+    },
     "native_vllm_qualified": false,
     "planned": 1536,
     "primary_table_backend": "transformers-rocm-fallback",
-    "repeats_total": 0
+    "repeats_total": 16
   },
   "blockers": [
     "B generation 4/384 public, local 4; remaining slots PENDING.",
-    "B ASR repeats 0/1536 ({}); native vLLM qualified=False.",
-    "B candidate metric values 0/1920: PER=0/384, SongBench=0/384, MuQ-MuLan=0/384, AllMusicCaps=0/384, Q3O=0/384",
-    "B selected rows 0/192, five-metric complete 0/192, selected values 0/960.",
+    "B ASR repeats 16/1536 ({'transformers-rocm-fallback': 16}); native vLLM qualified=False.",
+    "B candidate metric values 20/1920: PER=4/384, SongBench=4/384, MuQ-MuLan=4/384, AllMusicCaps=4/384, Q3O=4/384",
+    "B selected rows 2/192, five-metric complete 2/192, selected values 10/960.",
     "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. PENDING",
-    "ACCELERATION_AUDIT/runtime_manifest current-container evidence incomplete.",
     "B-only public readback verification receipt pending."
   ],
   "campaign": "execution-v1.3/rocm101-int8-only",
   "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
   "gates": {
-    "ACCELERATION_AUDIT": "PENDING",
-    "ASR_FULL": "BLOCKED",
+    "ACCELERATION_AUDIT": "PASS",
+    "ASR_FULL": "PARTIAL",
     "BLOG_READY": "BLOCKED",
-    "EXTENDED_EVAL": "BLOCKED",
+    "EXTENDED_EVAL": "PARTIAL",
     "GEN_FULL": "PARTIAL",
     "NATIVE_PER": "FAIL",
     "NUMERICS": "FAIL",
     "REMOTE_VERIFIED": "PENDING",
-    "STANDARD_EVAL": "BLOCKED"
+    "STANDARD_EVAL": "PARTIAL"
   },
   "generation": {
     "local_valid_B": 4,
@@ -139,28 +140,28 @@
   "latest_verified_receipt_sha256": null,
   "metrics": {
     "candidate_counts": {
-      "AllMusicCaps": 0,
-      "MuQ-MuLan": 0,
-      "PER": 0,
-      "Q3O": 0,
-      "SongBench": 0
+      "AllMusicCaps": 4,
+      "MuQ-MuLan": 4,
+      "PER": 4,
+      "Q3O": 4,
+      "SongBench": 4
     },
-    "candidate_total": 0,
+    "candidate_total": 20,
     "planned_candidate_total": 1920,
     "planned_selected_total": 960,
-    "selected_complete_five": 0,
+    "selected_complete_five": 2,
     "selected_counts": {
-      "AllMusicCaps": 0,
-      "MuQ-MuLan": 0,
-      "PER": 0,
-      "Q3O": 0,
-      "SongBench": 0
+      "AllMusicCaps": 2,
+      "MuQ-MuLan": 2,
+      "PER": 2,
+      "Q3O": 2,
+      "SongBench": 2
     },
-    "selected_rows": 0,
-    "selected_total": 0
+    "selected_rows": 2,
+    "selected_total": 10
   },
   "numerics_note": "PENDING",
-  "pending_metric_jobs_local": 20,
+  "pending_metric_jobs_local": 0,
   "roster": {
     "B_projection_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
     "B_rows": 384,
@@ -172,5 +173,5 @@
     "source_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37"
   },
   "schema": "yue2-qual-b-only-summary/1",
-  "updated_utc": "2026-12-24T14:25:42Z"
+  "updated_utc": "2026-12-24T14:40:30Z"
 }

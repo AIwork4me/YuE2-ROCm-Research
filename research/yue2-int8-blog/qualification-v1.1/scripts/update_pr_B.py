@@ -62,12 +62,21 @@ def main() -> int:
     def f6(x): return "PENDING" if x is None else f"{x:.6f}"
     link = lambda name: f"https://github.com/{REPO_NAME}/blob/{commit}/{D_REL}/{name}"
     sel = ag["selected_192"]; allx = ag["all_384"]
+    rtf = {}
+    rp = D / "PERFORMANCE_SUMMARY.json"
+    if rp.is_file():
+        try:
+            _r = json.loads(rp.read_text())
+            rtf = {"current_rtf": round(_r["current"]["RTF_sum_wall_over_sum_audio"], 6),
+                   "historical_rtf": round(_r["historical"]["RTF_sum_wall_over_sum_audio"], 6)}
+        except Exception:
+            rtf = {}
     block = f"""{START}
 ## ACTIVE B-ONLY CAMPAIGN — YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate (`execution-v1.3/rocm101-int8-only`)
 
 **Scope:** only arm **B** = YuE2-3B base + published INT8 H128 delta (`039ec60a`) + fused HIP activation quantization (`quantize_act_h128`). **New A/R/mechanism jobs: 0.** Historical two-arm material below is retained only for traceability and is not counted in B-only denominators, ETA or verdict.
 
-**Pinned top links:** [Scope]({link('SCOPE.md')}) · [Live progress]({link('LIVE_PROGRESS.md')}) · [Status]({link('STATUS.json')}) · [Scoreboard]({link('SCOREBOARD.md')}) · [Candidate CSV]({link('candidate_scores_B.csv')}) · [Selected CSV]({link('selected_192_B.csv')}) · [Acceleration audit]({link('ACCELERATION_AUDIT.md')}) · [Blog claims]({link('BLOG_CLAIMS.md')}) · [Evidence index]({link('EVIDENCE_INDEX.md')})
+**Pinned top links:** [Scope]({link('SCOPE.md')}) · [Live progress]({link('LIVE_PROGRESS.md')}) · [Status]({link('STATUS.json')}) · [Scoreboard]({link('SCOREBOARD.md')}) · [Candidate CSV]({link('candidate_scores_B.csv')}) · [Selected CSV]({link('selected_192_B.csv')}) · [Environment restoration]({link('ENVIRONMENT_RESTORATION.md')}) · [Runtime fingerprint]({link('RUNTIME_FINGERPRINT.json')}) · [RTF recovery]({link('RTF_RECOVERY_REPORT.md')}) · [Acceleration audit]({link('ACCELERATION_AUDIT.md')}) · [HIP graph]({link('HIP_GRAPH_VERIFICATION.md')}) · [INT8 ISA]({link('INT8_ISA_VERIFICATION.md')}) · [VAE]({link('VAE_VERIFICATION.md')}) · [Blog claims]({link('BLOG_CLAIMS.md')}) · [Evidence index]({link('EVIDENCE_INDEX.md')})
 
 ### B-only coverage (missing = PENDING, never 0)
 
@@ -89,9 +98,11 @@ def main() -> int:
 
 **Gates:** `{json.dumps(gates, sort_keys=True)}`
 
-**Explicit non-claims:** B full scoring is not complete; native vLLM PER is not qualified (`transformers-rocm-fallback` disclosed); numerical lossless thresholds fail/are separately rechecked; old BF16 B4-Safe rows=1/fused projections are not active in INT8 B; no A/B speedup or non-inferiority claim; Blog claims remain blocked until their bound gates pass.
+**Restored runtime:** ROCm 10.1.0 / HIP 7.16.26385 / PyTorch `2.14.0+rocm10.1.0` / gfx1100; zero ROCm 7.2.4 user-space library contamination; native FlashAttention with non-null `seqused_k`; real HIP graph capture+replay counters (1,154 main + 64 NAR replays in audit); `fast_topk_amdgpu` DeepSelect step graph; fused INT8 165-module dispatch and gfx1100 `v_dot4_i32_i8` ISA (16 instructions); legacy VAE V1 FAST fixed-latent PCM24 bit-identical to formal candidate. RTF recovery 4/4: **{rtf.get('current_rtf','PENDING')}** vs historical {rtf.get('historical_rtf','PENDING')} (audio FLAC+PCM24 hashes bit-identical). Legacy ROCm 7.2.4 execution-v1.2 data remains archived and excluded.
 
-**Public-only B acceptance:** `python3 scripts/validate_public_B.py --root research/yue2-int8-blog/qualification-v1.1/execution-v1.2/int8-only --mode PARTIAL|FINAL` · **Independent recompute:** `python3 analysis/recompute_public_B.py --root <same-dir> --mode PARTIAL|FINAL`.
+**Explicit non-claims:** full 384 evaluation is not complete; native vLLM PER is not qualified (`transformers-rocm-fallback` separately disclosed); numerical lossless thresholds are rechecked in this environment and not assumed; A/R jobs remain zero; no A/B speedup or non-inferiority claim; Blog claims stay blocked until gates pass.
+
+**Public-only B acceptance:** `python3 scripts/validate_public_B.py --root research/yue2-int8-blog/qualification-v1.1/{D_REL} --mode PARTIAL|FINAL` · **Independent recompute:** `python3 analysis/recompute_public_B.py --root <same-dir> --mode PARTIAL|FINAL`.
 
 {END}"""
     pr = api("GET", f"repos/{REPO_NAME}/pulls/{PR_NUMBER}")

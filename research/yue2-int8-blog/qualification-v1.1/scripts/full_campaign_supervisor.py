@@ -913,6 +913,12 @@ class Supervisor:
                 atomic_json(self.runtime / "scoring_state.json", score_state)
                 return
             self._score_locked(done, score_state, metrics=",".join(self.score_metrics))
+        try:
+            _ss = read_json(self.runtime / "scoring_state.json", {}) or {}
+            if _ss.get("last_rc") == 0:
+                self.maybe_publish(force=True)
+        except Exception:
+            pass
 
     def _score_locked(self, done: int, score_state: dict, metrics: str) -> None:
         self.phase = "SCORING"
