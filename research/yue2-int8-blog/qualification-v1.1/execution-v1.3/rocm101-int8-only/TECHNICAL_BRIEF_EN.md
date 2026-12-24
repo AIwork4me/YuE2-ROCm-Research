@@ -1,6 +1,6 @@
 # YuE2 INT8 1.3 — Technical Brief (ROCm 10.1.0 Restored, living)
 
-Generated `2026-12-24T20:35:46Z`. Missing values are PENDING.
+Generated `2026-12-24T20:36:25Z`. Missing values are PENDING.
 
 - **Campaign**: `execution-v1.3/rocm101-int8-only` (arm B only; new A/R jobs = 0).
 - **Hardware/runtime**: W7900D gfx1100 48GB; ROCm 10.1.0, HIP 7.16.26385, PyTorch `2.14.0+rocm10.1.0`, Triton 3.8.0+git669b31ac; runtime fingerprint `efe96c396605831c5c555abedf1e58117f71838bb93904e2390095ebad77a21b`.
