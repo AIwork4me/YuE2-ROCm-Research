@@ -1,6 +1,6 @@
 # YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版，持续更新）
 
-> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:35:46Z`。
+> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:42:12Z`。
 
 ## 范围与冻结协议
 - 单一实验臂 **B**：YuE2-3B + INT8 H128 delta + AMD HIP fused activation quantization；新增 A/R/mechanism 作业为 **0**。
@@ -27,20 +27,20 @@
 
 ## 全量覆盖与评分（实时）
 - B 生成：本地有效 4/384，公开唯一 4/384；新增 A 作业 0。
-- ASR 真实重复：0/1536；后端 `{}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
-- 候选指标值：0/1920；Selected：0/192 行，五项完整 0/192，值 0/960。
+- ASR 真实重复：16/1536；后端 `{'transformers-rocm-fallback': 16}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
+- 候选指标值：20/1920；Selected：2/192 行，五项完整 2/192，值 10/960。
 
 | 切片 | n | PER micro % ↓ | SongBench ↑ | MuQ-MuLan ↑ | AllMusicCaps ↑ | Q3O ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| Selected 192 | 0 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| All 384 | 0 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| Selected 192 | 2 | 7.978364 | 6.994877 | 0.456915 | 0.332371 | 4.695652 |
+| All 384 | 4 | 9.803922 | 6.886432 | 0.465250 | 0.347713 | 4.804348 |
 
-**Gates:** `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "BLOCKED", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "BLOCKED", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "BLOCKED"}`
+**Gates:** `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "PARTIAL", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "PARTIAL", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "PARTIAL"}`
 
 ## 限制与未完成项
 - B generation 4/384 public, local 4; remaining slots PENDING.
-- B ASR repeats 0/1536 ({}); native vLLM qualified=False.
-- B candidate metric values 0/1920: PER=0/384, SongBench=0/384, MuQ-MuLan=0/384, AllMusicCaps=0/384, Q3O=0/384
-- B selected rows 0/192, five-metric complete 0/192, selected values 0/960.
+- B ASR repeats 16/1536 ({'transformers-rocm-fallback': 16}); native vLLM qualified=False.
+- B candidate metric values 20/1920: PER=4/384, SongBench=4/384, MuQ-MuLan=4/384, AllMusicCaps=4/384, Q3O=4/384
+- B selected rows 2/192, five-metric complete 2/192, selected values 10/960.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. PENDING
 - B-only public readback verification receipt pending.

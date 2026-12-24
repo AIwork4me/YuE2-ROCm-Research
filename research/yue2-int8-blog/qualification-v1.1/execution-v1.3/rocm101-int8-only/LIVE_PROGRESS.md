@@ -1,6 +1,6 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- Updated UTC: `2026-12-24T14:40:30Z`
+- Updated UTC: `2026-12-24T14:42:12Z`
 - Supervisor: pid=418574 phase=`RECOVERING` status=`RUNNING` heartbeat=`2026-12-24T14:40:19Z`
 - Task: supervisor exiting
 - Arm: **B only** (A/R jobs: 0)
