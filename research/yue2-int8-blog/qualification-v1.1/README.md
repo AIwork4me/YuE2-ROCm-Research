@@ -1,24 +1,30 @@
-# YuE2 INT8 1.1 — AMD Blog Scientific Qualification (W7900D)
+# YuE2 INT8 1.2 — AMD Blog Scientific Qualification (W7900D)
 
 Root: `research/yue2-int8-blog/qualification-v1.1/` (Q). Hardware:
-**AMD Radeon PRO W7900D** (gfx1100, 48 GB), ROCm 10.1.0,
-PyTorch 2.14.0+rocm10.1.0. ROCm internal comparison only; no NVIDIA/CUDA
-equivalence claimed. Branch `validation/yue2-int8-blog-w7900`, Draft PR #55.
+**AMD Radeon PRO W7900D** (gfx1100, 48 GB). The frozen protocol/report numbers
+below refer to the original ROCm 10.1 / PyTorch 2.14 qualification host; the
+execution-v1.2 resume host runs ROCm 7.2.4 / PyTorch 2.10.0 with disclosed
+platform adaptations in [`RECOVERY_LOG.md`](RECOVERY_LOG.md). ROCm internal
+comparison only; no NVIDIA/CUDA equivalence claimed. Branch
+`validation/yue2-int8-blog-w7900`, Draft PR #55.
 
-**Current stage:** partial formal coverage — WSB generation/scoring and Q3O
-remain incomplete. Data commit `ba647b13226fff4696710743de825c0b4a8e88e5`; see [`STATUS.json`](STATUS.json)
-for live counts, gaps and gates. Missing scores are `PENDING`, never zero.
+**Current stage:** `PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE`. Live
+execution state, Beijing timestamps, supervisor heartbeat and ETA are in
+[`LIVE_PROGRESS.md`](LIVE_PROGRESS.md) · [`CAMPAIGN_STATE.json`](CAMPAIGN_STATE.json)
+· [`STATUS.json`](STATUS.json). Execution tools and recovery runbook are under
+[`execution-v1.2/`](execution-v1.2/). Missing scores are `PENDING`, never zero.
 
-## Top-line coverage and scores (provisional)
+## Top-line coverage and scores (provisional, dynamically updated)
 
-| Area | Completed / planned | Key numbers (current commit) |
+| Area | Completed / planned | Key numbers (latest verified state) |
 |---|---|---|
 | Mechanism A/R/B formal slots | 93/93 | Main ODE32 medians A/R/B: 28.01 / 31.17 / 25.60 s; R/B 1.218× |
-| WSB fresh generation A/B | 10/768 | A 6/384, B 4/384, pairs 4/384, failures 0 |
-| ASR repeats (4/candidate) | 40/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
-| Candidate scores | 10/768 | four metrics complete; Q3O PENDING |
-| Metric results (extended) | 40/3840 | Q3O 0; missing=PENDING |
-| Selected per arm | A 3/192 · B 2/192 | provisional best-of-2 per arm; selection_id frozen per arm |
+| WSB generation A/B (unique public) | 12/768 | A 8/384, B 4/384, pairs 4/384; 10 historical public slots retained + 2 newly generated additional slots (A_p175_c0/c1); supervisor continues missing slots |
+| ASR repeats (4/candidate) | 48/3072 | all completed repeats EOS/non-truncated flags recorded; see asr_repeats.jsonl |
+| Candidate scores (4 metrics) | 12/768 | PER, SongBench, MuQ-MuLan, AllMusicCaps complete for all 12 public candidates |
+| Q3O full-audio scores | 2/768 | 2 newly scored candidates complete (full audio 259.92s/248.12s, no truncation, 0 invalid); 10 historical candidates pending |
+| Metric results (extended) | 50/3840 | Q3O 2 complete; missing=PENDING |
+| Selected per arm | A 4/192 · B 2/192 | provisional best-of-2 per arm; selection_id frozen per merged public set |
 | Kernel attribution | A/R/B complete | INT8 GEMV A=0, R=16500, B=16500; fused quant A=0, R=0, B=10900 |
 | VAE optimization | V0/V1/V2 complete | V1 selected for default and legacy VAE; V0 anchor + parity disclosed |
 
@@ -29,7 +35,8 @@ Gates: `{"GEN_FULL": "PARTIAL", "STANDARD_EVAL": "PARTIAL", "EXTENDED_EVAL": "PA
 | What | Link |
 |---|---|
 | One-page scoreboard | [`SCOREBOARD.md`](SCOREBOARD.md) · [`SCOREBOARD.csv`](SCOREBOARD.csv) |
-| Live status/coverage/gates | [`STATUS.json`](STATUS.json) |
+| Live status/coverage/gates | [`LIVE_PROGRESS.md`](LIVE_PROGRESS.md) · [`CAMPAIGN_STATE.json`](CAMPAIGN_STATE.json) · [`STATUS.json`](STATUS.json) |
+| Failure/recovery ledgers | [`FAILURE_LEDGER.jsonl`](FAILURE_LEDGER.jsonl) · [`RECOVERY_LOG.md`](RECOVERY_LOG.md) · [`execution-v1.2/`](execution-v1.2/) |
 | Chinese report / English brief | [`FINAL_REPORT_ZH.md`](FINAL_REPORT_ZH.md) · [`blog/TECHNICAL_BRIEF_EN.md`](blog/TECHNICAL_BRIEF_EN.md) |
 | Claims / citations / verdict | [`blog/CLAIMS.csv`](blog/CLAIMS.csv) · [`blog/CITATIONS.md`](blog/CITATIONS.md) · [`FINAL_VERDICT.json`](FINAL_VERDICT.json) |
 | Protocol and matrices | [`protocol/PREREGISTRATION.json`](protocol/PREREGISTRATION.json) · [`protocol/wsb_slots.csv`](protocol/wsb_slots.csv) · [`protocol/mechanism_slots.csv`](protocol/mechanism_slots.csv) |

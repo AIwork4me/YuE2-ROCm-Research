@@ -167,6 +167,40 @@ def main() -> int:
         except Exception:
             num_status = "BLOCKED"
     gates["NUMERICS"] = num_status
+    rv_path = state / "publisher" / "remote_verified.json"
+    if rv_path.is_file():
+        try:
+            rv = json.loads(rv_path.read_text())
+            if rv.get("commit"):
+                status.setdefault("remote", {})["last_verified_remote_sha"] = rv["commit"]
+                status["remote"]["last_uploaded_previous_commit"] = rv["commit"]
+                status["remote"]["readback_commit_note"] = (
+                    f"{rv['commit']} verified by raw GitHub API readback; "
+                    f"local_unique={rv.get('local_unique')} remote_unique={rv.get('remote_unique')}")
+        except Exception:
+            pass
+    # Replace stale numeric blocker text with current measured counts.
+    q3o_n = scoring["metrics"]["Q3O"]["completed"]
+    status["blockers"] = [
+        (f"WSB generation/evaluation partial: {gen_n}/768 generation "
+         f"(A {gen['wsb_arm_A_completed']}/384, B {gen['wsb_arm_B_completed']}/384), "
+         f"{scoring['asr_repeats_completed']}/3072 ASR repeats, "
+         f"{scoring['metric_results_completed_total']}/3840 metric results, "
+         f"Q3O {q3o_n}/768, selected A={scoring['selected_A_completed']}/192 "
+         f"B={scoring['selected_B_completed']}/192; full shards and standard evaluation incomplete."),
+        ("Q3O frozen 30B weights (70,530,503,800-byte pinned set) are downloaded and "
+         f"SHA-verified; Q3O scoring completed for {q3o_n}/768 candidates."),
+        ("Native vLLM 0.19.1 primary PER environment not rebuilt on this host; "
+         "the frozen evaluator patch-0007 Transformers ROCm fallback is used and "
+         "disclosed in receipts (all candidates must be re-scored if native vLLM is restored)."),
+        ("Numerical tolerance exceedances disclosed: dequant relative L2 max 1.674e-3 > 1e-4; "
+         "forced replay R/B top-1 0.9489 < 0.99; INT8 not bit-equivalent."),
+        ("AR attention fallback on this host's ROCm 7.2.4 PyTorch uses native FlashAttention "
+         "on a per-step visible-KV slice (attention=flash_sliced) instead of seqused_k; "
+         "NAR uses the in-tree Triton fallback (sgl_kernel absent); disclosed in RECOVERY_LOG."),
+        ("Human listening/MOS pending; local overlay artifacts are ephemeral and full-scale "
+         "resume relies on the persistent state volume and published ledgers."),
+    ]
     remote_ok = status.get("remote", {}).get("last_verified_remote_sha") is not None
     gates["REMOTE_VERIFIED"] = ("PASS" if remote_ok else "BLOCKED") if gates.get("REMOTE_VERIFIED") != "PASS" else "PASS"
     gates["BLOG_READY"] = ("PASS" if all(gates.get(k) == "PASS" for k in

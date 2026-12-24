@@ -55,7 +55,7 @@ def main() -> int:
     valid_mres = [r for r in mres if r.get("value") is not None and r.get("status") == "complete"
                   and finite(r.get("value"))]
     # Top three core questions (kept first on every upload).
-    md = ["# Scoreboard — YuE2 INT8 1.1-R2 (provisional until all formal slots close)", "",
+    md = ["# Scoreboard — YuE2 INT8 1.2 (provisional until all formal slots close)", "",
           f"Updated: `{status.get('updated_utc')}`. Missing values are `PENDING`, never zero.", "",
           "## Three core questions (top-line status)", ""]
     isa_ok = bool(isa.get("static_isa", {}).get("dot4_verified"))

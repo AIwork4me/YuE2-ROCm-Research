@@ -1,13 +1,13 @@
 {
-  "batches_done": 1,
-  "beijing_time": "2026-12-24 14:29:11 +08:00",
-  "current_task": "supervisor exiting",
+  "batches_done": 0,
+  "beijing_time": "2026-12-24 15:05:16 +08:00",
+  "current_task": "WSB generation batch: A_p004_c0,A_p004_c1,A_p189_c0,A_p189_c1...",
   "generation": {
     "arm_A": 2,
     "arm_B": 0,
     "eta_hours_generation_only": 87.08,
     "failed_slots": 0,
-    "last_success_slot": "A_p175_c1",
+    "last_success_slot": null,
     "local_completed": 2,
     "mean_client_wall_s": 409.27,
     "next_slot": "A_p004_c0",
@@ -16,15 +16,15 @@
     "quarantined_slots": 0,
     "remaining": 766
   },
-  "gpu": "GPU0 use=0% vram=0%",
+  "gpu": "GPU0 use=4% vram=16%",
   "last_error": null,
   "last_failure": null,
-  "last_recovery": "generation batch finished rc=-15, +1 slots, total=2",
-  "phase": "RECOVERING",
+  "last_recovery": "supervisor started pid=51936",
+  "phase": "RUNNING",
   "publishing": {
-    "github_verified_unique": 11,
-    "last_verified_commit": "4d446d21079ded61766e3bcc40789892c4736148",
-    "last_verified_utc": "2026-12-24T06:14:19Z",
+    "github_verified_unique": 12,
+    "last_verified_commit": "413cd105ea6d807852f87b09c4037dc456e9537b",
+    "last_verified_utc": "2026-12-24T07:04:41Z",
     "local_completed_unique": 2,
     "pending_publish": 0
   },
@@ -38,24 +38,24 @@
   },
   "schema": "yue2-qual-campaign-state/1",
   "scoring": {
-    "asr_repeats_completed": 40,
+    "asr_repeats_completed": 48,
     "asr_repeats_planned": 3072,
     "metric_values_planned": 3840,
-    "metric_values_total": 40,
+    "metric_values_total": 50,
     "metrics": {
-      "AllMusicCaps": 10,
-      "MuQ-MuLan": 10,
-      "PER": 10,
-      "Q3O": 0,
-      "SongBench": 10
+      "AllMusicCaps": 12,
+      "MuQ-MuLan": 12,
+      "PER": 12,
+      "Q3O": 2,
+      "SongBench": 12
     }
   },
   "status": "RUNNING",
-  "supervisor_heartbeat_utc": "2026-12-24T06:29:06Z",
-  "supervisor_pid": 30707,
+  "supervisor_heartbeat_utc": "2026-12-24T07:05:16Z",
+  "supervisor_pid": 51936,
   "throughput": {
     "candidates_per_hour": 8.8,
     "mean_client_wall_s_per_candidate": 409.27
   },
-  "updated_utc": "2026-12-24T06:29:11Z"
+  "updated_utc": "2026-12-24T07:05:16Z"
 }
