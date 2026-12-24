@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.2/int8-only)
 
-Updated: `2026-12-24T09:13:05Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-24T09:13:15Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
