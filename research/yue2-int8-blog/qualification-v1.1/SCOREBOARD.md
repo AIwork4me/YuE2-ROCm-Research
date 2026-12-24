@@ -1,6 +1,6 @@
 # Scoreboard — YuE2 INT8 1.2 (provisional until all formal slots close)
 
-Updated: `2026-12-24T07:24:18Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-24T07:52:30Z`. Missing values are `PENDING`, never zero.
 
 ## Three core questions (top-line status)
 
@@ -37,8 +37,8 @@ Joint five-metric non-inferiority (Bonferroni one-sided 99%): **INCOMPLETE** (PA
 
 ## Coverage / upload
 
-- Generation: A 11/384, B 4/384, total 15/768; ASR repeats 48/3072; valid metric results 50/3840.
-- Generation shards published: 7/12; pairs complete: 4/384.
+- Generation: A 11/384, B 7/384, total 18/768; ASR repeats 48/3072; valid metric results 50/3840.
+- Generation shards published: 8/12; pairs complete: 7/384.
 - Last verified remote SHA: `56860331dd470bcd0e9af86b51d4ec3c1f3d856b`; previous upload: `56860331dd470bcd0e9af86b51d4ec3c1f3d856b`.
 - Failures recorded: 0; full details in `evidence/scoring/failures.jsonl` and generation ledger.
 - Provisional selected per-arm rows: [`selected_192_A.csv`](evidence/scoring/selected_192_A.csv) · [`selected_192_B.csv`](evidence/scoring/selected_192_B.csv); all candidate metrics: [`candidate_scores.csv`](evidence/scoring/candidate_scores.csv) · [`metric_results.jsonl`](evidence/scoring/metric_results.jsonl).
