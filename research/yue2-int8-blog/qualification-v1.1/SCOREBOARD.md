@@ -1,6 +1,6 @@
 # Scoreboard — YuE2 INT8 1.1-R2 (provisional until all formal slots close)
 
-Updated: `2026-12-24T06:45:14Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-24T06:45:15Z`. Missing values are `PENDING`, never zero.
 
 ## Three core questions (top-line status)
 
