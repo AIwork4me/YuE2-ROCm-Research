@@ -54,7 +54,7 @@ def main() -> int:
     summary = json.loads((D / "SUMMARY_B.json").read_text())
     rv_path = D / "REMOTE_VERIFICATION_B.json"
     rv = json.loads(rv_path.read_text()) if rv_path.is_file() else {}
-    commit = args.commit or rv.get("data_commit") or rr.remote_branch_sha()
+    commit = args.commit or rr.remote_branch_sha() or rv.get("data_commit")
     cov = status["coverage"]
     gates = status["gates"]
     ag = summary["aggregates"]

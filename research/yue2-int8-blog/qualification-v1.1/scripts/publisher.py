@@ -469,7 +469,18 @@ def main() -> int:
     if args.daemon:
         return pub.daemon(args.interval, args.iterations)
     try:
-        print(json.dumps(pub.drain(args.force), indent=2))
+        result = pub.drain(args.force)
+        print(json.dumps(result, indent=2))
+        # Keep PR #55 top block current after each verified publish; best-effort,
+        # never failing the publication itself.
+        try:
+            if not IS_V12 and result.get("pending_remaining") == 0 and result.get("commit"):
+                subprocess.run([sys.executable, str(Q / "scripts" / "update_pr_B.py"),
+                                "--commit", str(result["commit"])],
+                               cwd=str(REPO), env=os.environ.copy(),
+                               capture_output=True, text=True, timeout=180)
+        except Exception:
+            pass
         return 0
     except Exception as exc:
         print(json.dumps({"publish_failed": f"{type(exc).__name__}: {exc}",
