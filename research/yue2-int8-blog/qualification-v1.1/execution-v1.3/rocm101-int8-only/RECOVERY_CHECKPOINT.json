@@ -1,5 +1,12 @@
 {
   "acceleration_verified": true,
+  "activation_numerics_fresh": {
+    "dequant_rel_l2_ok": false,
+    "gemv_exact_agreement": 1.0,
+    "gemv_modules_checked": 165,
+    "note": "hardware GEMV with identical quantized inputs is bit-exact; dequantization threshold 1e-4 not met (known quantization error), NUMERICS honestly FAIL",
+    "status": "completed"
+  },
   "data_protected": true,
   "environment_verified": true,
   "evaluator_fixes": [

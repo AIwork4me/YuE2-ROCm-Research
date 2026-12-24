@@ -1,22 +1,23 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- Updated UTC: `2026-12-24T14:42:12Z`
-- Supervisor: pid=418574 phase=`RECOVERING` status=`RUNNING` heartbeat=`2026-12-24T14:40:19Z`
-- Task: supervisor exiting
-- Arm: **B only** (A/R jobs: 0)
-- Generation B: local valid 4/384; public unique 4/384
-- ASR B: 16/1536 (backends {'transformers-rocm-fallback': 16}; native_vllm=False)
-- Candidate metric values B: 20/1920 (PER 4/384, SongBench 4/384, MuQ-MuLan 4/384, AllMusicCaps 4/384, Q3O 4/384)
-- Five-metric complete B candidates: local pending metric jobs=0
-- Selected B: 2/192; five-metric complete 2/192; selected values 10/960
-- Gates: `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "PARTIAL", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "PARTIAL", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "PARTIAL"}`
-- Latest verified data commit: `None`
+- **北京时间**: 2026-12-24 22:44:17 +08:00
+- **UTC**: 2026-12-24T14:44:17Z
+- **状态**: `RUNNING` / 阶段 `RUNNING`
+- **当前任务**: WSB generation batch: B_p154_c1,B_p034_c0,B_p034_c1,B_p046_c0...
+- **GPU**: GPU0 use=0% vram=0%
+- **实验臂（唯一）**: `B` (INT8 H128 + fused HIP quant; B-only mode)
+- **最后成功槽位**: `B_p183_c1`
+- **下一槽位**: `B_p154_c1`
+- **B 生成完成（本地有效）**: 4/384; 剩余 380; 新增 A 作业 0
+- **GitHub 已验证 B 记录**: 4/384; 待发布 B 0
+- **失败记录**: 0; 隔离槽位: 0
+- **ASR 重复（B，全部后端）**: 16/1536
+- **候选五项完整**: 4/4
+- **候选指标值**: 20/1920 (PER 4, SongBench 4, MuQ-MuLan 4, AllMusicCaps 4, Q3O 4); 待补 metric×candidate 任务 0
+- **Q3O 权重**: 70.53/70.53 GB (100.0%)
+- **实测吞吐**: 17.31 首/小时 (mean 207.9 s/candidate)
+- **仅生成 ETA（B）**: 21.95 小时 （剩余 380 槽位；不含评分）
+- **最近故障**: NONE
+- **最近自动修复**: supervisor started pid=438842 mode=B-only metrics=all_five
 
-## Blockers
-
-- B generation 4/384 public, local 4; remaining slots PENDING.
-- B ASR repeats 16/1536 ({'transformers-rocm-fallback': 16}); native vLLM qualified=False.
-- B candidate metric values 20/1920: PER=4/384, SongBench=4/384, MuQ-MuLan=4/384, AllMusicCaps=4/384, Q3O=4/384
-- B selected rows 2/192, five-metric complete 2/192, selected values 10/960.
-- Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. PENDING
-- B-only public readback verification receipt pending.
+> 仅统计 arm=B；A/R 历史资料保留但不计入分母、ETA 或判定。缺失评分保持 PENDING，永不填零。

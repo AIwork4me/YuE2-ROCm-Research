@@ -1,6 +1,6 @@
 # YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版，持续更新）
 
-> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:42:12Z`。
+> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:44:01Z`。
 
 ## 范围与冻结协议
 - 单一实验臂 **B**：YuE2-3B + INT8 H128 delta + AMD HIP fused activation quantization；新增 A/R/mechanism 作业为 **0**。
@@ -42,5 +42,5 @@
 - B ASR repeats 16/1536 ({'transformers-rocm-fallback': 16}); native vLLM qualified=False.
 - B candidate metric values 20/1920: PER=4/384, SongBench=4/384, MuQ-MuLan=4/384, AllMusicCaps=4/384, Q3O=4/384
 - B selected rows 2/192, five-metric complete 2/192, selected values 10/960.
-- Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. PENDING
+- Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
 - B-only public readback verification receipt pending.

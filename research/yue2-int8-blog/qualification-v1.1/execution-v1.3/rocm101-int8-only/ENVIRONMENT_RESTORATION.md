@@ -39,3 +39,6 @@ Triton compile/execute, MIOpen convolution, native ATen FlashAttention with non-
 - Flash Float JIT clean checkout at `ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0` + only qualification patch `0002`.
 - Model weights reused after SHA-256 re-verification: base `1d55c42c…`, INT8 delta `20a95c25…`, legacy VAE `b6d28362…`, default VAE `807ce9d5…`; no re-download of the 70 GB Q3O judge or WildSongBench evaluator assets.
 - All custom torch extensions were compiled fresh into the new isolated `TORCH_EXTENSIONS_DIR` (no `.so` reused from ROCm 7.2.4): `yue2_gemv` and `yue2_int8_block_gemv_12c4e7fc6b19df56` with `quantize_act_h128` + `linear`.
+
+## Evaluator isolation repair discovered during first scoring
+- The isolated metrics venv originally resolved `pyarrow`/`multiprocess` transitively from the old `/opt/venv` system-site path (removed). `sentence_transformers`/`datasets` therefore failed in `allmusiccaps` on first isolated run (`ModuleNotFoundError: pyarrow`). Fixed by installing pinned `pyarrow==26.0.1` and `multiprocess==0.70.19` into the isolated metrics venv (non-torch, no generator PyTorch overwrite) and recording them in `requirements-evaluator.lock`; four-candidate five-metric scoring then completed 20/20 with failures=0.
