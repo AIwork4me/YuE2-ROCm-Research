@@ -1,6 +1,6 @@
 # Scoreboard — YuE2 INT8 1.2 (provisional until all formal slots close)
 
-Updated: `2026-12-24T09:53:00Z`. Missing values are `PENDING`, never zero.
+Updated: `2026-12-24T09:53:02Z`. Missing values are `PENDING`, never zero.
 
 ## Three core questions (top-line status)
 
@@ -39,7 +39,7 @@ Joint five-metric non-inferiority (Bonferroni one-sided 99%): **INCOMPLETE** (PA
 
 - Generation: A 11/384, B 17/384, total 28/768; ASR repeats 68/3072; valid metric results 75/3840.
 - Generation shards published: 10/12; pairs complete: 11/384.
-- Last verified remote SHA: `6b219deae4f6a8fa055ee842b015ecacd936d8a7`; previous upload: `6b219deae4f6a8fa055ee842b015ecacd936d8a7`.
+- Last verified remote SHA: `e14a4aaff99b0ea9b9f028ff5ea67df734408abe`; previous upload: `e14a4aaff99b0ea9b9f028ff5ea67df734408abe`.
 - Failures recorded: 0; full details in `evidence/scoring/failures.jsonl` and generation ledger.
 - Provisional selected per-arm rows: [`selected_192_A.csv`](evidence/scoring/selected_192_A.csv) · [`selected_192_B.csv`](evidence/scoring/selected_192_B.csv); all candidate metrics: [`candidate_scores.csv`](evidence/scoring/candidate_scores.csv) · [`metric_results.jsonl`](evidence/scoring/metric_results.jsonl).
 - Recompute entry: `analysis/recompute_from_public.py --mode PARTIAL|FINAL`; paired bootstrap: `analysis/bootstrap_paired.py`.

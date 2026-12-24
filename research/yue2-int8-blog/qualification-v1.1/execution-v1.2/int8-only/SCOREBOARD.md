@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.2/int8-only)
 
-Updated: `2026-12-24T09:52:38Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-24T09:53:03Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -18,7 +18,7 @@ Updated: `2026-12-24T09:52:38Z`. **Only arm B**; A/R are historical and excluded
 
 ## Coverage (formal B denominators)
 
-- Generation: public unique B 9/384; local valid B 12/384; new A jobs 0.
+- Generation: public unique B 17/384; local valid B 13/384; new A jobs 0.
 - ASR repeats: 36/1536; backends `{'transformers-rocm-fallback': 36}`; native vLLM qualified: **False**.
 - Candidate metric values: 41/1920 — PER 9/384, SongBench 9/384, MuQ-MuLan 9/384, AllMusicCaps 9/384, Q3O 5/384.
 - Selected: 4/192 rows; five-metric complete 2/192; selected values 18/960.
@@ -46,7 +46,7 @@ Updated: `2026-12-24T09:52:38Z`. **Only arm B**; A/R are historical and excluded
 
 ## Blockers / explicit claims status
 
-- B generation 9/384 public, local 12; remaining slots PENDING.
+- B generation 17/384 public, local 13; remaining slots PENDING.
 - B ASR repeats 36/1536 ({'transformers-rocm-fallback': 36}); native vLLM qualified=False.
 - B candidate metric values 41/1920: PER=9/384, SongBench=9/384, MuQ-MuLan=9/384, AllMusicCaps=9/384, Q3O=5/384
 - B selected rows 4/192, five-metric complete 2/192, selected values 18/960.
