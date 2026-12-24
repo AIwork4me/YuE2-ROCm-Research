@@ -18,6 +18,7 @@ import argparse
 import contextlib
 import csv
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -33,8 +34,14 @@ from pathlib import Path
 Q = Path(__file__).resolve().parents[1]
 REPO = Q.parents[2]
 BJ = timezone(timedelta(hours=8))
-PLAN_TOTAL = 768
-HISTORICAL_MIN = 10
+sys.path.insert(0, str(Q / "scripts"))
+import b_only  # noqa: E402
+FOCUS_PLANNED = 384
+ASR_PLANNED = 1536
+METRIC_VALUES_PLANNED = 1920
+SELECTED_PLANNED = 192
+SELECTED_METRIC_VALUES_PLANNED = 960
+FIVE_METRICS = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
 
 
 def utcnow() -> str:
@@ -124,9 +131,19 @@ class Supervisor:
                                            str(self.model_root / "Qwen3-Omni-30B-A3B-Instruct")))
         self.q3o_expected_bytes = int(os.environ.get("Q3O_EXPECTED_BYTES", "70530503800"))
         self.batch_size = int(args.batch_size)
-        self.target_arms = tuple(a.strip() for a in os.environ.get("YUE2_ARMS", "A,B").split(",") if a.strip())
-        if not self.target_arms or any(a not in ("A", "B") for a in self.target_arms):
-            raise ValueError(f"invalid YUE2_ARMS={self.target_arms!r}; expected subset of A,B")
+        # Persistent B-only campaign mode is authoritative AFTER env.sh.
+        self.mode_file, self.mode = b_only.ensure_mode_file(self.state, self.q)
+        incoming_arms = os.environ.get("YUE2_ARMS")
+        incoming_metrics = os.environ.get("YUE2_SCORE_METRICS")
+        self.mode_conflicts = []
+        if incoming_arms not in (None, "B"):
+            self.mode_conflicts.append(f"ignored inherited YUE2_ARMS={incoming_arms!r}; mode forces B")
+        if incoming_metrics not in (None, ",".join(b_only.METRICS)):
+            self.mode_conflicts.append("ignored inherited YUE2_SCORE_METRICS; mode forces all five")
+        b_only.enforce_environment(self.mode_file, self.state)
+        self.target_arms = ("B",)
+        self.score_metrics = tuple(self.mode["score_metrics"])
+        assert self.score_metrics == b_only.METRICS
         self.port = int(args.port)
         self.phase = "INIT"
         self.status = "RUNNING"
@@ -140,6 +157,7 @@ class Supervisor:
         self.child: subprocess.Popen | None = None
         self.batches_done = 0
         self.last_publish_monotonic = 0.0
+        self.last_b_only_report_monotonic = 0.0
         self.last_scoring_attempt_monotonic = 0.0
         self.last_scoring_error = None
         self.last_publish_result = None
@@ -309,40 +327,77 @@ class Supervisor:
 
     # ----------------------------- ledgers / progress -----------------------------
     def local_completed_keys(self) -> set[tuple[str, str]]:
+        # This supervisor is the persistent int8-only (B) scheduler; historical
+        # A/R files remain untouched on disk but never enter B-only progress.
+        # A ledger line/dir alone is not enough: audio bytes must exist and
+        # match the recorded SHA-256 (cached by file identity).
         keys = set()
         for r in read_jsonl(self.ledger / "completed.jsonl"):
-            if r.get("status") == "success":
-                keys.add((r.get("arm"), r.get("slot_id")))
-        for arm in ("A", "B"):
-            croot = self.wsb_state / "candidates" / arm
-            if not croot.is_dir():
-                continue
+            if r.get("status") == "success" and r.get("arm") == "B" and str(r.get("slot_id", "")).startswith("B_"):
+                if self.slot_valid_local("B", r.get("slot_id")):
+                    keys.add(("B", r.get("slot_id")))
+        croot = self.wsb_state / "candidates" / "B"
+        if croot.is_dir():
             for d in croot.iterdir():
                 if not d.is_dir() or d.name.endswith(".partial"):
                     continue
-                if (d / "result.json").is_file() and (d / "public_record.json").is_file():
-                    keys.add((arm, d.name))
+                if self.slot_valid_local("B", d.name):
+                    keys.add(("B", d.name))
         return keys
 
     def focus_completed_keys(self) -> set[tuple[str, str]]:
         return {k for k in self.local_completed_keys() if k[0] in self.target_arms}
 
     def slot_valid_local(self, arm: str, slot_id: str) -> bool:
+        if arm != "B" or not str(slot_id).startswith("B_"):
+            return False
         d = self.wsb_state / "candidates" / arm / slot_id
-        return (d / "result.json").is_file() and (d / "public_record.json").is_file()
+        flac = d / "audio.flac"
+        try:
+            st = flac.stat()
+        except OSError:
+            return False
+        cache = getattr(self, "_slot_valid_cache", None)
+        if cache is None:
+            cache = self._slot_valid_cache = {}
+        ckey = (str(d), st.st_size, st.st_mtime_ns)
+        if ckey in cache:
+            return cache[ckey]
+        ok = False
+        try:
+            res = json.loads((d / "result.json").read_text())
+            pub = json.loads((d / "public_record.json").read_text())
+            aud = res.get("audio") or {}
+            expect = res.get("identity") is not None and aud.get("flac_sha256")
+            ok = bool(res.get("status") == "complete" and pub.get("status") == "success"
+                      and pub.get("arm") == "B" and pub.get("slot_id") == slot_id
+                      and aud.get("pcm24_subtype") == "PCM_24"
+                      and st.st_size == int(aud.get("flac_bytes", -1))
+                      and expect)
+            if ok:
+                h = hashlib.sha256()
+                with flac.open("rb") as f:
+                    for b in iter(lambda: f.read(8 << 20), b""):
+                        h.update(b)
+                ok = h.hexdigest() == aud.get("flac_sha256") == pub.get("flac_pcm24_sha256")
+        except Exception:
+            ok = False
+        cache[ckey] = ok
+        return ok
 
     def missing_slots(self, include_quarantined: bool = False) -> list[dict]:
         done = self.local_completed_keys()
         pending = []
         for s in self.all_slots:
             arm, sid = s["arm"], s["slot_id"]
-            if arm not in self.target_arms:
-                continue
+            if arm != "B":
+                continue  # positive B-only whitelist
             if (arm, sid) in done or self.slot_valid_local(arm, sid):
                 continue
             if not include_quarantined and sid in self.quarantined:
                 continue
             pending.append(s)
+        b_only.assert_slots(pending, "pending generation slots") if pending else None
         return pending
 
     def next_batch_slots(self, n: int) -> list[dict]:
@@ -358,8 +413,10 @@ class Supervisor:
         return ordered[:n]
 
     def scoring_counts(self) -> dict:
-        asr = read_jsonl(self.q / "evidence" / "scoring" / "asr_repeats.jsonl")
-        mres = read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl")
+        asr = [r for r in read_jsonl(self.q / "evidence" / "scoring" / "asr_repeats.jsonl")
+               if r.get("arm") == "B"]
+        mres = [r for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl")
+                if r.get("arm") == "B"]
         cov = read_json(self.q / "evidence" / "scoring" / "coverage_summary.json", {}) or {}
         metrics = {"PER": 0, "SongBench": 0, "MuQ-MuLan": 0, "AllMusicCaps": 0, "Q3O": 0}
         for r in mres:
@@ -370,6 +427,42 @@ class Supervisor:
         return {"asr_repeats": len(asr), "metrics": metrics,
                 "metric_values_total": sum(metrics.values()),
                 "coverage_summary": cov}
+
+    def local_scoring_keys(self) -> dict[tuple[int, int], str]:
+        """Map local B candidate (prompt,candidate) -> slot_id for valid dirs."""
+        out = {}
+        croot = self.wsb_state / "candidates" / "B"
+        if croot.is_dir():
+            for d in sorted(croot.iterdir()):
+                if not d.is_dir() or d.name.endswith(".partial"):
+                    continue
+                if not self.slot_valid_local("B", d.name):
+                    continue
+                m = re.match(r"B_p(\d+)_c(\d+)$", d.name)
+                if m:
+                    out[(int(m.group(1)), int(m.group(2)))] = d.name
+        return out
+
+    def scoring_pending(self) -> list[tuple[str, int, int, str]]:
+        """Missing (slot_id, prompt, candidate, metric) for local B candidates.
+
+        Recomputed from actual metric receipts/results by candidate x metric x
+        evaluator identity, never from a scalar last_scored_candidates counter.
+        """
+        local = self.local_scoring_keys()
+        done = set()
+        for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl"):
+            if (r.get("arm") == "B" and r.get("status") == "complete"
+                    and isinstance(r.get("value"), (int, float))
+                    and r.get("metric") in FIVE_METRICS):
+                done.add((int(r.get("prompt_index", -1)),
+                          int(r.get("candidate_index", -1)), r.get("metric")))
+        missing = []
+        for (i, j), sid in sorted(local.items()):
+            for metric in FIVE_METRICS:
+                if (i, j, metric) not in done:
+                    missing.append((sid, i, j, metric))
+        return missing
 
     def q3o_progress(self) -> dict:
         got = 0
@@ -414,7 +507,8 @@ class Supervisor:
         need = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
         done_by = {}
         for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl"):
-            if r.get("status") == "complete" and isinstance(r.get("value"), (int, float)):
+            if (r.get("arm") == "B" and r.get("status") == "complete"
+                    and isinstance(r.get("value"), (int, float))):
                 try:
                     k = (r.get("arm"), int(r.get("prompt_index", -1)), int(r.get("candidate_index", -1)))
                 except Exception:
@@ -439,47 +533,38 @@ class Supervisor:
         return rv
 
     def write_live_progress(self) -> None:
-        done_all = self.local_completed_keys()
         done = self.focus_completed_keys()
-        local_n = len(done_all)
-        focus_n = len(done)
-        target_planned = sum(1 for s in self.all_slots if s["arm"] in self.target_arms)
+        local_n = len(done)
+        target_planned = FOCUS_PLANNED
+        focus_n = local_n
         focus_remaining = max(0, target_planned - focus_n)
-        arm_a = sum(1 for a, _ in done if a == "A")
-        arm_b = sum(1 for a, _ in done if a == "B")
-        pairs = {}
-        for a, sid in done_all:
-            m = re.match(r"([AB])_p(\d+)_c(\d+)", sid)
-            if m:
-                pairs.setdefault((int(m.group(2)), int(m.group(3))), set()).add(a)
-        pair_n = sum(1 for v in pairs.values() if v == {"A", "B"})
         pending = self.missing_slots()
         priority = self.next_batch_slots(1)
         next_slot = priority[0]["slot_id"] if priority else (pending[0]["slot_id"] if pending else "NONE")
         sc = self.scoring_counts()
+        prog = self.focus_scoring_progress()
+        pending_metrics = self.scoring_pending()
         q3o = self.q3o_progress()
         rv = self.publish_status()
         idx = read_json(self.q / "evidence" / "shards" / "shard_index.json", {}) or {}
-        remote_ids = set((idx.get("published_record_hashes") or {}).keys())
-        if not remote_ids:
-            remote_ids = set(idx.get("published_slot_ids") or [])
-        local_ids = {f"{a}:{s}" for a, s in done_all}
+        remote_ids = {k for k in (idx.get("published_record_hashes") or {}).keys()
+                      if str(k).startswith("B:")}
+        local_ids = {f"B:{s}" for _, s in done}
         remote_n = len(remote_ids)
         pending_pub = len(local_ids - remote_ids)
         failures = read_jsonl(self.ledger / "failures.jsonl")
         last_fail = failures[-1] if failures else None
         wall = [float(r.get("client_wall_s") or 0) for r in read_jsonl(self.ledger / "completed.jsonl")
-                if r.get("status") == "success" and r.get("arm") in self.target_arms and r.get("client_wall_s")]
-        if not wall:
-            wall = [float(r.get("client_wall_s") or 0) for r in read_jsonl(self.ledger / "completed.jsonl")
-                    if r.get("status") == "success" and r.get("client_wall_s")]
+                if r.get("status") == "success" and r.get("arm") == "B" and r.get("client_wall_s")]
         mean_s = sum(wall) / len(wall) if wall else 0.0
         remaining = focus_remaining
         eta_h = (remaining * mean_s / 3600.0) if mean_s else None
         gpu = self.gpu_status()
         now_bj = bjnow()
         state_payload = {
-            "schema": "yue2-qual-campaign-state/1",
+            "schema": "yue2-qual-campaign-state-B-only/1",
+            "campaign": "execution-v1.2/int8-only",
+            "arms": ["B"],
             "updated_utc": utcnow(),
             "beijing_time": now_bj,
             "phase": self.phase,
@@ -490,14 +575,9 @@ class Supervisor:
             "supervisor_heartbeat_utc": self.last_heartbeat,
             "batches_done": self.batches_done,
             "generation": {
-                "planned": PLAN_TOTAL, "focus_arms": list(self.target_arms),
-                "focus_planned": target_planned, "focus_local_completed": focus_n,
-                "focus_remaining": focus_remaining,
-                "local_completed": local_n,
-                "arm_A": sum(1 for a, _ in done_all if a == "A"),
-                "arm_B": sum(1 for a, _ in done_all if a == "B"),
-                "pairs_complete": pair_n,
-                "remaining": remaining, "failed_slots": len(failures),
+                "planned": FOCUS_PLANNED, "focus_arms": ["B"],
+                "completed": focus_n, "remaining": focus_remaining,
+                "arm_A_jobs": 0, "failed_slots": len(failures),
                 "quarantined_slots": len(self.quarantined),
                 "last_success_slot": self.last_success_slot,
                 "next_slot": next_slot,
@@ -505,19 +585,22 @@ class Supervisor:
                 "eta_hours_generation_only": round(eta_h, 2) if eta_h is not None else None,
             },
             "publishing": {
-                "local_completed_unique": local_n,
-                "github_verified_unique": remote_n,
-                "pending_publish": pending_pub,
+                "local_completed_unique_B": local_n,
+                "github_verified_unique_B": remote_n,
+                "pending_publish_B": pending_pub,
                 "last_verified_commit": rv.get("commit"),
                 "last_verified_utc": rv.get("verified_utc"),
             },
             "scoring": {
                 "asr_repeats_completed": sc["asr_repeats"],
-                "asr_repeats_planned": 3072,
+                "asr_repeats_planned": ASR_PLANNED,
                 "metrics": sc["metrics"],
                 "metric_values_total": sc["metric_values_total"],
-                "metric_values_planned": 3840,
-                "focus_five_metric_complete": self.focus_scoring_progress()["focus_five_metric_complete"],
+                "metric_values_planned": METRIC_VALUES_PLANNED,
+                "five_metric_complete": prog["focus_five_metric_complete"],
+                "candidates_local": local_n,
+                "pending_metric_jobs": len(pending_metrics),
+                "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
             },
             "q3o": {**q3o, "path_alias": "local-q3o-model-cache"},
             "last_failure": {
@@ -534,51 +617,54 @@ class Supervisor:
         }
         atomic_json(self.q / "CAMPAIGN_STATE.json", state_payload)
         atomic_json(self.q / "execution-v1.2" / "RUNTIME_STATE.json", {
-            "schema": "yue2-qual-execution-v12-runtime/1",
+            "schema": "yue2-qual-execution-v12-runtime-B-only/1",
             "updated_utc": utcnow(), "beijing_time": now_bj,
             "phase": self.phase, "status": self.status,
             "current_task": self.current_task, "generation": state_payload["generation"],
-            "focus_arms": list(self.target_arms),
+            "arms": ["B"],
             "publishing": state_payload["publishing"], "scoring": state_payload["scoring"],
             "q3o": state_payload["q3o"], "gpu": gpu,
+            "mode_file": "execution-v1.2/int8-only/campaign_mode.json",
             "last_error": state_payload["last_error"],
             "last_recovery": state_payload["last_recovery"],
         })
         lines = [
-            "# YuE2 INT8 1.2 — LIVE PROGRESS", "",
-            f"- **北京时间**: {now_bj}",
-            f"- **UTC**: {utcnow()}",
+            "# YuE2 INT8 1.2 — LIVE PROGRESS (B-only)", "",
+            f"- **北京时间**: {now_bj}", f"- **UTC**: {utcnow()}",
             f"- **状态**: `{self.status}` / 阶段 `{self.phase}`",
-            f"- **当前任务**: {self.current_task}",
-            f"- **GPU**: {gpu}",
+            f"- **当前任务**: {self.current_task}", f"- **GPU**: {gpu}",
+            f"- **实验臂（唯一）**: `B` (INT8 H128 + fused HIP quant; B-only mode)",
             f"- **最后成功槽位**: `{self.last_success_slot or 'NONE'}`",
             f"- **下一槽位**: `{next_slot}`",
-            f"- **当前聚焦实验臂**: `{','.join(self.target_arms)}`"
-            + (" (INT8 H128 + fused HIP quant)" if self.target_arms == ("B",) else ""),
-            f"- **聚焦生成完成（本地有效）**: {focus_n}/{target_planned}",
-            f"- **聚焦生成剩余**: {focus_remaining}; 聚焦臂 A={arm_a}, B={arm_b}",
-            f"- **全本地有效候选（含非聚焦保留）**: {local_n}/768 (A {sum(1 for a,_ in done_all if a=='A')}, B {sum(1 for a,_ in done_all if a=='B')})",
-            f"- **配对完成**: {pair_n}/384",
-            f"- **GitHub 已验证唯一记录**: {remote_n}/768",
-            f"- **待发布**: {pending_pub}",
+            f"- **B 生成完成（本地有效）**: {focus_n}/{FOCUS_PLANNED}; 剩余 {focus_remaining}; 新增 A 作业 0",
+            f"- **GitHub 已验证 B 记录**: {remote_n}/{FOCUS_PLANNED}; 待发布 B {pending_pub}",
             f"- **失败记录**: {len(failures)}; 隔离槽位: {len(self.quarantined)}",
-            f"- **原生 ASR 重复**: {sc['asr_repeats']}/3072",
-            f"- **聚焦候选五项完整**: {self.focus_scoring_progress()['focus_five_metric_complete']}/{len(done)}",
-            f"- **指标值**: {sc['metric_values_total']}/3840 "
+            f"- **ASR 重复（B，全部后端）**: {sc['asr_repeats']}/{ASR_PLANNED}",
+            f"- **候选五项完整**: {prog['focus_five_metric_complete']}/{local_n}",
+            f"- **候选指标值**: {sc['metric_values_total']}/{METRIC_VALUES_PLANNED} "
             f"(PER {sc['metrics']['PER']}, SongBench {sc['metrics']['SongBench']}, "
             f"MuQ-MuLan {sc['metrics']['MuQ-MuLan']}, AllMusicCaps {sc['metrics']['AllMusicCaps']}, "
-            f"Q3O {sc['metrics']['Q3O']})",
-            f"- **Q3O 下载**: {q3o['bytes']/1e9:.2f}/{q3o['expected_bytes']/1e9:.2f} GB ({q3o['percent']}%)",
+            f"Q3O {sc['metrics']['Q3O']}); 待补 metric×candidate 任务 {len(pending_metrics)}",
+            f"- **Q3O 权重**: {q3o['bytes']/1e9:.2f}/{q3o['expected_bytes']/1e9:.2f} GB ({q3o['percent']}%)",
             f"- **实测吞吐**: {state_payload['throughput']['candidates_per_hour'] or 0} 首/小时 "
             f"(mean {round(mean_s, 1)} s/candidate)",
-            f"- **剩余生成（聚焦臂）**: {remaining} 槽位; 仅生成 ETA: "
-            f"{state_payload['generation']['eta_hours_generation_only']} 小时（不含评分/下载）",
+            f"- **仅生成 ETA（B）**: {state_payload['generation']['eta_hours_generation_only']} 小时 "
+            f"（剩余 {remaining} 槽位；不含评分）",
             f"- **最近故障**: {state_payload['last_failure']['errors'] if state_payload['last_failure'] else 'NONE'}",
             f"- **最近自动修复**: {state_payload['last_recovery'] or 'NONE'}",
-            "", "> 状态与心跳由 `scripts/full_campaign_supervisor.py` 自动刷新；"
+            "", "> 仅统计 arm=B；A/R 历史资料保留但不计入分母、ETA 或判定。"
                 "缺失评分保持 PENDING，永不填零。", "",
         ]
         atomic_write(self.q / "LIVE_PROGRESS.md", "\n".join(lines))
+        if time.monotonic() - self.last_b_only_report_monotonic >= 60:
+            self.last_b_only_report_monotonic = time.monotonic()
+            try:
+                subprocess.run([sys.executable, str(self.q / "scripts" / "b_only_report.py"),
+                                "--root", str(self.q), "--state-root", str(self.state)],
+                               cwd=self.repo, stdout=subprocess.DEVNULL,
+                               stderr=subprocess.DEVNULL, timeout=60)
+            except Exception:
+                pass
 
     def log_failure(self, arm, slot_id, stage, reason, extra=None, recovery="PENDING"):
         rec = {
@@ -608,6 +694,9 @@ class Supervisor:
         env = os.environ.copy()
         env.update({
             "YUE2_QUAL_STATE": str(self.state),
+            "YUE2_ARMS": "B",
+            "YUE2_SCORE_METRICS": ",".join(self.score_metrics),
+            "YUE2_CAMPAIGN_MODE_FILE": str(self.mode_file),
             "MODEL_ROOT": str(self.model_root),
             "INT8_LINK_ROOT": str(self.int8_link_root),
             "SGLANG_REPO": str(self.sglang_repo),
@@ -688,6 +777,7 @@ class Supervisor:
             "--upstream-song", str(self.upstream_song),
             "--slot-list-file", str(slot_file),
         ]
+        b_only.assert_slots(slots, "generation batch")
         before = len(self.local_completed_keys())
         self.phase = "RUNNING"
         self.status = "RUNNING"
@@ -706,26 +796,32 @@ class Supervisor:
         if completed:
             latest = max(completed, key=lambda r: r.get("finished_utc") or "")
             self.last_success_slot = latest.get("slot_id")
+        failed_slots = []
         for s in slots:
-            if self.slot_valid_local(s["arm"], s["slot_id"]):
-                self.slot_attempts.pop(s["slot_id"], None)
-        if rc == 0 or added > 0:
-            self.log_recovery(f"generation batch finished rc={rc}, +{added} slots, total={after}")
-            self._write_slot_attempts()
-            return added > 0
-        # failure handling: retry/quarantine on repeated no-progress failures
-        for s in slots:
-            self.slot_attempts[s["slot_id"]] = int(self.slot_attempts.get(s["slot_id"], 0)) + 1
-        first = slots[0]["slot_id"] if slots else None
-        self.log_failure(slots[0]["arm"] if slots else None, first, "generation_batch",
-                         f"batch exited rc={rc} with no progress",
-                         extra={"slot_ids": [s["slot_id"] for s in slots]},
-                         recovery="retrying same slots on same seeds/parameters")
+            sid = s["slot_id"]
+            if self.slot_valid_local("B", sid):
+                self.slot_attempts.pop(sid, None)
+            else:
+                failed_slots.append(sid)
+                self.slot_attempts[sid] = int(self.slot_attempts.get(sid, 0)) + 1
+                if int(self.slot_attempts.get(sid, 0)) >= 3:
+                    self.quarantined[sid] = f"failed attempts={self.slot_attempts.get(sid)} rc={rc}"
         self._write_slot_attempts()
-        if slots and int(self.slot_attempts.get(first, 0)) >= 3:
-            self.quarantined[first] = f"rc={rc}; attempts={self.slot_attempts.get(first)}"
-            atomic_json(self.runtime / "quarantined_slots.json", self.quarantined)
-            self.log_recovery(f"quarantined slot {first} after repeated no-progress failures; continuing others")
+        atomic_json(self.runtime / "quarantined_slots.json", self.quarantined)
+        if rc == 0 and not failed_slots:
+            self.log_recovery(f"generation batch finished rc=0, +{added} B slots, total={after}")
+            return added > 0
+        if added > 0:
+            self.log_recovery(f"generation batch finished rc={rc}, +{added} B slots, total={after}; "
+                              f"failed slots retained for same-seed retry: {failed_slots[:8]}")
+            return True
+        first = failed_slots[0] if failed_slots else (slots[0]["slot_id"] if slots else None)
+        self.log_failure("B", first, "generation_batch",
+                         f"batch exited rc={rc} with no progress",
+                         extra={"slot_ids": failed_slots},
+                         recovery="retrying same slots/seeds; max 2 automatic retries before quarantine")
+        if first and first in self.quarantined:
+            self.log_recovery(f"quarantined slot {first} after 3 failed attempts; continuing others")
         return False
 
     def _write_slot_attempts(self) -> None:
@@ -750,50 +846,50 @@ class Supervisor:
 
     def maybe_score(self, force: bool = False) -> None:
         done = len(self.focus_completed_keys())
+        pending = self.scoring_pending()
         score_state = read_json(self.runtime / "scoring_state.json", {}) or {}
-        if not force and done <= int(score_state.get("last_scored_candidates", 0)) and \
-                not score_state.get("pending_retry", False):
+        pending_sig = hashlib.sha256(json.dumps(pending, sort_keys=True).encode()).hexdigest()
+        if not force and not pending and not score_state.get("pending_retry", False):
             return
         ready, why = self.evaluator_ready()
         if not ready:
             self.last_scoring_error = why
             score_state.update({"updated_utc": utcnow(), "evaluator_ready": False,
                                 "evaluator_reason": why, "last_scored_candidates": done,
+                                "pending_metric_jobs": len(pending), "pending_signature": pending_sig,
                                 "pending_retry": False})
             atomic_json(self.runtime / "scoring_state.json", score_state)
             return
-        if self.last_scoring_attempt_monotonic and \
-                (time.monotonic() - self.last_scoring_attempt_monotonic) < 900 and not force:
+        if self.last_scoring_attempt_monotonic and not force and \
+                (time.monotonic() - self.last_scoring_attempt_monotonic) < 300:
             return
         self.last_scoring_attempt_monotonic = time.monotonic()
         with self.hold_gpu_lock("incremental-scoring") as gpu_ok:
             if not gpu_ok:
                 self.last_scoring_attempt_monotonic = 0.0
                 score_state.update({"updated_utc": utcnow(), "evaluator_ready": True,
+                                    "pending_metric_jobs": len(pending), "pending_signature": pending_sig,
                                     "pending_retry": True, "reason": "gpu_lock_busy"})
                 atomic_json(self.runtime / "scoring_state.json", score_state)
                 return
-            self._score_locked(done, score_state, metrics=os.environ.get("YUE2_SCORE_METRICS", "per,songbench,mulan,allmusiccaps"))
+            self._score_locked(done, score_state, metrics=",".join(self.score_metrics))
 
     def _score_locked(self, done: int, score_state: dict, metrics: str) -> None:
         self.phase = "SCORING"
         self.status = "SCORING"
-        self.current_task = "incremental scoring of completed candidates"
+        before_pending = self.scoring_pending()
+        self.current_task = (f"incremental B scoring: {len(before_pending)} missing "
+                             f"candidate-metric jobs; 5 metrics")
         self.write_runtime_state()
         self.write_live_progress()
-        arms = []
-        for arm in ("A", "B"):
-            if arm not in self.target_arms:
-                continue
-            croot = self.wsb_state / "candidates" / arm
-            if croot.is_dir() and any(d.is_dir() and not d.name.endswith(".partial")
-                                      and (d / "result.json").is_file() for d in croot.iterdir()):
-                arms.append(arm)
-        if not arms:
+        croot = self.wsb_state / "candidates" / "B"
+        if not (croot.is_dir() and any(d.is_dir() and not d.name.endswith(".partial")
+                                       and (d / "result.json").is_file() for d in croot.iterdir())):
             return
         cmd = [sys.executable, str(self.q / "scripts" / "score_and_collect.py"),
                "--state-root", str(self.wsb_state), "--eval-root", str(self.eval_root),
-               "--metrics", metrics, "--arms", ",".join(arms), "--merge-existing"]
+               "--mode-file", str(self.mode_file),
+               "--metrics", metrics, "--arms", "B", "--merge-existing"]
         log_path = self.logs / f"scoring_{int(time.time())}.log"
         rc = None
         try:
@@ -866,10 +962,19 @@ class Supervisor:
         self.install_signals()
         self.recover_orphans()
         self.start_heartbeat()
-        self.log_recovery(f"supervisor started pid={os.getpid()}")
+        for conflict in self.mode_conflicts:
+            self.log_recovery(conflict)
+        self.log_recovery(f"supervisor started pid={os.getpid()} mode=B-only metrics=all_five")
+        self.last_b_only_report_monotonic = 0.0
         self.write_runtime_state()
         self.write_live_progress()
         try:
+            # Startup/restart: fill any missing candidate x metric work before
+            # launching more GPU generation. Missing five metrics trigger even
+            # when the candidate count has not changed.
+            if not self.stop_requested and self.scoring_pending():
+                self.maybe_score(force=True)
+                self.maybe_publish(force=True)
             while not self.stop_requested:
                 pending = self.missing_slots()
                 if not pending:
@@ -907,6 +1012,8 @@ class Supervisor:
                     if self.args.once:
                         break
                     continue
+                if self.scoring_pending():
+                    self.maybe_score(force=False)
                 if self.gpu_other_owner():
                     self.phase = "WAITING_FOR_GPU"
                     self.status = "WAITING_FOR_GPU"
@@ -932,7 +1039,7 @@ class Supervisor:
                 if self.stop_requested:
                     break
                 self.maybe_publish(force=True)
-                self.maybe_score(force=False)
+                self.maybe_score(force=bool(self.scoring_pending()))
                 self.maybe_publish(force=True)
                 self.write_live_progress()
                 if self.args.once or (self.args.max_batches and self.batches_done >= self.args.max_batches):

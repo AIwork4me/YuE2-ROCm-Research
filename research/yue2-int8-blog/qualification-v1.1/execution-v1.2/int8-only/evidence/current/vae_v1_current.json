@@ -1,0 +1,82 @@
+{
+  "batch_tiles": false,
+  "config_sha256": "a5053282e619d241155769b9b26751a5badd1f5644707ea3ebb0c6ed849a038c",
+  "core_frames": 1024,
+  "device": "AMD Radeon Graphics",
+  "execution_environment": {
+    "MIOPEN_FIND_MODE": "FAST",
+    "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+    "core_frames": 1024,
+    "dtype": "float32",
+    "halo_frames": 16,
+    "release_variant": "legacy"
+  },
+  "halo_frames": 16,
+  "historical_selection": "Q evidence/vae/vae_selection.json selects V1 for legacy and default VAE; V1 = MIOPEN_FIND_MODE=FAST + benchmark off, FP32, core/halo 1024/16.",
+  "load_seconds": 1.226,
+  "mibenchmark": false,
+  "miopen_cache_files": [
+    "alias:miopen-gfx1100-cache"
+  ],
+  "note": "Current-container single-latent replay on the exact B_p187_c1 NAR latent; output compared bitwise at PCM24 to the published candidate audio. Historical V0/V1 parity/timing remains in Q evidence/vae/vae_selection.json.",
+  "python": "3.12.3",
+  "release_variant": "legacy",
+  "reproduced_candidate": {
+    "audio_seconds": 251.19866666666667,
+    "candidate_flac_sha256": "8206b69a24c15e06d1ec769784d5e53ff0e255017fbd666690c87260f4fd1ef9",
+    "candidate_pcm24_samples_sha256": "415e76364deb6483b33c7f9e7639c8a0b4678e5e8bb08101e618f1c797fd63c4",
+    "frames": 12057536,
+    "latent_sha256": "06e302506fed69662b55f2bd9ee1f44855f849c44cc7493ed854c1db29499c3f",
+    "max_abs_pcm24_lsb": 0,
+    "pcm24_bit_equal": true,
+    "redecoded_pcm24_samples_sha256": "415e76364deb6483b33c7f9e7639c8a0b4678e5e8bb08101e618f1c797fd63c4",
+    "shape_match": true,
+    "slot_id": "B_p187_c1"
+  },
+  "reps": 2,
+  "results": [
+    {
+      "audio_seconds": 251.198667,
+      "clip_fraction": 8.708e-07,
+      "d2h_median_s": 0.03732,
+      "decode_cpu_median_s": 2.93147,
+      "decode_tiled_once_seconds": 2.90683,
+      "finite": true,
+      "first_call_seconds": 3.76173,
+      "fp32_sha256": "8be2610dc6d47c750e05f1eaceb81b965313ff8beb3a835a2c470086535882a6",
+      "frames": 6280,
+      "gpu_median_s": 2.89415,
+      "id": "B_p187_c1",
+      "peak": 1.0,
+      "peak_vram_sysfs_bytes": 42282889216,
+      "rms": 0.20963661,
+      "silence_fraction": 0.0068965997,
+      "steady_d2h_seconds": [
+        0.03546,
+        0.03918
+      ],
+      "steady_decode_cpu_path_seconds": [
+        2.92837,
+        2.93458
+      ],
+      "steady_gpu_seconds": [
+        2.89291,
+        2.89539
+      ],
+      "steady_write_flac_seconds": [
+        0.47774,
+        0.48141
+      ],
+      "torch_peak_allocated_bytes": 6445521408,
+      "torch_peak_reserved_bytes": 11867783168,
+      "vae_disk_sha256": null,
+      "write_median_s": 0.47957
+    }
+  ],
+  "schema": "yue2-qual-vae-worker/1",
+  "torch": "2.10.0+rocm7.2.4.git3d3aa833",
+  "torch_backends_cudnn_benchmark": false,
+  "torch_hip": "7.2.53211",
+  "vae_dir": "alias:model:vae-legacy",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+}

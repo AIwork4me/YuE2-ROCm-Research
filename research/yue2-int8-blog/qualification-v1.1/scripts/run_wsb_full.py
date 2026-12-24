@@ -19,6 +19,7 @@ from pathlib import Path
 Q = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Q / "scripts"))
 from run_mechanism import VramSampler, http_json, parse_prompt, sha256_file, start_server  # noqa: E402
+import b_only  # noqa: E402
 
 
 def utcnow() -> str:
@@ -156,6 +157,7 @@ def public_run_record(meta: dict) -> dict:
         "runtime_identity": meta["runtime_identity"],
         "effective_request": meta["effective_request"],
         "config_hash": meta["config_hash"],
+        "canonical_config_fingerprint": meta.get("canonical_config_fingerprint"),
         "flac_pcm24_sha256": meta["audio"]["flac_sha256"],
         "pcm24_samples_sha256": meta["audio"]["pcm24_int32_samples_sha256"],
     }
@@ -210,6 +212,15 @@ def main() -> int:
     slots = list(csv.DictReader((Q / "protocol" / "wsb_slots.csv").open()))
     if len(slots) != 768:
         raise ValueError("plan roster invalid")
+    # Persistent B-only mode: fail closed before any server/warmup/generation.
+    state = args.state_root
+    state.mkdir(parents=True, exist_ok=True)
+    mode_file, mode = b_only.ensure_mode_file(state, Q)
+    b_only.enforce_environment(mode_file, state)
+    allowed_arms = tuple(mode["allowed_arms"])
+    if allowed_arms != ("B",):
+        raise RuntimeError(f"int8-only runner requires allowed_arms=['B'], got {allowed_arms}")
+    by_slot_id = {s["slot_id"]: s for s in slots}
     allowed_slots = None
     if args.slot_list_file is not None:
         raw = args.slot_list_file.read_text(encoding="utf-8").strip()
@@ -217,12 +228,12 @@ def main() -> int:
             allowed_slots = set(json.loads(raw))
         else:
             allowed_slots = {tok.strip() for tok in raw.replace(",", "\n").splitlines() if tok.strip()}
-        known = {s["slot_id"] for s in slots}
-        unknown = sorted(allowed_slots - known)
+        unknown = sorted(allowed_slots - set(by_slot_id))
         if unknown:
             raise ValueError(f"unknown slot ids in --slot-list-file: {unknown[:5]}")
-    state = args.state_root
-    state.mkdir(parents=True, exist_ok=True)
+        bad_slots = sorted(sid for sid in allowed_slots if by_slot_id[sid]["arm"] != "B")
+        if bad_slots:
+            raise ValueError(f"B-only runner forbids non-B slot ids: {bad_slots[:8]}")
     ledger = state / "ledger"
     ledger.mkdir(exist_ok=True)
     lock_path = state / "gpu.lock"
@@ -250,7 +261,12 @@ def main() -> int:
             for s in block_slots:
                 if s["arm"] not in order:
                     order.append(s["arm"])
+            # Positive B-only whitelist: never start an A/R server or warmup.
+            order = [a for a in order if a in allowed_arms]
+            if any(a != "B" for a in allowed_arms):
+                raise RuntimeError("invalid B-only allowed arms")
             for arm_idx, arm in enumerate(order):
+                b_only.assert_arm(arm, "server/warmup arm")
                 arm_slots = [s for s in block_slots if s["arm"] == arm]
                 if args.only_prompt >= 0:
                     arm_slots = [s for s in arm_slots if int(s["prompt_index"]) == args.only_prompt]
@@ -264,6 +280,7 @@ def main() -> int:
                     pending.append(s)
                 if not pending:
                     continue
+                b_only.assert_slots(pending, "pending generation slots")
                 tag = f"wsb_b{block:02d}_{arm}_{int(time.time())}"
                 log_path = ledger / "server_logs" / f"{tag}.log"
                 server_dir = state / "server" / tag
@@ -280,8 +297,9 @@ def main() -> int:
                 if errs:
                     stop_process(proc)
                     raise RuntimeError(f"WSB identity validation failed: {errs}")
-                identity_digest = hashlib.sha256(
-                    json.dumps(identity, sort_keys=True).encode()).hexdigest()
+                from finalize_wsb_candidate import identity as _ident, stable_identity as _stable
+                identity_digest = _ident(_stable(identity))
+                identity_stable = _stable(identity)
                 append_jsonl(ledger / "identities.jsonl", {
                     "recorded_utc": utcnow(), "block": block, "arm": arm,
                     "identity_digest": identity_digest, "identity": identity,
@@ -315,6 +333,7 @@ def main() -> int:
                     # remove warmup wav to save space (artifact hashes logged only for diagnostics)
                     (wdir / "audio.wav").unlink(missing_ok=True)
                     for s in pending:
+                        b_only.assert_slots([s], "formal generation slot")
                         i = int(s["prompt_index"]); j = int(s["candidate_index"])
                         row = manifest_rows[i]
                         seed = (831001, 831019)[j] + i
@@ -424,9 +443,11 @@ def main() -> int:
                                     "stop": res_partial["stop"],
                                     "artifacts": {k: v["sha256"] for k, v in res_partial["artifacts"].items()},
                                     "identity_digest": identity_digest,
+                                    "identity_digest_stable": identity_digest,
                                     "runtime_identity": rt,
                                     "effective_request": eff,
                                     "config_hash": sha256_file(partial / "config.json"),
+                                    "canonical_config_fingerprint": res_partial.get("canonical_config_fingerprint"),
                                 }
                                 pub = public_run_record(meta)
                                 atomic_json(partial / "public_record.json", pub)

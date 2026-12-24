@@ -12,6 +12,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
@@ -85,7 +86,9 @@ def sanitize_per(value: dict, base: dict, arm: str, out_repeats: list) -> dict:
             "candidate_index": base["candidate_index"], "seed": base["seed"],
             "slot_id": base["slot_id"], "audio_sha256": base["audio_flac_sha256"],
             "prepared_mp3_sha256": base["prepared_mp3_sha256"],
-            "evaluator_id": base["evaluator_id"], "repeat_index": int(r.get("repeat", 0)),
+            "evaluator_id": base["evaluator_id"],
+            "asr_backend": base.get("asr_backend") or os.environ.get("YUE2_ASR_BACKEND", "transformers-rocm-fallback"),
+            "repeat_index": int(r.get("repeat", 0)),
             "status": "complete" if value.get("status") == "complete" else value.get("status"),
             "finish_reason": "+".join(finish_reasons) if finish_reasons else None,
             "eos": (not truncated) and all(x != "length" for x in finish_reasons),
@@ -219,6 +222,7 @@ def main() -> int:
                 "audio_flac_sha256": flac_sha,
                 "prepared_mp3_sha256": prepared_sha,
                 "evaluator_id": args.evaluator_id,
+                "asr_backend": os.environ.get("YUE2_ASR_BACKEND", "transformers-rocm-fallback"),
             }
             metrics = row.get("metrics", {})
             metric_vals = {}
@@ -238,6 +242,7 @@ def main() -> int:
                     "prepared_mp3_sha256": base["prepared_mp3_sha256"],
                     "metric": "PER", "value": metric_vals["PER"],
                     "value_percent": (100.0 * per_clean["per"]) if metric_vals["PER"] is not None else None,
+                    "asr_backend": base["asr_backend"],
                     "unit": "fraction", "numerator": per_clean["edits"],
                     "denominator": per_clean["reference_phonemes"],
                     "sub_scores": {"best_repeat": per_clean["best_repeat"],

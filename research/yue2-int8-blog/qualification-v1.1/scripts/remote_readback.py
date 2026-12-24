@@ -122,5 +122,10 @@ def readback_path(path: str, ref: str) -> bytes:
     return gh_api_raw(f"{Q_REL}/{path}", ref)
 
 
+def readback_repo_path(path: str, ref: str) -> bytes:
+    """Read any repository path (not only under Q) at a fixed commit SHA."""
+    return gh_api_raw(path.lstrip("/"), ref)
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()

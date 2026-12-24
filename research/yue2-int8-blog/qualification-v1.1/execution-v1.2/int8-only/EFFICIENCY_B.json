@@ -1,0 +1,179 @@
+{
+  "generation": {
+    "candidates_per_hour_generation_wall": 8.974321115379961,
+    "n": 5,
+    "n_local_expected": 5,
+    "nesting_note": "ABC+semantic+NAR+VAE are inside client_wall_s; never sum stages with wall. transition_seconds is included in semantic/prefill timing where applicable; use client wall and audio for overall RTF.",
+    "overall_RTF_sum_wall_over_sum_audio": 1.510113547977453,
+    "overall_realtime_multiplier": 0.662201859813346,
+    "p50_RTF": 1.4931412523913168,
+    "p50_audio_seconds": 252.99866666666668,
+    "p50_client_wall_s": 377.762746,
+    "p95_RTF": 1.6394722744781083,
+    "p95_audio_seconds": 305.9746666666667,
+    "p95_client_wall_s": 502.60997699999996,
+    "peak_vram_bytes_max": 45894455296,
+    "peak_vram_bytes_median": 41550766080,
+    "records": [
+      {
+        "abc_output_tokens": 2474,
+        "abc_s": 55.30432922707405,
+        "abc_tps": 44.73429177383208,
+        "attention": "flash_sliced",
+        "audio_seconds": 316.8786666666667,
+        "client_wall_s": 526.58278,
+        "execution_label": "cuda_graph",
+        "nar_s": 172.59627826407086,
+        "peak_vram_bytes": 41858994176,
+        "realtime_multiplier": 0.6017642025184847,
+        "rtf": 1.6617804711792945,
+        "sampler": "deepselect",
+        "semantic_output_tokens": 7923,
+        "semantic_s": 349.11374502198305,
+        "semantic_tps": 22.694609172437776,
+        "server_inference_s": 526.5523146240739,
+        "slot_id": "B_p187_c0",
+        "transition_s": 0.04293538397178054,
+        "vae_decode_s": 4.626543284044601,
+        "vae_write_s": 0.1996841779910028
+      },
+      {
+        "abc_output_tokens": 1580,
+        "abc_s": 33.34265431307722,
+        "abc_tps": 47.386749272097184,
+        "attention": "flash_sliced",
+        "audio_seconds": 251.19866666666667,
+        "client_wall_s": 354.925543,
+        "execution_label": "cuda_graph",
+        "nar_s": 116.13491967599839,
+        "peak_vram_bytes": 31843782656,
+        "realtime_multiplier": 0.7077503200908442,
+        "rtf": 1.4129276548707796,
+        "sampler": "deepselect",
+        "semantic_output_tokens": 6281,
+        "semantic_s": 235.41912594402675,
+        "semantic_tps": 26.680075269217383,
+        "server_inference_s": 354.9015863010427,
+        "slot_id": "B_p187_c1",
+        "transition_s": 0.03914585697930306,
+        "vae_decode_s": 3.176015860051848,
+        "vae_write_s": 0.1604363409569487
+      },
+      {
+        "abc_output_tokens": 2155,
+        "abc_s": 47.22357233194634,
+        "abc_tps": 45.63398941638646,
+        "attention": "flash_sliced",
+        "audio_seconds": 262.3586666666667,
+        "client_wall_s": 406.718765,
+        "execution_label": "cuda_graph",
+        "nar_s": 131.51179723499808,
+        "peak_vram_bytes": 34683301888,
+        "realtime_multiplier": 0.6450616230275648,
+        "rtf": 1.5502394876733632,
+        "sampler": "deepselect",
+        "semantic_output_tokens": 6560,
+        "semantic_s": 271.71295786404517,
+        "semantic_tps": 24.143125346573918,
+        "server_inference_s": 406.6938500920078,
+        "slot_id": "B_p175_c0",
+        "transition_s": 0.040869890013709664,
+        "vae_decode_s": 3.2976391330594197,
+        "vae_write_s": 0.15971347503364086
+      },
+      {
+        "abc_output_tokens": 1966,
+        "abc_s": 42.82460901199374,
+        "abc_tps": 45.90818329361487,
+        "attention": "flash_sliced",
+        "audio_seconds": 252.99866666666668,
+        "client_wall_s": 377.762746,
+        "execution_label": "cuda_graph",
+        "nar_s": 118.95083468907978,
+        "peak_vram_bytes": 41550766080,
+        "realtime_multiplier": 0.6697290014581445,
+        "rtf": 1.4931412523913168,
+        "sampler": "deepselect",
+        "semantic_output_tokens": 6326,
+        "semantic_s": 254.79340983298607,
+        "semantic_tps": 24.827957693829738,
+        "server_inference_s": 377.73775324004237,
+        "slot_id": "B_p175_c1",
+        "transition_s": 0.040440098964609206,
+        "vae_decode_s": 3.818365119979717,
+        "vae_write_s": 0.16090820007957518
+      },
+      {
+        "abc_output_tokens": 1686,
+        "abc_s": 34.714587635942735,
+        "abc_tps": 48.5674788270955,
+        "attention": "flash_sliced",
+        "audio_seconds": 244.75866666666667,
+        "client_wall_s": 339.732913,
+        "execution_label": "cuda_graph",
+        "nar_s": 107.72193760494702,
+        "peak_vram_bytes": 45894455296,
+        "realtime_multiplier": 0.7204443764524713,
+        "rtf": 1.388032209959198,
+        "sampler": "deepselect",
+        "semantic_output_tokens": 6120,
+        "semantic_s": 228.51788862794638,
+        "semantic_tps": 26.781273171852508,
+        "server_inference_s": 339.70748031896073,
+        "slot_id": "B_p004_c0",
+        "transition_s": 0.03855392104014754,
+        "vae_decode_s": 3.3019992869812995,
+        "vae_write_s": 0.14840137003920972
+      }
+    ],
+    "stage_means_s": {
+      "abc_s": 42.68195050400682,
+      "nar_s": 129.38315349381884,
+      "semantic_s": 267.91142545819747,
+      "transition_s": 0.040389030193910005,
+      "vae_decode_s": 3.644112536823377,
+      "vae_write_s": 0.16582871282007544
+    },
+    "sum_audio_seconds": 1328.1933333333334,
+    "sum_client_wall_s": 2005.722747
+  },
+  "non_claims": [
+    "No A/B or historical speedup ratio is computed.",
+    "Fallback attention/sampler/NAR configuration is disclosed; these absolute numbers are not a kernel-speedup attribution."
+  ],
+  "schema": "yue2-qual-b-only-efficiency/1",
+  "scope": "arm B only; local valid timing records when state supplied",
+  "scoring_local_receipts": {
+    "by_metric": {
+      "allmusiccaps": {
+        "mean_s": 0.9668428257806226,
+        "n_receipts_with_time": 5,
+        "sum_s": 4.834214128903113
+      },
+      "mulan": {
+        "mean_s": 3.052627888764255,
+        "n_receipts_with_time": 5,
+        "sum_s": 15.263139443821274
+      },
+      "per": {
+        "batch_seconds_observed": [
+          1067.254761
+        ],
+        "mean_per_candidate_s": 213.4509522,
+        "n_receipts_with_time": 5,
+        "sum_batch_s": 1067.254761
+      },
+      "q3o": {
+        "mean_s": 69.87704412320163,
+        "n_receipts_with_time": 5,
+        "sum_s": 349.38522061600816
+      },
+      "songbench": {
+        "mean_s": 262.79704677341505,
+        "n_receipts_with_time": 5,
+        "sum_s": 1313.9852338670753
+      }
+    },
+    "note": "Provider seconds from local frozen-evaluator receipts; PER batch_seconds counts one candidate batch, so means are reported as observed, not multiplied into a promise."
+  }
+}

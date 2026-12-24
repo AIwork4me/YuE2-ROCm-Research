@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Resume-safe wrapper: every stage skips hash-verified completed entries.
+# HISTORICAL two-arm wrapper. Disabled for the active int8-only campaign so a
+# stale `resume.sh all` cannot run A/mechanism work behind the B-only scheduler.
 set -euo pipefail
+if [ "${YUE2_ALLOW_LEGACY_Q:-0}" != "1" ]; then
+  echo "Legacy two-arm resume.sh is disabled for execution-v1.2/int8-only. Use: source \$YUE2_QUAL_STATE/env.sh && bash scripts/resume_full_campaign.sh" >&2
+  exit 2
+fi
 Q="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 stage="${1:-all}"
 shift || true

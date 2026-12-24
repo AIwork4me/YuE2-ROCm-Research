@@ -19,6 +19,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Q / "scripts"))
+import b_only  # noqa: E402
 ALL_METRICS = ("per", "songbench", "mulan", "allmusiccaps", "q3o")
 
 
@@ -134,8 +136,9 @@ def main() -> int:
                     help="separate output root for Q3O pass (default: <scores-root>/q3o_runs)")
     ap.add_argument("--eval-root", type=Path,
                     default=Path(os.environ.get("WSB_EVAL_ROOT", "evaluator/wsb_eval_rocm")))
-    ap.add_argument("--metrics", default="per,songbench,mulan,allmusiccaps")
-    ap.add_argument("--arms", default="A,B")
+    ap.add_argument("--metrics", default="per,songbench,mulan,allmusiccaps,q3o")
+    ap.add_argument("--arms", default="B")
+    ap.add_argument("--mode-file", type=Path, default=None)
     ap.add_argument("--mode", default="shard")
     ap.add_argument("--per-python", type=Path, default=None)
     ap.add_argument("--eval-python", type=Path, default=None)
@@ -159,6 +162,19 @@ def main() -> int:
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
     if any(a not in ("A", "B") for a in arms) or len(arms) != len(set(arms)):
         raise SystemExit(f"invalid arms {args.arms!r}")
+    # Persistent B-only campaign mode. When present (all production runs), it
+    # overrides any stale --arms/env and rejects A or non-five-metric paths.
+    mode_candidate = args.mode_file or (
+        Path(os.environ["YUE2_CAMPAIGN_MODE_FILE"]) if os.environ.get("YUE2_CAMPAIGN_MODE_FILE")
+        else (state / "campaign_mode.json" if (state / "campaign_mode.json").is_file() else None))
+    if mode_candidate is not None:
+        mode_file, mode = b_only.ensure_mode_file(state, Q, explicit=Path(mode_candidate))
+        b_only.enforce_environment(mode_file, state)
+        if arms != ["B"]:
+            raise SystemExit(f"B-only campaign mode forbids scoring arms={arms!r}; allowed ['B']")
+        if set(requested) - set(b_only.METRICS):
+            raise SystemExit(f"B-only campaign mode forbids metrics={requested!r}")
+        arms = ["B"]
     main_metrics = tuple(m for m in requested if m != "q3o")
     q3o_separate = ("q3o" in requested) and bool(main_metrics)
     if not main_metrics:
@@ -275,6 +291,9 @@ def main() -> int:
 
     try:
         for arm in arms:
+            if mode_candidate is not None and arm != "B":
+                fail(arm, "mode", "A_not_allowed_in_b_only")
+                continue
             inp = state / f"evaluation_inputs_{arm}.jsonl"
             adapter_root = state / "eval_views" / arm if arm == "B" else None
             adapter_manifest = state / "eval_views" / f"adapter_manifests_{arm}.jsonl" if arm == "B" else None

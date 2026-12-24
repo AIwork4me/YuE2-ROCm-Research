@@ -10,6 +10,16 @@ if [ -f "${ENV_FILE}" ]; then
   # shellcheck disable=SC1090
   source "${ENV_FILE}"
 fi
+# Fixed AFTER env.sh: persistent B-only mode, fail closed on any drift.
+mkdir -p "${STATE}/logs" "${STATE}/locks" "${STATE}/runtime"
+MODE_FILE="${YUE2_CAMPAIGN_MODE_FILE:-${STATE}/campaign_mode.json}"
+if [ ! -f "${MODE_FILE}" ]; then
+  cp "${Q}/execution-v1.2/int8-only/campaign_mode.json" "${MODE_FILE}"
+fi
+export YUE2_CAMPAIGN_MODE_FILE="${MODE_FILE}"
+export YUE2_ARMS=B
+export YUE2_SCORE_METRICS=per,songbench,mulan,allmusiccaps,q3o
+python3 "${Q}/scripts/b_only.py" check --mode-file "${MODE_FILE}" >/dev/null
 export YUE2_QUAL_STATE="${STATE}"
 PY="${YUE2_PYTHON:-python3}"
 STATE_FILE="${STATE}/runtime/supervisor_state.json"

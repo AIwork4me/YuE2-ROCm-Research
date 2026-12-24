@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Single entry point for Q. Subcommands: status | vae | mechanism | wsb | score | all
+# HISTORICAL Q entry point. Non-status subcommands are disabled for the active
+# B-only execution unless explicitly re-enabled by an operator.
 set -euo pipefail
 Q="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cmd="${1:-status}"
+if [ "${cmd}" != "status" ] && [ "${YUE2_ALLOW_LEGACY_Q:-0}" != "1" ]; then
+  echo "Legacy two-arm/mechanism run_all.sh subcommand '${cmd}' is disabled for execution-v1.2/int8-only. Use scripts/resume_full_campaign.sh." >&2
+  exit 2
+fi
 STATE="${YUE2_QUAL_STATE:-qualification-state}"
 LOG_DIR="${STATE}/logs"
 mkdir -p "${LOG_DIR}" "${STATE}"
@@ -11,7 +17,6 @@ export MODEL_ROOT="${MODEL_ROOT:-models}"
 export INT8_LINK_ROOT="${INT8_LINK_ROOT:-models_int8}"
 export TORCH_EXTENSIONS_DIR="${TORCH_EXTENSIONS_DIR:-torch_extensions}"
 
-cmd="${1:-status}"
 case "$cmd" in
   status)
     python3 "${Q}/scripts/update_status.py" --state-root "${STATE}" "${@:2}"

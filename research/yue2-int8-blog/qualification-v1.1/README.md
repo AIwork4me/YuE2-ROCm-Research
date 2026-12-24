@@ -1,5 +1,24 @@
 # YuE2 INT8 1.2 — AMD Blog Scientific Qualification (W7900D)
 
+> **ACTIVE B-ONLY CAMPAIGN (`execution-v1.2/int8-only`)** — only arm **B**
+> (YuE2-3B + published INT8 H128 delta + fused HIP activation quantization) is
+> generated/scored; **new A/R jobs = 0**. Frozen B roster: 384 slots; ASR
+> 1,536 repeats; candidate metric values 1,920; selected 192 / 960 values.
+> Entry points:
+> [`SCOPE.md`](execution-v1.2/int8-only/SCOPE.md) ·
+> [`LIVE_PROGRESS.md`](execution-v1.2/int8-only/LIVE_PROGRESS.md) ·
+> [`STATUS.json`](execution-v1.2/int8-only/STATUS.json) ·
+> [`SCOREBOARD.md`](execution-v1.2/int8-only/SCOREBOARD.md) ·
+> [`candidate_scores_B.csv`](execution-v1.2/int8-only/candidate_scores_B.csv) ·
+> [`selected_192_B.csv`](execution-v1.2/int8-only/selected_192_B.csv) ·
+> [`BLOG_CLAIMS.md`](execution-v1.2/int8-only/BLOG_CLAIMS.md) ·
+> [`ACCELERATION_AUDIT.md`](execution-v1.2/int8-only/ACCELERATION_AUDIT.md) ·
+> [`EVIDENCE_INDEX.md`](execution-v1.2/int8-only/EVIDENCE_INDEX.md).
+> Public-only B acceptance: `python3 scripts/validate_public_B.py --mode PARTIAL|FINAL`.
+>
+> **Historical two-arm material below** is retained for traceability only. It
+> does not enter B-only denominators, ETA, final verdict or Blog claims.
+
 Root: `research/yue2-int8-blog/qualification-v1.1/` (Q). Hardware:
 **AMD Radeon PRO W7900D** (gfx1100, 48 GB). The frozen protocol/report numbers
 below refer to the original ROCm 10.1 / PyTorch 2.14 qualification host; the
@@ -8,15 +27,11 @@ platform adaptations in [`RECOVERY_LOG.md`](RECOVERY_LOG.md). ROCm internal
 comparison only; no NVIDIA/CUDA equivalence claimed. Branch
 `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
-**Focus override (2026-12-24):** BF16 baseline generation paused per user directive; supervisor focuses on **INT8 arm B** generation and five-metric evaluation (`YUE2_ARMS=B`), retaining all existing A baseline evidence.
+**Historical two-arm note:** earlier two-arm Q reports below are frozen history;
+the active B-only campaign is under `execution-v1.2/int8-only/` and overrides
+all progress/ETA/verdict views. Missing scores are `PENDING`, never zero.
 
-**Current stage:** `PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE`. Live
-execution state, Beijing timestamps, supervisor heartbeat and ETA are in
-[`LIVE_PROGRESS.md`](LIVE_PROGRESS.md) · [`CAMPAIGN_STATE.json`](CAMPAIGN_STATE.json)
-· [`STATUS.json`](STATUS.json). Execution tools and recovery runbook are under
-[`execution-v1.2/`](execution-v1.2/). Missing scores are `PENDING`, never zero.
-
-## Top-line coverage and scores (provisional, dynamically updated)
+## Historical two-arm Q coverage and scores (not B-only denominators)
 
 | Area | Completed / planned | Key numbers (latest verified state) |
 |---|---|---|

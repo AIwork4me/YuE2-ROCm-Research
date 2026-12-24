@@ -98,11 +98,18 @@ def main() -> int:
     ap.add_argument("--int8-model", type=Path, default=Path(os.environ.get("INT8_LINK_ROOT", "models_int8")) / "yue2-3b")
     ap.add_argument("--vae-dir", type=Path, default=Path(os.environ.get("MODEL_ROOT", "models")) / "YuE2-Vae")
     ap.add_argument("--max-semantic", type=int, default=0)
+    ap.add_argument("--arms", default="R,B",
+                    help="comma-separated subset of R,B (default B-only audit; A is forbidden unless explicitly requested)")
     ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--skip-workers", action="store_true")
     args = ap.parse_args()
+    arms = [a.strip() for a in args.arms.split(",") if a.strip()]
+    if any(a not in ("A", "R", "B") for a in arms) or len(set(arms)) != len(arms):
+        raise SystemExit(f"invalid --arms {args.arms!r}")
+    if "A" in arms and os.environ.get("YUE2_ALLOW_LEGACY_Q") != "1":
+        raise SystemExit("arm A replay is disabled in B-only mode (set YUE2_ALLOW_LEGACY_Q=1 only for historical audit)")
     args.root.mkdir(parents=True, exist_ok=True)
-    for arm in (() if args.skip_workers else ("A", "R", "B")):
+    for arm in (() if args.skip_workers else tuple(arms)):
         out_dir = args.root / arm
         out_dir.mkdir(parents=True, exist_ok=True)
         cmd = [args.python, str(Q / "scripts" / "forced_replay_worker.py"),
@@ -114,8 +121,11 @@ def main() -> int:
         subprocess.run(cmd, check=True,
                        stdout=(out_dir / "worker.log").open("w"))
         # keep only compact top rows separate; delete giant logits after both comparisons later?
-    summary = {"schema": "yue2-qual-forced-replay-comparison/1", "pairs": {}}
+    summary = {"schema": "yue2-qual-forced-replay-comparison/1",
+               "arms_run": arms, "pairs": {}}
     for a, b in (("A", "R"), ("A", "B"), ("R", "B")):
+        if not (args.root / a / "worker_result.json").is_file() or not (args.root / b / "worker_result.json").is_file():
+            continue
         res = compare_pair(args.root / a, args.root / b,
                            args.root / f"compare_{a}_{b}.json")
         summary["pairs"][f"{a}_vs_{b}"] = {k: v for k, v in res.items() if k != "phases"}
@@ -124,7 +134,7 @@ def main() -> int:
                                              "step_time_ratio_ref_over_cand")}, flush=True)
     (args.root / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     # remove large logits after analyses to save disk; top rows retained in worker_result
-    for arm in ("A", "R", "B"):
+    for arm in arms:
         lp = args.root / arm / "logits.npy"
         if lp.is_file():
             lp.unlink()

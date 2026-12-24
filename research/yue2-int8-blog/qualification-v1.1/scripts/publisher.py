@@ -74,6 +74,8 @@ class Publisher:
         self.pub_state = state / "publisher" / "state.json"
         self.receipts = state / "wsb" / "ledger" / "readback_receipts.jsonl"
         self.lock_path = state / "publisher" / "publish.lock"
+        self.b_only = bool((state / "campaign_mode.json").is_file()
+                           or os.environ.get("YUE2_CAMPAIGN_MODE_FILE"))
 
     def lock(self):
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -140,6 +142,11 @@ class Publisher:
                              "--state-root", str(self.state)])
         self.run_helper([str(self.q / "scripts" / "update_scoreboard.py"),
                          "--root", str(self.q)])
+        # Independent B-only public views (the only tables used for the PR top,
+        # progress, ETA, final verdict and Blog claims).
+        self.run_helper([str(self.q / "scripts" / "b_only_report.py"),
+                         "--root", str(self.q),
+                         "--state-root", str(self.state)])
 
     def stage_reviewed(self) -> None:
         # Explicitly add the public Q tree and exclude local caches; the Q
@@ -214,7 +221,12 @@ class Publisher:
             p = git(self.repo, "diff", "--name-only", diff_range, check=False)
         paths = [ln for ln in p.stdout.splitlines()
                  if ln.startswith(PUB_Q_REL + "/") and (self.q / ln[len(PUB_Q_REL) + 1:]).is_file()]
-        for mandatory in ("STATUS.json", "SCOREBOARD.md", "SCOREBOARD.csv"):
+        for mandatory in ("STATUS.json", "SCOREBOARD.md", "SCOREBOARD.csv",
+                          "execution-v1.2/int8-only/STATUS.json",
+                          "execution-v1.2/int8-only/LIVE_PROGRESS.md",
+                          "execution-v1.2/int8-only/SCOREBOARD.md",
+                          "execution-v1.2/int8-only/candidate_scores_B.csv",
+                          "execution-v1.2/int8-only/selected_192_B.csv"):
             rel = f"{PUB_Q_REL}/{mandatory}"
             if (self.q / mandatory).is_file() and rel not in paths:
                 paths.append(rel)
@@ -259,7 +271,11 @@ class Publisher:
     def local_completed_unique(self) -> tuple[int, list[str]]:
         rows = load_jsonl(self.ledger / "completed.jsonl")
         latest = {}
+        # execution-v1.2/int8-only is persistently B-only: historical A rows
+        # remain in ledgers but never enter B-only publication acceptance.
         for r in rows:
+            if self.b_only and (r.get("arm") != "B" or not str(r.get("slot_id", "")).startswith("B_")):
+                continue
             latest[f"{r.get('arm')}:{r.get('slot_id')}"] = r
         return len(latest), sorted(latest)
 
@@ -269,8 +285,10 @@ class Publisher:
         try:
             raw = self.remote_read("evidence/shards/shard_index.json", head)
             idx = json.loads(raw)
-            remote_ids = sorted(set(idx.get("published_record_hashes", {}).keys()) or
-                                set(idx.get("published_slot_ids", [])))
+            all_ids = set(idx.get("published_record_hashes", {}).keys()) or \
+                set(idx.get("published_slot_ids", []))
+            remote_ids = sorted(x for x in all_ids
+                                if (not self.b_only or str(x).startswith("B:")))
         except Exception as exc:
             summary = {"verified_utc": utcnow(), "commit": head, "local_unique": local_n,
                        "remote_unique": 0, "pending_unique": local_n,
@@ -280,10 +298,13 @@ class Publisher:
         local_set, remote_set = set(local_ids), set(remote_ids)
         summary = {
             "verified_utc": utcnow(), "commit": head,
+            "scope": "B-only" if self.b_only else "legacy-multi-arm",
             "local_unique": local_n, "remote_unique": len(remote_ids),
             "pending_unique": len(local_set - remote_set),
             "pending_slot_ids": sorted(local_set - remote_set)[:50],
             "remote_has_unpublished_local": len(remote_set - local_set),
+            "expected_B_slots": 384,
+            "formal_valid_B_slots_complete": len(remote_set & local_set) == 384 and len(local_set) == 384,
         }
         atomic_json(self.state / "publisher" / "remote_verified.json", summary)
         return summary

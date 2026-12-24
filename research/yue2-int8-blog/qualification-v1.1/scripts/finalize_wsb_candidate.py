@@ -50,6 +50,33 @@ def identity(value) -> str:
                                      separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+def canonical_config_fingerprint(config: dict, weights: dict) -> str:
+    """Stable B config fingerprint excluding volatile server PID/time/env."""
+    c = {k: v for k, v in config.items()
+         if k not in {"server_identity_digest", "execution_environment"}}
+    return identity({"config": c, "weights": weights})
+
+
+def stable_identity(value, *, _parent: str = ""):
+    """Remove volatile pid/timestamp fields before identity comparison.
+
+    The frozen B config fingerprint must be identical across server restarts
+    and candidate slots; PIDs, capture/start times and worker PIDs never enter
+    the comparison identity.
+    """
+    if isinstance(value, dict):
+        out = {}
+        for k, v in value.items():
+            if k in {"pid", "captured_utc", "server_started_utc", "heartbeat_utc",
+                     "started_utc", "finished_utc", "timestamp_utc"}:
+                continue
+            out[k] = stable_identity(v, _parent=k)
+        return out
+    if isinstance(value, list):
+        return [stable_identity(v, _parent=_parent) for v in value]
+    return value
+
+
 def write_json(path: Path, value) -> None:
     tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
@@ -247,7 +274,7 @@ def main() -> int:
                 "sha256": EXPECTED["delta_sha"],
                 "bytes": delta_files["ar_int8.safetensors"]["bytes"]}},
         }
-    server_identity_digest = identity([identity_obj])
+    server_identity_digest = identity([stable_identity(identity_obj)])
     config = {
         "generation": GENERATION, "overrides": {},
         "cot": "full", "cfg_scale": 1.0,
@@ -277,6 +304,7 @@ def main() -> int:
                           if args.arm == "B" else None),
     }
     write_json(cand / "config.json", config)
+    canonical_fp = canonical_config_fingerprint(config, weights)
     request_identity = identity({"request": request, "config": config, "weights": weights})
 
     abc_stop = stop_info(timing.get("abc") or {}, 4096)
@@ -338,6 +366,7 @@ def main() -> int:
             "release_variant": args.vae_release,
         },
         "server_identity_digest": server_identity_digest,
+        "canonical_config_fingerprint": canonical_fp,
         "quantization": quantization,
         "adapter_required": args.arm == "B",
     }

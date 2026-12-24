@@ -1,0 +1,311 @@
+{
+  "arms": [
+    "B"
+  ],
+  "b_configuration": {
+    "MIOPEN_FIND_MODE": "FAST",
+    "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+    "SGLANG_YUE2_EAGER_DECODE": "auto",
+    "SGLANG_YUE2_FAST_NAR": "1",
+    "SGLANG_YUE2_FAST_SAMPLER": "1",
+    "SGLANG_YUE2_INT8": "1",
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1",
+    "SGLANG_YUE2_INT8_KEEP_BF16": "*.v,17.down,9.down,16.down",
+    "SGLANG_YUE2_INT8_LM_HEAD": "0",
+    "SGLANG_YUE2_INT8_SCOPE": "all",
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_NAR_QUERY_CHUNK": "auto",
+    "SGLANG_YUE2_ROCM_ATEN_FLASH": "sliced",
+    "delta_weight_tensors": 165,
+    "lm_head": "bf16",
+    "nar": "bf16",
+    "patched_modules": 165,
+    "prefill": "bf16",
+    "vae": "fp32 legacy core=1024 halo=16",
+    "weight_scale_tensors": 165
+  },
+  "blog_b_identity_frozen": true,
+  "campaign": "execution-v1.2/int8-only",
+  "current_container_evidence": true,
+  "current_evidence": {
+    "activation_numerics": "evidence/current/activation_numerics_current.json",
+    "activation_numerics_summary": {
+      "code_exact_agreement": 0.9998806063122924,
+      "code_max_abs_diff": 1,
+      "dequant_relative_l2_max": 0.0016755200922489166,
+      "scale_max_rel_diff": 1.0587119447791338e-07,
+      "total_code_mismatches": 736,
+      "total_codes": 6164480
+    },
+    "activation_tolerance_check": {
+      "code_agreement_ok": true,
+      "code_max_diff_ok": true,
+      "dequant_rel_l2_ok": false,
+      "edge_scale_rel_diff_ok": true,
+      "gemv_exact_ok": true,
+      "gemv_rel_l2_ok": true,
+      "scale_rel_diff_ok": true
+    },
+    "current_container_numeric_lossless_pass": false,
+    "dynamic_trace": "evidence/current/trace_B_summary.json",
+    "dynamic_trace_counts": {
+      "abc_output_tokens": 32,
+      "bf16_gemv_launches_total": 3169,
+      "decode_steps_reported": 96,
+      "fused_quant_duration_us": 30464.328,
+      "fused_quant_launches_total": 10791,
+      "fused_quant_per_decode_step": 112.40625,
+      "int8_gemv_duration_us": 533867.878,
+      "int8_gemv_launches_total": 16335,
+      "int8_gemv_per_decode_step": 170.15625,
+      "semantic_output_tokens": 64
+    },
+    "dynamic_trace_events": "evidence/current/trace_B_gpu_events.jsonl.gz",
+    "dynamic_trace_identity": "evidence/current/trace_B_identity.json",
+    "dynamic_trace_reconciliation": {
+      "export_bytes": 7635121,
+      "export_sha256": "c0bb8a105c72f2c45eb20b907f1adb7e359a3c3c04766afb1951dce5c997f042",
+      "exported_gpu_event_rows": 244692,
+      "gpu_events_filtered": 244692,
+      "raw_kernel_csv_rows": 493396,
+      "raw_trace_events": 493396,
+      "rows_outside_formal_window": 248704,
+      "summary_kernel_dispatch_sum": 244692,
+      "unique_gpu_kernel_names": 105
+    },
+    "dynamic_trace_stage_counts": {
+      "AR_ABC_plus_prefill": {
+        "busy_union_us": 406785.651,
+        "gemv_bf16": 746,
+        "gemv_int8": 3845,
+        "gpu_events": 47490,
+        "quant_fused": 2540
+      },
+      "AR_semantic": {
+        "busy_union_us": 1485912.327,
+        "gemv_bf16": 2350,
+        "gemv_int8": 12113,
+        "gpu_events": 153121,
+        "quant_fused": 8002
+      },
+      "AR_transition": {
+        "busy_union_us": 36743.889,
+        "gemv_bf16": 73,
+        "gemv_int8": 377,
+        "gpu_events": 4466,
+        "quant_fused": 249
+      },
+      "NAR": {
+        "busy_union_us": 976923.694,
+        "gemv_bf16": 0,
+        "gemv_int8": 0,
+        "gpu_events": 39124,
+        "quant_fused": 0
+      },
+      "VAE_decode": {
+        "busy_union_us": 21154.573,
+        "gemv_bf16": 0,
+        "gemv_int8": 0,
+        "gpu_events": 491,
+        "quant_fused": 0
+      }
+    },
+    "forced_replay_R_B": "evidence/current/forced_replay_R_B_current.json",
+    "forced_replay_R_B_meta": {
+      "abc_tokens_sha256": "dde71286e19c774945f609e3c2ceb92910b9fa9ecc8dee2bb4367016ba854cc1",
+      "arm_A_run": false,
+      "arms_run": [
+        "R",
+        "B"
+      ],
+      "frozen_thresholds": {
+        "relative_l2_max": 0.01,
+        "top1_min": 0.99
+      },
+      "historical_full_1154_step": {
+        "relative_l2_max": 0.07348810762749004,
+        "thresholds_pass": false,
+        "top1_match_rate": 0.9488734835355286
+      },
+      "note": "Current-container short pinned trajectory R/B component check; A was not run. Historical 1154-step full trajectory remains a threshold failure.",
+      "relative_l2_max": 0.05745270693216675,
+      "request_sha256": "a019924b452ec4fe133f215dee65f79d2d85fecb219c5d22d90c775d544887b6",
+      "schema": "yue2-qual-b-only-current-forced-replay-meta/1",
+      "semantic_sha256": "60ca13291a0d7f6f195da04b5ee395377463f2f8705caf5af743c2416a6188d5",
+      "steps": 98,
+      "thresholds_pass": false,
+      "top1_match_rate": 0.9693877551020408,
+      "trajectory_alias": "verification/artifacts_int8 (pinned int8 clean verification trajectory)"
+    },
+    "gemv_same_quant_input": {
+      "by_K": {
+        "2048": {
+          "exact_agreement_min": 1.0,
+          "modules": 140,
+          "relative_l2_max": 0.0
+        },
+        "6144": {
+          "exact_agreement_min": 1.0,
+          "modules": 25,
+          "relative_l2_max": 0.0
+        }
+      },
+      "exact_agreement_mean": 1.0,
+      "exact_agreement_min": 1.0,
+      "max_abs_diff_max": 0.0,
+      "modules_checked": 165,
+      "relative_l2_max": 0.0
+    },
+    "hashes": {
+      "activation_numerics_current.json": "1a049b7ae2cb252595347e68ef5d267fe6eb1f2c37f7abfcbd82ffef7454ed9c",
+      "forced_replay_R_B_current.json": "0c10b94095ac497c8371e795b69bcf7df0b7eddef86275121a60787d596405fd",
+      "forced_replay_R_B_current_meta.json": "7365bc4c4a9d7c7a533fb398b45106eeccc54fd98ceb4b3da0914ff2b116fab9",
+      "trace_B_gpu_events.jsonl.gz": "c0bb8a105c72f2c45eb20b907f1adb7e359a3c3c04766afb1951dce5c997f042",
+      "trace_B_identity.json": "3e3747a8fb9a14392acfa083fd7a93636c720d7602b1d88db6c9319f0814e0d3",
+      "trace_B_summary.json": "4b82d51dfbaa81975ccd6045944ac7be5aaa1b6f54dc7b992b7d6104cc0d8fb2",
+      "vae_v1_current.json": "aecd4a80980d8f0e27971efa7530f21533c6f74bfb0f1a2ec397e47169377c54"
+    },
+    "note": "Current-container recheck completed; frozen numerical thresholds still fail (activation dequant L2 1.6755e-3 > 1e-4; current short R/B top1 0.9694 < 0.99 and rel L2 0.05745 > 0.01; historical full 1154-step also fails). Do not claim lossless.",
+    "static_isa": "evidence/isa_current/static_isa.json",
+    "vae_v1": "evidence/current/vae_v1_current.json",
+    "vae_v1_summary": {
+      "core_frames": 1024,
+      "decode_cpu_median_s": 2.93147,
+      "execution_environment": {
+        "MIOPEN_FIND_MODE": "FAST",
+        "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+        "core_frames": 1024,
+        "dtype": "float32",
+        "halo_frames": 16,
+        "release_variant": "legacy"
+      },
+      "first_call_seconds": 3.76173,
+      "gpu_median_s": 2.89415,
+      "halo_frames": 16,
+      "reproduced_candidate": {
+        "audio_seconds": 251.19866666666667,
+        "candidate_flac_sha256": "8206b69a24c15e06d1ec769784d5e53ff0e255017fbd666690c87260f4fd1ef9",
+        "candidate_pcm24_samples_sha256": "415e76364deb6483b33c7f9e7639c8a0b4678e5e8bb08101e618f1c797fd63c4",
+        "frames": 12057536,
+        "latent_sha256": "06e302506fed69662b55f2bd9ee1f44855f849c44cc7493ed854c1db29499c3f",
+        "max_abs_pcm24_lsb": 0,
+        "pcm24_bit_equal": true,
+        "redecoded_pcm24_samples_sha256": "415e76364deb6483b33c7f9e7639c8a0b4678e5e8bb08101e618f1c797fd63c4",
+        "shape_match": true,
+        "slot_id": "B_p187_c1"
+      }
+    }
+  },
+  "extensions": {
+    "A_bf16_gemv_control_only": {
+      "gfx1100_code_object_sha256": "d9d104802a1ece39cd909e7fe700ff8cf2512f55ac7075f5c8a5b59496fa1937",
+      "host_so_bytes": 356816,
+      "host_so_sha256": "6effd0bb3508285847d2cc44a97ff7d1664dd466e53f5b088a5935ec2f6aad48",
+      "note": "extension object is present for control/audit only; no new A job was run",
+      "static_dot4_count": 0,
+      "static_wmma_int8_count": 0
+    },
+    "B_int8_block_gemv": {
+      "compiler_instruction_note": "nvcc/hipcc 7.2.4 lowers signed amd_mixed_dot(char4,char4,int32,false) to v_dot4_i32_iu8 with neg_lo:[1,1,0] modifiers; the old ROCm-10.1 build spelled it v_dot4_i32_i8. Semantics are checked by the numeric harness; no WMMA is used.",
+      "extension_version": "12c4e7fc6b19df56",
+      "gfx1100_code_object_bytes": 12264,
+      "gfx1100_code_object_sha256": "62a7b5096b8ae08120126f00303112316a7e413110f27e5a65cdc9f2cc40faa6",
+      "host_so_bytes": 388472,
+      "host_so_sha256": "6da0ab8c3151709f4ba9f09e90b088334bd5cf0079320d9f9bb5e15ba0151e38",
+      "static_dot4_count": 16,
+      "static_dot4_opcode": "v_dot4_i32_iu8",
+      "static_wmma_int8_count": 0,
+      "symbols": [
+        "linear",
+        "quantize_act_h128"
+      ]
+    }
+  },
+  "formal_config_fingerprint": {
+    "all_local_equal": true,
+    "distinct_local_fingerprints": [
+      "b643d97bc82974611ed6eff0cf326e77da3d283ab94397b7d2ce2ed6ff923210"
+    ],
+    "excluded_volatile_fields": [
+      "pid",
+      "captured_utc",
+      "server_started_utc",
+      "worker_runtime.pid",
+      "server_identity_digest",
+      "execution_environment"
+    ],
+    "status": "computed from immutable local B candidate config+weights; server_identity_digest/execution_environment excluded"
+  },
+  "hardware": {
+    "gcn_arch": "gfx1100",
+    "gpu": "AMD Radeon PRO W7900D",
+    "gpu_count": 1,
+    "memory_bytes": 51522830336
+  },
+  "model_pins": {
+    "base_model": "m-a-p/YuE2-3B@8f24312f187763b9854adeec87e437e2b03bbff1",
+    "base_safetensors_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "int8_delta": "yiakwy-xpu-team/YuE2-3B-INT8-H128@039ec60a5fafdef914b47962234648cc12e81611",
+    "int8_delta_safetensors_sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+    "vae_legacy": "m-a-p/YuE2-Vae-legacy@b54118f0fc462f08999d1ec07e88817f4ee3f770",
+    "vae_legacy_safetensors_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+  },
+  "patches": {
+    "current_container_flash_float_vs_pinned": {
+      "bytes": 3506,
+      "file": "patches/current-container-flash-float-vs-ce4bdb51.patch",
+      "matches_q_0002": true,
+      "sha256": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2"
+    },
+    "current_container_sglang_vs_pinned": {
+      "bytes": 48311,
+      "file": "patches/current-container-sglang-vs-5a105f03.patch",
+      "scope": "uncommitted current-container changes for flash_sliced/pinned compat vs 5a105f03787dd0e6cea184fcff3353afa9857534",
+      "sha256": "b4cd151ac5ca47de39793e495c87315c24e3444ea68a653eaeed7f538c96dea8"
+    },
+    "q_0001_sglang": {
+      "file": "../../patches/0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch"
+    },
+    "q_0002_flash_float": {
+      "file": "../../patches/0002-flash-float-gfx1100.patch"
+    }
+  },
+  "recorded_utc": "2026-12-24T09:14:00Z",
+  "runtime": {
+    "hip": "7.2.53211",
+    "preregistered_difference": "preregistration was ROCm 10.1.0 / HIP 7.16.26385 / PyTorch 2.14.0+rocm10.1.0; current execution is ROCm 7.2.4 / HIP 7.2.53211 / PyTorch 2.10.0+rocm7.2.4. This is disclosed; no cross-version lossless/speed equivalence claim is made.",
+    "python": "3.12.3",
+    "rocm": "7.2.4",
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833"
+  },
+  "schema": "yue2-qual-b-only-runtime-manifest/1",
+  "software_pins": {
+    "evaluator_bundle_sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd",
+    "evaluator_freeze_commit": "3e8e4d519c784c6d4fefa43d9afd99b702fa4f4b",
+    "evaluator_release": "2026.09.09.2",
+    "flash_float_jit": "yiakwy-xpu-ml-framework-team/flash-float-jit-kernels@ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0",
+    "sglang_current_runtime_source_digest": "e2c0e318c70ba75d2acd72d526dd8d0847eacdb0eb0dae9786072306be5ef68f",
+    "sglang_fork_pinned": "yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork@5a105f03787dd0e6cea184fcff3353afa9857534"
+  },
+  "source_audit": {
+    "SGLANG_YUE2_FUSED_GEMV_reader_hits": 0,
+    "SGLANG_YUE2_JIT_GEMV_ROWS1_reader_hits": 0,
+    "current_ar_graph_capture_active": false,
+    "current_bf16_gemv_rows_per_warp": 4,
+    "current_graphar_attn_backend_observed": "flash_sliced",
+    "current_graphar_fuse_projections_default": false,
+    "current_sampler_observed": "deepselect",
+    "nar_path_observed": "torch/triton fallback (_TorchNARKernels)",
+    "note": "Source audit on current container 2026-12-24; env names for old BF16 B4-Safe are not read by this fork.",
+    "sgl_kernel_available": false
+  },
+  "source_hashes": {
+    "A_bf16_gemv_disassembly_sha256": "2249bbab6dca4150dc2c09e714d19120a15262556f1530e1d7a1400e8949bfbb",
+    "B_int8_gemv_disassembly_sha256": "e84624401ec7e51f819c76b705cce174a667d92f3cb97931c39046f218f8a5ef",
+    "block_int8_gemv.cu": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+    "block_int8_gemv.hip": "f6db22c2c381518ef8e78e1bec73f46c37fca08a39238997ea44533a95b66508",
+    "gemv.cu": "a8a1d04d1cea1cb2a8732738696d4b10146f3debfc83a652868ae0283af16c72",
+    "gemv.hip": "ffe2715ac53ab0d51bd38f8c2fbec30e7f8b3d688e36070eb833f4d0f2d08605",
+    "hip_compat.h": "b49f2d37cd4c9229a1af3552969e57219734d1ff39c3379e63be0569a82c46bb"
+  }
+}
