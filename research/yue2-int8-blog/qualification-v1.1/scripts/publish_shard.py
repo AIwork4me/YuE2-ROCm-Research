@@ -26,6 +26,8 @@ from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
 REPO = Q.parents[2]
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+IS_V12 = D_REL == "execution-v1.2/int8-only"
 
 
 def push_with_retry(repo: Path, branch: str, attempts: int = 8):
@@ -104,7 +106,7 @@ def main() -> int:
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args()
     ledger = Path(os.environ.get("YUE2_QUAL_LEDGER", "qualification-state/wsb/ledger"))
-    shards_dir = Q / "evidence" / "shards"
+    shards_dir = (Q / "evidence" / "shards") if IS_V12 else (Q / D_REL / "evidence" / "shards")
     shards_dir.mkdir(parents=True, exist_ok=True)
     index_path = shards_dir / "shard_index.json"
     index = json.loads(index_path.read_text()) if index_path.is_file() else {
@@ -167,7 +169,7 @@ def main() -> int:
     # Deterministically rebuild the canonical complete view from immutable
     # shards; newest record per unique slot key wins.
     all_rows = canonical_rows(load_shard_rows(shards_dir, index))
-    gen_dir = Q / "evidence" / "generation"
+    gen_dir = (Q / "evidence" / "generation") if IS_V12 else (Q / D_REL / "evidence" / "generation")
     gen_dir.mkdir(parents=True, exist_ok=True)
     runs_tmp = gen_dir / "runs.jsonl.tmp"
     with runs_tmp.open("w") as f:
@@ -187,61 +189,58 @@ def main() -> int:
             w.writerow(r)
         f.flush(); os.fsync(f.fileno())
     slots_tmp.replace(gen_dir / "slots.csv")
-    # status update
+    # status update (v1.2 shared Q status only; v1.3 status is owned by b_only_report)
     status_path = Q / "STATUS.json"
-    status = json.loads(status_path.read_text())
-    status["updated_utc"] = utcnow()
-    gen = status["generation"]
-    gen["wsb_completed_slots"] = len(all_rows)
-    gen["wsb_arm_A_completed"] = sum(1 for r in all_rows if r["arm"] == "A")
-    gen["wsb_arm_B_completed"] = sum(1 for r in all_rows if r["arm"] == "B")
-    by_pair: dict[tuple, set] = {}
-    for r in all_rows:
-        by_pair.setdefault((r["prompt_index"], r["candidate_index"]), set()).add(r["arm"])
-    gen["wsb_pairs_completed"] = sum(1 for v in by_pair.values() if v == {"A", "B"})
-    gen["shards_completed"] = len(index["shards"])
-    status["remote"]["last_uploaded_previous_commit"] = status["remote"].get("last_verified_remote_sha")
-    status_path.write_text(json.dumps(status, indent=2) + "\n")
-    prev_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
-    subprocess.run(["git", "add", str(Q.relative_to(REPO))], cwd=REPO, check=True)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO).returncode != 0:
-        subprocess.run(["git", "commit", "-q", "-m",
-                        f"{args.title}: {len(new)} slots, {len(all_rows)}/768 total"],
-                       cwd=REPO, check=True)
-    new_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
-    if not args.no_push:
-        ok_push, err = push_with_retry(REPO, "validation/yue2-int8-blog-w7900")
-        if not ok_push:
-            print("PUSH_FAILED", err[-1000:])
-            return 2
-        sys.path.insert(0, str(Q / "scripts"))
-        from remote_readback import readback_path
-        ok_all = True
-        for sh in created_shards:
-            remote_bytes = readback_path(f"evidence/shards/{sh['shard']}", new_sha)
-            remote_sha = hashlib.sha256(remote_bytes).hexdigest()
-            ok = remote_sha == sh["sha256"] and len(remote_bytes.splitlines()) == sh["rows"]
-            receipt = {
-                "verified_utc": utcnow(), "commit": new_sha, "previous_commit": prev_sha,
-                "shard": sh["shard"], "sha256": sh["sha256"], "remote_sha256": remote_sha,
-                "rows": sh["rows"], "remote_readback_ok": ok,
-            }
-            ledger.mkdir(parents=True, exist_ok=True)
-            with (ledger / "readback_receipts.jsonl").open("a") as f:
-                f.write(json.dumps(receipt, sort_keys=True) + "\n")
-            if not ok:
-                ok_all = False
-            print(json.dumps(receipt))
-        status["remote"]["last_verified_remote_sha"] = new_sha if ok_all else None
-        status["remote"]["last_uploaded_previous_commit"] = prev_sha
+    prev_sha = None
+    if IS_V12:
+        status = json.loads(status_path.read_text())
+        status["updated_utc"] = utcnow()
+        gen = status["generation"]
+        gen["wsb_completed_slots"] = len(all_rows)
+        gen["wsb_arm_A_completed"] = sum(1 for r in all_rows if r["arm"] == "A")
+        gen["wsb_arm_B_completed"] = sum(1 for r in all_rows if r["arm"] == "B")
+        by_pair: dict[tuple, set] = {}
+        for r in all_rows:
+            by_pair.setdefault((r["prompt_index"], r["candidate_index"]), set()).add(r["arm"])
+        gen["wsb_pairs_completed"] = sum(1 for v in by_pair.values() if v == {"A", "B"})
+        gen["shards_completed"] = len(index["shards"])
+        status["remote"]["last_uploaded_previous_commit"] = status["remote"].get("last_verified_remote_sha")
         status_path.write_text(json.dumps(status, indent=2) + "\n")
-        if not ok_all:
-            return 3
-    else:
-        print(json.dumps({"commit": new_sha, "shards_created": created_shards,
+    if args.no_push:
+        print(json.dumps({"shards_created": created_shards,
                           "rows_published": len(new), "total_unique": len(all_rows),
-                          "pushed": False}))
-    return 0
+                          "pushed": False, "campaign": D_REL}))
+        return 0
+    sys.path.insert(0, str(Q / "scripts"))
+    import github_api_sync as ghs
+    from remote_readback import readback_repo_path
+    msg = (f"{args.title}: {len(new)} slots, {len(all_rows)}/768 total" if IS_V12 else
+           f"{args.title}: {len(new)} B slots, {len(all_rows)}/384 B total")
+    res = ghs.push(REPO, "validation/yue2-int8-blog-w7900", msg)
+    new_sha = res["commit"]
+    ok_all = True
+    for sh in created_shards:
+        rel = f"{Q.relative_to(REPO)}/{(Q / 'evidence' / 'shards' if IS_V12 else Q / D_REL / 'evidence' / 'shards').relative_to(Q)}/{sh['shard']}"
+        rel = str(Path(rel))
+        remote_bytes = readback_repo_path(rel, new_sha)
+        remote_sha = hashlib.sha256(remote_bytes).hexdigest()
+        ok = remote_sha == sh["sha256"] and len(remote_bytes.splitlines()) == sh["rows"]
+        receipt = {
+            "verified_utc": utcnow(), "commit": new_sha, "previous_commit": res.get("parent"),
+            "shard": sh["shard"], "sha256": sh["sha256"], "remote_sha256": remote_sha,
+            "rows": sh["rows"], "remote_readback_ok": ok, "campaign": D_REL,
+        }
+        ledger.mkdir(parents=True, exist_ok=True)
+        with (ledger / "readback_receipts.jsonl").open("a") as f:
+            f.write(json.dumps(receipt, sort_keys=True) + "\n")
+        if not ok:
+            ok_all = False
+        print(json.dumps(receipt))
+    if IS_V12 and ok_all:
+        status["remote"]["last_verified_remote_sha"] = new_sha
+        status["remote"]["last_uploaded_previous_commit"] = res.get("parent")
+        status_path.write_text(json.dumps(status, indent=2) + "\n")
+    return 0 if ok_all else 3
 
 
 if __name__ == "__main__":

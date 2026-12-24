@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# execution-v1.3 ROCm 10.1.0 runtime environment template.
+# Source AFTER activate_rocm101.sh; override aliases for your host.
+: "${YUE2_ROCM101_ROOT:=$HOME/yue2-rocm101}"
+: "${YUE2_QUAL_STATE:=$HOME/qualification-state/qualification-v1.3}"
+: "${MODEL_ROOT:=$HOME/models}"
+: "${SGLANG_REPO:=$HOME/work/sglang-rocm101}"
+: "${FLASH_FLOAT_REPO:=$HOME/work/flash-float-rocm101}"
+: "${WSB_EVAL_ROOT:=$HOME/eval/wsb_eval_rocm}"
+: "${WSB_MANIFEST:=$YUE2_QUAL_STATE/inputs/reproduction_manifest.jsonl}"
+: "${YUE2_UPSTREAM_SONG:=$YUE2_QUAL_STATE/inputs/upstream_song.json}"
+: "${Q3O_MODEL_DIR:=$MODEL_ROOT/Qwen3-Omni-30B-A3B-Instruct}"
+export YUE2_ROCM101_ROOT YUE2_QUAL_STATE MODEL_ROOT SGLANG_REPO FLASH_FLOAT_REPO WSB_EVAL_ROOT WSB_MANIFEST YUE2_UPSTREAM_SONG Q3O_MODEL_DIR
+export INT8_LINK_ROOT="${INT8_LINK_ROOT:-$HOME/models_int8}"
+export YUE2_CAMPAIGN_REL=execution-v1.3/rocm101-int8-only
+export YUE2_CAMPAIGN_ID="MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate"
+export YUE2_PYTHON="$YUE2_ROCM101_ROOT/venv/bin/python3"
+export YUE2_EXPECT_ROCM=rocm10.1.0
+export TORCH_EXTENSIONS_DIR="${TORCH_EXTENSIONS_DIR:-$YUE2_ROCM101_ROOT/torch_extensions}"
+export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-$YUE2_ROCM101_ROOT/triton_cache}"
+export MIOPEN_USER_DB_PATH="${MIOPEN_USER_DB_PATH:-$YUE2_ROCM101_ROOT/miopen_cache/user_db}"
+export MIOPEN_CUSTOM_CACHE_DIR="${MIOPEN_CUSTOM_CACHE_DIR:-$YUE2_ROCM101_ROOT/miopen_cache/custom}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$YUE2_ROCM101_ROOT/xdg_cache}"
+export YUE2_BATCH_SIZE=8
+export YUE2_GPU_LOCK="$YUE2_QUAL_STATE/gpu_shared.lock"
+export YUE2_ARMS=B
+export YUE2_SCORE_METRICS=per,songbench,mulan,allmusiccaps,q3o
+export SGLANG_YUE2_INT8=1 SGLANG_YUE2_INT8_SCOPE=all SGLANG_YUE2_INT8_LM_HEAD=0
+export SGLANG_YUE2_INT8_KEEP_BF16='*.v,17.down,9.down,16.down' SGLANG_YUE2_INT8_FUSED_QUANT=1
+export SGLANG_YUE2_JIT_GEMV=1 SGLANG_YUE2_FAST_SAMPLER=1 SGLANG_YUE2_STEP_GRAPH=1
+export SGLANG_YUE2_EAGER_DECODE=auto SGLANG_YUE2_FAST_NAR=1 SGLANG_YUE2_NAR_QUERY_CHUNK=auto SGLANG_YUE2_SESSION=1
+export SGLANG_YUE2_VAE_DIR="${SGLANG_YUE2_VAE_DIR:-$MODEL_ROOT/YuE2-Vae-legacy}"
+export MIOPEN_FIND_MODE=FAST SGLANG_USE_ROCM_CUDNN_BENCHMARK=0
+export OMP_WAIT_POLICY=passive GOMP_SPINCOUNT=0 KMP_BLOCKTIME=0
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$SGLANG_REPO/python:$FLASH_FLOAT_REPO"

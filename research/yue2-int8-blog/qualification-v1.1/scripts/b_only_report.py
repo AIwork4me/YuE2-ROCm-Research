@@ -19,8 +19,11 @@ import time
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
-D_REL = "execution-v1.2/int8-only"
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
 DEFAULT_D = Q / D_REL
+IS_V12 = D_REL == "execution-v1.2/int8-only"
+def campaign_id() -> str:
+    return os.environ.get("YUE2_CAMPAIGN_ID", "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate")
 METRICS = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
 COLS = {"PER": "per", "SongBench": "songbench", "MuQ-MuLan": "mulan",
         "AllMusicCaps": "allmusiccaps", "Q3O": "q3o"}
@@ -133,8 +136,13 @@ def main() -> int:
         "arms_projected": ["B"],
     }, indent=2, sort_keys=True) + "\n")
 
-    # Public generation projection (B only) from canonical Q runs.
-    gen_all = read_jsonl(q / "evidence" / "generation" / "runs.jsonl")
+    # Public generation projection (B only). v1.2 uses shared Q evidence;
+    # v1.3 uses its own campaign evidence directory (state ledger fallback
+    # before the first publication shard is materialized).
+    gen_path = (q / "evidence" / "generation" / "runs.jsonl") if IS_V12 else (d / "evidence" / "generation" / "runs.jsonl")
+    gen_all = read_jsonl(gen_path)
+    if not gen_all and not IS_V12 and args.state_root:
+        gen_all = read_jsonl(Path(args.state_root) / "wsb" / "ledger" / "completed.jsonl")
     gen_b_raw = [r for r in gen_all if r.get("arm") == "B"]
     gen_by_slot = {}
     for r in gen_b_raw:
@@ -186,12 +194,13 @@ def main() -> int:
                 ok = bool(aud.get("flac_sha256") and aud.get("frames", 0) > 0)
             (local_valid if ok else local_pending).append(r["slot_id"])
 
-    # Public B scoring tables (Q collector projection filtered to arm B).
-    mres_all = read_jsonl(q / "evidence" / "scoring" / "metric_results.jsonl")
+    # Public B scoring tables (campaign-local collector projection filtered to arm B).
+    scoring_dir = (q / "evidence" / "scoring") if IS_V12 else (d / "evidence" / "scoring")
+    mres_all = read_jsonl(scoring_dir / "metric_results.jsonl")
     mres = [r for r in mres_all if r.get("arm") == "B"]
-    asr_all = read_jsonl(q / "evidence" / "scoring" / "asr_repeats.jsonl")
+    asr_all = read_jsonl(scoring_dir / "asr_repeats.jsonl")
     asr = [r for r in asr_all if r.get("arm") == "B"]
-    cand_all = read_csv(q / "evidence" / "scoring" / "candidate_scores.csv")
+    cand_all = read_csv(scoring_dir / "candidate_scores.csv")
     cand_raw = [r for r in cand_all if r.get("arm") == "B"]
     cand_by_slot = {r.get("slot_id"): r for r in cand_raw}
     # Also accept local candidate score rows from a fresh local collector if Q
@@ -222,7 +231,8 @@ def main() -> int:
                         "audio_sha256", "audio_seconds", "asr_best_repeat", "asr_edits",
                         "asr_ref_phonemes", "asr_hyp_phonemes", "per", "songbench",
                         "mulan", "allmusiccaps", "q3o", "selected", "selection_id",
-                        "evaluator_id", "config_id", "status", "missing_reason", "language"]
+                        "evaluator_id", "config_id", "status", "missing_reason", "language",
+                        "campaign_id", "runtime_fingerprint"]
     targets = {int(x["prompt_index"]): x["lang"] for x in read_json(q / "protocol" / "targets_languages.json", [])}
     candidate_rows = []
     valid_metric_keys = set()
@@ -235,7 +245,9 @@ def main() -> int:
         src = cand_by_slot.get(sid)
         row = {k: "" for k in candidate_fields}
         row.update({"arm": "B", "prompt_index": i, "candidate_index": j,
-                    "seed": int(p["seed"]), "slot_id": sid, "language": targets.get(i, "")})
+                    "seed": int(p["seed"]), "slot_id": sid, "language": targets.get(i, ""),
+                    "campaign_id": campaign_id(),
+                    "runtime_fingerprint": (gen_by_slot.get(sid) or {}).get("runtime_fingerprint", "")})
         if src is None:
             row.update({"per": "PENDING", "songbench": "PENDING", "mulan": "PENDING",
                         "allmusiccaps": "PENDING", "q3o": "PENDING",
@@ -271,13 +283,15 @@ def main() -> int:
         # ensure stored fields agree with PER numerator/denominator
         row = {k: win.get(k) for k in ("arm", "prompt_index", "candidate_index", "seed", "slot_id",
                                        "audio_sha256", "per", "songbench", "mulan", "allmusiccaps",
-                                       "q3o", "evaluator_id", "config_id", "language")}
+                                       "q3o", "evaluator_id", "config_id", "language",
+                                       "campaign_id", "runtime_fingerprint")}
         row["winner_candidate_index"] = row["candidate_index"]
         row["selected_metric_values_present"] = sum(1 for m in METRICS if num(row[COLS[m]]) is not None)
         selected_rows.append(row)
     sel_fields = ["arm", "prompt_index", "candidate_index", "winner_candidate_index", "seed",
                   "slot_id", "audio_sha256", "language", "per", "songbench", "mulan",
-                  "allmusiccaps", "q3o", "selected_metric_values_present", "evaluator_id", "config_id"]
+                  "allmusiccaps", "q3o", "selected_metric_values_present", "evaluator_id", "config_id",
+                  "campaign_id", "runtime_fingerprint"]
     atomic_csv(d / "candidate_scores_B.csv", candidate_rows, candidate_fields)
     atomic_csv(d / "selected_192_B.csv", selected_rows, sel_fields)
 
@@ -303,8 +317,12 @@ def main() -> int:
     # Numerics/acceleration/remote gates are data-driven, never assumed.
     cur_num = d / "evidence" / "current" / "activation_numerics_current.json"
     cur_rep = d / "evidence" / "current" / "forced_replay_R_B_current_meta.json"
-    num_path = cur_num if cur_num.is_file() else q / "evidence" / "performance" / "activation_numerics.json"
-    replay_path = cur_rep if cur_rep.is_file() else q / "evidence" / "performance" / "forced_replay_R_B.json"
+    if IS_V12:
+        num_path = cur_num if cur_num.is_file() else q / "evidence" / "performance" / "activation_numerics.json"
+        replay_path = cur_rep if cur_rep.is_file() else q / "evidence" / "performance" / "forced_replay_R_B.json"
+    else:
+        num_path = cur_num if cur_num.is_file() else d / "evidence" / "performance" / "activation_numerics.json"
+        replay_path = cur_rep if cur_rep.is_file() else d / "evidence" / "performance" / "forced_replay_R_B.json"
     num_ok = False
     num_note = "PENDING"
     if num_path.is_file():
@@ -327,7 +345,7 @@ def main() -> int:
             if not hist.get("thresholds_pass", False):
                 replay_ok = False
                 num_note += f"; historical_full_1154={hist}"
-    remote_b = read_json(q / "execution-v1.2" / "int8-only" / "REMOTE_VERIFICATION_B.json", {}) or {}
+    remote_b = read_json(d / "REMOTE_VERIFICATION_B.json", {}) or {}
     remote_ok = bool(remote_b.get("passed") and remote_b.get("expected_B_slots") == 384
                      and remote_b.get("formal_valid_B_slots") == 384)
     accel_manifest = read_json(d / "runtime_manifest.json", {}) or {}
@@ -383,7 +401,7 @@ def main() -> int:
     summary = {
         "schema": "yue2-qual-b-only-summary/1",
         "updated_utc": utcnow(),
-        "campaign": "execution-v1.2/int8-only",
+        "campaign": D_REL, "campaign_id": campaign_id(),
         "arms": ["B"],
         "roster": {"source_rows": 768, "B_rows": 384, "source_sha256": roster_sha,
                    "B_projection_sha256": b_roster_sha,
@@ -439,7 +457,7 @@ def main() -> int:
     # STATUS.json for D
     status = {
         "schema": "yue2-qual-b-only-status/1", "updated_utc": utcnow(),
-        "campaign": "execution-v1.2/int8-only", "arms": ["B"],
+        "campaign": D_REL, "campaign_id": campaign_id(), "arms": ["B"],
         "coverage": {
             "generation_public_unique_B": gen_public_n, "generation_local_valid_B": gen_local_n,
             "generation_planned_B": 384, "new_A_jobs": 0,
@@ -467,7 +485,7 @@ def main() -> int:
                 f"{fmt(x.get('SongBench_mean'), 6)} | {fmt(x.get('MuQ-MuLan_mean'), 6)} | "
                 f"{fmt(x.get('AllMusicCaps_mean'), 6)} | {fmt(x.get('Q3O_mean'), 6)} |")
     md = [
-        "# YuE2 INT8 B-only Scoreboard (execution-v1.2/int8-only)", "",
+        f"# YuE2 INT8 B-only Scoreboard ({D_REL})", "",
         f"Updated: `{status['updated_utc']}`. **Only arm B**; A/R are historical and excluded. "
         "Missing values are `PENDING`, never zero.", "",
         "## Gates", "",
@@ -518,7 +536,7 @@ def main() -> int:
     if args.state_root:
         rt = read_json(Path(args.state_root) / "runtime" / "supervisor_state.json", {}) or {}
     lp = [
-        "# YuE2 INT8 1.2 — LIVE PROGRESS (B-only, execution-v1.2/int8-only)", "",
+        f"# YuE2 INT8 1.3 — LIVE PROGRESS (B-only, {D_REL})", "",
         f"- Updated UTC: `{status['updated_utc']}`",
         f"- Supervisor: pid={rt.get('pid')} phase=`{rt.get('phase')}` status=`{rt.get('status')}` heartbeat=`{rt.get('heartbeat_utc')}`",
         f"- Task: {rt.get('current_task', 'see supervisor / RECOVERY_LOG')}",

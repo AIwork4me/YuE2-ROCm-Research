@@ -15,7 +15,8 @@ from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
 REPO = Q.parents[2]
-D = Q / "execution-v1.2" / "int8-only"
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+D = Q / D_REL
 sys.path.insert(0, str(Q / "scripts"))
 import remote_readback as rr  # noqa: E402
 
@@ -23,7 +24,7 @@ REPO_NAME = "AIwork4me/YuE2-ROCm-Research"
 PR_NUMBER = 55
 START = "<!-- B-ONLY-TOP-START -->"
 END = "<!-- B-ONLY-TOP-END -->"
-D_REL = "research/yue2-int8-blog/qualification-v1.1/execution-v1.2/int8-only"
+D_REL = f"research/yue2-int8-blog/qualification-v1.1/{D_REL}"
 
 
 def api(method: str, path: str, payload=None, timeout: int = 120) -> dict:
@@ -46,7 +47,7 @@ def api(method: str, path: str, payload=None, timeout: int = 120) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--commit", default=None)
-    ap.add_argument("--title", default="[DRAFT] YuE2 INT8 H128 — B-only execution-v1.2 (W7900D)")
+    ap.add_argument("--title", default="[DRAFT] YuE2 INT8 1.3 — ROCm 10.1.0 Restored B-only (W7900D)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     status = json.loads((D / "STATUS.json").read_text())
@@ -62,7 +63,7 @@ def main() -> int:
     link = lambda name: f"https://github.com/{REPO_NAME}/blob/{commit}/{D_REL}/{name}"
     sel = ag["selected_192"]; allx = ag["all_384"]
     block = f"""{START}
-## ACTIVE B-ONLY CAMPAIGN — execution-v1.2/int8-only
+## ACTIVE B-ONLY CAMPAIGN — YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate (`execution-v1.3/rocm101-int8-only`)
 
 **Scope:** only arm **B** = YuE2-3B base + published INT8 H128 delta (`039ec60a`) + fused HIP activation quantization (`quantize_act_h128`). **New A/R/mechanism jobs: 0.** Historical two-arm material below is retained only for traceability and is not counted in B-only denominators, ETA or verdict.
 

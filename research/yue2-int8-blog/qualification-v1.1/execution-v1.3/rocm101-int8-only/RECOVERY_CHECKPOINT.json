@@ -1,0 +1,25 @@
+{
+  "schema": "yue2-qual-v13-recovery-checkpoint/1",
+  "recorded_utc": "2026-12-24T13:20:00Z",
+  "phase": "PHASE_2_ENVIRONMENT_INSTALL",
+  "old_environment_stopped": true,
+  "gpu_idle_verified": true,
+  "data_protected": true,
+  "historical_commit_extracted": "71164b1e610f31f38733f2b64540e858b38708c6",
+  "remote_head_preserved": "fd92627bb515db1d1e4a9e968168d66c8c3e43f6",
+  "v12_state_backup": "alias:persistent-volume/rocm724-execution-v1.2",
+  "new_env_root": "alias:local-overlay/yue2-rocm101",
+  "new_state_root": "alias:local-overlay/qualification-v1.3",
+  "new_campaign": "execution-v1.3/rocm101-int8-only",
+  "wheels_download": "in progress via alias:local-overlay/yue2-rocm101/download_wheels3.py; 12 pinned artifacts, 2,304,281,106 bytes total; manifest to alias:local-overlay/yue2-rocm101/wheelhouse/wheel_manifest.json",
+  "next_steps": [
+    "Finish parallel wheel download and verify SHA-256 manifest",
+    "Install pinned ROCm 10.1.0 + PyTorch 2.14.0+rocm10.1.0 from local wheelhouse",
+    "Run verify_rocm101_runtime.py (torch/HIP/gfx1100/GEMM/HIP graph/Triton/MIOpen/FlashAttention seqused_k)",
+    "Audit process interpreters, pth files and loaded libraries for zero ROCm 7.2.4 contamination",
+    "Reconstruct clean SGLang/Flash Float pinned checkouts with patches 0001/0002",
+    "Recompile INT8/GEMV HIP extensions into new cache; verify 165 modules/fused dispatch/DOT4 ISA",
+    "Restore full B configuration and run historical 4-slot RTF recovery",
+    "Start v1.3 B-only supervisor for 384 slots + rolling five-metric scoring; publish continuously"
+  ]
+}

@@ -13,8 +13,9 @@ import math
 import statistics
 from pathlib import Path
 
+import os
 Q = Path(__file__).resolve().parents[1]
-D_DEFAULT = Q / "execution-v1.2" / "int8-only"
+D_DEFAULT = Q / os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
 
 
 def read_jsonl(path: Path):

@@ -18,6 +18,10 @@ from pathlib import Path
 Q = Path(__file__).resolve().parents[1]
 
 
+def campaign_id_default() -> str:
+    return os.environ.get("YUE2_CAMPAIGN_ID", "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate")
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -87,6 +91,9 @@ def sanitize_per(value: dict, base: dict, arm: str, out_repeats: list) -> dict:
             "slot_id": base["slot_id"], "audio_sha256": base["audio_flac_sha256"],
             "prepared_mp3_sha256": base["prepared_mp3_sha256"],
             "evaluator_id": base["evaluator_id"],
+            "evaluator_identity": base["evaluator_id"],
+            "campaign_id": base.get("campaign_id", campaign_id_default()),
+            "runtime_fingerprint": base.get("runtime_fingerprint"),
             "asr_backend": base.get("asr_backend") or os.environ.get("YUE2_ASR_BACKEND", "transformers-rocm-fallback"),
             "repeat_index": int(r.get("repeat", 0)),
             "status": "complete" if value.get("status") == "complete" else value.get("status"),
@@ -222,6 +229,9 @@ def main() -> int:
                 "audio_flac_sha256": flac_sha,
                 "prepared_mp3_sha256": prepared_sha,
                 "evaluator_id": args.evaluator_id,
+                "evaluator_identity": args.evaluator_id,
+                "campaign_id": gen.get("campaign_id") or campaign_id_default(),
+                "runtime_fingerprint": gen.get("runtime_fingerprint"),
                 "asr_backend": os.environ.get("YUE2_ASR_BACKEND", "transformers-rocm-fallback"),
             }
             metrics = row.get("metrics", {})
@@ -364,9 +374,23 @@ def main() -> int:
                     "content_identity": obj_id({"audio": base["audio_flac_sha256"],
                                                 "metric": "Q3O", "cfg": args.config_id}),
                 })
+            for _mr in metric_results:
+                if (_mr.get("arm") == arm and _mr.get("prompt_index") == i and
+                        _mr.get("candidate_index") == j):
+                    _mr["campaign_id"] = base["campaign_id"]
+                    _mr["runtime_fingerprint"] = base["runtime_fingerprint"]
+                    _mr["evaluator_identity"] = args.evaluator_id
+                    _mr["content_identity"] = obj_id({"audio": base["audio_flac_sha256"],
+                                                      "metric": _mr["metric"], "cfg": args.config_id,
+                                                      "campaign_id": base["campaign_id"],
+                                                      "runtime_fingerprint": base["runtime_fingerprint"],
+                                                      "evaluator_identity": args.evaluator_id})
             candidate_rows[(arm, i, j)] = {
                 "arm": arm, "prompt_index": i, "candidate_index": j, "seed": seed,
                 "slot_id": slot_id, "audio_sha256": base["audio_flac_sha256"],
+                "campaign_id": base["campaign_id"],
+                "runtime_fingerprint": base["runtime_fingerprint"],
+                "evaluator_identity": args.evaluator_id,
                 "audio_seconds": gen.get("audio", {}).get("frames", 0) / 48000.0 if gen else None,
                 "asr_best_repeat": per_clean["best_repeat"] if per_clean else None,
                 "asr_edits": per_clean["best_edits"] if per_clean else None,
@@ -432,9 +456,13 @@ def main() -> int:
                 "mulan": win["mulan"], "allmusiccaps": win["allmusiccaps"],
                 "q3o": win["q3o"], "evaluator_id": args.evaluator_id,
                 "config_id": args.config_id,
+                "campaign_id": win.get("campaign_id"),
+                "runtime_fingerprint": win.get("runtime_fingerprint"),
+                "evaluator_identity": args.evaluator_id,
             })
         sel_id = obj_id(sorted([{k: r[k] for k in ("prompt_index", "candidate_index",
-                                                    "seed", "audio_sha256")}
+                                                    "seed", "audio_sha256", "campaign_id",
+                                                    "runtime_fingerprint")}
                                 for r in selected_rows[arm]], key=lambda x: x["prompt_index"]))
         for r in selected_rows[arm]:
             r["selection_id"] = sel_id
@@ -499,8 +527,9 @@ def main() -> int:
         for arm in ("A", "B"):
             merged_sel = sorted(old_sel[arm] + selected_rows[arm], key=lambda x: int(x["prompt_index"]))
             selected_rows[arm] = merged_sel
-            sel_id = obj_id(sorted([{k: r[k] for k in ("prompt_index", "candidate_index",
-                                                       "seed", "audio_sha256")}
+            sel_id = obj_id(sorted([{k: r.get(k) for k in ("prompt_index", "candidate_index",
+                                                           "seed", "audio_sha256", "campaign_id",
+                                                           "runtime_fingerprint")}
                                     for r in merged_sel], key=lambda x: int(x["prompt_index"])))
             sel_map = {(arm, int(r["prompt_index"]), int(r["candidate_index"])): r for r in merged_sel}
             for key, crow in candidate_rows.items():
@@ -559,7 +588,8 @@ def main() -> int:
     cols = ["arm", "prompt_index", "candidate_index", "seed", "slot_id", "audio_sha256",
             "audio_seconds", "asr_best_repeat", "asr_edits", "asr_ref_phonemes",
             "asr_hyp_phonemes", "per", "songbench", "mulan", "allmusiccaps", "q3o",
-            "selected", "selection_id", "evaluator_id", "config_id", "status", "missing_reason"]
+            "selected", "selection_id", "evaluator_id", "config_id", "status", "missing_reason",
+            "campaign_id", "runtime_fingerprint", "evaluator_identity"]
     import io
     buf = io.StringIO(newline="")
     w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
@@ -578,7 +608,8 @@ def main() -> int:
     sel_cols = ["arm", "prompt_index", "candidate_index", "seed", "slot_id", "audio_sha256",
                 "per_tuple_c0", "per_tuple_c1", "winner_candidate_index", "selection_tuple",
                 "selection_id", "per", "songbench", "mulan", "allmusiccaps", "q3o",
-                "evaluator_id", "config_id"]
+                "evaluator_id", "config_id", "campaign_id", "runtime_fingerprint",
+                "evaluator_identity"]
     for arm in ("A", "B"):
         buf = io.StringIO(newline="")
         w = csv.DictWriter(buf, fieldnames=sel_cols, extrasaction="ignore", lineterminator="\n")

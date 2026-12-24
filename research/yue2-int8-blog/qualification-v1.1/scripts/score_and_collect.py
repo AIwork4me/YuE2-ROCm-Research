@@ -19,6 +19,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+IS_V12 = D_REL == "execution-v1.2/int8-only"
 sys.path.insert(0, str(Q / "scripts"))
 import b_only  # noqa: E402
 ALL_METRICS = ("per", "songbench", "mulan", "allmusiccaps", "q3o")
@@ -109,7 +111,8 @@ def make_q3o_launcher(state: Path, eval_root: Path) -> Path:
 set -euo pipefail
 Q={str(Q)!r}
 PY={str(metrics_py)!r}
-export PYTHONPATH="$Q/scripts:${{PYTHONPATH:-}}"
+unset LD_LIBRARY_PATH PYTHONHOME
+export PYTHONPATH="$Q/scripts"
 export FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE
 export WSB_ROCM_TORCH_OVERRIDE=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -248,7 +251,10 @@ def main() -> int:
         per_song = out_dir / "per_song.jsonl"
         started = time.time()
         env = os.environ.copy()
+        for _k in ("LD_LIBRARY_PATH", "PYTHONHOME", "ROCK_HOME", "ROCM_PATH"):
+            env.pop(_k, None)
         env.update({
+            "PYTHONPATH": str(Q / "scripts"),
             "WSB_ROCM_TORCH_OVERRIDE": "1",
             "FLASH_ATTENTION_TRITON_AMD_ENABLE": "TRUE",
             "HF_HUB_OFFLINE": "1",
@@ -368,9 +374,10 @@ def main() -> int:
                     "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n"
                             for x in failures))
     if not args.no_collect:
+        out_root = (Q / "evidence" / "scoring") if IS_V12 else (Q / D_REL / "evidence" / "scoring")
         cmd = [sys.executable, str(Q / "scripts" / "collect_scores.py"),
                "--state-root", str(state), "--scores-root", str(scores_root),
-               "--out-root", str(Q / "evidence/scoring"),
+               "--out-root", str(out_root),
                "--run-failures", str(scores_root / "run_failures.jsonl")]
         if args.merge_existing:
             cmd.append("--merge-existing")

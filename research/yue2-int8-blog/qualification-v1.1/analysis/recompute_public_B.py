@@ -15,8 +15,9 @@ import math
 import re
 from pathlib import Path
 
+import os
 Q = Path(__file__).resolve().parents[1]
-DEFAULT_D = Q / "execution-v1.2" / "int8-only"
+DEFAULT_D = Q / os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
 METRICS = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
 COLS = {"PER": "per", "SongBench": "songbench", "MuQ-MuLan": "mulan",
         "AllMusicCaps": "allmusiccaps", "Q3O": "q3o"}
@@ -123,6 +124,16 @@ def main() -> int:
         npatched = (rt.get("patch_info") or {}).get("patched_modules", rt.get("patched_modules"))
         if not (rt.get("int8_enabled") is True and qd.get("fused") is True and npatched == 165):
             errors.append(f"B generation runtime identity invalid {sid}")
+        if r.get("campaign_id") != "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate" \
+                and (root / "ENVIRONMENT_MANIFEST.json").is_file():
+            # v1.3 campaign binding (v1.2 historical rows are not used in v1.3 root)
+            errors.append(f"B generation campaign_id mismatch {sid}")
+        if (root / "RUNTIME_FINGERPRINT.json").is_file():
+            import json as _j
+            _rf = _j.loads((root / "RUNTIME_FINGERPRINT.json").read_text())
+            _want = _rf.get("fingerprint_sha256")
+            if _want and r.get("runtime_fingerprint") and r.get("runtime_fingerprint") != _want:
+                errors.append(f"B generation runtime_fingerprint mismatch {sid}")
         gen[sid] = r
     gen_keys = {(int(r["prompt_index"]), int(r["candidate_index"])) for r in gen.values()}
 

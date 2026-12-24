@@ -33,6 +33,8 @@ from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
 REPO = Q.parents[2]
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+IS_V12 = D_REL == "execution-v1.2/int8-only"
 BJ = timezone(timedelta(hours=8))
 sys.path.insert(0, str(Q / "scripts"))
 import b_only  # noqa: E402
@@ -109,6 +111,8 @@ class Supervisor:
         self.args = args
         self.state = Path(args.state_root).resolve()
         self.q = Q.resolve()
+        self.d = (self.q / D_REL).resolve()
+        self.evidence = (self.q / "evidence") if IS_V12 else (self.d / "evidence")
         self.repo = REPO.resolve()
         self.logs = self.state / "logs"
         self.locks = self.state / "locks"
@@ -413,11 +417,11 @@ class Supervisor:
         return ordered[:n]
 
     def scoring_counts(self) -> dict:
-        asr = [r for r in read_jsonl(self.q / "evidence" / "scoring" / "asr_repeats.jsonl")
+        asr = [r for r in read_jsonl(self.evidence / "scoring" / "asr_repeats.jsonl")
                if r.get("arm") == "B"]
-        mres = [r for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl")
+        mres = [r for r in read_jsonl(self.evidence / "scoring" / "metric_results.jsonl")
                 if r.get("arm") == "B"]
-        cov = read_json(self.q / "evidence" / "scoring" / "coverage_summary.json", {}) or {}
+        cov = read_json(self.evidence / "scoring" / "coverage_summary.json", {}) or {}
         metrics = {"PER": 0, "SongBench": 0, "MuQ-MuLan": 0, "AllMusicCaps": 0, "Q3O": 0}
         for r in mres:
             if r.get("status") == "complete" and isinstance(r.get("value"), (int, float)):
@@ -451,7 +455,7 @@ class Supervisor:
         """
         local = self.local_scoring_keys()
         done = set()
-        for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl"):
+        for r in read_jsonl(self.evidence / "scoring" / "metric_results.jsonl"):
             if (r.get("arm") == "B" and r.get("status") == "complete"
                     and isinstance(r.get("value"), (int, float))
                     and r.get("metric") in FIVE_METRICS):
@@ -506,7 +510,7 @@ class Supervisor:
         focus = self.focus_completed_keys()
         need = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
         done_by = {}
-        for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl"):
+        for r in read_jsonl(self.evidence / "scoring" / "metric_results.jsonl"):
             if (r.get("arm") == "B" and r.get("status") == "complete"
                     and isinstance(r.get("value"), (int, float))):
                 try:
@@ -546,7 +550,7 @@ class Supervisor:
         pending_metrics = self.scoring_pending()
         q3o = self.q3o_progress()
         rv = self.publish_status()
-        idx = read_json(self.q / "evidence" / "shards" / "shard_index.json", {}) or {}
+        idx = read_json(self.evidence / "shards" / "shard_index.json", {}) or {}
         remote_ids = {k for k in (idx.get("published_record_hashes") or {}).keys()
                       if str(k).startswith("B:")}
         local_ids = {f"B:{s}" for _, s in done}
@@ -563,7 +567,8 @@ class Supervisor:
         now_bj = bjnow()
         state_payload = {
             "schema": "yue2-qual-campaign-state-B-only/1",
-            "campaign": "execution-v1.2/int8-only",
+            "campaign": D_REL,
+            "campaign_id": os.environ.get("YUE2_CAMPAIGN_ID"),
             "arms": ["B"],
             "updated_utc": utcnow(),
             "beijing_time": now_bj,
@@ -615,21 +620,39 @@ class Supervisor:
                 "candidates_per_hour": round(3600.0 / mean_s, 2) if mean_s else None,
             },
         }
-        atomic_json(self.q / "CAMPAIGN_STATE.json", state_payload)
-        atomic_json(self.q / "execution-v1.2" / "RUNTIME_STATE.json", {
-            "schema": "yue2-qual-execution-v12-runtime-B-only/1",
-            "updated_utc": utcnow(), "beijing_time": now_bj,
-            "phase": self.phase, "status": self.status,
-            "current_task": self.current_task, "generation": state_payload["generation"],
-            "arms": ["B"],
-            "publishing": state_payload["publishing"], "scoring": state_payload["scoring"],
-            "q3o": state_payload["q3o"], "gpu": gpu,
-            "mode_file": "execution-v1.2/int8-only/campaign_mode.json",
-            "last_error": state_payload["last_error"],
-            "last_recovery": state_payload["last_recovery"],
-        })
+        if IS_V12:
+            atomic_json(self.q / "CAMPAIGN_STATE.json", state_payload)
+            atomic_json(self.q / "execution-v1.2" / "RUNTIME_STATE.json", {
+                "schema": "yue2-qual-execution-v12-runtime-B-only/1",
+                "updated_utc": utcnow(), "beijing_time": now_bj,
+                "phase": self.phase, "status": self.status,
+                "current_task": self.current_task, "generation": state_payload["generation"],
+                "arms": ["B"],
+                "publishing": state_payload["publishing"], "scoring": state_payload["scoring"],
+                "q3o": state_payload["q3o"], "gpu": gpu,
+                "mode_file": "execution-v1.2/int8-only/campaign_mode.json",
+                "last_error": state_payload["last_error"],
+                "last_recovery": state_payload["last_recovery"],
+            })
+        else:
+            self.d.mkdir(parents=True, exist_ok=True)
+            atomic_json(self.d / "CAMPAIGN_STATE.json", state_payload)
+            atomic_json(self.d / "RUNTIME_STATE.json", {
+                "schema": "yue2-qual-execution-v13-runtime-B-only/1",
+                "updated_utc": utcnow(), "beijing_time": now_bj,
+                "phase": self.phase, "status": self.status,
+                "current_task": self.current_task, "generation": state_payload["generation"],
+                "arms": ["B"], "campaign": D_REL,
+                "campaign_id": os.environ.get("YUE2_CAMPAIGN_ID"),
+                "publishing": state_payload["publishing"], "scoring": state_payload["scoring"],
+                "q3o": state_payload["q3o"], "gpu": gpu,
+                "mode_file": f"{D_REL}/campaign_mode.json",
+                "last_error": state_payload["last_error"],
+                "last_recovery": state_payload["last_recovery"],
+            })
         lines = [
-            "# YuE2 INT8 1.2 — LIVE PROGRESS (B-only)", "",
+            ("# YuE2 INT8 1.2 — LIVE PROGRESS (B-only)" if IS_V12 else
+             f"# YuE2 INT8 1.3 — LIVE PROGRESS (B-only, {D_REL})"), "",
             f"- **北京时间**: {now_bj}", f"- **UTC**: {utcnow()}",
             f"- **状态**: `{self.status}` / 阶段 `{self.phase}`",
             f"- **当前任务**: {self.current_task}", f"- **GPU**: {gpu}",
@@ -655,14 +678,16 @@ class Supervisor:
             "", "> 仅统计 arm=B；A/R 历史资料保留但不计入分母、ETA 或判定。"
                 "缺失评分保持 PENDING，永不填零。", "",
         ]
-        atomic_write(self.q / "LIVE_PROGRESS.md", "\n".join(lines))
+        atomic_write((self.q if IS_V12 else self.d) / "LIVE_PROGRESS.md", "\n".join(lines))
         if time.monotonic() - self.last_b_only_report_monotonic >= 60:
             self.last_b_only_report_monotonic = time.monotonic()
             try:
+                env = os.environ.copy(); env["YUE2_CAMPAIGN_REL"] = D_REL
                 subprocess.run([sys.executable, str(self.q / "scripts" / "b_only_report.py"),
-                                "--root", str(self.q), "--state-root", str(self.state)],
+                                "--root", str(self.q), "--out", str(self.d),
+                                "--state-root", str(self.state)],
                                cwd=self.repo, stdout=subprocess.DEVNULL,
-                               stderr=subprocess.DEVNULL, timeout=60)
+                               stderr=subprocess.DEVNULL, timeout=60, env=env)
             except Exception:
                 pass
 
@@ -673,21 +698,34 @@ class Supervisor:
             "reason": sanitize(reason, 300), "extra": sanitize(json.dumps(extra or {}, ensure_ascii=False), 400),
             "recovery_action": sanitize(recovery, 300), "recovery_status": "RECORDED",
         }
-        append_jsonl(self.q / "FAILURE_LEDGER.jsonl", rec)
-        append_jsonl(self.q / "execution-v1.2" / "FAILURE_LEDGER.jsonl", rec)
+        if IS_V12:
+            append_jsonl(self.q / "FAILURE_LEDGER.jsonl", rec)
+            append_jsonl(self.q / "execution-v1.2" / "FAILURE_LEDGER.jsonl", rec)
+        else:
+            append_jsonl(self.d / "FAILURE_LEDGER.jsonl", rec)
         self.last_error = rec["reason"]
 
     def log_recovery(self, message: str) -> None:
         msg = sanitize(message, 300)
         self.last_recovery = msg
-        path = self.q / "RECOVERY_LOG.md"
+        if IS_V12:
+            path = self.q / "RECOVERY_LOG.md"
+            header = "# YuE2 INT8 1.2 — RECOVERY LOG\n\n"
+            second = self.q / "execution-v1.2" / "RECOVERY_LOG.md"
+        else:
+            path = self.d / "RECOVERY_LOG.md"
+            header = f"# YuE2 INT8 1.3 — RECOVERY LOG ({D_REL})\n\n"
+            second = None
         if not path.is_file():
-            atomic_write(path, "# YuE2 INT8 1.2 — RECOVERY LOG\n\n")
+            atomic_write(path, header)
         with path.open("a", encoding="utf-8") as f:
             f.write(f"- `{bjnow()}` — {msg}\n")
             f.flush(); os.fsync(f.fileno())
-        with (self.q / "execution-v1.2" / "RECOVERY_LOG.md").open("a", encoding="utf-8") as f:
-            f.write(f"- `{bjnow()}` — {msg}\n")
+        if second is not None:
+            if not second.is_file():
+                atomic_write(second, header)
+            with second.open("a", encoding="utf-8") as f:
+                f.write(f"- `{bjnow()}` — {msg}\n")
 
     # ----------------------------- generation -----------------------------
     def child_env(self) -> dict:
@@ -697,6 +735,8 @@ class Supervisor:
             "YUE2_ARMS": "B",
             "YUE2_SCORE_METRICS": ",".join(self.score_metrics),
             "YUE2_CAMPAIGN_MODE_FILE": str(self.mode_file),
+            "YUE2_CAMPAIGN_REL": D_REL,
+            "YUE2_CAMPAIGN_ID": os.environ.get("YUE2_CAMPAIGN_ID", ""),
             "MODEL_ROOT": str(self.model_root),
             "INT8_LINK_ROOT": str(self.int8_link_root),
             "SGLANG_REPO": str(self.sglang_repo),
@@ -889,7 +929,9 @@ class Supervisor:
         cmd = [sys.executable, str(self.q / "scripts" / "score_and_collect.py"),
                "--state-root", str(self.wsb_state), "--eval-root", str(self.eval_root),
                "--mode-file", str(self.mode_file),
-               "--metrics", metrics, "--arms", "B", "--merge-existing"]
+               "--metrics", metrics, "--arms", "B"]
+        if IS_V12:
+            cmd.append("--merge-existing")
         log_path = self.logs / f"scoring_{int(time.time())}.log"
         rc = None
         try:
@@ -959,6 +1001,16 @@ class Supervisor:
         if not self.acquire_lock():
             print(json.dumps({"error": "another supervisor holds the lock"}))
             return 2
+        if not IS_V12:
+            pf = subprocess.run([sys.executable, str(self.q / "scripts" / "preflight_rocm101.py")],
+                                capture_output=True, text=True, timeout=180, env=self.child_env())
+            if pf.returncode != 0:
+                self.log_failure(None, None, "environment_preflight",
+                                 f"preflight failed: {(pf.stdout + pf.stderr)[-500:]}",
+                                 recovery="fail closed; rebuild/verify ROCm 10.1 environment")
+                self.release_lock()
+                return 3
+            self.log_recovery("ROCm 10.1.0 environment preflight PASS")
         self.install_signals()
         self.recover_orphans()
         self.start_heartbeat()
@@ -1069,7 +1121,8 @@ def status_text(sup: Supervisor) -> str:
         except Exception:
             alive = False
     lines = [
-        "=== YuE2 INT8 1.2 campaign status ===",
+        ("=== YuE2 INT8 1.2 campaign status ===" if IS_V12 else
+         f"=== YuE2 INT8 1.3 campaign status ({D_REL}) ==="),
         f"supervisor: pid={pid} alive={alive} phase={rs.get('phase')} status={rs.get('status')}",
         f"heartbeat_utc={rs.get('heartbeat_utc')} current={rs.get('current_task')}",
         f"campaign_state={json.dumps(cs.get('generation', {}), ensure_ascii=False)}",

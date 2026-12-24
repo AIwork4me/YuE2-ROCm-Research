@@ -23,7 +23,9 @@ Q = Path(__file__).resolve().parents[1]
 REPO = Q.parents[2]
 Q_REL = str(Q.relative_to(REPO))
 sys.path.insert(0, str(Q / "scripts"))
-from remote_readback import BRANCH, Q_REL as PUB_Q_REL, readback_path, remote_branch_sha, sha256  # noqa: E402
+from remote_readback import BRANCH, Q_REL as PUB_Q_REL, readback_path, readback_repo_path, remote_branch_sha, sha256  # noqa: E402
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+IS_V12 = D_REL == "execution-v1.2/int8-only"
 
 
 def utcnow() -> str:
@@ -130,25 +132,37 @@ class Publisher:
                                f"{(p.stderr or p.stdout)[-1500:]}")
 
     def update_public_views(self) -> None:
+        env = {"YUE2_QUAL_LEDGER": str(self.ledger), "YUE2_CAMPAIGN_REL": D_REL}
         if (self.state / "wsb" / "ledger").is_dir():
-            self.run_helper([str(self.q / "scripts" / "publish_shard.py"), "--no-push"],
-                            {"YUE2_QUAL_LEDGER": str(self.ledger)})
-        # Publish scoring only if public scoring files exist or score run dirs exist.
-        if (self.q / "evidence" / "scoring" / "candidate_scores.csv").is_file():
+            self.run_helper([str(self.q / "scripts" / "publish_shard.py"), "--no-push"], env)
+        scoring_dir = (self.q / "evidence" / "scoring") if IS_V12 else (self.q / D_REL / "evidence" / "scoring")
+        if (scoring_dir / "candidate_scores.csv").is_file():
             self.run_helper([str(self.q / "scripts" / "publish_scoring.py"),
-                             "--no-push", "--message", self.title])
-        if (self.state / "wsb").is_dir():
-            self.run_helper([str(self.q / "scripts" / "update_status.py"),
-                             "--state-root", str(self.state)])
-        self.run_helper([str(self.q / "scripts" / "update_scoreboard.py"),
-                         "--root", str(self.q)])
+                             "--no-push", "--message", self.title], env)
+        if IS_V12:
+            if (self.state / "wsb").is_dir():
+                self.run_helper([str(self.q / "scripts" / "update_status.py"),
+                                 "--state-root", str(self.state)], env)
+            self.run_helper([str(self.q / "scripts" / "update_scoreboard.py"),
+                             "--root", str(self.q)], env)
         # Independent B-only public views (the only tables used for the PR top,
         # progress, ETA, final verdict and Blog claims).
         self.run_helper([str(self.q / "scripts" / "b_only_report.py"),
-                         "--root", str(self.q),
-                         "--state-root", str(self.state)])
+                         "--root", str(self.q), "--out", str(self.q / D_REL),
+                         "--state-root", str(self.state)], env)
 
     def stage_reviewed(self) -> None:
+        if not IS_V12:
+            # API sync pushes the reviewed working tree directly; just fail
+            # closed if cache files appeared in the public campaign tree.
+            bad = []
+            for p in (self.q / D_REL).rglob("*"):
+                if p.is_file() and ("__pycache__" in str(p) or ".pytest_cache" in str(p)
+                                    or p.suffix in (".pyc", ".tmp")):
+                    bad.append(str(p.relative_to(self.repo)))
+            if bad:
+                raise RuntimeError(f"refusing to publish cache/private files: {bad[:10]}")
+            return
         # Explicitly add the public Q tree and exclude local caches; the Q
         # .gitignore also excludes .pytest_cache/pycache.
         git(self.repo, "add", Q_REL)
@@ -165,9 +179,13 @@ class Publisher:
         return git(self.repo, "diff", "--cached", "--quiet", check=False).returncode != 0
 
     def current_head(self) -> str:
+        if not IS_V12:
+            return self.remote_head()
         return git(self.repo, "rev-parse", "HEAD").stdout.strip()
 
     def _github_remote(self) -> bool:
+        if not IS_V12:
+            return True
         url = git(self.repo, "remote", "get-url", "origin").stdout.strip()
         return "github.com" in url
 
@@ -203,6 +221,8 @@ class Publisher:
         raise RuntimeError(f"push failed after {attempts} attempts: {last[-1200:]}")
 
     def verify_remote(self, head: str, base_commit: str | None = None) -> dict:
+        if not IS_V12:
+            return self._verify_remote_v13(head, base_commit)
         remote_ref = self.remote_head()
         if remote_ref != head:
             raise RuntimeError(f"remote ref {remote_ref} != local HEAD {head}")
@@ -257,8 +277,54 @@ class Publisher:
             append_jsonl(self.q / "execution-v1.2" / "READBACK_RECEIPTS.jsonl", receipt)
         return receipt
 
-    def push_and_verify(self, head: str, allow_noop: bool = True,
+    def _verify_remote_v13(self, head: str, base_commit: str | None = None,
+                           uploaded: dict | None = None) -> dict:
+        remote_ref = self.remote_head()
+        if remote_ref != head:
+            raise RuntimeError(f"remote ref {remote_ref} != pushed HEAD {head}")
+        mandatory = ("STATUS.json", "SCOREBOARD.md", "LIVE_PROGRESS.md",
+                     "generation_runs_B.jsonl", "candidate_scores_B.csv",
+                     "selected_192_B.csv", "asr_repeats_B.jsonl",
+                     "metric_results_B.jsonl", "REMOTE_VERIFICATION_B.json")
+        rels = [f"{D_REL}/{m}" for m in mandatory if (self.q / D_REL / m).is_file()]
+        files = []
+        uploaded = uploaded or {}
+        full_prefix = str(self.q.relative_to(self.repo)) + "/"
+        for rel in sorted(set(rels)):
+            sub = f"{D_REL}/{rel[len(D_REL)+1:]}"
+            full_rel = full_prefix + rel
+            if full_rel in uploaded:
+                lsha = uploaded[full_rel]
+                nbytes = None
+            else:
+                local = (self.q / rel).read_bytes()
+                lsha = sha256(local); nbytes = len(local)
+            remote = readback_path(sub, head)
+            rsha = sha256(remote)
+            if lsha != rsha:
+                raise RuntimeError(f"remote readback mismatch {rel}@{head}")
+            files.append({"path": sub, "sha256": lsha, "remote_sha256": rsha,
+                          "bytes": len(remote), "match": True})
+        receipt = {"verified_utc": utcnow(), "commit": head,
+                   "verified_range_from": base_commit or "HEAD",
+                   "remote_branch": self.branch, "remote_ref_sha": remote_ref,
+                   "files": files, "all_files_match": True, "campaign": D_REL}
+        append_jsonl(self.receipts, receipt)
+        append_jsonl(self.q / D_REL / "READBACK_RECEIPTS.jsonl", receipt)
+        return receipt
+
+    def push_and_verify(self, head: str = "", allow_noop: bool = True,
                         base_commit: str | None = None) -> dict:
+        if not IS_V12:
+            import github_api_sync as ghs
+            res = ghs.push(self.repo, self.branch, self.title)
+            new_sha = res["commit"]
+            pushed = bool(res.get("changed", 0))
+            uploaded = {f["path"]: f["sha256"] for f in res.get("files", [])}
+            receipt = self._verify_remote_v13(new_sha, base_commit or res.get("parent"), uploaded=uploaded)
+            receipt["pushed"] = pushed
+            receipt["changed"] = res.get("changed", 0)
+            return receipt
         remote = self.remote_head()
         pushed = False
         if remote != head:
@@ -283,7 +349,8 @@ class Publisher:
         local_n, local_ids = self.local_completed_unique()
         remote_ids = []
         try:
-            raw = self.remote_read("evidence/shards/shard_index.json", head)
+            shard_rel = "evidence/shards/shard_index.json" if IS_V12 else f"{D_REL}/evidence/shards/shard_index.json"
+            raw = self.remote_read(shard_rel, head)
             idx = json.loads(raw)
             all_ids = set(idx.get("published_record_hashes", {}).keys()) or \
                 set(idx.get("published_slot_ids", []))

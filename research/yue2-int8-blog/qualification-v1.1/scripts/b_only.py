@@ -16,7 +16,11 @@ import sys
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
-DEFAULT_MODE_FILE = Q / "execution-v1.2" / "int8-only" / "campaign_mode.json"
+def campaign_rel() -> str:
+    return os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+
+
+DEFAULT_MODE_FILE = Q / campaign_rel() / "campaign_mode.json"
 ARMS = ("B",)
 METRICS = ("per", "songbench", "mulan", "allmusiccaps", "q3o")
 
@@ -30,8 +34,9 @@ def validate_mode(mode: dict, source: str = "mode") -> dict:
         raise ValueError(f"{source}: mode is not an object")
     if mode.get("schema") != "yue2-qual-campaign-mode/1":
         raise ValueError(f"{source}: unexpected schema {mode.get('schema')!r}")
-    if mode.get("campaign") != "execution-v1.2/int8-only":
-        raise ValueError(f"{source}: unexpected campaign {mode.get('campaign')!r}")
+    expected_campaign = campaign_rel()
+    if mode.get("campaign") != expected_campaign:
+        raise ValueError(f"{source}: unexpected campaign {mode.get('campaign')!r} (expected {expected_campaign!r})")
     if mode.get("allowed_arms") != ["B"]:
         raise ValueError(f"{source}: allowed_arms must be exactly ['B']")
     if set(mode.get("forbidden_arms") or []) != {"A", "R"}:
@@ -75,7 +80,7 @@ def ensure_mode_file(state_root: Path | None, q: Path = Q,
     if mode_file is None:
         mode_file = DEFAULT_MODE_FILE
     mode_file = Path(mode_file)
-    default_file = q / "execution-v1.2" / "int8-only" / "campaign_mode.json"
+    default_file = q / campaign_rel() / "campaign_mode.json"
     if not mode_file.is_file() and state_root is not None:
         default_mode = validate_mode(read_json(default_file), str(default_file))
         mode_file.parent.mkdir(parents=True, exist_ok=True)

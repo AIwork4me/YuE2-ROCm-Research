@@ -14,8 +14,9 @@ import json
 import sys
 from pathlib import Path
 
+import os
 Q = Path(__file__).resolve().parents[1]
-DEFAULT_D = Q / "execution-v1.2" / "int8-only"
+DEFAULT_D = Q / os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
 FORBIDDEN_TEXT_KEYS = {"lyrics", "reference_lyrics", "transcript", "asr_text", "text",
                        "phonemes", "raw_text", "raw_chunks", "generation_prompt", "lyrics_raw"}
 

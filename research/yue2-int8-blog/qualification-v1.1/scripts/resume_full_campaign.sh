@@ -14,17 +14,18 @@ fi
 mkdir -p "${STATE}/logs" "${STATE}/locks" "${STATE}/runtime"
 MODE_FILE="${YUE2_CAMPAIGN_MODE_FILE:-${STATE}/campaign_mode.json}"
 if [ ! -f "${MODE_FILE}" ]; then
-  cp "${Q}/execution-v1.2/int8-only/campaign_mode.json" "${MODE_FILE}"
+  cp "${Q}/${YUE2_CAMPAIGN_REL:-execution-v1.2/int8-only}/campaign_mode.json" "${MODE_FILE}"
 fi
 export YUE2_CAMPAIGN_MODE_FILE="${MODE_FILE}"
 export YUE2_ARMS=B
 export YUE2_SCORE_METRICS=per,songbench,mulan,allmusiccaps,q3o
-python3 "${Q}/scripts/b_only.py" check --mode-file "${MODE_FILE}" >/dev/null
+PY_BOOT="${YUE2_PYTHON:-python3}"
+"${PY_BOOT}" "${Q}/scripts/b_only.py" check --mode-file "${MODE_FILE}" >/dev/null
 export YUE2_QUAL_STATE="${STATE}"
 PY="${YUE2_PYTHON:-python3}"
 STATE_FILE="${STATE}/runtime/supervisor_state.json"
 if [ -f "${STATE_FILE}" ]; then
-  pid="$(python3 -c "import json;print(json.load(open('${STATE_FILE}')).get('pid',''))" 2>/dev/null || true)"
+  pid="$("${YUE2_PYTHON:-python3}" -c "import json;print(json.load(open('${STATE_FILE}')).get('pid',''))" 2>/dev/null || true)"
   if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
     state="$(awk '{print $3}' "/proc/${pid}/stat" 2>/dev/null || true)"
     if [ "${state}" != "Z" ]; then

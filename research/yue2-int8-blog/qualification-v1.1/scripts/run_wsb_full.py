@@ -20,6 +20,7 @@ Q = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Q / "scripts"))
 from run_mechanism import VramSampler, http_json, parse_prompt, sha256_file, start_server  # noqa: E402
 import b_only  # noqa: E402
+import runtime_fingerprint  # noqa: E402
 
 
 def utcnow() -> str:
@@ -158,6 +159,8 @@ def public_run_record(meta: dict) -> dict:
         "effective_request": meta["effective_request"],
         "config_hash": meta["config_hash"],
         "canonical_config_fingerprint": meta.get("canonical_config_fingerprint"),
+        "campaign_id": meta.get("campaign_id"),
+        "runtime_fingerprint": meta.get("runtime_fingerprint"),
         "flac_pcm24_sha256": meta["audio"]["flac_sha256"],
         "pcm24_samples_sha256": meta["audio"]["pcm24_int32_samples_sha256"],
     }
@@ -220,6 +223,12 @@ def main() -> int:
     allowed_arms = tuple(mode["allowed_arms"])
     if allowed_arms != ("B",):
         raise RuntimeError(f"int8-only runner requires allowed_arms=['B'], got {allowed_arms}")
+    # Fail closed before starting any GPU server if runtime/config drifted.
+    pf = subprocess.run([sys.executable, str(Q / "scripts" / "preflight_rocm101.py")],
+                        capture_output=True, text=True, timeout=180)
+    if pf.returncode != 0:
+        raise RuntimeError(f"preflight_rocm101 failed: {(pf.stdout + pf.stderr)[-1500:]}")
+    print("[preflight] ROCm 10.1 runtime verified PASS", flush=True)
     by_slot_id = {s["slot_id"]: s for s in slots}
     allowed_slots = None
     if args.slot_list_file is not None:
@@ -300,6 +309,12 @@ def main() -> int:
                 from finalize_wsb_candidate import identity as _ident, stable_identity as _stable
                 identity_digest = _ident(_stable(identity))
                 identity_stable = _stable(identity)
+                rfp = runtime_fingerprint.build(
+                    identity,
+                    campaign_rel=os.environ.get("YUE2_CAMPAIGN_REL", mode.get("campaign", "execution-v1.3/rocm101-int8-only")),
+                    campaign_id=mode.get("campaign_id") or os.environ.get("YUE2_CAMPAIGN_ID"))
+                atomic_json(state / "runtime_fingerprint.json", rfp)
+                print(f"[runtime_fingerprint] {rfp['fingerprint_sha256']} nar={rfp['acceleration']['nar_backend']}", flush=True)
                 append_jsonl(ledger / "identities.jsonl", {
                     "recorded_utc": utcnow(), "block": block, "arm": arm,
                     "identity_digest": identity_digest, "identity": identity,
@@ -386,6 +401,18 @@ def main() -> int:
                             ident_rt = (identity.get("worker_runtime") or {}).get("runtime") or {}
                             if not rt or rt.get("quant_dispatch") != ident_rt.get("quant_dispatch"):
                                 errs.append("response_runtime_identity_mismatch")
+                            if status == 200:
+                                timing_chk = (resp.get("yue2_timing") or {}) if isinstance(resp, dict) else {}
+                                for ph in ("abc", "semantic"):
+                                    tph = timing_chk.get(ph) or {}
+                                    if tph.get("attention") != "flash":
+                                        errs.append(f"attention_not_flash:{ph}:{tph.get('attention')}")
+                                    if tph.get("execution") != "cuda_graph":
+                                        errs.append(f"execution_not_graph:{ph}:{tph.get('execution')}")
+                                    if tph.get("sampler") != "deepselect_step_graph":
+                                        errs.append(f"sampler_not_step_graph:{ph}:{tph.get('sampler')}")
+                                if resp.get("yue2_nar_fast") is not True:
+                                    errs.append("fast_nar_not_enabled")
                             if not (partial / "audio.wav").is_file():
                                 errs.append("missing_audio")
                             if status == 200:
@@ -397,7 +424,9 @@ def main() -> int:
                                          "--seed", str(seed), "--slot-id", s["slot_id"],
                                          "--response-json", str(response_path),
                                          "--identity-json", str(identity_path),
-                                         "--vae-release", "legacy"],
+                                         "--vae-release", "legacy",
+                                         "--campaign-id", str(rfp["campaign_id"]),
+                                         "--runtime-fingerprint", str(rfp["fingerprint_sha256"])],
                                         capture_output=True, text=True)
                                     if r.returncode != 0:
                                         errs.append(f"finalize:{r.stderr[-400:]}")
@@ -448,6 +477,8 @@ def main() -> int:
                                     "effective_request": eff,
                                     "config_hash": sha256_file(partial / "config.json"),
                                     "canonical_config_fingerprint": res_partial.get("canonical_config_fingerprint"),
+                                    "campaign_id": rfp["campaign_id"],
+                                    "runtime_fingerprint": rfp["fingerprint_sha256"],
                                 }
                                 pub = public_run_record(meta)
                                 atomic_json(partial / "public_record.json", pub)

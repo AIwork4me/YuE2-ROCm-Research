@@ -14,7 +14,12 @@ REPO="${SGLANG_REPO:?SGLANG_REPO required}"
 FF="${FLASH_FLOAT_REPO:?FLASH_FLOAT_REPO required}"
 MODEL_ROOT="${MODEL_ROOT:?MODEL_ROOT required}"
 INT8_LINK_ROOT="${INT8_LINK_ROOT:?INT8_LINK_ROOT required}"
-RUNTIME_BIN="${RUNTIME_BIN:-${REPO}/../bin}"
+PYTHON_BIN="${YUE2_PYTHON:-python3}"
+if [ -n "${YUE2_PYTHON:-}" ]; then
+  RUNTIME_BIN="${RUNTIME_BIN:-$(dirname "${YUE2_PYTHON}")}"
+else
+  RUNTIME_BIN="${RUNTIME_BIN:-${REPO}/../bin}"
+fi
 WORKER_IDENTITY_FILE="${SGLANG_YUE2_WORKER_IDENTITY_FILE:-${OUT_DIR}/worker_identity_${PORT}.json}"
 
 case "$ARM" in
@@ -32,6 +37,7 @@ export SGLANG_YUE2_JIT_GEMV="${SGLANG_YUE2_JIT_GEMV:-1}"
 export SGLANG_YUE2_FAST_SAMPLER="${SGLANG_YUE2_FAST_SAMPLER:-1}"
 export SGLANG_YUE2_EAGER_DECODE="${SGLANG_YUE2_EAGER_DECODE:-auto}"
 export SGLANG_YUE2_NAR_QUERY_CHUNK="${SGLANG_YUE2_NAR_QUERY_CHUNK:-auto}"
+export SGLANG_YUE2_STEP_GRAPH="${SGLANG_YUE2_STEP_GRAPH:-1}"
 export SGLANG_YUE2_FAST_NAR="${SGLANG_YUE2_FAST_NAR:-1}"
 export SGLANG_YUE2_SESSION="${SGLANG_YUE2_SESSION:-1}"
 export SGLANG_YUE2_WORKER_IDENTITY_FILE="${WORKER_IDENTITY_FILE}"
@@ -69,7 +75,10 @@ mkdir -p "$(dirname "${LOG}")" "${OUT_DIR}" "$(dirname "${WORKER_IDENTITY_FILE}"
 rm -f "${WORKER_IDENTITY_FILE}"
 cd "${OUT_DIR}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python3 "${SCRIPT_DIR}/sglang_entry.py" serve \
+if [ -n "${YUE2_EXPECT_ROCM:-}" ]; then
+  "${PYTHON_BIN}" -c 'import os,sys,torch; want=os.environ["YUE2_EXPECT_ROCM"]; have=(torch.__version__.split("+")[-1] if "+" in torch.__version__ else ""); assert have==want, f"runtime {torch.__version__} != required {want}"; assert torch.version.hip and torch.version.hip.startswith("7.16"), torch.version.hip; assert torch.cuda.is_available(); print("ROCM_RUNTIME_OK", torch.__version__, torch.version.hip, torch.cuda.get_device_properties(0).gcnArchName, file=sys.stderr)' >>"${LOG}" 2>&1
+fi
+exec "${PYTHON_BIN}" "${SCRIPT_DIR}/sglang_entry.py" serve \
   --model-path "${MODEL_PATH}" \
   --host 127.0.0.1 --port "${PORT}" \
   --num-gpus 1 --ulysses-degree 1 --ring-degree 1 \

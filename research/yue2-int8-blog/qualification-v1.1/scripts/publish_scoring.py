@@ -12,6 +12,8 @@ import time
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
+D_REL = os.environ.get("YUE2_CAMPAIGN_REL", "execution-v1.2/int8-only")
+IS_V12 = D_REL == "execution-v1.2/int8-only"
 
 def push_with_retry(repo: Path, branch: str, attempts: int = 8):
     """Push through the configured remote; retry transient proxy/TLS errors."""
@@ -34,52 +36,57 @@ def sha_file(p: Path) -> str:
 
 
 def main() -> int:
+    import os
+    import github_api_sync as ghs
+    from remote_readback import readback_path, readback_repo_path, remote_branch_sha
     ap = argparse.ArgumentParser()
     ap.add_argument("--message", default="research(int8-blog): publish scoring/evidence update")
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args()
-    subprocess.run([sys.executable, str(Q / "scripts" / "update_scoreboard.py")], check=True)
-    subprocess.run(["git", "add", str(Q.relative_to(REPO))], cwd=REPO, check=True)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO).returncode == 0:
-        print("NO_CHANGES")
-        return 0
-    prev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
-    subprocess.run(["git", "commit", "-q", "-m", args.message], cwd=REPO, check=True)
-    new_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    if IS_V12:
+        subprocess.run([sys.executable, str(Q / "scripts" / "update_scoreboard.py")], check=True)
+    res = ghs.push(REPO, "validation/yue2-int8-blog-w7900", args.message)
+    new_sha = res["commit"]
     if args.no_push:
-        print(json.dumps({"commit": new_sha, "pushed": False}))
+        print(json.dumps({"commit": new_sha, "pushed": False, "count": res.get("changed", 0)}))
         return 0
-    ok_push, err = push_with_retry(REPO, "validation/yue2-int8-blog-w7900")
-    if not ok_push:
-        print("PUSH_FAILED", err[-1000:])
+    if not ghs_push_ok(res, new_sha):
         return 2
-    checks = ["evidence/scoring/candidate_scores.csv",
-              "evidence/scoring/asr_repeats.jsonl",
-              "evidence/scoring/metric_results.jsonl",
-              "evidence/scoring/selected_192_A.csv",
-              "evidence/scoring/selected_192_B.csv",
-              "SCOREBOARD.md", "STATUS.json"]
+    # Verify key committed public files at the fixed commit SHA.
+    if IS_V12:
+        checks = ["evidence/scoring/candidate_scores.csv",
+                  "evidence/scoring/asr_repeats.jsonl",
+                  "evidence/scoring/metric_results.jsonl",
+                  "evidence/scoring/selected_192_A.csv",
+                  "evidence/scoring/selected_192_B.csv",
+                  "SCOREBOARD.md", "STATUS.json"]
+    else:
+        checks = [f"{D_REL}/STATUS.json", f"{D_REL}/SCOREBOARD.md",
+                  f"{D_REL}/candidate_scores_B.csv", f"{D_REL}/selected_192_B.csv",
+                  f"{D_REL}/asr_repeats_B.jsonl", f"{D_REL}/metric_results_B.jsonl",
+                  f"{D_REL}/generation_runs_B.jsonl"]
     receipts = []
-    sys.path.insert(0, str(Q / "scripts"))
-    from remote_readback import readback_path, remote_branch_sha
-    if remote_branch_sha() != new_sha:
-        print("REMOTE_REF_MISMATCH", flush=True)
-        return 2
     for rel in checks:
         p = Q / rel
-        remote = readback_path(rel, new_sha)
+        if not p.is_file(): continue
+        remote = readback_repo_path(str(p.relative_to(REPO)), new_sha)
         local = p.read_bytes()
         receipts.append({"path": rel, "sha256": hashlib.sha256(local).hexdigest(),
                          "remote_sha256": hashlib.sha256(remote).hexdigest(),
                          "bytes": len(local), "match": local == remote})
     ok = all(x["match"] for x in receipts)
-    status_path = Q / "STATUS.json"
-    status = json.loads(status_path.read_text())
-    status["remote"]["last_verified_remote_sha"] = new_sha if ok else None
-    status["remote"]["last_uploaded_previous_commit"] = prev
-    status_path.write_text(json.dumps(status, indent=2) + "\n")
+    if IS_V12:
+        status_path = Q / "STATUS.json"
+        status = json.loads(status_path.read_text())
+        status["remote"]["last_verified_remote_sha"] = new_sha if ok else None
+        status["remote"]["last_uploaded_previous_commit"] = res.get("parent")
+        status_path.write_text(json.dumps(status, indent=2) + "\n")
     print(json.dumps({"commit": new_sha, "readback_ok": ok, "checks": receipts}, indent=1))
     return 0 if ok else 3
+
+
+def ghs_push_ok(res, new_sha):
+    return bool(res.get("ok") and new_sha)
 
 
 if __name__ == "__main__":

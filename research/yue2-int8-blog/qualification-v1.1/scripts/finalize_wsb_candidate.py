@@ -53,7 +53,8 @@ def identity(value) -> str:
 def canonical_config_fingerprint(config: dict, weights: dict) -> str:
     """Stable B config fingerprint excluding volatile server PID/time/env."""
     c = {k: v for k, v in config.items()
-         if k not in {"server_identity_digest", "execution_environment"}}
+         if k not in {"server_identity_digest", "execution_environment",
+                      "runtime_fingerprint", "campaign_id"}}
     return identity({"config": c, "weights": weights})
 
 
@@ -139,6 +140,8 @@ def main() -> int:
     ap.add_argument("--identity-json", type=Path, required=True)
     ap.add_argument("--vae-release", default="legacy")
     ap.add_argument("--keep-wav", action="store_true")
+    ap.add_argument("--campaign-id", default=os.environ.get("YUE2_CAMPAIGN_ID"))
+    ap.add_argument("--runtime-fingerprint", default=os.environ.get("YUE2_RUNTIME_FINGERPRINT"))
     args = ap.parse_args()
     cand = args.candidate_dir
     response = json.loads(args.response_json.read_text())
@@ -297,6 +300,8 @@ def main() -> int:
         "server_identity_digest": server_identity_digest,
         "execution_environment": sanitize_env(env),
         "protocol_version": "yue2-qualification-v1.1-wsb",
+        "campaign_id": args.campaign_id,
+        "runtime_fingerprint": args.runtime_fingerprint,
         "adapter_required": args.arm == "B",
         "adapter_scope": ("INT8 config is preserved; official evaluator schema only "
                           "recognizes quantization=none and will consume an explicit "
@@ -367,6 +372,8 @@ def main() -> int:
         },
         "server_identity_digest": server_identity_digest,
         "canonical_config_fingerprint": canonical_fp,
+        "campaign_id": args.campaign_id,
+        "runtime_fingerprint": args.runtime_fingerprint,
         "quantization": quantization,
         "adapter_required": args.arm == "B",
     }
