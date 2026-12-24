@@ -1,8 +1,8 @@
 # YuE2 INT8 1.2 — LIVE PROGRESS (B-only, execution-v1.2/int8-only)
 
-- Updated UTC: `2026-12-24T09:53:03Z`
-- Supervisor: pid=137563 phase=`PUBLISHING` status=`PUBLISHING` heartbeat=`2026-12-24T09:52:59Z`
-- Task: GitHub publish + remote readback verification
+- Updated UTC: `2026-12-24T10:39:48Z`
+- Supervisor: pid=137563 phase=`SCORING` status=`SCORING` heartbeat=`2026-12-24T10:39:47Z`
+- Task: incremental B scoring: 40 missing candidate-metric jobs; 5 metrics
 - Arm: **B only** (A/R jobs: 0)
 - Generation B: local valid 13/384; public unique 17/384
 - ASR B: 36/1536 (backends {'transformers-rocm-fallback': 36}; native_vllm=False)

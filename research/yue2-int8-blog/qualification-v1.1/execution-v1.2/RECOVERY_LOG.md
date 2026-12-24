@@ -80,3 +80,5 @@
 - `2026-12-24T08:07:42Z` — User directed stop of all GPU work. Stopped detached supervisor and orphan YuE2 server process group; GPU verified idle (use=0%, VRAM=0%); cleaned lock files; quarantined incomplete `B_p004_c1.partial` without deletion; published all completed evidence (5 new INT8 B candidates in total). Resume with `scripts/resume_full_campaign.sh` using `YUE2_ARMS=B`.
 - `2026-12-24 17:17:47 +08:00` — supervisor started pid=137563 mode=B-only metrics=all_five
 - `2026-12-24 17:53:00 +08:00` — generation batch finished rc=0, +8 B slots, total=13
+- `2026-12-24 17:54:24 +08:00` — published and read back verified; local=13 remote=17
+- `2026-12-24 18:39:49 +08:00` — incremental scoring rc=0 for 13 local candidates (per,songbench,mulan,allmusiccaps,q3o)

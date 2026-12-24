@@ -6,7 +6,7 @@ Updated: `2026-12-24T09:53:02Z`. Missing values are `PENDING`, never zero.
 
 1. **INT8 hardware instruction:** actual YuE2 INT8 GEMV dispatch is **DOT4** (`v_dot4_i32_i8`, signed int8×int8→int32); formal main path uses WMMA: **False**. Independent WMMA hardware test: **PASS**. [ISA evidence](evidence/isa/).
 2. **Actual INT8 gain (A/B primary):** see performance report: A/B=1.0910411856659448. Full WSB gain: **PENDING**; report [`evidence/performance/r2_performance_report.json`](evidence/performance/r2_performance_report.json).
-3. **Music quality:** WSB scored candidate metrics 75/3840, selected paired metric intersections `{'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}`, joint non-inferiority **INCOMPLETE**. No lossless or full-coverage claim is possible until complete.
+3. **Music quality:** WSB scored candidate metrics 115/3840, selected paired metric intersections `{'per': 2, 'songbench': 2, 'mulan': 2, 'allmusiccaps': 2, 'q3o': 0}`, joint non-inferiority **INCOMPLETE**. No lossless or full-coverage claim is possible until complete.
 
 ## Standard selected-192 per arm (paired intersection, provisional)
 
@@ -29,15 +29,15 @@ Joint five-metric non-inferiority (Bonferroni one-sided 99%): **INCOMPLETE** (PA
 | A | MuQ-MuLan | 8/384 | 0.476100 |
 | A | AllMusicCaps | 8/384 | 0.322575 |
 | A | Q3O | 2/384 | 5.000000 |
-| B | PER | 9/384 | 29.2774% micro |
-| B | SongBench | 9/384 | 6.725454 |
-| B | MuQ-MuLan | 9/384 | 0.502924 |
-| B | AllMusicCaps | 9/384 | 0.343848 |
-| B | Q3O | 5/384 | 4.800000 |
+| B | PER | 17/384 | 27.4843% micro |
+| B | SongBench | 17/384 | 6.673544 |
+| B | MuQ-MuLan | 17/384 | 0.506905 |
+| B | AllMusicCaps | 17/384 | 0.365939 |
+| B | Q3O | 13/384 | 4.813187 |
 
 ## Coverage / upload
 
-- Generation: A 11/384, B 17/384, total 28/768; ASR repeats 68/3072; valid metric results 75/3840.
+- Generation: A 11/384, B 17/384, total 28/768; ASR repeats 100/3072; valid metric results 115/3840.
 - Generation shards published: 10/12; pairs complete: 11/384.
 - Last verified remote SHA: `e14a4aaff99b0ea9b9f028ff5ea67df734408abe`; previous upload: `e14a4aaff99b0ea9b9f028ff5ea67df734408abe`.
 - Failures recorded: 0; full details in `evidence/scoring/failures.jsonl` and generation ledger.

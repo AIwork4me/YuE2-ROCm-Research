@@ -2,7 +2,7 @@
   "arms": [
     "B"
   ],
-  "beijing_time": "2026-12-24 17:53:00 +08:00",
+  "beijing_time": "2026-12-24 18:39:50 +08:00",
   "current_task": "GitHub publish + remote readback verification",
   "generation": {
     "arm_A_jobs": 0,
@@ -19,17 +19,17 @@
     "quarantined_slots": 0,
     "remaining": 371
   },
-  "gpu": "GPU0 use=39% vram=0%",
+  "gpu": "GPU0 use=9% vram=74%",
   "last_error": null,
-  "last_recovery": "generation batch finished rc=0, +8 B slots, total=13",
+  "last_recovery": "incremental scoring rc=0 for 13 local candidates (per,songbench,mulan,allmusiccaps,q3o)",
   "mode_file": "execution-v1.2/int8-only/campaign_mode.json",
   "phase": "PUBLISHING",
   "publishing": {
-    "github_verified_unique_B": 9,
-    "last_verified_commit": "e14a4aaff99b0ea9b9f028ff5ea67df734408abe",
-    "last_verified_utc": "2026-12-24T09:18:48Z",
+    "github_verified_unique_B": 17,
+    "last_verified_commit": "865a4dabfb171eb7f463254f8808301c1d823e7b",
+    "last_verified_utc": "2026-12-24T09:54:24Z",
     "local_completed_unique_B": 13,
-    "pending_publish_B": 8
+    "pending_publish_B": 0
   },
   "q3o": {
     "bytes": 70530602295,
@@ -41,22 +41,22 @@
   },
   "schema": "yue2-qual-execution-v12-runtime-B-only/1",
   "scoring": {
-    "asr_repeats_completed": 36,
+    "asr_repeats_completed": 68,
     "asr_repeats_planned": 1536,
     "candidates_local": 13,
     "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
-    "five_metric_complete": 5,
+    "five_metric_complete": 13,
     "metric_values_planned": 1920,
-    "metric_values_total": 41,
+    "metric_values_total": 81,
     "metrics": {
-      "AllMusicCaps": 9,
-      "MuQ-MuLan": 9,
-      "PER": 9,
-      "Q3O": 5,
-      "SongBench": 9
+      "AllMusicCaps": 17,
+      "MuQ-MuLan": 17,
+      "PER": 17,
+      "Q3O": 13,
+      "SongBench": 17
     },
-    "pending_metric_jobs": 40
+    "pending_metric_jobs": 0
   },
   "status": "PUBLISHING",
-  "updated_utc": "2026-12-24T09:53:00Z"
+  "updated_utc": "2026-12-24T10:39:50Z"
 }
