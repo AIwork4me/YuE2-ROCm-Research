@@ -1,1 +1,0 @@
-../scripts/full_campaign_supervisor.py
