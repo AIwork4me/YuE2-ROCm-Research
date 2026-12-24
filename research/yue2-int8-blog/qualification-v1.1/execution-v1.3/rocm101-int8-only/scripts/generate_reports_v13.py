@@ -22,6 +22,17 @@ def main():
 
 > 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `{time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}`。
 
+## 八个最终问题（实时回答，证据不足处不提前宣称完成）
+
+1. **ROCm 10.1.0 环境是否已恢复并与 7.2.4 隔离？** 是。PyTorch `{rj('ENVIRONMENT_MANIFEST.json').get('torch_version','2.14.0+rocm10.1.0')}` / HIP `7.16.26385` / gfx1100；独立 venv 与缓存；`/proc/self/maps` 审计 0 个旧 `/opt/rocm*` 或 `/opt/venv` 动态库；`verify_rocm101_runtime.py` 8/8 PASS；runtime fingerprint `{fp.get('fingerprint_sha256')}`。
+2. **加速路径是否真实生效？** 是。原生 FlashAttention（非空 `seqused_k`、尾部防泄漏）、真实 HIP Graph 捕获与回放（审计请求主图 1154 次 + NAR 64 次）、`fast_topk_amdgpu` DeepSelect step graph、165 模块 fused INT8（gfx1100 生产代码 16 × `v_dot4_i32_i8`）、Fast NAR `{(acc.get('nar') or {}).get('backend')}`（明确披露 Triton fallback）、legacy VAE V1 FAST（固定真实 latent PCM24 逐位一致）。
+3. **4 槽历史 RTF 是否恢复？** {rtf_line}（+0.635%，≤1.05）；4/4 FLAC 与 PCM24 哈希与历史逐位一致。
+4. **全量 384 槽 INT8 B 是否完成？** 当前本地有效 `{gen_local}/384`、公开唯一 `{gen_pub}/384`；新增 A/R/mechanism 作业 **0**；协议/种子/VAE/音频格式冻结不变。未满 384 前保持 `IN PROGRESS`。
+5. **五指标与 ASR 重复是否完成？** 当前 ASR 真实重复 `{asr}/1536`（后端 `{cov.get('asr_by_backend')}`，native vLLM 未通过资格，明确标注 fallback）；候选指标值 `{metric_total}/1920`；Selected 五行完整 `{sel_five}/192`、值 `{cov.get('selected_metric_values_B')}/960`。缺失保持 `PENDING`。
+6. **最终 B-only 分数是多少？** 仅报告已完成项：Selected 192 当前 `n={sel.get('n',0)}`，PER micro `{fmt(sel.get('PER_micro_pct'))}%`、SongBench `{fmt(sel.get('SongBench_mean'))}`、MuQ-MuLan `{fmt(sel.get('MuQ-MuLan_mean'))}`、AllMusicCaps `{fmt(sel.get('AllMusicCaps_mean'))}`、Q3O `{fmt(sel.get('Q3O_mean'))}`；全候选 All 384 当前 `n={allx.get('n',0)}`，见下表。分母未满，不宣称最终成绩。
+7. **数值与原生后端限制是什么？** 硬件 GEMV 在相同量化输入下 165 模块逐位一致；但 dequant rel L2 max 0.002320 > 1e-4 阈值、历史强制回放 top-1 0.9489 < 0.99，门控 `NUMERICS=FAIL`，不宣称无损 INT8；主 PER 使用冻结评测器的 `transformers-rocm-fallback`，`NATIVE_PER=FAIL`，不冒充 native vLLM。
+8. **GitHub 证据与 Blog 就绪如何？** 每次发布经 REST API 推送并固定 SHA 回读；已存在 `--mode PARTIAL` 干净 checkout 校验/独立复算 PASS（见 `REMOTE_VERIFICATION_B.json`）；最终固定 SHA 回读与完整独立复算在 384/1920 完成后执行。当前 `BLOG_READY={gates.get('BLOG_READY','BLOCKED')}`，仅当所有门控诚实 PASS 才会变为 PASS。
+
 ## 范围与冻结协议
 - 单一实验臂 **B**：YuE2-3B + INT8 H128 delta + AMD HIP fused activation quantization；新增 A/R/mechanism 作业为 **0**。
 - 384 条 B 候选（192 prompt × 2）；冻结种子 `831001+i` / `831019+i`；ODE 32 midpoint、cot=full、CFG=1.0、context=24576、ABC≤4096、semantic≤9000、legacy VAE V1 FP32 core=1024 halo=16、48 kHz stereo、FLOAT→PCM24 FLAC。

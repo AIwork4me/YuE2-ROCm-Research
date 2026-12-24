@@ -150,6 +150,10 @@ class Publisher:
         self.run_helper([str(self.q / "scripts" / "b_only_report.py"),
                          "--root", str(self.q), "--out", str(self.q / D_REL),
                          "--state-root", str(self.state)], env)
+        if not IS_V12:
+            rep = self.q / D_REL / "scripts" / "generate_reports_v13.py"
+            if rep.is_file():
+                self.run_helper([str(rep)], env)
 
     def stage_reviewed(self) -> None:
         if not IS_V12:
