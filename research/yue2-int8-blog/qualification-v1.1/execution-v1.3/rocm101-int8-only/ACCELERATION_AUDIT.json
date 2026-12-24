@@ -1,0 +1,57 @@
+{
+  "attention": {
+    "backend": "flash",
+    "seqused_k_non_null": true,
+    "verified_by": "verify_rocm101_runtime.py + formal response timing"
+  },
+  "audit_hook_errors": [],
+  "b4_safe_review": {
+    "fused_gate_up_bf16": "not applied to INT8 weights; kept historical behavior",
+    "fused_qkv_bf16": "not applied to INT8 weights (would bypass INT8); NAR/decoder only",
+    "rows1_gemv": "INT8 gemv_int8_block_kernel active"
+  },
+  "fast_sampler": {
+    "abc_and_semantic_both_verified": true,
+    "amd_topk_backend": "sglang.kernels.ops.fast_topk_amdgpu",
+    "in_graph_sampling": true,
+    "is_deepselect_supported": true,
+    "requested_backend": "deepselect_step_graph"
+  },
+  "hip_graph": {
+    "capture": true,
+    "capture_count": 1,
+    "eager_decode": false,
+    "graphar_replays_this_request": 1154,
+    "nar_replays_this_request": 64,
+    "step_mode": true,
+    "total_replays": 1218
+  },
+  "int8": {
+    "dot4_count_in_object": 16,
+    "fused": true,
+    "gemv_kernel": "gemv_int8_block_kernel",
+    "gfx1100_dot4_instruction": "v_dot4_i32_i8",
+    "isa_evidence": "evidence/isa/INT8_ISA_VERIFICATION.json",
+    "mode": "fused",
+    "patched_modules": 165,
+    "scale_tensors": 165,
+    "symbol": "quantize_act_h128",
+    "weight_tensors": 165
+  },
+  "nar": {
+    "aot_sgl_kernel_gfx1100_supported": false,
+    "backend": "triton_fallback",
+    "fast_path": true,
+    "historical_backend": "triton_fallback"
+  },
+  "runtime_fingerprint": "efe96c396605831c5c555abedf1e58117f71838bb93904e2390095ebad77a21b",
+  "schema": "yue2-v13-acceleration-audit/1",
+  "vae": {
+    "benchmark": false,
+    "core_frames": 1024,
+    "dtype": "float32",
+    "halo_frames": 16,
+    "miopen_find_mode": "FAST",
+    "release_variant": "legacy"
+  }
+}

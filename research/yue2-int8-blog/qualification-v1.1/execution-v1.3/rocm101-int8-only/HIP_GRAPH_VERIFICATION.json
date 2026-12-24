@@ -1,0 +1,143 @@
+{
+  "audit_versions": {
+    "gcn": "gfx1100",
+    "gpu": "AMD Radeon Pro W7900D",
+    "hip": "7.16.26385",
+    "torch": "2.14.0+rocm10.1.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0"
+  },
+  "captures": [
+    {
+      "graph_id": "139719589141232",
+      "pid": 416754,
+      "type": "CUDAGraph",
+      "utc": "2026-12-24T14:22:37Z"
+    },
+    {
+      "attention_backend": "flash",
+      "capture_flag": true,
+      "eager_decode": false,
+      "graph_id": "139719589141232",
+      "graph_type": "CUDAGraph",
+      "graphar_instance_id": "139718105808576",
+      "pid": 416754,
+      "step_mode": true,
+      "utc": "2026-12-24T14:22:37Z"
+    },
+    {
+      "graph_id": "139719589138544",
+      "pid": 416754,
+      "type": "CUDAGraph",
+      "utc": "2026-12-24T14:22:56Z"
+    }
+  ],
+  "graph_objects": {
+    "139719589138544": {
+      "replays": 64
+    },
+    "139719589141232": {
+      "replays": 1154
+    }
+  },
+  "graphar_instances": [
+    {
+      "attention_backend": "flash",
+      "branches": 1,
+      "capacity": 1536,
+      "capture_requested": true,
+      "eager_decode": false,
+      "instance_id": "139718105808576",
+      "pid": 416754,
+      "sampler_present": false,
+      "step_mode": false
+    }
+  ],
+  "hook_errors": [],
+  "http_status": 200,
+  "nar_backend": "triton_fallback",
+  "replays_after": 1218,
+  "replays_before": 0,
+  "replays_this_request": 1218,
+  "response_timing": {
+    "abc": {
+      "attention": "flash",
+      "cfg_branches": 1,
+      "content_tokens": 128,
+      "execution": "cuda_graph",
+      "output_tokens": 128,
+      "prefill_seconds": 0.0,
+      "prefix_tokens": 128,
+      "sampler": "deepselect_step_graph",
+      "seconds": 2.765209660981782,
+      "truncated": true
+    },
+    "semantic": {
+      "attention": "flash",
+      "cfg_branches": 1,
+      "content_tokens": 1024,
+      "execution": "cuda_graph",
+      "output_tokens": 1024,
+      "prefill_seconds": 0.0,
+      "prefix_tokens": 258,
+      "sampler": "deepselect_step_graph",
+      "seconds": 16.45186772698071,
+      "transition_seconds": 0.031977061997167766,
+      "truncated": true
+    },
+    "total_seconds": 19.284925736952573
+  },
+  "runtime_identity": {
+    "extension_file": "alias:local-overlay/yue2-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+    "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+    "extension_symbols": {
+      "linear": true,
+      "quantize_act_h128": true
+    },
+    "int8_enabled": true,
+    "patch_info": {
+      "delta_path": "alias:local-overlay/models_int8/yue2-3b/ar_int8.safetensors",
+      "delta_weight_tensors": 165,
+      "dispatch": {
+        "extension_file": "alias:local-overlay/yue2-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+        "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+        "extension_version": "12c4e7fc6b19df56",
+        "fused": true,
+        "mode": "fused",
+        "requested": "1",
+        "symbol": "quantize_act_h128"
+      },
+      "keep_bf16_manifest": [
+        "*.v",
+        "16.down",
+        "17.down",
+        "9.down"
+      ],
+      "listed_modules": 165,
+      "lm_head": "bf16",
+      "patched_modules": 165,
+      "source": "delta"
+    },
+    "patch_quant_config_keep": [
+      "*.v",
+      "16.down",
+      "17.down",
+      "9.down"
+    ],
+    "patch_quant_config_scope": "ar_linears_only",
+    "quant_dispatch": {
+      "extension_file": "alias:local-overlay/yue2-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+      "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+      "extension_version": "12c4e7fc6b19df56",
+      "fused": true,
+      "mode": "fused",
+      "requested": "1",
+      "symbol": "quantize_act_h128"
+    }
+  },
+  "schema": "yue2-v13-acceleration-audit/1",
+  "topk_backend": "sglang.kernels.ops.fast_topk_amdgpu",
+  "topk_backend_file": "alias:local-overlay/work/sglang-rocm101/python/sglang/kernels/ops/fast_topk_amdgpu.py",
+  "topk_supported": true,
+  "wall_s": 29.04162621498108,
+  "yue2_nar_fast": true
+}

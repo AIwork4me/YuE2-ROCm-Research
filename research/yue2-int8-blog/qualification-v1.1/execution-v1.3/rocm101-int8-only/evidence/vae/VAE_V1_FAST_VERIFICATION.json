@@ -1,0 +1,61 @@
+{
+  "boundary_frames": [
+    {
+      "audio_seconds": 40.918667,
+      "decode_tiled_once_seconds": 0.47319,
+      "finite": true,
+      "fp32_sha256": "b28e44301e7f536a82a57bd457dcef16fd0fb8d51a7de3b519c6fe5dbe0f7ef3",
+      "frames": 1023,
+      "gpu_median_s": 0.47502
+    },
+    {
+      "audio_seconds": 40.958667,
+      "decode_tiled_once_seconds": 0.47314,
+      "finite": true,
+      "fp32_sha256": "3d97e2db5a8f78cf87b48ca5bbf1f615c355b9cbf8979a521f42252ae7802b34",
+      "frames": 1024,
+      "gpu_median_s": 0.47632
+    },
+    {
+      "audio_seconds": 40.998667,
+      "decode_tiled_once_seconds": 0.49161,
+      "finite": true,
+      "fp32_sha256": "001e12e882354cac48bb242eb4186b04de33e3404712b05b5321ad47b034f0b1",
+      "frames": 1025,
+      "gpu_median_s": 0.48418
+    }
+  ],
+  "config": {
+    "MIOPEN_FIND_MODE": "FAST",
+    "MIOPEN_USER_DB_PATH_isolated": true,
+    "core_frames": 1024,
+    "cudnn_benchmark": false,
+    "dtype": "float32",
+    "halo_frames": 16
+  },
+  "config_sha256": "a5053282e619d241155769b9b26751a5badd1f5644707ea3ebb0c6ed849a038c",
+  "device": "AMD Radeon Pro W7900D",
+  "fixed_real_latent": {
+    "audio_seconds": 236.878667,
+    "decode_cpu_median_s": 2.81845,
+    "finite": true,
+    "first_call_seconds": 4.36747,
+    "formal_candidate_flac_sha256": "10b1fbdcce5e0f6e6c3d460c4dd8d8876d63767ba6ed656d29f4ad792d2fe70e",
+    "formal_candidate_pcm24_bit_identical": true,
+    "fp32_sha256": "0f1aa5bd2eed0f275e207535358ab17ee5de2fab9a77894aba408b4c77728ff0",
+    "frames": 5922,
+    "gpu_median_s": 2.78966,
+    "id": "cand_p059_c0_full",
+    "peak_vram_sysfs_bytes": 45926076416,
+    "torch_peak_reserved_bytes": 11918114816,
+    "worker_flac_sha256": "10b1fbdcce5e0f6e6c3d460c4dd8d8876d63767ba6ed656d29f4ad792d2fe70e",
+    "write_flac_median_s": 0.47213
+  },
+  "hip": "7.16.26385",
+  "python": "3.12.3",
+  "release_variant": "legacy",
+  "schema": "yue2-v13-vae-v1-fast-verification/1",
+  "torch": "2.14.0+rocm10.1.0",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "verdict": "PASS"
+}

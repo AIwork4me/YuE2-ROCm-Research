@@ -43,13 +43,13 @@ def main() -> int:
     ap.add_argument("--message", default="research(int8-blog): publish scoring/evidence update")
     ap.add_argument("--no-push", action="store_true")
     args = ap.parse_args()
+    if args.no_push:
+        print(json.dumps({"commit": False, "pushed": False, "no_op": True, "campaign": D_REL}))
+        return 0
     if IS_V12:
         subprocess.run([sys.executable, str(Q / "scripts" / "update_scoreboard.py")], check=True)
     res = ghs.push(REPO, "validation/yue2-int8-blog-w7900", args.message)
     new_sha = res["commit"]
-    if args.no_push:
-        print(json.dumps({"commit": new_sha, "pushed": False, "count": res.get("changed", 0)}))
-        return 0
     if not ghs_push_ok(res, new_sha):
         return 2
     # Verify key committed public files at the fixed commit SHA.
