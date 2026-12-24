@@ -105,14 +105,23 @@
 - 分段时间为外层 wall 内的嵌套项，不重复相加；逐首/均值见
   [`EFFICIENCY_B.md`](EFFICIENCY_B.md)。
 - 评分耗时独立：5 候选主四指标一次 `wsb_eval` 于本轮约 40 min 完成；Q3O 单独
-  约 8 min；逐指标 receipt 时间（PER 5 候选共用 batch 1,067.25 s；SongBench
+  约 10 min；逐指标 receipt 时间（PER 5 候选共用 batch 1,067.25 s；SongBench
   合计 1,313.99 s；MuQ-MuLan 15.26 s；AllMusicCaps 4.83 s；Q3O 349.39 s）见
   `EFFICIENCY_B.json`。生成与评分不混入同一加速比。
 
 ## 6. GitHub 与可复算状态
 
-- 公共同步将在本轮首个 B 五指标 pair + B-only 入口提交后记录；当前
-  `REMOTE_VERIFICATION_B.json` 仅在全量 FINAL 通过后生成，当前为 `PENDING`。
+- 已发布到分支 `validation/yue2-int8-blog-w7900`；本轮 B-only 数据/代码提交
+  **`d64e377307bef851282a75c6447986dba6e07fae`**（PR #55 顶部已切换为
+  B-only 入口并保留历史 Q 内容）。
+- 部分数据收据：`PARTIAL_READBACK_RECEIPT.json`（38 个 D 文件逐项从固定
+  commit 回读 SHA-256 全部匹配；在固定 commit 的干净目录中运行
+  `validate_public_B.py --mode PARTIAL` 与 `recompute_public_B.py --mode
+  PARTIAL` 均通过；收据 SHA-256
+  `da7e4c0111e39559074ec87cdbd490c6cf9bd1a82a69e63ad22448d28a605274`）。
+  **该收据 `passed_final=false`**，不是全量验收。
+- `REMOTE_VERIFICATION_B.json` 仅在 384/1536/1920/192/960 全覆盖且 FINAL
+  验证通过后生成，当前保持 `PENDING`。
 - 本文件与所有 D 表只含可公开数值/哈希/收据，不含音频、歌词、ASR 原文、权重、
   密钥或私有路径；`scan_publish_safety.py` 与 `public_evidence_guard.py` 通过。
 - 最终全量验收仍被以下阻断：生成 9/384（本地有效 5/384）、ASR 36/1536、

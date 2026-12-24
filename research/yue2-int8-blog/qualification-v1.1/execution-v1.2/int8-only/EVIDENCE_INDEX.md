@@ -42,7 +42,9 @@ SHA-256 receipts.
 - [`evidence/current/vae_v1_current.json`](evidence/current/vae_v1_current.json) — current legacy VAE V1 bit-exact PCM24 replay.
 - [`patches/current-container-sglang-vs-5a105f03.patch`](patches/current-container-sglang-vs-5a105f03.patch) · [`patches/current-container-flash-float-vs-ce4bdb51.patch`](patches/current-container-flash-float-vs-ce4bdb51.patch) — reproducible current-container source deltas (sanitized).
 - [`analysis/recomputed_public_B.json`](analysis/recomputed_public_B.json) — independent public-only recomputation output.
-- [`REMOTE_VERIFICATION_B.json`](REMOTE_VERIFICATION_B.json) — final fixed-commit GitHub readback and clean-checkout acceptance receipt (only written when FINAL passes).
+- [`PARTIAL_READBACK_RECEIPT.json`](PARTIAL_READBACK_RECEIPT.json) — fixed-commit (`d64e3773…`) GitHub readback and clean-checkout PARTIAL validation/recompute receipt (`passed_final=false`).
+- [`REMOTE_VERIFICATION_B.json`](REMOTE_VERIFICATION_B.json) — final fixed-commit GitHub readback and clean-checkout acceptance receipt (only written when FINAL passes; currently PENDING).
+- [`FINAL_REPORT_ZH.md`](FINAL_REPORT_ZH.md) — Chinese B-only report with explicit partial-coverage and claim-status limits.
 
 ## Historical Q Material (not B-only denominators)
 
