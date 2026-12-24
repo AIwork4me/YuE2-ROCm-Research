@@ -329,8 +329,20 @@ def main() -> int:
                                      "slot_id": slot_id, "metric": "Q3O",
                                      "status": v.get("status"), "reason": "q3o_incomplete"})
                 metric_vals["Q3O"] = q3o_val if v.get("status") == "complete" else None
-                sub = {k: x for k, x in (v.get("q3o") or {}).items()
+                qpayload = (v.get("q3o") or {})
+                sub = {k: x for k, x in qpayload.items()
                        if isinstance(x, (int, float, bool, type(None)))}
+                em = qpayload.get("engine_metrics") or {}
+                for k in ("input_samples", "sampling_rate", "input_audio_seconds",
+                          "feature_frames", "audio_frames", "prompt_tokens",
+                          "generated_tokens", "vram_peak_alloc_gib", "seconds", "tok_per_s"):
+                    if k in em and em[k] is not None:
+                        sub[k] = em[k]
+                sub["valid_feature_frames"] = em.get("feature_frames", em.get("audio_frames", sub.get("feature_frames")))
+                sub["truncated"] = bool(em.get("truncated", False))
+                sub["finish_reason"] = em.get("finish_reason")
+                sub["model_identity"] = qpayload.get("model_identity") or "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695"
+                sub["engine_variant"] = qpayload.get("engine_variant")
                 # Include full prepared audio duration from generation for
                 # Q3O no-truncation validation (never derive from 30s clip).
                 frames = (gen.get("audio") or {}).get("frames")

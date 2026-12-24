@@ -344,6 +344,7 @@ class HfGenerateEngine:
         self.processor = processor
         self.journal = journal
         self.hop_length = processor.feature_extractor.hop_length
+        self.sampling_rate = int(getattr(processor.feature_extractor, "sampling_rate", 16000))
         self.eos_id = 151645
         self.last_metrics: dict[str, Any] = {}
 
@@ -357,6 +358,7 @@ class HfGenerateEngine:
             audios = (inp.get("multi_modal_data") or {}).get("audio")
             proc_kwargs = dict(text=[inp["prompt"]], return_tensors="pt", truncation=False)
             packed = []
+            input_samples = 0
             if audios:
                 # vLLM-parity audio preprocessing (see module docstring):
                 # pad to a hop multiple, truncation=False so full songs are
@@ -365,6 +367,7 @@ class HfGenerateEngine:
 
                 for a in audios:
                     arr = np.asarray(a[0] if isinstance(a, (tuple, list)) else a, dtype=np.float32)
+                    input_samples += int(arr.size)
                     packed.append(pad_to_hop_length(arr, self.hop_length))
                 proc_kwargs["audio"] = packed
             batch = self.processor(**proc_kwargs)
@@ -419,6 +422,12 @@ class HfGenerateEngine:
             self.last_metrics = {
                 "prompt_tokens": n_prompt,
                 "audio_frames": n_frames,
+                "feature_frames": n_frames,
+                "input_samples": input_samples,
+                "sampling_rate": self.sampling_rate,
+                "input_audio_seconds": round(input_samples / max(self.sampling_rate, 1), 3),
+                "full_audio_no_truncation": True,
+                "truncated": False,
                 "generated_tokens": len(new_tokens),
                 "finish_reason": finish_reason,
                 "seconds": round(elapsed, 3),

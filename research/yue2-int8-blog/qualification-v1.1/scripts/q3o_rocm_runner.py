@@ -136,6 +136,33 @@ def worker_main(argv: list[str]) -> int:
         p.add_argument("--jobs")
         a = p.parse_args(args[1:])
         wsb_eval.verify_environment(a.metric, Path(a.jobs).parent / (a.metric + ".environment.json"))
+        if patch_info is not None:
+            # Attach engine/full-audio receipts to every frozen scorer result
+            # so the public Q3O record carries audio duration, input samples,
+            # valid feature frames, truncation, finish reason and identity.
+            import wsb_q3o as _wsb_q3o
+            _orig_score = _wsb_q3o.PaperQ3OScorer.score
+
+            def _score_with_engine(self, row):
+                res = _orig_score(self, row)
+                inst = patch_info["get_instance"]()
+                if isinstance(res, dict) and inst is not None:
+                    q = res.setdefault("q3o", {})
+                    em = dict(getattr(getattr(inst, "llm", None), "last_metrics", {}) or {})
+                    q["engine_metrics"] = em
+                    q["engine_variant"] = inst.engine_identity.get("variant")
+                    q["model_identity"] = (
+                        "Qwen/Qwen3-Omni-30B-A3B-Instruct@"
+                        "26291f793822fb6be9555850f06dfe95f2d7e695")
+                    for k in ("input_samples", "sampling_rate", "input_audio_seconds",
+                              "feature_frames", "audio_frames", "generated_tokens",
+                              "finish_reason", "truncated", "full_audio_no_truncation",
+                              "vram_peak_alloc_gib"):
+                        if k in em:
+                            q.setdefault(k, em[k])
+                return res
+
+            _wsb_q3o.PaperQ3OScorer.score = _score_with_engine
         from mot_infer.eval_worker import run
 
         rc = run(root, a.metric, a.jobs)
