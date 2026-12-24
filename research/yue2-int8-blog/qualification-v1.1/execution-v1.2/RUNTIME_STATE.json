@@ -2,34 +2,34 @@
   "arms": [
     "B"
   ],
-  "beijing_time": "2026-12-24 17:18:27 +08:00",
-  "current_task": "WSB generation batch: B_p004_c1,B_p189_c0,B_p189_c1,B_p177_c0...",
+  "beijing_time": "2026-12-24 17:53:00 +08:00",
+  "current_task": "GitHub publish + remote readback verification",
   "generation": {
     "arm_A_jobs": 0,
-    "completed": 5,
-    "eta_hours_generation_only": 42.23,
+    "completed": 13,
+    "eta_hours_generation_only": 31.8,
     "failed_slots": 0,
     "focus_arms": [
       "B"
     ],
-    "last_success_slot": "B_p004_c0",
-    "mean_client_wall_s": 401.14,
-    "next_slot": "B_p004_c1",
+    "last_success_slot": "B_p116_c0",
+    "mean_client_wall_s": 308.55,
+    "next_slot": "B_p116_c1",
     "planned": 384,
     "quarantined_slots": 0,
-    "remaining": 379
+    "remaining": 371
   },
-  "gpu": "GPU0 use=99% vram=20%",
+  "gpu": "GPU0 use=39% vram=0%",
   "last_error": null,
-  "last_recovery": "supervisor started pid=137563 mode=B-only metrics=all_five",
+  "last_recovery": "generation batch finished rc=0, +8 B slots, total=13",
   "mode_file": "execution-v1.2/int8-only/campaign_mode.json",
-  "phase": "RUNNING",
+  "phase": "PUBLISHING",
   "publishing": {
     "github_verified_unique_B": 9,
-    "last_verified_commit": "6b219deae4f6a8fa055ee842b015ecacd936d8a7",
-    "last_verified_utc": "2026-12-24T09:17:33Z",
-    "local_completed_unique_B": 5,
-    "pending_publish_B": 0
+    "last_verified_commit": "e14a4aaff99b0ea9b9f028ff5ea67df734408abe",
+    "last_verified_utc": "2026-12-24T09:18:48Z",
+    "local_completed_unique_B": 13,
+    "pending_publish_B": 8
   },
   "q3o": {
     "bytes": 70530602295,
@@ -43,7 +43,7 @@
   "scoring": {
     "asr_repeats_completed": 36,
     "asr_repeats_planned": 1536,
-    "candidates_local": 5,
+    "candidates_local": 13,
     "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
     "five_metric_complete": 5,
     "metric_values_planned": 1920,
@@ -55,8 +55,8 @@
       "Q3O": 5,
       "SongBench": 9
     },
-    "pending_metric_jobs": 0
+    "pending_metric_jobs": 40
   },
-  "status": "RUNNING",
-  "updated_utc": "2026-12-24T09:18:27Z"
+  "status": "PUBLISHING",
+  "updated_utc": "2026-12-24T09:53:00Z"
 }
