@@ -124,6 +124,9 @@ class Supervisor:
                                            str(self.model_root / "Qwen3-Omni-30B-A3B-Instruct")))
         self.q3o_expected_bytes = int(os.environ.get("Q3O_EXPECTED_BYTES", "70530503800"))
         self.batch_size = int(args.batch_size)
+        self.target_arms = tuple(a.strip() for a in os.environ.get("YUE2_ARMS", "A,B").split(",") if a.strip())
+        if not self.target_arms or any(a not in ("A", "B") for a in self.target_arms):
+            raise ValueError(f"invalid YUE2_ARMS={self.target_arms!r}; expected subset of A,B")
         self.port = int(args.port)
         self.phase = "INIT"
         self.status = "RUNNING"
@@ -321,6 +324,9 @@ class Supervisor:
                     keys.add((arm, d.name))
         return keys
 
+    def focus_completed_keys(self) -> set[tuple[str, str]]:
+        return {k for k in self.local_completed_keys() if k[0] in self.target_arms}
+
     def slot_valid_local(self, arm: str, slot_id: str) -> bool:
         d = self.wsb_state / "candidates" / arm / slot_id
         return (d / "result.json").is_file() and (d / "public_record.json").is_file()
@@ -330,6 +336,8 @@ class Supervisor:
         pending = []
         for s in self.all_slots:
             arm, sid = s["arm"], s["slot_id"]
+            if arm not in self.target_arms:
+                continue
             if (arm, sid) in done or self.slot_valid_local(arm, sid):
                 continue
             if not include_quarantined and sid in self.quarantined:
@@ -406,12 +414,16 @@ class Supervisor:
         return rv
 
     def write_live_progress(self) -> None:
-        done = self.local_completed_keys()
-        local_n = len(done)
+        done_all = self.local_completed_keys()
+        done = self.focus_completed_keys()
+        local_n = len(done_all)
+        focus_n = len(done)
+        target_planned = sum(1 for s in self.all_slots if s["arm"] in self.target_arms)
+        focus_remaining = max(0, target_planned - focus_n)
         arm_a = sum(1 for a, _ in done if a == "A")
         arm_b = sum(1 for a, _ in done if a == "B")
         pairs = {}
-        for a, sid in done:
+        for a, sid in done_all:
             m = re.match(r"([AB])_p(\d+)_c(\d+)", sid)
             if m:
                 pairs.setdefault((int(m.group(2)), int(m.group(3))), set()).add(a)
@@ -427,9 +439,12 @@ class Supervisor:
         failures = read_jsonl(self.ledger / "failures.jsonl")
         last_fail = failures[-1] if failures else None
         wall = [float(r.get("client_wall_s") or 0) for r in read_jsonl(self.ledger / "completed.jsonl")
-                if r.get("status") == "success" and r.get("client_wall_s")]
+                if r.get("status") == "success" and r.get("arm") in self.target_arms and r.get("client_wall_s")]
+        if not wall:
+            wall = [float(r.get("client_wall_s") or 0) for r in read_jsonl(self.ledger / "completed.jsonl")
+                    if r.get("status") == "success" and r.get("client_wall_s")]
         mean_s = sum(wall) / len(wall) if wall else 0.0
-        remaining = max(0, PLAN_TOTAL - local_n)
+        remaining = focus_remaining
         eta_h = (remaining * mean_s / 3600.0) if mean_s else None
         gpu = self.gpu_status()
         now_bj = bjnow()
@@ -445,8 +460,13 @@ class Supervisor:
             "supervisor_heartbeat_utc": self.last_heartbeat,
             "batches_done": self.batches_done,
             "generation": {
-                "planned": PLAN_TOTAL, "local_completed": local_n,
-                "arm_A": arm_a, "arm_B": arm_b, "pairs_complete": pair_n,
+                "planned": PLAN_TOTAL, "focus_arms": list(self.target_arms),
+                "focus_planned": target_planned, "focus_local_completed": focus_n,
+                "focus_remaining": focus_remaining,
+                "local_completed": local_n,
+                "arm_A": sum(1 for a, _ in done_all if a == "A"),
+                "arm_B": sum(1 for a, _ in done_all if a == "B"),
+                "pairs_complete": pair_n,
                 "remaining": remaining, "failed_slots": len(failures),
                 "quarantined_slots": len(self.quarantined),
                 "last_success_slot": self.last_success_slot,
@@ -487,6 +507,7 @@ class Supervisor:
             "updated_utc": utcnow(), "beijing_time": now_bj,
             "phase": self.phase, "status": self.status,
             "current_task": self.current_task, "generation": state_payload["generation"],
+            "focus_arms": list(self.target_arms),
             "publishing": state_payload["publishing"], "scoring": state_payload["scoring"],
             "q3o": state_payload["q3o"], "gpu": gpu,
             "last_error": state_payload["last_error"],
@@ -501,7 +522,12 @@ class Supervisor:
             f"- **GPU**: {gpu}",
             f"- **最后成功槽位**: `{self.last_success_slot or 'NONE'}`",
             f"- **下一槽位**: `{next_slot}`",
-            f"- **生成完成（本地有效）**: {local_n}/768 (A {arm_a}/384, B {arm_b}/384, pairs {pair_n}/384)",
+            f"- **当前聚焦实验臂**: `{','.join(self.target_arms)}`"
+            + (" (INT8 H128 + fused HIP quant)" if self.target_arms == ("B",) else ""),
+            f"- **聚焦生成完成（本地有效）**: {focus_n}/{target_planned}",
+            f"- **聚焦生成剩余**: {focus_remaining}; 聚焦臂 A={arm_a}, B={arm_b}",
+            f"- **全本地有效候选（含非聚焦保留）**: {local_n}/768 (A {sum(1 for a,_ in done_all if a=='A')}, B {sum(1 for a,_ in done_all if a=='B')})",
+            f"- **配对完成**: {pair_n}/384",
             f"- **GitHub 已验证唯一记录**: {remote_n}/768",
             f"- **待发布**: {pending_pub}",
             f"- **失败记录**: {len(failures)}; 隔离槽位: {len(self.quarantined)}",
@@ -513,7 +539,7 @@ class Supervisor:
             f"- **Q3O 下载**: {q3o['bytes']/1e9:.2f}/{q3o['expected_bytes']/1e9:.2f} GB ({q3o['percent']}%)",
             f"- **实测吞吐**: {state_payload['throughput']['candidates_per_hour'] or 0} 首/小时 "
             f"(mean {round(mean_s, 1)} s/candidate)",
-            f"- **剩余生成**: {remaining} 槽位; 仅生成 ETA: "
+            f"- **剩余生成（聚焦臂）**: {remaining} 槽位; 仅生成 ETA: "
             f"{state_payload['generation']['eta_hours_generation_only']} 小时（不含评分/下载）",
             f"- **最近故障**: {state_payload['last_failure']['errors'] if state_payload['last_failure'] else 'NONE'}",
             f"- **最近自动修复**: {state_payload['last_recovery'] or 'NONE'}",
@@ -691,7 +717,7 @@ class Supervisor:
         return True, "ready"
 
     def maybe_score(self, force: bool = False) -> None:
-        done = len(self.local_completed_keys())
+        done = len(self.focus_completed_keys())
         score_state = read_json(self.runtime / "scoring_state.json", {}) or {}
         if not force and done <= int(score_state.get("last_scored_candidates", 0)) and \
                 not score_state.get("pending_retry", False):
@@ -725,6 +751,8 @@ class Supervisor:
         self.write_live_progress()
         arms = []
         for arm in ("A", "B"):
+            if arm not in self.target_arms:
+                continue
             croot = self.wsb_state / "candidates" / arm
             if croot.is_dir() and any(d.is_dir() and not d.name.endswith(".partial")
                                       and (d / "result.json").is_file() for d in croot.iterdir()):

@@ -66,3 +66,5 @@
 - `2026-12-24 07:05 UTC` — Fixed publisher readback race against live heartbeat files: `verify_remote` now compares the exact committed Git blob (`git show <head>:<path>`) against the remote raw readback instead of the moving working tree. Real push at `579358f6…` verified 13 changed files and remote unique records 12 with zero pending.
 - `2026-12-24 15:07:29 +08:00` — signal 15 received; graceful stop requested
 - `2026-12-24 15:07:39 +08:00` — supervisor started pid=53638
+- `2026-12-24 15:22:35 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 15:22:39 +08:00` — generation batch finished rc=-15, +3 slots, total=5
