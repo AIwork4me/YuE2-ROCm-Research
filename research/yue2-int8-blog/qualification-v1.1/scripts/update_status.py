@@ -49,7 +49,19 @@ def main() -> int:
     gen["mechanism_failed"] = len([r for r in mech_runs if r.get("status") == "failed"])
     warmups = count_jsonl(state / "mechanism_full/ledger/warmups.jsonl")
     gen["warmups_completed"] = sum(1 for w in warmups if w.get("status") == "success")
-    wsb_completed = count_jsonl(state / "wsb/ledger/completed.jsonl")
+    # Canonical public generation view is the immutable-shard-derived
+    # evidence/generation/runs.jsonl (it preserves historical public slots
+    # whose local audio is not on this host, and superseding records are
+    # already deduplicated by slot key). Fall back to the local ledger only
+    # when no public generation view exists yet.
+    public_gen = count_jsonl(Q / "evidence/generation/runs.jsonl")
+    if public_gen:
+        by_slot = {}
+        for r in public_gen:
+            by_slot[f"{r.get('arm')}:{r.get('slot_id')}"] = r
+        wsb_completed = list(by_slot.values())
+    else:
+        wsb_completed = count_jsonl(state / "wsb/ledger/completed.jsonl")
     gen["wsb_completed_slots"] = len(wsb_completed)
     gen["wsb_arm_A_completed"] = sum(1 for r in wsb_completed if r.get("arm") == "A")
     gen["wsb_arm_B_completed"] = sum(1 for r in wsb_completed if r.get("arm") == "B")

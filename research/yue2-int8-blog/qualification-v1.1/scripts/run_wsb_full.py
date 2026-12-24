@@ -189,6 +189,8 @@ def main() -> int:
     ap.add_argument("--only-block", type=int, default=0)
     ap.add_argument("--only-prompt", type=int, default=-1)
     ap.add_argument("--max-slots", type=int, default=0)
+    ap.add_argument("--slot-list-file", type=Path, default=None,
+                    help="optional file with allowed slot ids (JSON list or one/comma per line)")
     ap.add_argument("--vae-dir", type=Path, default=Path(os.environ.get("MODEL_ROOT", "models")) / "YuE2-Vae-legacy")
     ap.add_argument("--manifest", type=Path,
                     default=Path(os.environ.get("WSB_MANIFEST", "inputs/reproduction_manifest.jsonl")))
@@ -208,6 +210,17 @@ def main() -> int:
     slots = list(csv.DictReader((Q / "protocol" / "wsb_slots.csv").open()))
     if len(slots) != 768:
         raise ValueError("plan roster invalid")
+    allowed_slots = None
+    if args.slot_list_file is not None:
+        raw = args.slot_list_file.read_text(encoding="utf-8").strip()
+        if raw.startswith("["):
+            allowed_slots = set(json.loads(raw))
+        else:
+            allowed_slots = {tok.strip() for tok in raw.replace(",", "\n").splitlines() if tok.strip()}
+        known = {s["slot_id"] for s in slots}
+        unknown = sorted(allowed_slots - known)
+        if unknown:
+            raise ValueError(f"unknown slot ids in --slot-list-file: {unknown[:5]}")
     state = args.state_root
     state.mkdir(parents=True, exist_ok=True)
     ledger = state / "ledger"
@@ -241,6 +254,8 @@ def main() -> int:
                 arm_slots = [s for s in block_slots if s["arm"] == arm]
                 if args.only_prompt >= 0:
                     arm_slots = [s for s in arm_slots if int(s["prompt_index"]) == args.only_prompt]
+                if allowed_slots is not None:
+                    arm_slots = [s for s in arm_slots if s["slot_id"] in allowed_slots]
                 pending = []
                 for s in arm_slots:
                     final_dir = state / "candidates" / arm / s["slot_id"]

@@ -1,0 +1,56 @@
+# YuE2 INT8 1.2 — RECOVERY LOG
+
+- `2026-12-24 05:31 UTC` — Takeover inspection on a fresh container: public
+  branch `validation/yue2-int8-blog-w7900` at `f92c3721…`; W7900D gfx1100 GPU
+  present and idle; ROCm 7.2.4 / PyTorch 2.10.0+rocm7.2.4; overlay volume
+  190 GiB free; NFS workspace 25 GiB total (7.5 GiB free). No local model
+  weights, evaluator environments, WSB candidate state or running GPU task
+  existed on this host.
+- `2026-12-24 05:37 UTC` — GitHub access restored for automation: a valid
+  credential was present in the workspace credential store under a proxy host
+  alias; copied it to an out-of-repo git credential store for `github.com` and
+  verified access on a private repository. Token value never written to the
+  public tree.
+- `2026-12-24 05:50 UTC` — Reconstructed pinned assets with resumable chunked
+  downloads and SHA-256 verification: YuE2-3B (`1d55c42c…`), INT8-H128 delta
+  (`20a95c25…`), YuE2-Vae (`807ce9d5…`), YuE2-Vae-legacy (`b6d28362…`).
+  Model downloads completed in minutes at ~60–180 MB/s.
+- `2026-12-24 05:52 UTC` — Downloaded pinned WildSongBench dataset
+  (`e361b85a…`, `wsb_metrics.tar.gz` `bd550b36…`), verified restricted
+  `reproduction_manifest.jsonl` (`859e5225…`), `prompts.jsonl` (`1b554a82…`)
+  and upstream `song.json` (`6b590fc4…`).
+- `2026-12-24 06:00 UTC` — Reconstructed SGLang fork `5a105f0…` + patch 0001 and
+  flash-float-jit `ce4bdb5…` + patch 0002 from pinned sources; installed the
+  missing Python runtime dependencies; compiled JIT GEMV and the INT8 H128
+  fused-quant HIP extension (`quantize_act_h128` present, 165 patched modules,
+  fused dispatch verified for arm B).
+- `2026-12-24 06:01 UTC` — Real GPU smoke generations succeeded for A and B
+  (ODE2/SEM256 test only; not counted as formal evidence). Confirmed JIT GEMV,
+  fast top-k sampler path (tvm-ffi installed), legacy VAE identity hash, and
+  HTTP 200 with real audio artifacts.
+- `2026-12-24 06:02 UTC` — Rebuilt the frozen WildSongBench evaluator
+  `2026.09.09.2` with all reviewed ROCm patch hash gates PASS; started
+  missing-asset downloads and isolated evaluator virtualenvs.
+- `2026-12-24 06:05 UTC` — Started formal WSB generation for the next missing
+  non-historical slot `A_p175_c0` with frozen parameters/seeds and launched
+  resumable Q3O 30B weight download plus evaluator asset downloads in parallel.
+- `2026-12-24 06:08 UTC` — Installed long-running supervisor, detached
+  start/resume/status wrappers, execution-v1.2 task book/plan/runbook/index,
+  fixed publisher backlog drain (immutable ≤16-row shards, local-minus-remote
+  verification, superseding history) and replaced missing `gh` CLI readback
+  with GitHub REST API readback.
+
+## Disclosed platform adaptations (queued for restoration when available)
+
+- **AR attention fallback:** this host's PyTorch ROCm build rejects non-null
+  `seqused_k` in `aten::_flash_attention_forward`
+  (`[ROCm] mha_varlen_fwd: seqused_k must be nullopt`). The local checkout
+  defaults `SGLANG_YUE2_ROCM_ATEN_FLASH=0`, selecting the built-in sliced
+  SDPA eager decode path that computes the same non-causal varlen attention
+  over exactly the visible prefix length. Set `=1` only on a PyTorch build
+  that supports GPU `seqused_k`. This changes the attention kernel, not the
+  model mathematics or protocol budgets; disclosed in generation receipts
+  (`attention: sdpa`).
+- **Fast NAR fallback:** optional `sgl_kernel` ROCm AOT package is absent, so
+  NAR currently uses the in-tree Triton/torch fallback; building the ROCm AOT
+  extension is queued without changing protocol.

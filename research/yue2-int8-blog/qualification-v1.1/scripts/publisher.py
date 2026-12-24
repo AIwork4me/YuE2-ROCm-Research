@@ -245,6 +245,38 @@ class Publisher:
         receipt["pushed"] = pushed
         return receipt
 
+    def local_completed_unique(self) -> tuple[int, list[str]]:
+        rows = load_jsonl(self.ledger / "completed.jsonl")
+        latest = {}
+        for r in rows:
+            latest[f"{r.get('arm')}:{r.get('slot_id')}"] = r
+        return len(latest), sorted(latest)
+
+    def remote_verified_summary(self, head: str) -> dict:
+        local_n, local_ids = self.local_completed_unique()
+        remote_ids = []
+        try:
+            raw = self.remote_read("evidence/shards/shard_index.json", head)
+            idx = json.loads(raw)
+            remote_ids = sorted(set(idx.get("published_record_hashes", {}).keys()) or
+                                set(idx.get("published_slot_ids", [])))
+        except Exception as exc:
+            summary = {"verified_utc": utcnow(), "commit": head, "local_unique": local_n,
+                       "remote_unique": 0, "pending_unique": local_n,
+                       "error": f"{type(exc).__name__}: {exc}"}
+            atomic_json(self.state / "publisher" / "remote_verified.json", summary)
+            return summary
+        local_set, remote_set = set(local_ids), set(remote_ids)
+        summary = {
+            "verified_utc": utcnow(), "commit": head,
+            "local_unique": local_n, "remote_unique": len(remote_ids),
+            "pending_unique": len(local_set - remote_set),
+            "pending_slot_ids": sorted(local_set - remote_set)[:50],
+            "remote_has_unpublished_local": len(remote_set - local_set),
+        }
+        atomic_json(self.state / "publisher" / "remote_verified.json", summary)
+        return summary
+
     def drain(self, force: bool = False) -> dict:
         self.lock()
         try:
@@ -252,24 +284,46 @@ class Publisher:
             st = self._state()
             pending = st.get("pending_outbox", [])
             changed = False
-            if pending or force or added:
+            receipt = None
+            summary = None
+            for cycle in range(4):
+                st = self._state()
+                pending = st.get("pending_outbox", [])
+                if cycle == 0 and (pending or force or added):
+                    self.update_public_views()
+                    self.stage_reviewed()
+                    changed = True
+                head = self.current_head()
+                prior_verified = st.get("last_verified_commit")
+                # Even with empty outbox, repair a local commit that was never
+                # pushed or crashed before readback (local ahead of remote).
+                receipt = self.push_and_verify(head, base_commit=prior_verified)
+                summary = self.remote_verified_summary(head)
+                if summary.get("pending_unique", 0) == 0:
+                    break
+                # Local unique records not yet present remotely: regenerate
+                # public views and publish another batch/shards until the
+                # local-minus-remote set difference is empty.
                 self.update_public_views()
                 self.stage_reviewed()
                 changed = True
-            head = self.current_head()
-            prior_verified = st.get("last_verified_commit")
-            # Even with empty outbox, repair a local commit that was never
-            # pushed or crashed before readback (local ahead of remote).
-            receipt = self.push_and_verify(head, base_commit=prior_verified)
             st = self._state()
-            st["pending_outbox"] = []
+            verified_ok = bool(summary and summary.get("pending_unique", 1) == 0)
+            head = receipt["commit"] if receipt else self.current_head()
             st["last_verified_commit"] = head
-            st["last_verified_utc"] = receipt["verified_utc"]
-            st["consumed_requests"] = st.get("enqueued_requests", st.get("consumed_requests", 0))
+            st["last_verified_utc"] = receipt["verified_utc"] if receipt else utcnow()
+            if verified_ok:
+                st["pending_outbox"] = []
+                st["consumed_requests"] = st.get("enqueued_requests", st.get("consumed_requests", 0))
+                st["last_verified_unique"] = summary.get("remote_unique", 0)
+            else:
+                st["pending_outbox"] = pending or st.get("pending_outbox", [])
             atomic_json(self.pub_state, st)
-            return {"commit": head, "pushed": receipt.get("pushed"),
-                    "verified_files": len(receipt["files"]), "changed": changed,
-                    "consumed_requests": st["consumed_requests"]}
+            return {"commit": head, "pushed": receipt.get("pushed") if receipt else False,
+                    "verified_files": len(receipt["files"]) if receipt else 0,
+                    "changed": changed, "consumed_requests": st.get("consumed_requests", 0),
+                    "remote_verified": summary,
+                    "pending_remaining": 0 if verified_ok else (summary or {}).get("pending_unique")}
         finally:
             self.unlock()
 

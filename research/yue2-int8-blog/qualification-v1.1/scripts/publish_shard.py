@@ -3,6 +3,13 @@
 
 Only sanitized numeric/hash records leave the local volume. Large audio,
 lyrics and raw transcripts never enter Git.
+
+Backlog draining contract (R3 / execution-v1.2): every unpublished local
+record is written to immutable shards of at most 16 rows in a single run.
+Re-publishing a slot with changed content is allowed; immutable old shards
+remain in history while the canonical deterministic view keeps the newest
+record for each unique slot key. Already-published identical records are
+skipped.
 """
 from __future__ import annotations
 
@@ -18,6 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 Q = Path(__file__).resolve().parents[1]
+REPO = Q.parents[2]
+
 
 def push_with_retry(repo: Path, branch: str, attempts: int = 8):
     """Push through the configured remote; retry transient proxy/TLS errors."""
@@ -25,14 +34,12 @@ def push_with_retry(repo: Path, branch: str, attempts: int = 8):
     for i in range(attempts):
         r = subprocess.run(["git", "push", "origin", f"HEAD:{branch}"],
                            cwd=repo, capture_output=True, text=True,
-                           timeout=90)
+                           timeout=120)
         if r.returncode == 0:
             return True, ""
         last = (r.stdout or "") + (r.stderr or "")
         time.sleep(4 + 2 * i)
     return False, last or "push failed"
-
-REPO = Q.parents[2]
 
 
 def utcnow() -> str:
@@ -45,6 +52,14 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: f.read(8 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def record_hash(r: dict) -> str:
+    return hashlib.sha256(json.dumps(r, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def slot_key(r: dict) -> str:
+    return f"{r['arm']}:{r['slot_id']}"
 
 
 def safe_identity(rt: dict) -> dict:
@@ -62,6 +77,26 @@ def safe_identity(rt: dict) -> dict:
     }
 
 
+def load_shard_rows(shards_dir: Path, index: dict) -> list[dict]:
+    rows = []
+    for sh in index.get("shards", []):
+        p = shards_dir / sh["shard"]
+        if not p.is_file():
+            raise SystemExit(f"missing shard referenced by index: {p}")
+        if sha256_file(p) != sh["sha256"]:
+            raise SystemExit(f"shard hash mismatch {p}")
+        rows.extend(json.loads(x) for x in p.read_text().splitlines() if x.strip())
+    return rows
+
+
+def canonical_rows(rows: list[dict]) -> list[dict]:
+    """Deduplicate by unique slot key keeping the newest (last) record."""
+    latest: dict[str, dict] = {}
+    for r in rows:
+        latest[slot_key(r)] = r
+    return list(latest.values())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
@@ -74,55 +109,64 @@ def main() -> int:
     index_path = shards_dir / "shard_index.json"
     index = json.loads(index_path.read_text()) if index_path.is_file() else {
         "schema": "yue2-qual-shard-index/1", "shards": [], "published_slot_ids": []}
-    published = set(index.get("published_slot_ids", []))
+    # Migrate to per-record hashes so backlogs and superseding records are
+    # tracked exactly instead of only by slot-id membership.
+    existing_rows = load_shard_rows(shards_dir, index)
+    record_hashes: dict[str, str] = {}
+    for r in existing_rows:
+        record_hashes[slot_key(r)] = record_hash(r)
+    index["published_record_hashes"] = record_hashes
+    index["published_slot_ids"] = sorted(record_hashes)
     completed_path = ledger / "completed.jsonl"
     records = []
     if completed_path.is_file():
         records = [json.loads(x) for x in completed_path.read_text().splitlines() if x.strip()]
-    new = []
-    seen = set()
+    latest_local: dict[str, tuple[dict, str]] = {}
     for r in records:
-        sid = f"{r['arm']}:{r['slot_id']}"
-        if sid in published or sid in seen:
-            continue
-        seen.add(sid)
         r = dict(r)
         r["runtime_identity"] = safe_identity(r.get("runtime_identity") or {})
-        new.append(r)
-    if not new and not args.force:
+        h = record_hash(r)
+        latest_local[slot_key(r)] = (r, h)
+    new = [(r, h) for sid, (r, h) in latest_local.items()
+           if record_hashes.get(sid) != h]
+    if not new:
         print("NO_NEW_RECORDS")
         return 0
-    batch = new[:16] if len(new) >= 16 or not args.force else new
-    seq = len(index["shards"]) + 1
-    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-    fname = f"wsb_generation_{seq:03d}_{stamp}.jsonl"
-    fpath = shards_dir / fname
-    data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in batch)
-    tmp = fpath.with_suffix(fpath.suffix + ".tmp")
-    tmp.write_text(data, encoding="utf-8")
-    with tmp.open("rb") as f:
-        os.fsync(f.fileno())
-    tmp.replace(fpath)
-    fsha = sha256_file(fpath)
-    index["shards"].append({
-        "shard": fname, "bytes": fpath.stat().st_size, "sha256": fsha,
-        "rows": len(batch), "created_utc": utcnow(),
-        "slot_ids": [f"{r['arm']}:{r['slot_id']}" for r in batch],
-        "arm_counts": {a: sum(1 for r in batch if r["arm"] == a) for a in ("A", "B")},
-    })
-    index["published_slot_ids"] = sorted(published | {f"{r['arm']}:{r['slot_id']}" for r in batch})
+    created_shards = []
+    for offset in range(0, len(new), 16):
+        batch_pairs = new[offset:offset + 16]
+        batch = [r for r, _ in batch_pairs]
+        seq = len(index["shards"]) + 1
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        fname = f"wsb_generation_{seq:03d}_{stamp}.jsonl"
+        fpath = shards_dir / fname
+        data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in batch)
+        tmp = fpath.with_suffix(fpath.suffix + ".tmp")
+        tmp.write_text(data, encoding="utf-8")
+        with tmp.open("rb") as f:
+            os.fsync(f.fileno())
+        tmp.replace(fpath)
+        fsha = sha256_file(fpath)
+        batch_sids = [slot_key(r) for r in batch]
+        index["shards"].append({
+            "shard": fname, "bytes": fpath.stat().st_size, "sha256": fsha,
+            "rows": len(batch), "created_utc": utcnow(),
+            "slot_ids": batch_sids,
+            "arm_counts": {a: sum(1 for r in batch if r["arm"] == a) for a in ("A", "B")},
+        })
+        for r, h in batch_pairs:
+            record_hashes[slot_key(r)] = h
+        index["published_slot_ids"] = sorted(record_hashes)
+        created_shards.append({"shard": fname, "sha256": fsha, "rows": len(batch)})
+    index["published_record_hashes"] = record_hashes
     tmp_index = index_path.with_suffix(".json.tmp")
     tmp_index.write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
     with tmp_index.open("rb") as _f:
         os.fsync(_f.fileno())
     tmp_index.replace(index_path)
-    # deterministically rebuild complete generation views from immutable shards
-    all_rows = []
-    for sh in index["shards"]:
-        p = shards_dir / sh["shard"]
-        if sha256_file(p) != sh["sha256"]:
-            raise SystemExit(f"shard hash mismatch {p}")
-        all_rows.extend(json.loads(x) for x in p.read_text().splitlines() if x.strip())
+    # Deterministically rebuild the canonical complete view from immutable
+    # shards; newest record per unique slot key wins.
+    all_rows = canonical_rows(load_shard_rows(shards_dir, index))
     gen_dir = Q / "evidence" / "generation"
     gen_dir.mkdir(parents=True, exist_ok=True)
     runs_tmp = gen_dir / "runs.jsonl.tmp"
@@ -151,11 +195,7 @@ def main() -> int:
     gen["wsb_completed_slots"] = len(all_rows)
     gen["wsb_arm_A_completed"] = sum(1 for r in all_rows if r["arm"] == "A")
     gen["wsb_arm_B_completed"] = sum(1 for r in all_rows if r["arm"] == "B")
-    pairs = set()
-    for r in all_rows:
-        pairs.add((r["prompt_index"], r["candidate_index"]))
-    # pair complete only when both arms present
-    by_pair = {}
+    by_pair: dict[tuple, set] = {}
     for r in all_rows:
         by_pair.setdefault((r["prompt_index"], r["candidate_index"]), set()).add(r["arm"])
     gen["wsb_pairs_completed"] = sum(1 for v in by_pair.values() if v == {"A", "B"})
@@ -166,7 +206,7 @@ def main() -> int:
     subprocess.run(["git", "add", str(Q.relative_to(REPO))], cwd=REPO, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO).returncode != 0:
         subprocess.run(["git", "commit", "-q", "-m",
-                        f"{args.title}: {len(batch)} slots, {len(all_rows)}/768 total"],
+                        f"{args.title}: {len(new)} slots, {len(all_rows)}/768 total"],
                        cwd=REPO, check=True)
     new_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     if not args.no_push:
@@ -174,29 +214,33 @@ def main() -> int:
         if not ok_push:
             print("PUSH_FAILED", err[-1000:])
             return 2
-        # Remote readback using raw media type (no base64 content limit).
         sys.path.insert(0, str(Q / "scripts"))
         from remote_readback import readback_path
-        remote_bytes = readback_path(f"evidence/shards/{fname}", new_sha)
-        remote_sha = hashlib.sha256(remote_bytes).hexdigest()
-        ok = remote_sha == fsha and len(remote_bytes.splitlines()) == len(batch)
-        receipt = {
-            "verified_utc": utcnow(), "commit": new_sha, "previous_commit": prev_sha,
-            "shard": fname, "sha256": fsha, "remote_sha256": remote_sha,
-            "rows": len(batch), "remote_readback_ok": ok,
-        }
-        ledger.mkdir(parents=True, exist_ok=True)
-        with (ledger / "readback_receipts.jsonl").open("a") as f:
-            f.write(json.dumps(receipt, sort_keys=True) + "\n")
-        status["remote"]["last_verified_remote_sha"] = new_sha if ok else None
+        ok_all = True
+        for sh in created_shards:
+            remote_bytes = readback_path(f"evidence/shards/{sh['shard']}", new_sha)
+            remote_sha = hashlib.sha256(remote_bytes).hexdigest()
+            ok = remote_sha == sh["sha256"] and len(remote_bytes.splitlines()) == sh["rows"]
+            receipt = {
+                "verified_utc": utcnow(), "commit": new_sha, "previous_commit": prev_sha,
+                "shard": sh["shard"], "sha256": sh["sha256"], "remote_sha256": remote_sha,
+                "rows": sh["rows"], "remote_readback_ok": ok,
+            }
+            ledger.mkdir(parents=True, exist_ok=True)
+            with (ledger / "readback_receipts.jsonl").open("a") as f:
+                f.write(json.dumps(receipt, sort_keys=True) + "\n")
+            if not ok:
+                ok_all = False
+            print(json.dumps(receipt))
+        status["remote"]["last_verified_remote_sha"] = new_sha if ok_all else None
         status["remote"]["last_uploaded_previous_commit"] = prev_sha
         status_path.write_text(json.dumps(status, indent=2) + "\n")
-        print(json.dumps(receipt))
-        if not ok:
+        if not ok_all:
             return 3
     else:
-        print(json.dumps({"commit": new_sha, "shard": fname, "rows": len(batch),
-                          "total": len(all_rows), "pushed": False}))
+        print(json.dumps({"commit": new_sha, "shards_created": created_shards,
+                          "rows_published": len(new), "total_unique": len(all_rows),
+                          "pushed": False}))
     return 0
 
 

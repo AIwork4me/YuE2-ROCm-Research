@@ -329,6 +329,11 @@ def main() -> int:
                 metric_vals["Q3O"] = q3o_val if v.get("status") == "complete" else None
                 sub = {k: x for k, x in (v.get("q3o") or {}).items()
                        if isinstance(x, (int, float, bool, type(None)))}
+                # Include full prepared audio duration from generation for
+                # Q3O no-truncation validation (never derive from 30s clip).
+                frames = (gen.get("audio") or {}).get("frames")
+                if isinstance(frames, int) and frames > 0:
+                    sub["audio_seconds"] = frames / 48000.0
                 metric_results.append({
                     "schema": "yue2-qual-metric-result/1", "arm": arm,
                     "prompt_index": i, "candidate_index": j, "slot_id": slot_id,

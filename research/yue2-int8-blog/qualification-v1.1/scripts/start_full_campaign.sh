@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Detached start of the full-campaign supervisor (single-instance flock).
+set -euo pipefail
+Q="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+STATE="${YUE2_QUAL_STATE:?YUE2_QUAL_STATE is required}"
+ENV_FILE="${YUE2_ENV_FILE:-${STATE}/env.sh}"
+if [ -f "${ENV_FILE}" ]; then
+  # shellcheck disable=SC1090
+  source "${ENV_FILE}"
+fi
+export YUE2_QUAL_STATE="${STATE}"
+mkdir -p "${STATE}/logs" "${STATE}/locks" "${STATE}/runtime"
+PY="${YUE2_PYTHON:-python3}"
+SUP="${Q}/scripts/full_campaign_supervisor.py"
+STATE_FILE="${STATE}/runtime/supervisor_state.json"
+alive_pid() {
+  local pid
+  pid="$(python3 -c "import json,sys;print(json.load(open('${STATE_FILE}')).get('pid',''))" 2>/dev/null || true)"
+  if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then echo "${pid}"; return 0; fi
+  return 1
+}
+if pid="$(alive_pid)"; then
+  echo "supervisor already running pid=${pid}"
+  exit 0
+fi
+if [ "${1:-}" = "--foreground" ]; then
+  shift
+  exec "${PY}" "${SUP}" --state-root "${STATE}" "$@"
+fi
+LOG="${STATE}/logs/supervisor.log"
+setsid nohup "${PY}" "${SUP}" --state-root "${STATE}" "$@" >> "${LOG}" 2>&1 < /dev/null &
+PID=$!
+echo "${PID}" > "${STATE}/runtime/supervisor.pid"
+for _ in $(seq 1 30); do
+  if ! kill -0 "${PID}" 2>/dev/null; then
+    echo "supervisor exited early; tail of ${LOG}:" >&2
+    tail -30 "${LOG}" >&2 || true
+    exit 1
+  fi
+  if [ -f "${STATE_FILE}" ]; then
+    hb="$(python3 -c "import json;print(json.load(open('${STATE_FILE}')).get('heartbeat_utc',''))" 2>/dev/null || true)"
+    if [ -n "${hb}" ]; then
+      echo "supervisor started pid=${PID} heartbeat=${hb} log=${LOG}"
+      exit 0
+    fi
+  fi
+  sleep 1
+done
+echo "supervisor pid=${PID} started but heartbeat not observed yet; check ${LOG}"
