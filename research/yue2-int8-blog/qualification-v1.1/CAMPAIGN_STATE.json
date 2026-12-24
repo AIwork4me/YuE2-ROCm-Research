@@ -2,36 +2,36 @@
   "arms": [
     "B"
   ],
-  "batches_done": 1,
-  "beijing_time": "2026-12-24 18:39:50 +08:00",
+  "batches_done": 2,
+  "beijing_time": "2026-12-24 19:27:25 +08:00",
   "campaign": "execution-v1.2/int8-only",
   "current_task": "GitHub publish + remote readback verification",
   "generation": {
     "arm_A_jobs": 0,
-    "completed": 13,
-    "eta_hours_generation_only": 31.8,
+    "completed": 21,
+    "eta_hours_generation_only": 32.27,
     "failed_slots": 0,
     "focus_arms": [
       "B"
     ],
-    "last_success_slot": "B_p116_c0",
-    "mean_client_wall_s": 308.55,
-    "next_slot": "B_p116_c1",
+    "last_success_slot": "B_p154_c0",
+    "mean_client_wall_s": 319.99,
+    "next_slot": "B_p154_c1",
     "planned": 384,
     "quarantined_slots": 0,
-    "remaining": 371
+    "remaining": 363
   },
-  "gpu": "GPU0 use=9% vram=74%",
+  "gpu": "GPU0 use=51% vram=0%",
   "last_error": null,
   "last_failure": null,
-  "last_recovery": "incremental scoring rc=0 for 13 local candidates (per,songbench,mulan,allmusiccaps,q3o)",
+  "last_recovery": "generation batch finished rc=0, +8 B slots, total=21",
   "phase": "PUBLISHING",
   "publishing": {
     "github_verified_unique_B": 17,
-    "last_verified_commit": "865a4dabfb171eb7f463254f8808301c1d823e7b",
-    "last_verified_utc": "2026-12-24T09:54:24Z",
-    "local_completed_unique_B": 13,
-    "pending_publish_B": 0
+    "last_verified_commit": "b2d655b8febe7e3b41e39174b2ae809970010a9d",
+    "last_verified_utc": "2026-12-24T10:40:22Z",
+    "local_completed_unique_B": 21,
+    "pending_publish_B": 8
   },
   "q3o": {
     "bytes": 70530602295,
@@ -45,7 +45,7 @@
   "scoring": {
     "asr_repeats_completed": 68,
     "asr_repeats_planned": 1536,
-    "candidates_local": 13,
+    "candidates_local": 21,
     "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
     "five_metric_complete": 13,
     "metric_values_planned": 1920,
@@ -57,14 +57,14 @@
       "Q3O": 13,
       "SongBench": 17
     },
-    "pending_metric_jobs": 0
+    "pending_metric_jobs": 40
   },
   "status": "PUBLISHING",
-  "supervisor_heartbeat_utc": "2026-12-24T10:39:47Z",
+  "supervisor_heartbeat_utc": "2026-12-24T11:27:24Z",
   "supervisor_pid": 137563,
   "throughput": {
-    "candidates_per_hour": 11.67,
-    "mean_client_wall_s_per_candidate": 308.55
+    "candidates_per_hour": 11.25,
+    "mean_client_wall_s_per_candidate": 319.99
   },
-  "updated_utc": "2026-12-24T10:39:50Z"
+  "updated_utc": "2026-12-24T11:27:25Z"
 }
