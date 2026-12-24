@@ -1,7 +1,7 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- **北京时间**: 2026-12-25 00:44:16 +08:00
-- **UTC**: 2026-12-24T16:44:16Z
+- **北京时间**: 2026-12-25 00:45:17 +08:00
+- **UTC**: 2026-12-24T16:45:17Z
 - **状态**: `PUBLISHING` / 阶段 `PUBLISHING`
 - **当前任务**: GitHub publish + remote readback verification
 - **GPU**: GPU0 use=0% vram=0%
@@ -18,6 +18,6 @@
 - **实测吞吐**: 14.07 首/小时 (mean 255.8 s/candidate)
 - **仅生成 ETA（B）**: 25.86 小时 （剩余 364 槽位；不含评分）
 - **最近故障**: NONE
-- **最近自动修复**: incremental scoring rc=0 for 20 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- **最近自动修复**: published and read back verified; local=20 remote=20
 
 > 仅统计 arm=B；A/R 历史资料保留但不计入分母、ETA 或判定。缺失评分保持 PENDING，永不填零。
