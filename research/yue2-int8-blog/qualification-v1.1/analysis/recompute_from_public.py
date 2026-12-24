@@ -64,12 +64,17 @@ def main() -> int:
         if len(rows) != sh["rows"]:
             errors.append(f"shard row count mismatch {sh['shard']}")
         gen.extend(rows)
+    # Newest immutable-shard record per unique slot key is canonical. This
+    # supports disclosed regeneration/superseding of historical slots while
+    # preserving older shards in history.
     slots = {}
+    superseded = 0
     for r in gen:
         key = (r["arm"], r["slot_id"])
-        if key in slots:
-            errors.append(f"duplicate generation {key}")
+        if key in slots and slots[key] != r:
+            superseded += 1
         slots[key] = r
+    gen = list(slots.values())
     # verify slots.csv / runs.jsonl projections match shards
     proj_runs = read_jsonl(root / "evidence/generation/runs.jsonl")
     if len(proj_runs) != len(gen):

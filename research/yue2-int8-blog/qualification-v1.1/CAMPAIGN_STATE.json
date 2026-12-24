@@ -1,40 +1,40 @@
 {
-  "batches_done": 0,
-  "beijing_time": "2026-12-24 14:08:29 +08:00",
-  "current_task": "initializing",
+  "batches_done": 1,
+  "beijing_time": "2026-12-24 14:29:11 +08:00",
+  "current_task": "supervisor exiting",
   "generation": {
-    "arm_A": 0,
+    "arm_A": 2,
     "arm_B": 0,
-    "eta_hours_generation_only": null,
+    "eta_hours_generation_only": 87.08,
     "failed_slots": 0,
-    "last_success_slot": null,
-    "local_completed": 0,
-    "mean_client_wall_s": 0.0,
-    "next_slot": "A_p187_c0",
+    "last_success_slot": "A_p175_c1",
+    "local_completed": 2,
+    "mean_client_wall_s": 409.27,
+    "next_slot": "A_p004_c0",
     "pairs_complete": 0,
     "planned": 768,
     "quarantined_slots": 0,
-    "remaining": 768
+    "remaining": 766
   },
-  "gpu": "GPU0 use=99% vram=26%",
+  "gpu": "GPU0 use=0% vram=0%",
   "last_error": null,
   "last_failure": null,
-  "last_recovery": null,
-  "phase": "INIT",
+  "last_recovery": "generation batch finished rc=-15, +1 slots, total=2",
+  "phase": "RECOVERING",
   "publishing": {
-    "github_verified_unique": 0,
-    "last_verified_commit": null,
-    "last_verified_utc": null,
-    "local_completed_unique": 0,
+    "github_verified_unique": 11,
+    "last_verified_commit": "4d446d21079ded61766e3bcc40789892c4736148",
+    "last_verified_utc": "2026-12-24T06:14:19Z",
+    "local_completed_unique": 2,
     "pending_publish": 0
   },
   "q3o": {
-    "bytes": 20134703845,
-    "complete": false,
+    "bytes": 70530602295,
+    "complete": true,
     "expected_bytes": 70530503800,
-    "files": 17,
+    "files": 26,
     "path_alias": "local-q3o-model-cache",
-    "percent": 28.55
+    "percent": 100.0
   },
   "schema": "yue2-qual-campaign-state/1",
   "scoring": {
@@ -51,11 +51,11 @@
     }
   },
   "status": "RUNNING",
-  "supervisor_heartbeat_utc": "2026-12-24T06:08:29Z",
-  "supervisor_pid": 19004,
+  "supervisor_heartbeat_utc": "2026-12-24T06:29:06Z",
+  "supervisor_pid": 30707,
   "throughput": {
-    "candidates_per_hour": null,
-    "mean_client_wall_s_per_candidate": 0.0
+    "candidates_per_hour": 8.8,
+    "mean_client_wall_s_per_candidate": 409.27
   },
-  "updated_utc": "2026-12-24T06:08:29Z"
+  "updated_utc": "2026-12-24T06:29:11Z"
 }

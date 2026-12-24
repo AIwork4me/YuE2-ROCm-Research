@@ -54,3 +54,8 @@
 - **Fast NAR fallback:** optional `sgl_kernel` ROCm AOT package is absent, so
   NAR currently uses the in-tree Triton/torch fallback; building the ROCm AOT
   extension is queued without changing protocol.
+- `2026-12-24 14:14:58 +08:00` — supervisor started pid=23651
+- `2026-12-24 14:15:24 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 14:19:24 +08:00` — supervisor started pid=30707
+- `2026-12-24 14:29:07 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 14:29:11 +08:00` — generation batch finished rc=-15, +1 slots, total=2

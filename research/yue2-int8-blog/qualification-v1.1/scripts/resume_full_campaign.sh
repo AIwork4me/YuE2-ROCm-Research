@@ -16,8 +16,11 @@ STATE_FILE="${STATE}/runtime/supervisor_state.json"
 if [ -f "${STATE_FILE}" ]; then
   pid="$(python3 -c "import json;print(json.load(open('${STATE_FILE}')).get('pid',''))" 2>/dev/null || true)"
   if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
-    echo "supervisor already alive pid=${pid}; nothing to resume"
-    exit 0
+    state="$(awk '{print $3}' "/proc/${pid}/stat" 2>/dev/null || true)"
+    if [ "${state}" != "Z" ]; then
+      echo "supervisor already alive pid=${pid}; nothing to resume"
+      exit 0
+    fi
   fi
 fi
 # Remove stale PID-style GPU locks only when the recorded PID is not alive.

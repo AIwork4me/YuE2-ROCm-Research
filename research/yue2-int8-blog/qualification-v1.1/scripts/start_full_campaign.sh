@@ -16,7 +16,10 @@ STATE_FILE="${STATE}/runtime/supervisor_state.json"
 alive_pid() {
   local pid
   pid="$(python3 -c "import json,sys;print(json.load(open('${STATE_FILE}')).get('pid',''))" 2>/dev/null || true)"
-  if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then echo "${pid}"; return 0; fi
+  if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
+    state="$(awk '{print $3}' "/proc/${pid}/stat" 2>/dev/null || true)"
+    if [ "${state}" != "Z" ]; then echo "${pid}"; return 0; fi
+  fi
   return 1
 }
 if pid="$(alive_pid)"; then

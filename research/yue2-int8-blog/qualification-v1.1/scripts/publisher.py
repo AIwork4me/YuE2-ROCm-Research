@@ -232,6 +232,10 @@ class Publisher:
                    "remote_branch": self.branch, "remote_ref_sha": remote_ref,
                    "files": files, "all_files_match": True}
         append_jsonl(self.receipts, receipt)
+        # Public sanitized receipt (numeric hashes/bytes only) is picked up by
+        # the next publish commit; remote readback already proved its contents.
+        if files:
+            append_jsonl(self.q / "execution-v1.2" / "READBACK_RECEIPTS.jsonl", receipt)
         return receipt
 
     def push_and_verify(self, head: str, allow_noop: bool = True,
@@ -295,9 +299,18 @@ class Publisher:
                     changed = True
                 head = self.current_head()
                 prior_verified = st.get("last_verified_commit")
+                try:
+                    remote_before = self.remote_head()
+                except Exception:
+                    remote_before = None
+                base_for_verify = prior_verified
+                if not base_for_verify and remote_before and remote_before != head:
+                    # First verified publish (or recovered host): verify every
+                    # Q file changed across all local commits being pushed now.
+                    base_for_verify = remote_before
                 # Even with empty outbox, repair a local commit that was never
                 # pushed or crashed before readback (local ahead of remote).
-                receipt = self.push_and_verify(head, base_commit=prior_verified)
+                receipt = self.push_and_verify(head, base_commit=base_for_verify)
                 summary = self.remote_verified_summary(head)
                 if summary.get("pending_unique", 0) == 0:
                     break

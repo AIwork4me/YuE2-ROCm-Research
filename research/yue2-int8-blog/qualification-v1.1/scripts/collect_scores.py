@@ -136,6 +136,8 @@ def main() -> int:
     ap.add_argument("--evaluator-id", default="wsb_metrics-2026.09.09.2-rocm-patched")
     ap.add_argument("--config-id", default="qualification-v1.1")
     ap.add_argument("--run-failures", type=Path, default=None)
+    ap.add_argument("--merge-existing", action="store_true",
+                    help="retain existing public rows for candidates not present in the local state (historical reuse)")
     args = ap.parse_args()
     out = args.out_root
     out.mkdir(parents=True, exist_ok=True)
@@ -423,6 +425,108 @@ def main() -> int:
     # merge orchestration-level failures, then deduplicate deterministically
     if args.run_failures and args.run_failures.is_file():
         failures.extend(load_jsonl(args.run_failures))
+    if args.merge_existing and (out / "candidate_scores.csv").is_file():
+        # Preserve immutable historical public scoring rows for candidates not
+        # present in this host's state; locally scored candidates supersede
+        # old rows for the same (arm, prompt, candidate) key.
+        local_keys = set(candidate_rows.keys())
+        local_prompts = {a: {k[1] for k in local_keys if k[0] == a} for a in ("A", "B")}
+        old_cand = list(csv.DictReader((out / "candidate_scores.csv").open(newline="")))
+        for r in old_cand:
+            try:
+                key = (r["arm"], int(r["prompt_index"]), int(r["candidate_index"]))
+            except Exception:
+                continue
+            if key in candidate_rows:
+                continue
+            rr = dict(r)
+            rr["prompt_index"] = key[1]; rr["candidate_index"] = key[2]
+            for f in ("seed", "asr_best_repeat", "asr_edits", "asr_ref_phonemes", "asr_hyp_phonemes"):
+                if rr.get(f) not in (None, ""):
+                    try: rr[f] = int(float(rr[f]))
+                    except Exception: pass
+            for f in ("audio_seconds", "per", "songbench", "mulan", "allmusiccaps", "q3o"):
+                if rr.get(f) in (None, ""):
+                    rr[f] = None
+                else:
+                    try: rr[f] = float(rr[f])
+                    except Exception: pass
+            rr["selected"] = str(rr.get("selected", "")).strip().lower() == "true"
+            if rr.get("selection_id") in ("", "None"):
+                rr["selection_id"] = None
+            candidate_rows[key] = rr
+        old_sel = {}
+        for arm in ("A", "B"):
+            p = out / f"selected_192_{arm}.csv"
+            rows = []
+            if p.is_file():
+                for r in csv.DictReader(p.open(newline="")):
+                    try:
+                        pi = int(r["prompt_index"])
+                    except Exception:
+                        continue
+                    if pi in local_prompts[arm]:
+                        continue
+                    rr = dict(r); rr["prompt_index"] = pi
+                    try: rr["candidate_index"] = int(rr["candidate_index"])
+                    except Exception: pass
+                    for f in ("seed",):
+                        try: rr[f] = int(float(rr[f]))
+                        except Exception: pass
+                    for f in ("per", "songbench", "mulan", "allmusiccaps", "q3o"):
+                        if rr.get(f) not in (None, ""):
+                            try: rr[f] = float(rr[f])
+                            except Exception: pass
+                    rows.append(rr)
+            old_sel[arm] = rows
+        for arm in ("A", "B"):
+            merged_sel = sorted(old_sel[arm] + selected_rows[arm], key=lambda x: int(x["prompt_index"]))
+            selected_rows[arm] = merged_sel
+            sel_id = obj_id(sorted([{k: r[k] for k in ("prompt_index", "candidate_index",
+                                                       "seed", "audio_sha256")}
+                                    for r in merged_sel], key=lambda x: int(x["prompt_index"])))
+            sel_map = {(arm, int(r["prompt_index"]), int(r["candidate_index"])): r for r in merged_sel}
+            for key, crow in candidate_rows.items():
+                if key[0] != arm:
+                    continue
+                sr = sel_map.get(key)
+                crow["selected"] = sr is not None
+                crow["selection_id"] = sel_id if sr is not None else None
+                if sr is not None:
+                    sr["selection_id"] = sel_id
+        # ASR repeats: local rows supersede old rows for local candidates.
+        old_asr = load_jsonl(out / "asr_repeats.jsonl")
+        kept_asr = []
+        for r in old_asr:
+            try: k = (r["arm"], int(r["prompt_index"]), int(r["candidate_index"]))
+            except Exception: continue
+            if k not in local_keys:
+                kept_asr.append(r)
+        a_by = {}
+        for r in kept_asr + asr_repeats:
+            a_by[(r["arm"], int(r["prompt_index"]), int(r["candidate_index"]), int(r.get("repeat_index", r.get("repeat", -1))))] = r
+        asr_repeats = list(a_by.values())
+        # Metric results: local rows supersede all old rows for local candidates.
+        old_mres = load_jsonl(out / "metric_results.jsonl")
+        kept_mres = []
+        for r in old_mres:
+            try: k = (r["arm"], int(r["prompt_index"]), int(r["candidate_index"]))
+            except Exception: continue
+            if k not in local_keys:
+                kept_mres.append(r)
+        m_by = {}
+        for r in kept_mres + metric_results:
+            m_by[(r["arm"], int(r["prompt_index"]), int(r["candidate_index"]), r["metric"])] = r
+        metric_results = list(m_by.values())
+        # Failures: drop stale old rows for local candidates.
+        old_fail = load_jsonl(out / "failures.jsonl")
+        kept_fail = []
+        for r in old_fail:
+            try: k = (r.get("arm"), int(r.get("prompt_index", -1)), int(r.get("candidate_index", -1)))
+            except Exception: k = (None, -1, -1)
+            if k not in local_keys:
+                kept_fail.append(r)
+        failures = kept_fail + failures
     dedup = {}
     for item in failures:
         k = json.dumps(item, sort_keys=True, ensure_ascii=False)

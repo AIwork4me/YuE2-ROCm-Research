@@ -241,6 +241,65 @@ class Supervisor:
         atomic_json(self.runtime / "supervisor_state.json", payload)
         atomic_json(self.state / "supervisor_state.json", payload)
 
+    def orphan_server_pids(self) -> list[int]:
+        pids = []
+        for entry in Path("/proc").iterdir():
+            if not entry.name.isdigit():
+                continue
+            try:
+                args = (entry / "cmdline").read_bytes().split(b"\0")
+                argv = [a.decode(errors="replace") for a in args if a]
+            except Exception:
+                continue
+            if not any("sglang_entry.py" in a for a in argv):
+                continue
+            if "--port" in argv:
+                try:
+                    p = argv[argv.index("--port") + 1]
+                except Exception:
+                    p = ""
+                if p != str(self.port):
+                    continue
+            pids.append(int(entry.name))
+        return pids
+
+    def cleanup_orphan_servers(self) -> int:
+        killed = 0
+        for pid in self.orphan_server_pids():
+            try:
+                pgid = os.getpgid(pid)
+            except Exception:
+                pgid = pid
+            try:
+                os.killpg(pgid, signal.SIGTERM)
+            except Exception:
+                try:
+                    os.kill(pid, signal.SIGTERM)
+                except Exception:
+                    pass
+            killed += 1
+        if killed:
+            time.sleep(3)
+            for pid in self.orphan_server_pids():
+                try:
+                    os.killpg(os.getpgid(pid), signal.SIGKILL)
+                except Exception:
+                    pass
+        return killed
+
+    def recover_orphans(self) -> None:
+        # Remove only stale PID-style wsb lock whose owner is gone.
+        lock = self.wsb_state / "gpu.lock"
+        if lock.exists():
+            try:
+                pid = int(lock.read_text().strip())
+                os.kill(pid, 0)
+            except Exception:
+                lock.unlink(missing_ok=True)
+        n = self.cleanup_orphan_servers()
+        if n:
+            self.log_recovery(f"cleaned {n} orphan YuE2 server process(es) on port {self.port} before starting")
+
     # ----------------------------- ledgers / progress -----------------------------
     def local_completed_keys(self) -> set[tuple[str, str]]:
         keys = set()
@@ -527,6 +586,8 @@ class Supervisor:
                 self.last_heartbeat = utcnow()
                 time.sleep(1.0)
             self.child = None
+            if self.stop_requested:
+                self.cleanup_orphan_servers()
             return rc
 
     @staticmethod
@@ -658,9 +719,17 @@ class Supervisor:
         self.current_task = "incremental scoring of completed candidates"
         self.write_runtime_state()
         self.write_live_progress()
+        arms = []
+        for arm in ("A", "B"):
+            croot = self.wsb_state / "candidates" / arm
+            if croot.is_dir() and any(d.is_dir() and not d.name.endswith(".partial")
+                                      and (d / "result.json").is_file() for d in croot.iterdir()):
+                arms.append(arm)
+        if not arms:
+            return
         cmd = [sys.executable, str(self.q / "scripts" / "score_and_collect.py"),
                "--state-root", str(self.wsb_state), "--eval-root", str(self.eval_root),
-               "--metrics", metrics]
+               "--metrics", metrics, "--arms", ",".join(arms), "--merge-existing"]
         log_path = self.logs / f"scoring_{int(time.time())}.log"
         rc = None
         try:
@@ -732,6 +801,7 @@ class Supervisor:
             print(json.dumps({"error": "another supervisor holds the lock"}))
             return 2
         self.install_signals()
+        self.recover_orphans()
         self.start_heartbeat()
         self.log_recovery(f"supervisor started pid={os.getpid()}")
         self.write_runtime_state()
@@ -801,7 +871,8 @@ def status_text(sup: Supervisor) -> str:
     if pid:
         try:
             os.kill(int(pid), 0)
-            alive = True
+            stat = Path(f"/proc/{int(pid)}/stat").read_text().split()
+            alive = len(stat) > 2 and stat[2] != "Z"
         except Exception:
             alive = False
     lines = [

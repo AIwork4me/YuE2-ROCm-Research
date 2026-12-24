@@ -141,6 +141,8 @@ def main() -> int:
     ap.add_argument("--eval-python", type=Path, default=None)
     ap.add_argument("--timeout", type=float, default=12 * 3600)
     ap.add_argument("--no-collect", action="store_true")
+    ap.add_argument("--merge-existing", action="store_true",
+                    help="retain existing public scoring rows for candidates absent from local state")
     args = ap.parse_args()
     state = args.state_root
     scores_root = args.scores_root or (state / "scores")
@@ -351,6 +353,8 @@ def main() -> int:
                "--state-root", str(state), "--scores-root", str(scores_root),
                "--out-root", str(Q / "evidence/scoring"),
                "--run-failures", str(scores_root / "run_failures.jsonl")]
+        if args.merge_existing:
+            cmd.append("--merge-existing")
         p = subprocess.run(cmd)
         if p.returncode != 0:
             fail(None, "collect_scores", "nonzero_exit", returncode=p.returncode)
