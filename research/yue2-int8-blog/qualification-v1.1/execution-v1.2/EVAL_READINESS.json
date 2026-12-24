@@ -1,0 +1,92 @@
+{
+  "schema": "yue2-qual-eval-readiness/1",
+  "recorded_utc": "2026-12-24T07:12:19Z",
+  "evaluator_release": "2026.09.09.2 (ROCM patched, hash-gated rebuild verified)",
+  "assets": {
+    "locked": 175,
+    "present_and_size_matched": 175,
+    "four_metric_assets_verified": 150,
+    "q3o_assets_verified_via_score_pass": 24,
+    "q3o_weights_bytes": 70530503800
+  },
+  "venvs": {
+    "metrics": {
+      "python": "3.12.11",
+      "environment_verify": "PASS with WSB_ROCM_TORCH_OVERRIDE=1 (torch quartet disclosed)"
+    },
+    "eval": {
+      "python": "3.12.11",
+      "environment_verify": "PASS with WSB_ROCM_TORCH_OVERRIDE=1 (torch quartet disclosed)"
+    },
+    "key": {
+      "python": "3.10.18",
+      "madmom": "0.16.1",
+      "numpy": "1.23.5"
+    }
+  },
+  "cpu_only_preflight": {
+    "validate_public_partial_errors": 0,
+    "recompute_from_public_partial_errors": 0,
+    "bootstrap_paired_run": {
+      "status": "OK",
+      "prompts": 4,
+      "paired_selected_intersections": {
+        "per": 2,
+        "songbench": 2,
+        "mulan": 2,
+        "allmusiccaps": 2,
+        "q3o": 0
+      },
+      "joint_status": "INCOMPLETE"
+    },
+    "madmom_key_worker_real_audio": {
+      "status": "OK",
+      "backend": "madmom-cnn",
+      "audio_seconds": 259.9187,
+      "wall_seconds": 7.465,
+      "estimated_key": "Eb major",
+      "note": "PATH must include evaluator bin/ for bundled ffmpeg; full Q3O launcher sets it."
+    },
+    "pytest": "27 passed (includes 32/64/100 backlog and publisher readback regressions)"
+  },
+  "observed_scoring_timings_two_candidates": {
+    "per": {
+      "wall_seconds_for_2_incl_load": 240,
+      "note": "4 real ASR repeats per candidate; Transformers ROCm fallback disclosed"
+    },
+    "songbench": {
+      "wall_seconds_first": 281,
+      "wall_seconds_second": 243,
+      "estimate_per_candidate_s": 245
+    },
+    "mulan": {
+      "wall_seconds_for_2_incl_load": 28
+    },
+    "allmusiccaps": {
+      "wall_seconds_for_2_incl_load": 105
+    },
+    "q3o": {
+      "model_load_s": 52,
+      "wall_seconds_per_song_s": 60,
+      "asset_hash_verify_s": 60,
+      "placement": "hybrid 34 GPU / 14 CPU expert layers (streamed 34-47)",
+      "full_audio_no_truncation": true
+    }
+  },
+  "automatic_scoring_contract": {
+    "when": "after each generation batch (default 8 slots) and at generation completion",
+    "metrics": "per,songbench,mulan,allmusiccaps,q3o",
+    "cache": "hash-gated evaluator receipts; only new audio identities run workers",
+    "publication": "publisher drains immutable <=16-row shards, verifies remote readback and set difference",
+    "gpu_mutex": "supervisor flock on YUE2_GPU_LOCK shared with Q3O single runners"
+  },
+  "eta_model": {
+    "generation_remaining_slots": 766,
+    "mean_full_candidate_seconds_flash_sliced": 390,
+    "generation_only_eta_hours": 85.5,
+    "scoring_serial_estimate_min_per_new_candidate": 7.5,
+    "scoring_total_estimate_hours": 100,
+    "combined_serial_eta_hours": 186,
+    "note": "rough order-of-magnitude; live ETA refreshed in LIVE_PROGRESS.md/CAMPAIGN_STATE.json"
+  }
+}
