@@ -75,3 +75,6 @@
 - `2026-12-24 15:51:39 +08:00` — supervisor started pid=77130
 - `2026-12-24 15:52:16 +08:00` — signal 15 received; graceful stop requested
 - `2026-12-24 15:52:24 +08:00` — supervisor started pid=77797
+- `2026-12-24 16:07:15 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 16:07:19 +08:00` — generation batch finished rc=-15, +2 slots, total=10
+- `2026-12-24T08:07:42Z` — User directed stop of all GPU work. Stopped detached supervisor and orphan YuE2 server process group; GPU verified idle (use=0%, VRAM=0%); cleaned lock files; quarantined incomplete `B_p004_c1.partial` without deletion; published all completed evidence (5 new INT8 B candidates in total). Resume with `scripts/resume_full_campaign.sh` using `YUE2_ARMS=B`.

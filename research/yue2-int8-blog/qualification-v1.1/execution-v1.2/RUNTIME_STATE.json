@@ -1,38 +1,38 @@
 {
-  "beijing_time": "2026-12-24 15:52:55 +08:00",
-  "current_task": "WSB generation batch: B_p175_c1,B_p004_c0,B_p004_c1,B_p189_c0...",
+  "beijing_time": "2026-12-24 16:07:42 +08:00",
+  "current_task": "GPU work stopped by user; supervisor and all GPU processes terminated; completed evidence published; resume with scripts/resume_full_campaign.sh",
   "focus_arms": [
     "B"
   ],
   "generation": {
     "arm_A": 5,
-    "arm_B": 3,
-    "eta_hours_generation_only": 45.45,
+    "arm_B": 5,
+    "eta_hours_generation_only": null,
     "failed_slots": 0,
     "focus_arms": [
       "B"
     ],
-    "focus_local_completed": 3,
+    "focus_local_completed": 5,
     "focus_planned": 384,
-    "focus_remaining": 381,
-    "last_success_slot": "B_p175_c0",
-    "local_completed": 8,
-    "mean_client_wall_s": 429.41,
-    "next_slot": "B_p175_c1",
-    "pairs_complete": 1,
+    "focus_remaining": 379,
+    "last_success_slot": "B_p004_c0",
+    "local_completed": 10,
+    "mean_client_wall_s": 401.14,
+    "next_slot": "B_p004_c1",
+    "pairs_complete": 3,
     "planned": 768,
     "quarantined_slots": 0,
-    "remaining": 381
+    "remaining": 379
   },
-  "gpu": "GPU0 use=0% vram=19%",
+  "gpu": "GPU0 idle",
   "last_error": null,
-  "last_recovery": "supervisor started pid=77797",
-  "phase": "RUNNING",
+  "last_recovery": "GPU work stopped cleanly by user directive; partial slot B_p004_c1 quarantined; completed B evidence published",
+  "phase": "STOPPED_BY_USER",
   "publishing": {
-    "github_verified_unique": 18,
-    "last_verified_commit": "969440ebd48b2aa7dd48e1d53c7a123904198041",
-    "last_verified_utc": "2026-12-24T07:52:52Z",
-    "local_completed_unique": 8,
+    "github_verified_unique": 20,
+    "last_verified_commit": "PENDING_PUBLISH",
+    "last_verified_utc": "2026-12-24T08:07:42Z",
+    "local_completed_unique": 10,
     "pending_publish": 0
   },
   "q3o": {
@@ -58,6 +58,6 @@
       "SongBench": 12
     }
   },
-  "status": "RUNNING",
-  "updated_utc": "2026-12-24T07:52:55Z"
+  "status": "STOPPED_BY_USER",
+  "updated_utc": "2026-12-24T08:07:42Z"
 }
