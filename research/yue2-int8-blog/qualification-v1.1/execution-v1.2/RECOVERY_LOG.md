@@ -70,3 +70,8 @@
 - `2026-12-24 15:22:39 +08:00` — generation batch finished rc=-15, +3 slots, total=5
 - `2026-12-24 15:23:58 +08:00` — supervisor started pid=62280
 - `2026-12-24 07:24 UTC` — User directive: stop new BF16 baseline (arm A) generation and focus all GPU work on INT8 arm B generation + evaluation. Supervisor switched to `YUE2_ARMS=B`; preserved all completed A baseline evidence (historical public A records + locally generated A_p175_c0/c1, A_p004_c0/c1, A_p189_c0) and published generation records; new batch started with B slots `B_p187_c0, B_p187_c1, B_p175_c0, B_p175_c1, ...`; automatic scoring now targets arm B only.
+- `2026-12-24 15:51:29 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 15:51:33 +08:00` — generation batch finished rc=-15, +3 slots, total=8
+- `2026-12-24 15:51:39 +08:00` — supervisor started pid=77130
+- `2026-12-24 15:52:16 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 15:52:24 +08:00` — supervisor started pid=77797

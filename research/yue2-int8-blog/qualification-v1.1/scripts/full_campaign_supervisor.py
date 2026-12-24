@@ -409,6 +409,31 @@ class Supervisor:
         except Exception:
             return False
 
+    def focus_scoring_progress(self) -> dict:
+        focus = self.focus_completed_keys()
+        need = ("PER", "SongBench", "MuQ-MuLan", "AllMusicCaps", "Q3O")
+        done_by = {}
+        for r in read_jsonl(self.q / "evidence" / "scoring" / "metric_results.jsonl"):
+            if r.get("status") == "complete" and isinstance(r.get("value"), (int, float)):
+                try:
+                    k = (r.get("arm"), int(r.get("prompt_index", -1)), int(r.get("candidate_index", -1)))
+                except Exception:
+                    continue
+                done_by.setdefault(k, set()).add(r.get("metric"))
+        full = 0
+        missing = []
+        for arm, sid in sorted(focus):
+            m = re.match(r"([AB])_p(\d+)_c(\d+)", sid)
+            if not m:
+                continue
+            k = (arm, int(m.group(2)), int(m.group(3)))
+            if all(x in done_by.get(k, set()) for x in need):
+                full += 1
+            else:
+                missing.append(sid)
+        return {"focus_candidates": len(focus), "focus_five_metric_complete": full,
+                "missing": missing}
+
     def publish_status(self) -> dict:
         rv = read_json(self.state / "publisher" / "remote_verified.json", {}) or {}
         return rv
@@ -434,8 +459,13 @@ class Supervisor:
         sc = self.scoring_counts()
         q3o = self.q3o_progress()
         rv = self.publish_status()
-        remote_n = int(rv.get("remote_unique", 0)) if rv else 0
-        pending_pub = max(0, local_n - int(rv.get("remote_unique", local_n))) if rv else local_n
+        idx = read_json(self.q / "evidence" / "shards" / "shard_index.json", {}) or {}
+        remote_ids = set((idx.get("published_record_hashes") or {}).keys())
+        if not remote_ids:
+            remote_ids = set(idx.get("published_slot_ids") or [])
+        local_ids = {f"{a}:{s}" for a, s in done_all}
+        remote_n = len(remote_ids)
+        pending_pub = len(local_ids - remote_ids)
         failures = read_jsonl(self.ledger / "failures.jsonl")
         last_fail = failures[-1] if failures else None
         wall = [float(r.get("client_wall_s") or 0) for r in read_jsonl(self.ledger / "completed.jsonl")
@@ -487,6 +517,7 @@ class Supervisor:
                 "metrics": sc["metrics"],
                 "metric_values_total": sc["metric_values_total"],
                 "metric_values_planned": 3840,
+                "focus_five_metric_complete": self.focus_scoring_progress()["focus_five_metric_complete"],
             },
             "q3o": {**q3o, "path_alias": "local-q3o-model-cache"},
             "last_failure": {
@@ -532,6 +563,7 @@ class Supervisor:
             f"- **待发布**: {pending_pub}",
             f"- **失败记录**: {len(failures)}; 隔离槽位: {len(self.quarantined)}",
             f"- **原生 ASR 重复**: {sc['asr_repeats']}/3072",
+            f"- **聚焦候选五项完整**: {self.focus_scoring_progress()['focus_five_metric_complete']}/{len(done)}",
             f"- **指标值**: {sc['metric_values_total']}/3840 "
             f"(PER {sc['metrics']['PER']}, SongBench {sc['metrics']['SongBench']}, "
             f"MuQ-MuLan {sc['metrics']['MuQ-MuLan']}, AllMusicCaps {sc['metrics']['AllMusicCaps']}, "
@@ -799,8 +831,7 @@ class Supervisor:
         rv = self.publish_status()
         local_n = len(self.local_completed_keys())
         pending_remote = local_n > int(rv.get("remote_unique", 0)) if rv else local_n > 0
-        due = (time.monotonic() - self.last_publish_monotonic) > 1500
-        if not (force or pending_new or pending_remote or due):
+        if not (force or pending_new or pending_remote):
             return True
         self.phase = "PUBLISHING"
         self.status = "PUBLISHING"
@@ -842,13 +873,36 @@ class Supervisor:
             while not self.stop_requested:
                 pending = self.missing_slots()
                 if not pending:
-                    self.phase = "SCORING"
-                    self.status = "RUNNING"
-                    self.current_task = "all local generation slots complete; scoring/publishing"
-                    self.write_runtime_state()
-                    self.maybe_score(force=False)
-                    self.maybe_publish(force=bool(self.ledger.joinpath("publish_requests.jsonl").is_file()))
-                    # if scoring not ready or pending scoring work, wait and retry
+                    focus_done = len(self.focus_completed_keys())
+                    prog = self.focus_scoring_progress()
+                    if prog["focus_five_metric_complete"] < focus_done:
+                        self.phase = "SCORING"
+                        self.status = "SCORING"
+                        self.current_task = (
+                            f"B generation complete; five-metric scoring "
+                            f"{prog['focus_five_metric_complete']}/{focus_done} candidates complete")
+                        self.write_runtime_state()
+                        self.write_live_progress()
+                        self.maybe_score(force=False)
+                        self.maybe_publish(force=False)
+                    else:
+                        self.maybe_score(force=False)
+                        ok_pub = self.maybe_publish(force=False)
+                        rv = self.publish_status() or {}
+                        if ok_pub and rv.get("pending_unique", 1) == 0 and rv.get("commit"):
+                            self.phase = "COMPLETED"
+                            self.status = "COMPLETED"
+                            self.current_task = (
+                                f"INT8 B generation + five-metric evaluation complete "
+                                f"({focus_done}/{focus_done}); remote verified {rv.get('commit')}")
+                        else:
+                            self.phase = "PUBLISHING"
+                            self.status = "PUBLISHING"
+                            self.current_task = (
+                                f"B scoring complete ({focus_done}/{focus_done}); "
+                                f"awaiting remote publication verification")
+                        self.write_runtime_state()
+                        self.write_live_progress()
                     time.sleep(30)
                     if self.args.once:
                         break

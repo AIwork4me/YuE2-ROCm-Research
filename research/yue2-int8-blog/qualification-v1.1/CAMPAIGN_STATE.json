@@ -1,38 +1,38 @@
 {
   "batches_done": 0,
-  "beijing_time": "2026-12-24 15:24:08 +08:00",
-  "current_task": "WSB generation batch: B_p187_c0,B_p187_c1,B_p175_c0,B_p175_c1...",
+  "beijing_time": "2026-12-24 15:52:24 +08:00",
+  "current_task": "WSB generation batch: B_p175_c1,B_p004_c0,B_p004_c1,B_p189_c0...",
   "generation": {
     "arm_A": 5,
-    "arm_B": 0,
-    "eta_hours_generation_only": 33.81,
+    "arm_B": 3,
+    "eta_hours_generation_only": 45.45,
     "failed_slots": 0,
     "focus_arms": [
       "B"
     ],
-    "focus_local_completed": 0,
+    "focus_local_completed": 3,
     "focus_planned": 384,
-    "focus_remaining": 384,
-    "last_success_slot": "A_p189_c0",
-    "local_completed": 5,
-    "mean_client_wall_s": 317.0,
-    "next_slot": "B_p187_c0",
-    "pairs_complete": 0,
+    "focus_remaining": 381,
+    "last_success_slot": "B_p175_c0",
+    "local_completed": 8,
+    "mean_client_wall_s": 429.41,
+    "next_slot": "B_p175_c1",
+    "pairs_complete": 1,
     "planned": 768,
     "quarantined_slots": 0,
-    "remaining": 384
+    "remaining": 381
   },
   "gpu": "GPU0 use=0% vram=0%",
   "last_error": null,
   "last_failure": null,
-  "last_recovery": "supervisor started pid=62280",
+  "last_recovery": "supervisor started pid=77797",
   "phase": "RUNNING",
   "publishing": {
     "github_verified_unique": 15,
-    "last_verified_commit": "56860331dd470bcd0e9af86b51d4ec3c1f3d856b",
-    "last_verified_utc": "2026-12-24T07:23:58Z",
-    "local_completed_unique": 5,
-    "pending_publish": 0
+    "last_verified_commit": "35de5704e21102e8913c12fc93784b282a76d653",
+    "last_verified_utc": "2026-12-24T07:24:34Z",
+    "local_completed_unique": 8,
+    "pending_publish": 3
   },
   "q3o": {
     "bytes": 70530602295,
@@ -46,6 +46,7 @@
   "scoring": {
     "asr_repeats_completed": 48,
     "asr_repeats_planned": 3072,
+    "focus_five_metric_complete": 0,
     "metric_values_planned": 3840,
     "metric_values_total": 50,
     "metrics": {
@@ -57,11 +58,11 @@
     }
   },
   "status": "RUNNING",
-  "supervisor_heartbeat_utc": "2026-12-24T07:24:08Z",
-  "supervisor_pid": 62280,
+  "supervisor_heartbeat_utc": "2026-12-24T07:52:24Z",
+  "supervisor_pid": 77797,
   "throughput": {
-    "candidates_per_hour": 11.36,
-    "mean_client_wall_s_per_candidate": 317.0
+    "candidates_per_hour": 8.38,
+    "mean_client_wall_s_per_candidate": 429.41
   },
-  "updated_utc": "2026-12-24T07:24:08Z"
+  "updated_utc": "2026-12-24T07:52:24Z"
 }
