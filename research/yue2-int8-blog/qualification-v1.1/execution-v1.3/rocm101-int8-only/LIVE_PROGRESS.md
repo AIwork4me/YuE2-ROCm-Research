@@ -1,23 +1,23 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- **北京时间**: 2026-12-25 02:38:09 +08:00
-- **UTC**: 2026-12-24T18:38:09Z
+- **北京时间**: 2026-12-25 03:18:34 +08:00
+- **UTC**: 2026-12-24T19:18:34Z
 - **状态**: `PUBLISHING` / 阶段 `PUBLISHING`
 - **当前任务**: GitHub publish + remote readback verification
 - **GPU**: GPU0 use=0% vram=0%
 - **实验臂（唯一）**: `B` (INT8 H128 + fused HIP quant; B-only mode)
-- **最后成功槽位**: `B_p029_c0`
-- **下一槽位**: `B_p029_c1`
-- **B 生成完成（本地有效）**: 36/384; 剩余 348; 新增 A 作业 0
-- **GitHub 已验证 B 记录**: 36/384; 待发布 B 0
+- **最后成功槽位**: `B_p056_c0`
+- **下一槽位**: `B_p056_c1`
+- **B 生成完成（本地有效）**: 44/384; 剩余 340; 新增 A 作业 0
+- **GitHub 已验证 B 记录**: 44/384; 待发布 B 0
 - **失败记录**: 0; 隔离槽位: 0
 - **ASR 重复（B，全部后端）**: 144/1536
-- **候选五项完整**: 36/36
-- **候选指标值**: 180/1920 (PER 36, SongBench 36, MuQ-MuLan 36, AllMusicCaps 36, Q3O 36); 待补 metric×candidate 任务 0
+- **候选五项完整**: 36/44
+- **候选指标值**: 180/1920 (PER 36, SongBench 36, MuQ-MuLan 36, AllMusicCaps 36, Q3O 36); 待补 metric×candidate 任务 40
 - **Q3O 权重**: 70.53/70.53 GB (100.0%)
-- **实测吞吐**: 14.4 首/小时 (mean 249.9 s/candidate)
-- **仅生成 ETA（B）**: 24.16 小时 （剩余 348 槽位；不含评分）
+- **实测吞吐**: 14.16 首/小时 (mean 254.3 s/candidate)
+- **仅生成 ETA（B）**: 24.02 小时 （剩余 340 槽位；不含评分）
 - **最近故障**: NONE
-- **最近自动修复**: published and read back verified; local=36 remote=36
+- **最近自动修复**: generation batch finished rc=0, +8 B slots, total=44
 
 > 仅统计 arm=B；A/R 历史资料保留但不计入分母、ETA 或判定。缺失评分保持 PENDING，永不填零。
