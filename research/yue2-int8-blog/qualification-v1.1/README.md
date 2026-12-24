@@ -8,6 +8,8 @@ platform adaptations in [`RECOVERY_LOG.md`](RECOVERY_LOG.md). ROCm internal
 comparison only; no NVIDIA/CUDA equivalence claimed. Branch
 `validation/yue2-int8-blog-w7900`, Draft PR #55.
 
+**Focus override (2026-12-24):** BF16 baseline generation paused per user directive; supervisor focuses on **INT8 arm B** generation and five-metric evaluation (`YUE2_ARMS=B`), retaining all existing A baseline evidence.
+
 **Current stage:** `PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE`. Live
 execution state, Beijing timestamps, supervisor heartbeat and ETA are in
 [`LIVE_PROGRESS.md`](LIVE_PROGRESS.md) · [`CAMPAIGN_STATE.json`](CAMPAIGN_STATE.json)

@@ -81,12 +81,18 @@
     "gpu_mutex": "supervisor flock on YUE2_GPU_LOCK shared with Q3O single runners"
   },
   "eta_model": {
-    "generation_remaining_slots": 766,
-    "mean_full_candidate_seconds_flash_sliced": 390,
-    "generation_only_eta_hours": 85.5,
+    "focus_remaining_slots": 384,
+    "mean_generation_seconds_recent_A_measurements": 317,
+    "generation_only_eta_hours_at_observed_mean": 33.8,
     "scoring_serial_estimate_min_per_new_candidate": 7.5,
-    "scoring_total_estimate_hours": 100,
-    "combined_serial_eta_hours": 186,
-    "note": "rough order-of-magnitude; live ETA refreshed in LIVE_PROGRESS.md/CAMPAIGN_STATE.json"
+    "scoring_total_estimate_hours_384": 48,
+    "combined_serial_eta_hours": 82,
+    "note": "rough order-of-magnitude; B formal per-candidate time will replace A-based proxy after first B batch; live ETA refreshed in LIVE_PROGRESS.md/CAMPAIGN_STATE.json"
+  },
+  "updated_utc": "2026-12-24T07:24:16Z",
+  "focus": {
+    "arm": "B",
+    "description": "INT8 H128 + AMD HIP fused activation quantization",
+    "directive": "skip new BF16 A generation; focus B generation and evaluation; retain existing A baseline data"
   }
 }

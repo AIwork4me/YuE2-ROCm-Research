@@ -1,28 +1,37 @@
 {
-  "beijing_time": "2026-12-24 15:22:39 +08:00",
-  "current_task": "supervisor exiting",
+  "beijing_time": "2026-12-24 15:24:08 +08:00",
+  "current_task": "WSB generation batch: B_p187_c0,B_p187_c1,B_p175_c0,B_p175_c1...",
+  "focus_arms": [
+    "B"
+  ],
   "generation": {
     "arm_A": 5,
     "arm_B": 0,
-    "eta_hours_generation_only": 67.19,
+    "eta_hours_generation_only": 33.81,
     "failed_slots": 0,
+    "focus_arms": [
+      "B"
+    ],
+    "focus_local_completed": 0,
+    "focus_planned": 384,
+    "focus_remaining": 384,
     "last_success_slot": "A_p189_c0",
     "local_completed": 5,
     "mean_client_wall_s": 317.0,
-    "next_slot": "A_p189_c1",
+    "next_slot": "B_p187_c0",
     "pairs_complete": 0,
     "planned": 768,
     "quarantined_slots": 0,
-    "remaining": 763
+    "remaining": 384
   },
-  "gpu": "GPU0 use=10% vram=0%",
+  "gpu": "GPU0 use=0% vram=0%",
   "last_error": null,
-  "last_recovery": "generation batch finished rc=-15, +3 slots, total=5",
-  "phase": "RECOVERING",
+  "last_recovery": "supervisor started pid=62280",
+  "phase": "RUNNING",
   "publishing": {
-    "github_verified_unique": 12,
-    "last_verified_commit": "a996bc4b9e3e2077257e76e19c73d1f1a3fd22ae",
-    "last_verified_utc": "2026-12-24T07:12:37Z",
+    "github_verified_unique": 15,
+    "last_verified_commit": "56860331dd470bcd0e9af86b51d4ec3c1f3d856b",
+    "last_verified_utc": "2026-12-24T07:23:58Z",
     "local_completed_unique": 5,
     "pending_publish": 0
   },
@@ -49,5 +58,5 @@
     }
   },
   "status": "RUNNING",
-  "updated_utc": "2026-12-24T07:22:39Z"
+  "updated_utc": "2026-12-24T07:24:08Z"
 }

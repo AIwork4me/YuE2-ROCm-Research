@@ -49,3 +49,16 @@ published with immutable <=16-row shards and remote readback verification.
 - Combined serial completion estimate: **~185 h (~7.7 days)** from 2026-12-24 15:10 Beijing,
   i.e. around **2027-01-01** if uninterrupted; checkpoints/resume prevent lost work
   and ETA will shrink/grow with actual song lengths and early EOS.
+
+
+## Focus switch (2026-12-24 15:24 Beijing)
+
+User directive: no further BF16 baseline (A) generation is needed; existing A
+baseline evidence is retained (historical public slots + locally completed
+A candidates). Campaign focus is now **INT8 arm B** (`YUE2_ARMS=B`):
+- Remaining B generation: 384 slots (380 never-public + 4 historical B slots
+  regenerated for local scoring); generation-only ETA ~34 h at the current
+  observed mean (to be refined from B formal timings).
+- Automatic five-metric scoring targets B only, hash-cached and merged with
+  historical public rows; estimated B scoring cost ~48 h serial => combined
+  serial completion estimate ~80–85 h (~3.4 days) from 2026-12-24 15:24 Beijing.

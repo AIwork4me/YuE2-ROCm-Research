@@ -56,3 +56,11 @@
 `NUMERICS`, `QUALITY_NONINFERIORITY`, `PERFORMANCE`, `REMOTE_VERIFIED`,
 `BLOG_READY` are judged separately; research completion and scientific
 non-inferiority verdict are independent.
+
+
+## Active focus override (execution-v1.2-R3, 2026-12-24)
+
+`YUE2_ARMS=B` selects INT8 arm B only for generation batches and automatic
+scoring. BF16 baseline A generation is paused; all existing A evidence remains
+immutable and published. Live counts report both focus-arm coverage (B/384)
+and unique public evidence across both arms.
