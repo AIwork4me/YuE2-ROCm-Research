@@ -1,6 +1,6 @@
 # YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版，持续更新）
 
-> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T20:16:59Z`。
+> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T20:35:46Z`。
 
 ## 八个最终问题（实时回答，证据不足处不提前宣称完成）
 
@@ -8,8 +8,8 @@
 2. **加速路径是否真实生效？** 是。原生 FlashAttention（非空 `seqused_k`、尾部防泄漏）、真实 HIP Graph 捕获与回放（审计请求主图 1154 次 + NAR 64 次）、`fast_topk_amdgpu` DeepSelect step graph、165 模块 fused INT8（gfx1100 生产代码 16 × `v_dot4_i32_i8`）、Fast NAR `triton_fallback`（明确披露 Triton fallback）、legacy VAE V1 FAST（固定真实 latent PCM24 逐位一致）。
 3. **4 槽历史 RTF 是否恢复？** 4/4 historical slots reproduced: RTF 1.022771 vs historical 1.016318 （+0.635%，≤1.05）；4/4 FLAC 与 PCM24 哈希与历史逐位一致。
 4. **全量 384 槽 INT8 B 是否完成？** 当前本地有效 `52/384`、公开唯一 `52/384`；新增 A/R/mechanism 作业 **0**；协议/种子/VAE/音频格式冻结不变。未满 384 前保持 `IN PROGRESS`。
-5. **五指标与 ASR 重复是否完成？** 当前 ASR 真实重复 `176/1536`（后端 `{'transformers-rocm-fallback': 176}`，native vLLM 未通过资格，明确标注 fallback）；候选指标值 `220/1920`；Selected 五行完整 `21/192`、值 `105/960`。缺失保持 `PENDING`。
-6. **最终 B-only 分数是多少？** 仅报告已完成项：Selected 192 当前 `n=21`，PER micro `18.247263%`、SongBench `6.690270`、MuQ-MuLan `0.491321`、AllMusicCaps `0.423768`、Q3O `4.838616`；全候选 All 384 当前 `n=44`，见下表。分母未满，不宣称最终成绩。
+5. **五指标与 ASR 重复是否完成？** 当前 ASR 真实重复 `208/1536`（后端 `{'transformers-rocm-fallback': 208}`，native vLLM 未通过资格，明确标注 fallback）；候选指标值 `260/1920`；Selected 五行完整 `25/192`、值 `125/960`。缺失保持 `PENDING`。
+6. **最终 B-only 分数是多少？** 仅报告已完成项：Selected 192 当前 `n=25`，PER micro `17.180572%`、SongBench `6.696299`、MuQ-MuLan `0.494620`、AllMusicCaps `0.418257`、Q3O `4.809143`；全候选 All 384 当前 `n=52`，见下表。分母未满，不宣称最终成绩。
 7. **数值与原生后端限制是什么？** 硬件 GEMV 在相同量化输入下 165 模块逐位一致；但 dequant rel L2 max 0.002320 > 1e-4 阈值、历史强制回放 top-1 0.9489 < 0.99，门控 `NUMERICS=FAIL`，不宣称无损 INT8；主 PER 使用冻结评测器的 `transformers-rocm-fallback`，`NATIVE_PER=FAIL`，不冒充 native vLLM。
 8. **GitHub 证据与 Blog 就绪如何？** 每次发布经 REST API 推送并固定 SHA 回读；已存在 `--mode PARTIAL` 干净 checkout 校验/独立复算 PASS（见 `REMOTE_VERIFICATION_B.json`）；最终固定 SHA 回读与完整独立复算在 384/1920 完成后执行。当前 `BLOG_READY=BLOCKED`，仅当所有门控诚实 PASS 才会变为 PASS。
 
@@ -38,20 +38,20 @@
 
 ## 全量覆盖与评分（实时）
 - B 生成：本地有效 52/384，公开唯一 52/384；新增 A 作业 0。
-- ASR 真实重复：176/1536；后端 `{'transformers-rocm-fallback': 176}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
-- 候选指标值：220/1920；Selected：21/192 行，五项完整 21/192，值 105/960。
+- ASR 真实重复：208/1536；后端 `{'transformers-rocm-fallback': 208}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
+- 候选指标值：260/1920；Selected：25/192 行，五项完整 25/192，值 125/960。
 
 | 切片 | n | PER micro % ↓ | SongBench ↑ | MuQ-MuLan ↑ | AllMusicCaps ↑ | Q3O ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| Selected 192 | 21 | 18.247263 | 6.690270 | 0.491321 | 0.423768 | 4.838616 |
-| All 384 | 44 | 22.013082 | 6.753283 | 0.485685 | 0.408113 | 4.835805 |
+| Selected 192 | 25 | 17.180572 | 6.696299 | 0.494620 | 0.418257 | 4.809143 |
+| All 384 | 52 | 19.804448 | 6.744330 | 0.493479 | 0.415010 | 4.810726 |
 
 **Gates:** `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "PARTIAL", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "PARTIAL", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "PARTIAL"}`
 
 ## 限制与未完成项
 - B generation 52/384 public, local 52; remaining slots PENDING.
-- B ASR repeats 176/1536 ({'transformers-rocm-fallback': 176}); native vLLM qualified=False.
-- B candidate metric values 220/1920: PER=44/384, SongBench=44/384, MuQ-MuLan=44/384, AllMusicCaps=44/384, Q3O=44/384
-- B selected rows 21/192, five-metric complete 21/192, selected values 105/960.
+- B ASR repeats 208/1536 ({'transformers-rocm-fallback': 208}); native vLLM qualified=False.
+- B candidate metric values 260/1920: PER=52/384, SongBench=52/384, MuQ-MuLan=52/384, AllMusicCaps=52/384, Q3O=52/384
+- B selected rows 25/192, five-metric complete 25/192, selected values 125/960.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
 - B-only public readback verification receipt pending.
