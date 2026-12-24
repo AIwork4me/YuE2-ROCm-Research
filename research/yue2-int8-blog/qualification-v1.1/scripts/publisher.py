@@ -409,6 +409,7 @@ class Publisher:
                 # Even with empty outbox, repair a local commit that was never
                 # pushed or crashed before readback (local ahead of remote).
                 receipt = self.push_and_verify(head, base_commit=base_for_verify)
+                head = receipt["commit"]
                 summary = self.remote_verified_summary(head)
                 if summary.get("pending_unique", 0) == 0:
                     break
@@ -421,7 +422,7 @@ class Publisher:
             st = self._state()
             verified_ok = bool(summary and summary.get("pending_unique", 1) == 0)
             head = receipt["commit"] if receipt else self.current_head()
-            st["last_verified_commit"] = head
+            st["last_verified_commit"] = (receipt["commit"] if receipt else head)
             st["last_verified_utc"] = receipt["verified_utc"] if receipt else utcnow()
             if verified_ok:
                 st["pending_outbox"] = []

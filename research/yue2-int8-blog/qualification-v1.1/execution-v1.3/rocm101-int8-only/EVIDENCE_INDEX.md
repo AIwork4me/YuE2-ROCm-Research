@@ -18,5 +18,6 @@
 | `STATUS.json` / `SCOREBOARD.md` / `LIVE_PROGRESS.md` / `FAILURE_LEDGER.jsonl` / `RECOVERY_LOG.md` | live status, progress, failures, recovery |
 | `scripts/` | campaign helpers (ISA verifier, RTF measurement, audit entrypoint) |
 | `patches/` | qualification patches 0001/0002 applied to clean pinned sources |
+| `evidence/performance/activation_numerics.json` / `NUMERICAL_QUALIFICATION.md` | fresh restored-runtime INT8 activation numerics and honest numerical status |
 | `FINAL_REPORT_ZH.md` / `TECHNICAL_BRIEF_EN.md` / `BLOG_CLAIMS.md` | final reporting (updated after full evaluation) |
 | `REMOTE_VERIFICATION.json` (mirrors `REMOTE_VERIFICATION_B.json`) | fixed-SHA GitHub readback + clean recompute receipt |

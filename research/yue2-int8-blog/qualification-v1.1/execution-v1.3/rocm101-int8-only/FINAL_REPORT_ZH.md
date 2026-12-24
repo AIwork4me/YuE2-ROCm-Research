@@ -1,10 +1,10 @@
 # YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版，持续更新）
 
-> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:44:01Z`。
+> 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `2026-12-24T14:55:37Z`。
 
 ## 范围与冻结协议
 - 单一实验臂 **B**：YuE2-3B + INT8 H128 delta + AMD HIP fused activation quantization；新增 A/R/mechanism 作业为 **0**。
-- 384 条 B 候选（192 prompt × 2）；冻结种子 `831001+i` / `831019+i`；OBE 32 midpoint、cot=full、CFG=1.0、context=24576、ABC≤4096、semantic≤9000、legacy VAE V1 FP32 core=1024 halo=16、48 kHz stereo、FLOAT→PCM24 FLAC。
+- 384 条 B 候选（192 prompt × 2）；冻结种子 `831001+i` / `831019+i`；ODE 32 midpoint、cot=full、CFG=1.0、context=24576、ABC≤4096、semantic≤9000、legacy VAE V1 FP32 core=1024 halo=16、48 kHz stereo、FLOAT→PCM24 FLAC。
 - 独立 campaign `execution-v1.3/rocm101-int8-only`；ROCm 7.2.4 `execution-v1.2` 数据完全隔离、不计入本轮分母。
 
 ## 环境恢复（ROCm 10.1.0）
@@ -26,7 +26,7 @@
 - 全量生成实测吞吐/ETA 见 `LIVE_PROGRESS.md` 与 `PERFORMANCE_SUMMARY.json`。
 
 ## 全量覆盖与评分（实时）
-- B 生成：本地有效 4/384，公开唯一 4/384；新增 A 作业 0。
+- B 生成：本地有效 6/384，公开唯一 4/384；新增 A 作业 0。
 - ASR 真实重复：16/1536；后端 `{'transformers-rocm-fallback': 16}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
 - 候选指标值：20/1920；Selected：2/192 行，五项完整 2/192，值 10/960。
 
@@ -38,7 +38,7 @@
 **Gates:** `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "PARTIAL", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "PARTIAL", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "PARTIAL"}`
 
 ## 限制与未完成项
-- B generation 4/384 public, local 4; remaining slots PENDING.
+- B generation 4/384 public, local 6; remaining slots PENDING.
 - B ASR repeats 16/1536 ({'transformers-rocm-fallback': 16}); native vLLM qualified=False.
 - B candidate metric values 20/1920: PER=4/384, SongBench=4/384, MuQ-MuLan=4/384, AllMusicCaps=4/384, Q3O=4/384
 - B selected rows 2/192, five-metric complete 2/192, selected values 10/960.

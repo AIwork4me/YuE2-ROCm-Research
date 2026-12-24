@@ -37,6 +37,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=None,
                     help="default: campaign REMOTE_VERIFICATION_B.json")
     ap.add_argument("--keep-clean", action="store_true")
+    ap.add_argument("--mode", choices=["PARTIAL","FINAL"], default="FINAL")
     args = ap.parse_args()
     remote_sha = remote_branch_sha(args.branch)
     if args.commit and args.commit != remote_sha:
@@ -70,12 +71,12 @@ def main() -> int:
                               "bytes": len(remote), "match": ok})
     clean_d = clean / d_rel
     vp = subprocess.run([sys.executable, str(Q / "scripts" / "validate_public_B.py"),
-                         "--root", str(clean_d), "--mode", "FINAL"],
+                         "--root", str(clean_d), "--mode", args.mode],
                         cwd=clean, capture_output=True, text=True, timeout=600)
     try: validation = json.loads(vp.stdout)
     except Exception: validation = {"passed": False, "errors": ["validator did not emit JSON: " + (vp.stderr or vp.stdout)[-1000:]]}
     rp = subprocess.run([sys.executable, str(Q / "analysis" / "recompute_public_B.py"),
-                         "--root", str(clean_d), "--mode", "FINAL"],
+                         "--root", str(clean_d), "--mode", args.mode],
                         cwd=clean, capture_output=True, text=True, timeout=600)
     try: recompute = json.loads(rp.stdout)
     except Exception: recompute = {"passed": False, "errors": ["recompute did not emit JSON: " + (rp.stderr or rp.stdout)[-1000:]]}
@@ -84,8 +85,14 @@ def main() -> int:
     expected = {f"B_p{int(r['prompt_index']):03d}_c{int(r['candidate_index'])}": r for r in plan}
     gen_rows = jsonl(clean_d / "generation_runs_B.jsonl")
     gen = {r["slot_id"]: r for r in gen_rows}
-    if set(gen) != set(expected) or len(gen_rows) != 384:
-        errs.append(f"generation slot set != exact 384 roster: gen={len(gen)} rows={len(gen_rows)}")
+    if args.mode == "FINAL":
+        if set(gen) != set(expected) or len(gen_rows) != 384:
+            errs.append(f"generation slot set != exact 384 roster: gen={len(gen)} rows={len(gen_rows)}")
+    else:
+        if set(gen) - set(expected):
+            errs.append("generation contains slots outside B roster")
+        if any(r.get("arm") != "B" for r in gen_rows):
+            errs.append("non-B generation row present")
     fps = {r.get("formal_config_fingerprint") for r in gen_rows}
     if len(fps) != 1 or None in fps:
         errs.append(f"formal config fingerprint not unique/non-null: {sorted(map(str, fps))[:4]}")
@@ -103,12 +110,18 @@ def main() -> int:
     cand = {r["slot_id"]: r for r in cand_rows}
     asr_rows = jsonl(clean_d / "asr_repeats_B.jsonl")
     mres = jsonl(clean_d / "metric_results_B.jsonl")
-    if len(cand) != 384 or any(r.get("status") not in ("complete",) for r in cand_rows):
-        errs.append("candidate table not 384 complete")
+    if args.mode == "FINAL":
+        if len(cand) != 384 or any(r.get("status") not in ("complete",) for r in cand_rows):
+            errs.append("candidate table not 384 complete")
+    else:
+        if len(cand) != 384:
+            errs.append(f"candidate table rows {len(cand)} != 384")
     for sid, r in expected.items():
         g = gen.get(sid); c = cand.get(sid)
         if not g or not c:
-            errs.append(f"missing gen/candidate {sid}"); continue
+            if args.mode == "FINAL":
+                errs.append(f"missing gen/candidate {sid}")
+            continue
         if int(g.get("seed", -1)) != int(r["seed"]) or int(c.get("seed", -1)) != int(r["seed"]):
             errs.append(f"seed binding mismatch {sid}")
         flac = ((g.get("audio") or {}).get("flac_sha256"))
@@ -126,12 +139,13 @@ def main() -> int:
             errs.append(f"ASR repeat index invalid {r.get('slot_id')}:{r.get('repeat_index')}")
         if r.get("runtime_fingerprint") not in rfps:
             errs.append(f"ASR runtime_fingerprint mismatch {r.get('slot_id')}")
-    for i in range(192):
-        for j in (0, 1):
-            rows = asr_by.get((i, j), [])
-            if sorted(int(x.get("repeat_index", -1)) for x in rows) != [0, 1, 2, 3]:
-                errs.append(f"ASR repeats incomplete for p{i:03d}_c{j}")
-    if len(backends) != 1 or None in backends:
+    if args.mode == "FINAL":
+        for i in range(192):
+            for j in (0, 1):
+                rows = asr_by.get((i, j), [])
+                if sorted(int(x.get("repeat_index", -1)) for x in rows) != [0, 1, 2, 3]:
+                    errs.append(f"ASR repeats incomplete for p{i:03d}_c{j}")
+    if args.mode == "FINAL" and (len(backends) != 1 or None in backends):
         errs.append(f"cross-backend or missing ASR backend in primary table: {sorted(map(str, backends))}")
     for r in mres:
         sid = r.get("slot_id"); c = cand.get(sid)
@@ -142,8 +156,9 @@ def main() -> int:
         if r.get("metric") == "PER" and r.get("asr_backend") not in backends:
             errs.append(f"PER metric ASR backend mismatch {sid}")
     sel = csvrows(clean_d / "selected_192_B.csv")
-    if len(sel) != 192 or {int(r["prompt_index"]) for r in sel} != set(range(192)):
-        errs.append(f"selected rows not exactly 192 prompts: {len(sel)}")
+    if args.mode == "FINAL":
+        if len(sel) != 192 or {int(r["prompt_index"]) for r in sel} != set(range(192)):
+            errs.append(f"selected rows not exactly 192 prompts: {len(sel)}")
     exact_ok = not errs
     passed = bool(all_match and validation.get("passed") and recompute.get("passed") and exact_ok)
     core = {"schema": "yue2-qual-b-only-remote-verification/1",
@@ -154,7 +169,7 @@ def main() -> int:
             "all_files_match": all_match, "files_checked": len(file_receipts),
             "file_sha256": file_receipts,
             "clean_checkout": "fresh temporary directory materialized via GitHub Data API at exact commit; no local audio/state/A-R data",
-            "expected_B_slots": 384, "formal_valid_B_slots": len(gen),
+            "mode": args.mode, "expected_B_slots": 384, "formal_valid_B_slots": len(gen),
             "candidate_slots_complete": len(cand), "asr_repeats": len(asr_rows),
             "metric_results": len(mres), "selected_B": len(sel),
             "asr_backends": sorted(x for x in backends if x is not None),

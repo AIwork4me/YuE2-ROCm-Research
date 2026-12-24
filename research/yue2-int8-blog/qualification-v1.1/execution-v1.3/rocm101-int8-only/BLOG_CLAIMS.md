@@ -14,7 +14,8 @@ Status: **full coverage still in progress**; claims below are limited to execute
 | Fast NAR | session-fast NAR, 32-step midpoint; `triton_fallback` (author AOT `setup_rocm.py` rejects gfx1100; no historical sgl_kernel) | PASS (disclosed fallback) |
 | Legacy VAE V1 FAST | FP32 core=1024 halo=16 MIOpen FAST benchmark=0; fixed real latent worker FLAC and PCM24 bit-identical to formal `B_p059_c0/audio.flac`; steady decode 2.79 s | PASS |
 | Historical 4-slot RTF recovery | New RTF **1.022771** vs historical **1.016318** (+0.63%, ≤1.05 target); 4/4 FLAC + PCM24 hashes bit-identical; AR 0.7254→0.7309, NAR 0.2755→0.2770, VAE 0.0153→0.0148 | PASS |
-| Full INT8 B generation | 4/384 published as of this update; remaining PENDING | IN PROGRESS |
+| Fresh restored-runtime INT8 activation numerics | `evidence/performance/activation_numerics.json`: 165 modules, 2,310 real decode linear calls, hardware GEMV bit-exact 1.0 across all modules; scales contract PASS; quantized-code agreement 0.999882; dequant rel L2 max 0.002320 > 1e-4 threshold | PASS for hardware GEMV; lossless FAIL disclosed |
+| Partial remote publication verification | clean-checkout `validate_public_B.py --mode PARTIAL` + `recompute_public_B.py --mode PARTIAL` + fixed-SHA readback PASS on commit `89853b3c…` (93 files, 0 errors) | PASS (partial) |
 | Five-metric scoring | 4 candidates × 5 metrics = 20/1920; ASR real repeats 16/1536 (`transformers-rocm-fallback`, native vLLM not qualified) | IN PROGRESS |
 | Selected 192 | 2/192 prompts complete five metrics; 10/960 selected values | IN PROGRESS |
 | Native vLLM PER | not qualified on this host; frozen evaluator Transformers ROCm engine is explicitly disclosed as fallback | NOT CLAIMED |
