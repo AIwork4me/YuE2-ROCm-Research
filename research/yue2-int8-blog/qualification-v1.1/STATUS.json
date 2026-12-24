@@ -1,6 +1,6 @@
 {
   "schema": "yue2-qualification-status/1",
-  "updated_utc": "2026-12-24T07:52:30Z",
+  "updated_utc": "2026-12-24T07:52:32Z",
   "stage": "PARTIAL_FORMAL_COVERAGE_MECHANISM_93_COMPLETE",
   "protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
   "wsb_plan_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
@@ -8,9 +8,9 @@
     "repository": "AIwork4me/YuE2-ROCm-Research",
     "pr": 55,
     "branch": "validation/yue2-int8-blog-w7900",
-    "last_verified_remote_sha": "56860331dd470bcd0e9af86b51d4ec3c1f3d856b",
-    "last_uploaded_previous_commit": "56860331dd470bcd0e9af86b51d4ec3c1f3d856b",
-    "readback_commit_note": "56860331dd470bcd0e9af86b51d4ec3c1f3d856b verified by raw GitHub API readback; local_unique=5 remote_unique=15"
+    "last_verified_remote_sha": "35de5704e21102e8913c12fc93784b282a76d653",
+    "last_uploaded_previous_commit": "35de5704e21102e8913c12fc93784b282a76d653",
+    "readback_commit_note": "35de5704e21102e8913c12fc93784b282a76d653 verified by raw GitHub API readback; local_unique=5 remote_unique=15"
   },
   "generation": {
     "wsb_planned_slots": 768,
@@ -86,7 +86,7 @@
     "AllMusicCaps": "PENDING",
     "Q3O": "PENDING"
   },
-  "eta": "PROVISIONAL: 15/768 done, mean 267.8s/candidate; remaining generation-only estimate 56.0 h (plus scoring/ASR/Q3O; not a completion promise)",
+  "eta": "PROVISIONAL: 18/768 done, mean 294.7s/candidate; remaining generation-only estimate 61.4 h (plus scoring/ASR/Q3O; not a completion promise)",
   "gates": {
     "GEN_FULL": "PARTIAL",
     "STANDARD_EVAL": "PARTIAL",
@@ -97,7 +97,7 @@
     "NUMERICS": "FAIL"
   },
   "blockers": [
-    "WSB generation/evaluation partial: 15/768 generation (A 11/384, B 4/384), 48/3072 ASR repeats, 50/3840 metric results, Q3O 2/768, selected A=4/192 B=2/192; full shards and standard evaluation incomplete.",
+    "WSB generation/evaluation partial: 18/768 generation (A 11/384, B 7/384), 48/3072 ASR repeats, 50/3840 metric results, Q3O 2/768, selected A=4/192 B=2/192; full shards and standard evaluation incomplete.",
     "Q3O frozen 30B weights (70,530,503,800-byte pinned set) are downloaded and SHA-verified; Q3O scoring completed for 2/768 candidates.",
     "Native vLLM 0.19.1 primary PER environment not rebuilt on this host; the frozen evaluator patch-0007 Transformers ROCm fallback is used and disclosed in receipts (all candidates must be re-scored if native vLLM is restored).",
     "Numerical tolerance exceedances disclosed: dequant relative L2 max 1.674e-3 > 1e-4; forced replay R/B top-1 0.9489 < 0.99; INT8 not bit-equivalent.",
