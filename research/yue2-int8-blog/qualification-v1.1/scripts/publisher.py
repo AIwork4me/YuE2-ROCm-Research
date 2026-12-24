@@ -220,7 +220,14 @@ class Publisher:
                 paths.append(rel)
         for rel in sorted(set(paths)):
             sub = rel[len(PUB_Q_REL) + 1:]
-            local = (self.q / sub).read_bytes()
+            # Compare the exact committed blob, not the live working tree:
+            # supervisor heartbeat files (LIVE_PROGRESS/CAMPAIGN_STATE/runtime)
+            # can legitimately advance while the push/readback is in flight.
+            pshow = subprocess.run(["git", "show", f"{head}:{rel}"], cwd=self.repo,
+                                   capture_output=True, timeout=120)
+            if pshow.returncode != 0:
+                raise RuntimeError(f"git show failed for {rel}@{head}")
+            local = pshow.stdout
             remote = self.remote_read(sub, head)
             if local != remote:
                 raise RuntimeError(f"remote readback mismatch {sub}@{head}")
