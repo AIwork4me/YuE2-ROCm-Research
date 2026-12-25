@@ -2,36 +2,36 @@
   "arms": [
     "B"
   ],
-  "batches_done": 14,
-  "beijing_time": "2026-12-25 12:24:58 +08:00",
+  "batches_done": 15,
+  "beijing_time": "2026-12-25 12:58:15 +08:00",
   "campaign": "execution-v1.3/rocm101-int8-only",
   "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
   "current_task": "GitHub publish + remote readback verification",
   "generation": {
     "arm_A_jobs": 0,
-    "completed": 116,
-    "eta_hours_generation_only": 18.92,
+    "completed": 124,
+    "eta_hours_generation_only": 18.23,
     "failed_slots": 0,
     "focus_arms": [
       "B"
     ],
-    "last_success_slot": "B_p119_c0",
-    "mean_client_wall_s": 254.16,
-    "next_slot": "B_p119_c1",
+    "last_success_slot": "B_p054_c0",
+    "mean_client_wall_s": 252.42,
+    "next_slot": "B_p054_c1",
     "planned": 384,
     "quarantined_slots": 0,
-    "remaining": 268
+    "remaining": 260
   },
   "gpu": "GPU0 use=0% vram=0%",
   "last_error": null,
   "last_failure": null,
-  "last_recovery": "published and read back verified; local=116 remote=116",
+  "last_recovery": "generation batch finished rc=0, +8 B slots, total=124",
   "phase": "PUBLISHING",
   "publishing": {
-    "github_verified_unique_B": 116,
-    "last_verified_commit": "5372e5a88d0569d67cd33741a2e99fdec8c483f0",
-    "last_verified_utc": "2026-12-25T04:24:51Z",
-    "local_completed_unique_B": 116,
+    "github_verified_unique_B": 124,
+    "last_verified_commit": "454e8c865331a307f9745171fe2faf1f7e8410ba",
+    "last_verified_utc": "2026-12-25T04:25:23Z",
+    "local_completed_unique_B": 124,
     "pending_publish_B": 0
   },
   "q3o": {
@@ -46,7 +46,7 @@
   "scoring": {
     "asr_repeats_completed": 464,
     "asr_repeats_planned": 1536,
-    "candidates_local": 116,
+    "candidates_local": 124,
     "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
     "five_metric_complete": 116,
     "metric_values_planned": 1920,
@@ -58,14 +58,14 @@
       "Q3O": 116,
       "SongBench": 116
     },
-    "pending_metric_jobs": 0
+    "pending_metric_jobs": 40
   },
   "status": "PUBLISHING",
-  "supervisor_heartbeat_utc": "2026-12-25T04:24:57Z",
+  "supervisor_heartbeat_utc": "2026-12-25T04:58:15Z",
   "supervisor_pid": 438842,
   "throughput": {
-    "candidates_per_hour": 14.16,
-    "mean_client_wall_s_per_candidate": 254.16
+    "candidates_per_hour": 14.26,
+    "mean_client_wall_s_per_candidate": 252.42
   },
-  "updated_utc": "2026-12-25T04:24:58Z"
+  "updated_utc": "2026-12-25T04:58:15Z"
 }
