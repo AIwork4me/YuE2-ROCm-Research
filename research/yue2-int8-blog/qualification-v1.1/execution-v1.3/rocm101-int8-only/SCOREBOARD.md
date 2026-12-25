@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.3/rocm101-int8-only)
 
-Updated: `2026-12-25T01:56:43Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-25T02:17:02Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -19,37 +19,37 @@ Updated: `2026-12-25T01:56:43Z`. **Only arm B**; A/R are historical and excluded
 ## Coverage (formal B denominators)
 
 - Generation: public unique B 100/384; local valid B 100/384; new A jobs 0.
-- ASR repeats: 368/1536; backends `{'transformers-rocm-fallback': 368}`; native vLLM qualified: **False**.
-- Candidate metric values: 460/1920 — PER 92/384, SongBench 92/384, MuQ-MuLan 92/384, AllMusicCaps 92/384, Q3O 92/384.
-- Selected: 45/192 rows; five-metric complete 45/192; selected values 225/960.
+- ASR repeats: 400/1536; backends `{'transformers-rocm-fallback': 400}`; native vLLM qualified: **False**.
+- Candidate metric values: 500/1920 — PER 100/384, SongBench 100/384, MuQ-MuLan 100/384, AllMusicCaps 100/384, Q3O 100/384.
+- Selected: 49/192 rows; five-metric complete 49/192; selected values 245/960.
 
 ## Scores (B only, provisional until denominators close)
 
 | Slice | n | PER micro % ↓ | SongBench ↑ | MuQ-MuLan ↑ | AllMusicCaps ↑ | Q3O ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| Selected 192 (complete rows only) | 45 | 16.570840 | 6.707080 | 0.508333 | 0.432458 | 4.832953 |
-| All 384 candidates | 92 | 20.129370 | 6.712743 | 0.506277 | 0.431653 | 4.828528 |
-| Chinese prompts (candidates) | 48 | 19.804482 | 6.801205 | 0.515032 | 0.413507 | 4.815833 |
-| English prompts (candidates) | 44 | 20.467335 | 6.616238 | 0.496727 | 0.451449 | 4.842378 |
-| Chinese prompts (selected) | 24 | 16.701450 | 6.769213 | 0.518044 | 0.405135 | 4.828317 |
-| English prompts (selected) | 21 | 16.428870 | 6.636071 | 0.497235 | 0.463684 | 4.838251 |
+| Selected 192 (complete rows only) | 49 | 17.152440 | 6.697912 | 0.507800 | 0.428697 | 4.805773 |
+| All 384 candidates | 100 | 20.559887 | 6.718826 | 0.508343 | 0.427464 | 4.802246 |
+| Chinese prompts (candidates) | 51 | 19.739443 | 6.794292 | 0.520740 | 0.419096 | 4.787450 |
+| English prompts (candidates) | 49 | 21.372953 | 6.640279 | 0.495440 | 0.436172 | 4.817645 |
+| Chinese prompts (selected) | 25 | 16.654283 | 6.761057 | 0.520263 | 0.413252 | 4.795184 |
+| English prompts (selected) | 24 | 17.630868 | 6.632135 | 0.494818 | 0.444786 | 4.816803 |
 
 ## Per-metric coverage
 
 | Metric | Candidates n/384 | Selected n/192 |
 |---|---:|---:|
-| PER | 92/384 | 45/192 |
-| SongBench | 92/384 | 45/192 |
-| MuQ-MuLan | 92/384 | 45/192 |
-| AllMusicCaps | 92/384 | 45/192 |
-| Q3O | 92/384 | 45/192 |
+| PER | 100/384 | 49/192 |
+| SongBench | 100/384 | 49/192 |
+| MuQ-MuLan | 100/384 | 49/192 |
+| AllMusicCaps | 100/384 | 49/192 |
+| Q3O | 100/384 | 49/192 |
 
 ## Blockers / explicit claims status
 
 - B generation 100/384 public, local 100; remaining slots PENDING.
-- B ASR repeats 368/1536 ({'transformers-rocm-fallback': 368}); native vLLM qualified=False.
-- B candidate metric values 460/1920: PER=92/384, SongBench=92/384, MuQ-MuLan=92/384, AllMusicCaps=92/384, Q3O=92/384
-- B selected rows 45/192, five-metric complete 45/192, selected values 225/960.
+- B ASR repeats 400/1536 ({'transformers-rocm-fallback': 400}); native vLLM qualified=False.
+- B candidate metric values 500/1920: PER=100/384, SongBench=100/384, MuQ-MuLan=100/384, AllMusicCaps=100/384, Q3O=100/384
+- B selected rows 49/192, five-metric complete 49/192, selected values 245/960.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
 - B-only public readback verification receipt pending.
 - Claims: see `BLOG_CLAIMS.md`; numerical losslessness is **not** claimed unless thresholds pass.
