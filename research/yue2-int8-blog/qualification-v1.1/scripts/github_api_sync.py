@@ -93,15 +93,22 @@ def scan(root, remote):
     for dp, dns, fns in os.walk(root):
         dns[:] = [d for d in dns if d not in SKIP_DIRS]
         for f in fns:
+            if f.endswith((".tmp", ".pyc")) or f.startswith(".~"):
+                continue
             p = pathlib.Path(dp) / f; rel = str(p.relative_to(root))
             if rel in ("API_GIT_STATE.json", ".git-credentials"): continue
             if rel not in remote and _ignored(rel, pats): continue
-            if p.is_symlink():
-                data = os.readlink(p).encode(); mode = "120000"
-            else:
-                if p.stat().st_size > MAX_BYTES:
-                    raise RuntimeError(f"file >100MB: {rel}")
-                data = p.read_bytes(); mode = "100755" if (p.stat().st_mode & 0o111) else "100644"
+            try:
+                if p.is_symlink():
+                    data = os.readlink(p).encode(); mode = "120000"
+                else:
+                    stt = p.stat()
+                    if stt.st_size > MAX_BYTES:
+                        raise RuntimeError(f"file >100MB: {rel}")
+                    data = p.read_bytes(); mode = "100755" if (stt.st_mode & 0o111) else "100644"
+            except FileNotFoundError:
+                # transient atomic-write temp/rename race from live state updates
+                continue
             out[rel] = {"path": p, "data": data, "mode": mode, "blob": blob_sha(data),
                         "sha256": sha256(data), "bytes": len(data)}
     return out

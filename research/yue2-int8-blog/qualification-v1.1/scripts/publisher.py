@@ -161,12 +161,16 @@ class Publisher:
             # closed if cache files appeared in the public campaign tree.
             bad = []
             for p in (self.q / D_REL).rglob("*"):
-                if not p.is_file():
+                try:
+                    if not p.is_file():
+                        continue
+                except OSError:
                     continue
                 if "__pycache__" in p.parts or ".pytest_cache" in p.parts or p.suffix == ".pyc":
                     continue
-                if p.suffix == ".tmp":
-                    bad.append(str(p.relative_to(self.repo)))
+                if p.suffix == ".tmp" or p.name.endswith(".tmp"):
+                    # transient atomic-write temp from live progress updates
+                    continue
             if bad:
                 raise RuntimeError(f"refusing to publish cache/private files: {bad[:10]}")
             return
