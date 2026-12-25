@@ -1,20 +1,20 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- Updated UTC: `2026-12-25T05:16:49Z`
-- Supervisor: pid=438842 phase=`PUBLISHING` status=`PUBLISHING` heartbeat=`2026-12-25T05:16:49Z`
+- Updated UTC: `2026-12-25T05:46:12Z`
+- Supervisor: pid=438842 phase=`PUBLISHING` status=`PUBLISHING` heartbeat=`2026-12-25T05:46:10Z`
 - Task: GitHub publish + remote readback verification
 - Arm: **B only** (A/R jobs: 0)
-- Generation B: local valid 124/384; public unique 124/384
+- Generation B: local valid 132/384; public unique 132/384
 - ASR B: 496/1536 (backends {'transformers-rocm-fallback': 496}; native_vllm=False)
 - Candidate metric values B: 620/1920 (PER 124/384, SongBench 124/384, MuQ-MuLan 124/384, AllMusicCaps 124/384, Q3O 124/384)
-- Five-metric complete B candidates: local pending metric jobs=0
+- Five-metric complete B candidates: local pending metric jobs=40
 - Selected B: 61/192; five-metric complete 61/192; selected values 305/960
 - Gates: `{"ACCELERATION_AUDIT": "PASS", "ASR_FULL": "PARTIAL", "BLOG_READY": "BLOCKED", "EXTENDED_EVAL": "PARTIAL", "GEN_FULL": "PARTIAL", "NATIVE_PER": "FAIL", "NUMERICS": "FAIL", "REMOTE_VERIFIED": "PENDING", "STANDARD_EVAL": "PARTIAL"}`
 - Latest verified data commit: `89853b3c0ec1b4fb0c533cda1d71d7629c61770b`
 
 ## Blockers
 
-- B generation 124/384 public, local 124; remaining slots PENDING.
+- B generation 132/384 public, local 132; remaining slots PENDING.
 - B ASR repeats 496/1536 ({'transformers-rocm-fallback': 496}); native vLLM qualified=False.
 - B candidate metric values 620/1920: PER=124/384, SongBench=124/384, MuQ-MuLan=124/384, AllMusicCaps=124/384, Q3O=124/384
 - B selected rows 61/192, five-metric complete 61/192, selected values 305/960.
