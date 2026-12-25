@@ -383,11 +383,62 @@ class Publisher:
         atomic_json(self.state / "publisher" / "remote_verified.json", summary)
         return summary
 
+    def _latest_input_mtime(self) -> float:
+        import time as _time
+        newest = 0.0
+        roots = [self.state / "wsb" / "ledger",
+                 self.state / "wsb" / "scores",
+                 self.repo / PUB_Q_REL / D_REL]
+        for root in roots:
+            if not root.exists():
+                continue
+            for dp, dns, fns in os.walk(root):
+                dns[:] = [d for d in dns if d not in ("__pycache__", ".cache", "audio")]
+                for fn in fns:
+                    if fn.endswith((".pyc", ".tmp", ".mp3", ".wav", ".flac")):
+                        continue
+                    p = Path(dp) / fn
+                    try:
+                        m = p.stat().st_mtime
+                        if m > newest:
+                            newest = m
+                    except OSError:
+                        pass
+        return newest
+
+    def _unchanged_since_verified(self, st: dict, added: int) -> bool:
+        try:
+            if added or st.get("pending_outbox"):
+                return False
+            if int(st.get("enqueued_requests", 0)) > int(st.get("consumed_requests", 0)):
+                return False
+            vu = st.get("last_verified_utc")
+            if not vu or not st.get("last_verified_commit"):
+                return False
+            vt = datetime.strptime(vu, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+            local_n = len(self.local_completed_unique()[0])
+            if local_n != int(st.get("last_verified_unique", -1)):
+                return False
+            return self._latest_input_mtime() <= vt + 1.0
+        except Exception:
+            return False
+
     def drain(self, force: bool = False) -> dict:
         self.lock()
         try:
             added = self.enqueue_new_requests()
             st = self._state()
+            if self._unchanged_since_verified(st, added):
+                rv = {}
+                try:
+                    rv = json.loads((self.state / "publisher" / "remote_verified.json").read_text())
+                except Exception:
+                    pass
+                return {"commit": st.get("last_verified_commit"), "pushed": False,
+                        "verified_files": 0, "changed": False,
+                        "consumed_requests": st.get("consumed_requests", 0),
+                        "remote_verified": rv, "pending_remaining": 0,
+                        "skipped_unchanged": True}
             pending = st.get("pending_outbox", [])
             changed = False
             receipt = None

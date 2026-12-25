@@ -32,7 +32,7 @@ def api(path, method="GET", body=None, raw=False, retries=8):
     for a in range(retries):
         try:
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 b = r.read()
             return b if raw else (json.loads(b) if b.strip() else {})
         except urllib.error.HTTPError as e:

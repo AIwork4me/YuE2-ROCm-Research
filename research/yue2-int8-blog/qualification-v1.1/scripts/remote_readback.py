@@ -64,7 +64,7 @@ def _api_request(path: str, accept: str = "application/vnd.github+json",
     for attempt in range(retries):
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=min(timeout, 45)) as r:
                 return r.read()
         except urllib.error.HTTPError as exc:
             body = exc.read(500).decode(errors="replace")
