@@ -7,6 +7,7 @@ are never logged or returned.
 """
 from __future__ import annotations
 
+import time
 import base64
 import hashlib
 import json
@@ -53,21 +54,30 @@ def _read_token() -> str | None:
 
 
 def _api_request(path: str, accept: str = "application/vnd.github+json",
-                 timeout: int = 120) -> bytes:
+                 timeout: int = 120, retries: int = 8) -> bytes:
     token = _read_token()
     headers = {"Accept": accept, "User-Agent": "yue2-qualification-publisher",
                "X-GitHub-Api-Version": "2022-11-28"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(f"{_API}/{path.lstrip('/')}", headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read()
-    except urllib.error.HTTPError as exc:
-        body = exc.read(500).decode(errors="replace")
-        raise RuntimeError(f"GitHub API {exc.code} for {path}: {body}") from exc
-    except Exception as exc:
-        raise RuntimeError(f"GitHub API request failed for {path}: {exc}") from exc
+    url = f"{_API}/{path.lstrip('/')}"
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            body = exc.read(500).decode(errors="replace")
+            if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(min(30, 2 * (attempt + 1)))
+                continue
+            raise RuntimeError(f"GitHub API {exc.code} for {path}: {body}") from exc
+        except Exception as exc:
+            if attempt < retries - 1:
+                time.sleep(min(15, 2 * (attempt + 1)))
+                continue
+            raise RuntimeError(f"GitHub API request failed for {path}: {exc}") from exc
+    raise RuntimeError(f"GitHub API request failed for {path}: retries exhausted")
 
 
 def _gh_available() -> bool:
