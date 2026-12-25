@@ -75,3 +75,5 @@
 - `2026-12-25 11:23:52 +08:00` — published and read back verified; local=108 remote=108
 - `2026-12-25 11:24:20 +08:00` — published and read back verified; local=108 remote=108
 - `2026-12-25 12:06:22 +08:00` — generation batch finished rc=0, +8 B slots, total=116
+- `2026-12-25 12:07:06 +08:00` — published and read back verified; local=116 remote=116
+- `2026-12-25 12:23:59 +08:00` — incremental scoring rc=0 for 116 local candidates (per,songbench,mulan,allmusiccaps,q3o)
