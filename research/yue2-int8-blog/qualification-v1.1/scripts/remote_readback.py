@@ -7,6 +7,7 @@ are never logged or returned.
 """
 from __future__ import annotations
 
+import pathlib
 import time
 import base64
 import hashlib
@@ -53,31 +54,64 @@ def _read_token() -> str | None:
     return None
 
 
+def _curl_request(url: str, method: str = "GET", body: bytes | None = None,
+                  headers: dict | None = None, timeout: int = 120) -> tuple[int, bytes, str]:
+    """One curl attempt via proxy; token kept out of argv using a 0600 config file."""
+    import os as _os, subprocess as _sp, tempfile as _tf
+    curl = shutil.which("curl")
+    if not curl:
+        raise RuntimeError("curl not available")
+    cfg_fd, cfg_path = _tf.mkstemp(prefix="ghcurl_", suffix=".cfg")
+    out_fd, out_path = _tf.mkstemp(prefix="ghcurl_", suffix=".out")
+    _os.close(out_fd)
+    try:
+        lines = [f'url = "{url}"', "silent", "show-error", "compressed", "connect-timeout = 20"]
+        for k, v in (headers or {}).items():
+            safe = str(v).replace("\\", "\\\\").replace('"', '\\"')
+            lines.append(f'header = "{k}: {safe}"')
+        with _os.fdopen(cfg_fd, "w") as f:
+            f.write("\n".join(lines) + "\n")
+        cmd = [curl, "-K", cfg_path, "-o", out_path, "-w", "%{http_code}",
+               "--max-time", str(int(timeout))]
+        if method.upper() != "GET":
+            cmd += ["-X", method.upper()]
+        if body is not None:
+            cmd += ["--data-binary", "@-"]
+        try:
+            p = _sp.run(cmd, input=body, capture_output=True, timeout=timeout + 30)
+            raw = pathlib.Path(out_path).read_bytes()
+            code_s = p.stdout.decode(errors="replace").strip()
+            code = int(code_s) if code_s.isdigit() else 0
+            return code, raw, p.stderr.decode(errors="replace")[:500]
+        except _sp.TimeoutExpired:
+            return 0, b"", f"curl timeout after {timeout}s"
+    finally:
+        for q in (cfg_path, out_path):
+            try:
+                _os.unlink(q)
+            except OSError:
+                pass
+
+
 def _api_request(path: str, accept: str = "application/vnd.github+json",
-                 timeout: int = 120, retries: int = 8) -> bytes:
+                 timeout: int = 120, retries: int = 5) -> bytes:
     token = _read_token()
     headers = {"Accept": accept, "User-Agent": "yue2-qualification-publisher",
                "X-GitHub-Api-Version": "2022-11-28"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     url = f"{_API}/{path.lstrip('/')}"
+    last = ""
     for attempt in range(retries):
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=min(timeout, 45)) as r:
-                return r.read()
-        except urllib.error.HTTPError as exc:
-            body = exc.read(500).decode(errors="replace")
-            if exc.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                time.sleep(min(30, 2 * (attempt + 1)))
-                continue
-            raise RuntimeError(f"GitHub API {exc.code} for {path}: {body}") from exc
-        except Exception as exc:
-            if attempt < retries - 1:
-                time.sleep(min(15, 2 * (attempt + 1)))
-                continue
-            raise RuntimeError(f"GitHub API request failed for {path}: {exc}") from exc
-    raise RuntimeError(f"GitHub API request failed for {path}: retries exhausted")
+        code, data, err = _curl_request(url, "GET", None, headers, timeout)
+        if 200 <= code < 300:
+            return data
+        last = f"HTTP {code} {err} {data[:300]!r}"
+        if code in (0, 429, 500, 502, 503, 504) and attempt < retries - 1:
+            time.sleep(min(30, 2 * (attempt + 1)))
+            continue
+        raise RuntimeError(f"GitHub API {code} for {path}: {last}")
+    raise RuntimeError(f"GitHub API request failed for {path}: {last}")
 
 
 def _gh_available() -> bool:

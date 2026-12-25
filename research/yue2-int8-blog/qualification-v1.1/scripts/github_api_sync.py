@@ -22,29 +22,26 @@ def _token():
         raise RuntimeError("no GitHub token available for API sync")
     return t
 
-def api(path, method="GET", body=None, raw=False, retries=8):
+def api(path, method="GET", body=None, raw=False, retries=6):
     url = path if path.startswith("http") else API + path
-    data = None if body is None else json.dumps(body).encode()
+    data_out = None if body is None else json.dumps(body).encode()
     headers = {"Authorization": "Bearer " + _token(),
                "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
                "User-Agent": "yue2-qualification-api-sync"}
-    if data is not None: headers["Content-Type"] = "application/json"
+    if data_out is not None:
+        headers["Content-Type"] = "application/json"
+    last = ""
     for a in range(retries):
-        try:
-            req = urllib.request.Request(url, data=data, headers=headers, method=method)
-            with urllib.request.urlopen(req, timeout=45) as r:
-                b = r.read()
-            return b if raw else (json.loads(b) if b.strip() else {})
-        except urllib.error.HTTPError as e:
-            txt = e.read().decode(errors="replace")
-            if e.code in (429, 500, 502, 503, 504) and a < retries - 1:
-                time.sleep(min(30, 2 * (a + 1))); continue
-            raise RuntimeError(f"{method} {path}: HTTP {e.code} {txt[:400]}")
-        except Exception as e:
-            if a < retries - 1:
-                time.sleep(min(15, 2 * (a + 1))); continue
-            raise RuntimeError(f"{method} {path}: {e}")
-    raise RuntimeError("unreachable")
+        code, data, err = rr._curl_request(url, method, data_out, headers, 120)
+        if 200 <= code < 300:
+            return data if raw else (json.loads(data) if data.strip() else {})
+        last = f"HTTP {code} {err} {data[:400]!r}"
+        if code in (0, 429, 500, 502, 503, 504) and a < retries - 1:
+            time.sleep(min(30, 2 * (a + 1)))
+            continue
+        raise RuntimeError(f"{method} {path}: {last}")
+    raise RuntimeError(f"{method} {path}: {last}")
+
 
 def blob_sha(data: bytes) -> str:
     h = hashlib.sha1(); h.update(b"blob %d\0" % len(data)); h.update(data); return h.hexdigest()
