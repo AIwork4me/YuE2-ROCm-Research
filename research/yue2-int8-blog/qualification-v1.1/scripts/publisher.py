@@ -538,6 +538,14 @@ def main() -> int:
             pass
         return 0
     except Exception as exc:
+        try:
+            import traceback as _tb
+            lp = args.state_root / "logs" / "publisher_errors.log"
+            lp.parent.mkdir(parents=True, exist_ok=True)
+            with lp.open("a") as f:
+                f.write(f"=== {utcnow()} ===\n{_tb.format_exc()}\n")
+        except Exception:
+            pass
         print(json.dumps({"publish_failed": f"{type(exc).__name__}: {exc}",
                           "utc": utcnow()}, indent=2))
         return 2
