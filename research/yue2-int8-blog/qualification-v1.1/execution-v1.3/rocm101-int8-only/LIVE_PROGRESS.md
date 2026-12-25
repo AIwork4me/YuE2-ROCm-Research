@@ -1,7 +1,7 @@
 # YuE2 INT8 1.3 — LIVE PROGRESS (B-only, execution-v1.3/rocm101-int8-only)
 
-- Updated UTC: `2026-12-25T01:16:44Z`
-- Supervisor: pid=438842 phase=`PUBLISHING` status=`PUBLISHING` heartbeat=`2026-12-25T01:16:43Z`
+- Updated UTC: `2026-12-25T01:17:25Z`
+- Supervisor: pid=438842 phase=`PUBLISHING` status=`PUBLISHING` heartbeat=`2026-12-25T01:17:24Z`
 - Task: GitHub publish + remote readback verification
 - Arm: **B only** (A/R jobs: 0)
 - Generation B: local valid 92/384; public unique 92/384
