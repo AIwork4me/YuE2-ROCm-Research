@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.3/rocm101-int8-only)
 
-Updated: `2026-12-25T13:05:58Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-25T13:44:32Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -19,37 +19,37 @@ Updated: `2026-12-25T13:05:58Z`. **Only arm B**; A/R are historical and excluded
 ## Coverage (formal B denominators)
 
 - Generation: public unique B 188/384; local valid B 188/384; new A jobs 0.
-- ASR repeats: 720/1536; backends `{'transformers-rocm-fallback': 720}`; native vLLM qualified: **False**.
-- Candidate metric values: 900/1920 — PER 180/384, SongBench 180/384, MuQ-MuLan 180/384, AllMusicCaps 180/384, Q3O 180/384.
-- Selected: 89/192 rows; five-metric complete 89/192; selected values 445/960.
+- ASR repeats: 752/1536; backends `{'transformers-rocm-fallback': 752}`; native vLLM qualified: **False**.
+- Candidate metric values: 940/1920 — PER 188/384, SongBench 188/384, MuQ-MuLan 188/384, AllMusicCaps 188/384, Q3O 188/384.
+- Selected: 93/192 rows; five-metric complete 93/192; selected values 465/960.
 
 ## Scores (B only, provisional until denominators close)
 
 | Slice | n | PER micro % ↓ | SongBench ↑ | MuQ-MuLan ↑ | AllMusicCaps ↑ | Q3O ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| Selected 192 (complete rows only) | 89 | 18.001412 | 6.700161 | 0.504628 | 0.420460 | 4.759185 |
-| All 384 candidates | 180 | 35.726215 | 6.700861 | 0.506693 | 0.420587 | 4.755906 |
-| Chinese prompts (candidates) | 87 | 19.521105 | 6.739949 | 0.517600 | 0.403316 | 4.749347 |
-| English prompts (candidates) | 93 | 50.021043 | 6.664296 | 0.496489 | 0.436743 | 4.762041 |
-| Chinese prompts (selected) | 43 | 16.023586 | 6.733215 | 0.517723 | 0.396174 | 4.771782 |
-| English prompts (selected) | 46 | 19.734959 | 6.669263 | 0.492388 | 0.443163 | 4.747411 |
+| Selected 192 (complete rows only) | 93 | 17.664784 | 6.695616 | 0.506789 | 0.423212 | 4.758611 |
+| All 384 candidates | 188 | 34.969995 | 6.696531 | 0.508392 | 0.421814 | 4.755566 |
+| Chinese prompts (candidates) | 92 | 19.621212 | 6.733387 | 0.518899 | 0.408979 | 4.745578 |
+| English prompts (candidates) | 96 | 48.991388 | 6.661210 | 0.498323 | 0.434114 | 4.765137 |
+| Chinese prompts (selected) | 46 | 15.721100 | 6.729346 | 0.520775 | 0.404499 | 4.773622 |
+| English prompts (selected) | 47 | 19.470364 | 6.662604 | 0.493100 | 0.441526 | 4.743920 |
 
 ## Per-metric coverage
 
 | Metric | Candidates n/384 | Selected n/192 |
 |---|---:|---:|
-| PER | 180/384 | 89/192 |
-| SongBench | 180/384 | 89/192 |
-| MuQ-MuLan | 180/384 | 89/192 |
-| AllMusicCaps | 180/384 | 89/192 |
-| Q3O | 180/384 | 89/192 |
+| PER | 188/384 | 93/192 |
+| SongBench | 188/384 | 93/192 |
+| MuQ-MuLan | 188/384 | 93/192 |
+| AllMusicCaps | 188/384 | 93/192 |
+| Q3O | 188/384 | 93/192 |
 
 ## Blockers / explicit claims status
 
 - B generation 188/384 public, local 188; remaining slots PENDING.
-- B ASR repeats 720/1536 ({'transformers-rocm-fallback': 720}); native vLLM qualified=False.
-- B candidate metric values 900/1920: PER=180/384, SongBench=180/384, MuQ-MuLan=180/384, AllMusicCaps=180/384, Q3O=180/384
-- B selected rows 89/192, five-metric complete 89/192, selected values 445/960.
+- B ASR repeats 752/1536 ({'transformers-rocm-fallback': 752}); native vLLM qualified=False.
+- B candidate metric values 940/1920: PER=188/384, SongBench=188/384, MuQ-MuLan=188/384, AllMusicCaps=188/384, Q3O=188/384
+- B selected rows 93/192, five-metric complete 93/192, selected values 465/960.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
 - B-only public readback verification receipt pending.
 - Claims: see `BLOG_CLAIMS.md`; numerical losslessness is **not** claimed unless thresholds pass.
