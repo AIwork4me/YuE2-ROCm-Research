@@ -5,9 +5,9 @@
   ],
   "blockers": [
     "B generation 340/384 public, local 340; remaining slots PENDING.",
-    "B ASR repeats 1328/1536 ({'transformers-rocm-fallback': 1328}); native vLLM qualified=False.",
-    "B candidate metric values 1660/1920: PER=332/384, SongBench=332/384, MuQ-MuLan=332/384, AllMusicCaps=332/384, Q3O=332/384",
-    "B selected rows 165/192, five-metric complete 165/192, selected values 825/960.",
+    "B ASR repeats 1360/1536 ({'transformers-rocm-fallback': 1360}); native vLLM qualified=False.",
+    "B candidate metric values 1700/1920: PER=340/384, SongBench=340/384, MuQ-MuLan=340/384, AllMusicCaps=340/384, Q3O=340/384",
+    "B selected rows 169/192, five-metric complete 169/192, selected values 845/960.",
     "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}",
     "B-only public readback verification receipt pending."
   ],
@@ -16,33 +16,33 @@
   "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
   "coverage": {
     "asr_by_backend": {
-      "transformers-rocm-fallback": 1328
+      "transformers-rocm-fallback": 1360
     },
     "asr_planned": 1536,
-    "asr_repeats_B": 1328,
-    "candidate_metric_values_B": 1660,
+    "asr_repeats_B": 1360,
+    "candidate_metric_values_B": 1700,
     "candidate_metric_values_planned": 1920,
     "generation_local_valid_B": 340,
     "generation_planned_B": 384,
     "generation_public_unique_B": 340,
     "metric_counts": {
-      "AllMusicCaps": 332,
-      "MuQ-MuLan": 332,
-      "PER": 332,
-      "Q3O": 332,
-      "SongBench": 332
+      "AllMusicCaps": 340,
+      "MuQ-MuLan": 340,
+      "PER": 340,
+      "Q3O": 340,
+      "SongBench": 340
     },
     "new_A_jobs": 0,
-    "selected_B_rows": 165,
-    "selected_complete_five_B": 165,
+    "selected_B_rows": 169,
+    "selected_complete_five_B": 169,
     "selected_metric_counts": {
-      "AllMusicCaps": 165,
-      "MuQ-MuLan": 165,
-      "PER": 165,
-      "Q3O": 165,
-      "SongBench": 165
+      "AllMusicCaps": 169,
+      "MuQ-MuLan": 169,
+      "PER": 169,
+      "Q3O": 169,
+      "SongBench": 169
     },
-    "selected_metric_values_B": 825,
+    "selected_metric_values_B": 845,
     "selected_metric_values_planned": 960,
     "selected_planned": 192
   },
@@ -62,5 +62,5 @@
   "native_per_qualified": false,
   "numeric_lossless_thresholds_met": false,
   "schema": "yue2-qual-b-only-status/1",
-  "updated_utc": "2026-12-26T09:12:41Z"
+  "updated_utc": "2026-12-26T09:35:17Z"
 }

@@ -3,7 +3,7 @@
     "B"
   ],
   "batches_done": 42,
-  "beijing_time": "2026-12-26 17:12:44 +08:00",
+  "beijing_time": "2026-12-26 17:35:17 +08:00",
   "campaign": "execution-v1.3/rocm101-int8-only",
   "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
   "current_task": "GitHub publish + remote readback verification",
@@ -25,12 +25,12 @@
   "gpu": "GPU0 use=0% vram=0%",
   "last_error": "publisher rc=2: {   \"publish_failed\": \"FileNotFoundError: [Errno 2] No such file or directory: '<path>'\",   \"utc\": \"2026-12-25T20:14:10Z\" }",
   "last_failure": null,
-  "last_recovery": "generation batch finished rc=0, +8 B slots, total=340",
+  "last_recovery": "incremental scoring rc=0 for 340 local candidates (per,songbench,mulan,allmusiccaps,q3o)",
   "phase": "PUBLISHING",
   "publishing": {
     "github_verified_unique_B": 340,
-    "last_verified_commit": "f6d2d5fd83efd606f43c67e0146d29362630109e",
-    "last_verified_utc": "2026-12-26T08:35:36Z",
+    "last_verified_commit": "04d6c06d9f25814cc2e893538375a564fca931fe",
+    "last_verified_utc": "2026-12-26T09:15:32Z",
     "local_completed_unique_B": 340,
     "pending_publish_B": 0
   },
@@ -44,28 +44,28 @@
   },
   "schema": "yue2-qual-campaign-state-B-only/1",
   "scoring": {
-    "asr_repeats_completed": 1328,
+    "asr_repeats_completed": 1360,
     "asr_repeats_planned": 1536,
     "candidates_local": 340,
     "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
-    "five_metric_complete": 332,
+    "five_metric_complete": 340,
     "metric_values_planned": 1920,
-    "metric_values_total": 1660,
+    "metric_values_total": 1700,
     "metrics": {
-      "AllMusicCaps": 332,
-      "MuQ-MuLan": 332,
-      "PER": 332,
-      "Q3O": 332,
-      "SongBench": 332
+      "AllMusicCaps": 340,
+      "MuQ-MuLan": 340,
+      "PER": 340,
+      "Q3O": 340,
+      "SongBench": 340
     },
-    "pending_metric_jobs": 40
+    "pending_metric_jobs": 0
   },
   "status": "PUBLISHING",
-  "supervisor_heartbeat_utc": "2026-12-26T09:12:44Z",
+  "supervisor_heartbeat_utc": "2026-12-26T09:35:14Z",
   "supervisor_pid": 438842,
   "throughput": {
     "candidates_per_hour": 14.64,
     "mean_client_wall_s_per_candidate": 245.82
   },
-  "updated_utc": "2026-12-26T09:12:44Z"
+  "updated_utc": "2026-12-26T09:35:17Z"
 }
