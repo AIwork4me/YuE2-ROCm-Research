@@ -110,7 +110,7 @@
     "repeats_total": 1296
   },
   "blockers": [
-    "B generation 324/384 public, local 324; remaining slots PENDING.",
+    "B generation 332/384 public, local 332; remaining slots PENDING.",
     "B ASR repeats 1296/1536 ({'transformers-rocm-fallback': 1296}); native vLLM qualified=False.",
     "B candidate metric values 1620/1920: PER=324/384, SongBench=324/384, MuQ-MuLan=324/384, AllMusicCaps=324/384, Q3O=324/384",
     "B selected rows 161/192, five-metric complete 161/192, selected values 805/960.",
@@ -131,10 +131,10 @@
     "STANDARD_EVAL": "PARTIAL"
   },
   "generation": {
-    "local_valid_B": 324,
+    "local_valid_B": 332,
     "new_A_jobs": 0,
     "planned_B": 384,
-    "public_unique_B": 324
+    "public_unique_B": 332
   },
   "latest_verified_commit": "89853b3c0ec1b4fb0c533cda1d71d7629c61770b",
   "latest_verified_receipt_sha256": "5b64be1e61101c3046b75cee319f713a036a1d603a1c3654a82eeaec1edb059d",
@@ -161,7 +161,7 @@
     "selected_total": 805
   },
   "numerics_note": "dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}",
-  "pending_metric_jobs_local": 0,
+  "pending_metric_jobs_local": 40,
   "roster": {
     "B_projection_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
     "B_rows": 384,
@@ -173,5 +173,5 @@
     "source_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37"
   },
   "schema": "yue2-qual-b-only-summary/1",
-  "updated_utc": "2026-12-26T07:32:41Z"
+  "updated_utc": "2026-12-26T08:08:19Z"
 }
