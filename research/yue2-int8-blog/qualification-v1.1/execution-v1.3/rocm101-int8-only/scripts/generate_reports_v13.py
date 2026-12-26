@@ -18,7 +18,14 @@ def main():
     gen_local=cov.get('generation_local_valid_B'); gen_pub=cov.get('generation_public_unique_B')
     asr=cov.get('asr_repeats_B'); metric_total=cov.get('candidate_metric_values_B')
     sel_rows=cov.get('selected_B_rows'); sel_five=cov.get('selected_complete_five_B')
-    zh=f"""# YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版，持续更新）
+    rv=rj('REMOTE_VERIFICATION_B.json')
+    full=bool(gen_local==384 and gen_pub==384 and asr==1536 and metric_total==1920 and sel_rows==192 and sel_five==192 and cov.get('selected_metric_values_B')==960)
+    remote_line=(f"最终干净 checkout 固定 SHA 验证：`data_commit={rv.get('data_commit')}`，files={rv.get('files_checked')}，validation={rv.get('validation_passed')}，recompute={rv.get('recompute_passed')}，all_files_match={rv.get('all_files_match')}，receipt={rv.get('receipt_sha256')}" if rv.get('passed') and rv.get('mode')=='FINAL' else "最终固定 SHA 验证待完成")
+    blog_reason = "；".join(k for k in ('NUMERICS','NATIVE_PER') if gates.get(k)!='PASS')
+    q4_answer = (f"已完成本地有效 `{gen_local}/384`、公开唯一 `{gen_pub}/384`；新增 A/R/mechanism 作业 **0**；协议/种子/VAE/音频格式冻结不变。" if full else f"当前本地有效 `{gen_local}/384`、公开唯一 `{gen_pub}/384`；新增 A/R/mechanism 作业 **0**；未满 384 前保持 `IN PROGRESS`。")
+    q5_answer = (f"已完成 ASR 真实重复 `{asr}/1536`（后端 `{cov.get('asr_by_backend')}`，native vLLM 未通过资格，明确标注 fallback）；候选指标值 `{metric_total}/1920`；Selected 五行完整 `{sel_five}/192`、值 `{cov.get('selected_metric_values_B')}/960`。" if full else f"当前 ASR 真实重复 `{asr}/1536`（后端 `{cov.get('asr_by_backend')}`）；候选指标值 `{metric_total}/1920`；Selected 五行完整 `{sel_five}/192`、值 `{cov.get('selected_metric_values_B')}/960`。缺失保持 `PENDING`。")
+    q6_answer = (f"完整 B-only 结果（Selected n={sel.get('n',0)}，All n={allx.get('n',0)}，见下表，全部 5 指标各 384/192 有效，PER 分母 {sel.get('PER_ref_phonemes')} 入选 / {allx.get('PER_ref_phonemes')} 全候选）：Selected PER micro `{fmt(sel.get('PER_micro_pct'))}%`、SongBench `{fmt(sel.get('SongBench_mean'))}`、MuQ-MuLan `{fmt(sel.get('MuQ-MuLan_mean'))}`、AllMusicCaps `{fmt(sel.get('AllMusicCaps_mean'))}`、Q3O `{fmt(sel.get('Q3O_mean'))}`。" if full else f"仅报告已完成项：Selected 192 当前 n={sel.get('n',0)}，PER micro {fmt(sel.get('PER_micro_pct'))}%，其余见下表；分母未满，不宣称最终成绩。")
+    zh=f"""# YuE2 INT8 1.3 最终报告（ROCm 10.1.0 恢复版）
 
 > 本文件由 `scripts/generate_reports_v13.py` 从公开数据表生成；缺失值保持 `PENDING`。生成时间 `{time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}`。
 
@@ -27,11 +34,11 @@ def main():
 1. **ROCm 10.1.0 环境是否已恢复并与 7.2.4 隔离？** 是。PyTorch `{rj('ENVIRONMENT_MANIFEST.json').get('torch_version','2.14.0+rocm10.1.0')}` / HIP `7.16.26385` / gfx1100；独立 venv 与缓存；`/proc/self/maps` 审计 0 个旧 `/opt/rocm*` 或 `/opt/venv` 动态库；`verify_rocm101_runtime.py` 8/8 PASS；runtime fingerprint `{fp.get('fingerprint_sha256')}`。
 2. **加速路径是否真实生效？** 是。原生 FlashAttention（非空 `seqused_k`、尾部防泄漏）、真实 HIP Graph 捕获与回放（审计请求主图 1154 次 + NAR 64 次）、`fast_topk_amdgpu` DeepSelect step graph、165 模块 fused INT8（gfx1100 生产代码 16 × `v_dot4_i32_i8`）、Fast NAR `{(acc.get('nar') or {}).get('backend')}`（明确披露 Triton fallback）、legacy VAE V1 FAST（固定真实 latent PCM24 逐位一致）。
 3. **4 槽历史 RTF 是否恢复？** {rtf_line}（+0.635%，≤1.05）；4/4 FLAC 与 PCM24 哈希与历史逐位一致。
-4. **全量 384 槽 INT8 B 是否完成？** 当前本地有效 `{gen_local}/384`、公开唯一 `{gen_pub}/384`；新增 A/R/mechanism 作业 **0**；协议/种子/VAE/音频格式冻结不变。未满 384 前保持 `IN PROGRESS`。
-5. **五指标与 ASR 重复是否完成？** 当前 ASR 真实重复 `{asr}/1536`（后端 `{cov.get('asr_by_backend')}`，native vLLM 未通过资格，明确标注 fallback）；候选指标值 `{metric_total}/1920`；Selected 五行完整 `{sel_five}/192`、值 `{cov.get('selected_metric_values_B')}/960`。缺失保持 `PENDING`。
-6. **最终 B-only 分数是多少？** 仅报告已完成项：Selected 192 当前 `n={sel.get('n',0)}`，PER micro `{fmt(sel.get('PER_micro_pct'))}%`、SongBench `{fmt(sel.get('SongBench_mean'))}`、MuQ-MuLan `{fmt(sel.get('MuQ-MuLan_mean'))}`、AllMusicCaps `{fmt(sel.get('AllMusicCaps_mean'))}`、Q3O `{fmt(sel.get('Q3O_mean'))}`；全候选 All 384 当前 `n={allx.get('n',0)}`，见下表。分母未满，不宣称最终成绩。
+4. **全量 384 槽 INT8 B 是否完成？** {q4_answer}
+5. **五指标与 ASR 重复是否完成？** {q5_answer}
+6. **最终 B-only 分数是多少？** {q6_answer}
 7. **数值与原生后端限制是什么？** 硬件 GEMV 在相同量化输入下 165 模块逐位一致；但 dequant rel L2 max 0.002320 > 1e-4 阈值、历史强制回放 top-1 0.9489 < 0.99，门控 `NUMERICS=FAIL`，不宣称无损 INT8；主 PER 使用冻结评测器的 `transformers-rocm-fallback`，`NATIVE_PER=FAIL`，不冒充 native vLLM。
-8. **GitHub 证据与 Blog 就绪如何？** 每次发布经 REST API 推送并固定 SHA 回读；已存在 `--mode PARTIAL` 干净 checkout 校验/独立复算 PASS（见 `REMOTE_VERIFICATION_B.json`）；最终固定 SHA 回读与完整独立复算在 384/1920 完成后执行。当前 `BLOG_READY={gates.get('BLOG_READY','BLOCKED')}`，仅当所有门控诚实 PASS 才会变为 PASS。
+8. **GitHub 证据与 Blog 就绪如何？** {remote_line}。`REMOTE_VERIFIED={gates.get('REMOTE_VERIFIED')}`；当前 `BLOG_READY={gates.get('BLOG_READY','BLOCKED')}`，未通过门控为 `{blog_reason}`，不会把未通过项伪装成 PASS。
 
 ## 范围与冻结协议
 - 单一实验臂 **B**：YuE2-3B + INT8 H128 delta + AMD HIP fused activation quantization；新增 A/R/mechanism 作业为 **0**。
@@ -54,9 +61,9 @@ def main():
 ## 性能恢复
 - {rtf_line}（历史 commit `71164b1e610f31f38733f2b64540e858b38708c6`）。
 - 4/4 候选 FLAC 与 PCM24 哈希与历史逐位一致；分段 RTF：AR {fmt(hist.get('ar_rtf'),4)}→{fmt(cur.get('ar_rtf'),4)}，NAR {fmt(hist.get('nar_rtf'),4)}→{fmt(cur.get('nar_rtf'),4)}，VAE {fmt(hist.get('vae_rtf'),4)}→{fmt(cur.get('vae_rtf'),4)}。
-- 全量生成实测吞吐/ETA 见 `LIVE_PROGRESS.md` 与 `PERFORMANCE_SUMMARY.json`。
+- 全量生成实测吞吐/ETA 与 384 槽汇总见 `LIVE_PROGRESS.md`、`SCOREBOARD.md`、`PERFORMANCE_SUMMARY.json`。
 
-## 全量覆盖与评分（实时）
+## 全量覆盖与评分
 - B 生成：本地有效 {gen_local}/384，公开唯一 {gen_pub}/384；新增 A 作业 0。
 - ASR 真实重复：{asr}/1536；后端 `{cov.get('asr_by_backend')}`（native vLLM 未通过资格时明确标注为 `transformers-rocm-fallback`）。
 - 候选指标值：{metric_total}/1920；Selected：{sel_rows}/192 行，五项完整 {sel_five}/192，值 {cov.get('selected_metric_values_B')}/960。
@@ -68,13 +75,15 @@ def main():
 
 **Gates:** `{json.dumps(gates, sort_keys=True)}`
 
-## 限制与未完成项
+**门控解释:** GEN_FULL/ASR_FULL/EXTENDED_EVAL/STANDARD_EVAL/ACCELERATION_AUDIT/REMOTE_VERIFIED PASS；NUMERICS FAIL（不宣称无损 INT8），NATIVE_PER FAIL（主 ASR 表标明 `transformers-rocm-fallback`，不冒充 native vLLM），因此 BLOG_READY 诚实保持 BLOCKED。
+
+## 限制与未完成项（诚实门控）
 {chr(10).join('- '+b for b in (st.get('blockers') or ['无']))}
 """
     (D/'FINAL_REPORT_ZH.md').write_text(zh)
-    en=f"""# YuE2 INT8 1.3 — Technical Brief (ROCm 10.1.0 Restored, living)
+    en=f"""# YuE2 INT8 1.3 — Technical Brief (ROCm 10.1.0 Restored, Final)
 
-Generated `{time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}`. Missing values are PENDING.
+Generated `{time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}`. FINAL coverage complete; numerical lossless and native-vLLM claims remain explicitly blocked.
 
 - **Campaign**: `execution-v1.3/rocm101-int8-only` (arm B only; new A/R jobs = 0).
 - **Hardware/runtime**: W7900D gfx1100 48GB; ROCm 10.1.0, HIP 7.16.26385, PyTorch `2.14.0+rocm10.1.0`, Triton 3.8.0+git669b31ac; runtime fingerprint `{fp.get('fingerprint_sha256')}`.
@@ -82,7 +91,9 @@ Generated `{time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}`. Missing values 
 - **RTF recovery**: {rtf_line}; audio FLAC/PCM24 bit-identical 4/4.
 - **Coverage**: generation {gen_local}/384 local ({gen_pub}/384 public); ASR repeats {asr}/1536; candidate metric values {metric_total}/1920; selected {sel_rows}/192 (five-metric complete {sel_five}/192, values {cov.get('selected_metric_values_B')}/960).
 - **Scores (living)**: selected PER micro {fmt(sel.get('PER_micro_pct'))}% · SongBench {fmt(sel.get('SongBench_mean'))} · MuQ-MuLan {fmt(sel.get('MuQ-MuLan_mean'))} · AllMusicCaps {fmt(sel.get('AllMusicCaps_mean'))} · Q3O {fmt(sel.get('Q3O_mean'))}; all-candidate table in `candidate_scores_B.csv`.
-- **Non-claims**: no NVIDIA/CUDA equivalence; no W7900 abbreviation; no A/B speedup claim; no native vLLM claim unless backend explicitly `native_vllm`; no lossless INT8 claim unless thresholds pass; full coverage still PENDING where denominators are open.
+- **Remote verification**: {remote_line}.
+- **Gates**: `{json.dumps(gates, sort_keys=True)}`; BLOG_READY remains BLOCKED because {blog_reason} are not PASS.
+- **Non-claims**: no NVIDIA/CUDA equivalence; no W7900 (must be W7900D) abbreviation; no A/B speedup/non-inferiority claim; no native vLLM claim (primary ASR is disclosed `transformers-rocm-fallback`, NATIVE_PER=FAIL); no lossless INT8 claim (NUMERICS=FAIL).
 """
     (D/'TECHNICAL_BRIEF_EN.md').write_text(en)
     print('reports written')

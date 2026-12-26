@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.3/rocm101-int8-only)
 
-Updated: `2026-12-26T16:01:12Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-26T16:19:14Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -13,7 +13,7 @@ Updated: `2026-12-26T16:01:12Z`. **Only arm B**; A/R are historical and excluded
 | NUMERICS | FAIL |
 | ACCELERATION_AUDIT | PASS |
 | NATIVE_PER | FAIL |
-| REMOTE_VERIFIED | PENDING |
+| REMOTE_VERIFIED | PASS |
 | BLOG_READY | BLOCKED |
 
 ## Coverage (formal B denominators)
@@ -46,8 +46,8 @@ Updated: `2026-12-26T16:01:12Z`. **Only arm B**; A/R are historical and excluded
 
 ## Blockers / explicit claims status
 
+- Native ROCm vLLM PER not qualified; primary ASR table is explicitly labeled transformers-rocm-fallback and is never claimed as native vLLM.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
-- B-only public readback verification receipt pending.
 - Claims: see `BLOG_CLAIMS.md`; numerical losslessness is **not** claimed unless thresholds pass.
 - Recompute from public files only: `python3 analysis/recompute_public_B.py --root <D> --mode PARTIAL|FINAL`.
 - Acceptance: `python3 scripts/validate_public_B.py --root <D> --mode PARTIAL|FINAL`.

@@ -4,8 +4,8 @@
     "B"
   ],
   "blockers": [
-    "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}",
-    "B-only public readback verification receipt pending."
+    "Native ROCm vLLM PER not qualified; primary ASR table is explicitly labeled transformers-rocm-fallback and is never claimed as native vLLM.",
+    "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}"
   ],
   "blog_claims_approved": false,
   "campaign": "execution-v1.3/rocm101-int8-only",
@@ -50,13 +50,13 @@
     "GEN_FULL": "PASS",
     "NATIVE_PER": "FAIL",
     "NUMERICS": "FAIL",
-    "REMOTE_VERIFIED": "PENDING",
+    "REMOTE_VERIFIED": "PASS",
     "STANDARD_EVAL": "PASS"
   },
-  "latest_verified_commit": "89853b3c0ec1b4fb0c533cda1d71d7629c61770b",
-  "latest_verified_receipt_sha256": "5b64be1e61101c3046b75cee319f713a036a1d603a1c3654a82eeaec1edb059d",
+  "latest_verified_commit": "ab8b5fca607dee81ec44c141856606844950c734",
+  "latest_verified_receipt_sha256": "46f367342350a3d8ec4aca2f72bbf891ffad3fdec6813318947eaf805f1a4cc8",
   "native_per_qualified": false,
   "numeric_lossless_thresholds_met": false,
   "schema": "yue2-qual-b-only-status/1",
-  "updated_utc": "2026-12-26T16:01:12Z"
+  "updated_utc": "2026-12-26T16:19:14Z"
 }

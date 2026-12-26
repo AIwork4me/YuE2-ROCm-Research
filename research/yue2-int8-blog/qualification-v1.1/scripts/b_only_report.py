@@ -440,6 +440,8 @@ def main() -> int:
         bl = []
     if not asr_full:
         bl.append(f"B ASR repeats {len(asr)}/1536 ({asr_backends}); native vLLM qualified={native_ok}.")
+    if not native_ok:
+        bl.append("Native ROCm vLLM PER not qualified; primary ASR table is explicitly labeled transformers-rocm-fallback and is never claimed as native vLLM.")
     if not ext_full:
         bl.append(f"B candidate metric values {sum(metric_counts.values())}/1920: " +
                   ", ".join(f"{m}={metric_counts[m]}/384" for m in METRICS))

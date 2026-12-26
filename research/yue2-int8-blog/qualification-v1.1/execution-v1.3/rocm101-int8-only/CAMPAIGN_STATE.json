@@ -3,10 +3,10 @@
     "B"
   ],
   "batches_done": 48,
-  "beijing_time": "2026-12-27 00:01:12 +08:00",
+  "beijing_time": "2026-12-27 00:19:21 +08:00",
   "campaign": "execution-v1.3/rocm101-int8-only",
   "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
-  "current_task": "GitHub publish + remote readback verification",
+  "current_task": "INT8 B generation + five-metric evaluation complete (384/384); remote verified ab8b5fca607dee81ec44c141856606844950c734",
   "generation": {
     "arm_A_jobs": 0,
     "completed": 384,
@@ -26,11 +26,11 @@
   "last_error": "publisher rc=2: {   \"publish_failed\": \"RuntimeError: remote readback mismatch execution-v1.3<path>@baee5cc67c7bcf7e2ec7e77adf0d53e1ede59241\",   \"utc\": \"2026-12-26T12:18:49Z\" }",
   "last_failure": null,
   "last_recovery": "published and read back verified; local=384 remote=384",
-  "phase": "PUBLISHING",
+  "phase": "COMPLETED",
   "publishing": {
     "github_verified_unique_B": 384,
-    "last_verified_commit": "b926893498309554c2ada7f72c380cee46ce0322",
-    "last_verified_utc": "2026-12-26T16:01:07Z",
+    "last_verified_commit": "ab8b5fca607dee81ec44c141856606844950c734",
+    "last_verified_utc": "2026-12-26T16:04:51Z",
     "local_completed_unique_B": 384,
     "pending_publish_B": 0
   },
@@ -60,12 +60,12 @@
     },
     "pending_metric_jobs": 0
   },
-  "status": "PUBLISHING",
-  "supervisor_heartbeat_utc": "2026-12-26T16:01:11Z",
+  "status": "COMPLETED",
+  "supervisor_heartbeat_utc": "2026-12-26T16:19:13Z",
   "supervisor_pid": 438842,
   "throughput": {
     "candidates_per_hour": 14.69,
     "mean_client_wall_s_per_candidate": 245.04
   },
-  "updated_utc": "2026-12-26T16:01:12Z"
+  "updated_utc": "2026-12-26T16:19:21Z"
 }

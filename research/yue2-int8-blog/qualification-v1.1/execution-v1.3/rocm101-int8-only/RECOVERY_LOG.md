@@ -240,3 +240,6 @@
 - `2026-12-26 23:44:59 +08:00` — published and read back verified; local=384 remote=384
 - `2026-12-26 23:57:01 +08:00` — incremental scoring rc=0 for 384 local candidates (per,songbench,mulan,allmusiccaps,q3o)
 - `2026-12-27 00:01:11 +08:00` — published and read back verified; local=384 remote=384
+- `2026-12-27 00:04:55 +08:00` — published and read back verified; local=384 remote=384
+- `2026-12-26 16:05:00 +00:00` — supervisor COMPLETED: 384/384 B generated and scored; five metrics 1920/1920; selected 960/960; remote verified commit `ab8b5fca607dee81ec44c141856606844950c734`.
+- `2026-12-26 16:16:00 +00:00` — `verify_remote_B.py --mode FINAL` PASS on clean checkout of data commit `ab8b5fca…`: 147 files, validation PASS, independent recompute PASS, all_files_match=true, receipt SHA-256 `46f367342350a3d8ec4aca2f72bbf891ffad3fdec6813318947eaf805f1a4cc8`; gates GEN_FULL/ASR_FULL/EXTENDED_EVAL/STANDARD_EVAL/ACCELERATION_AUDIT/REMOTE_VERIFIED PASS, NUMERICS/NATIVE_PER FAIL, BLOG_READY BLOCKED (honest).

@@ -21,3 +21,5 @@
 | `evidence/performance/activation_numerics.json` / `NUMERICAL_QUALIFICATION.md` | fresh restored-runtime INT8 activation numerics and honest numerical status |
 | `FINAL_REPORT_ZH.md` / `TECHNICAL_BRIEF_EN.md` / `BLOG_CLAIMS.md` | final reporting (updated after full evaluation) |
 | `REMOTE_VERIFICATION.json` (mirrors `REMOTE_VERIFICATION_B.json`) | fixed-SHA GitHub readback + clean recompute receipt |
+
+FINAL verification: `REMOTE_VERIFICATION.json` mirrors `REMOTE_VERIFICATION_B.json` from `verify_remote_B.py --mode FINAL` on clean checkout of data commit `ab8b5fca607dee81ec44c141856606844950c734` (147 files checked, validation + independent recompute PASS, all file hashes match, receipt SHA-256 `46f36734…`).
