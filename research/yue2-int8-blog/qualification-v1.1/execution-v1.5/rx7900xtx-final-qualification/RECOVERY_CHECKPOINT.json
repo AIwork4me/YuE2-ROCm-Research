@@ -1,6 +1,6 @@
 {
   "schema": "yue2-v15-recovery-checkpoint/1",
-  "updated_utc": "2026-12-26T23:25:00Z",
+  "updated_utc": "2026-12-26T23:35:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "base_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
@@ -20,20 +20,25 @@
     "F07 Q3O capacity RCA + load test + disk store (Q3O_CAPACITY_RCA.md, Q3O_PLACEMENT_VERIFICATION.json, Q3O_COVERAGE.json)",
     "F08/F09 WSB recompute + bootstrap (WSB_STATISTICS.json, WSB_BOOTSTRAP_CI.csv, INDEPENDENT_RECOMPUTE.json, WSB_FULL_RESULTS.md)",
     "F11 docs snapshot: BLOG_ZH.md, BLOG_EN.md, BLOG_CLAIMS.md, AUTHOR_REVIEW.md, EVIDENCE_INDEX.md, TECHNICAL_BRIEF_EN.md, FINAL_REPORT_ZH.md, LIMITATIONS.md, REPRODUCE.md, FINAL_ACCEPTANCE.json",
-    "F02 HIP Graph + DeepSelect PASS (hook-level) at 23:25Z: 19 requests, AR 43701/43701, NAR 1216/1216, 51/51 topk, 0 eager fallback (HIP_GRAPH_VERIFICATION.json/.md, DEEPSELECT_VERIFICATION.md, GRAPH_REQUEST_RECONCILIATION.csv, GRAPH_REPLAY_EVENTS.jsonl)"
+    "F02 HIP Graph + DeepSelect PASS (hook-level) at 23:25Z: 19 requests, AR 43701/43701, NAR 1216/1216, 51/51 topk, 0 eager fallback (HIP_GRAPH_VERIFICATION.json/.md, DEEPSELECT_VERIFICATION.md, GRAPH_REQUEST_RECONCILIATION.csv, GRAPH_REPLAY_EVENTS.jsonl)",
+    "F05 update at 23:22Z: vLLM 0.36 single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1 215 tokens, PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 pending -> NATIVE_PER_PASS=PENDING (NATIVE_PER_QUALIFICATION.json)",
+    "F12 interim: remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken) - REMOTE_VERIFICATION.json; GITHUB_PUBLISHED=REMOTE_VERIFIED=PASS (interim)",
+    "F10 partial 23:32Z: 1024-budget group 10 pairs complete (ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1); 2048 0/5 + natural 0/8 missing; semantic tokens differ 10/10; gate PENDING (PERFORMANCE_CI.json, PERFORMANCE_PAIRS.csv, PERFORMANCE_RAW.jsonl)"
   ],
-  "gpu_state": "f10_smoke_1024 holds gpu.lock since 2026-12-26T23:17:36Z; F02 graph matrix released lock 23:15:52Z (rc=0); F05 debug_conv released 23:17:36Z.",
-  "next_action": "Collect F03 VAE and F10 ablation; update gate statuses and docs; lead F12 commit/manifest/publish/remote verification; re-hash; FINAL_ACCEPTANCE.json snapshot. F02 is PASS; do not flip other gates without evidence.",
+  "gpu_state": "f10_smoke_1024 released 23:32:13Z (rc=0; 20 valid members); f05_batch_validation acquired 23:32:13Z.",
+  "next_action": "F03 VAE, F10 2048/natural + forced replay, F05 formal native 1536 pending; after any updates lead must re-commit/re-manifest/re-verify (interim 072621e is superseded).",
   "in_flight": [
     "F03 VAE matrix (smoke only)",
-    "F10 R/B ablation (f10_smoke_1024 running since 23:17:36Z)"
+    "F10 2048/natural groups + forced replay (1024 group done)",
+    "F05 formal native 1536 (single-audio proof only)"
   ],
   "gates": {
-    "PASS": 6,
+    "PASS": 8,
     "FAIL": 4,
-    "BLOCKED": 2,
-    "PENDING": 5,
+    "BLOCKED": 1,
+    "PENDING": 4,
     "PASS_WITH_SCOPE": 1
   },
-  "snapshot_utc": "2026-12-26T23:05:00Z"
+  "snapshot_utc": "2026-12-26T23:05:00Z",
+  "remote_verified_commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2"
 }

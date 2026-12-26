@@ -1,0 +1,23 @@
+{
+ "schema": "yue2-v15-f05-vllm-engine-info/1",
+ "load_seconds": 18.04766345024109,
+ "vllm_version": "0.36.0",
+ "torch_version": "2.14.0+rocm10.1.0",
+ "torch_hip": "7.16.26385",
+ "python": "3.14.0rc3 (main, Sep 18 2025, 19:47:22) [Clang 20.1.4 ]",
+ "model_path": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm/evaluation_models/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5",
+ "dtype_arg": "bfloat16",
+ "gpu_memory_utilization": 0.85,
+ "max_model_len": 16384,
+ "enforce_eager": false,
+ "enable_prefix_caching": false,
+ "max_num_seqs": 1,
+ "kv_cache_memory_bytes": 2500000000,
+ "n_tasks_this_worker": 1536,
+ "architectures": [
+  "Qwen3ASRForConditionalGeneration"
+ ],
+ "device_err": "AttributeError(\"'LLM' object has no attribute 'vllm_config'\")",
+ "device_name": "AMD Radeon RX 7900 XTX",
+ "gcnArchName": "gfx1100"
+}

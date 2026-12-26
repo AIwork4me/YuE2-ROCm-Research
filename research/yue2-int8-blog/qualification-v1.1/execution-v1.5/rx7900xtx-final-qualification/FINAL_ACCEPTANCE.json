@@ -1,7 +1,7 @@
 {
   "schema": "yue2-v15-final-acceptance/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "snapshot_utc": "2026-12-26T23:25:00Z",
+  "snapshot_utc": "2026-12-26T23:35:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchors": {
     "v1_4": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
@@ -29,21 +29,21 @@
     "INT8_HARDWARE_PASS": "PASS",
     "INT8_NUMERICS_PASS": "FAIL",
     "FORCED_REPLAY_PASS": "FAIL",
-    "NATIVE_PER_PASS": "BLOCKED",
+    "NATIVE_PER_PASS": "PENDING",
     "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
     "Q3O_FULL_PASS": "BLOCKED",
     "WSB_1920_PASS": "FAIL",
     "SELECTED_960_PASS": "FAIL",
     "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
     "BLOG_CLAIMS_AUDITED": "PASS",
-    "GITHUB_PUBLISHED": "PENDING",
-    "REMOTE_VERIFIED": "PENDING"
+    "GITHUB_PUBLISHED": "PASS",
+    "REMOTE_VERIFIED": "PASS"
   },
   "gate_counts": {
-    "PASS": 6,
+    "PASS": 8,
     "FAIL": 4,
-    "BLOCKED": 2,
-    "PENDING": 5,
+    "BLOCKED": 1,
+    "PENDING": 4,
     "PASS_WITH_SCOPE": 1,
     "total": 18
   },
@@ -141,16 +141,16 @@
       "detail": "B_p187_c0, 9435 steps: top1 0.961738 (<0.99), relative L2 max 0.059733 (>0.01), median 0.006754; first top1 divergence step 210; first nonzero logit diff step 27. old-R vs B top1 0.961314, relL2 0.125342."
     },
     "NATIVE_PER_PASS": {
-      "status": "BLOCKED",
+      "status": "PENDING",
       "criterion": "Native ROCm vLLM PER 1536/1536 on RX 7900 XTX with proof of engine, model load, real audio inference, decoding.",
       "evidence": [
-        "VLLM_ROCM_BUILD.md",
+        "NATIVE_PER_QUALIFICATION.json",
         "VLLM_RUNTIME_VERIFICATION.json",
-        "analysis/f05/probe_run.log",
-        "analysis/f05/probe_raw.jsonl"
+        "VLLM_ROCM_BUILD.md",
+        "analysis/f05/probe_retry.jsonl"
       ],
-      "detail": "vLLM 0.19.1 has no ROCm 10.1 wheel (rocm721 only). Isolated vLLM 0.36.0+rocm101/Py3.14 env built; Qwen3ASRForConditionalGeneration loaded in 83.17 s; first real audio fails in audio encoder F.conv2d at qwen3_omni_moe_thinker.py:569 with hipErrorInvalidValue; 20/20 probe attempts failed (EngineDeadError). 0/1536 native repeats; all 1536 ASR repeats are transformers-rocm-fallback.",
-      "blocker": "Audio encoder conv2d hipErrorInvalidValue on vLLM 0.36.0+rocm101; 0.19.1 unavailable on ROCm 10.1."
+      "detail": "vLLM 0.19.1 has no ROCm 10.1 wheel (rocm721 only). Isolated vLLM 0.36.0+rocm101/Py3.14 env built; Qwen3ASRForConditionalGeneration loaded in 83.17 s. First real audio hit audio-encoder F.conv2d hipErrorInvalidValue (20/20 probes; standalone conv2d passed); root cause was KV memory pressure; fixed with kv_cache_memory_bytes=2,500,000,000. One native transcription succeeded: B_p108_c1 (132.24 s, EN), 215 tokens, finish=stop, 5.037 s, native PER 0.02075 (11/530) vs v1.4 fallback 0.06415; text/phoneme/PER are NOT exact. Formal 1536/1536 native rows NOT run (0/1536 native repeats, 0 native candidate PER) -> NATIVE_PER_PASS=PENDING. All 1536 ASR repeats in the four-metric ledger remain transformers-rocm-fallback.",
+      "blocker": "Formal native 1536 run not executed yet; only one native transcript (B_p108_c1) after the kv cap fix."
     },
     "ASR_REPRODUCIBILITY_RESOLVED": {
       "status": "PASS_WITH_SCOPE",
@@ -204,8 +204,35 @@
         "analysis/f10/ABLATION_PREREGISTRATION.json",
         "analysis/f10/slot_plan.json"
       ],
-      "detail": "RTF recompute PASS (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; sum wall 81364.538 s / audio 86728.528 s). F10 R/B ablation in flight at snapshot; no PERFORMANCE_ABLATION_R_B.md / PERFORMANCE_CI.json. No v1.5 R/B attribution claim.",
-      "blocker": "F10 ablation in flight at snapshot."
+      "detail": "RTF recompute PASS (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; sum wall 81364.538 s / audio 86728.528 s). F10 R/B ablation is PARTIAL: 1024-budget group complete (10 interleaved pairs; sum T_R 258.828 s, sum T_B 218.173 s; ratio-of-sums 1.186345 = 15.7075% time reduction, 40.655 s saved; 95% bootstrap CI [1.184537, 1.188321]; paired median 1.185646; 10/10 >1). 2048 group 0/5 and natural group 0/8 are missing (overall incomplete_groups); forced replay null; semantic token arrays differ 10/10 (abc tokens equal 10/10). Gate remains PENDING; no whole-song/equal-output attribution claim.",
+      "blocker": "F10 ablation in flight at snapshot.",
+      "partial_result": {
+        "group": "1024-budget",
+        "n_pairs": 10,
+        "sum_T_R_s": 258.82838,
+        "sum_T_B_s": 218.173029,
+        "speedup_ratio_of_sums": 1.186345,
+        "time_reduction": 0.157075,
+        "saved_seconds": 40.655,
+        "ci95_ratio_of_sums": [
+          1.1845369639654093,
+          1.1883213486148927
+        ],
+        "paired_median_ratio": 1.185646,
+        "paired_min_ratio": 1.182044,
+        "paired_max_ratio": 1.19244,
+        "n_pairs_ratio_gt_1": 10,
+        "tokens_equal_pairs": 0,
+        "abc_tokens_equal_pairs": 10,
+        "semantic_tokens_equal_pairs": 0,
+        "overall_status": "incomplete_groups",
+        "missing_groups": {
+          "2048": "0/5",
+          "natural": "0/8"
+        },
+        "forced_replay": null,
+        "source": "PERFORMANCE_CI.json (created 2026-12-26T23:32:45Z); PERFORMANCE_PAIRS.csv; PERFORMANCE_RAW.jsonl"
+      }
     },
     "BLOG_CLAIMS_AUDITED": {
       "status": "PASS",
@@ -224,23 +251,25 @@
       "detail": "This file's deliverable set: claim ledger with VERIFIED/VERIFIED_WITH_SCOPE/UNVERIFIED/FAILED/BLOCKED statuses; 11 issues resolved; hard blocklist; author review; evidence index. Self-audit by the docs teammate; final authority remains raw data."
     },
     "GITHUB_PUBLISHED": {
-      "status": "PENDING",
-      "criterion": "F12: commit + push validation/yue2-int8-v15-final-qualification, PR #57 (draft) updated, manifest committed.",
+      "status": "PASS",
+      "criterion": "F12: commit + push validation/yue2-int8-v15-final-qualification, PR #57 draft updated, manifest committed.",
       "evidence": [
-        "PR #57 draft (https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57)",
-        "MANIFEST_SHA256.txt (to be built)"
+        "REMOTE_VERIFICATION.json",
+        "PUBLICATION_MANIFEST.json",
+        "MANIFEST_SHA256.txt"
       ],
-      "detail": "Lead-owned F12. At snapshot: branch exists with scaffold commit a60e2d2 and PR #57 is a draft; the v1.5 docs/data commit, manifest and push are not in this snapshot. Do not claim published.",
-      "blocker": "Lead F12 pending."
+      "detail": "INTERIM SNAPSHOT PASS: branch pushed; remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2; PR #57 draft; manifest 401 entries all sha-verified. Later F05/VAE/F10 doc edits are not in this commit: the lead must re-commit, re-manifest and re-verify the final snapshot; this interim verification will be superseded.",
+      "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2"
     },
     "REMOTE_VERIFIED": {
-      "status": "PENDING",
+      "status": "PASS",
       "criterion": "F12: fresh clone of final SHA from GitHub; verify manifest per-file SHA256, path depth, independent CPU recompute, denominators, identities, doc links/numbers, gate vs raw data, receipt.",
       "evidence": [
-        "REMOTE_VERIFICATION.json (to be written)"
+        "REMOTE_VERIFICATION.json"
       ],
-      "detail": "Lead-owned F12. Not done at snapshot; no claim of remote verification.",
-      "blocker": "Lead F12 pending."
+      "detail": "REMOTE_VERIFICATION.json verdict PASS, verified_utc 2026-12-26T23:27:12Z, clone /tmp/v15_remote_clone. clone_head == expected_sha == 072621e1bbd0e9052c74d68fc9cdf415906d9da2; manifest 401 entries: n_missing 0, n_mismatch 0, n_bad_path 0, n_extra 0; path_depth_ok true; recompute rc 0, verdict PASS_4_OF_5_NO_Q3O, n_errors 0, aggregates_equal_published true; denominator checks true; doc links n_broken 0. INTERIM snapshot: superseded after VAE/F10/native updates and re-verification.",
+      "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
+      "verified_utc": "2026-12-26T23:27:12Z"
     }
   },
   "independent_judgements": {
@@ -250,15 +279,16 @@
       "scope": "A scoped engineering review draft can enter author/AMD review and, if the scope is accepted, be published as an engineering blog.",
       "conditions": [
         "Use only VERIFIED / VERIFIED_WITH_SCOPE claims from BLOG_CLAIMS.md §1.",
-        "Keep all four disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER not achieved; Q3O 0/384; RTF 0.93815 offline not streaming.",
+        "Keep all four disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER not qualified (single-audio proof only; 1536 pending, ledger ASR is fallback); Q3O 0/384; RTF 0.93815 offline not streaming.",
         "Do not claim lossless/non-inferior; no complete five-metric WSB; no pure 24-GB residency; no AMD/author endorsement; author demo is the authors' official demo, not this run.",
         "Do not make pending F03 / F10 outcomes into passed claims; if they complete before publication, update the snapshot, FINAL_ACCEPTANCE and manifest. F02 HIP graph / DeepSelect PASS (hook-level) was added at 23:25Z.",
         "Label W7900D comparisons as separate-machine context (only in the ASR audit / winner-change comparison).",
-        "Complete the lead-owned F12 commit/manifest/remote verification before actual publication."
+        "F12 interim remote verification PASS at 072621e1 (401 manifest entries, 0 mismatch, independent recompute passes). After any F05/VAE/F10 doc edits the lead must re-commit, re-manifest and re-verify; the interim verification is superseded by the final commit."
       ],
       "reasons": [
-        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, F02 HIP-graph/DeepSelect hook-level verification, numeric RCA and ASR attribution are all evidence-backed and explainable.",
-        "The blocked/failed gates are honestly disclosed and the blocklist removes overclaims."
+        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, F02 HIP-graph/DeepSelect hook-level verification, numeric RCA, ASR attribution and the single-audio native vLLM proof (pending formal 1536) are all evidence-backed and explainable.",
+        "The blocked/failed/pending gates are honestly disclosed and the blocklist removes overclaims.",
+        "Interim F12 remote verification at 072621e1 is PASS (401 manifest entries, 0 mismatch, recompute PASS_4_OF_5_NO_Q3O); it must be re-run after the F05/VAE/F10 updates."
       ]
     },
     "FULL_SCIENTIFIC_QUALIFICATION": {
@@ -267,7 +297,7 @@
       "failed_or_open_gates": [
         "INT8_NUMERICS_PASS (FAIL)",
         "FORCED_REPLAY_PASS (FAIL)",
-        "NATIVE_PER_PASS (BLOCKED)",
+        "NATIVE_PER_PASS (PENDING; single-audio only)",
         "Q3O_FULL_PASS (BLOCKED)",
         "WSB_1920_PASS (FAIL)",
         "SELECTED_960_PASS (FAIL)",
@@ -278,14 +308,14 @@
       "reasons": [
         "No complete five-metric WildSongBench scoring (Q3O 0/384), so 1920/960 gates fail.",
         "INT8 numeric gate fails under frozen thresholds (dequant 0.00151846; forced replay 0.961738 / 0.059733).",
-        "Native ROCm vLLM PER not achieved (0/1536 native; all fallback).",
+        "Native ROCm vLLM PER not completed: single-audio proof only after kv cap; 0/1536 native rows; all ledger ASR is fallback.",
         "No same-machine BF16 arm; no non-inferiority test.",
         "F03 and F10 were still in flight at snapshot (F02 is now PASS, hook-level)."
       ],
       "what_would_close_it": [
         "Q3O 384/384 on an authorized adequate node (>=48 GB VRAM) or an exact local path.",
         "INT8 numeric fix+revalidation under the original thresholds, including forced replay.",
-        "Native vLLM PER 1536/1536 or an explicitly authorized evaluator decision.",
+        "Native vLLM PER 1536/1536 (formal run after the kv cap fix) or an explicitly authorized evaluator decision.",
         "F03 VAE and F10 R/B gates closed PASS.",
         "A single-config reproducible PER (5.72 h rerun) and remediation of the evaluator difference."
       ]
@@ -295,13 +325,13 @@
       "is_ready": false,
       "reasons": [
         "Not an AMD-endorsed or author-approved draft; author/AMD confirmation items in AUTHOR_REVIEW.md §4 are unanswered.",
-        "Several scientific gates fail/block (numeric, forced replay, native PER, Q3O, WSB completeness).",
-        "v1.5 publication and remote verification (F12) are pending the lead.",
+        "Several scientific gates fail/block/pending (numeric, forced replay, native PER, Q3O, WSB completeness, VAE, F10).",
+        "F12 interim remote verification is PASS at 072621e1, but the snapshot will be superseded after F05/VAE/F10 updates; final re-verification is pending.",
         "No AMD legal/licence sign-off; weights CC BY-NC 4.0 (non-commercial).",
-        "Title uses 'AMD Radeon' and 'near-real-time': requires AMD/author agreement and the explicit offline-RTF framing."
+        "Title uses \"AMD Radeon\" and \"near-real-time\": requires AMD/author agreement and the explicit offline-RTF framing."
       ],
       "conditions_for_review": [
-        "Lead completes F12 commit + remote verification.",
+        "Lead commits and remote-verifies the final snapshot after F05/VAE/F10 updates (interim 072621e1 already PASS).",
         "Authors/AMD accept the scoped engineering-review framing (four metrics, negative results disclosed) and the licence/citation wording.",
         "If a full scientific AMD publication is intended, first close the failed/blocked gates above or explicitly narrow the claim in writing."
       ]
@@ -333,15 +363,15 @@
       ]
     },
     "NATIVE_PER_PASS": {
-      "status": "BLOCKED",
+      "status": "PENDING",
       "usable": [
-        "vLLM 0.36.0+rocm101 build + Qwen3-ASR load 83.17 s; first real-audio audio-encoder F.conv2d hipErrorInvalidValue; 20/20 probes failed.",
-        "vLLM 0.19.1 unavailable for ROCm 10.1 (rocm721 only).",
-        "All 1536 ASR repeats are transformers-rocm-fallback."
+        "vLLM 0.36.0+rocm101 build + Qwen3-ASR load 83.17 s; first-audio audio-encoder F.conv2d hipErrorInvalidValue (20/20), root cause KV memory pressure, fixed by kv_cache_memory_bytes=2.5e9.",
+        "One native transcription: B_p108_c1, 215 tokens, finish=stop, 5.037 s, native PER 0.02075 vs fallback 0.06415; not transcript-identical.",
+        "Formal 1536 native PER not run (0/1536) -> NATIVE_PER_PASS=PENDING. All ledger ASR repeats are transformers-rocm-fallback."
       ],
       "delete_or_scope": [
-        "DELETE 'native vLLM PER', 'official native evaluator', any claim of evaluator equivalence.",
-        "SCOPE all per/ASR numbers to the transformers-rocm-fallback backend and its evaluator config."
+        "DELETE \"native vLLM PER completed/passed\", \"official native evaluator\", any equivalence claim.",
+        "SCOPE native to a single-audio proof only; do not generalize from one sample; all per/ASR numbers from the four-metric tables are transformers-rocm-fallback."
       ]
     },
     "Q3O_FULL_PASS": {
@@ -451,23 +481,23 @@
     "pending F02/F03/F10 results presented as passed"
   ],
   "residual_uncertainty": [
-    "F03 VAE matrix and F10 R/B ablation were in flight at snapshot (PENDING); F02 HIP graph / DeepSelect is PASS (hook-level) at 23:25Z.",
+    "F03 VAE matrix is still PENDING; F10 R/B ablation is PARTIAL (1024-budget group 10 pairs, ratio 1.186345; 2048/natural missing; gate PENDING); F02 HIP graph / DeepSelect is PASS (hook-level).",
     "F04 corrected-reference activation pass is reference-path evidence; forced replay fails; extended run partial (1 mismatch detail and boundary probes missing); B1 not measured.",
     "F06 env isolation and direct H-side batch8 replay pending; not remediated (no 5.72 h single-config PER rerun).",
-    "F05 native vLLM failed at audio-encoder F.conv2d hipErrorInvalidValue; no native inference; vLLM 0.36.0 != specified 0.19.1.",
+    "F05 native vLLM: single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 native PER pending (0/1536); vLLM 0.36.0 != specified 0.19.1.",
     "F07 Q3O 0/384; single-audio disk-hybrid equivalence probe pending; full 384 timing not measured.",
     "No same-machine BF16 arm; no non-inferiority test; no human listening study.",
     "WDDM shared spill (5.88 GiB for B_p187 c1; 157/384 torch peak reserved >24,576 MiB); no pure 24 GB residency.",
     "v1.5 did not re-run generation; 384 B0 ledger inherited from v1.4 (same hashes).",
-    "v1.5 final commit, manifest, remote verification are lead-owned F12 and pending at snapshot."
+    "F12 interim remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken), but it is an INTERIM snapshot; F05/VAE/F10 doc updates after that commit require a new commit + manifest + remote verification."
   ],
   "publication_prerequisites": [
-    "Lead completes F12 commit/push/PR#57/manifest and fresh-clone remote verification.",
+    "F12 interim remote verification PASS at 072621e1 (401 entries, 0 mismatch). Re-commit, re-manifest and re-verify the final snapshot after F05/VAE/F10/native updates.",
     "Author/AMD review answers the items in AUTHOR_REVIEW.md §4 and agrees on scope, title, licences/citations.",
     "All four headline disclosures remain in any published version.",
     "Any later F03/F10 evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication. F02 evidence was added at 23:25Z."
   ],
-  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision. F02 HIP graph + DeepSelect PASS (hook-level) added at 23:25Z: 19 requests, 43701/43701 AR replays, 1216/1216 NAR, 51/51 topk calls, 0 eager fallback; no device-side topk count.",
+  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision. F02 HIP graph + DeepSelect PASS (hook-level) added at 23:25Z: 19 requests, 43701/43701 AR replays, 1216/1216 NAR, 51/51 topk calls, 0 eager fallback; no device-side topk count. F05 updated at 23:22-23:30Z: single-audio native vLLM transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 pending (0/1536) -> NATIVE_PER_PASS PENDING (was BLOCKED), gate counts now 6 PASS / 4 FAIL / 1 BLOCKED / 6 PENDING / 1 PASS_WITH_SCOPE. F12 interim milestone: GITHUB_PUBLISHED=PASS and REMOTE_VERIFIED=PASS for remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (REMOTE_VERIFICATION.json, verified_utc 2026-12-26T23:27:12Z; 401 entries, 0 missing/mismatch/extra; recompute PASS_4_OF_5_NO_Q3O n_errors 0; doc links 0 broken). Interim snapshot only - will be superseded after F05/VAE/F10 updates. Gate counts now 8 PASS / 4 FAIL / 1 BLOCKED / 4 PENDING / 1 PASS_WITH_SCOPE. F10 partial 23:32Z: 1024-budget group complete (10 pairs, ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1; 2048/natural missing, semantic tokens differ 10/10, forced replay null) - gate PERFORMANCE_ATTRIBUTION_COMPLETE still PENDING.",
   "newly_closed_gates": {
     "HIP_GRAPH_PASS": {
       "status": "PASS",
@@ -487,5 +517,40 @@
       ],
       "note": "hook-level PASS; 51/51 topk calls all fused_small_k; 19/19 step_graph; no kernel-level count."
     }
+  },
+  "updates_since_draft_cut": {
+    "cut_utc": "2026-12-26T23:00:00Z",
+    "F02": {
+      "utc": "2026-12-26T23:25:00Z",
+      "change": "HIP_GRAPH_PASS PASS; DEEPSELECT_PASS PASS (hook-level)"
+    },
+    "F05": {
+      "utc": "2026-12-26T23:22:00Z",
+      "change": "NATIVE_PER_PASS BLOCKED -> PENDING; single-audio native proof after kv cap; formal 1536 pending"
+    },
+    "F12": {
+      "utc": "2026-12-26T23:27:12Z",
+      "change": "interim remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2; 401 entries, 0 mismatch; GITHUB_PUBLISHED/REMOTE_VERIFIED PASS (interim)"
+    },
+    "F10": {
+      "utc": "2026-12-26T23:32:45Z",
+      "change": "F10 1024-budget group completed (10 pairs): ratio-of-sums 1.186345, CI [1.184537,1.188321]; 2048/natural missing; PERFORMANCE_ATTRIBUTION_COMPLETE remains PENDING"
+    }
+  },
+  "remote_verification": {
+    "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
+    "verified_utc": "2026-12-26T23:27:12Z",
+    "source": "REMOTE_VERIFICATION.json",
+    "verdict": "PASS",
+    "manifest_entries": 401,
+    "n_missing": 0,
+    "n_mismatch": 0,
+    "n_bad_path": 0,
+    "n_extra": 0,
+    "recompute_verdict": "PASS_4_OF_5_NO_Q3O",
+    "recompute_errors": 0,
+    "doc_links_broken": 0,
+    "status": "PASS_INTERIM",
+    "note": "Interim snapshot 072621e...; to be superseded after F05/VAE/F10 updates and re-commit/re-manifest/re-verify."
   }
 }

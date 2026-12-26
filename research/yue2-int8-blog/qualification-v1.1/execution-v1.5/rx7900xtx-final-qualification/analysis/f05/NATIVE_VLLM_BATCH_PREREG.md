@@ -65,3 +65,11 @@ batch_call_elapsed_s, elapsed_s, prompt_tokens, llm_token_ids, llm_engine_info_f
 
 - Not vLLM 0.19.1; not transcript-equivalent to the v1.4 transformers-rocm-fallback (1-sample probe: native PER
   0.02075 vs fallback 0.06415, texts differ) — the native run is an independent PER protocol.
+
+## 8. RESULTS (appended after validation, 2026-12-26T23:34Z)
+
+Batch4 validation FAILED the §4 gate: B_p108_c1 batch4_eq_seq=[True,True,False,True] (repeat 2 differs by one
+punctuation/case token: '. G' vs ', g'), batch4 has 2 distinct texts of 4 while 4 sequential singles are identical;
+B_p075_c0 batch4 tokens [410,409,410,409] (3 distinct texts). Speedup 2.19x (2.416s vs 5.288s).
+→ batching REJECTED; formal run falls back to sequential max_num_seqs=1.
+See BATCH_VALIDATION_RESULT.md.

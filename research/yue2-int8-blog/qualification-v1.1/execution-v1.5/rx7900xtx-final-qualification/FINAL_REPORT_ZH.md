@@ -12,8 +12,8 @@
 
 - **工程可行性成立（有范围）**：RX 7900 XTX 24 GB + WSL2 + ROCm 10.1.0 上，v1.4 继承的 B0 ledger 有 **384/384** 正式候选（192 prompt × 2，94 zh / 98 en），每槽 `status=success`、`attempts_used=1`。[V15-GEN-01] 384 条合计 **离线加权 RTF 0.93815195**（1.066× 实时），P50 0.910882，P95 1.106166，308/384 RTF<1。[V15-GEN-03]
 - **质量只在四指标、描述性层面成立**：1536 次 ASR repeats（全部 `transformers-rocm-fallback`）、1536/1920 候选指标值、192 选优、768/960 选优指标值。选优 192 描述性均值：micro PER 17.406889%、SongBench 6.716364、MuQ-MuLan 0.504464、AllMusicCaps 0.410076。**Q3O 0/384**。[V15-WSB-02..04]
-- **科学门未过**：`INT8_NUMERICS_PASS` = FAIL（原 dequant 0.00151846 > 1e-4 保留）、`FORCED_REPLAY_PASS` = FAIL（0.961738 / 0.059733）、`NATIVE_PER_PASS` = BLOCKED、`Q3O_FULL_PASS` = BLOCKED、`WSB_1920_PASS` = FAIL、`SELECTED_960_PASS` = FAIL。
-- **F02 已于 23:25Z 通过（hook 级）**：19 条 instrumented 请求，AR 43,701/43,701 replay，NAR 1,216/1,216，51/51 topk 调用，15/15 hook 站点，0 eager fallback；输出与 uninstrumented 逐位相同。**仍在跑**：F03 VAE、F10 R/B 消融 → 相应门 PENDING；F12 GitHub 发布/远端验证由 lead 完成。
+- **科学门未过**：`INT8_NUMERICS_PASS` = FAIL（原 dequant 0.00151846 > 1e-4 保留）、`FORCED_REPLAY_PASS` = FAIL（0.961738 / 0.059733）、`NATIVE_PER_PASS` = PENDING、`Q3O_FULL_PASS` = BLOCKED、`WSB_1920_PASS` = FAIL、`SELECTED_960_PASS` = FAIL。
+- **F02 已于 23:25Z 通过（hook 级）**：19 条 instrumented 请求，AR 43,701/43,701 replay，NAR 1,216/1,216，51/51 topk 调用，15/15 hook 站点，0 eager fallback；输出与 uninstrumented 逐位相同。**F10 部分**：1024 预算组 10 对完成（ratio 1.186345）；2048/natural 仍缺 → gate PENDING。**F03 VAE** 仍仅 smoke。F12 已有 interim 远端验证 PASS（commit 072621e1…，401 entries，0 mismatch），后续更新需重验。
 - **不可写**："无损 / 非劣"、"数值门通过"、"native vLLM PER"、"五指标齐 / 1920 / 960 / Q3O 分"、"384 条全 EOS/EOS"、"纯 24 GB 驻留"、"W7900D 加速比是整曲加速"、"B4-Safe rows=1 已启用"、"作者/AMD 背书"。清单见 `BLOG_CLAIMS.md` §2。
 
 ## 1. 18 门状态（快照）
@@ -29,15 +29,15 @@
 | INT8_HARDWARE_PASS | **PASS** | `INT8_ISA_VERIFICATION.json`：16× `v_dot4_i32_i8`、两个 kernel、extension `12c4e7fc…` |
 | INT8_NUMERICS_PASS | **FAIL** | 旧参考 dequant 0.00151846 > 1e-4；修正参考 6 项 PASS 但 forced replay FAIL、门仍 FAIL |
 | FORCED_REPLAY_PASS | **FAIL** | top-1 0.961738 < 0.99；rel-L2 max 0.059733 > 0.01 |
-| NATIVE_PER_PASS | **BLOCKED** | vLLM 0.36 加载后 audio encoder `F.conv2d` `hipErrorInvalidValue`；0/1536 native repeats |
+| NATIVE_PER_PASS | **PENDING** | 单音频 native 证明（kv cap 2.5e9 后）：B_p108_c1 215 tokens、native PER 0.02075 vs fallback 0.06415（非逐字一致）；0/1536 native PER；0.19.1 无 ROCm 10.1 wheel |
 | ASR_REPRODUCIBILITY_RESOLVED | **PASS_WITH_SCOPE** | 归因 + D1/D2 精确复现；未修复；env 隔离/batch8 回放 pending |
 | Q3O_FULL_PASS | **BLOCKED** | 0/384；容量阻塞 |
 | WSB_1920_PASS | **FAIL** | 1536/1920 |
 | SELECTED_960_PASS | **FAIL** | 768/960 |
-| PERFORMANCE_ATTRIBUTION_COMPLETE | **PENDING** | F10 在跑；RTF 复算已完成 |
+| PERFORMANCE_ATTRIBUTION_COMPLETE | **PENDING** | F10 1024 预算组完成 10 对（ratio 1.186345；CI [1.184537, 1.188321]）；2048/natural 缺；RTF 复算已完成 |
 | BLOG_CLAIMS_AUDITED | **PASS** | `BLOG_CLAIMS.md` + 本交付集 |
-| GITHUB_PUBLISHED | **PENDING** | lead（F12） |
-| REMOTE_VERIFIED | **PENDING** | lead（F12） |
+| GITHUB_PUBLISHED | **PASS**（interim） | 远端验证 commit 072621e1…；PR #57 draft；401 manifest entries |
+| REMOTE_VERIFIED | **PASS**（interim） | `REMOTE_VERIFICATION.json`：401 entries，0 mismatch，recompute equal，doc links 0 broken |
 
 三个独立判断见 `FINAL_ACCEPTANCE.json::independent_judgements`：`ENGINEERING_BLOG_READY`（有范围地可进入送审/发布流程）、`FULL_SCIENTIFIC_QUALIFICATION`（NO）、`AMD_PUBLICATION_REVIEW_READY`（NO，需先约定范围与未决门）。
 
@@ -79,7 +79,7 @@
 - 阶段（device-reported 秒）：ABC 11,815.1（14.5%）、semantic 42,853.4（52.7%）、NAR 23,494.8（28.9%）、VAE decode 3,068.0（3.8%）、VAE write 56.6；server inference 81,356.3 s。VAE decode 占 client wall 3.77%。
 - 监督口径：成功请求 client wall 22.60 h；batch wall 和 28.27 h；监督窗口 43.68 h（扣除 7.24 h 暂停后 35.92 h）；35 次 supervisor 启动；245 batch 启动 / 248 记录；17 blocked-slot 事件；2 个隔离 partial run。是开发期 campaign 的墙钟，不是稳态吞吐承诺。
 - 内存：`peak_memory_mb`（torch max reserved）中位 23,919，P95 25,686，最大 26,406 MiB；157/384 > 24,576 MiB。v1.4 Windows 1Hz 计数：B_p187 c0 23,170 MiB reserved / 23.42 GiB dedicated / 2.54 GiB shared；c1 25,790 MiB reserved / 28.66 GiB committed / 5.88 GiB shared。**WDDM shared 不是 dedicated VRAM，不写纯 24 GB 驻留。**
-- RTF 是**离线**请求到响应，不是 streaming、不是 TTFA、不是全双工。没有新的 F10 结果前，不给 R/B 加速结论；历史 W7900D 1.2326×/1.1217× 只作历史背景。
+- RTF 是**离线**请求到响应，不是 streaming、不是 TTFA、不是全双工。F10 只有 1024 预算组部分结果（10 对，ratio-of-sums 1.186345，CI [1.184537, 1.188321]，10/10>1；但 2048/natural 缺、semantic tokens 10/10 不同、forced replay 为 null），**gate 仍 PENDING**，不给整曲 R/B 加速结论；历史 W7900D 1.2326×/1.1217× 只作历史背景。
 
 ## 5. INT8 数值与硬件（F04）
 
@@ -98,16 +98,16 @@
 - 未做：逐变量 env 隔离、H 侧直接 batch8 回放；**未修复**——两个 ledger 是不同 evaluator 配置，不能混用；单配置 384×4 重跑约 5.72 h。
 - 结论：`ASR_REPRODUCIBILITY_RESOLVED` = PASS_WITH_SCOPE（归因+复现）；若按"已修复/单配置重跑"理解，则为 NOT DONE。
 
-## 7. F02 PASS（hook 级）；F03 / F10 仍在跑
+## 7. F02 PASS（hook 级）；F10 1024 组完成（gate PENDING）；F03 仍待
 
 - **F02 HIP Graph — PASS。** 真实 worker（hook digest c090b684…，15/15 必需站点，worker pid 567494 == worker identity pid；fail-loud 测试会抛错）上做了 19 条 instrumented 请求：warmup、fixed short、zh full、en full、long song、4 条 shape switch（1024→2048→512→1024）、8 条连续 fixed-short、2 条小 trace 探针。观测 == 期望：**43,701/43,701 次 AR 主图 replay**（9,814 abc + 53 transition + 33,834 semantic）、**1,216/1,216 次 NAR velocity replay**（每条 64 = 2×32 ODE）、8 次 AR capture 8/8 成功、0 次 eager fallback；19/19 请求对账。与 uninstrumented 会话比对：token 数组、latent、音频样本数据逐位相同（short、zh_full）；墙钟 22.17 vs 21.80 s（+1.7%）、158.03 vs 157.48 s（+0.35%）。限制：同一 worker 内的源码级 hook（不是外部硬件计数器）；无 kernel 级 topk 计数。响应标签不是证据。[V15-GRAPH-01, V15-GRAPH-02]
 - **F02 DeepSelect — PASS（hook 级）。** step-graph 分支 19/19 进入；51/51 次 topk 调用有账（19 eager first sample + 24 capture warmup + 8 capture body；topk_calls = 1 + 4×captures，19/19），全部在 fused small-k AMDGPU 路径（rows=1, width=184832, k=100, k_pad=512），无 fallback 路径。torch.profiler 仅记录 CPU ops（0 kernel events）：hook 级、非 kernel 级计数。不是 NVIDIA DeepSelect；ROCm 路径是 flash-float AMDGPU adapter。[V15-DS-01]
 - **F03 VAE**：仍仅 smoke（V1 boundary1024：first call 4.136 s，steady 0.412 s，write 0.063 s，torch peak reserved 9.026 GB）；完整 V0/V1 数值 + 边界 + 计时 + PCM24 比较尚未完成。
-- **F10 R/B 消融**：f10_smoke_1024 于 23:17Z 开始（S01_1024_R_legacy：identity OK、warmup OK、1024-01 wall 25.90 s，截至快照）；完整矩阵未跑；无 v1.5 加速结论。
+- **F10 R/B 消融 — PARTIAL（gate PENDING）**：1024 预算组已完成（10 对；ΣT_R 258.828 s，ΣT_B 218.173 s；ratio-of-sums **1.186345**，时间减少 15.7075%，省 40.655 s；95% bootstrap CI [1.184537, 1.188321]；paired median 1.185646；10/10 >1）。但 2048 组 0/5、natural 组 0/8（整体 `incomplete_groups`），forced replay 为 null，semantic token 数组 10/10 不同（abc token 10/10 相同）：这是有预算的端到端墙钟结果，不是 equal-output 或整曲结论。
 
-## 8. native vLLM 与 Q3O（BLOCKED）
+## 8. native vLLM（PENDING）与 Q3O（BLOCKED）
 
-- **native ROCm vLLM**：0/1536。vLLM 0.19.1 只有 ROCm 7.2.x / Python 3.12 wheel；ROCm 10.1 上能装的是 0.36.0+rocm101（另立 addendum，不叫 0.19.1）。隔离 Py3.14 env 254 包；`Qwen3ASRForConditionalGeneration` 加载 Qwen3-ASR-1.7B 用 83.17 s，但第一条真实音频在 audio encoder `F.conv2d`（qwen3_omni_moe_thinker.py:569）报 `hipErrorInvalidValue`；20/20 探针失败。import/load 不是推理。所有 ASR repeat 是 `transformers-rocm-fallback`。
+- **native ROCm vLLM（PENDING）**：0/1536 native PER。vLLM 0.19.1 只有 ROCm 7.2.x / Python 3.12 wheel；ROCm 10.1 上能装的是 0.36.0+rocm101（另立 addendum，不叫 0.19.1）。隔离 Py3.14 env 254 包；`Qwen3ASRForConditionalGeneration` 加载 Qwen3-ASR-1.7B 用 83.17 s。第一条真实音频最初在 audio encoder `F.conv2d`（qwen3_omni_moe_thinker.py:569）报 `hipErrorInvalidValue`（20/20 探针；独立 conv2d 全 PASS）；根因是 KV 内存压力，用 `kv_cache_memory_bytes=2,500,000,000` 修复。随后单条 native 转写成功：B_p108_c1（132.24 s，EN），215 tokens，finish=stop，5.037 s，native PER 0.02075（11/530）vs v1.4 fallback 0.06415；二者并非逐字一致（text/phoneme/PER exact 均 False）。这是单音频证明，不是门：正式 1536/1536 native PER 未跑（0/1536）→ `NATIVE_PER_PASS` = PENDING。所有四指标表后的 ASR repeat 是 `transformers-rocm-fallback`。
 - **Q3O**：0/384 PENDING，绝不补零。23.48 GiB free VRAM → 13 resident / 35 streamed；35 层专家权重 39.38 GiB vs 23.47 GiB host RAM 和 64 MiB memlock → 原版 pinned hybrid 不可行。新测：13/35 layered load 成功（76 s，17.46 GiB allocated / 17.52 reserved，VmHWM 9.46 GiB，streamed 层留在 meta）；磁盘 mmap expert store 张量级相等；单音频端到端等价探针 pending。
 
 ## 9. MISSION §15 的 14 个问题 — 逐条回答
@@ -116,21 +116,21 @@
 2. **优化 VAE 是否通过数值门槛？bit-identical？加速？** 尚无 v1.5 完整结果（F03 in-flight）。smoke 只有 V1 boundary1024 的计时。不宣称 PASS、bit-identical 或 speedup。
 3. **INT8 数值误差根因？修了吗？原门槛过了吗？** 根因：651 个旧参考 scale 倒数乘法 + 17 个 rotation 舍入（共 668 / 6,164,480）。修正参考后 0/6,164,480、六项 activation-level PASS，但 forced replay 仍 FAIL（0.961738 / 0.059733）；生产 kernel B0 未改。**F04 门按原阈值 FAIL。**
 4. **AMD INT8 DOT4 硬件指令真的用了吗？** 是：gfx1100 device code 16 条 `v_dot4_i32_i8`（静态），两个 kernel 存在，extension 与 dispatch 匹配。不是 WMMA；不是动态计数。
-5. **HIP 融合激活量化相对原 INT8 的加速（固定请求/整曲）？** 没有 v1.5 结果（F10 in-flight）；不允许引用历史 W7900D 1.2326×/1.1217× 作为本机结论。
+5. **HIP 融合激活量化相对原 INT8 的加速（固定请求/整曲）？** 只有 F10 的 1024 预算组部分结果（10 对，ratio-of-sums 1.186345，CI [1.184537, 1.188321]）；2048/natural 缺、semantic tokens 不同、forced replay 无 → gate PENDING，不能作整曲结论；不允许引用历史 W7900D 1.2326×/1.1217× 作为本机结论。
 6. **384 首加权 RTF、P50、P95？** 0.93815195 / 0.910882 / 1.106166；mean 0.921264；RTF<1 308/384；Σwall 81,364.538 s，Σaudio 86,728.528 s。**离线，不是 streaming。**
-7. **native ROCm vLLM PER 完成了吗？在哪台机器上？** 没完成：0/1536；只有 RX 7900 XTX 上的 vLLM 0.36.0 build + 模型加载，第一条真实音频 conv2d `hipErrorInvalidValue`；0.19.1 在 ROCm 10.1 无 wheel；所有 ASR 是 transformers-rocm-fallback。
+7. **native ROCm vLLM PER 完成了吗？在哪台机器上？** 尚未完成（0/1536 正式行，NATIVE_PER_PASS=PENDING）。在 RX 7900 XTX 上：vLLM 0.36.0+rocm101（隔离 Py3.14）加载 Qwen3-ASR 83.17 s；第一次真实音频 conv2d `hipErrorInvalidValue`（20/20 探针）经 `kv_cache_memory_bytes=2.5e9` 修复后，单条 native 转写成功（B_p108_c1，215 tokens，PER 0.02075 vs fallback 0.06415，非逐字一致）。0.19.1 在 ROCm 10.1 无 wheel；所有 ledger ASR 仍是 transformers-rocm-fallback。
 8. **同音频不同 PER 的根因？31 个差异和 2 个 flip 解决了吗？** 归因：evaluator patch 0011 inner batch 8→1 + greedy near-tie 敏感；不是音频/公式/截断/模型/选择。D1/D2 在完整 v1.4 env 下 8/8 精确复现 v1.4。**未修复**：没有单配置 384×4 重跑（约 5.72 h）；两个 ledger 不可混用。
 9. **Q3O 384/384？** 否，0/384，BLOCKED；容量 39.38 GiB streamed experts vs 23.47 GiB RAM；13/35 load 可跑；单音频 disk-hybrid 探针 pending；不补零。
 10. **WildSongBench 最终五指标 all-384 / selected-192 表？** 只有四指标（PER / SongBench / MuQ-MuLan / AllMusicCaps）；表见 §3 与 `WSB_FULL_RESULTS.md`。Q3O 全缺。全 384: 37.616932 / 6.709830 / 0.501164 / 0.405755；选优 192: 17.406889 / 6.716364 / 0.504464 / 0.410076。**五指标不完整。**
-11. **哪些数值/性能结论可以直接进 AMD 博客？** 环境 8/8、384/384 覆盖、离线 RTF 0.93815、四指标表（带 n、四指标、描述性、CI）、ASR 差异披露与复现、数值门 FAIL 及根因/修正参考解释、ISA 16 dot4、Q3O/vLLM 阻塞、24 GB WDDM shared 边界、贡献边界与许可。详见 `BLOG_CLAIMS.md` §1 和 §4。
-12. **还缺什么证据？对发布影响？** F03、F10、F04 B1/extended 细节、F06 env 隔离/batch8、F05 native、F07 Q3O、F12 发布/远端。影响：`FULL_SCIENTIFIC_QUALIFICATION` = NO；`AMD_PUBLICATION_REVIEW_READY` = NO/条件性；工程博客只能按四指标 + 负面结果范围发布，须删除 blocklist 句子。
-13. **GitHub PR URL、最终 commit SHA、evidence index、远端验证？** PR #57（draft，base = PR #56 head branch）https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57；锚点 d09fc2a / 2e3b348；v1.5 最终 commit 由 lead 在发布时设置；证据入口 `EVIDENCE_INDEX.md`；**远端验证尚待 lead 完成（REMOTE_VERIFIED = PENDING）**。
+11. **哪些数值/性能结论可以直接进 AMD 博客？** 环境 8/8、384/384 覆盖、离线 RTF 0.93815、四指标表（带 n、四指标、描述性、CI）、ASR 差异披露与复现、数值门 FAIL 及根因/修正参考解释、ISA 16 dot4、Q3O 阻塞、native vLLM 单音频证明（formal 1536 pending）、24 GB WDDM shared 边界、贡献边界与许可。详见 `BLOG_CLAIMS.md` §1 和 §4。
+12. **还缺什么证据？对发布影响？** F03、F10、F04 B1/extended 细节、F06 env 隔离/batch8、F05 formal 1536 native、F07 Q3O；F12 interim 已 PASS（final re-verify 待后续更新）。影响：`FULL_SCIENTIFIC_QUALIFICATION` = NO；`AMD_PUBLICATION_REVIEW_READY` = NO/条件性；工程博客只能按四指标 + 负面结果范围发布，须删除 blocklist 句子。
+13. **GitHub PR URL、最终 commit SHA、evidence index、远端验证？** PR #57（draft，base = PR #56 head branch）https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57；锚点 d09fc2a / 2e3b348；interim 远端验证 commit **072621e1bbd0e9052c74d68fc9cdf415906d9da2**（`REMOTE_VERIFICATION.json`，23:27:12Z：401 entries，0 mismatch，recompute equal，doc links 0 broken）；证据入口 `EVIDENCE_INDEX.md`。这是 interim snapshot，F05/VAE/F10 更新后需 lead 重新 commit/manifest/verify。
 14. **是否建议开始正式联合起草和发布审阅？** 建议以"有范围、含负面结果的 engineering review draft"进入联合审阅（`ENGINEERING_BLOG_READY` 判断见 FINAL_ACCEPTANCE）；不建议宣称 `FULL_SCIENTIFIC_QUALIFICATION` 或 AMD 已批准。是否以现在这份四指标稿单独发布，请 lead 与作者/AMD 在审阅后决定；F03/F10 若在发布前完成，应更新相关段落。
 
 ## 10. 需在发布前决定的事项
 
 - F03/F10 若在本快照之后完成，必须更新 `FINAL_ACCEPTANCE.json` 与博客有关段落，并重新生成 manifest/hash；不要把未完成当 PASS。F02 的 PASS 证据已写入（23:25Z）。
-- 该由 lead 完成 F12（commit、push、PR #57、manifest、fresh clone 验证）。本报告不声称已发布。
+- F12 interim 已完成：commit 072621e1…，clean clone 远端验证 PASS；F05/VAE/F10 更新后 lead 需重新 commit、manifest、verify。本报告不把未提交工作树说成 remote verified。
 - 引用的官方 demo 是作者 demo，不是本机测量；标题需 AMD/作者确认 "near-real-time" 与 "AMD Radeon" 的用法。
 - 所有 license/署名按 `AUTHOR_REVIEW.md` §3 与各模型卡；CC BY-NC 4.0 是非商用。
 

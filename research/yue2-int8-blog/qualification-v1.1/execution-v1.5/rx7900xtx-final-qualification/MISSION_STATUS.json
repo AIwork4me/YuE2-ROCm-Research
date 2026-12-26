@@ -1,7 +1,7 @@
 {
   "schema": "yue2-qualification-v1.5-status/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "updated_utc": "2026-12-26T23:25:00Z",
+  "updated_utc": "2026-12-26T23:35:00Z",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchor_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
@@ -15,15 +15,15 @@
     "INT8_HARDWARE_PASS": "PASS",
     "INT8_NUMERICS_PASS": "FAIL",
     "FORCED_REPLAY_PASS": "FAIL",
-    "NATIVE_PER_PASS": "BLOCKED",
+    "NATIVE_PER_PASS": "PENDING",
     "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
     "Q3O_FULL_PASS": "BLOCKED",
     "WSB_1920_PASS": "FAIL",
     "SELECTED_960_PASS": "FAIL",
     "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
     "BLOG_CLAIMS_AUDITED": "PASS",
-    "GITHUB_PUBLISHED": "PENDING",
-    "REMOTE_VERIFIED": "PENDING"
+    "GITHUB_PUBLISHED": "PASS",
+    "REMOTE_VERIFIED": "PASS"
   },
   "items": {
     "F01": "PASS",
@@ -61,16 +61,16 @@
       "selected_capped": 3
     }
   },
-  "notes": "v1.5 snapshot 23:05Z: F11 deliverable set written (BLOG_*, AUTHOR_REVIEW, EVIDENCE_INDEX, TECHNICAL_BRIEF_EN, FINAL_REPORT_ZH, LIMITATIONS, REPRODUCE, WSB_FULL_RESULTS, FINAL_ACCEPTANCE). F02/F03/F10 still in flight; F12 lead-owned pending. Corrected audit finding: 376/384 ABC EOS, 378/384 semantic EOS, 10 generation-capped candidates (3 selected) - all 384 EOS/EOS is false. F02 PASS at 23:25Z (HIP graph + DeepSelect hook-level): 19 requests, 43701 AR replays observed==expected, 1216 NAR replays, 15/15 hook sites, 0 eager fallback; no kernel-level topk count.",
+  "notes": "v1.5 snapshot 23:31Z: F11 deliverable set written (BLOG_*, AUTHOR_REVIEW, EVIDENCE_INDEX, TECHNICAL_BRIEF_EN, FINAL_REPORT_ZH, LIMITATIONS, REPRODUCE, WSB_FULL_RESULTS, FINAL_ACCEPTANCE). F02/F03/F10 still in flight; F12 lead-owned pending. Corrected audit finding: 376/384 ABC EOS, 378/384 semantic EOS, 10 generation-capped candidates (3 selected) - all 384 EOS/EOS is false. F02 PASS at 23:25Z (HIP graph + DeepSelect hook-level): 19 requests, 43701 AR replays observed==expected, 1216 NAR replays, 15/15 hook sites, 0 eager fallback; no kernel-level topk count. F05 update 23:22Z: single-audio native vLLM transcription proven after kv cap; NATIVE_PER_PASS= PENDING (was BLOCKED); gate counts 6 PASS / 4 FAIL / 1 BLOCKED / 6 PENDING / 1 PASS_WITH_SCOPE. F12 interim PASS: remote-verified commit 072621e1... (401 manifest entries, 0 mismatch, recompute equal); GITHUB_PUBLISHED/REMOTE_VERIFIED=PASS; interim snapshot to be superseded after F05/VAE/F10 updates. Gate counts 8 PASS / 4 FAIL / 1 BLOCKED / 4 PENDING / 1 PASS_WITH_SCOPE. F10 partial 23:32Z: 1024-budget group 10 pairs ratio 1.186345 (CI [1.184537,1.188321]); 2048/natural missing; gate PENDING.",
   "gate_counts": {
-    "PASS": 6,
+    "PASS": 8,
     "FAIL": 4,
-    "BLOCKED": 2,
-    "PENDING": 5,
+    "BLOCKED": 1,
+    "PENDING": 4,
     "PASS_WITH_SCOPE": 1,
     "total": 18
   },
-  "snapshot_utc": "2026-12-26T23:25:00Z",
+  "snapshot_utc": "2026-12-26T23:35:00Z",
   "headline": {
     "offline_weighted_rtf": 0.93815195,
     "rtf_p50": 0.910882,
@@ -90,14 +90,17 @@
   "flags": {
     "int8_numeric_gate": "FAIL",
     "forced_replay": "FAIL",
-    "native_per": "BLOCKED",
+    "native_per": "PENDING: single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 native PER pending (0/1536); all ledger ASR = transformers-rocm-fallback",
     "q3o": "BLOCKED",
     "wsb_1920": "FAIL",
     "selected_960": "FAIL",
-    "vllm_status": "vLLM 0.36.0+rocm101 built; Qwen3-ASR loaded 83.17 s; first real audio failed audio encoder F.conv2d hipErrorInvalidValue (20/20 probes)",
+    "vllm_status": "vLLM 0.36.0+rocm101 built; Qwen3-ASR loaded 83.17 s; first-audio conv2d hipErrorInvalidValue (20/20) fixed via kv_cache_memory_bytes=2.5e9; single native transcript B_p108_c1 proven; formal 1536 pending",
     "asr_reproducibility": "attributed to evaluator patch 0011 batch 8->1 + near-tie; full-env D1/D2 reproduce v1.4 8/8; not remediated",
     "f02_progress": "PASS at 23:25Z: 19/19 instrumented requests reconciled; AR 43701/43701; NAR 1216/1216; 51/51 topk calls; 8 AR captures 8/8; 0 eager fallback; instrumentation output bit-identical (short, zh_full); hook digest c090b684...",
-    "f03_progress": "smoke only at snapshot",
-    "f10_progress": "f10_smoke_1024 running since 23:17:36Z (S01_1024_R_legacy warmup + 1024-01 ok at snapshot); full ablation pending"
-  }
+    "f03_progress": "V1 start1 completed 23:35:27Z (rc=0); V1 start2 / V0 runs / analysis pending; smoke boundary1024 cold 4.136 s / steady 0.412 s / write 0.063 s.",
+    "f10_progress": "PARTIAL: 1024-budget group completed 23:32:45Z (10 pairs, ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1); 2048 (0/5) and natural (0/8) missing; forced replay null; semantic tokens differ 10/10; gate PENDING. Next lock f05_batch_validation (23:32:13Z).",
+    "f05_native": "f05_native_per_seq1536 acquired lock 23:35:27Z (sequential mode after batch4 validation rejected: batch4_eq_seq has one mismatch); formal 1536 in progress; single-audio proof already recorded."
+  },
+  "remote_verified_commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
+  "remote_verified_utc": "2026-12-26T23:27:12Z"
 }

@@ -1,0 +1,79 @@
+{
+  "schema": "yue2-v15-remote-verification/1",
+  "verified_utc": "2026-12-26T23:27:12Z",
+  "clone": "/tmp/v15_remote_clone",
+  "expected_sha": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
+  "repo": "https://github.com/AIwork4me/YuE2-ROCm-Research",
+  "clone_head": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
+  "head_matches_sha": true,
+  "commit_subject": "072621e1bbd0e9052c74d68fc9cdf415906d9da2 v1.5: manifest tracked-files-only fixed",
+  "manifest": {
+    "entries": 401,
+    "bad_path": [],
+    "missing": [],
+    "mismatch": [],
+    "n_missing": 0,
+    "n_mismatch": 0,
+    "n_bad_path": 0
+  },
+  "path_depth_ok": true,
+  "extra_files_not_in_manifest": [],
+  "n_extra": 0,
+  "manifest_missing_from_clone_files": [],
+  "recompute_rc": 0,
+  "recompute_stderr_tail": "",
+  "recompute": {
+    "verdict": "PASS_4_OF_5_NO_Q3O",
+    "n_errors": 0,
+    "counts": {
+      "candidate_rows": 384,
+      "asr_repeats": 1536,
+      "metric_rows": 1536,
+      "selected_rows": 192,
+      "q3o_rows": 0
+    },
+    "aggregates_equal_published": true,
+    "errors_sample": []
+  },
+  "denominator_checks": {
+    "candidates_384": true,
+    "asr_repeats_1536": true,
+    "metric_rows_1536": true,
+    "selected_192": true,
+    "q3o_rows_0_honest": true
+  },
+  "doc_links": {
+    "n_relative_links": 2,
+    "n_broken": 0,
+    "broken_sample": []
+  },
+  "gates": {
+    "ENVIRONMENT_PASS": "PASS",
+    "DATA_INTEGRITY_PASS": "PASS",
+    "HIP_GRAPH_PASS": "PASS",
+    "DEEPSELECT_PASS": "PASS",
+    "VAE_NUMERICS_PASS": "PENDING",
+    "VAE_PERFORMANCE_MEASURED": "PENDING",
+    "INT8_HARDWARE_PASS": "PASS",
+    "INT8_NUMERICS_PASS": "FAIL",
+    "FORCED_REPLAY_PASS": "FAIL",
+    "NATIVE_PER_PASS": "BLOCKED",
+    "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
+    "Q3O_FULL_PASS": "BLOCKED",
+    "WSB_1920_PASS": "FAIL",
+    "SELECTED_960_PASS": "FAIL",
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
+    "BLOG_CLAIMS_AUDITED": "PASS",
+    "GITHUB_PUBLISHED": "PENDING",
+    "REMOTE_VERIFIED": "PENDING"
+  },
+  "gate_counts": {
+    "PASS": 6,
+    "PENDING": 5,
+    "FAIL": 4,
+    "BLOCKED": 2,
+    "PASS_WITH_SCOPE": 1
+  },
+  "errors": [],
+  "verdict": "PASS"
+}

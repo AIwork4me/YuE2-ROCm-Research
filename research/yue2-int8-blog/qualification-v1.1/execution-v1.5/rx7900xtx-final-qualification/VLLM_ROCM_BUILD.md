@@ -131,8 +131,10 @@ amdsmi==27.1.0+7da43026
   `padded_feature` after `input_features.T.reshape(...).contiguous().transpose(1, 2).unsqueeze(1)` is
   shape (224, 1, 128, 100), **non-contiguous bf16**; conv2d1 = Conv2d(1, 480, kernel 3, stride 2, padding 1);
 - the EngineCore process died; all 20 probe attempts (10 slots × sdk/vllm) returned EngineDeadError
-  (20 error rows in `probe_raw.jsonl`), no transcript was produced. **Native proof NOT achieved.**
-- No PER row exists (`E/asr_repeats_native_B.jsonl` does not exist). NATIVE_PER_PASS remains BLOCKED.
+  (20 error rows in `probe_raw.jsonl`), no transcript was produced at this stage.
+- At this point native proof was NOT achieved. **RESOLVED LATER (see §6.1–6.2):** after `kv_cache_memory_bytes=2.5e9`,
+  a native single-audio transcript WAS produced (B_p108_c1, PER 0.02075). Current state: native single-audio
+  proof EXISTS; NATIVE_PER_PASS is PENDING the formal 1536 run; `E/asr_repeats_native_B.jsonl` is still pending.
 
 **Root-cause debugging initiated after this failure** — see §6.1 below.
 

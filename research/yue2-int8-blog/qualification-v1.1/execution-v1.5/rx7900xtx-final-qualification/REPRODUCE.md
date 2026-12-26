@@ -112,7 +112,13 @@ $R/venv/bin/python $E/analysis/f05/f05_runtime_verify.py $E/analysis/f05/runtime
 $R/venv/bin/python $E/analysis/f05/f05_engine_probe.py --out $E/analysis/f05/probe_raw.jsonl ...
 ```
 
-Rebuild of the vLLM env (if needed): `uv python install 3.14 --no-bin`; `uv venv --python 3.14 --seed --managed-python runtime-vllm101/venv`; `uv pip install --python runtime-vllm101/venv/bin/python vllm --extra-index-url https://wheels.vllm.ai/rocm/ --upgrade`. Reference: `VLLM_ROCM_BUILD.md` §2–4; 254 packages / 22 GB; wheel `vllm-0.36.0+rocm101-cp314…whl` sha `efe645db…`, source commit `770a0d5e…`. Expect: runtime verify passes; model loads; first real audio fails at `F.conv2d` with `hipErrorInvalidValue`. Do not install ROCm 7.x; do not call 0.36.0 "0.19.1".
+Retry after the initial first-audio `F.conv2d` `hipErrorInvalidValue` (20/20 probes): add `--kv-cache-memory-bytes 2500000000` (KV cache 21,760 tokens). Example (same as recorded retry; see `analysis/f05/probe_retry.jsonl`):
+
+```bash
+$R/venv/bin/python $E/analysis/f05/f05_engine_probe.py --out $E/analysis/f05/probe_retry.jsonl --slot B_p108_c1 --variants sdk --kv-cache-memory-bytes 2500000000
+```
+
+Result: single-audio native transcription succeeds — B_p108_c1 (132.24 s, EN), 215 tokens, finish=stop, 5.037 s, native PER 0.02075 (11/530) vs fallback 0.06415; not transcript-identical. `NATIVE_PER_QUALIFICATION.json` verdict = `PENDING_FULL_1536`; formal 1536 native PER has not been run (0/1536). `scripts/run_native_per_v15.py` already includes the kv cap and is the resumable runner for the 1536 rows (`--phase all`). Rebuild of the vLLM env (if needed): `uv python install 3.14 --no-bin`; `uv venv --python 3.14 --seed --managed-python runtime-vllm101/venv`; `uv pip install --python runtime-vllm101/venv/bin/python vllm --extra-index-url https://wheels.vllm.ai/rocm/ --upgrade`. Reference: `VLLM_ROCM_BUILD.md` §2–4; 254 packages / 22 GB; wheel `vllm-0.36.0+rocm101-cp314…whl` sha `efe645db…`, source commit `770a0d5e…`. Do not install ROCm 7.x; do not call 0.36.0 "0.19.1".
 
 ### F07 Q3O capacity path (GPU; not completed at snapshot)
 
@@ -125,7 +131,7 @@ python3 scripts/q3o_after_probe.py    # records probe output/coverage
 
 Frozen constraints: Qwen3-Omni-30B-A3B-Instruct @26291f79…, bf16, sdpa, full audio, deterministic top-k, greedy max_tokens 1024, eos 151645; only placement may change. Planner: `13 resident / 35 streamed` at free 23.48 GiB. See `Q3O_CAPACITY_RCA.md`, `Q3O_EXECUTION_PLAN.json`, `Q3O_PLACEMENT_VERIFICATION.json`.
 
-### F02 (PASS, hook-level at 23:25Z) / F03 / F10 (in-flight at snapshot)
+### F02 (PASS) / F10 1024 partial (gate PENDING) / F03 (in-flight)
 
 - F02 (PASS, hook-level): `analysis/f02/f02_graph_runner.py` runs the instrumented server; `analysis/f02/f02_analyze.py` builds `HIP_GRAPH_VERIFICATION.json/.md` and `DEEPSELECT_VERIFICATION.md` from `analysis/f02/raw/graph_replay_events_instrumented.jsonl`. Result: 19/19 requests reconciled; AR 43,701/43,701; NAR 1,216/1,216; topk 51/51; 15/15 hook sites; 8 AR captures 8/8; 0 eager fallback; hook digest `c090b684…`. The runner also runs a 5-request uninstrumented comparison (23:10–23:15Z) and reproduces: tokens/latent/audio sample data bit-identical. Do not derive replay counts from token counts; response labels are not evidence. No kernel-level topk count (torch.profiler CPU-only trace).
 - F03: `scripts/v15_vae_run_one.sh` runs one scheme/process (`V0` reference vs `V1` production); `scripts/v15_analyze_vae.py` builds the numeric/boundary/timing tables from `analysis/f03/runs/*/worker_result.json`; tolerances `$D/environment/vae_tolerance.json` (sha 87a29db3…). Latents: `analysis/f03/latents/` (10).
@@ -173,7 +179,7 @@ What this would not establish: equality with H (W7900D absent); it would only gi
 - Every GPU job must be run through `scripts/v15_gpu_run.sh`; the lock log is `state-v15/gpu_jobs.jsonl`.
 - Keep the full worker env for ASR reproduction: `OMP_NUM_THREADS=8`, `FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE`, wsb_eval cache/HF paths; without it, numbers differ deterministically (E1).
 - v1.4/v1.3 are read-only; never overwrite their manifests. Rebuild a fresh manifest whenever a snapshot file changes.
-- Final v1.5 commit hash is the lead's F12 value; do not cite a stale commit.
+- Interim remote-verified commit: `072621e1bbd0e9052c74d68fc9cdf415906d9da2` (`REMOTE_VERIFICATION.json`, 23:27:12Z; 401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken). After F05/VAE/F10 updates the lead must re-commit, re-manifest and re-verify; do not cite a stale commit.
 
 ## 9. Minimum checks before publication review
 

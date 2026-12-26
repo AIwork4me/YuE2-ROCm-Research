@@ -51,7 +51,7 @@ All retained. Wording fixed in BLOG_CLAIMS V15-GEN-02 and WSB_FULL_RESULTS §5.2
 - All other quoted summary numbers agreed with WSB_STATISTICS.json.
 
 ## 3. Gate and judgement consistency
-- `FINAL_ACCEPTANCE.json` gate_status (23:25Z) has 6 PASS, 4 FAIL, 2 BLOCKED, 5 PENDING, 1 PASS_WITH_SCOPE (after F02).
+- `FINAL_ACCEPTANCE.json` gate_status (23:31Z) has 8 PASS, 4 FAIL, 1 BLOCKED, 4 PENDING, 1 PASS_WITH_SCOPE (after F02/F05/F12).
 - `MISSION_STATUS.json` / `SCOREBOARD.md` / `LIVE_PROGRESS.md` / `RECOVERY_CHECKPOINT.json` match.
 - `BLOG_CLAIMS.md` hard blocklist aligns with the gate guidance (same failure/blocked list).
 
@@ -59,4 +59,6 @@ All retained. Wording fixed in BLOG_CLAIMS V15-GEN-02 and WSB_FULL_RESULTS §5.2
 - F02 closed **PASS (hook-level)** at 23:25Z after the 23:00Z draft: 19 requests, AR 43,701/43,701, NAR 1,216/1,216, topk 51/51, 15/15 hook sites, 0 eager fallback; gates HIP_GRAPH_PASS/DEEPSELECT_PASS updated to PASS in FINAL_ACCEPTANCE and claim rows V15-GRAPH-01/V15-DS-01 rewritten. Limits retained: source-level hook (not hardware counter), torch.profiler CPU-only (no kernel-level topk count).
 - F03 VAE matrix (in flight; only smoke V1 boundary1024).
 - F10 R/B ablation (queued; only RTF recompute done).
-- F12 publication / remote verification (lead).
+- F05 updated 23:22Z: NATIVE_PER_PASS=PENDING (single-audio native proof after kv_cache_memory_bytes=2.5e9; formal 1536 pending).
+- F12 interim PASS: remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (401 entries, 0 mismatch, recompute equal, doc links 0 broken); interim only, to be superseded after F05/VAE/F10 updates.
+- F10 partial 23:32Z: 1024 budget group 10 pairs, ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1; 2048/natural missing; semantic tokens differ 10/10; gate PENDING.

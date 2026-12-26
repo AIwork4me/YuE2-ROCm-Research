@@ -2,11 +2,11 @@
 
 > 英文候选标题：*Bringing Near-Real-Time Music Generation to AMD Radeon: Optimizing YuE2 with ROCm and INT8 Quantization*
 >
-> **送审稿 — v1.5 证据快照，2026-12-26T23:25Z（F02 addendum；23:00Z 初稿；2026-12-27 07:25 CST）。** 本文是面向 YuE2 作者与 AMD 审阅的联合技术博客候选稿，**不是** AMD 已背书或作者已批准的发布稿，也不代表上游合并或 AMD 认证。文中每个数字都带 `BLOG_CLAIMS.md` 的 claim ID；逐文件证据地图见 `EVIDENCE_INDEX.md`。未特别注明时，路径相对于 v1.5 证据根目录 `execution-v1.5/rx7900xtx-final-qualification/`，`D/` 指 v1.4，`H/` 指 v1.3。
+> **送审稿 — v1.5 证据快照，2026-12-26T23:31Z（F02/F05/F12 addenda；23:00Z 初稿；2026-12-27 07:31 CST）。** 本文是面向 YuE2 作者与 AMD 审阅的联合技术博客候选稿，**不是** AMD 已背书或作者已批准的发布稿，也不代表上游合并或 AMD 认证。文中每个数字都带 `BLOG_CLAIMS.md` 的 claim ID；逐文件证据地图见 `EVIDENCE_INDEX.md`。未特别注明时，路径相对于 v1.5 证据根目录 `execution-v1.5/rx7900xtx-final-qualification/`，`D/` 指 v1.4，`H/` 指 v1.3。
 
 **一页结论。** 在一张 AMD Radeon RX 7900 XTX 24 GB 上（Windows 11 + WSL2 + ROCm 10.1.0），YuE2-3B 配合已发布的 INT8 H128 delta，为 192 个 WildSongBench prompt（各 2 个候选）完成了 **384/384** 条正式候选歌曲：从歌词与风格到 48 kHz 双声道 FLAC 的完整链路。384 条请求合计的**离线加权 RTF 为 0.93815195**（1.066× 实时），308/384 条 RTF 小于 1。[V15-GEN-01, V15-GEN-03] WildSongBench 五个指标完成四个：**1536 次 ASR repeats**、**1536/1920 个候选指标值**、192 条选优、**768/960 个选优指标值**；选优 192 条（四指标选优）的描述性均值为 micro PER **17.4069%**、SongBench **6.716364**、MuQ-MuLan **0.504464**、AllMusicCaps **0.410076**，**Q3O 缺 0/384**。[V15-WSB-02, V15-WSB-04]
 
-**四条边界必须和结论写在一起，不能藏进脚注。**（1）原始阈值的 INT8 数值门是 **FAIL**：继承的 dequant 相对 L2 最大 0.00151846 > 1e-4，强制回放检验也失败（top-1 0.96174 < 0.99；相对 L2 最大 0.05973 > 0.01）。[V15-NUM-01, V15-NUM-04, V15-NUM-08]（2）**native ROCm vLLM PER 没有做成**：所有 ASR repeat 都是 `transformers-rocm-fallback`；native vLLM 0.36.0 能加载 Qwen3-ASR，但在第一条真实音频的 audio encoder 上失败。[V15-VLLM-01, V15-VLLM-03]（3）**Q3O 缺失**：0/384，被实测的 24 GB 容量限制阻塞，因此 `WSB_1920_PASS` 与 `SELECTED_960_PASS` 都是 FAIL。[V15-Q3O-01, V15-WSB-02]（4）**RTF 0.93815 是离线请求到响应的吞吐**，不是流式，不是首音频延迟，也不是全双工。[V15-GEN-06]
+**四条边界必须和结论写在一起，不能藏进脚注。**（1）原始阈值的 INT8 数值门是 **FAIL**：继承的 dequant 相对 L2 最大 0.00151846 > 1e-4，强制回放检验也失败（top-1 0.96174 < 0.99；相对 L2 最大 0.05973 > 0.01）。[V15-NUM-01, V15-NUM-04, V15-NUM-08]（2）**native ROCm vLLM PER 尚未取得资格**：表后的 1536 次 ASR repeat 全部是 `transformers-rocm-fallback`。native 侧，vLLM 0.36.0+rocm101 在隔离 Python 3.14 环境里 83.17 s 载入 Qwen3-ASR；第一条真实音频先在 audio encoder `F.conv2d` 报 `hipErrorInvalidValue`（20/20 探针），根因是 KV 内存压力，用 `kv_cache_memory_bytes=2.5e9` 修复后产出了一条 native 转写（B_p108_c1，215 tokens，native PER 0.02075 vs fallback 0.06415，并非逐字一致）；正式 1536/1536 native PER 尚未运行（0/1536）。[V15-VLLM-01, V15-VLLM-03]（3）**Q3O 缺失**：0/384，被实测的 24 GB 容量限制阻塞，因此 `WSB_1920_PASS` 与 `SELECTED_960_PASS` 都是 FAIL。[V15-Q3O-01, V15-WSB-02]（4）**RTF 0.93815 是离线请求到响应的吞吐**，不是流式，不是首音频延迟，也不是全双工。[V15-GEN-06]
 
 ## 1. 问题：在 24 GB 的 Windows 显卡上生成一整首歌
 
@@ -94,7 +94,7 @@ RCA 发现不匹配主要来自参考实现而非 kernel：668 个不匹配码�
 
 ## 7. native vLLM、Q3O、HIP Graph 与仍然开放的部分
 
-**native ROCm vLLM PER 没有做成。** vLLM 0.19.1 只有 ROCm 7.2.x / Python 3.12 的 wheel，装不进冻结的 ROCm 10.1 栈（且禁止安装 ROCm 7.x）。我们按单独补充协议在隔离的 Python 3.14 环境里构建了 vLLM 0.36.0+rocm101；`Qwen3ASRForConditionalGeneration` 用 83.17 s 载入了冻结的 Qwen3-ASR-1.7B 快照——随后第一条真实音频在 audio encoder 的 `F.conv2d`（`qwen3_omni_moe_thinker.py:569`）处报 `hipErrorInvalidValue`，20 次探针全部失败。import 与模型加载不是推理。[V15-VLLM-01, V15-VLLM-02] 表后所有 ASR repeat 都是 `transformers-rocm-fallback`；NATIVE_PER_PASS 为 BLOCKED。[V15-VLLM-03]
+**native ROCm vLLM PER 尚未取得资格。** vLLM 0.19.1 只有 ROCm 7.2.x / Python 3.12 的 wheel，装不进冻结的 ROCm 10.1 栈（且禁止安装 ROCm 7.x）。我们按单独补充协议在隔离的 Python 3.14 环境里构建了 vLLM 0.36.0+rocm101；`Qwen3ASRForConditionalGeneration` 用 83.17 s 载入了冻结的 Qwen3-ASR-1.7B 快照。第一条真实音频最初在 audio encoder 的 `F.conv2d`（`qwen3_omni_moe_thinker.py:569`）处报 `hipErrorInvalidValue`（20/20 探针）；独立 conv2d 全部通过，根因是 KV 内存压力，用 `kv_cache_memory_bytes=2,500,000,000` 修复。之后一条 native 转写成功：B_p108_c1（132.24 s，EN），215 tokens，finish=stop，5.037 s，native PER 0.02075（11/530）vs v1.4 fallback 0.06415；二者并非逐字一致。这是单音频证明，不是门：正式 1536/1536 native PER 仍待运行（0/1536），NATIVE_PER_PASS = PENDING。表后所有 ASR repeat 是 `transformers-rocm-fallback`。[V15-VLLM-01, V15-VLLM-02, V15-VLLM-03]
 
 **Q3O 缺失。** 在 23.48 GiB free VRAM 下，冻结 planner 选 13 个常驻 / 35 个流式 expert 层。35 个流式层需要 39.38 GiB expert 权重，而 WSL RAM 23.47 GiB、memlock 64 MiB：原版 pinned hybrid store 不可行。13/35 分层加载在 24 GB 上能成功（76 s，17.46 GiB allocated，9.46 GiB host high-water），磁盘 mmap expert store 也在张量级相等——但端到端单音频等价探针和全 384 评分没有完成。Q3O 为 0/384、PENDING，绝不补零。[V15-Q3O-01, V15-Q3O-02, V15-Q3O-03, V15-Q3O-04]
 
@@ -114,7 +114,7 @@ RCA 发现不匹配主要来自参考实现而非 kernel：668 个不匹配码�
 
 ## 10. 我们不主张什么
 
-不主张 INT8 无损或非劣；不主张数值门通过；不主张 native vLLM 结果；不主张五指标 WildSongBench 完整；不给 Q3O 分数；不主张 BF16→INT8 加速；不把 W7900D 固定请求加速比说成整曲加速；不主张纯 24 GB 驻留；不把 WDDM shared 当 dedicated；不把 W7900D 测量当作本卡测量；不声称作者或 AMD 背书。完整禁写清单见 `BLOG_CLAIMS.md` §2。
+不主张 INT8 无损或非劣；不主张数值门通过；不主张 native vLLM PER 已完成；不主张五指标 WildSongBench 完整；不给 Q3O 分数；不主张 BF16→INT8 加速；不把 W7900D 固定请求加速比说成整曲加速；不主张纯 24 GB 驻留；不把 WDDM shared 当 dedicated；不把 W7900D 测量当作本卡测量；不声称作者或 AMD 背书。完整禁写清单见 `BLOG_CLAIMS.md` §2。
 
 ## 11. 给 YuE2 作者与 AMD 审阅者的问题
 

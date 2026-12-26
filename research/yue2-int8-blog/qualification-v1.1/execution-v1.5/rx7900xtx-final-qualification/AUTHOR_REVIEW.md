@@ -55,13 +55,13 @@
 3. **激活复用 vs 融合量化**：fork 的 `_act_cache` 激活复用（同一 x 共享 q/k/v、gate/up 的量化）与研究补丁的 `quantize_act_h128`+`gemv_int8_block_kernel` 是可分别归因的两层；正式路径两者同时使用。作者是否认可这种区分与归因？是否愿意把融合路径上游化？
 4. **B4-Safe rows=1 更正**：B4-Safe 是不同 runtime 的 BF16-only rows=1/fused 投影实验；锁定的 INT8 `block_int8_gemv.cu` 与 BF16 `gemv.cu` 都是 `kRowsPerWarp=4`，锁定树里没有 rows1 符号/env。请确认更正措辞，以及是否要对保留 BF16 的 linear 做单独 dispatch 计数。
 5. **24 GB / WDDM shared**：v1.4 的 B_p187 c1 达到 25,790 MiB torch reserved、Windows shared 5.88 GiB、28.66 GiB committed；157/384 候选 `peak_memory_mb`>24,576 MiB。这是否算 24 GB 卡的可接受部署故事？是否有更优的分阶段 offload 策略？我们拒写 "纯 24 GB 驻留"。
-6. **评测器与 evaluator 身份**：所有 1536 ASR repeats 是 `transformers-rocm-fallback`，不是 native vLLM；vLLM 0.19.1 在 ROCm 10.1 无 wheel，0.36.0 能加载但第一条真实音频在 audio encoder `F.conv2d` 报 `hipErrorInvalidValue`。是否接受在联合稿中明确写 "native vLLM PER not achieved"？
+6. **评测器与 evaluator 身份**：所有 1536 ASR repeats 是 `transformers-rocm-fallback`，不是 native vLLM。native 侧在 RX 7900 XTX 上：vLLM 0.19.1 在 ROCm 10.1 无 wheel；vLLM 0.36.0 能加载；第一条真实音频 `F.conv2d` `hipErrorInvalidValue`（20/20 探针）经 `kv_cache_memory_bytes=2.5e9` 修复后，单条 native 转写成功（B_p108_c1，215 tokens，native PER 0.02075 vs fallback 0.06415，非逐字一致）；正式 1536/1536 native PER 尚未运行，NATIVE_PER_PASS=PENDING。是否接受在联合稿中明确写 "native vLLM PER not yet qualified (single-audio proof only)"？
 7. **ASR 配置差异**：v1.3→v1.4 只有 evaluator patch 0011（inner ASR batch 8→1）算打分相关改动；31 个音频相同槽位 PER 不同、2 个 winner flip 的归因属配置差异 + greedy near-tie 敏感。是否同意在联合稿披露并声明两个 ledger 不可混用？
 8. **Q3O 缺口的处理**：是否接受 "Q3O 0/384、容量阻塞（39.38 GiB streamed experts vs 23.47 GiB RAM）" 的公开披露，并把联合稿定为四指标结果？
 9. **标题与 "near-real-time" 措辞**：我们以离线加权 RTF 0.93815195（1.066× 实时）支持标题的 "near-real-time"，并在正文写明不是 streaming / TTFA / 全双工。AMD/作者是否接受 "Bringing Near-Real-Time Music Generation to AMD Radeon..." 作为联合标题、以及 "not an AMD-endorsed publication" 的草稿状态？
 10. **官方 demo 的标签**：链接到 https://yiakwy-xpu-ml-framework-team.github.io/AMD-sglang-yue2/ 时标注为 "YuE2 authors' official demo (not an RX 7900 XTX measurement from this run)" 是否准确？demo 的模型/版本/硬件说明请提供。
 11. **许可与引用**：CC BY-NC 4.0 的署名/非商用 wording，是否需要在联合稿首页显著位置；引用列表是否须加入 SGLang、Flash Float、WildSongBench 的正式条目（或官方 BibTeX）。
-12. **是否适合联合发布**：在数值门 FAIL、forced replay FAIL、native vLLM BLOCKED、Q3O BLOCKED、五指标 1920/960 未达的情况下，这些事实是否接受公开，是否仍愿意把本文作为 "engineering review" 而非 "full scientific qualification" 的联合稿。
+12. **是否适合联合发布**：在数值门 FAIL、forced replay FAIL、native vLLM PENDING（单音频证明）、Q3O BLOCKED、五指标 1920/960 未达的情况下，这些事实是否接受公开，是否仍愿意把本文作为 "engineering review" 而非 "full scientific qualification" 的联合稿。
 
 ## 5. 仍未完成 / 需要标注的未决项（回答 "是否已解决"）
 
@@ -70,9 +70,9 @@
 - F10 R/B 融合量化消融 — 排队未完成；没有 v1.5 加速/Speedup 结论。
 - F06：batch8 直接回放、逐环境变量隔离 — 未做；**未修复**（没有 384×4 单配置 PER 重跑；成本约 5.72 h）。
 - F04 B1 candidate 未获取 GPU 锁；无 B1 数字；extended 细节与边界探针未完成。
-- F05 native vLLM：audio encoder conv2d `hipErrorInvalidValue`，20/20 probe fail；无 native PER 数字。
+- F05 native vLLM：vLLM 0.36.0 可加载；`F.conv2d` `hipErrorInvalidValue` 经 `kv_cache_memory_bytes=2.5e9` 修复；单音频 native 转写成功（B_p108_c1，215 tokens，PER 0.02075 vs fallback 0.06415，非逐字一致）；formal 1536 未跑，NATIVE_PER_PASS=PENDING。
 - F07 Q3O：0/384；单音频磁盘 hybrid 等价探针未完成。
-- F12 GitHub 发布 / 远端验证 — 由 lead 完成。
+- F12 interim 远端验证 PASS：commit `072621e1bbd0e9052c74d68fc9cdf415906d9da2`（`REMOTE_VERIFICATION.json`，23:27:12Z；401 entries，0 mismatch，recompute equal，doc links 0 broken）。其后 F05/VAE/F10 更新需 lead 重新 commit/manifest/verify。
 
 ## 6. 开放问题（可直接回到本文件）
 

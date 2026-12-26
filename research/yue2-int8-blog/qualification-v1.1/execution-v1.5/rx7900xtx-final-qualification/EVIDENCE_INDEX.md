@@ -1,6 +1,6 @@
 # EVIDENCE_INDEX — v1.5 claim → experiment → raw data → recompute → fixed SHA
 
-**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:25Z (F02 addendum; draft cut 23:00Z) · **Evidence root:** `qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/` (E).
+**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:31Z (F02/F05/F12 addenda; draft cut 23:00Z) · **Evidence root:** `qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/` (E).
 
 This index maps every claim family in `BLOG_CLAIMS.md` and every headline number to (a) an experiment ID from `PREREGISTRATION_V15.json::experiment_order`, (b) the raw data file, (c) the recompute/verify script, and (d) a fixed GitHub reference. Paths below are relative to E unless prefixed `D/` or `H/`.
 
@@ -10,14 +10,16 @@ This index maps every claim family in `BLOG_CLAIMS.md` and every headline number
 |---|---|
 | **v1.4 anchor** | `2e3b34817af7a717ad1c84b81440eb70cf425c8a` — PR #56 head, branch `validation/yue2-int8-blog-rx7900xtx-wsl2-v14` |
 | **v1.3 anchor** | `d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f` — PR #55 head, branch `validation/yue2-int8-blog-w7900` |
-| **v1.5 base / scaffold** | branch `validation/yue2-int8-v15-final-qualification`, base `2e3b348`; last published scaffold `a60e2d233f239a6a568c12a30ee66bf6c7f296b0`; PR #57 is a draft, base = PR #56 head branch. **The final v1.5 docs/data commit SHA is set by the lead at publication** (this file is written before that commit). |
-| **v1.5 URL template** | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/<V15_FINAL_COMMIT>/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/<rel>` |
+| **v1.5 remote-verified interim commit** | `072621e1bbd0e9052c74d68fc9cdf415906d9da2` — remote-verified 2026-12-26T23:27:12Z by `REMOTE_VERIFICATION.json` (clean clone `/tmp/v15_remote_clone`; 401 manifest entries, 0 mismatch/missing/extra; recompute PASS_4_OF_5_NO_Q3O; doc links 0 broken). **Interim snapshot**; superseded after F05/VAE/F10 updates. |
+| **v1.5 URL template (interim)** | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/072621e1bbd0e9052c74d68fc9cdf415906d9da2/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/<rel>` — the interim remote-verified commit; final commit set by lead after F05/VAE/F10 updates |
 | **v1.4 URL template** | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/2e3b34817af7a717ad1c84b81440eb70cf425c8a/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/<rel>` |
 | **v1.3 URL template** | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f/research/yue2-int8-blog/qualification-v1.1/execution-v1.3/rocm101-int8-only/<rel>` |
 
-In the tables below, `V15:<rel>` = the v1.5 URL template applied to `<rel>` (final commit set by lead); `V14:<rel>` and `V13:<rel>` use the fixed anchor SHAs above. `D/<rel>` = `execution-v1.4/rx7900xtx-wsl2-int8-only/<rel>`; `H/<rel>` = `execution-v1.3/rocm101-int8-only/<rel>`.
+In the tables below, `V15:<rel>` = the v1.5 URL template applied to `<rel>` (interim verified 072621e1; final commit set by lead); `V14:<rel>` and `V13:<rel>` use the fixed anchor SHAs above. `D/<rel>` = `execution-v1.4/rx7900xtx-wsl2-int8-only/<rel>`; `H/<rel>` = `execution-v1.3/rocm101-int8-only/<rel>`.
 
 **Manifest:** the lead builds `MANIFEST_SHA256.txt` and `PUBLICATION_MANIFEST.json` with `scripts/v15_build_publication_manifest.py` (files >8 MiB excluded and recorded in the manifest; >40 MiB cannot be inline). Verification from the repo root: `sha256sum -c research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/MANIFEST_SHA256.txt`. The publication manifest also records the lead's commit and the remote verification receipt (`REMOTE_VERIFICATION.json`).
+
+**F12 interim (2026-12-26T23:27:12Z):** clean-clone remote verification PASS at `072621e1bbd0e9052c74d68fc9cdf415906d9da2` — 401 manifest entries, 0 mismatch/missing/extra, path depth OK, independent CPU recompute PASS_4_OF_5_NO_Q3O (n_errors 0, aggregates equal), denominator checks true, doc links 0 broken (`REMOTE_VERIFICATION.json`). This is an **interim snapshot**; after the F05/VAE/F10 updates the lead must re-commit, re-manifest and re-verify.
 
 ## 1. Claim → experiment → raw data → recompute
 
@@ -41,8 +43,8 @@ In the tables below, `V15:<rel>` = the v1.5 URL template applied to `<rel>` (fin
 | V15-NUM-07/09 | E02 | `RESULT_APPLICABILITY.md`; `NUMERICAL_QUALIFICATION.md` §6; `analysis/f04/B0_snapshot/SHA256SUMS.txt` | ISA/extension hash comparison; no B1 build | V15:RESULT_APPLICABILITY.md |
 | V15-GRAPH-01/02/03, V15-DS-01 | E04 (F02) — PASS at 23:25Z | `HIP_GRAPH_VERIFICATION.json`; `HIP_GRAPH_VERIFICATION.md`; `DEEPSELECT_VERIFICATION.md`; `GRAPH_REQUEST_RECONCILIATION.csv`; `GRAPH_REPLAY_EVENTS.jsonl`; `analysis/f02/raw/f02_analysis_summary.json`; `analysis/f02/raw/topk_trace_analysis.json`; `patches/graph_audit_v15.patch` | `analysis/f02/f02_analyze.py`; `f02_graph_runner.py`; `f02_profile_analyze.py` | V15:HIP_GRAPH_VERIFICATION.json; V15:DEEPSELECT_VERIFICATION.md |
 | V15-VAE-01 | E03 (F03) | in-flight: `analysis/f03/runs/smoke_v1_boundary1024/worker_result.json`, `analysis/f03/logs/smoke_v1.log`; deliverables `VAE_NUMERICS.json`, `VAE_QUALIFICATION.md`, `VAE_TIMING_RAW.csv`, `VAE_PCM24_COMPARISON.csv`, `VAE_BOUNDARY_TESTS.json` (to appear) | `scripts/v15_analyze_vae.py`; `scripts/v15_vae_worker.py`; `scripts/v15_vae_run_one.sh` | V15:analysis/f03/ (pending final files) |
-| V15-PERF-01 | E09 (F10) | in-flight: `analysis/f10/ABLATION_PREREGISTRATION.json`, `analysis/f10/slot_plan.json`; deliverables `PERFORMANCE_ABLATION_R_B.md`, `PERFORMANCE_PAIRS.csv`, `PERFORMANCE_RAW.jsonl`, `PERFORMANCE_CI.json` (to appear) | `scripts/f10_ablation_driver.py`; `scripts/f10_analysis.py` | V15:analysis/f10/ (pending final files) |
-| V15-VLLM-01/02/03 | E06 (F05) | `VLLM_ROCM_BUILD.md`; `VLLM_RUNTIME_VERIFICATION.json`; `analysis/f05/runtime_verify.json`; `analysis/f05/probe_raw.jsonl`; `analysis/f05/probe_run.log`; `analysis/f05/NATIVE_VLLM_PREREG.md` | `analysis/f05/f05_runtime_verify.py`; `f05_engine_probe.py`; `scripts/run_native_per_v15.py` | V15:VLLM_RUNTIME_VERIFICATION.json; V15:VLLM_ROCM_BUILD.md |
+| V15-PERF-01 | E09 (F10) — PARTIAL | `PERFORMANCE_CI.json`; `PERFORMANCE_PAIRS.csv`; `PERFORMANCE_RAW.jsonl`; `logs/f10/f10_smoke_1024.log`; `analysis/f10/ABLATION_PREREGISTRATION.json`; `analysis/f10/slot_plan.json` | `scripts/f10_ablation_driver.py`; `scripts/f10_analysis.py` | V15:PERFORMANCE_CI.json; V15:PERFORMANCE_PAIRS.csv |
+| V15-VLLM-01/02/03 | E06 (F05) — PENDING | `VLLM_ROCM_BUILD.md`; `VLLM_RUNTIME_VERIFICATION.json`; `NATIVE_PER_QUALIFICATION.json`; `analysis/f05/runtime_verify.json`; `analysis/f05/probe_raw.jsonl`; `analysis/f05/probe_retry.jsonl`; `analysis/f05/probe_run.log`; `analysis/f05/NATIVE_VLLM_PREREG.md` | `analysis/f05/f05_runtime_verify.py`; `f05_engine_probe.py`; `scripts/run_native_per_v15.py` | V15:VLLM_RUNTIME_VERIFICATION.json; V15:NATIVE_PER_QUALIFICATION.json; V15:VLLM_ROCM_BUILD.md |
 | V15-Q3O-01..04 | E07 (F07) | `Q3O_CAPACITY_RCA.md`; `Q3O_COVERAGE.json`; `Q3O_PLACEMENT_VERIFICATION.json`; `Q3O_EXECUTION_PLAN.json`; `Q3O_AUDIO_TRANSFER_MANIFEST.csv`; `analysis/q3o/q3o_bandwidth_probe.json`; `logs/q3o/*` | `scripts/q3o_rocm_engine_v15.py`; `scripts/q3o_single_v15.py`; `scripts/q3o_bandwidth_probe.py` | V15:Q3O_CAPACITY_RCA.md; V15:Q3O_COVERAGE.json |
 | V15-CREDIT-01, V15-LIC-01 | E00/E10 | `AUTHOR_REVIEW.md`; `D/RUNTIME_FINGERPRINT.json::pins`; local model cards (not in repo); D `patches/*` | `AUTHOR_REVIEW.md` §2–3; hash list in `PREREGISTRATION_V15.json::source_pins` | V15:AUTHOR_REVIEW.md; V14:RUNTIME_FINGERPRINT.json |
 | V15-DEMO-01, V15-ENDORSE-01 | E00/E10 | `MISSION.md` §0; `AUTHOR_REVIEW.md`; v1.4 `README.md` | — | V15:BLOG_CLAIMS.md §1.9 |
@@ -70,7 +72,7 @@ In the tables below, `V15:<rel>` = the v1.5 URL template applied to `<rel>` (fin
 | INT8 device code | 62b4d39c… | `INT8_ISA_VERIFICATION.json` |
 | INT8 .so | 37dacb4b… | `INT8_ISA_VERIFICATION.json` |
 
-The exact per-file SHA-256 for every public v1.5 file is in `MANIFEST_SHA256.txt`; the lead's publication manifest is authoritative if any snapshot file changes after this index (a new snapshot must be re-hashed). This index references the anchor SHAs `2e3b348` (v1.4) and `d09fc2a` (v1.3); the v1.5 branch final commit is set by the lead at publication.
+The exact per-file SHA-256 for every public v1.5 file is in `MANIFEST_SHA256.txt`; the lead's publication manifest is authoritative if any snapshot file changes after this index (a new snapshot must be re-hashed). This index references the anchor SHAs `2e3b348` (v1.4) and `d09fc2a` (v1.3); interim remote-verified commit is `072621e1bbd0e9052c74d68fc9cdf415906d9da2`; the final v1.5 commit is set by the lead after F05/VAE/F10 updates.
 
 ## 3. Experiment order and deliverables (current state)
 
@@ -82,12 +84,12 @@ The exact per-file SHA-256 for every public v1.5 file is in `MANIFEST_SHA256.txt
 | E03 | VAE V0/V1 numerics + timing (F03) | in-flight at snapshot | `analysis/f03/`; deliverables `VAE_*` |
 | E04 | HIP Graph replay hooks + DeepSelect (F02) | **PASS (hook-level) at 23:25Z**: 19 requests, AR 43,701/43,701, NAR 1,216/1,216, topk 51/51, 15/15 hook sites, 0 eager fallback | `HIP_GRAPH_VERIFICATION.json/.md`, `DEEPSELECT_VERIFICATION.md`, `GRAPH_REQUEST_RECONCILIATION.csv`, `GRAPH_REPLAY_EVENTS.jsonl` |
 | E05 | cross-platform ASR RCA + reproducibility (F06) | done at attribution level; remediation not done | `ASR_DIFFERENCE_RCA.md`, `PER_REPRODUCIBILITY.md` |
-| E06 | native ROCm vLLM PER (F05) | BLOCKED: model load works, first real audio fails | `VLLM_ROCM_BUILD.md`, `VLLM_RUNTIME_VERIFICATION.json` |
+| E06 | native ROCm vLLM PER (F05) | **PENDING**: vLLM 0.36.0 load; single-audio native transcription proven after kv cap 2.5e9; formal 1536 pending (0/1536) | `VLLM_ROCM_BUILD.md`, `VLLM_RUNTIME_VERIFICATION.json`, `NATIVE_PER_QUALIFICATION.json` |
 | E07 | Q3O capacity path (F07) | BLOCKED: 0/384; load + disk store verified | `Q3O_CAPACITY_RCA.md`, `Q3O_COVERAGE.json` |
 | E08 | WSB recompute + bootstrap (F08/F09) | done for 4/5 metrics; 1920/960 gates FAIL | `WSB_STATISTICS.json`, `INDEPENDENT_RECOMPUTE.json`, `WSB_FULL_RESULTS.md` |
-| E09 | R/B performance attribution + RTF (F10) | RTF done; ablation in-flight at snapshot | `PERFORMANCE_BREAKDOWN.md`, `RTF_FULL_384.csv`; deliverables `PERFORMANCE_*` |
+| E09 | R/B performance attribution + RTF (F10) | **PARTIAL**: RTF done; 1024-budget group 10 pairs complete (ratio 1.186345; CI [1.184537, 1.188321]); 2048 0/5 + natural 0/8 missing; gate PENDING | `PERFORMANCE_BREAKDOWN.md`, `RTF_FULL_384.csv`, `PERFORMANCE_CI.json`, `PERFORMANCE_PAIRS.csv`, `PERFORMANCE_RAW.jsonl` |
 | E10 | blog claims audit (F11) | this deliverable set | `BLOG_CLAIMS.md`, `BLOG_EN.md`, `BLOG_ZH.md`, `AUTHOR_REVIEW.md`, `FINAL_ACCEPTANCE.json` |
-| E11 | publication + remote verification (F12) | pending, lead | `MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`, `REMOTE_VERIFICATION.json` |
+| E11 | publication + remote verification (F12) | **PASS (interim)** at `072621e1…`; re-verify final snapshot after F05/VAE/F10 updates | `MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`, `REMOTE_VERIFICATION.json` |
 
 ## 4. Raw-data locations that are not in the public repo
 

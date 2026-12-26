@@ -301,6 +301,7 @@ def main():
             "R_nar_s", "B_nar_s", "R_vae_decode_s", "B_vae_decode_s", "R_vae_s", "B_vae_s",
             "R_peak_memory_mb", "B_peak_memory_mb",
             "R_windows_dedicated_peak_bytes", "B_windows_dedicated_peak_bytes",
+            "R_windows_shared_peak_bytes", "B_windows_shared_peak_bytes",
             "R_quant_dispatch_mode", "B_quant_dispatch_mode", "R_quant_ref",
             "R_quant_dispatch_proof_ok", "B_quant_dispatch_proof_ok",
             "R_execution_order", "B_execution_order", "R_session_index", "B_session_index", "status"]
@@ -527,6 +528,40 @@ def main():
         c = jload(FORCED / "compare_R_B.json")
         if c:
             fr["compare_R_B"] = c
+
+    # ---------- forced replay from numerics F04 outputs (B, R exact, R_old) ----------
+    if fr is None and (FORCED / 'compare_Rold_B.json').is_file():
+        fr_paths = {a: FORCED / a / 'worker_result.json' for a in ('B', 'R', 'R_old')}
+        if all(p.is_file() for p in fr_paths.values()):
+            arms_meta = {}
+            for a, p in fr_paths.items():
+                w = jload(p)
+                arms_meta[a] = {k: w.get(k) for k in ('arm', 'load_seconds', 'prefill_seconds', 'sequence_tokens',
+                                                        'abc_tokens', 'semantic_tokens', 'step_time_median_s',
+                                                        'step_time_mean_s', 'greedy_sequence_sha256', 'sequence_sha256')}
+            comp = {}
+            for tag, fname in (('R_legacy_vs_B', 'compare_Rold_B.json'), ('R_exact_vs_B', 'compare_R_B.json'),
+                               ('R_legacy_vs_R_exact', 'compare_Rold_R.json')):
+                c = jload(FORCED / fname)
+                if c:
+                    comp[tag] = c
+            keys = ('steps', 'top1_match_rate', 'relative_l2_max', 'relative_l2_median', 'max_abs_diff',
+                    'first_top1_divergence', 'greedy_sequence_equal', 'ref_step_time_median_s',
+                    'cand_step_time_median_s', 'step_time_ratio_ref_over_cand')
+            fr = {
+                'source_dir': str(FORCED),
+                'trajectory_dir': 'state-v14/wsb/candidates/B/B_p187_c0',
+                'trajectory_slot': 'B_p187_c0',
+                'steps': arms_meta['B'].get('sequence_tokens'),
+                'abc_tokens': arms_meta['B'].get('abc_tokens'),
+                'semantic_tokens': arms_meta['B'].get('semantic_tokens'),
+                'arms': arms_meta,
+                'primary_R_legacy_vs_B': {k: comp.get('R_legacy_vs_B', {}).get(k) for k in keys} if 'R_legacy_vs_B' in comp else None,
+                'secondary_R_exact_vs_B': {k: comp.get('R_exact_vs_B', {}).get(k) for k in keys} if 'R_exact_vs_B' in comp else None,
+                'R_legacy_vs_R_exact': {k: comp.get('R_legacy_vs_R_exact', {}).get(k) for k in keys} if 'R_legacy_vs_R_exact' in comp else None,
+                'phase_timing': {tag: (comp[tag].get('phases') or {}) for tag in comp},
+                'note': 'Forced replay is supplementary mechanism evidence (same token sequence for both arms); not part of primary paired CI. R_exact = corrected exact Python reference; R_legacy = pre-F04 legacy reference (primary F10 R definition).',
+            }
 
     # ---------- write PERFORMANCE_CI.json ----------
     ci_doc = {
