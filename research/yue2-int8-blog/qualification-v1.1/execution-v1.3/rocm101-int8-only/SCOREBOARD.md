@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.3/rocm101-int8-only)
 
-Updated: `2026-12-26T04:03:54Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-26T04:24:20Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -19,37 +19,37 @@ Updated: `2026-12-26T04:03:54Z`. **Only arm B**; A/R are historical and excluded
 ## Coverage (formal B denominators)
 
 - Generation: public unique B 300/384; local valid B 300/384; new A jobs 0.
-- ASR repeats: 1168/1536; backends `{'transformers-rocm-fallback': 1168}`; native vLLM qualified: **False**.
-- Candidate metric values: 1460/1920 — PER 292/384, SongBench 292/384, MuQ-MuLan 292/384, AllMusicCaps 292/384, Q3O 292/384.
-- Selected: 145/192 rows; five-metric complete 145/192; selected values 725/960.
+- ASR repeats: 1200/1536; backends `{'transformers-rocm-fallback': 1200}`; native vLLM qualified: **False**.
+- Candidate metric values: 1500/1920 — PER 300/384, SongBench 300/384, MuQ-MuLan 300/384, AllMusicCaps 300/384, Q3O 300/384.
+- Selected: 149/192 rows; five-metric complete 149/192; selected values 745/960.
 
 ## Scores (B only, provisional until denominators close)
 
 | Slice | n | PER micro % ↓ | SongBench ↑ | MuQ-MuLan ↑ | AllMusicCaps ↑ | Q3O ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| Selected 192 (complete rows only) | 145 | 17.496233 | 6.701480 | 0.501222 | 0.420009 | 4.683266 |
-| All 384 candidates | 292 | 37.799744 | 6.708841 | 0.496287 | 0.414169 | 4.690227 |
-| Chinese prompts (candidates) | 136 | 20.420872 | 6.774385 | 0.510888 | 0.401008 | 4.666750 |
-| English prompts (candidates) | 156 | 51.541824 | 6.651699 | 0.483558 | 0.425642 | 4.710694 |
-| Chinese prompts (selected) | 68 | 16.708244 | 6.771917 | 0.516722 | 0.401058 | 4.684093 |
-| English prompts (selected) | 77 | 18.129108 | 6.639275 | 0.487533 | 0.436745 | 4.682536 |
+| Selected 192 (complete rows only) | 149 | 17.156959 | 6.705424 | 0.500636 | 0.416910 | 4.691769 |
+| All 384 candidates | 300 | 37.096283 | 6.711187 | 0.496082 | 0.412441 | 4.696821 |
+| Chinese prompts (candidates) | 139 | 20.254393 | 6.778827 | 0.512674 | 0.402699 | 4.673942 |
+| English prompts (candidates) | 161 | 50.280777 | 6.652790 | 0.481757 | 0.420852 | 4.716573 |
+| Chinese prompts (selected) | 69 | 16.549198 | 6.775048 | 0.517418 | 0.400810 | 4.688671 |
+| English prompts (selected) | 80 | 17.631927 | 6.645373 | 0.486161 | 0.430796 | 4.694441 |
 
 ## Per-metric coverage
 
 | Metric | Candidates n/384 | Selected n/192 |
 |---|---:|---:|
-| PER | 292/384 | 145/192 |
-| SongBench | 292/384 | 145/192 |
-| MuQ-MuLan | 292/384 | 145/192 |
-| AllMusicCaps | 292/384 | 145/192 |
-| Q3O | 292/384 | 145/192 |
+| PER | 300/384 | 149/192 |
+| SongBench | 300/384 | 149/192 |
+| MuQ-MuLan | 300/384 | 149/192 |
+| AllMusicCaps | 300/384 | 149/192 |
+| Q3O | 300/384 | 149/192 |
 
 ## Blockers / explicit claims status
 
 - B generation 300/384 public, local 300; remaining slots PENDING.
-- B ASR repeats 1168/1536 ({'transformers-rocm-fallback': 1168}); native vLLM qualified=False.
-- B candidate metric values 1460/1920: PER=292/384, SongBench=292/384, MuQ-MuLan=292/384, AllMusicCaps=292/384, Q3O=292/384
-- B selected rows 145/192, five-metric complete 145/192, selected values 725/960.
+- B ASR repeats 1200/1536 ({'transformers-rocm-fallback': 1200}); native vLLM qualified=False.
+- B candidate metric values 1500/1920: PER=300/384, SongBench=300/384, MuQ-MuLan=300/384, AllMusicCaps=300/384, Q3O=300/384
+- B selected rows 149/192, five-metric complete 149/192, selected values 745/960.
 - Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={"code_agreement_ok": true, "code_max_diff_ok": true, "dequant_rel_l2_ok": false, "edge_scale_rel_diff_ok": true, "gemv_exact_ok": true, "gemv_rel_l2_ok": true, "scale_rel_diff_ok": true}
 - B-only public readback verification receipt pending.
 - Claims: see `BLOG_CLAIMS.md`; numerical losslessness is **not** claimed unless thresholds pass.
