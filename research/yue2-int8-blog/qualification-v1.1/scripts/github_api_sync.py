@@ -147,8 +147,14 @@ def push(root=REPO_ROOT, branch=None, message="research(int8-blog): publish qual
         for i in range(0, len(entries), 500):
             new_tree = api(f"/repos/{REPO}/git/trees", method="POST",
                            body={"base_tree": new_tree, "tree": entries[i:i+500]})["sha"]
-        commit = api(f"/repos/{REPO}/git/commits", method="POST",
-                     body={"message": message, "tree": new_tree, "parents": [head]})
+        try:
+            commit = api(f"/repos/{REPO}/git/commits", method="POST",
+                         body={"message": message, "tree": new_tree, "parents": [head]})
+        except RuntimeError as e:
+            if "Tree SHA does not exist" in str(e) and attempt == 0:
+                # Transient GitHub git-data consistency error: rebuild tree/commit.
+                continue
+            raise
         try:
             api(f"/repos/{REPO}/git/refs/heads/{branch.replace('/', '%2F')}", method="PATCH",
                 body={"sha": commit["sha"], "force": False})
