@@ -1,0 +1,212 @@
+{
+  "schema": "yue2-qualification-v1.5-final-protocol/1",
+  "protocol_id": "yue2-int8-blog-qualification-v1.5-final",
+  "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+  "status": "FROZEN_BEFORE_V15_EXECUTION",
+  "recorded_utc": "2026-12-26T22:02:35Z",
+  "mission": "MISSION.md",
+  "anchor": {
+    "pr55": {
+      "number": 55,
+      "review_sha": "d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f",
+      "branch": "validation/yue2-int8-blog-w7900",
+      "state": "OPEN",
+      "head_at_audit": "d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f"
+    },
+    "pr56": {
+      "number": 56,
+      "review_sha": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
+      "branch": "validation/yue2-int8-blog-rx7900xtx-wsl2-v14",
+      "state": "OPEN",
+      "head_at_audit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
+      "base": "validation/yue2-int8-blog-w7900"
+    },
+    "main_at_audit": "97f8bbebc169fbfaf431636ff5ebe6495930e2a9",
+    "base_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
+    "working_branch": "validation/yue2-int8-v15-final-qualification",
+    "remote_newer_work_at_audit": false,
+    "note": "PR #55/#56 are OPEN; no reviewer comments. No remote commit newer than 2e3b348 on the v1.4 branch; remote main is 97f8bbe. v1.5 is an independent branch on top of 2e3b348."
+  },
+  "hardware": {
+    "gpu_name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "gpu_count": 1,
+    "vram_bytes": 25728102400,
+    "platform": "Windows 11 + WSL2 Ubuntu-24.04",
+    "dev_dxg": true,
+    "dev_kfd": false,
+    "wsl_ram_bytes": 25198284800,
+    "wsl_swap_bytes": 17179869184,
+    "host_ram_bytes": 34115710976,
+    "identity_gate": [
+      "gpu_name == AMD Radeon RX 7900 XTX",
+      "gcn_arch startswith gfx1100",
+      "VRAM 24 GB band",
+      "W7900D results excluded"
+    ]
+  },
+  "software_pins": {
+    "hip": "7.16.26385",
+    "numpy": "2.5.3",
+    "python": "3.12.3",
+    "rocm": "10.1.0",
+    "rocm_sdk": "10.1.0",
+    "torch": "2.14.0+rocm10.1.0",
+    "torchaudio": "2.11.0.3+rocm10.1.0",
+    "torchvision": "0.29.0a0+rocm10.1.0",
+    "transformers": "5.17.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0"
+  },
+  "source_pins": {
+    "patch_bundle_digest": "b1db5abe7913e0da1356108f3459d1228742fcefd03e410b1120fdf72c75343f",
+    "patch_digests": {
+      "0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+      "0002-flash-float-gfx1100.patch": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+      "0003-v14-24gb-memory-controls.patch": "479a184f76669023cd1a27b36ca96a73e9103cd74c4bc382c1f5fe3616e477f7"
+    },
+    "sglang_runtime_source_digest": "55f85be46de178187e7364818aaec7a15ca59c53068859818163e71ac41d9a80"
+  },
+  "model_pins": {
+    "base_model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "int8_delta_sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+    "vae_legacy_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+    "vae_release": "legacy"
+  },
+  "frozen_inputs": {
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/RUNTIME_FINGERPRINT.json": {
+      "sha256": "0b21903722062b1b432924b3411dc3103c3a9a351c8fe5b1644d6f813ea84540",
+      "bytes": 3698
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/PREREGISTRATION_WSL2.json": {
+      "sha256": "7abb097df74d524cd6e76efc37e1d66257e329bf563d277e0baa2fa384dc2bb6",
+      "bytes": 26155
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/SCOPE.md": {
+      "sha256": "e48fd77f7399862593be4cab076a91c2048258e4effb3b5967d373a6efe3ee84",
+      "bytes": 8449
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json": {
+      "sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+      "bytes": 733
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/environment/vae_tolerance.json": {
+      "sha256": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+      "bytes": 1031
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/protocol/wsb_slots_B_384.csv": {
+      "sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+      "bytes": 15241
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/generation_runs_B.jsonl": {
+      "sha256": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9",
+      "bytes": 2148154
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/asr_repeats_B.jsonl": {
+      "sha256": "6464c6fba76da485dbbbf481bc0a7d4e7a1a96c8c63c19fea8946cb9419ec80e",
+      "bytes": 1432092
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/metric_results_B.jsonl": {
+      "sha256": "e1e5f3b3a923da9f046d7201ce10b2bfeb571d036d8acbbaaf27143f252e9e58",
+      "bytes": 1601965
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/candidate_scores_B.csv": {
+      "sha256": "70aa37886e1f29818d87732653df99a1e74df5911d6bbceaa4ab85cc30b1b483",
+      "bytes": 180942
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/selected_192_B.csv": {
+      "sha256": "aa38276f4916d085816ce16c32366c2165ba4a210c8d63cc578611b2240e5c47",
+      "bytes": 104403
+    },
+    "execution-v1.4/rx7900xtx-wsl2-int8-only/SCORING_STATUS.json": {
+      "sha256": "39c2634d08521bdc3de9f185ca6dc7c3efa776cfcfeb8bcd6277a255ab91cee9",
+      "bytes": 7071
+    },
+    "execution-v1.3/rocm101-int8-only/metric_results_B.jsonl": {
+      "sha256": "5a1134b643055b4e02cd6eab487047374d6c9374e7e61761a16dfd546938db41",
+      "bytes": 2190453
+    },
+    "execution-v1.3/rocm101-int8-only/generation_runs_B.jsonl": {
+      "sha256": "496e5e7bef9b9d617079b591debdb8624dc1068ad919657e5f3bb6ad8d0efd21",
+      "bytes": 1793565
+    }
+  },
+  "thresholds": {
+    "kernel_tolerance": {
+      "scale_relative_diff_max": 1e-06,
+      "quant_code_exact_agreement_min": 0.999,
+      "quant_code_max_abs_diff": 1,
+      "dequant_relative_l2_max": 0.0001,
+      "gemv_bf16_output_exact_agreement_min": 0.99,
+      "gemv_relative_l2_max": 0.001,
+      "forced_replay_rb_top1_agreement_min": 0.99,
+      "forced_replay_rb_relative_l2_max": 0.01
+    },
+    "kernel_scale_contract": "max(amax, 1e-8) / 127",
+    "vae_tolerance": {
+      "max_abs_error": 0.0005,
+      "nrmse": 1e-05,
+      "snr_db_min": 80.0,
+      "multires_logmag_nrmse_max": 0.0001,
+      "peak_relative_diff_max": 0.0001,
+      "rms_relative_diff_max": 0.0001,
+      "silence_fraction_abs_diff_max": 0.0001,
+      "clip_fraction_abs_diff_max": 0.0001,
+      "finite_required": true,
+      "shape_required": true
+    },
+    "vae_pcm24_rule": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+    "fairness": "thresholds are copied verbatim from the pre-existing frozen files; never relaxed"
+  },
+  "statistics": {
+    "bootstrap_unit": "prompt",
+    "bootstrap_resamples": 20000,
+    "seed": 74074,
+    "ci": "two-sided 95% percentile, language-stratified; paired only where legal",
+    "selection_candidate": "min(PER, edits, abs(hyp-ref), repeat_index)",
+    "selection_prompt": "min(PER, edits, abs(hyp-ref), candidate_index)",
+    "micro_per": "100*sum(edits)/sum(reference_phonemes)",
+    "other_metrics": "arithmetic mean",
+    "donors": "384 candidate slots = 192 prompts x 2 candidates; no seed dedupe"
+  },
+  "gates": {
+    "F01": "environment and history audit PASS",
+    "F02": "HIP Graph independently counted replay per request, 6 shapes + >=8 consecutive",
+    "F03": "VAE V0/V1 numeric thresholds + timing/boundary",
+    "F04": "original INT8 numeric thresholds; verdict honest",
+    "F05": "native ROCm vLLM PER 1536/1536",
+    "F06": "cross-platform ASR RCA + reproducibility",
+    "F07": "Q3O 384/384",
+    "F08": "WSB metrics 1920/1920",
+    "F09": "selected prompts 192/192 and selected metric values 960/960",
+    "F10": "R/B performance attribution + RTF recompute",
+    "F11": "blog claims audited",
+    "F12": "GitHub published + remote verified"
+  },
+  "experiment_order": [
+    "E00 Phase0 snapshot (audit/PHASE0_SNAPSHOT.json)",
+    "E01 environment fingerprint re-verification",
+    "E02 INT8 numerics RCA (F04)",
+    "E03 VAE V0/V1 qualification (F03)",
+    "E04 HIP Graph replay instrumentation (F02)",
+    "E05 cross-platform ASR audit (F06)",
+    "E06 native ROCm vLLM qualification (F05)",
+    "E07 Q3O capacity path (F07)",
+    "E08 WSB full recompute + bootstrap (F08/F09)",
+    "E09 R/B performance ablation (F10)",
+    "E10 blog claims audit (F11)",
+    "E11 publication + remote verification (F12)"
+  ],
+  "fairness_rules": [
+    "no new BF16 full generation or BF16 quality scoring",
+    "no ROCm 7.2.4 generation/scoring; no import of old rocm724 binaries",
+    "never add WDDM shared memory to dedicated VRAM",
+    "never present W7900D numbers as RX 7900 XTX numbers",
+    "never present the author's listening demo as this run's output",
+    "never describe transformers-rocm-fallback as native vLLM",
+    "never describe a numeric tolerance pass as lossless/non-inferior",
+    "B1 kernel change: separate ledger; only link old audio with per-row equivalence evidence; never mix B0/B1",
+    "all missing values stay missing (no zero fill)",
+    "failed gates and residual missing evidence remain FAIL/BLOCKED"
+  ],
+  "applicability_rule": "any production kernel change (B1) requires before/after numerics+ISA+dispatch+performance and per-row output equivalence evidence before old B0 audio/scoring may be attributed to it; otherwise independent B1 ledger"
+}
