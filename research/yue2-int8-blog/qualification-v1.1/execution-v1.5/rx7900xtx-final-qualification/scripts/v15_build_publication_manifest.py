@@ -33,14 +33,15 @@ def main():
     root = Path(a.root).resolve()
     repo_root = root.parents[3]  # .../repo  (qualification-v1.1/execution-v1.5/<campaign>)
     import subprocess
-    tracked_out = subprocess.run(["git", "-C", str(root), "ls-files", "--", str(root)],
+    top = subprocess.run(["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+                         capture_output=True, text=True).stdout.strip()
+    tracked_out = subprocess.run(["git", "-C", top, "ls-files", "--", str(root)],
                                  capture_output=True, text=True).stdout
     tracked = set()
-    rp = str(root.resolve())
     for line in tracked_out.splitlines():
         line = line.strip()
-        if line.startswith(rp + "/"):
-            tracked.add(line[len(rp) + 1:])
+        if line.startswith(REPO_REL + "/"):
+            tracked.add(line[len(REPO_REL) + 1:])
     files = []
     excluded = []
     for p in sorted(root.rglob("*")):
