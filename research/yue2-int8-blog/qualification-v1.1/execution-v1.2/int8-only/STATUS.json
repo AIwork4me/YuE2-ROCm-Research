@@ -1,0 +1,65 @@
+{
+  "acceleration_audit_complete": true,
+  "arms": [
+    "B"
+  ],
+  "blockers": [
+    "B generation 25/384 public, local 21; remaining slots PENDING.",
+    "B ASR repeats 68/1536 ({'transformers-rocm-fallback': 68}); native vLLM qualified=False.",
+    "B candidate metric values 81/1920: PER=17/384, SongBench=17/384, MuQ-MuLan=17/384, AllMusicCaps=17/384, Q3O=13/384",
+    "B selected rows 8/192, five-metric complete 6/192, selected values 38/960.",
+    "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.0016755200922489166; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}; forced_replay_R_B_top1=0.9693877551020408; relative_l2_max=0.05745270693216675; target top1>=0.99,l2<=0.01; historical_full_1154={'relative_l2_max': 0.07348810762749004, 'thresholds_pass': False, 'top1_match_rate': 0.9488734835355286}",
+    "B-only public readback verification receipt pending."
+  ],
+  "blog_claims_approved": false,
+  "campaign": "execution-v1.2/int8-only",
+  "coverage": {
+    "asr_by_backend": {
+      "transformers-rocm-fallback": 68
+    },
+    "asr_planned": 1536,
+    "asr_repeats_B": 68,
+    "candidate_metric_values_B": 81,
+    "candidate_metric_values_planned": 1920,
+    "generation_local_valid_B": 21,
+    "generation_planned_B": 384,
+    "generation_public_unique_B": 25,
+    "metric_counts": {
+      "AllMusicCaps": 17,
+      "MuQ-MuLan": 17,
+      "PER": 17,
+      "Q3O": 13,
+      "SongBench": 17
+    },
+    "new_A_jobs": 0,
+    "selected_B_rows": 8,
+    "selected_complete_five_B": 6,
+    "selected_metric_counts": {
+      "AllMusicCaps": 8,
+      "MuQ-MuLan": 8,
+      "PER": 8,
+      "Q3O": 6,
+      "SongBench": 8
+    },
+    "selected_metric_values_B": 38,
+    "selected_metric_values_planned": 960,
+    "selected_planned": 192
+  },
+  "gates": {
+    "ACCELERATION_AUDIT": "PASS",
+    "ASR_FULL": "PARTIAL",
+    "BLOG_READY": "BLOCKED",
+    "EXTENDED_EVAL": "PARTIAL",
+    "GEN_FULL": "PARTIAL",
+    "NATIVE_PER": "FAIL",
+    "NUMERICS": "FAIL",
+    "REMOTE_VERIFIED": "PENDING",
+    "STANDARD_EVAL": "PARTIAL"
+  },
+  "latest_verified_commit": null,
+  "latest_verified_receipt_sha256": null,
+  "native_per_qualified": false,
+  "numeric_lossless_thresholds_met": false,
+  "schema": "yue2-qual-b-only-status/1",
+  "updated_utc": "2026-12-24T12:27:38Z"
+}

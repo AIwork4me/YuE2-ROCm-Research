@@ -1,0 +1,570 @@
+{
+  "schema": "yue2-qual-isa-verification/1",
+  "recorded_utc": "2026-12-23T21:37:35Z",
+  "layers": [
+    "SOURCE",
+    "STATIC_ISA",
+    "REAL_DISPATCH",
+    "EXECUTED_OPCODE"
+  ],
+  "source": {
+    "manifest": "evidence/isa/source_manifest.json",
+    "manifest_sha256": "ea27d03dd7aad2a54ba75b0846cebf3dc2e08eb145463b2b8812b410ae8d24a3",
+    "pinned_sglang_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
+    "block_int8_gemv_cu_sha256": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+    "hip_compat_h_sha256": "b49f2d37cd4c9229a1af3552969e57219734d1ff39c3379e63be0569a82c46bb",
+    "dp4a_alias": "gpu::dp4a -> amdgpu::dp4a -> amd_mixed_dot(char4,char4,int32,bool=false) -> v_dot4_i32_i8",
+    "installed_hip_math_header_sha256": "a8fd59ee8aabec59d2ac8bc13d72783c09dea8b7d6adaf86e6a64f068ff728af"
+  },
+  "static_isa": {
+    "dot4_verified": true,
+    "formal_int8_symbol": "_ZN12_GLOBAL__N_122gemv_int8_block_kernelEPKaS1_PKfS3_P14__hip_bfloat16ii",
+    "code_object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+    "elf_target": "gfx1100",
+    "elf_machine": 224,
+    "elf_flags": "0x41",
+    "static_dot4_instruction_count": 16,
+    "static_wmma_int8_instruction_count": 0,
+    "dot4_opcode": "v_dot4_i32_i8",
+    "dot4_signedness": "signed int8 x signed int8 -> signed int32 accumulate (i8, not iu8/unsigned mix)",
+    "dot4_address_range": [
+      "0x2648",
+      "0x2860"
+    ],
+    "inner_loop_range": [
+      "0x2570",
+      "0x287C"
+    ],
+    "disassembly_file": "evidence/isa/B_int8_gemv.disasm.txt",
+    "disassembly_sha256": "de51f6ff509ecc70d7645755fc9e4c6c036737432c21c461aa347218aec31c4c",
+    "quant_kernel_disassembly_file": "evidence/isa/B_fused_quant.disasm.txt",
+    "bf16_kernel_disassembly_file": "evidence/isa/A_bf16_gemv.disasm.txt",
+    "bf16_kernel_dot4_count": 0,
+    "bf16_kernel_wmma_count": 0,
+    "fallback_checked": "no scalar/unpacked or BF16 fallback inside the dispatched INT8 GEMV symbol; final convert is INT32->FLOAT scale/FMA->BF16 store"
+  },
+  "real_dispatch": {
+    "traces": {
+      "A": {
+        "request_id": "b7c09cf6-3cf1-4098-9f8a-73b255b05096",
+        "server_pid": 415110,
+        "request_started_utc": "2026-12-23T21:32:16.803499+00:00",
+        "request_finished_utc": "2026-12-23T21:32:20.448685+00:00",
+        "identity_digest": "32c76dfceb8fed0bb91bb55571709df7f4bf2d504dc45409b6d4ff24eb2ef7de",
+        "profiler": "rocprofv3 --runtime-trace --output-format csv",
+        "formal_window_monotonic_ns": [
+          1133679769266564,
+          1133683414473298
+        ],
+        "reconciliation": {
+          "raw_trace_events": 482139,
+          "raw_kernel_csv_rows": 482139,
+          "rows_outside_formal_window": 245141,
+          "gpu_events_filtered": 236998,
+          "exported_gpu_event_rows": 236998,
+          "summary_kernel_dispatch_sum": 236998,
+          "unique_gpu_kernel_names": 112,
+          "export_sha256": "b11569bd63d1dd1f7b96bcd5fd58b428e571ecd727982d72d1e0f41c224520aa",
+          "export_bytes": 6518021
+        },
+        "gpu_timeline": {
+          "first_event_start_ns": 1133679773108082,
+          "last_event_end_ns": 1133683405437361,
+          "gpu_busy_union_us": 2491944.416,
+          "sum_kernel_durations_us": 2491944.449,
+          "overlap_avoided_us": 0.033,
+          "stream_aliases": {
+            "0": "stream_0"
+          }
+        },
+        "decode_counts": {
+          "abc_output_tokens": 32,
+          "semantic_output_tokens": 64,
+          "decode_steps_reported": 96,
+          "int8_gemv_launches_total": 0,
+          "fused_quant_launches_total": 0,
+          "bf16_gemv_launches_total": 19701,
+          "int8_gemv_per_decode_step": 0.0,
+          "fused_quant_per_decode_step": 0.0,
+          "int8_gemv_duration_us": 0,
+          "fused_quant_duration_us": 0
+        },
+        "stage_timing_response": {
+          "abc_seconds": 0.7136943149380386,
+          "transition_seconds": 0.04536093887872994,
+          "semantic_seconds": 1.3830871349200606,
+          "nar_seconds": 1.4528348369058222,
+          "ar_total_seconds": 2.14350376999937,
+          "vae_decode_seconds": 0.035806210013106465,
+          "vae_write_seconds": 0.0035055179614573717
+        },
+        "registry_file": "evidence/isa/registry_load_A.jsonl",
+        "registry_sha256": "680d733954016332b6605a87a2a498adc3f579a1842fa9703244e967649c888e",
+        "registered_symbols": [
+          {
+            "mangled": "_ZN12_GLOBAL__N_116gemv_bf16_kernelEPK14__hip_bfloat16S2_PS0_ii",
+            "demangled": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "handles": [
+              "0x2b5f9a00"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 19701,
+            "dispatch_total_us_formal_window": 885158.167
+          }
+        ],
+        "worker_pids": [
+          415587
+        ],
+        "registry_loaded_events_count": 2,
+        "top_kernels_by_time": [
+          {
+            "kernel": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "count": 19701,
+            "total_us": 885158.167,
+            "avg_us": 44.93
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT2_32_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB2_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 556923.913,
+            "avg_us": 310.783
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 225722.413,
+            "avg_us": 125.961
+          },
+          {
+            "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1})",
+            "count": 41542,
+            "total_us": 140266.313,
+            "avg_us": 3.376
+          },
+          {
+            "kernel": "attn_fwd",
+            "count": 4620,
+            "total_us": 94006.748,
+            "avg_us": 20.348
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU32_SUM0_SUS256_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM8",
+            "count": 1792,
+            "total_us": 78928.557,
+            "avg_us": 44.045
+          },
+          {
+            "kernel": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+            "count": 11413,
+            "total_us": 49945.356,
+            "avg_us": 4.376
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU32_SUM0_SUS128_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1856,
+            "total_us": 46702.093,
+            "avg_us": 25.163
+          }
+        ]
+      },
+      "R": {
+        "request_id": "3ca24d4a-fa83-411e-b601-96a68acd8fcc",
+        "server_pid": 416845,
+        "request_started_utc": "2026-12-23T21:34:32.839984+00:00",
+        "request_finished_utc": "2026-12-23T21:34:37.029629+00:00",
+        "identity_digest": "47981c039c53a515cad54dc3b20a510d58dc41125c93394386f2caaf8b99f792",
+        "profiler": "rocprofv3 --runtime-trace --output-format csv",
+        "formal_window_monotonic_ns": [
+          1133815805752284,
+          1133819995417518
+        ],
+        "reconciliation": {
+          "raw_trace_events": 726800,
+          "raw_kernel_csv_rows": 726800,
+          "rows_outside_formal_window": 369902,
+          "gpu_events_filtered": 356898,
+          "exported_gpu_event_rows": 356898,
+          "summary_kernel_dispatch_sum": 356898,
+          "unique_gpu_kernel_names": 118,
+          "export_sha256": "ebf5de0b00b40107a441d50726ccf8de2752ca8b11359915db4d5bc78692282e",
+          "export_bytes": 11134501
+        },
+        "gpu_timeline": {
+          "first_event_start_ns": 1133815809418076,
+          "last_event_end_ns": 1133819986203878,
+          "gpu_busy_union_us": 2568491.585,
+          "sum_kernel_durations_us": 2568491.664,
+          "overlap_avoided_us": 0.079,
+          "stream_aliases": {
+            "0": "stream_0"
+          }
+        },
+        "decode_counts": {
+          "abc_output_tokens": 32,
+          "semantic_output_tokens": 64,
+          "decode_steps_reported": 96,
+          "int8_gemv_launches_total": 16500,
+          "fused_quant_launches_total": 0,
+          "bf16_gemv_launches_total": 3201,
+          "int8_gemv_per_decode_step": 171.875,
+          "fused_quant_per_decode_step": 0.0,
+          "int8_gemv_duration_us": 509698.048,
+          "fused_quant_duration_us": 0
+        },
+        "stage_timing_response": {
+          "abc_seconds": 0.8558783309999853,
+          "transition_seconds": 0.05751634086482227,
+          "semantic_seconds": 1.6914735028985888,
+          "nar_seconds": 1.538789113983512,
+          "ar_total_seconds": 2.6063638259656727,
+          "vae_decode_seconds": 0.031598126981407404,
+          "vae_write_seconds": 0.0035453769378364086
+        },
+        "registry_file": "evidence/isa/registry_load_R.jsonl",
+        "registry_sha256": "9f2a79b2d255bffb744783c2c74d50e1da66127314eeb060967ca73de36dec91",
+        "registered_symbols": [
+          {
+            "mangled": "_ZN12_GLOBAL__N_116gemv_bf16_kernelEPK14__hip_bfloat16S2_PS0_ii",
+            "demangled": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "handles": [
+              "0x4834a150"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 3201,
+            "dispatch_total_us_formal_window": 169008.939
+          },
+          {
+            "mangled": "_ZN12_GLOBAL__N_122gemv_int8_block_kernelEPKaS1_PKfS3_P14__hip_bfloat16ii",
+            "demangled": "(anonymous namespace)::gemv_int8_block_kernel(signed char const*, signed char const*, float const*, float const*, __hip_bfloat16*, int, int)",
+            "handles": [
+              "0x4839af10"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 16500,
+            "dispatch_total_us_formal_window": 509698.048
+          },
+          {
+            "mangled": "_ZN12_GLOBAL__N_124quantize_act_h128_kernelEPK14__hip_bfloat16PaPfif",
+            "demangled": "(anonymous namespace)::quantize_act_h128_kernel(__hip_bfloat16 const*, signed char*, float*, int, float)",
+            "handles": [
+              "0x4839af10"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 0,
+            "dispatch_total_us_formal_window": 0.0
+          }
+        ],
+        "worker_pids": [
+          417322
+        ],
+        "registry_loaded_events_count": 5,
+        "top_kernels_by_time": [
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT2_32_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB2_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 557372.403,
+            "avg_us": 311.034
+          },
+          {
+            "kernel": "(anonymous namespace)::gemv_int8_block_kernel(signed char const*, signed char const*, float const*, float const*, __hip_bfloat16*, int, int)",
+            "count": 16500,
+            "total_us": 509698.048,
+            "avg_us": 30.891
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 226192.931,
+            "avg_us": 126.224
+          },
+          {
+            "kernel": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "count": 3201,
+            "total_us": 169008.939,
+            "avg_us": 52.799
+          },
+          {
+            "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1})",
+            "count": 41542,
+            "total_us": 150995.438,
+            "avg_us": 3.635
+          },
+          {
+            "kernel": "attn_fwd",
+            "count": 4620,
+            "total_us": 94917.799,
+            "avg_us": 20.545
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU32_SUM0_SUS256_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM8",
+            "count": 1792,
+            "total_us": 78964.353,
+            "avg_us": 44.065
+          },
+          {
+            "kernel": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+            "count": 11413,
+            "total_us": 50301.318,
+            "avg_us": 4.407
+          }
+        ]
+      },
+      "B": {
+        "request_id": "7823ab67-da73-4ce7-a2ae-b1657cf6cf2f",
+        "server_pid": 418557,
+        "request_started_utc": "2026-12-23T21:36:54.276677+00:00",
+        "request_finished_utc": "2026-12-23T21:36:57.760867+00:00",
+        "identity_digest": "efd1ec62ae97b68a903ec6c040c6a06f853d77421c09e3a96e5b42e0bb758bdb",
+        "profiler": "rocprofv3 --runtime-trace --output-format csv",
+        "formal_window_monotonic_ns": [
+          1133957242444366,
+          1133960726655551
+        ],
+        "reconciliation": {
+          "raw_trace_events": 505532,
+          "raw_kernel_csv_rows": 505532,
+          "rows_outside_formal_window": 257634,
+          "gpu_events_filtered": 247898,
+          "exported_gpu_event_rows": 247898,
+          "summary_kernel_dispatch_sum": 247898,
+          "unique_gpu_kernel_names": 114,
+          "export_sha256": "4801be9f56b39454b39eeca8a1ffd90c91d6d3a2b47f420782b588092f489670",
+          "export_bytes": 6755760
+        },
+        "gpu_timeline": {
+          "first_event_start_ns": 1133957246078277,
+          "last_event_end_ns": 1133960717277989,
+          "gpu_busy_union_us": 2296617.503,
+          "sum_kernel_durations_us": 2296617.517,
+          "overlap_avoided_us": 0.014,
+          "stream_aliases": {
+            "0": "stream_0"
+          }
+        },
+        "decode_counts": {
+          "abc_output_tokens": 32,
+          "semantic_output_tokens": 64,
+          "decode_steps_reported": 96,
+          "int8_gemv_launches_total": 16500,
+          "fused_quant_launches_total": 10900,
+          "bf16_gemv_launches_total": 3201,
+          "int8_gemv_per_decode_step": 171.875,
+          "fused_quant_per_decode_step": 113.54166666666667,
+          "int8_gemv_duration_us": 510350.886,
+          "fused_quant_duration_us": 19490.167
+        },
+        "stage_timing_response": {
+          "abc_seconds": 0.639117213897407,
+          "transition_seconds": 0.04335646191611886,
+          "semantic_seconds": 1.2743282120209187,
+          "nar_seconds": 1.480996625032276,
+          "ar_total_seconds": 1.9581065690144897,
+          "vae_decode_seconds": 0.03195369406603277,
+          "vae_write_seconds": 0.0036545859184116125
+        },
+        "registry_file": "evidence/isa/registry_load_B.jsonl",
+        "registry_sha256": "c0a1d362288697c261515d88c187b10bb834ab69980d0528f2bcd1119f2e74d0",
+        "registered_symbols": [
+          {
+            "mangled": "_ZN12_GLOBAL__N_116gemv_bf16_kernelEPK14__hip_bfloat16S2_PS0_ii",
+            "demangled": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "handles": [
+              "0x558c35e0"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 3201,
+            "dispatch_total_us_formal_window": 170973.102
+          },
+          {
+            "mangled": "_ZN12_GLOBAL__N_122gemv_int8_block_kernelEPKaS1_PKfS3_P14__hip_bfloat16ii",
+            "demangled": "(anonymous namespace)::gemv_int8_block_kernel(signed char const*, signed char const*, float const*, float const*, __hip_bfloat16*, int, int)",
+            "handles": [
+              "0x558e7d00"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 16500,
+            "dispatch_total_us_formal_window": 510350.886
+          },
+          {
+            "mangled": "_ZN12_GLOBAL__N_124quantize_act_h128_kernelEPK14__hip_bfloat16PaPfif",
+            "demangled": "(anonymous namespace)::quantize_act_h128_kernel(__hip_bfloat16 const*, signed char*, float*, int, float)",
+            "handles": [
+              "0x558e7d00"
+            ],
+            "registry_events": 1,
+            "dispatch_count_formal_window": 10900,
+            "dispatch_total_us_formal_window": 19490.167
+          }
+        ],
+        "worker_pids": [
+          419034
+        ],
+        "registry_loaded_events_count": 5,
+        "top_kernels_by_time": [
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT2_32_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB2_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 557073.954,
+            "avg_us": 310.867
+          },
+          {
+            "kernel": "(anonymous namespace)::gemv_int8_block_kernel(signed char const*, signed char const*, float const*, float const*, __hip_bfloat16*, int, int)",
+            "count": 16500,
+            "total_us": 510350.886,
+            "avg_us": 30.93
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA2_GLVWB2_GRVW2_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU0_SUM0_SUS0_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+            "count": 1792,
+            "total_us": 226121.448,
+            "avg_us": 126.184
+          },
+          {
+            "kernel": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+            "count": 3201,
+            "total_us": 170973.102,
+            "avg_us": 53.412
+          },
+          {
+            "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1})",
+            "count": 41542,
+            "total_us": 138998.504,
+            "avg_us": 3.346
+          },
+          {
+            "kernel": "attn_fwd",
+            "count": 4620,
+            "total_us": 93383.985,
+            "avg_us": 20.213
+          },
+          {
+            "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_AMAS0_BL1_BS1_EPS1_GLVWA8_GLVWB8_GRVW8_GSU1_GSUASB_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LRVW16_MIAV1_MMFGLC_NLCA1_NLCB1_PGR1_PLR1_SIA2_SS1_SU32_SUM0_SUS256_SVW1_TT1_16_TLDS1_UMLDSA1_UMLDSB1_USFGROn1_VAW1_VSn1_VW1_VWB1_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM8",
+            "count": 1792,
+            "total_us": 79155.077,
+            "avg_us": 44.171
+          },
+          {
+            "kernel": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+            "count": 11413,
+            "total_us": 47486.099,
+            "avg_us": 4.161
+          }
+        ]
+      }
+    },
+    "loaded_object_hash_match": true,
+    "loaded_object_hashes_by_arm": {
+      "A": [
+        "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1"
+      ],
+      "R": [
+        "2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9",
+        "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1"
+      ],
+      "B": [
+        "2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9",
+        "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1"
+      ]
+    },
+    "B_int8_symbol_registered_and_dispatched": true,
+    "B_fused_quant_symbol_registered_and_dispatched": true,
+    "A_bf16_symbol_registered_and_dispatched": true,
+    "B_counts": {
+      "abc_output_tokens": 32,
+      "semantic_output_tokens": 64,
+      "decode_steps_reported": 96,
+      "int8_gemv_launches_total": 16500,
+      "fused_quant_launches_total": 10900,
+      "bf16_gemv_launches_total": 3201,
+      "int8_gemv_per_decode_step": 171.875,
+      "fused_quant_per_decode_step": 113.54166666666667,
+      "int8_gemv_duration_us": 510350.886,
+      "fused_quant_duration_us": 19490.167
+    },
+    "R_counts": {
+      "abc_output_tokens": 32,
+      "semantic_output_tokens": 64,
+      "decode_steps_reported": 96,
+      "int8_gemv_launches_total": 16500,
+      "fused_quant_launches_total": 0,
+      "bf16_gemv_launches_total": 3201,
+      "int8_gemv_per_decode_step": 171.875,
+      "fused_quant_per_decode_step": 0.0,
+      "int8_gemv_duration_us": 509698.048,
+      "fused_quant_duration_us": 0
+    },
+    "A_counts": {
+      "abc_output_tokens": 32,
+      "semantic_output_tokens": 64,
+      "decode_steps_reported": 96,
+      "int8_gemv_launches_total": 0,
+      "fused_quant_launches_total": 0,
+      "bf16_gemv_launches_total": 19701,
+      "int8_gemv_per_decode_step": 0.0,
+      "fused_quant_per_decode_step": 0.0,
+      "int8_gemv_duration_us": 0,
+      "fused_quant_duration_us": 0
+    },
+    "counts_are_kernel_launches_not_instruction_executions": true
+  },
+  "executed_opcode": {
+    "status": "INFERRED_FROM_REACHABLE_DISASSEMBLY_AND_REAL_DISPATCH",
+    "pc_level_dynamic_trace_available": false,
+    "dynamic_instruction_execution_count": "UNVERIFIED",
+    "formal_main_path_inferred_opcode": "v_dot4_i32_i8",
+    "formal_main_path_wmma_used": false,
+    "reason": "Exact dispatched symbol body and mandatory inner loop contain only 16 static v_dot4_i32_i8 and zero v_wmma; no alternate WMMA target exists in the extracted gfx1100 code object. Per-PC execution counting is unavailable, so opcode attribution is path-inferred, not a dynamic instruction trace."
+  },
+  "wmma_capability": {
+    "hardware_verified": true,
+    "scope": "standalone hardware/operator test, not used by formal YuE2 kernel",
+    "evidence_file": "evidence/isa/wmma_probe.json",
+    "signed_exact": {
+      "all_exact": true,
+      "checks": {
+        "min_x_min": {
+          "a": -128,
+          "b": -128,
+          "expected": 262144,
+          "got": 262144,
+          "exact_match": true
+        },
+        "max_x_max": {
+          "a": 127,
+          "b": 127,
+          "expected": 258064,
+          "got": 258064,
+          "exact_match": true
+        },
+        "min_x_max": {
+          "a": -128,
+          "b": 127,
+          "expected": -260096,
+          "got": -260096,
+          "exact_match": true
+        },
+        "max_x_min": {
+          "a": 127,
+          "b": -128,
+          "expected": -260096,
+          "got": -260096,
+          "exact_match": true
+        },
+        "random_5x_16x16x64": {
+          "exact_match": true,
+          "max_abs_error": 0,
+          "trials": 5
+        }
+      }
+    },
+    "disassembly_file": "evidence/isa/wmma_probe_gfx1100.disasm.txt",
+    "instruction": "v_wmma_i32_16x16x16_iu8"
+  },
+  "formal_main_path_wmma_used": false,
+  "layers_summary": {
+    "SOURCE": "verified pinned source + actual hipified TU + installed header mapping",
+    "STATIC_ISA": "exact symbol body contains v_dot4_i32_i8 and no WMMA",
+    "REAL_DISPATCH": "real HTTP request trace with registered extension symbol and formal-window dispatch counts",
+    "EXECUTED_OPCODE": "required inner-loop path inferred from reachable disassembly + dispatch; PC-level dynamic count UNVERIFIED"
+  }
+}

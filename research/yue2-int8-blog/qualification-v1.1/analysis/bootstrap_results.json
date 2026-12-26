@@ -1,0 +1,254 @@
+{
+  "schema": "yue2-qual-bootstrap/1",
+  "resamples": 20000,
+  "seed": 74074,
+  "unit": "prompt (both arms + both candidates resampled together)",
+  "candidate_prompt_count": 3,
+  "metrics": {
+    "per": {
+      "selected": {
+        "A": {
+          "point": 9.60108181203516,
+          "n": 2
+        },
+        "B": {
+          "point": 8.519269776876268,
+          "n": 2
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 27.59727236261532,
+          "n": 6
+        },
+        "B": {
+          "point": 10.006761325219744,
+          "n": 4
+        }
+      },
+      "delta_selected": {
+        "point": -1.081812035158892,
+        "ci95_low": -1.7297297297297298,
+        "ci95_high": 0.0,
+        "ci98_one_sided99_low": -1.7297297297297298,
+        "ci98_one_sided99_high": 0.0,
+        "bootstrap_n": 20000
+      },
+      "paired_prompt_count": 2,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 3,
+        "B": 2
+      },
+      "bootstrap_strata": {
+        "zh": 2,
+        "en": 0
+      }
+    },
+    "songbench": {
+      "selected": {
+        "A": {
+          "point": 7.009833267756871,
+          "n": 2
+        },
+        "B": {
+          "point": 6.994877372469221,
+          "n": 2
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 6.751109259469168,
+          "n": 6
+        },
+        "B": {
+          "point": 6.886431847299848,
+          "n": 4
+        }
+      },
+      "delta_selected": {
+        "point": -0.014955895287650733,
+        "ci95_low": -0.03607320785522461,
+        "ci95_high": 0.006161417279924919,
+        "ci98_one_sided99_low": -0.03607320785522461,
+        "ci98_one_sided99_high": 0.006161417279924919,
+        "bootstrap_n": 20000
+      },
+      "paired_prompt_count": 2,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 3,
+        "B": 2
+      },
+      "bootstrap_strata": {
+        "zh": 2,
+        "en": 0
+      }
+    },
+    "mulan": {
+      "selected": {
+        "A": {
+          "point": 0.4765351116657257,
+          "n": 2
+        },
+        "B": {
+          "point": 0.4569150358438492,
+          "n": 2
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 0.444952259461085,
+          "n": 6
+        },
+        "B": {
+          "point": 0.46525030583143234,
+          "n": 4
+        }
+      },
+      "delta_selected": {
+        "point": -0.019620075821876526,
+        "ci95_low": -0.02859756350517273,
+        "ci95_high": -0.010642588138580322,
+        "ci98_one_sided99_low": -0.02859756350517273,
+        "ci98_one_sided99_high": -0.010642588138580322,
+        "bootstrap_n": 20000
+      },
+      "paired_prompt_count": 2,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 3,
+        "B": 2
+      },
+      "bootstrap_strata": {
+        "zh": 2,
+        "en": 0
+      }
+    },
+    "allmusiccaps": {
+      "selected": {
+        "A": {
+          "point": 0.32223935425281525,
+          "n": 2
+        },
+        "B": {
+          "point": 0.3323708176612854,
+          "n": 2
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": 0.29316748678684235,
+          "n": 6
+        },
+        "B": {
+          "point": 0.34771275520324707,
+          "n": 4
+        }
+      },
+      "delta_selected": {
+        "point": 0.010131463408470154,
+        "ci95_low": -0.005496233701705933,
+        "ci95_high": 0.02575916051864624,
+        "ci98_one_sided99_low": -0.005496233701705933,
+        "ci98_one_sided99_high": 0.02575916051864624,
+        "bootstrap_n": 20000
+      },
+      "paired_prompt_count": 2,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 3,
+        "B": 2
+      },
+      "bootstrap_strata": {
+        "zh": 2,
+        "en": 0
+      }
+    },
+    "q3o": {
+      "selected": {
+        "A": {
+          "point": null,
+          "n": 0
+        },
+        "B": {
+          "point": null,
+          "n": 0
+        }
+      },
+      "all_candidates": {
+        "A": {
+          "point": null,
+          "n": 0
+        },
+        "B": {
+          "point": null,
+          "n": 0
+        }
+      },
+      "delta_selected": {},
+      "paired_prompt_count": 0,
+      "required_prompt_count": 192,
+      "complete": false,
+      "available_selected": {
+        "A": 0,
+        "B": 0
+      }
+    }
+  },
+  "noninferiority_reference": {
+    "per": {
+      "limit": 3.0,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 2,
+      "provisional_bound": 0.0
+    },
+    "songbench": {
+      "limit": 0.3,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 2,
+      "provisional_bound": -0.03607320785522461
+    },
+    "q3o": {
+      "limit": 0.25,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 0,
+      "provisional_bound": null
+    },
+    "mulan": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 2,
+      "provisional_bound": -0.02859756350517273
+    },
+    "allmusiccaps": {
+      "limit": 0.03,
+      "passed": null,
+      "complete": false,
+      "reason": "incomplete paired coverage: assessed only at 192/192",
+      "provisional_pair_count": 2,
+      "provisional_bound": -0.005496233701705933
+    }
+  },
+  "all_five_joint_pass": false,
+  "all_five_joint_status": "INCOMPLETE",
+  "paired_selected_intersections": {
+    "per": 2,
+    "songbench": 2,
+    "mulan": 2,
+    "allmusiccaps": 2,
+    "q3o": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "yue2-qual-kernel-evidence-index/1",
+  "profiler": "rocprofv3 --runtime-trace --output-format csv",
+  "arms": {
+    "A": {
+      "summary": "A_summary.json",
+      "events": "A_gpu_events.jsonl.gz",
+      "events_sha256": "da6a45334ffdea154052fb62eef75c30f4217b4ce97bb24341c056d31814be81",
+      "events_bytes": 6501663,
+      "gpu_events": 236998,
+      "int8_gemv_launches": 0,
+      "fused_quant_launches": 0,
+      "bf16_gemv_launches": 19701,
+      "decode_steps": 96
+    },
+    "R": {
+      "summary": "R_summary.json",
+      "events": "R_gpu_events.jsonl.gz",
+      "events_sha256": "aa4a78a821d110a882751cf0d1f24c66085226297d386e811d3ad0e547331586",
+      "events_bytes": 11131942,
+      "gpu_events": 356898,
+      "int8_gemv_launches": 16500,
+      "fused_quant_launches": 0,
+      "bf16_gemv_launches": 3201,
+      "decode_steps": 96
+    },
+    "B": {
+      "summary": "B_summary.json",
+      "events": "B_gpu_events.jsonl.gz",
+      "events_sha256": "8de3c96e1fa13a19b173df7a7ac9e17c1671335620653ca0b5b892411bb03198",
+      "events_bytes": 6777922,
+      "gpu_events": 247898,
+      "int8_gemv_launches": 16500,
+      "fused_quant_launches": 10900,
+      "bf16_gemv_launches": 3201,
+      "decode_steps": 96
+    }
+  }
+}

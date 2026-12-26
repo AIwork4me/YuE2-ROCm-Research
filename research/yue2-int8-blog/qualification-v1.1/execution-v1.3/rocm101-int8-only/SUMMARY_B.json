@@ -1,0 +1,173 @@
+{
+  "aggregates": {
+    "all_384": {
+      "AllMusicCaps_mean": 0.4092872862844767,
+      "AllMusicCaps_n": 384,
+      "MuQ-MuLan_mean": 0.5042835206647093,
+      "MuQ-MuLan_n": 384,
+      "PER_edits": 111312,
+      "PER_micro_pct": 35.881401,
+      "PER_n": 384,
+      "PER_ref_phonemes": 310222,
+      "Q3O_mean": 4.6900168168441505,
+      "Q3O_n": 384,
+      "SongBench_mean": 6.70849825317661,
+      "SongBench_n": 384,
+      "n": 384,
+      "n_expected": 384
+    },
+    "lang_en_candidates": {
+      "AllMusicCaps_mean": 0.42244039426975866,
+      "AllMusicCaps_n": 196,
+      "MuQ-MuLan_mean": 0.49245272797285294,
+      "MuQ-MuLan_n": 196,
+      "PER_edits": 81404,
+      "PER_micro_pct": 49.352508,
+      "PER_n": 196,
+      "PER_ref_phonemes": 164944,
+      "Q3O_mean": 4.704796345443194,
+      "Q3O_n": 196,
+      "SongBench_mean": 6.6414669237748525,
+      "SongBench_n": 196,
+      "n": 196,
+      "n_expected": 196
+    },
+    "lang_en_selected": {
+      "AllMusicCaps_mean": 0.42897754657671466,
+      "AllMusicCaps_n": 98,
+      "MuQ-MuLan_mean": 0.49993458846393896,
+      "MuQ-MuLan_n": 98,
+      "PER_edits": 14372,
+      "PER_micro_pct": 17.426521,
+      "PER_n": 98,
+      "PER_ref_phonemes": 82472,
+      "Q3O_mean": 4.682934226544801,
+      "Q3O_n": 98,
+      "SongBench_mean": 6.6274705572656565,
+      "SongBench_n": 98,
+      "n": 98,
+      "n_expected": 98
+    },
+    "lang_zh_candidates": {
+      "AllMusicCaps_mean": 0.39557447157641673,
+      "AllMusicCaps_n": 188,
+      "MuQ-MuLan_mean": 0.5166177513434532,
+      "MuQ-MuLan_n": 188,
+      "PER_edits": 29908,
+      "PER_micro_pct": 20.586737,
+      "PER_n": 188,
+      "PER_ref_phonemes": 145278,
+      "Q3O_mean": 4.67460837213451,
+      "Q3O_n": 188,
+      "SongBench_mean": 6.778381979574186,
+      "SongBench_n": 188,
+      "n": 188,
+      "n_expected": 188
+    },
+    "lang_zh_selected": {
+      "AllMusicCaps_mean": 0.3951665575199939,
+      "AllMusicCaps_n": 94,
+      "MuQ-MuLan_mean": 0.5228688377649227,
+      "MuQ-MuLan_n": 94,
+      "PER_edits": 12064,
+      "PER_micro_pct": 16.608158,
+      "PER_n": 94,
+      "PER_ref_phonemes": 72639,
+      "Q3O_mean": 4.683862104968419,
+      "Q3O_n": 94,
+      "SongBench_mean": 6.7946569158675825,
+      "SongBench_n": 94,
+      "n": 94,
+      "n_expected": 94
+    },
+    "selected_192": {
+      "AllMusicCaps_mean": 0.41242424985102843,
+      "AllMusicCaps_n": 192,
+      "MuQ-MuLan_mean": 0.5111628146842122,
+      "MuQ-MuLan_n": 192,
+      "PER_edits": 26436,
+      "PER_micro_pct": 17.043279,
+      "PER_n": 192,
+      "PER_ref_phonemes": 155111,
+      "Q3O_mean": 4.683388500356364,
+      "Q3O_n": 192,
+      "SongBench_mean": 6.70932221199785,
+      "SongBench_n": 192,
+      "n": 192,
+      "n_expected": 192
+    }
+  },
+  "arms": [
+    "B"
+  ],
+  "asr": {
+    "backends": {
+      "transformers-rocm-fallback": 1536
+    },
+    "native_vllm_qualified": false,
+    "planned": 1536,
+    "primary_table_backend": "transformers-rocm-fallback",
+    "repeats_total": 1536
+  },
+  "blockers": [
+    "Native ROCm vLLM PER not qualified; primary ASR table is explicitly labeled transformers-rocm-fallback and is never claimed as native vLLM.",
+    "Numerical lossless thresholds not met; do not claim lossless INT8/fused quant. dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}"
+  ],
+  "campaign": "execution-v1.3/rocm101-int8-only",
+  "campaign_id": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate",
+  "gates": {
+    "ACCELERATION_AUDIT": "PASS",
+    "ASR_FULL": "PASS",
+    "BLOG_READY": "BLOCKED",
+    "EXTENDED_EVAL": "PASS",
+    "GEN_FULL": "PASS",
+    "NATIVE_PER": "FAIL",
+    "NUMERICS": "FAIL",
+    "REMOTE_VERIFIED": "PASS",
+    "STANDARD_EVAL": "PASS"
+  },
+  "generation": {
+    "local_valid_B": 384,
+    "new_A_jobs": 0,
+    "planned_B": 384,
+    "public_unique_B": 384
+  },
+  "latest_verified_commit": "ab8b5fca607dee81ec44c141856606844950c734",
+  "latest_verified_receipt_sha256": "46f367342350a3d8ec4aca2f72bbf891ffad3fdec6813318947eaf805f1a4cc8",
+  "metrics": {
+    "candidate_counts": {
+      "AllMusicCaps": 384,
+      "MuQ-MuLan": 384,
+      "PER": 384,
+      "Q3O": 384,
+      "SongBench": 384
+    },
+    "candidate_total": 1920,
+    "planned_candidate_total": 1920,
+    "planned_selected_total": 960,
+    "selected_complete_five": 192,
+    "selected_counts": {
+      "AllMusicCaps": 192,
+      "MuQ-MuLan": 192,
+      "PER": 192,
+      "Q3O": 192,
+      "SongBench": 192
+    },
+    "selected_rows": 192,
+    "selected_total": 960
+  },
+  "numerics_note": "dequant_rel_l2_max=0.002319579478353262; tolerance_check={\"code_agreement_ok\": true, \"code_max_diff_ok\": true, \"dequant_rel_l2_ok\": false, \"edge_scale_rel_diff_ok\": true, \"gemv_exact_ok\": true, \"gemv_rel_l2_ok\": true, \"scale_rel_diff_ok\": true}",
+  "pending_metric_jobs_local": 0,
+  "roster": {
+    "B_projection_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+    "B_rows": 384,
+    "prompt_language_counts": {
+      "en": 98,
+      "zh": 94
+    },
+    "source_rows": 768,
+    "source_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37"
+  },
+  "schema": "yue2-qual-b-only-summary/1",
+  "updated_utc": "2026-12-26T16:19:14Z"
+}

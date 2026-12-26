@@ -1,0 +1,86 @@
+{
+  "A_bf16_gemv": {
+    "symbol": "_ZN12_GLOBAL__N_116gemv_bf16_kernelEPK14__hip_bfloat16S2_PS0_ii",
+    "object_sha256": "ecfdcbf05331557e9e27c2a6407ffef51cafacfb5541c746dbfa29a868d9783a",
+    "code_object_sha256": "ecfdcbf05331557e9e27c2a6407ffef51cafacfb5541c746dbfa29a868d9783a",
+    "disassembly_file": "evidence/isa/A_bf16_gemv.disasm.txt",
+    "disassembly_sha256": "a10da44df805047b2a76efb367534dc62562200f984b4b2befba903e0023746d",
+    "static_instruction_count": 778,
+    "dot4_histogram": {},
+    "wmma_int8_histogram": {},
+    "fma_histogram": {
+      "v_dual_fmac_f32": 6,
+      "v_fmac_f32_e32": 9,
+      "v_fma_f32": 4
+    },
+    "total_static_dot4": 0,
+    "total_static_wmma_int8": 0,
+    "elf": {
+      "magic": "7f454c46",
+      "class": 2,
+      "data_endian": 1,
+      "osabi": 64,
+      "machine": 224,
+      "e_flags": "0x41",
+      "target": "gfx1100",
+      "bytes": 9152,
+      "sha256": "ecfdcbf05331557e9e27c2a6407ffef51cafacfb5541c746dbfa29a868d9783a"
+    }
+  },
+  "B_int8_gemv": {
+    "symbol": "_ZN12_GLOBAL__N_122gemv_int8_block_kernelEPKaS1_PKfS3_P14__hip_bfloat16ii",
+    "object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+    "code_object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+    "disassembly_file": "evidence/isa/B_int8_gemv.disasm.txt",
+    "disassembly_sha256": "de51f6ff509ecc70d7645755fc9e4c6c036737432c21c461aa347218aec31c4c",
+    "static_instruction_count": 655,
+    "dot4_histogram": {
+      "v_dot4_i32_i8": 16
+    },
+    "wmma_int8_histogram": {},
+    "fma_histogram": {
+      "v_fma_f32": 4
+    },
+    "total_static_dot4": 16,
+    "total_static_wmma_int8": 0,
+    "elf": {
+      "magic": "7f454c46",
+      "class": 2,
+      "data_endian": 1,
+      "osabi": 64,
+      "machine": 224,
+      "e_flags": "0x41",
+      "target": "gfx1100",
+      "bytes": 11472,
+      "sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df"
+    }
+  },
+  "B_fused_quant": {
+    "symbol": "_ZN12_GLOBAL__N_124quantize_act_h128_kernelEPK14__hip_bfloat16PaPfif",
+    "object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+    "code_object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+    "disassembly_file": "evidence/isa/B_fused_quant.disasm.txt",
+    "disassembly_sha256": "f0ebd728965a4cc1eaf1bb230190a192cd53c0698cfbd1f9ef9c8b4a692b42e4",
+    "static_instruction_count": 246,
+    "dot4_histogram": {},
+    "wmma_int8_histogram": {},
+    "fma_histogram": {
+      "v_fma_f32": 6,
+      "v_fmac_f32_e32": 4,
+      "v_div_fmas_f32": 2
+    },
+    "total_static_dot4": 0,
+    "total_static_wmma_int8": 0,
+    "elf": {
+      "magic": "7f454c46",
+      "class": 2,
+      "data_endian": 1,
+      "osabi": 64,
+      "machine": 224,
+      "e_flags": "0x41",
+      "target": "gfx1100",
+      "bytes": 11472,
+      "sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df"
+    }
+  }
+}

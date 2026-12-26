@@ -1,0 +1,146 @@
+{
+  "assets": {
+    "base_model": {
+      "bytes": 7261441640,
+      "exists": true,
+      "path": "alias:local-overlay/models/YuE2-3B/model.safetensors",
+      "role": "base YuE2-3B weights",
+      "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9"
+    },
+    "evaluator_python": {
+      "bytes": null,
+      "exists": true,
+      "note": "CPython 3.12.11 and 3.10.18 standalone builds",
+      "path": "alias:local-overlay/eval/python"
+    },
+    "evaluator_root": {
+      "bytes": null,
+      "exists": true,
+      "note": "frozen 2026.09.09.2 patched evaluator + assets; venvs currently bind /opt/venv (ROCm 7.2.4) and must be rebound",
+      "path": "alias:local-overlay/eval/wsb_eval_rocm"
+    },
+    "flash_float_repo": {
+      "bytes": null,
+      "exists": true,
+      "note": "working tree pinned ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0 + 2 modified files for 7.2.4; clean checkout required",
+      "path": "alias:local-overlay/work/flash-float-jit-kernels"
+    },
+    "int8_delta": {
+      "bytes": 1315008944,
+      "exists": true,
+      "path": "alias:local-overlay/models/YuE2-3B-int8-h128/ar_int8.safetensors",
+      "role": "INT8 H128 delta",
+      "sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d"
+    },
+    "q3o_model_dir": {
+      "bytes": 70530602295,
+      "exists": true,
+      "note": "66 GiB hardlinked with evaluation_models; verified 2026-12-24 prior run; 26 files",
+      "path": "alias:local-overlay/models/Qwen3-Omni-30B-A3B-Instruct"
+    },
+    "qwen3_asr_dir": {
+      "bytes": null,
+      "exists": true,
+      "note": "pinned revision 7278e1e7",
+      "path": "alias:local-overlay/eval/wsb_eval_rocm/evaluation_models/hub/models--Qwen--Qwen3-ASR-1.7B"
+    },
+    "sglang_repo": {
+      "bytes": null,
+      "exists": true,
+      "note": "working tree pinned commit 5a105f03787dd0e6cea184fcff3353afa9857534 + ROCm7.2.4 adaptations; clean checkout required",
+      "path": "alias:local-overlay/work/sglang-yue2"
+    },
+    "state_v12": {
+      "bytes": null,
+      "exists": true,
+      "note": "ROCm 7.2.4 execution-v1.2 local state; archived to persistent volume; excluded from v1.3 denominators",
+      "path": "alias:local-overlay/qualification-v1.2"
+    },
+    "state_v12_persistent": {
+      "bytes": null,
+      "exists": true,
+      "note": "full copy of v1.2 ledgers/candidates/scores/logs on NFS",
+      "path": "alias:persistent-volume/rocm724-execution-v1.2"
+    },
+    "vae_default": {
+      "bytes": 530512720,
+      "exists": true,
+      "path": "alias:local-overlay/models/YuE2-Vae/model.safetensors",
+      "role": "default VAE",
+      "sha256": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346"
+    },
+    "vae_legacy": {
+      "bytes": 530512720,
+      "exists": true,
+      "path": "alias:local-overlay/models/YuE2-Vae-legacy/model.safetensors",
+      "role": "legacy VAE (formal)",
+      "sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+    },
+    "wildsongbench_manifest": {
+      "bytes": 773862,
+      "exists": true,
+      "path": "alias:local-overlay/models/WildSongBench/benchmark/reproduction_manifest.jsonl",
+      "role": "WSB restricted manifest",
+      "sha256": "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0"
+    },
+    "wildsongbench_prompts": {
+      "bytes": 367690,
+      "exists": true,
+      "path": "alias:local-overlay/models/WildSongBench/prompts.jsonl",
+      "role": "WSB prompts",
+      "sha256": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326"
+    },
+    "wsb_evaluator_bundle": {
+      "bytes": 505834965,
+      "exists": true,
+      "path": "alias:local-overlay/models/WildSongBench/evaluation/wsb_metrics.tar.gz",
+      "role": "frozen evaluator bundle",
+      "sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd"
+    }
+  },
+  "new_environment_target": {
+    "hip": "7.16.26385",
+    "isolation": "no --system-site-packages; clean env; new caches",
+    "rocm": "10.1.0",
+    "root": "alias:local-overlay/yue2-rocm101",
+    "torch": "2.14.0+rocm10.1.0",
+    "venv": "alias:local-overlay/yue2-rocm101/venv"
+  },
+  "old_environment_seen": {
+    "hip": "7.2.53211",
+    "policy": "FORBIDDEN for v1.3 formal generation/scoring/performance",
+    "python": "/opt/venv/bin/python3",
+    "rocm_root": "/opt/rocm-7.2.4",
+    "torch": "2.10.0+rocm7.2.4.git3d3aa833"
+  },
+  "platform": {
+    "cpu": "AMD EPYC 9334 32-Core (128 threads visible)",
+    "gpu": "AMD Radeon PRO W7900D (gfx1100, 48GB)",
+    "kernel": "6.8.0-79-generic",
+    "os": "Ubuntu 24.04.4 LTS",
+    "ram_bytes": 540696518656
+  },
+  "processes": {
+    "active_project_gpu_processes": [],
+    "gpu_lock_contents": "incremental-scoring 137563 (stale; not used by v1.3 state root)",
+    "gpu_smi": "GPU use 0%, VRAM 0% at audit",
+    "stale_supervisor_pid": 137563,
+    "stale_supervisor_state": "zombie (Z), not consuming GPU"
+  },
+  "protected_backups": {
+    "historical_commit_extract": "repository/research/yue2-int8-blog/qualification-v1.1/execution-v1.3/rocm101-int8-only/historical-71164b1",
+    "historical_raw": "alias:persistent-volume/raw",
+    "historical_verification": "alias:persistent-volume/verification",
+    "v1.2_state": "alias:persistent-volume/rocm724-execution-v1.2"
+  },
+  "recorded_utc": "2026-12-24T13:19:03Z",
+  "repo": {
+    "branch": "validation/yue2-int8-blog-w7900",
+    "historical_verified_commit": "71164b1e610f31f38733f2b64540e858b38708c6",
+    "remote_head": "fd92627bb515db1d1e4a9e968168d66c8c3e43f6",
+    "snapshot_dir": "alias:snapshot-worktree",
+    "url": "https://github.com/AIwork4me/YuE2-ROCm-Research",
+    "working_dir": "repository"
+  },
+  "schema": "yue2-qual-pre-migration-manifest/1"
+}

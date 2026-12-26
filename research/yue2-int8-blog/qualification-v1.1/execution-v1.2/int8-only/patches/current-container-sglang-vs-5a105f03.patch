@@ -1,0 +1,1137 @@
+--- a/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
++++ b/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
+@@ -89,8 +89,80 @@
+   const auto rc = cudaGetLastError();
+   TORCH_CHECK(rc == cudaSuccess, "gemv_int8_block launch failed: ", cudaGetErrorString(rc));
+ }
++
++__device__ __forceinline__ float warp_max(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) v = fmaxf(v, __shfl_down_sync(0xffffffff, v, off, 32));
++  return v;
++}
++
++// Fused normalized-Hadamard-128 rotation + per-128-block int8 activation
++// quantization.  One 128-thread CTA handles one 128-element channel block.
++// The butterfly reproduces the exact real-valued Sylvester transform; the
++// kernel multiplies by the bf16-rounded 1/sqrt(128) coefficient used by the
++// Python reference and rounds the rotated values to bf16 before absmax/quant,
++// matching the exported checkpoint's arithmetic contract.
++__global__ __launch_bounds__(kThreads) void quantize_act_h128_kernel(
++    const __nv_bfloat16* __restrict__ x,
++    int8_t* __restrict__ q,
++    float* __restrict__ scale_out,
++    int K, float hcoeff) {
++  __shared__ float buf[2][kBlock];
++  __shared__ float warp_maxes[kWarps];
++  const int b = blockIdx.x;
++  const int t = threadIdx.x;
++  const int base = b * kBlock;
++  buf[0][t] = static_cast<float>(x[base + t]);
++  int cur = 0;
++  for (int stride = 1; stride < kBlock; stride <<= 1) {
++    __syncthreads();
++    const float self = buf[cur][t];
++    const float partner = buf[cur][t ^ stride];
++    const int nxt = cur ^ 1;
++    buf[nxt][t] = (t & stride) ? (partner - self) : (self + partner);
++    cur = nxt;
++  }
++  __syncthreads();
++  const float rotated_bf16 = static_cast<float>(
++      static_cast<__nv_bfloat16>(buf[cur][t] * hcoeff));
++  float av = fabsf(rotated_bf16);
++  av = warp_max(av);
++  const int warp = t >> 5;
++  const int lane = t & 31;
++  if (lane == 0) warp_maxes[warp] = av;
++  __syncthreads();
++  float amax = warp_maxes[0];
++#pragma unroll
++  for (int w = 1; w < kWarps; ++w) amax = fmaxf(amax, warp_maxes[w]);
++  const float scale = fmaxf(amax, 1e-8f) / 127.0f;
++  if (t == 0) scale_out[b] = scale;
++  float qf = rotated_bf16 / scale;
++  int qi = __float2int_rn(qf);
++  qi = qi < -127 ? -127 : (qi > 127 ? 127 : qi);
++  q[base + t] = static_cast<int8_t>(qi);
++}
++
++void quantize_act_h128(at::Tensor x, at::Tensor q, at::Tensor scale, double hcoeff) {
++  TORCH_CHECK(x.is_cuda() && q.is_cuda() && scale.is_cuda());
++  TORCH_CHECK(x.scalar_type() == at::kBFloat16 && q.scalar_type() == at::kChar &&
++              scale.scalar_type() == at::kFloat);
++  TORCH_CHECK(x.is_contiguous() && q.is_contiguous() && scale.is_contiguous());
++  TORCH_CHECK(x.dim() == 2 && x.size(0) == 1);
++  const int K = x.size(1);
++  TORCH_CHECK(K % kBlock == 0 && q.numel() == K && scale.numel() == K / kBlock);
++  cudaStream_t stream = c10::cuda::getCurrentCUDAStream().stream();
++  quantize_act_h128_kernel<<<K / kBlock, kBlock, 0, stream>>>(
++      reinterpret_cast<const __nv_bfloat16*>(x.data_ptr()),
++      reinterpret_cast<int8_t*>(q.data_ptr()),
++      reinterpret_cast<float*>(scale.data_ptr()),
++      K, static_cast<float>(hcoeff));
++  const auto rc = cudaGetLastError();
++  TORCH_CHECK(rc == cudaSuccess, "quantize_act_h128 launch failed: ", cudaGetErrorString(rc));
++}
+ }  // namespace
+ 
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_int8_block, "int8 dp4a block-scale GEMV");
++  m.def("quantize_act_h128", &quantize_act_h128,
++        "fused H128 rotation + block int8 activation quantization");
+ }
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -112,22 +112,39 @@
+         self.max_tokens, self.branches = int(max_tokens), len(prefixes)
+         self.capacity = max(map(len, prefixes)) + self.max_tokens
+         self.capture, self.graph, self.output = capture, None, None
+-        if attention_backend not in {"auto", "flash", "cudnn", "sdpa"}:
+-            raise ValueError("attention_backend must be auto, flash, cudnn, or sdpa")
++        if attention_backend not in {"auto", "flash", "flash_sliced", "cudnn", "sdpa"}:
++            raise ValueError("attention_backend must be auto, flash, flash_sliced, cudnn, or sdpa")
+         fused = self.device.type == "cuda" and self.dtype in {torch.bfloat16, torch.float16} and config.head_dim % 8 == 0
+         flash = fused and config.head_dim <= 256 and hasattr(torch.ops.aten, "_flash_attention_forward") and (
+             "seqused_k" in str(torch.ops.aten._flash_attention_forward.default._schema))
++        rocm_flash_mode = os.environ.get("SGLANG_YUE2_ROCM_ATEN_FLASH", "sliced")
++        rocm_flash_sliced = False
++        if torch.version.hip is not None:
++            if rocm_flash_mode == "sliced":
++                # ROCm 7.x PyTorch CK flash attention rejects non-null
++                # seqused_k ("mha_varlen_fwd: seqused_k must be nullopt").
++                # Use the same native FlashAttention kernel eagerly on a
++                # per-step slice of the exact visible KV prefix (no mask, no
++                # extra copy for B=1) with seqused_k=None. Semantics and
++                # kernel family match the frozen flash path.
++                rocm_flash_sliced = bool(flash and self.branches == 1)
++                flash = False
++            elif rocm_flash_mode != "1":
++                flash = False
+         # Torch 2.10 is pinned by the package. Its native variable-length FA
+         # accepts GPU effective lengths; the public masked SDPA can select a
+         # much slower math kernel. Keep a cuDNN/public-SDPA fallback explicit.
+         if attention_backend == "auto":
+             if torch.version.hip is not None:
+-                # gfx1151: native ATen varlen attention honours seqused_k and
+-                # is graph-capturable; use it instead of the capacity-wide
+-                # boolean-mask SDPA path.
+-                attention_backend = "flash" if flash else "sdpa"
++                if rocm_flash_sliced:
++                    attention_backend = "flash_sliced"
++                else:
++                    attention_backend = "flash" if flash else "sdpa"
+             else:
+                 attention_backend = "flash" if flash else "cudnn" if fused and torch.backends.cudnn.is_available() else "sdpa"
++        if attention_backend == "flash_sliced":
++            if not rocm_flash_sliced:
++                raise ValueError("flash_sliced requires single-branch ROCm native FlashAttention support")
+         if attention_backend == "flash" and not flash:
+             raise ValueError("Pinned PyTorch variable-length CUDA FlashAttention is unavailable")
+         if attention_backend == "cudnn" and not (fused and torch.backends.cudnn.is_available()):
+@@ -139,7 +156,7 @@
+         eager_mode = os.environ.get("SGLANG_YUE2_EAGER_DECODE", "auto")
+         self.eager_decode = eager_mode == "1" or (
+             eager_mode == "auto" and torch.version.hip is not None
+-            and self.attention_backend == "sdpa")
++            and self.attention_backend in {"sdpa", "flash_sliced"})
+         if self.eager_decode:
+             self.capture = False
+         self.ready, self.closed, self.steps = False, False, 0
+@@ -183,7 +200,7 @@
+ 
+     def _decode_used(self):
+         """KV slice lengths for the next eager decode, or None for the mask."""
+-        if self.attention_backend == "flash":
++        if self.attention_backend in {"flash", "flash_sliced"}:
+             return None
+         return [length + self.steps + 1 for length in self.prefix_lengths]
+ 
+@@ -222,11 +239,16 @@
+         cos, sin = backbone.rotary_emb(self.positions[:, None])
+         x = backbone.embed_tokens(self.tokens)
+         visible = None
+-        if used is None and self.attention_backend != "flash":
++        if used is None and self.attention_backend not in {"flash", "flash_sliced"}:
+             visible = (self.key_positions[None, :] <= self.positions[:, None])[:, None, None, :]
+         used_lengths = None
+         if self.attention_backend == "flash":
+             used_lengths = (self.positions + 1).to(torch.int32)
++        if self.attention_backend == "flash_sliced":
++            sliced_used_lengths = [length + self.steps + 1 for length in self.prefix_lengths]
++            if max(sliced_used_lengths) > self.capacity:
++                raise RuntimeError("flash_sliced used length exceeds capacity")
++            sliced_cu_k = torch.tensor([0, sliced_used_lengths[0]], device=self.device, dtype=torch.int32)
+         config = self.model.config
+         slots = self.positions[:, None, None, None].expand(
+             self.branches, 1, config.num_key_value_heads, config.head_dim)
+@@ -258,6 +280,18 @@
+                     values.view(-1, config.num_key_value_heads, config.head_dim),
+                     self.cu_q, self.cu_k, 1, self.capacity,
+                     seqused_k=used_lengths)[:, None]
++            elif self.attention_backend == "flash_sliced":
++                used_k = sliced_used_lengths[0]
++                kv = keys[0, :used_k]
++                vv = values[0, :used_k]
++                if not kv.is_contiguous():
++                    kv = kv.contiguous()
++                if not vv.is_contiguous():
++                    vv = vv.contiguous()
++                h = varlen_attention(
++                    q[:, 0], kv, vv,
++                    self.cu_q, sliced_cu_k, 1, used_k,
++                    seqused_k=None)[:, None]
+             elif self.attention_backend == "cudnn":
+                 from torch.nn.attention import SDPBackend, sdpa_kernel
+                 with sdpa_kernel(SDPBackend.CUDNN_ATTENTION):
+--- a/python/sglang/srt/models/yue2/int8_h128.py
++++ b/python/sglang/srt/models/yue2/int8_h128.py
+@@ -19,6 +19,7 @@
+ """
+ from __future__ import annotations
+ 
++import hashlib
+ import math
+ import os
+ import weakref
+@@ -31,6 +32,27 @@
+ _MODULE = None
+ _BLOCK = 128
+ _HADAMARD = None
++_H128_COEFF = float(torch.tensor(1.0 / math.sqrt(_BLOCK), dtype=torch.bfloat16).item())
++_QUANT_DISPATCH = None
++_DISPATCH_ENV = None
++_SCALE_MIN = 1e-8
++
++
++def _activation_scale(amax: torch.Tensor) -> torch.Tensor:
++    """Single scale contract shared by Python and fused HIP quantization."""
++    return amax.clamp_min(_SCALE_MIN) / 127.0
++
++
++def _fused_quant_requested() -> bool:
++    raw = os.environ.get("SGLANG_YUE2_INT8_FUSED_QUANT", "1").strip().lower()
++    if raw in {"1", "on", "true", "yes"}:
++        return True
++    if raw in {"0", "off", "false", "no"}:
++        return False
++    raise ValueError(
++        "SGLANG_YUE2_INT8_FUSED_QUANT must be 0/1 (or on/off), "
++        f"got {os.environ.get('SGLANG_YUE2_INT8_FUSED_QUANT')!r}"
++    )
+ 
+ 
+ def enabled() -> bool:
+@@ -64,6 +86,15 @@
+     return (x.view(x.shape[0], -1, h.shape[0]) @ hh).view(x.shape[0], -1)
+ 
+ 
++def _extension_version() -> str:
++    """Version key for the compiled extension cache (source + module contract)."""
++    src = Path(__file__).resolve().parent / "csrc" / "block_int8_gemv.cu"
++    h = hashlib.sha256()
++    h.update(src.read_bytes())
++    h.update(b"|yue2-int8-ext-v2|scale=max(amax,1e-8)/127|quantize_act_h128")
++    return h.hexdigest()[:16]
++
++
+ def _module():
+     global _MODULE
+     if _MODULE is None:
+@@ -77,7 +108,7 @@
+                 f"--offload-arch={torch.cuda.get_device_properties(0).gcnArchName.split(':')[0]}",
+             ]
+         _MODULE = load(
+-            name="yue2_int8_block_gemv",
++            name=f"yue2_int8_block_gemv_{_extension_version()}",
+             sources=[str(src)],
+             extra_cflags=["-O2"],
+             extra_cuda_cflags=cuda_flags,
+@@ -86,16 +117,76 @@
+     return _MODULE
+ 
+ 
++def resolve_quant_dispatch(force: bool = False) -> dict:
++    """Resolve and freeze fused-vs-reference activation quantization once.
++
++    Must run before graph capture. ``SGLANG_YUE2_INT8_FUSED_QUANT=0`` never
++    probes or launches the fused kernel (including warmup). Explicit ``=1``
++    requires the compiled extension to export ``quantize_act_h128``; a missing
++    symbol is a hard error rather than a silent fallback.
++    """
++    global _QUANT_DISPATCH, _DISPATCH_ENV
++    raw = os.environ.get("SGLANG_YUE2_INT8_FUSED_QUANT", "1")
++    if _QUANT_DISPATCH is not None and not force and _DISPATCH_ENV == raw:
++        return _QUANT_DISPATCH
++    requested = _fused_quant_requested()
++    mod = _module()
++    quant = getattr(mod, "quantize_act_h128", None) if requested else None
++    if requested and not callable(quant):
++        raise RuntimeError(
++            "SGLANG_YUE2_INT8_FUSED_QUANT=1 but compiled extension "
++            f"{mod.__name__} does not export quantize_act_h128"
++        )
++    if _DISPATCH_ENV != raw:
++        Int8H128Linear._act_cache = None
++        _DISPATCH_ENV = raw
++    _QUANT_DISPATCH = {
++        "mode": "fused" if requested else "reference",
++        "fused": bool(requested),
++        "requested": raw,
++        "symbol": "quantize_act_h128" if requested else None,
++        "extension_name": getattr(mod, "__name__", None),
++        "extension_file": getattr(mod, "__file__", None),
++        "extension_version": _extension_version(),
++    }
++    return _QUANT_DISPATCH
++
++
++def quant_dispatch() -> dict:
++    if _QUANT_DISPATCH is None:
++        return resolve_quant_dispatch()
++    return _QUANT_DISPATCH
++
++
++def runtime_identity() -> dict:
++    """Serializable in-process INT8/JIT dispatch state for receipts."""
++    mod = _MODULE
++    return {
++        "int8_enabled": enabled(),
++        "quant_dispatch": dict(_QUANT_DISPATCH) if _QUANT_DISPATCH else None,
++        "patch_info": {k: v for k, v in PATCH_INFO.items() if k != "quant_config"},
++        "patch_quant_config_keep": (PATCH_INFO.get("quant_config") or {}).get("keep_bf16"),
++        "patch_quant_config_scope": (PATCH_INFO.get("quant_config") or {}).get("scope"),
++        "extension_name": getattr(mod, "__name__", None) if mod is not None else None,
++        "extension_file": getattr(mod, "__file__", None) if mod is not None else None,
++        "extension_symbols": (
++            {name: callable(getattr(mod, name, None))
++             for name in ("linear", "quantize_act_h128")}
++            if mod is not None else {}
++        ),
++    }
++
++
+ def build() -> bool:
+     if not enabled():
+         return False
+-    _module()
++    resolve_quant_dispatch()
+     return True
+ 
+ 
+ def _quantize_weight(weight: torch.Tensor, h: torch.Tensor):
+     rotated = _rotate(weight.float(), h).to(torch.bfloat16)
+-    scale = rotated.float().abs().amax(dim=1, keepdim=True).clamp_min(1e-8) / 127.0
++    scale = _activation_scale(rotated.float().abs().amax(dim=1, keepdim=True))
+     q = torch.round(rotated.float() / scale).clamp(-127, 127).to(torch.int8)
+     return q, scale.squeeze(1).float()
+ 
+@@ -103,11 +194,34 @@
+ def _quantize_activation(x: torch.Tensor, h: torch.Tensor):
+     rotated = _rotate(x.to(torch.bfloat16), h)
+     blocks = rotated.view(1, -1, h.shape[0])
+-    scale = blocks.float().abs().amax(dim=2, keepdim=True).clamp_min(1e-8) / 127.0
++    scale = _activation_scale(blocks.float().abs().amax(dim=2, keepdim=True))
+     q = torch.round(blocks.float() / scale).clamp(-127, 127).to(torch.int8)
+     return q.view(1, -1), scale.view(-1).float()
+ 
+ 
++def _quantize_activation_fused(x: torch.Tensor, h: torch.Tensor, module_fn):
++    xb = x.to(torch.bfloat16)
++    if xb.numel() != xb.shape[-1] or xb.shape[-1] % h.shape[0]:
++        raise ValueError("fused activation quantization requires a flat [1,K] tensor")
++    k = xb.shape[-1]
++    mod = module_fn()
++    quant = getattr(mod, "quantize_act_h128", None)
++    if not callable(quant):
++        raise RuntimeError("fused activation quantization symbol is unavailable")
++    out = torch.empty((1, k), dtype=torch.int8, device=xb.device)
++    scale = torch.empty((k // h.shape[0],), dtype=torch.float32, device=xb.device)
++    quant(xb.reshape(1, k), out, scale, _H128_COEFF)
++    return out, scale
++
++
++def _quantize_activation_fast(x: torch.Tensor, h: torch.Tensor, module_fn):
++    """Dispatch activation quantization using the frozen process mode."""
++    dispatch = quant_dispatch()
++    if not dispatch["fused"]:
++        return _quantize_activation(x, h)
++    return _quantize_activation_fused(x, h, module_fn)
++
++
+ class Int8H128Linear(nn.Linear):
+     """nn.Linear with an int8 decode fast path and a bf16 prefill fallback."""
+ 
+@@ -120,17 +234,20 @@
+     _act_cache = None
+ 
+     def _quantized_input(self, x: torch.Tensor, flat: torch.Tensor):
++        dispatch_key = quant_dispatch()["mode"]
+         cached = Int8H128Linear._act_cache
+         if (
+             cached is not None
+             and cached[0]() is x
+             and cached[1] == x.data_ptr()
++            and cached[2] == dispatch_key
+         ):
+-            return cached[2], cached[3]
++            return cached[3], cached[4]
+         h = self._h if self._h is not None else hadamard(_BLOCK, x.device)
+         self._h = h
+-        xq, xscale = _quantize_activation(flat, h)
+-        Int8H128Linear._act_cache = (weakref.ref(x), x.data_ptr(), xq, xscale)
++        xq, xscale = _quantize_activation_fast(flat, h, _module)
++        Int8H128Linear._act_cache = (
++            weakref.ref(x), x.data_ptr(), dispatch_key, xq, xscale)
+         return xq, xscale
+ 
+     def forward(self, x: torch.Tensor) -> torch.Tensor:
+@@ -150,14 +267,53 @@
+         return F.linear(x, self.weight, self.bias)
+ 
+ 
++def _prewarm_quant_kernel(module, device, h):
++    """Launch the fused quant kernel once outside graph capture.
++
++    Runs only when the frozen dispatch is fused; a disabled configuration
++    never touches the fused symbol, including warmup.
++    """
++    dispatch = quant_dispatch()
++    if not dispatch["fused"]:
++        return
++    quant = getattr(module, dispatch["symbol"], None)
++    if not callable(quant):
++        raise RuntimeError("fused quant dispatch selected without kernel symbol")
++    xb = torch.zeros((1, _BLOCK), dtype=torch.bfloat16, device=device)
++    qb = torch.empty((1, _BLOCK), dtype=torch.int8, device=device)
++    sb = torch.empty((1,), dtype=torch.float32, device=device)
++    quant(xb, qb, sb, _H128_COEFF)
++    torch.cuda.synchronize(device)
++
++
++PATCH_INFO = {}
++
++
++def _validate_delta_tensor(name: str, qw: torch.Tensor, sw: torch.Tensor,
++                           out_features: int, in_features: int) -> None:
++    if qw.dtype != torch.int8 or qw.shape != (out_features, in_features):
++        raise ValueError(f"bad int8 weight {name}: dtype={qw.dtype} shape={tuple(qw.shape)}")
++    if sw.dtype != torch.float32 or sw.shape != (out_features,):
++        raise ValueError(f"bad weight scale {name}: dtype={sw.dtype} shape={tuple(sw.shape)}")
++    if not torch.isfinite(sw).all() or not (sw > 0).all():
++        raise ValueError(f"non-positive or non-finite weight scale: {name}")
++
++
+ def patch_ar_int8_from_delta(model: nn.Module, delta_path, config: dict) -> int:
+     """Install already-quantized int8 tensors from an exported delta repo."""
+     from safetensors.torch import load_file
+ 
+     h = hadamard(_BLOCK, next(model.parameters()).device)
+-    _module()
++    mod = _module()
++    dispatch = resolve_quant_dispatch()
++    _prewarm_quant_kernel(mod, next(model.parameters()).device, h)
+     state = load_file(str(delta_path))
++    listed = config.get("tensors")
++    listed_modules = None
++    if isinstance(listed, list):
++        listed_modules = {item["module"] for item in listed if isinstance(item, dict) and "module" in item}
+     patched = 0
++    seen_modules = set()
+     for layer_idx, layer in enumerate(model.model.layers):
+         for alias, module in (
+             ("q", layer.self_attn.q_proj),
+@@ -176,17 +332,45 @@
+             sk = prefix + ".weight_scale"
+             if qk not in state or sk not in state:
+                 continue
+-            module._qw = state[qk].to(module.weight.device)
+-            module._sw = state[sk].to(module.weight.device)
++            qw = state[qk].to(module.weight.device)
++            sw = state[sk].to(module.weight.device)
++            _validate_delta_tensor(prefix, qw, sw, module.out_features, module.in_features)
++            module._qw = qw
++            module._sw = sw
+             module._h = h
+             module.__class__ = Int8H128Linear
+             patched += 1
++            seen_modules.add(f"{layer_idx}.{alias}")
+     if config.get("lm_head") == "int8" and "lm_head.weight_int8" in state:
+-        model.lm_head._qw = state["lm_head.weight_int8"].to(model.lm_head.weight.device)
+-        model.lm_head._sw = state["lm_head.weight_scale"].to(model.lm_head.weight.device)
++        qw = state["lm_head.weight_int8"].to(model.lm_head.weight.device)
++        sw = state["lm_head.weight_scale"].to(model.lm_head.weight.device)
++        _validate_delta_tensor("lm_head", qw, sw,
++                               model.lm_head.out_features, model.lm_head.in_features)
++        model.lm_head._qw = qw
++        model.lm_head._sw = sw
+         model.lm_head._h = h
+         model.lm_head.__class__ = Int8H128Linear
+         patched += 1
++    expected_tensors = sum(1 for k in state if k.endswith(".weight_int8"))
++    if expected_tensors * 2 != len(state):
++        raise ValueError("delta state has incomplete weight/scale pairs")
++    if patched != expected_tensors:
++        raise ValueError(f"delta listed {expected_tensors} tensors but patched {patched}")
++    if listed_modules is not None and listed_modules != seen_modules:
++        raise ValueError(
++            "delta module list mismatch: "
++            f"missing={sorted(listed_modules - seen_modules)[:5]} "
++            f"extra={sorted(seen_modules - listed_modules)[:5]}")
++    global PATCH_INFO
++    PATCH_INFO = {
++        "source": "delta", "delta_path": str(delta_path),
++        "patched_modules": patched, "delta_weight_tensors": expected_tensors,
++        "listed_modules": len(listed_modules) if listed_modules is not None else None,
++        "keep_bf16_manifest": config.get("keep_bf16"),
++        "lm_head": config.get("lm_head"),
++        "dispatch": dict(dispatch),
++        "quant_config": config,
++    }
+     return patched
+ 
+ 
+@@ -210,7 +394,9 @@
+         if item.strip()
+     }
+     h = hadamard(_BLOCK, next(model.parameters()).device)
+-    _module()
++    mod = _module()
++    dispatch = resolve_quant_dispatch()
++    _prewarm_quant_kernel(mod, next(model.parameters()).device, h)
+     patched = 0
+     for layer_idx, layer in enumerate(model.model.layers):
+         modules = []
+@@ -244,4 +430,10 @@
+         model.lm_head._qw, model.lm_head._sw, model.lm_head._h = qw, sw, h
+         model.lm_head.__class__ = Int8H128Linear
+         patched += 1
++    global PATCH_INFO
++    PATCH_INFO = {
++        "source": "onload", "scope": scope, "patched_modules": patched,
++        "lm_head_quantized": quantize_lm_head, "keep_bf16_env": sorted(keep),
++        "dispatch": dict(dispatch),
++    }
+     return patched
+--- a/experimental/yue2/http_api.py
++++ b/experimental/yue2/http_api.py
+@@ -6,7 +6,12 @@
+ """
+ from __future__ import annotations
+ 
++import hashlib
+ import json
++import os
++import sys
++import time
++from pathlib import Path
+ from typing import Literal, Optional
+ 
+ from fastapi import APIRouter, HTTPException, Request
+@@ -25,6 +30,209 @@
+ 
+ router = APIRouter(prefix="/v1/audio", tags=["audio"])
+ 
++_IDENTITY_CACHE: dict | None = None
++_SERVER_STARTED_UTC = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
++
++
++def _sha256_file(path: Path) -> str:
++    h = hashlib.sha256()
++    with path.open("rb") as stream:
++        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def _file_entry(path: Path) -> dict:
++    if not path.is_file():
++        return {"path": str(path), "exists": False}
++    return {
++        "path": str(path),
++        "realpath": str(path.resolve()),
++        "bytes": path.stat().st_size,
++        "sha256": _sha256_file(path),
++    }
++
++
++def _model_entry(directory: Path, patterns: tuple[str, ...]) -> dict:
++    entries = {}
++    for pattern in patterns:
++        for path in sorted(directory.glob(pattern)):
++            if path.is_file():
++                entries[path.name] = _file_entry(path)
++    return entries
++
++
++def _runtime_source_digest() -> dict:
++    import sglang
++
++    pkg_root = Path(sglang.__file__).resolve().parent
++    yue2_dir = pkg_root / "srt" / "models" / "yue2"
++    files = {}
++    h = hashlib.sha256()
++    for path in sorted(list(yue2_dir.glob("*.py")) +
++                       list((yue2_dir / "csrc").glob("*"))):
++        if path.is_file():
++            digest = _sha256_file(path)
++            rel = str(path.relative_to(pkg_root))
++            files[rel] = digest
++            h.update(rel.encode())
++            h.update(digest.encode())
++    for rel in (
++        "multimodal_gen/runtime/pipelines/yue2_pipeline.py",
++        "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py",
++        "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py",
++        "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py",
++        "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py",
++        "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/request.py",
++    ):
++        path = pkg_root / rel
++        if path.is_file():
++            digest = _sha256_file(path)
++            files[rel] = digest
++            h.update(rel.encode())
++            h.update(digest.encode())
++    repo_root = pkg_root.parent.parent
++    commit = None
++    try:
++        head = (repo_root / ".git" / "HEAD").read_text().strip()
++        if head.startswith("ref: "):
++            ref = repo_root / ".git" / head.split(" ", 1)[1]
++            commit = ref.read_text().strip()
++        else:
++            commit = head
++    except OSError:
++        commit = os.environ.get("SGLANG_GIT_COMMIT")
++    return {"package_root": str(pkg_root), "git_commit": commit,
++            "digest": h.hexdigest(), "files": files}
++
++
++def _vae_entry(vae_dir: Path) -> dict:
++    config_path = vae_dir / "config.json"
++    config = json.loads(config_path.read_text()) if config_path.is_file() else {}
++    return {
++        "dir": str(vae_dir),
++        "realpath": str(vae_dir.resolve()),
++        "release_variant": config.get("release_variant"),
++        "decode_core_frames": config.get("decode_core_frames"),
++        "decode_halo_frames": config.get("decode_halo_frames"),
++        "config_sha256": _sha256_file(config_path) if config_path.is_file() else None,
++        "weights": _model_entry(vae_dir, ("*.safetensors", "weights_manifest.json")),
++    }
++
++
++def build_server_identity(server_args) -> dict:
++    global _IDENTITY_CACHE
++    if _IDENTITY_CACHE is not None:
++        return _IDENTITY_CACHE
++    import torch
++
++    model_path = Path(server_args.model_path)
++    model_real = model_path.resolve()
++    quant_config = None
++    delta_path = model_real / "ar_int8.safetensors"
++    if delta_path.is_file():
++        quant_path = model_real / "quant_config.json"
++        if quant_path.is_file():
++            quant_config = json.loads(quant_path.read_text())
++        base = os.environ.get("SGLANG_YUE2_BASE_MODEL") or (
++            quant_config or {}).get("base_model") or (quant_config or {}).get("source_model")
++        base_dir = Path(base).resolve() if base else None
++    else:
++        base_dir = model_real
++    vae_dir = Path(os.environ.get(
++        "SGLANG_YUE2_VAE_DIR", model_real.parent / "YuE2-Vae")).resolve()
++    int8_info = {}
++    worker_runtime = None
++    try:
++        from sglang.srt.models.yue2 import int8_h128
++        int8_info = {
++            "enabled": int8_h128.enabled(),
++            "patch_info": int8_h128.PATCH_INFO,
++            "dispatch": int8_h128.quant_dispatch() if int8_h128._MODULE is not None else None,
++            "extension_symbols": {
++                name: hasattr(int8_h128._MODULE, name)
++                for name in ("linear", "quantize_act_h128")
++                if int8_h128._MODULE is not None
++            },
++        }
++    except Exception as exc:  # noqa: BLE001
++        int8_info = {"error": f"{type(exc).__name__}: {exc}"}
++    worker_file = os.environ.get("SGLANG_YUE2_WORKER_IDENTITY_FILE", "")
++    if worker_file and Path(worker_file).is_file():
++        try:
++            worker_runtime = json.loads(Path(worker_file).read_text())
++            int8_info["worker"] = worker_runtime.get("runtime")
++        except Exception as exc:  # noqa: BLE001
++            worker_runtime = {"error": f"{type(exc).__name__}: {exc}"}
++    env_keys = sorted(
++        {k for k in os.environ if k.startswith("SGLANG_YUE2_")}
++        | {"MIOPEN_FIND_MODE", "SGLANG_USE_ROCM_CUDNN_BENCHMARK",
++           "OMP_WAIT_POLICY", "GOMP_SPINCOUNT", "KMP_BLOCKTIME",
++           "ROCR_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES"}
++    )
++    props = torch.cuda.get_device_properties(0) if torch.cuda.is_available() else None
++    identity = {
++        "schema": "yue2-audio-server-identity/1",
++        "captured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
++        "server_started_utc": _SERVER_STARTED_UTC,
++        "pid": os.getpid(),
++        "python": sys.version.split()[0],
++        "torch": torch.__version__,
++        "torch_hip": torch.version.hip,
++        "device": {
++            "name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
++            "gcn_arch": getattr(props, "gcnArchName", None) if props else None,
++            "total_memory_bytes": int(props.total_memory) if props else None,
++            "multi_processor_count": int(props.multi_processor_count) if props else None,
++        },
++        "server_args": {
++            "model_path": str(model_path),
++            "model_path_is_symlink": model_path.is_symlink(),
++            "model_realpath": str(model_real),
++            "num_gpus": getattr(server_args, "num_gpus", None),
++            "tp_size": getattr(server_args, "tp_size", None),
++            "version": getattr(server_args, "version", None),
++        },
++        "execution_environment": {k: os.environ.get(k) for k in env_keys},
++        "base_model": {
++            "dir": str(base_dir) if base_dir else None,
++            "realpath": str(base_dir.resolve()) if base_dir else None,
++            "files": _model_entry(base_dir, ("*.safetensors", "*.tiktoken",
++                                             "config.json", "yue2_generation_config.json",
++                                             "weights_manifest.json")) if base_dir and base_dir.is_dir() else {},
++        },
++        "int8_delta": {
++            "dir": str(model_real),
++            "quant_config": quant_config,
++            "files": _model_entry(model_real, ("*.safetensors", "quant_config.json")) if quant_config else {},
++            "runtime": int8_info,
++        },
++        "vae": _vae_entry(vae_dir),
++        "worker_runtime": worker_runtime,
++        "runtime_source": _runtime_source_digest(),
++        "torch_runtime": {
++            "num_threads": torch.get_num_threads(),
++            "num_interop_threads": torch.get_num_interop_threads(),
++            "float32_matmul_precision": torch.get_float32_matmul_precision(),
++        },
++        "sampling_defaults": {
++            "ode_steps": 32, "ode_method": "midpoint", "context": 24576,
++            "abc": {"temperature": 0.7, "top_p": 0.9, "top_k": 30,
++                    "repetition_penalty": 1.005, "penalty_window": 100, "min_tokens": 32},
++            "semantic": {"temperature": 1.0, "top_p": 0.95, "top_k": 100,
++                         "repetition_penalty": 1.2, "penalty_window": 50, "min_tokens": 200},
++        },
++        "vae_core_frames": 1024, "vae_halo_frames": 16,
++        "wav_format": {"container": "WAV", "subtype": "FLOAT", "sample_rate": 48000, "channels": 2},
++    }
++    _IDENTITY_CACHE = identity
++    return identity
++
++
++@router.get("/identity")
++async def audio_server_identity():
++    return build_server_identity(get_global_server_args())
++
+ 
+ class Yue2AudioGenerationsRequest(BaseModel):
+     model_config = ConfigDict(extra="allow")
+@@ -44,6 +252,7 @@
+     cfg_scale: Optional[float] = Field(None, description="classifier-free guidance scale")
+     artifacts_dir: Optional[str] = Field(
+         None, description="export plan/semantic/latent/request/config artifacts here")
++    trace_profile: bool = Field(False, description="capture a torch profiler trace for this request")
+ 
+ 
+ @router.post("/generations")
+@@ -90,13 +299,46 @@
+         sampling_params=sampling,
+         external_trace_header=trace_headers,
+     )
+-    save_file_path_list, result = await process_generation_batch(
+-        async_scheduler_client, batch
+-    )
++    trace_dir = os.environ.get("SGLANG_YUE2_HTTP_TRACE_DIR", "")
++    trace_info = None
++    if request.trace_profile and trace_dir:
++        from torch.profiler import ProfilerActivity, profile as torch_profile
++
++        Path(trace_dir).mkdir(parents=True, exist_ok=True)
++        with torch_profile(
++            activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
++            record_shapes=False,
++            profile_memory=False,
++        ) as prof:
++            save_file_path_list, result = await process_generation_batch(
++                async_scheduler_client, batch
++            )
++        trace_path = Path(trace_dir) / f"{request_id}.json"
++        prof.export_chrome_trace(str(trace_path))
++        trace_info = {
++            "file_name": trace_path.name,
++            "sha256": _sha256_file(trace_path),
++            "bytes": trace_path.stat().st_size,
++            "profiler": "torch.profiler CPU+CUDA (HIP events)",
++        }
++    else:
++        save_file_path_list, result = await process_generation_batch(
++            async_scheduler_client, batch
++        )
+     if not save_file_path_list:
+         raise HTTPException(status_code=500, detail="YuE2 returned no audio output")
+     audio_path = save_file_path_list[0]
+     extra = getattr(result, "extra", None) or {}
++    req_obj = extra.get("yue2_request")
++    effective_request = None
++    if req_obj is not None:
++        effective_request = {
++            "cot": req_obj.cot,
++            "seed": req_obj.seed,
++            "cfg_scale": float(req_obj.guidance),
++            "external_abc": req_obj.abc is not None,
++            "request_id": req_obj.id,
++        }
+     return {
+         "id": request_id,
+         "object": "audio.generation",
+@@ -111,7 +353,16 @@
+         "yue2_timing": extra.get("yue2_timing"),
+         "yue2_stage_seconds": {
+             key: extra.get(key)
+-            for key in ("yue2_nar_seconds", "yue2_vae_seconds", "yue2_audio_seconds")
++            for key in ("yue2_nar_seconds", "yue2_vae_seconds",
++                        "yue2_vae_decode_seconds", "yue2_vae_write_seconds",
++                        "yue2_audio_seconds")
+         },
+         "yue2_nar_fast": extra.get("yue2_nar_fast"),
++        "yue2_wav_subtype": extra.get("yue2_wav_subtype"),
++        "yue2_vae_decode_seconds": extra.get("yue2_vae_decode_seconds"),
++        "yue2_vae_write_seconds": extra.get("yue2_vae_write_seconds"),
++        "yue2_request_id": extra.get("yue2_request_id"),
++        "yue2_runtime_identity": extra.get("yue2_runtime_identity"),
++        "yue2_effective_request": effective_request,
++        "yue2_trace": trace_info,
+     }
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/csrc/block_int8_gemv.hip
+@@ -0,0 +1,170 @@
++// !!! This is a file automatically generated by hipify!!!
++#include "hip/hip_runtime.h"
++// SPDX-License-Identifier: Apache-2.0
++// int8 dp4a GEMV with per-128-block activation scales.
++#include <torch/extension.h>
++#include <ATen/hip/impl/HIPStreamMasqueradingAsCUDA.h>
++
++#include "hip_compat.h"
++
++#include <cstdint>
++
++namespace {
++constexpr int kThreads = 128;
++constexpr int kWarps = kThreads / 32;
++constexpr int kRowsPerWarp = 4;
++constexpr int kRowsPerBlock = kWarps * kRowsPerWarp;
++constexpr int kVec = 16;       // 16 int8 per vector
++constexpr int kBlock = 128;    // activation scale block
++constexpr int kVecPerBlock = kBlock / kVec;  // 8
++
++__device__ __forceinline__ float warp_sum(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) v += __shfl_down_sync(0xffffffff, v, off, 32);
++  return v;
++}
++
++__global__ __launch_bounds__(kThreads) void gemv_int8_block_kernel(
++    const int8_t* __restrict__ x,
++    const int8_t* __restrict__ W,
++    const float* __restrict__ x_scale,
++    const float* __restrict__ w_scale,
++    __hip_bfloat16* __restrict__ y, int N, int K) {
++  extern __shared__ __align__(16) int8_t s_x[];
++  for (int i = threadIdx.x; i < K; i += kThreads) s_x[i] = x[i];
++  __syncthreads();
++
++  const int warp = threadIdx.x >> 5;
++  const int lane = threadIdx.x & 31;
++  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  if (row0 >= N) return;
++  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int nvec = K / kVec;
++  float acc[kRowsPerWarp] = {0.f, 0.f, 0.f, 0.f};
++
++  for (int i = lane; i < nvec; i += 32) {
++    const int block = i / kVecPerBlock;
++    const int4 xv = reinterpret_cast<const int4*>(s_x)[i];
++    const char4* xc = reinterpret_cast<const char4*>(&xv);
++    float d[kRowsPerWarp] = {0.f, 0.f, 0.f, 0.f};
++#pragma unroll
++    for (int r = 0; r < kRowsPerWarp; ++r) {
++      if (r < rows) {
++        const int4 wv = reinterpret_cast<const int4*>(W + (long)(row0 + r) * K)[i];
++        const char4* wc = reinterpret_cast<const char4*>(&wv);
++#pragma unroll
++        for (int j = 0; j < 4; ++j) {
++          d[r] = gpu::dp4a(wc[j], xc[j], (int)d[r]);
++        }
++        acc[r] += d[r] * x_scale[block];
++      }
++    }
++  }
++#pragma unroll
++  for (int r = 0; r < kRowsPerWarp; ++r) {
++    if (r < rows) {
++      const float total = warp_sum(acc[r]) * w_scale[row0 + r];
++      if (lane == 0) y[row0 + r] = static_cast<__hip_bfloat16>(total);
++    }
++  }
++}
++
++void gemv_int8_block(at::Tensor y, at::Tensor x, at::Tensor w,
++                     at::Tensor x_scale, at::Tensor w_scale) {
++  TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda() && x_scale.is_cuda() && w_scale.is_cuda());
++  TORCH_CHECK(x.scalar_type() == at::kChar && w.scalar_type() == at::kChar);
++  TORCH_CHECK(x_scale.scalar_type() == at::kFloat && w_scale.scalar_type() == at::kFloat);
++  TORCH_CHECK(y.scalar_type() == at::kBFloat16);
++  TORCH_CHECK(x.is_contiguous() && w.is_contiguous() && y.is_contiguous());
++  const int N = w.size(0), K = w.size(1);
++  TORCH_CHECK(K % kBlock == 0 && x.size(0) == 1 && x.size(1) == K);
++  TORCH_CHECK(x_scale.numel() >= K / kBlock && y.numel() >= N);
++  hipStream_t stream = c10::hip::getCurrentHIPStreamMasqueradingAsCUDA().stream();
++  const size_t smem = static_cast<size_t>(K);
++  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
++ hipLaunchKernelGGL(( gemv_int8_block_kernel), dim3(blocks), dim3(kThreads), smem, stream, 
++      reinterpret_cast<const int8_t*>(x.data_ptr()),
++      reinterpret_cast<const int8_t*>(w.data_ptr()),
++      reinterpret_cast<const float*>(x_scale.data_ptr()),
++      reinterpret_cast<const float*>(w_scale.data_ptr()),
++      reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
++  const auto rc = hipGetLastError();
++  TORCH_CHECK(rc == hipSuccess, "gemv_int8_block launch failed: ", hipGetErrorString(rc));
++}
++
++__device__ __forceinline__ float warp_max(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) v = fmaxf(v, __shfl_down_sync(0xffffffff, v, off, 32));
++  return v;
++}
++
++// Fused normalized-Hadamard-128 rotation + per-128-block int8 activation
++// quantization.  One 128-thread CTA handles one 128-element channel block.
++// The butterfly reproduces the exact real-valued Sylvester transform; the
++// kernel multiplies by the bf16-rounded 1/sqrt(128) coefficient used by the
++// Python reference and rounds the rotated values to bf16 before absmax/quant,
++// matching the exported checkpoint's arithmetic contract.
++__global__ __launch_bounds__(kThreads) void quantize_act_h128_kernel(
++    const __hip_bfloat16* __restrict__ x,
++    int8_t* __restrict__ q,
++    float* __restrict__ scale_out,
++    int K, float hcoeff) {
++  __shared__ float buf[2][kBlock];
++  __shared__ float warp_maxes[kWarps];
++  const int b = blockIdx.x;
++  const int t = threadIdx.x;
++  const int base = b * kBlock;
++  buf[0][t] = static_cast<float>(x[base + t]);
++  int cur = 0;
++  for (int stride = 1; stride < kBlock; stride <<= 1) {
++    __syncthreads();
++    const float self = buf[cur][t];
++    const float partner = buf[cur][t ^ stride];
++    const int nxt = cur ^ 1;
++    buf[nxt][t] = (t & stride) ? (partner - self) : (self + partner);
++    cur = nxt;
++  }
++  __syncthreads();
++  const float rotated_bf16 = static_cast<float>(
++      static_cast<__hip_bfloat16>(buf[cur][t] * hcoeff));
++  float av = fabsf(rotated_bf16);
++  av = warp_max(av);
++  const int warp = t >> 5;
++  const int lane = t & 31;
++  if (lane == 0) warp_maxes[warp] = av;
++  __syncthreads();
++  float amax = warp_maxes[0];
++#pragma unroll
++  for (int w = 1; w < kWarps; ++w) amax = fmaxf(amax, warp_maxes[w]);
++  const float scale = fmaxf(amax, 1e-8f) / 127.0f;
++  if (t == 0) scale_out[b] = scale;
++  float qf = rotated_bf16 / scale;
++  int qi = __float2int_rn(qf);
++  qi = qi < -127 ? -127 : (qi > 127 ? 127 : qi);
++  q[base + t] = static_cast<int8_t>(qi);
++}
++
++void quantize_act_h128(at::Tensor x, at::Tensor q, at::Tensor scale, double hcoeff) {
++  TORCH_CHECK(x.is_cuda() && q.is_cuda() && scale.is_cuda());
++  TORCH_CHECK(x.scalar_type() == at::kBFloat16 && q.scalar_type() == at::kChar &&
++              scale.scalar_type() == at::kFloat);
++  TORCH_CHECK(x.is_contiguous() && q.is_contiguous() && scale.is_contiguous());
++  TORCH_CHECK(x.dim() == 2 && x.size(0) == 1);
++  const int K = x.size(1);
++  TORCH_CHECK(K % kBlock == 0 && q.numel() == K && scale.numel() == K / kBlock);
++  hipStream_t stream = c10::hip::getCurrentHIPStreamMasqueradingAsCUDA().stream();
++ hipLaunchKernelGGL(( quantize_act_h128_kernel), dim3(K / kBlock), dim3(kBlock), 0, stream, 
++      reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
++      reinterpret_cast<int8_t*>(q.data_ptr()),
++      reinterpret_cast<float*>(scale.data_ptr()),
++      K, static_cast<float>(hcoeff));
++  const auto rc = hipGetLastError();
++  TORCH_CHECK(rc == hipSuccess, "quantize_act_h128 launch failed: ", hipGetErrorString(rc));
++}
++}  // namespace
++
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++  m.def("linear", &gemv_int8_block, "int8 dp4a block-scale GEMV");
++  m.def("quantize_act_h128", &quantize_act_h128,
++        "fused H128 rotation + block int8 activation quantization");
++}
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/csrc/gemv.hip
+@@ -0,0 +1,145 @@
++// !!! This is a file automatically generated by hipify!!!
++#include "hip/hip_runtime.h"
++// SPDX-License-Identifier: Apache-2.0
++// Decode-time bf16 GEMV for the YuE2 AR model (CUDA and ROCm).
++//
++//   y[1, N] = x[1, K] @ W[N, K]^T      bf16 in/out, fp32 accumulation
++//
++// Design (batch 1 is the only regime this kernel is used in):
++//   * the operator is memory bound: arithmetic intensity is 1 FLOP/byte, so
++//     the kernel is written to stream W at the highest sustainable rate and
++//     to keep everything else out of the critical path;
++//   * one warp produces kRowsPerWarp rows, so the x vector is fetched once per
++//     group instead of once per row;
++//   * x is staged in shared memory once per block (K * 2 bytes, <= 12 KiB for
++//     this model) and reused by all warps;
++//   * W is read with 16-byte vector loads (8 bf16) coalesced across the 32
++//     lanes, and every row gets a single warp reduction with fp32 accumulators;
++//   * N is rounded up per block, rows past N exit immediately.
++//
++// The kernel intentionally owns no allocation: the caller passes `out`.
++#include <torch/extension.h>
++
++#include <ATen/hip/impl/HIPStreamMasqueradingAsCUDA.h>
++
++#include "hip_compat.h"
++
++#include <cstdint>
++
++namespace {
++
++constexpr int kThreads = 128;              // 4 warps per block
++constexpr int kWarps = kThreads / 32;
++constexpr int kRowsPerWarp = 4;            // x reuse x4, 4 fp32 accumulators
++constexpr int kRowsPerBlock = kWarps * kRowsPerWarp;
++constexpr int kVecElems = 8;               // 8 bf16 == 16 bytes
++
++__device__ __forceinline__ float warp_sum(float v) {
++#pragma unroll
++  for (int off = 16; off > 0; off >>= 1) {
++    v += __shfl_down_sync(0xffffffff, v, off, 32);
++  }
++  return v;
++}
++
++__device__ __forceinline__ void fma8(const float4& w, const float4& x, float* acc) {
++  const __hip_bfloat162* w2 = reinterpret_cast<const __hip_bfloat162*>(&w);
++  const __hip_bfloat162* x2 = reinterpret_cast<const __hip_bfloat162*>(&x);
++#pragma unroll
++  for (int i = 0; i < 4; ++i) {
++    const float2 wf = __bfloat1622float2(w2[i]);
++    const float2 xf = __bfloat1622float2(x2[i]);
++    acc[0] += wf.x * xf.x + wf.y * xf.y;
++  }
++}
++
++__global__ __launch_bounds__(kThreads) void gemv_bf16_kernel(
++    const __hip_bfloat16* __restrict__ x, const __hip_bfloat16* __restrict__ W,
++    __hip_bfloat16* __restrict__ y, int N, int K) {
++  extern __shared__ __align__(16) __hip_bfloat16 s_x[];
++
++  for (int i = threadIdx.x; i < K; i += kThreads) {
++    s_x[i] = x[i];
++  }
++  __syncthreads();
++
++  const int warp = threadIdx.x >> 5;
++  const int lane = threadIdx.x & 31;
++  const int row0 = (blockIdx.x * kWarps + warp) * kRowsPerWarp;
++  if (row0 >= N) {
++    return;
++  }
++  const int rows = (row0 + kRowsPerWarp <= N) ? kRowsPerWarp : (N - row0);
++  const int nvec = K / kVecElems;
++  const int tail = K - nvec * kVecElems;
++
++  float acc[kRowsPerWarp] = {0.0f, 0.0f, 0.0f, 0.0f};
++  const float4* x4 = reinterpret_cast<const float4*>(s_x);
++
++  for (int i = lane; i < nvec; i += 32) {
++    const float4 xv = x4[i];
++#pragma unroll
++    for (int r = 0; r < kRowsPerWarp; ++r) {
++      if (r < rows) {
++        const float4* w4 =
++            reinterpret_cast<const float4*>(W + (long)(row0 + r) * K);
++        fma8(w4[i], xv, &acc[r]);
++      }
++    }
++  }
++
++  // K not divisible by 8 (not the case for this checkpoint, kept for safety).
++  if (tail != 0 && lane < tail) {
++    const int base = nvec * kVecElems + lane;
++    const float xv = static_cast<float>(s_x[base]);
++#pragma unroll
++    for (int r = 0; r < kRowsPerWarp; ++r) {
++      if (r < rows) {
++        acc[r] += static_cast<float>(W[(long)(row0 + r) * K + base]) * xv;
++      }
++    }
++  }
++
++#pragma unroll
++  for (int r = 0; r < kRowsPerWarp; ++r) {
++    if (r < rows) {
++      const float total = warp_sum(acc[r]);
++      if (lane == 0) {
++        y[row0 + r] = static_cast<__hip_bfloat16>(total);
++      }
++    }
++  }
++}
++
++// y: [1, N] or [N] (contiguous), x: [1, K] (contiguous), w: [N, K] (contiguous)
++void gemv_bf16(at::Tensor y, at::Tensor x, at::Tensor w) {
++  TORCH_CHECK(x.is_cuda() && w.is_cuda() && y.is_cuda(), "tensors must be on GPU");
++  TORCH_CHECK(x.scalar_type() == at::kBFloat16 && w.scalar_type() == at::kBFloat16 &&
++                  y.scalar_type() == at::kBFloat16,
++              "bf16 tensors expected");
++  TORCH_CHECK(x.is_contiguous() && w.is_contiguous() && y.is_contiguous(),
++              "contiguous tensors expected");
++  TORCH_CHECK(w.dim() == 2 && x.dim() == 2 && x.size(0) == 1,
++              "expect x[1, K] and w[N, K]");
++
++  const int N = w.size(0);
++  const int K = w.size(1);
++  TORCH_CHECK(x.size(1) == K, "x/w K mismatch");
++  TORCH_CHECK(y.numel() >= N, "output too small");
++
++  hipStream_t stream = c10::hip::getCurrentHIPStreamMasqueradingAsCUDA().stream();
++  const size_t smem = static_cast<size_t>(K) * sizeof(__hip_bfloat16);
++  const int blocks = (N + kRowsPerBlock - 1) / kRowsPerBlock;
++ hipLaunchKernelGGL(( gemv_bf16_kernel), dim3(blocks), dim3(kThreads), smem, stream, 
++      reinterpret_cast<const __hip_bfloat16*>(x.data_ptr()),
++      reinterpret_cast<const __hip_bfloat16*>(w.data_ptr()),
++      reinterpret_cast<__hip_bfloat16*>(y.data_ptr()), N, K);
++  const auto rc = hipGetLastError();
++  TORCH_CHECK(rc == hipSuccess, "gemv_bf16 launch failed: ", hipGetErrorString(rc));
++}
++
++}  // namespace
++
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++  m.def("linear", &gemv_bf16, "bf16 GEMV y = x @ w^T (decode, batch 1)");
++}

@@ -1,0 +1,63 @@
+{
+  "schema": "yue2-qual-independent-recompute/1",
+  "mode": "PARTIAL",
+  "passed": true,
+  "counts": {
+    "generation": 12,
+    "asr_repeats": 48,
+    "candidates_with_4_repeats": 12,
+    "candidate_rows": 12,
+    "metric_results": 50,
+    "metric_results_valid": 50,
+    "selected_A": 4,
+    "selected_B": 2,
+    "mechanism": 93,
+    "metric_PER_valid": 12,
+    "selected_A_PER_valid": 4,
+    "selected_B_PER_valid": 2,
+    "paired_selected_PER": 2,
+    "metric_SongBench_valid": 12,
+    "selected_A_SongBench_valid": 4,
+    "selected_B_SongBench_valid": 2,
+    "paired_selected_SongBench": 2,
+    "metric_MuQ-MuLan_valid": 12,
+    "selected_A_MuQ-MuLan_valid": 4,
+    "selected_B_MuQ-MuLan_valid": 2,
+    "paired_selected_MuQ-MuLan": 2,
+    "metric_AllMusicCaps_valid": 12,
+    "selected_A_AllMusicCaps_valid": 4,
+    "selected_B_AllMusicCaps_valid": 2,
+    "paired_selected_AllMusicCaps": 2,
+    "metric_Q3O_valid": 2,
+    "selected_A_Q3O_valid": 1,
+    "selected_B_Q3O_valid": 0,
+    "paired_selected_Q3O": 0
+  },
+  "selected_summary": {
+    "A": {
+      "n_selected": 4,
+      "per_micro": 23.92401306025527,
+      "per_edits": 806,
+      "per_reference_phonemes": 3369,
+      "means": {
+        "SongBench": 6.828828641346523,
+        "MuQ-MuLan": 0.4621444344520569,
+        "AllMusicCaps": 0.3030041232705116,
+        "Q3O": 5.0
+      }
+    },
+    "B": {
+      "n_selected": 2,
+      "per_micro": 8.519269776876268,
+      "per_edits": 126,
+      "per_reference_phonemes": 1479,
+      "means": {
+        "SongBench": 6.994877372469221,
+        "MuQ-MuLan": 0.4569150358438492,
+        "AllMusicCaps": 0.3323708176612854,
+        "Q3O": null
+      }
+    }
+  },
+  "errors": []
+}

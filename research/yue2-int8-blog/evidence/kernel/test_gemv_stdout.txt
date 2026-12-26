@@ -1,0 +1,47 @@
+device: AMD Radeon Pro W7900D
+[92mSuccessfully preprocessed all matching files.[0m
+W1223 10:47:40.511000 58972 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1223 10:47:40.511000 58972 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+build/load: ok (0.1s, cached or compiled)
+case N=2048 K=2048
+  vs F.linear      shape=(1, 2048) dtype=torch.bfloat16 max|abs|=0.00001 max|rel|=0.00015 PASS
+  vs fp32 accum    shape=(1, 2048) dtype=torch.bfloat16 max|abs|=0.00000 max|rel|=0.00000 PASS
+  fallback B=2          PASS
+  fallback non-contig   PASS
+  bench jit           2048x2048:   0.030 ms    281.8 GB/s   0.282 TFLOPS
+  bench bf16 F.linear 2048x2048:   0.023 ms    357.2 GB/s   0.357 TFLOPS
+  speedup vs bf16 F.linear: 0.789x
+case N=6144 K=2048
+  vs F.linear      shape=(1, 6144) dtype=torch.bfloat16 max|abs|=0.00000 max|rel|=0.00000 PASS
+  vs fp32 accum    shape=(1, 6144) dtype=torch.bfloat16 max|abs|=0.00000 max|rel|=0.00000 PASS
+  fallback B=2          PASS
+  fallback non-contig   PASS
+  bench jit           6144x2048:   0.037 ms    687.3 GB/s   0.687 TFLOPS
+  bench bf16 F.linear 6144x2048:   0.064 ms    395.2 GB/s   0.395 TFLOPS
+  speedup vs bf16 F.linear: 1.739x
+case N=2048 K=6144
+  vs F.linear      shape=(1, 2048) dtype=torch.bfloat16 max|abs|=0.00195 max|rel|=0.00595 PASS
+  vs fp32 accum    shape=(1, 2048) dtype=torch.bfloat16 max|abs|=0.00195 max|rel|=0.00595 PASS
+  fallback B=2          PASS
+  fallback non-contig   PASS
+  bench jit           2048x6144:   0.032 ms    780.7 GB/s   0.781 TFLOPS
+  bench bf16 F.linear 2048x6144:   0.040 ms    626.5 GB/s   0.627 TFLOPS
+  speedup vs bf16 F.linear: 1.246x
+case N=184704 K=2048
+  vs F.linear      shape=(1, 184704) dtype=torch.bfloat16 max|abs|=0.00781 max|rel|=0.00714 PASS
+  vs fp32 accum    shape=(1, 184704) dtype=torch.bfloat16 max|abs|=0.00098 max|rel|=0.00654 PASS
+  fallback B=2          PASS
+  fallback non-contig   PASS
+  bench jit           184704x2048:   1.051 ms    719.6 GB/s   0.720 TFLOPS
+  bench bf16 F.linear 184704x2048:   1.678 ms    450.8 GB/s   0.451 TFLOPS
+  speedup vs bf16 F.linear: 1.596x
+[92mSuccessfully preprocessed all matching files.[0m
+W1223 10:47:41.163000 58972 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1223 10:47:41.163000 58972 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+  int8 block correctness rel=0.00321 PASS
+  bench int8 block    2048x2048:   0.008 ms    507.7 GB/s
+  bench bf16 F.linear 2048x2048:   0.021 ms    404.7 GB/s
+  speedup vs bf16 F.linear: 2.509x
+  GEMVLinear shape/parity PASS
+  patch_linear_modules PASS
+RESULT: PASS

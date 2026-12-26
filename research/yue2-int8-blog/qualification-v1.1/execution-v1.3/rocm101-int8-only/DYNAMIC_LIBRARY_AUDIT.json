@@ -1,0 +1,76 @@
+{
+  "fresh_hip_extension": {
+    "detail": {
+      "extension": "alias:local-overlay/yue2-rocm101/torch_extensions/yue2_verify_hip_add_v1_09b64b07/yue2_verify_hip_add_v1_09b64b07.so",
+      "extension_symbol": "hip_add",
+      "hip_compiler": "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/bin/hipcc",
+      "ldd_old_env_hits": [],
+      "process_maps_old_env_hits": [],
+      "rocm_home": "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel"
+    },
+    "status": "PASS"
+  },
+  "method": "torch import process /proc/self/maps + isolated LD_LIBRARY_PATH ldd audit + direct verification probe",
+  "old_environment_library_hits": [],
+  "recorded_utc": "2026-12-24T14:02:31Z",
+  "rocm_10_1_key_libraries": {
+    "libMIOpen": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1"
+    ],
+    "libamdhip64": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+    ],
+    "libaotriton": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50"
+    ],
+    "libhipblaslt": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1"
+    ],
+    "libhsa-runtime64": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1"
+    ],
+    "librocblas": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5"
+    ],
+    "libtorch_hip": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so"
+    ]
+  },
+  "rocm_724_reference_paths_forbidden": [
+    "/opt/rocm",
+    "/opt/rocm-7.2.4",
+    "/opt/venv"
+  ],
+  "schema": "yue2-dynamic-library-audit/1",
+  "verification": {
+    "detail": {
+      "key_libs": {
+        "libMIOpen": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1"
+        ],
+        "libamdhip64": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+        ],
+        "libaotriton": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50"
+        ],
+        "libhipblaslt": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1"
+        ],
+        "libhsa-runtime64": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1"
+        ],
+        "librocblas": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5"
+        ],
+        "libtorch_hip": [
+          "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so"
+        ]
+      },
+      "new_env_lib_count": 101,
+      "old_env_libs": [],
+      "unique_loaded_so": 136
+    },
+    "status": "PASS"
+  }
+}

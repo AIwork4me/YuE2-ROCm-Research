@@ -1,0 +1,245 @@
+# YuE2 INT8 1.3 — RECOVERY LOG (execution-v1.3/rocm101-int8-only)
+
+- `2026-12-24 22:26:55 +08:00` — ROCm 10.1.0 environment preflight PASS
+- `2026-12-24 22:26:55 +08:00` — supervisor started pid=418574 mode=B-only metrics=all_five
+- `2026-12-24 22:39:17 +08:00` — incremental scoring rc=0 for 4 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-24 22:40:20 +08:00` — signal 15 received; graceful stop requested
+- `2026-12-24 22:43:46 +08:00` — ROCm 10.1.0 environment preflight PASS
+- `2026-12-24 22:43:47 +08:00` — supervisor started pid=438842 mode=B-only metrics=all_five
+- `2026-12-24 22:41:00 +08:00` — evaluator isolation fix: installed pyarrow==26.0.1 + multiprocess==0.70.19 into isolated metrics venv (previously leaked from old /opt/venv pth); first 4 B candidates completed five metrics (20/20) with PER 4 real ASR repeats each; published.
+- `2026-12-24 22:45:00 +08:00` — fixed campaign-aware `publish_scoring.py`/`publisher.py` issues (missing `os` import on isolated campaign view; publisher drain head tracking) and forced first-scoring publication; remote partial verification (93 public files clean checkout, validate+recompute) PASS at commit `89853b3c…`.
+- `2026-12-24 22:46:00 +08:00` — fresh restored-runtime activation numerics recorded (`evidence/performance/activation_numerics.json`): 165 modules, 2,310 real calls, GEMV exact 1.0, dequant L2 max 0.00232 (threshold not met; NUMERICS honestly FAIL).
+- `2026-12-24 23:18:34 +08:00` — generation batch finished rc=0, +8 B slots, total=12
+- `2026-12-24 23:19:58 +08:00` — published and read back verified; local=12 remote=12
+- `2026-12-24 23:39:11 +08:00` — incremental scoring rc=0 for 12 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-24 23:40:34 +08:00` — published and read back verified; local=12 remote=12
+- `2026-12-24 23:41:44 +08:00` — published and read back verified; local=12 remote=12
+- `2026-12-25 00:24:12 +08:00` — generation batch finished rc=0, +8 B slots, total=20
+- `2026-12-25 00:25:06 +08:00` — published and read back verified; local=20 remote=20
+- `2026-12-25 00:44:02 +08:00` — incremental scoring rc=0 for 20 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 00:45:09 +08:00` — published and read back verified; local=20 remote=20
+- `2026-12-25 00:45:58 +08:00` — published and read back verified; local=20 remote=20
+- `2026-12-25 01:23:29 +08:00` — generation batch finished rc=0, +8 B slots, total=28
+- `2026-12-25 01:24:06 +08:00` — published and read back verified; local=28 remote=28
+- `2026-12-25 01:44:13 +08:00` — incremental scoring rc=0 for 28 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 01:44:57 +08:00` — published and read back verified; local=28 remote=28
+- `2026-12-25 01:45:22 +08:00` — published and read back verified; local=28 remote=28
+- `2026-12-25 02:17:18 +08:00` — generation batch finished rc=0, +8 B slots, total=36
+- `2026-12-25 02:17:51 +08:00` — published and read back verified; local=36 remote=36
+- `2026-12-25 02:37:29 +08:00` — incremental scoring rc=0 for 36 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 02:38:07 +08:00` — published and read back verified; local=36 remote=36
+- `2026-12-25 02:38:32 +08:00` — published and read back verified; local=36 remote=36
+- `2026-12-25 03:18:33 +08:00` — generation batch finished rc=0, +8 B slots, total=44
+- `2026-12-25 03:19:06 +08:00` — published and read back verified; local=44 remote=44
+- `2026-12-25 03:37:58 +08:00` — incremental scoring rc=0 for 44 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 03:38:38 +08:00` — published and read back verified; local=44 remote=44
+- `2026-12-25 03:39:03 +08:00` — published and read back verified; local=44 remote=44
+- `2026-12-25 04:16:59 +08:00` — generation batch finished rc=0, +8 B slots, total=52
+- `2026-12-25 04:17:34 +08:00` — published and read back verified; local=52 remote=52
+- `2026-12-25 04:35:46 +08:00` — incremental scoring rc=0 for 52 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 04:36:24 +08:00` — published and read back verified; local=52 remote=52
+- `2026-12-25 04:36:50 +08:00` — published and read back verified; local=52 remote=52
+- `2026-12-25 05:07:43 +08:00` — generation batch finished rc=0, +8 B slots, total=60
+- `2026-12-25 05:08:17 +08:00` — published and read back verified; local=60 remote=60
+- `2026-12-25 05:27:35 +08:00` — incremental scoring rc=0 for 60 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 05:28:14 +08:00` — published and read back verified; local=60 remote=60
+- `2026-12-25 05:28:40 +08:00` — published and read back verified; local=60 remote=60
+- `2026-12-25 06:10:59 +08:00` — generation batch finished rc=0, +8 B slots, total=68
+- `2026-12-25 06:11:33 +08:00` — published and read back verified; local=68 remote=68
+- `2026-12-25 06:30:08 +08:00` — incremental scoring rc=0 for 68 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 06:30:49 +08:00` — published and read back verified; local=68 remote=68
+- `2026-12-25 06:31:16 +08:00` — published and read back verified; local=68 remote=68
+- `2026-12-25 07:07:51 +08:00` — generation batch finished rc=0, +8 B slots, total=76
+- `2026-12-25 07:08:27 +08:00` — published and read back verified; local=76 remote=76
+- `2026-12-25 07:25:59 +08:00` — incremental scoring rc=0 for 76 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 07:26:41 +08:00` — published and read back verified; local=76 remote=76
+- `2026-12-25 07:27:07 +08:00` — published and read back verified; local=76 remote=76
+- `2026-12-25 07:59:05 +08:00` — generation batch finished rc=0, +8 B slots, total=84
+- `2026-12-25 07:59:40 +08:00` — published and read back verified; local=84 remote=84
+- `2026-12-25 08:18:12 +08:00` — incremental scoring rc=0 for 84 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 08:18:54 +08:00` — published and read back verified; local=84 remote=84
+- `2026-12-25 08:19:20 +08:00` — published and read back verified; local=84 remote=84
+- `2026-12-25 08:50:27 +08:00` — generation batch finished rc=0, +8 B slots, total=92
+- `2026-12-25 08:51:02 +08:00` — published and read back verified; local=92 remote=92
+- `2026-12-25 09:16:44 +08:00` — incremental scoring rc=0 for 92 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 09:17:24 +08:00` — published and read back verified; local=92 remote=92
+- `2026-12-25 09:17:52 +08:00` — published and read back verified; local=92 remote=92
+- `2026-12-25 09:56:42 +08:00` — generation batch finished rc=0, +8 B slots, total=100
+- `2026-12-25 09:57:19 +08:00` — published and read back verified; local=100 remote=100
+- `2026-12-25 10:17:02 +08:00` — incremental scoring rc=0 for 100 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 10:17:44 +08:00` — published and read back verified; local=100 remote=100
+- `2026-12-25 10:18:13 +08:00` — published and read back verified; local=100 remote=100
+- `2026-12-25 10:55:09 +08:00` — generation batch finished rc=0, +8 B slots, total=108
+- `2026-12-25 10:55:47 +08:00` — published and read back verified; local=108 remote=108
+- `2026-12-25 11:23:04 +08:00` — incremental scoring rc=0 for 108 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 11:23:52 +08:00` — published and read back verified; local=108 remote=108
+- `2026-12-25 11:24:20 +08:00` — published and read back verified; local=108 remote=108
+- `2026-12-25 12:06:22 +08:00` — generation batch finished rc=0, +8 B slots, total=116
+- `2026-12-25 12:07:06 +08:00` — published and read back verified; local=116 remote=116
+- `2026-12-25 12:23:59 +08:00` — incremental scoring rc=0 for 116 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 12:24:55 +08:00` — published and read back verified; local=116 remote=116
+- `2026-12-25 12:25:26 +08:00` — published and read back verified; local=116 remote=116
+- `2026-12-25 12:58:07 +08:00` — generation batch finished rc=0, +8 B slots, total=124
+- `2026-12-25 13:15:06 +08:00` — incremental scoring rc=0 for 124 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 13:16:46 +08:00` — published and read back verified; local=124 remote=124
+- `2026-12-25 13:18:18 +08:00` — published and read back verified; local=124 remote=124
+- `2026-12-25 13:46:11 +08:00` — generation batch finished rc=0, +8 B slots, total=132
+- `2026-12-25 13:47:30 +08:00` — published and read back verified; local=132 remote=132
+- `2026-12-25 14:10:58 +08:00` — incremental scoring rc=0 for 132 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 14:12:28 +08:00` — published and read back verified; local=132 remote=132
+- `2026-12-25 14:14:26 +08:00` — published and read back verified; local=132 remote=132
+- `2026-12-25 14:50:37 +08:00` — generation batch finished rc=0, +8 B slots, total=140
+- `2026-12-25 14:52:17 +08:00` — published and read back verified; local=140 remote=140
+- `2026-12-25 15:11:19 +08:00` — incremental scoring rc=0 for 140 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 15:13:32 +08:00` — published and read back verified; local=140 remote=140
+- `2026-12-25 15:15:04 +08:00` — published and read back verified; local=140 remote=140
+- `2026-12-25 15:49:17 +08:00` — generation batch finished rc=0, +8 B slots, total=148
+- `2026-12-25 15:50:40 +08:00` — published and read back verified; local=148 remote=148
+- `2026-12-25 16:10:27 +08:00` — incremental scoring rc=0 for 148 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 16:12:04 +08:00` — published and read back verified; local=148 remote=148
+- `2026-12-25 16:13:45 +08:00` — published and read back verified; local=148 remote=148
+- `2026-12-25 16:49:12 +08:00` — generation batch finished rc=0, +8 B slots, total=156
+- `2026-12-25 16:50:23 +08:00` — published and read back verified; local=156 remote=156
+- `2026-12-25 17:07:54 +08:00` — incremental scoring rc=0 for 156 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 17:09:16 +08:00` — published and read back verified; local=156 remote=156
+- `2026-12-25 17:10:23 +08:00` — published and read back verified; local=156 remote=156
+- `2026-12-25 17:44:43 +08:00` — generation batch finished rc=0, +8 B slots, total=164
+- `2026-12-25 17:46:11 +08:00` — published and read back verified; local=164 remote=164
+- `2026-12-25 18:13:10 +08:00` — incremental scoring rc=0 for 164 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 18:15:26 +08:00` — published and read back verified; local=164 remote=164
+- `2026-12-25 18:16:47 +08:00` — published and read back verified; local=164 remote=164
+- `2026-12-25 18:48:19 +08:00` — generation batch finished rc=0, +8 B slots, total=172
+- `2026-12-25 18:52:15 +08:00` — published and read back verified; local=172 remote=172
+- `2026-12-25 19:08:29 +08:00` — incremental scoring rc=0 for 172 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 19:11:45 +08:00` — published and read back verified; local=172 remote=172
+- `2026-12-25 19:43:49 +08:00` — generation batch finished rc=0, +8 B slots, total=180
+- `2026-12-25 19:48:08 +08:00` — published and read back verified; local=180 remote=180
+- `2026-12-25 20:19:42 +08:00` — incremental scoring rc=0 for 180 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 20:23:16 +08:00` — published and read back verified; local=180 remote=180
+- `2026-12-25 20:26:33 +08:00` — published and read back verified; local=180 remote=180
+- `2026-12-25 21:05:57 +08:00` — generation batch finished rc=0, +8 B slots, total=188
+- `2026-12-25 21:17:43 +08:00` — published and read back verified; local=188 remote=188
+- `2026-12-25 21:43:55 +08:00` — incremental scoring rc=0 for 188 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 21:49:31 +08:00` — published and read back verified; local=188 remote=188
+- `2026-12-25 22:28:40 +08:00` — generation batch finished rc=0, +8 B slots, total=196
+- `2026-12-25 22:34:46 +08:00` — published and read back verified; local=196 remote=196
+- `2026-12-25 22:59:49 +08:00` — incremental scoring rc=0 for 196 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-25 23:06:28 +08:00` — published and read back verified; local=196 remote=196
+- `2026-12-26 00:01:57 +08:00` — generation batch finished rc=0, +8 B slots, total=204
+- `2026-12-26 00:05:14 +08:00` — published and read back verified; local=204 remote=204
+- `2026-12-26 00:40:22 +08:00` — incremental scoring rc=0 for 204 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 00:43:16 +08:00` — published and read back verified; local=204 remote=204
+- `2026-12-26 01:22:11 +08:00` — generation batch finished rc=0, +8 B slots, total=212
+- `2026-12-26 01:24:10 +08:00` — published and read back verified; local=212 remote=212
+- `2026-12-26 01:43:39 +08:00` — incremental scoring rc=0 for 212 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 01:45:29 +08:00` — published and read back verified; local=212 remote=212
+- `2026-12-26 01:46:43 +08:00` — published and read back verified; local=212 remote=212
+- `2026-12-26 02:25:20 +08:00` — generation batch finished rc=0, +8 B slots, total=220
+- `2026-12-26 02:26:02 +08:00` — published and read back verified; local=220 remote=220
+- `2026-12-26 02:45:09 +08:00` — incremental scoring rc=0 for 220 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 02:45:55 +08:00` — published and read back verified; local=220 remote=220
+- `2026-12-26 02:46:24 +08:00` — published and read back verified; local=220 remote=220
+- `2026-12-26 03:17:41 +08:00` — generation batch finished rc=0, +8 B slots, total=228
+- `2026-12-26 03:18:21 +08:00` — published and read back verified; local=228 remote=228
+- `2026-12-26 03:37:05 +08:00` — incremental scoring rc=0 for 228 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 03:37:50 +08:00` — published and read back verified; local=228 remote=228
+- `2026-12-26 03:38:20 +08:00` — published and read back verified; local=228 remote=228
+- `2026-12-26 04:14:04 +08:00` — generation batch finished rc=0, +8 B slots, total=236
+- `2026-12-26 04:32:19 +08:00` — incremental scoring rc=0 for 236 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 04:33:21 +08:00` — published and read back verified; local=236 remote=236
+- `2026-12-26 04:33:49 +08:00` — published and read back verified; local=236 remote=236
+- `2026-12-26 05:01:41 +08:00` — generation batch finished rc=0, +8 B slots, total=244
+- `2026-12-26 05:02:22 +08:00` — published and read back verified; local=244 remote=244
+- `2026-12-26 05:20:07 +08:00` — incremental scoring rc=0 for 244 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 05:20:54 +08:00` — published and read back verified; local=244 remote=244
+- `2026-12-26 05:21:21 +08:00` — published and read back verified; local=244 remote=244
+- `2026-12-26 05:56:01 +08:00` — generation batch finished rc=0, +8 B slots, total=252
+- `2026-12-26 05:56:38 +08:00` — published and read back verified; local=252 remote=252
+- `2026-12-26 06:16:52 +08:00` — incremental scoring rc=0 for 252 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 06:17:46 +08:00` — published and read back verified; local=252 remote=252
+- `2026-12-26 06:18:12 +08:00` — published and read back verified; local=252 remote=252
+- `2026-12-26 06:53:23 +08:00` — generation batch finished rc=0, +8 B slots, total=260
+- `2026-12-26 06:54:04 +08:00` — published and read back verified; local=260 remote=260
+- `2026-12-26 07:12:27 +08:00` — incremental scoring rc=0 for 260 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 07:13:14 +08:00` — published and read back verified; local=260 remote=260
+- `2026-12-26 07:13:41 +08:00` — published and read back verified; local=260 remote=260
+- `2026-12-26 07:52:17 +08:00` — generation batch finished rc=0, +8 B slots, total=268
+- `2026-12-26 07:52:55 +08:00` — published and read back verified; local=268 remote=268
+- `2026-12-26 08:13:30 +08:00` — incremental scoring rc=0 for 268 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 08:14:16 +08:00` — published and read back verified; local=268 remote=268
+- `2026-12-26 08:14:45 +08:00` — published and read back verified; local=268 remote=268
+- `2026-12-26 09:02:07 +08:00` — generation batch finished rc=0, +8 B slots, total=276
+- `2026-12-26 09:02:47 +08:00` — published and read back verified; local=276 remote=276
+- `2026-12-26 09:25:08 +08:00` — incremental scoring rc=0 for 276 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 09:25:58 +08:00` — published and read back verified; local=276 remote=276
+- `2026-12-26 09:26:29 +08:00` — published and read back verified; local=276 remote=276
+- `2026-12-26 10:00:04 +08:00` — generation batch finished rc=0, +8 B slots, total=284
+- `2026-12-26 10:00:48 +08:00` — published and read back verified; local=284 remote=284
+- `2026-12-26 10:27:57 +08:00` — incremental scoring rc=0 for 284 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 10:29:00 +08:00` — published and read back verified; local=284 remote=284
+- `2026-12-26 10:29:40 +08:00` — published and read back verified; local=284 remote=284
+- `2026-12-26 11:00:48 +08:00` — generation batch finished rc=0, +8 B slots, total=292
+- `2026-12-26 11:01:59 +08:00` — published and read back verified; local=292 remote=292
+- `2026-12-26 11:21:40 +08:00` — incremental scoring rc=0 for 292 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 11:23:14 +08:00` — published and read back verified; local=292 remote=292
+- `2026-12-26 11:24:32 +08:00` — published and read back verified; local=292 remote=292
+- `2026-12-26 12:03:53 +08:00` — generation batch finished rc=0, +8 B slots, total=300
+- `2026-12-26 12:05:30 +08:00` — published and read back verified; local=300 remote=300
+- `2026-12-26 12:24:19 +08:00` — incremental scoring rc=0 for 300 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 12:26:32 +08:00` — published and read back verified; local=300 remote=300
+- `2026-12-26 12:28:28 +08:00` — published and read back verified; local=300 remote=300
+- `2026-12-26 12:59:42 +08:00` — generation batch finished rc=0, +8 B slots, total=308
+- `2026-12-26 13:02:17 +08:00` — published and read back verified; local=308 remote=308
+- `2026-12-26 13:29:33 +08:00` — incremental scoring rc=0 for 308 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 13:32:33 +08:00` — published and read back verified; local=308 remote=308
+- `2026-12-26 13:35:12 +08:00` — published and read back verified; local=308 remote=308
+- `2026-12-26 14:02:37 +08:00` — generation batch finished rc=0, +8 B slots, total=316
+- `2026-12-26 14:05:35 +08:00` — published and read back verified; local=316 remote=316
+- `2026-12-26 14:24:35 +08:00` — incremental scoring rc=0 for 316 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 14:28:04 +08:00` — published and read back verified; local=316 remote=316
+- `2026-12-26 14:30:59 +08:00` — published and read back verified; local=316 remote=316
+- `2026-12-26 15:07:11 +08:00` — generation batch finished rc=0, +8 B slots, total=324
+- `2026-12-26 15:10:23 +08:00` — published and read back verified; local=324 remote=324
+- `2026-12-26 15:29:32 +08:00` — incremental scoring rc=0 for 324 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 15:32:39 +08:00` — published and read back verified; local=324 remote=324
+- `2026-12-26 15:35:39 +08:00` — published and read back verified; local=324 remote=324
+- `2026-12-26 16:08:18 +08:00` — generation batch finished rc=0, +8 B slots, total=332
+- `2026-12-26 16:11:14 +08:00` — published and read back verified; local=332 remote=332
+- `2026-12-26 16:29:33 +08:00` — incremental scoring rc=0 for 332 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 16:32:48 +08:00` — published and read back verified; local=332 remote=332
+- `2026-12-26 16:35:40 +08:00` — published and read back verified; local=332 remote=332
+- `2026-12-26 17:12:40 +08:00` — generation batch finished rc=0, +8 B slots, total=340
+- `2026-12-26 17:15:35 +08:00` — published and read back verified; local=340 remote=340
+- `2026-12-26 17:35:16 +08:00` — incremental scoring rc=0 for 340 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 17:38:21 +08:00` — published and read back verified; local=340 remote=340
+- `2026-12-26 17:40:45 +08:00` — published and read back verified; local=340 remote=340
+- `2026-12-26 18:13:45 +08:00` — generation batch finished rc=0, +8 B slots, total=348
+- `2026-12-26 18:16:47 +08:00` — published and read back verified; local=348 remote=348
+- `2026-12-26 18:33:57 +08:00` — incremental scoring rc=0 for 348 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 18:36:55 +08:00` — published and read back verified; local=348 remote=348
+- `2026-12-26 18:39:39 +08:00` — published and read back verified; local=348 remote=348
+- `2026-12-26 19:17:44 +08:00` — generation batch finished rc=0, +8 B slots, total=356
+- `2026-12-26 19:37:22 +08:00` — incremental scoring rc=0 for 356 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 19:41:13 +08:00` — published and read back verified; local=356 remote=356
+- `2026-12-26 19:44:29 +08:00` — published and read back verified; local=356 remote=356
+- `2026-12-26 20:16:14 +08:00` — generation batch finished rc=0, +8 B slots, total=364
+- `2026-12-26 20:37:23 +08:00` — incremental scoring rc=0 for 364 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 20:41:14 +08:00` — published and read back verified; local=364 remote=364
+- `2026-12-26 20:44:56 +08:00` — published and read back verified; local=364 remote=364
+- `2026-12-26 21:18:26 +08:00` — generation batch finished rc=0, +8 B slots, total=372
+- `2026-12-26 21:22:17 +08:00` — published and read back verified; local=372 remote=372
+- `2026-12-26 21:41:09 +08:00` — incremental scoring rc=0 for 372 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 21:46:40 +08:00` — published and read back verified; local=372 remote=372
+- `2026-12-26 21:51:15 +08:00` — published and read back verified; local=372 remote=372
+- `2026-12-26 22:25:53 +08:00` — generation batch finished rc=0, +8 B slots, total=380
+- `2026-12-26 22:30:15 +08:00` — published and read back verified; local=380 remote=380
+- `2026-12-26 23:10:04 +08:00` — incremental scoring rc=0 for 380 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-26 23:14:38 +08:00` — published and read back verified; local=380 remote=380
+- `2026-12-26 23:21:20 +08:00` — published and read back verified; local=380 remote=380
+- `2026-12-26 23:40:41 +08:00` — generation batch finished rc=0, +4 B slots, total=384
+- `2026-12-26 23:44:59 +08:00` — published and read back verified; local=384 remote=384
+- `2026-12-26 23:57:01 +08:00` — incremental scoring rc=0 for 384 local candidates (per,songbench,mulan,allmusiccaps,q3o)
+- `2026-12-27 00:01:11 +08:00` — published and read back verified; local=384 remote=384
+- `2026-12-27 00:04:55 +08:00` — published and read back verified; local=384 remote=384
+- `2026-12-26 16:05:00 +00:00` — supervisor COMPLETED: 384/384 B generated and scored; five metrics 1920/1920; selected 960/960; remote verified commit `ab8b5fca607dee81ec44c141856606844950c734`.
+- `2026-12-26 16:16:00 +00:00` — `verify_remote_B.py --mode FINAL` PASS on clean checkout of data commit `ab8b5fca…`: 147 files, validation PASS, independent recompute PASS, all_files_match=true, receipt SHA-256 `46f367342350a3d8ec4aca2f72bbf891ffad3fdec6813318947eaf805f1a4cc8`; gates GEN_FULL/ASR_FULL/EXTENDED_EVAL/STANDARD_EVAL/ACCELERATION_AUDIT/REMOTE_VERIFIED PASS, NUMERICS/NATIVE_PER FAIL, BLOG_READY BLOCKED (honest).

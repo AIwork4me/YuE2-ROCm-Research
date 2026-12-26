@@ -1,0 +1,68 @@
+{
+  "acceleration_verified": true,
+  "activation_numerics_fresh": {
+    "dequant_rel_l2_ok": false,
+    "gemv_exact_agreement": 1.0,
+    "gemv_modules_checked": 165,
+    "note": "hardware GEMV with identical quantized inputs is bit-exact; dequantization threshold 1e-4 not met (known quantization error), NUMERICS honestly FAIL",
+    "status": "completed"
+  },
+  "data_protected": true,
+  "environment_verified": true,
+  "evaluator_fixes": [
+    {
+      "fix": "installed pyarrow==26.0.1 and multiprocess==0.70.19 into isolated metrics venv (previously leaked from old /opt/venv); lock updated",
+      "issue": "allmusiccaps import failed: no pyarrow in isolated metrics venv; datasets then needed multiprocess",
+      "utc": "2026-12-24T14:32:54Z"
+    }
+  ],
+  "final_status": {
+    "asr_repeats_B": 1536,
+    "candidate_metric_values_B": 1920,
+    "completed": true,
+    "data_commit": "ab8b5fca607dee81ec44c141856606844950c734",
+    "gates": {
+      "ACCELERATION_AUDIT": "PASS",
+      "ASR_FULL": "PASS",
+      "BLOG_READY": "BLOCKED",
+      "EXTENDED_EVAL": "PASS",
+      "GEN_FULL": "PASS",
+      "NATIVE_PER": "FAIL",
+      "NUMERICS": "FAIL",
+      "REMOTE_VERIFIED": "PASS",
+      "STANDARD_EVAL": "PASS"
+    },
+    "generation_B": 384,
+    "remote_verification_passed": true,
+    "selected_B": 192,
+    "selected_values_B": 960,
+    "utc": "2026-12-26T16:19:08Z"
+  },
+  "gpu_idle_verified": true,
+  "historical_4_rtf_recovery": {
+    "audio_hash_match": "4/4 FLAC + 4/4 PCM24 bit-identical",
+    "current_rtf": 1.02277083019103,
+    "delta_pct": 0.6349,
+    "historical_rtf": 1.0163181713107174,
+    "slots": "4/4"
+  },
+  "historical_commit_extracted": "71164b1e610f31f38733f2b64540e858b38708c6",
+  "new_campaign": "execution-v1.3/rocm101-int8-only",
+  "new_env_root": "alias:local-overlay/yue2-rocm101",
+  "new_state_root": "alias:local-overlay/qualification-v1.3",
+  "next_steps": [
+    "Start detached B-only supervisor for scoring of 4 recovered formal candidates + generation of remaining 380 slots",
+    "Rolling five-metric scoring (PER 4 real ASR repeats, SongBench, MuQ-MuLan, AllMusicCaps, Q3O full-length)",
+    "Publish every batch with fixed-SHA readback verification",
+    "Final independent recompute from clean GitHub checkout"
+  ],
+  "old_environment_stopped": true,
+  "performance_recovered": true,
+  "phase": "PHASE_9_SCORING_AND_FULL_CAMPAIGN",
+  "recorded_utc": "2026-12-24T13:20:00Z",
+  "remote_head_preserved": "fd92627bb515db1d1e4a9e968168d66c8c3e43f6",
+  "schema": "yue2-qual-v13-recovery-checkpoint/1",
+  "updated_utc": "2026-12-24T14:24:06Z",
+  "v12_state_backup": "alias:persistent-volume/rocm724-execution-v1.2",
+  "wheels_download": "in progress via alias:local-overlay/yue2-rocm101/download_wheels3.py; 12 pinned artifacts, 2,304,281,106 bytes total; manifest to alias:local-overlay/yue2-rocm101/wheelhouse/wheel_manifest.json"
+}

@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "B"
+  ],
+  "batches_done": 2,
+  "beijing_time": "2026-12-24 20:27:41 +08:00",
+  "campaign": "execution-v1.2/int8-only",
+  "current_task": "GitHub publish + remote readback verification",
+  "generation": {
+    "arm_A_jobs": 0,
+    "completed": 21,
+    "eta_hours_generation_only": 32.27,
+    "failed_slots": 0,
+    "focus_arms": [
+      "B"
+    ],
+    "last_success_slot": "B_p154_c0",
+    "mean_client_wall_s": 319.99,
+    "next_slot": "B_p154_c1",
+    "planned": 384,
+    "quarantined_slots": 0,
+    "remaining": 363
+  },
+  "gpu": "GPU0 use=22% vram=0%",
+  "last_error": "score_and_collect rc=-15",
+  "last_failure": null,
+  "last_recovery": "signal 15 received; graceful stop requested",
+  "phase": "PUBLISHING",
+  "publishing": {
+    "github_verified_unique_B": 25,
+    "last_verified_commit": "fd92627bb515db1d1e4a9e968168d66c8c3e43f6",
+    "last_verified_utc": "2026-12-24T11:28:00Z",
+    "local_completed_unique_B": 21,
+    "pending_publish_B": 0
+  },
+  "q3o": {
+    "bytes": 70530602295,
+    "complete": true,
+    "expected_bytes": 70530503800,
+    "files": 26,
+    "path_alias": "local-q3o-model-cache",
+    "percent": 100.0
+  },
+  "schema": "yue2-qual-campaign-state-B-only/1",
+  "scoring": {
+    "asr_repeats_completed": 68,
+    "asr_repeats_planned": 1536,
+    "candidates_local": 21,
+    "evaluator_id": "wsb_metrics-2026.09.09.2-rocm-patched",
+    "five_metric_complete": 13,
+    "metric_values_planned": 1920,
+    "metric_values_total": 81,
+    "metrics": {
+      "AllMusicCaps": 17,
+      "MuQ-MuLan": 17,
+      "PER": 17,
+      "Q3O": 13,
+      "SongBench": 17
+    },
+    "pending_metric_jobs": 40
+  },
+  "status": "PUBLISHING",
+  "supervisor_heartbeat_utc": "2026-12-24T12:27:41Z",
+  "supervisor_pid": 137563,
+  "throughput": {
+    "candidates_per_hour": 11.25,
+    "mean_client_wall_s_per_candidate": 319.99
+  },
+  "updated_utc": "2026-12-24T12:27:41Z"
+}

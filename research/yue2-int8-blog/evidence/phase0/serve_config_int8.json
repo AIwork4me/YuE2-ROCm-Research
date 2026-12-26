@@ -1,0 +1,42 @@
+{
+  "python_paths": [
+    "runtime/sglang/python:runtime/flash-float-jit"
+  ],
+  "sglang_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
+  "flash_float_commit": "ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0",
+  "patches": [
+    "patches/0001-sglang-gfx1100-compat-and-fused-int8-quant.patch",
+    "patches/0002-flash-float-gfx1100.patch"
+  ],
+  "model_root": "models",
+  "vae_dir": "models/YuE2-Vae",
+  "base_model_dir": "models/YuE2-3B",
+  "env": {
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_FAST_SAMPLER": "1",
+    "SGLANG_YUE2_EAGER_DECODE": "auto",
+    "SGLANG_YUE2_NAR_QUERY_CHUNK": "auto",
+    "SGLANG_YUE2_FAST_NAR": "1",
+    "SGLANG_YUE2_SESSION": "1",
+    "MIOPEN_FIND_MODE": "FAST",
+    "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+    "OMP_WAIT_POLICY": "passive",
+    "GOMP_SPINCOUNT": "0",
+    "KMP_BLOCKTIME": "0"
+  },
+  "serve_command": "bash research/yue2-int8-blog/scripts/serve_yue2_w7900.sh {variant}",
+  "warmup_mode": "off",
+  "batching_max_size": 1,
+  "port": 30065,
+  "variant": "int8",
+  "model": {
+    "MODEL_PATH": "models/int8/yue2-3b -> models/YuE2-3B-int8-h128",
+    "SGLANG_YUE2_INT8": "1",
+    "SGLANG_YUE2_INT8_SCOPE": "all",
+    "SGLANG_YUE2_INT8_LM_HEAD": "0",
+    "SGLANG_YUE2_INT8_KEEP_BF16": "*.v,17.down,9.down,16.down",
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1"
+  },
+  "schema": 1,
+  "path_aliases_note": "Machine-local absolute paths replaced by logical aliases; numeric fields unchanged."
+}

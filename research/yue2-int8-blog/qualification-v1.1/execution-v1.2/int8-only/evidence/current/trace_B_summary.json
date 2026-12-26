@@ -1,0 +1,288 @@
+{
+  "arm": "B",
+  "client_wall_s": 7.415724,
+  "decode_counts": {
+    "abc_output_tokens": 32,
+    "bf16_gemv_launches_total": 3169,
+    "decode_steps_reported": 96,
+    "fused_quant_duration_us": 30464.328,
+    "fused_quant_launches_total": 10791,
+    "fused_quant_per_decode_step": 112.40625,
+    "int8_gemv_duration_us": 533867.878,
+    "int8_gemv_launches_total": 16335,
+    "int8_gemv_per_decode_step": 170.15625,
+    "semantic_output_tokens": 64
+  },
+  "formal_window_monotonic_ns": [
+    823832850921231,
+    823840266645269
+  ],
+  "gpu_timeline": {
+    "first_event_start_ns": 823832854267039,
+    "gpu_busy_union_us": 2927520.135,
+    "last_event_end_ns": 823840258407914,
+    "overlap_avoided_us": -0.03,
+    "stream_aliases": {
+      "0": "stream_0"
+    },
+    "sum_kernel_durations_us": 2927520.105
+  },
+  "identity_digest": "78521c7359cd01ec2f50c8be54a505a3f5b0f631610f584328a8b7e4799f329e",
+  "profiler": "rocprofv3 --runtime-trace --output-format csv",
+  "reconciliation": {
+    "export_bytes": 7635121,
+    "export_sha256": "c0bb8a105c72f2c45eb20b907f1adb7e359a3c3c04766afb1951dce5c997f042",
+    "exported_gpu_event_rows": 244692,
+    "gpu_events_filtered": 244692,
+    "raw_kernel_csv_rows": 493396,
+    "raw_trace_events": 493396,
+    "rows_outside_formal_window": 248704,
+    "summary_kernel_dispatch_sum": 244692,
+    "unique_gpu_kernel_names": 105
+  },
+  "request_finished_utc": "2026-12-24T09:08:26.791483+00:00",
+  "request_id": "2f402126-c21c-469b-9d83-ca48d4b30e40",
+  "request_started_utc": "2026-12-24T09:08:19.375781+00:00",
+  "schema": "yue2-qual-http-trace-summary/1",
+  "server_inference_time_s": 7.4097821660107,
+  "stage_counts": {
+    "AR_ABC_plus_prefill": {
+      "busy_union_us": 406785.651,
+      "gemv_bf16": 746,
+      "gemv_int8": 3845,
+      "gpu_events": 47490,
+      "quant_fused": 2540
+    },
+    "AR_semantic": {
+      "busy_union_us": 1485912.327,
+      "gemv_bf16": 2350,
+      "gemv_int8": 12113,
+      "gpu_events": 153121,
+      "quant_fused": 8002
+    },
+    "AR_transition": {
+      "busy_union_us": 36743.889,
+      "gemv_bf16": 73,
+      "gemv_int8": 377,
+      "gpu_events": 4466,
+      "quant_fused": 249
+    },
+    "NAR": {
+      "busy_union_us": 976923.694,
+      "gemv_bf16": 0,
+      "gemv_int8": 0,
+      "gpu_events": 39124,
+      "quant_fused": 0
+    },
+    "VAE_decode": {
+      "busy_union_us": 21154.573,
+      "gemv_bf16": 0,
+      "gemv_int8": 0,
+      "gpu_events": 491,
+      "quant_fused": 0
+    }
+  },
+  "stage_timing_response": {
+    "abc_seconds": 2.1725042939651757,
+    "ar_total_seconds": 5.82559973502066,
+    "nar_seconds": 1.5452926609432325,
+    "semantic_seconds": 5.8243244929471985,
+    "transition_seconds": 0.2048379039624706,
+    "vae_decode_seconds": 0.033220846904441714,
+    "vae_write_seconds": 0.002945250947959721
+  },
+  "stage_window_method": "proportional partition of observed kernel span by response stage durations",
+  "stage_windows": [
+    {
+      "end_ns": 823834498973733,
+      "reported_seconds": 2.1725042939651757,
+      "stage": "AR_ABC_plus_prefill",
+      "start_ns": 823832854267039
+    },
+    {
+      "end_ns": 823834654047429,
+      "reported_seconds": 0.2048379039624706,
+      "stage": "AR_transition",
+      "start_ns": 823834498973733
+    },
+    {
+      "end_ns": 823839063385312,
+      "reported_seconds": 5.8243244929471985,
+      "stage": "AR_semantic",
+      "start_ns": 823834654047429
+    },
+    {
+      "end_ns": 823840233257883,
+      "reported_seconds": 1.5452926609432325,
+      "stage": "NAR",
+      "start_ns": 823839063385312
+    },
+    {
+      "end_ns": 823840258407914,
+      "reported_seconds": 0.033220846904441714,
+      "stage": "VAE_decode",
+      "start_ns": 823840233257883
+    }
+  ],
+  "top_kernels_by_time": [
+    {
+      "avg_us": 313.712,
+      "count": 1792,
+      "kernel": "Cijk_Alik_Bljk_BBS_BH_MT64x64x32_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA8_GLVWB8_GRCGA1_GRCGB1_GRPM1_GRVW8_GSU1_GSUASB_GLS0_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR1_PKA0_SIA2_SLW1_SS1_SU0_SUM0_SUS0_SCIUI1_SPO0_SRVW0_SSO0_SVW1_SNLL0_TSGRA0_TSGRB0_TT2_32_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB2_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+      "total_us": 562172.207
+    },
+    {
+      "avg_us": 32.682,
+      "count": 16335,
+      "kernel": "(anonymous namespace)::gemv_int8_block_kernel(signed char const*, signed char const*, float const*, float const*, __hip_bfloat16*, int, int)",
+      "total_us": 533867.878
+    },
+    {
+      "avg_us": 7.551,
+      "count": 41149,
+      "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int, bool)#1})",
+      "total_us": 310719.112
+    },
+    {
+      "avg_us": 127.522,
+      "count": 1792,
+      "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA2_GLVWB2_GRCGA1_GRCGB1_GRPM1_GRVW2_GSU1_GSUASB_GLS0_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR1_PKA0_SIA2_SLW1_SS1_SU0_SUM0_SUS0_SCIUI1_SPO0_SRVW0_SSO0_SVW1_SNLL0_TSGRA0_TSGRB0_TT1_16_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+      "total_us": 228519.194
+    },
+    {
+      "avg_us": 44.372,
+      "count": 4592,
+      "kernel": "attn_fwd",
+      "total_us": 203756.047
+    },
+    {
+      "avg_us": 57.655,
+      "count": 3169,
+      "kernel": "(anonymous namespace)::gemv_bf16_kernel(__hip_bfloat16 const*, __hip_bfloat16 const*, __hip_bfloat16*, int, int)",
+      "total_us": 182709.034
+    },
+    {
+      "avg_us": 9.603,
+      "count": 11300,
+      "kernel": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4>)",
+      "total_us": 108515.299
+    },
+    {
+      "avg_us": 3.795,
+      "count": 22564,
+      "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "total_us": 85624.25
+    },
+    {
+      "avg_us": 44.331,
+      "count": 1792,
+      "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA8_GLVWB8_GRCGA1_GRCGB1_GRPM1_GRVW8_GSU1_GSUASB_GLS0_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR1_PKA0_SIA2_SLW1_SS1_SU32_SUM0_SUS256_SCIUI1_SPO0_SRVW0_SSO0_SVW1_SNLL0_TSGRA0_TSGRB0_TT1_16_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM8",
+      "total_us": 79441.273
+    },
+    {
+      "avg_us": 3.069,
+      "count": 20576,
+      "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+      "total_us": 63155.729
+    },
+    {
+      "avg_us": 4.203,
+      "count": 11343,
+      "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>)",
+      "total_us": 47678.408
+    },
+    {
+      "avg_us": 8.373,
+      "count": 5600,
+      "kernel": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",
+      "total_us": 46889.363
+    },
+    {
+      "avg_us": 24.699,
+      "count": 1792,
+      "kernel": "Cijk_Alik_Bljk_BBS_BH_MT32x32x32_MI16x16x16x1_SN_1LDSB1_APM1_ABV0_ACED0_AF0EM1_AF1EM1_AMAS0_ASE_ASGT_ASLT_ASM_ASAE01_ASCE01_ASEM1_AAC0_BL1_BS1_CLR0_DTLA0_DTLB0_DTVA0_DTVB0_DVO0_ETSP_EPS1_ELFLR0_EMLL0_FSSC10_FL0_GLVWA4_GLVWB4_GRCGA1_GRCGB1_GRPM1_GRVW4_GSU1_GSUASB_GLS0_ISA1100_IU2_K1_KLA_LBSPPA128_LBSPPB128_LPA8_LPB8_LDL1_LRVW16_LWPMn1_LDW0_FMA_MIAV1_MDA2_MO40_MMFGLC_MKFGSU256_NTA0_NTB0_NTC0_NTD0_NEPBS0_NLCA1_NLCB1_ONLL1_OPLV0_PK0_PAP0_PGR1_PLR1_PKA0_SIA2_SLW1_SS1_SU32_SUM0_SUS128_SCIUI1_SPO0_SRVW0_SSO0_SVW1_SNLL0_TSGRA0_TSGRB0_TT1_16_TLDS1_UMLDSA1_UMLDSB1_U64SL1_USFGROn1_VAW1_VSn1_VW1_VWB1_VFLRP0_WSGRA1_WSGRB1_WS32_WG32_4_1_WGM4",
+      "total_us": 44260.165
+    },
+    {
+      "avg_us": 2.944,
+      "count": 11300,
+      "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "total_us": 33272.592
+    },
+    {
+      "avg_us": 2.906,
+      "count": 11301,
+      "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16tofloat32_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16tofloat32_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>)",
+      "total_us": 32840.43
+    },
+    {
+      "avg_us": 2.871,
+      "count": 11343,
+      "kernel": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "total_us": 32565.746
+    },
+    {
+      "avg_us": 5.669,
+      "count": 5544,
+      "kernel": "void at::native::_scatter_gather_elementwise_kernel<256, 4, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<2>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1}>(int, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<2>, long>::operator()<at::native::TensorAssign>(at::TensorIterator&, long, long, long, at::native::TensorAssign const&)::{lambda(int)#1})",
+      "total_us": 31428.87
+    },
+    {
+      "avg_us": 2.823,
+      "count": 10791,
+      "kernel": "(anonymous namespace)::quantize_act_h128_kernel(__hip_bfloat16 const*, signed char*, float*, int, float)",
+      "total_us": 30464.328
+    },
+    {
+      "avg_us": 16.294,
+      "count": 1792,
+      "kernel": "_qk_norm_rope_token_kernel",
+      "total_us": 29198.041
+    },
+    {
+      "avg_us": 2.674,
+      "count": 8443,
+      "kernel": "void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>)",
+      "total_us": 22579.492
+    },
+    {
+      "avg_us": 5.199,
+      "count": 3584,
+      "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+      "total_us": 18632.125
+    },
+    {
+      "avg_us": 9.998,
+      "count": 1792,
+      "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#6}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+      "total_us": 17915.805
+    },
+    {
+      "avg_us": 158.139,
+      "count": 96,
+      "kernel": "void amdgpu::topk_small_k_fb_kernel<512, true>((anonymous namespace)::FastTopKParams, float*, unsigned long*)",
+      "total_us": 15181.382
+    },
+    {
+      "avg_us": 3.791,
+      "count": 3648,
+      "kernel": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::BFloat16, float, true>(int, float, c10::BFloat16 const*, c10::BFloat16 const*, c10::BFloat16 const*, float*, float*, c10::BFloat16*)",
+      "total_us": 13828.175
+    },
+    {
+      "avg_us": 7.022,
+      "count": 1886,
+      "kernel": "void at::native::elementwise_kernel_manual_unroll<128, 4, at::native::gpu_kernel_impl<at::native::(anonymous namespace)::pow_tensor_tensor_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::pow_tensor_tensor_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float)#1} const&)::{lambda(int, bool)#2}>(int, at::native::gpu_kernel_impl<at::native::(anonymous namespace)::pow_tensor_tensor_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::pow_tensor_tensor_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#7}::operator()() const::{lambda(float, float)#1} const&)::{lambda(int, bool)#2})",
+      "total_us": 13243.065
+    }
+  ],
+  "trace_csv_alias": "trace_kernel_trace.csv",
+  "trace_csv_bytes": 245645091,
+  "trace_csv_sha256": "03a15324e9255c58c4442ee4ca3b22297ad660f0a1111273ce85cc878c3c2742",
+  "warmup_not_counted": true,
+  "warmup_wall_s": 9.916862,
+  "warmup_window_monotonic_ns": [
+    823822934055281,
+    823832850917071
+  ]
+}

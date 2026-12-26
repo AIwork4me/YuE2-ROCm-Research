@@ -1,0 +1,252 @@
+{
+  "commands": {
+    "hipcc_version": {
+      "cmd": [
+        "hipcc",
+        "--version"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "HIP version: 7.16.26385-0000000\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin\nConfiguration file: alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin/clang++.cfg"
+    },
+    "rocm_sdk_version": {
+      "cmd": [
+        "rocm-sdk",
+        "version"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "10.1.0"
+    },
+    "rocminfo_gfx": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "rocminfo | grep -E 'Name:|Marketing Name|gfx' | head -20"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "Name:                    AMD EPYC 9334 32-Core Processor    \n  Marketing Name:          AMD EPYC 9334 32-Core Processor    \n  Vendor Name:             CPU                                \n  Name:                    AMD EPYC 9334 32-Core Processor    \n  Marketing Name:          AMD EPYC 9334 32-Core Processor    \n  Vendor Name:             CPU                                \n  Name:                    gfx1100                            \n  Marketing Name:          AMD Radeon Graphics                \n  Vendor Name:             AMD                                \n      Name:                    amdgcn-amd-amdhsa--gfx1100         \n      Name:                    amdgcn-amd-amdhsa--gfx11-generic"
+    },
+    "which_hipcc": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "command -v hipcc"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "/opt/rocm/bin/hipcc"
+    },
+    "which_python": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "command -v python"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "/opt/venv/bin/python"
+    },
+    "which_rocminfo": {
+      "cmd": [
+        "bash",
+        "-lc",
+        "command -v rocminfo"
+      ],
+      "rc": 0,
+      "stderr": "",
+      "stdout": "/opt/rocm/bin/rocminfo"
+    }
+  },
+  "cuda_api_is_rocm": true,
+  "generator_venv": {
+    "executable": "alias:local-overlay/yue2-rocm101/venv/bin/python",
+    "pth_files": [
+      "distutils-precedence.pth"
+    ],
+    "python": "3.12.3",
+    "root": "alias:local-overlay/yue2-rocm101",
+    "site_packages_has_system_site": false
+  },
+  "hardware": {
+    "gcn_arch": "gfx1100",
+    "gpu": "AMD Radeon PRO W7900D",
+    "memory_bytes": 51522830336
+  },
+  "host_driver": {
+    "amdgpu": "7.1.3.31500000",
+    "note": "platform-managed; never modified by task"
+  },
+  "key_dynamic_libraries": {
+    "libMIOpen": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1"
+    ],
+    "libamdhip64": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+    ],
+    "libaotriton": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50"
+    ],
+    "libhipblaslt": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1"
+    ],
+    "libhsa-runtime64": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1"
+    ],
+    "librocblas": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5"
+    ],
+    "libtorch_hip": [
+      "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so"
+    ]
+  },
+  "old_rocm_724_runtime_contamination": "ZERO (process maps audit: no /opt/rocm or /opt/venv libraries)",
+  "os": {
+    "kernel": "6.8.0-79-generic",
+    "pretty": "Ubuntu 24.04.4 LTS"
+  },
+  "recorded_utc": "2026-12-24T14:02:31Z",
+  "runtime_verification": {
+    "checks": {
+      "dynamic_library_provenance": {
+        "detail": {
+          "key_libs": {
+            "libMIOpen": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1"
+            ],
+            "libamdhip64": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+            ],
+            "libaotriton": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50"
+            ],
+            "libhipblaslt": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1"
+            ],
+            "libhsa-runtime64": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1"
+            ],
+            "librocblas": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5"
+            ],
+            "libtorch_hip": [
+              "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so"
+            ]
+          },
+          "new_env_lib_count": 101,
+          "old_env_libs": [],
+          "unique_loaded_so": 136
+        },
+        "status": "PASS"
+      },
+      "fresh_hip_compilation": {
+        "detail": {
+          "extension": "alias:local-overlay/yue2-rocm101/torch_extensions/yue2_verify_hip_add_v1_09b64b07/yue2_verify_hip_add_v1_09b64b07.so",
+          "extension_symbol": "hip_add",
+          "hip_compiler": "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/bin/hipcc",
+          "ldd_old_env_hits": [],
+          "process_maps_old_env_hits": [],
+          "rocm_home": "alias:local-overlay/yue2-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel"
+        },
+        "status": "PASS"
+      },
+      "gpu_allocation_and_matmul": {
+        "detail": {
+          "bf16": {
+            "max_abs_err_64": 0.248657
+          },
+          "fp16": {
+            "max_abs_err_64": 0.031067
+          },
+          "fp32": {
+            "max_abs_err_64": 0.000137
+          }
+        },
+        "status": "PASS"
+      },
+      "hip_graph_capture_replay": {
+        "detail": {
+          "capture_ok": true,
+          "replay_counter": 3,
+          "replay_values_changed": true,
+          "replays": 3
+        },
+        "status": "PASS"
+      },
+      "identity_and_gfx1100": {
+        "detail": {
+          "executable": "alias:local-overlay/yue2-rocm101/venv/bin/python",
+          "gcnArchName": "gfx1100",
+          "gpu": "AMD Radeon Pro W7900D",
+          "hip": "7.16.26385",
+          "memory_bytes": 51522830336,
+          "python": "3.12.3",
+          "roc": "10.1.0",
+          "torch": "2.14.0+rocm10.1.0",
+          "torchaudio": "2.11.0.3+rocm10.1.0",
+          "torchvision": "0.29.0a0+rocm10.1.0",
+          "triton": "3.8.0+git669b31ac.rocm10.1.0"
+        },
+        "status": "PASS"
+      },
+      "miopen_convolution": {
+        "detail": {
+          "backend": "MIOpen via ATen conv2d",
+          "fp16_finite": true,
+          "fp32_max_abs_err": 1.526e-05
+        },
+        "status": "PASS"
+      },
+      "native_flash_attention_seqused_k": {
+        "detail": {
+          "attention_backend": "native ATen _flash_attention_forward (AOTriton)",
+          "max_abs_diff_vs_reference": 0.004307,
+          "mean_abs_diff_vs_reference": 0.000723,
+          "schema_has_seqused_k": true,
+          "seqused_k_non_null": true,
+          "tail_poison_leak_max_diff": 0.0
+        },
+        "status": "PASS"
+      },
+      "triton_compile_execute": {
+        "detail": {
+          "compile_cache_dir": "alias:local-overlay/yue2-rocm101/triton_cache",
+          "compiled_artifacts_sample": [
+            "alias:local-overlay/yue2-rocm101/triton_cache/7E3AAEZ6K66LB64JJCFBYX67XS5TMYWH2TQWZAFS5R47LCXS347A/add_kernel.hsaco",
+            "alias:local-overlay/yue2-rocm101/triton_cache/BJAXRX7EBLLYCWO3MKYXW3OSSLG4P332TRCI5XH2SBFLV6PITA4Q/add_kernel.hsaco",
+            "alias:local-overlay/yue2-rocm101/triton_cache/UUEZINRQCXYPKJFC2JHWNSP4PGTEHLMBDRV7MIS3TUGRCSVESC3A/add_kernel.hsaco",
+            "alias:local-overlay/yue2-rocm101/triton_cache/QY4S3Y3RLXJHURT7KS5XONKRWKMAAA4D4JRY5H5EUXNUVVK4MERA/add_kernel.hsaco",
+            "alias:local-overlay/yue2-rocm101/triton_cache/3DMKKGQZDYZL2PIXZS3QSN7AVUPRZIHWEICSVJPUZJG62532WVGQ/add_kernel.hsaco"
+          ],
+          "n": 4096,
+          "verified": true
+        },
+        "status": "PASS"
+      }
+    },
+    "environment_root": "alias:local-overlay/yue2-rocm101",
+    "result": "PASS",
+    "schema": "yue2-rocm101-runtime-verification/1",
+    "verified_utc": "2026-12-24T13:54:44Z"
+  },
+  "schema": "yue2-rocm101-environment-manifest/1",
+  "versions": {
+    "amd_torch_device_gfx1100": "2.14.0+rocm10.1.0",
+    "amd_torch_device_gfx110x": "2.14.0+rocm10.1.0",
+    "apache_tvm_ffi": "0.1.16",
+    "hip": "7.16.26385",
+    "numpy": "2.5.3",
+    "rocm": "10.1.0",
+    "rocm_bootstrap": "0.3.0",
+    "rocm_sdk_core": "10.1.0",
+    "rocm_sdk_devel": "10.1.0",
+    "rocm_sdk_device_gfx1100": "10.1.0",
+    "rocm_sdk_libraries": "10.1.0",
+    "torch": "2.14.0+rocm10.1.0",
+    "torchaudio": "2.11.0.3+rocm10.1.0",
+    "torchvision": "0.29.0a0+rocm10.1.0",
+    "transformers": "5.17.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0"
+  }
+}

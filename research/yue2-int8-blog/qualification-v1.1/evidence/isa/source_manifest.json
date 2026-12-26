@@ -1,0 +1,100 @@
+{
+  "schema": "yue2-qual-source-manifest/1",
+  "pinned_sglang_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
+  "files": {
+    "sglang/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu": {
+      "sha256": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+      "role": "author INT8 kernel source; exact reviewed hash"
+    },
+    "sglang/python/sglang/srt/models/yue2/csrc/block_int8_gemv.hip": {
+      "sha256": "e15250e2d37eff92a72ca18040e7390b50b512884091eeb82c41b1cb34319f56",
+      "role": "hipified translation unit actually passed to hipcc in build.ninja"
+    },
+    "sglang/python/sglang/srt/models/yue2/csrc/gemv.cu": {
+      "sha256": "a8a1d04d1cea1cb2a8732738696d4b10146f3debfc83a652868ae0283af16c72",
+      "role": "BF16 gemv source"
+    },
+    "sglang/python/sglang/srt/models/yue2/csrc/gemv.hip": {
+      "sha256": "7d127c23871bab8833ef0fc07011dc5ece3192390d5a143a61b92b612bd6e368",
+      "role": "hipified BF16 translation unit"
+    },
+    "sglang/python/sglang/srt/models/yue2/csrc/hip_compat.h": {
+      "sha256": "b49f2d37cd4c9229a1af3552969e57219734d1ff39c3379e63be0569a82c46bb",
+      "role": "dp4a alias: amd_mixed_dot(char4,char4,int,bool=false)"
+    },
+    "hip/amd_detail/amd_math_functions.h": {
+      "sha256": "a8fd59ee8aabec59d2ac8bc13d72783c09dea8b7d6adaf86e6a64f068ff728af",
+      "role": "installed HIP char4 amd_mixed_dot mapping reference"
+    }
+  },
+  "toolchain": {
+    "hipcc_version": "HIP version: 7.16.26385-0000000",
+    "compiler": "AMD clang version 24.0.0git (ROCm/llvm-project d6f6cb691863e9258034ab48c1dfce21689d5606)",
+    "llvm_objdump_version": "AMD LLVM version 24.0.0git",
+    "device_library": {
+      "alias": "device-lib/libamdhip64.so.7",
+      "bytes": 28275305,
+      "sha256": "6d1dbee8cb3ad924e4c1bca7734e22f2c93026eb3bc871a7f64a916778d55e36"
+    }
+  },
+  "compile_commands": {
+    "B_int8": [
+      "hipcc",
+      "-DWITH_HIP",
+      "-DTORCH_EXTENSION_NAME=yue2_int8_block_gemv_12c4e7fc6b19df56",
+      "-DTORCH_API_INCLUDE_EXTENSION_H",
+      "-O2",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DUSE_ROCM=1",
+      "-DHIPBLAS_V2",
+      "-fPIC",
+      "-DCUDA_HAS_FP16=1",
+      "-D__HIP_NO_HALF_OPERATORS__=1",
+      "-D__HIP_NO_HALF_CONVERSIONS__=1",
+      "-DHIP_ENABLE_WARP_SYNC_BUILTINS=1",
+      "-std=c++20",
+      "--offload-arch=gfx1100",
+      "-fno-gpu-rdc",
+      "-O3",
+      "-c",
+      "<sglang>/python/sglang/srt/models/yue2/csrc/block_int8_gemv.hip"
+    ],
+    "A_bf16": [
+      "hipcc",
+      "-DWITH_HIP",
+      "-DTORCH_EXTENSION_NAME=yue2_gemv",
+      "-DTORCH_API_INCLUDE_EXTENSION_H",
+      "-O2",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DUSE_ROCM=1",
+      "-DHIPBLAS_V2",
+      "-fPIC",
+      "-DCUDA_HAS_FP16=1",
+      "-D__HIP_NO_HALF_OPERATORS__=1",
+      "-D__HIP_NO_HALF_CONVERSIONS__=1",
+      "-DHIP_ENABLE_WARP_SYNC_BUILTINS=1",
+      "-std=c++20",
+      "--offload-arch=gfx1100",
+      "-fno-gpu-rdc",
+      "-O3",
+      "-c",
+      "<sglang>/python/sglang/srt/models/yue2/csrc/gemv.hip"
+    ]
+  },
+  "extensions": {
+    "B": {
+      "loaded_path_alias": "alias:ext/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+      "bytes": 281168,
+      "sha256": "2d10ce6ca1b206889b03b198beb093f1c6e2765b6ab78c5e734b7b7b6f7c73e9",
+      "gfx1100_code_object_sha256": "fb5f8fbf05a0145b3c5c2e6d851db9bb971bd1e0dfff5d3c43c9a34188dbc7df",
+      "elf_fatbin_extract": "llvm-objcopy --dump-section .hip_fatbin=...; clang-offload-bundler --unbundle -targets=hip-amdgcn-amd-amdhsa--gfx1100",
+      "note": "Actual loaded path under deployed TORCH_EXTENSIONS_DIR. An unused duplicate cached build has a different host .so hash but the identical extracted gfx1100 code object sha256."
+    },
+    "A": {
+      "loaded_path_alias": "alias:ext/yue2_gemv.so",
+      "bytes": 265784,
+      "sha256": "6fdf4c29a1040fc7d86a40d4ca57c5e327fea700f1c69508bf07758bdd823ef1",
+      "gfx1100_code_object_sha256": "ecfdcbf05331557e9e27c2a6407ffef51cafacfb5541c746dbfa29a868d9783a"
+    }
+  }
+}
