@@ -32,6 +32,15 @@ def main():
     a = ap.parse_args()
     root = Path(a.root).resolve()
     repo_root = root.parents[3]  # .../repo  (qualification-v1.1/execution-v1.5/<campaign>)
+    import subprocess
+    tracked_out = subprocess.run(["git", "-C", str(root), "ls-files", "--", str(root)],
+                                 capture_output=True, text=True).stdout
+    tracked = set()
+    rp = str(root.resolve())
+    for line in tracked_out.splitlines():
+        line = line.strip()
+        if line.startswith(rp + "/"):
+            tracked.add(line[len(rp) + 1:])
     files = []
     excluded = []
     for p in sorted(root.rglob("*")):
@@ -43,13 +52,12 @@ def main():
         if p.name in SKIP_NAMES or p.suffix in SKIP_SUFFIX:
             continue
         sz = p.stat().st_size
-        if sz > MAX_INLINE:
-            excluded.append({"path": str(rel), "bytes": sz, "sha256": sha256(p),
-                             "reason": "large local-only artifact (>40MiB) - kept locally; sha256 and reproducible recipe in REPRODUCE.md"})
-            continue
-        if sz > LARGE_EXCLUDE:
-            excluded.append({"path": str(rel), "bytes": sz, "sha256": sha256(p),
-                             "reason": "large artifact (>8MiB) kept local-only; sha256 recorded; reproducible from scripts"})
+        if str(rel) not in tracked:
+            if sz > 64 * 1024 * 1024:
+                why = "large local-only artifact (>64MiB, gitignored); sha256 recorded; reproducible from scripts"
+            else:
+                why = "not tracked by git (ignored artifact: .npy/.wav/.mp3 etc); local-only, sha256 recorded"
+            excluded.append({"path": str(rel), "bytes": sz, "sha256": sha256(p), "reason": why})
             continue
         files.append({"path": str(rel), "bytes": sz, "sha256": sha256(p)})
     # manifest lines relative to repo root
