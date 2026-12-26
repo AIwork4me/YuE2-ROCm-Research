@@ -1,0 +1,10 @@
+torch 2.14.0+rocm10.1.0 hip 7.16.26385 cuda_avail True
+dev AMD Radeon RX 7900 XTX
+OK contig_bf16_full224 (224, 1, 128, 100) contig True -> (224, 480, 64, 50) 3.19 s
+OK noncontig_bf16_full224 (224, 1, 100, 128) contig False -> (224, 480, 50, 64) 0.42 s
+OK contig_after_transpose_bf16_full224 (224, 1, 100, 128) contig True -> (224, 480, 50, 64) 0.04 s
+OK contig_bf16_n8 (8, 1, 128, 100) contig True -> (8, 480, 64, 50) 0.02 s
+OK contig_bf16_n32 (32, 1, 128, 100) contig True -> (32, 480, 64, 50) 0.07 s
+OK contig_bf16_n112 (112, 1, 128, 100) contig True -> (112, 480, 64, 50) 0.2 s
+OK contig_fp32_full224 (224, 1, 128, 100) contig True -> (224, 480, 64, 50) 3.87 s
+mem [21.96, 23.96]

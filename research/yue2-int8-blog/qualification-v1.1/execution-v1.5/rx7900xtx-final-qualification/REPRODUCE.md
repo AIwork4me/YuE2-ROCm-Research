@@ -1,6 +1,6 @@
 # REPRODUCE — v1.5 evidence: paths, commands, data availability, costs
 
-**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:00Z.
+**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:25Z (F02 addendum).
 
 This is a reviewer-facing reproduction guide. All commands are for WSL2 Ubuntu 24.04 on the RX 7900 XTX host. Paths use:
 
@@ -125,9 +125,9 @@ python3 scripts/q3o_after_probe.py    # records probe output/coverage
 
 Frozen constraints: Qwen3-Omni-30B-A3B-Instruct @26291f79…, bf16, sdpa, full audio, deterministic top-k, greedy max_tokens 1024, eos 151645; only placement may change. Planner: `13 resident / 35 streamed` at free 23.48 GiB. See `Q3O_CAPACITY_RCA.md`, `Q3O_EXECUTION_PLAN.json`, `Q3O_PLACEMENT_VERIFICATION.json`.
 
-### F02 / F03 / F10 (in-flight at snapshot)
+### F02 (PASS, hook-level at 23:25Z) / F03 / F10 (in-flight at snapshot)
 
-- F02: `analysis/f02/f02_graph_runner.py` starts the instrumented server; `analysis/f02/f02_analyze.py` builds `HIP_GRAPH_VERIFICATION.json/.md` from `analysis/f02/raw/graph_replay_events_instrumented.jsonl`. Hook digest `c090b684…`; smoke events in `analysis/f02/raw/smoke_graph_replay_events.jsonl`. The output must satisfy observed==expected per request against `requests_summary.jsonl`; do not derive replay counts from token counts.
+- F02 (PASS, hook-level): `analysis/f02/f02_graph_runner.py` runs the instrumented server; `analysis/f02/f02_analyze.py` builds `HIP_GRAPH_VERIFICATION.json/.md` and `DEEPSELECT_VERIFICATION.md` from `analysis/f02/raw/graph_replay_events_instrumented.jsonl`. Result: 19/19 requests reconciled; AR 43,701/43,701; NAR 1,216/1,216; topk 51/51; 15/15 hook sites; 8 AR captures 8/8; 0 eager fallback; hook digest `c090b684…`. The runner also runs a 5-request uninstrumented comparison (23:10–23:15Z) and reproduces: tokens/latent/audio sample data bit-identical. Do not derive replay counts from token counts; response labels are not evidence. No kernel-level topk count (torch.profiler CPU-only trace).
 - F03: `scripts/v15_vae_run_one.sh` runs one scheme/process (`V0` reference vs `V1` production); `scripts/v15_analyze_vae.py` builds the numeric/boundary/timing tables from `analysis/f03/runs/*/worker_result.json`; tolerances `$D/environment/vae_tolerance.json` (sha 87a29db3…). Latents: `analysis/f03/latents/` (10).
 - F10: `scripts/f10_ablation_driver.py` + `scripts/f10_analysis.py`; prereg `analysis/f10/ABLATION_PREREGISTRATION.json`; plan `slot_plan.json` (10 pairs at 1024, 5 at 2048, 8 natural pairs). R = original Python quantization (legacy); B = fused B0. Interleaved pairs, same everything else; speedup = ΣT_R/ΣT_B; paired median + bootstrap CI.
 
@@ -184,4 +184,4 @@ What this would not establish: equality with H (W7900D absent); it would only gi
 5. `BLOG_CLAIMS.md` §2 blocklist: grep the blog drafts for forbidden phrases ("lossless", "native vLLM", "1920", "960", "Q3O" as result, "all 384 EOS", "pure 24 GB", "endorsed").
 6. `AUTHOR_REVIEW.md` §2 contribution boundary and §3 licenses.
 
-*Snapshot documents describe the state at 2026-12-26T23:00Z. If F02/F03/F10/lead publication lands later, use the later evidence files and the updated FINAL_ACCEPTANCE.json + manifest.*
+*Snapshot documents describe the state at 2026-12-26T23:25Z (F02 addendum; draft cut 23:00Z). If F03/F10/lead publication lands later, use the later evidence files and the updated FINAL_ACCEPTANCE.json + manifest.*

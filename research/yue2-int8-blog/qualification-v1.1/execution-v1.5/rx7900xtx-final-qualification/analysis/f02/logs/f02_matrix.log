@@ -8,3 +8,28 @@ REQUEST f02_short_01 [fixed_short] 22.2s tokens abc=128 sem=1024 trunc=True/True
 REQUEST f02_zh_full_01 [full_chinese_song] 158.0s tokens abc=1724 sem=4642 trunc=False/False
 REQUEST f02_en_full_01 [full_english_song] 196.5s tokens abc=2203 sem=5363 trunc=False/False
 REQUEST f02_long_01 [long_song] 438.6s tokens abc=4096 sem=9000 trunc=True/True
+REQUEST f02_shape_01 [shape_switch] 22.8s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_shape_02 [shape_switch] 46.9s tokens abc=128 sem=1994 trunc=True/False
+REQUEST f02_shape_03 [shape_switch] 13.7s tokens abc=128 sem=512 trunc=True/True
+REQUEST f02_shape_04 [shape_switch] 23.1s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_01 [consecutive_stability] 22.2s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_02 [consecutive_stability] 22.1s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_03 [consecutive_stability] 21.9s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_04 [consecutive_stability] 22.2s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_05 [consecutive_stability] 22.7s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_06 [consecutive_stability] 22.0s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_07 [consecutive_stability] 22.0s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_stab_08 [consecutive_stability] 22.2s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_trace_capture [deepelect_trace_probe_capture] 2.0s tokens abc=8 sem=16 trunc=True/True
+REQUEST f02_trace_01 [deepelect_trace_probe] 1.4s tokens abc=8 sem=16 trunc=True/True
+[server stopped]
+==== SESSION uninstrumented ====
+[server ready] uninstrumented 55.2s pid=572821
+[identity] errs=[] hook=False digest=c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb
+REQUEST f02_uninstr_warmup [warmup] 27.6s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_uninstr_short_01 [uninstrumented_compare] 22.0s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_uninstr_short_02 [uninstrumented_compare] 21.7s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_uninstr_short_03 [uninstrumented_compare] 21.7s tokens abc=128 sem=1024 trunc=True/True
+REQUEST f02_uninstr_zh_full_01 [uninstrumented_compare] 157.5s tokens abc=1724 sem=4642 trunc=False/False
+[server stopped]
+ALL SESSIONS DONE

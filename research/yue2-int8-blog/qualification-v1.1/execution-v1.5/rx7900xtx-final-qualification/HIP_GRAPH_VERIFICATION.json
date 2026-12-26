@@ -1,0 +1,1327 @@
+{
+  "schema": "yue2-hip-graph-verification-v15/1",
+  "gate": "F02",
+  "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+  "generated_utc": "2026-12-26T23:18:38.077957+00:00",
+  "verdict": "PASS",
+  "verdict_scope": "Frozen B configuration (env_v14.sh, FUSED_QUANT=1) + F04 reference-path patch + F02 audit patch; RX 7900 XTX 24GB, WSL2, ROCm 10.1.0, torch 2.14.0+rocm10.1.0. DeepSelect evidence is hook-level (no kernel-level topk trace; torch.profiler recorded CPU ops only).",
+  "checks": [
+    {
+      "id": "hook_installed_in_real_worker",
+      "ok": true,
+      "detail": "hook_installed/hook_verified pid == worker identity pid; digest == hook digest; identity + response graph_audit_hook=true"
+    },
+    {
+      "id": "hook_required_sites_verified",
+      "ok": true,
+      "detail": "15/15 required sites present in hook_verified"
+    },
+    {
+      "id": "ar_replay_reconciliation_all_requests",
+      "ok": true,
+      "detail": "observed=43701 expected=43701; failures=[]"
+    },
+    {
+      "id": "nar_velocity_replay_reconciliation_all_requests",
+      "ok": true,
+      "detail": "observed=1216 expected=1216; failures=[]"
+    },
+    {
+      "id": "topk_call_accounting_all_requests",
+      "ok": true,
+      "detail": "topk_calls == 1 + 4*captures for all requests; failures=[]"
+    },
+    {
+      "id": "no_eager_fallback_or_capture_failure",
+      "ok": true,
+      "detail": "eager_fallback_events=0 ar_capture_failures=0"
+    },
+    {
+      "id": "fixed_short_request",
+      "ok": true,
+      "detail": "f02_short_01 (128/1024)"
+    },
+    {
+      "id": "full_chinese_song",
+      "ok": true,
+      "detail": "f02_zh_full_01 prompt_full_zh 4096/9000"
+    },
+    {
+      "id": "full_english_song",
+      "ok": true,
+      "detail": "f02_en_full_01 prompt_full_en 4096/9000"
+    },
+    {
+      "id": "long_song",
+      "ok": true,
+      "detail": "f02_long_01 manifest prompt_index 164 candidate 1 seed 831183"
+    },
+    {
+      "id": "shape_switch_consecutive",
+      "ok": true,
+      "detail": "4 consecutive: sem 1024 -> 2048 -> 512 -> 1024"
+    },
+    {
+      "id": "eight_consecutive_requests",
+      "ok": true,
+      "detail": "8 consecutive fixed-short requests"
+    },
+    {
+      "id": "instrumentation_output_unchanged_short",
+      "ok": true,
+      "detail": "abc/semantic token arrays byte-identical to uninstrumented session"
+    },
+    {
+      "id": "instrumentation_output_unchanged_zh_full",
+      "ok": true,
+      "detail": "abc/semantic token arrays byte-identical to uninstrumented session"
+    },
+    {
+      "id": "instrumentation_audio_unchanged_short",
+      "ok": true,
+      "detail": "wav sample data identical to uninstrumented session (wav file sha differs only in libsndfile PEAK-chunk timestamp byte)"
+    },
+    {
+      "id": "instrumentation_audio_unchanged_zh_full",
+      "ok": true,
+      "detail": "wav sample data identical to uninstrumented session"
+    }
+  ],
+  "source_state": {
+    "baseline_runtime_source_digest_pre_v15": "55f85be46de178187e7364818aaec7a15ca59c53068859818163e71ac41d9a80",
+    "f04_reference_patch_baseline_digest": "bb9d6d366969143acc837fa0f525e44e3aa3d76d7d9c8c11e06ee8ccae2c2211",
+    "runtime_source_digest_with_audit_patch": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+    "hook_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "hook_digest_n_files": 11,
+    "hook_patch": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/patches/graph_audit_v15.patch",
+    "hook_patch_sha256": "e2b3599b386aa9a5bb7b847535701eab73c7579ca1b21cbf1232e61c14fba417",
+    "hook_patch_bytes": 51896,
+    "new_module": "python/sglang/srt/models/yue2/graph_audit.py",
+    "patched_files": [
+      "experimental/yue2/http_api.py",
+      "python/sglang/kernels/ops/fast_topk_amdgpu.py",
+      "python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py",
+      "python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py",
+      "python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py",
+      "python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/request.py",
+      "python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py",
+      "python/sglang/srt/models/yue2/cuda_graph.py",
+      "python/sglang/srt/models/yue2/fastpath.py",
+      "python/sglang/srt/models/yue2/graph_audit.py",
+      "python/sglang/srt/models/yue2/nar_fast.py",
+      "python/sglang/srt/models/yue2/song.py"
+    ],
+    "f04_patch_note": "E/patches/reference_quant_exact_v15.patch (int8_h128._quantize_activation only; FUSED_QUANT=0 reference path). Frozen B uses SGLANG_YUE2_INT8_FUSED_QUANT=1 and is unchanged.",
+    "int8_h128_sha256_after_f04": "470c650581a2dfb9f6fae0812eebafae181e434b27c3db3557a58044da8b2fab"
+  },
+  "hook_installation": {
+    "hook_installed_events": 1,
+    "hook_verified_events": 1,
+    "hook_installed_pids": [
+      567494
+    ],
+    "hook_verified_pids": [
+      567494
+    ],
+    "hook_installed_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "hook_verified_sites": [
+      "ar.stage_request",
+      "cuda_graph.capture",
+      "cuda_graph.graphar_step",
+      "cuda_graph.pool",
+      "cuda_graph.replay_step",
+      "cuda_graph.step_eager",
+      "fast_topk_amdgpu.topk",
+      "fastpath.fast_sampler",
+      "fastpath.graph_sampler",
+      "nar_fast.velocity_capture",
+      "nar_fast.velocity_pool",
+      "nar_fast.velocity_replay",
+      "song.looped_fallback",
+      "song.step_graph",
+      "vae.stage_request_end"
+    ],
+    "hook_verified_required": [
+      "cuda_graph.capture",
+      "cuda_graph.replay_step",
+      "cuda_graph.step_eager",
+      "cuda_graph.pool",
+      "cuda_graph.graphar_step",
+      "song.step_graph",
+      "song.looped_fallback",
+      "nar_fast.velocity_capture",
+      "nar_fast.velocity_replay",
+      "nar_fast.velocity_pool",
+      "fastpath.graph_sampler",
+      "fastpath.fast_sampler",
+      "fast_topk_amdgpu.topk",
+      "ar.stage_request",
+      "vae.stage_request_end"
+    ],
+    "hook_verified_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "worker_identity_pid": 567494,
+    "worker_identity_graph_audit_hook": true,
+    "worker_identity_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "identity_graph_audit_hook": true,
+    "identity_graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "api_pid": 567215,
+    "runtime_source_digest": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+    "hook_pid_is_worker_pid": true
+  },
+  "hook_fail_loud_tests": [
+    {
+      "mode": "badpath",
+      "raised": true,
+      "error_type": "FileNotFoundError",
+      "error": "[Errno 2] No such file or directory: '/proc/f02_no_such_dir'"
+    },
+    {
+      "mode": "missingsite",
+      "raised": true,
+      "error_type": "RuntimeError",
+      "error": "graph audit hook incomplete: missing sites ['ar.stage_request', 'cuda_graph.capture', 'cuda_graph.graphar_step', 'cuda_graph.pool', 'cuda_graph.replay_step', 'cuda_graph.step_eager', 'fast_topk_amdgpu.topk', 'fastpath.fast_sampler', 'fastpath.graph_sampler', 'nar_fast.velocity_capture', 'nar_fast.ve"
+    },
+    {
+      "mode": "badidentity",
+      "raised": true,
+      "error_type": "RuntimeError",
+      "error": "graph audit: worker identity lacks graph_audit_hook=true: /tmp/f02_audit_9sa6f7mu/worker_identity.json"
+    },
+    {
+      "mode": "happy",
+      "n_lines": 5,
+      "events": [
+        "hook_installed",
+        "hook_verified",
+        "request_begin",
+        "demo_event",
+        "request_end"
+      ],
+      "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb"
+    },
+    {
+      "mode": "disabled",
+      "enabled": false,
+      "ensure_installed": false
+    }
+  ],
+  "request_coverage": {
+    "instrumented_requests": 19,
+    "coverage_counts": {
+      "warmup": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "fixed_short": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "full_chinese_song": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "full_english_song": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "long_song": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "shape_switch": {
+        "n": 4,
+        "ar_reconciled": 4,
+        "nar_reconciled": 4,
+        "topk_ok": 4
+      },
+      "consecutive_stability": {
+        "n": 8,
+        "ar_reconciled": 8,
+        "nar_reconciled": 8,
+        "topk_ok": 8
+      },
+      "deepelect_trace_probe_capture": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      },
+      "deepelect_trace_probe": {
+        "n": 1,
+        "ar_reconciled": 1,
+        "nar_reconciled": 1,
+        "topk_ok": 1
+      }
+    },
+    "coverage_rows": [
+      {
+        "request_id": "f02_warmup",
+        "coverage": "warmup",
+        "seed": 999001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 27.513
+      },
+      {
+        "request_id": "f02_short_01",
+        "coverage": "fixed_short",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.222
+      },
+      {
+        "request_id": "f02_zh_full_01",
+        "coverage": "full_chinese_song",
+        "seed": 831001,
+        "abc_max_tokens": 4096,
+        "semantic_max_tokens": 9000,
+        "abc_tokens": 1724,
+        "semantic_tokens": 4642,
+        "abc_truncated": false,
+        "semantic_truncated": false,
+        "ar_replays_total_observed": 6368,
+        "ar_replays_total_expected": 6368,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 158.032
+      },
+      {
+        "request_id": "f02_en_full_01",
+        "coverage": "full_english_song",
+        "seed": 831001,
+        "abc_max_tokens": 4096,
+        "semantic_max_tokens": 9000,
+        "abc_tokens": 2203,
+        "semantic_tokens": 5363,
+        "abc_truncated": false,
+        "semantic_truncated": false,
+        "ar_replays_total_observed": 7568,
+        "ar_replays_total_expected": 7568,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 196.511
+      },
+      {
+        "request_id": "f02_long_01",
+        "coverage": "long_song",
+        "seed": 831183,
+        "abc_max_tokens": 4096,
+        "semantic_max_tokens": 9000,
+        "abc_tokens": 4096,
+        "semantic_tokens": 9000,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 13098,
+        "ar_replays_total_expected": 13098,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 438.623
+      },
+      {
+        "request_id": "f02_shape_01",
+        "coverage": "shape_switch",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 22.767
+      },
+      {
+        "request_id": "f02_shape_02",
+        "coverage": "shape_switch",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 2048,
+        "abc_tokens": 128,
+        "semantic_tokens": 1994,
+        "abc_truncated": true,
+        "semantic_truncated": false,
+        "ar_replays_total_observed": 2125,
+        "ar_replays_total_expected": 2125,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 46.923
+      },
+      {
+        "request_id": "f02_shape_03",
+        "coverage": "shape_switch",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 512,
+        "abc_tokens": 128,
+        "semantic_tokens": 512,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 642,
+        "ar_replays_total_expected": 642,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 13.706
+      },
+      {
+        "request_id": "f02_shape_04",
+        "coverage": "shape_switch",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 23.067
+      },
+      {
+        "request_id": "f02_stab_01",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.194
+      },
+      {
+        "request_id": "f02_stab_02",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.098
+      },
+      {
+        "request_id": "f02_stab_03",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 21.883
+      },
+      {
+        "request_id": "f02_stab_04",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.188
+      },
+      {
+        "request_id": "f02_stab_05",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.734
+      },
+      {
+        "request_id": "f02_stab_06",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 21.968
+      },
+      {
+        "request_id": "f02_stab_07",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.046
+      },
+      {
+        "request_id": "f02_stab_08",
+        "coverage": "consecutive_stability",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "abc_tokens": 128,
+        "semantic_tokens": 1024,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 1154,
+        "ar_replays_total_expected": 1154,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 22.22
+      },
+      {
+        "request_id": "f02_trace_capture",
+        "coverage": "deepelect_trace_probe_capture",
+        "seed": 831001,
+        "abc_max_tokens": 8,
+        "semantic_max_tokens": 16,
+        "abc_tokens": 8,
+        "semantic_tokens": 16,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 26,
+        "ar_replays_total_expected": 26,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "miss",
+        "ar_captures_this_request": 1,
+        "client_wall_s": 1.994
+      },
+      {
+        "request_id": "f02_trace_01",
+        "coverage": "deepelect_trace_probe",
+        "seed": 831001,
+        "abc_max_tokens": 8,
+        "semantic_max_tokens": 16,
+        "abc_tokens": 8,
+        "semantic_tokens": 16,
+        "abc_truncated": true,
+        "semantic_truncated": true,
+        "ar_replays_total_observed": 26,
+        "ar_replays_total_expected": 26,
+        "nar_velocity_replays_observed": 64,
+        "nar_velocity_replays_expected": 64,
+        "ar_reconciliation_ok": true,
+        "nar_reconciliation_ok": true,
+        "graph_cache": "hit",
+        "ar_captures_this_request": 0,
+        "client_wall_s": 1.408
+      }
+    ],
+    "uninstrumented_compare_requests": [
+      "f02_uninstr_short_01",
+      "f02_uninstr_short_02",
+      "f02_uninstr_short_03",
+      "f02_uninstr_zh_full_01"
+    ]
+  },
+  "reconciliation": {
+    "formula": {
+      "cfg": "cfg_scale=1.0 -> cfg_branches=1; step graph has one branch; every replay decodes one token and samples the next on-GPU.",
+      "abc_replays_expected": "abc_tokens if not abc_truncated else max(0, abc_tokens-1)  (the first ABC token is sampled eagerly from prefill logits, not by a replay)",
+      "transition_replays_expected": "1 if not abc_truncated else 3  (EOS path: decode ABC_END -> MUSIC_START; truncated path: decode last ABC token, ABC_END, MUSIC_START)",
+      "semantic_replays_expected": "semantic_tokens + (0 if semantic_truncated else 1)  (first semantic replay decodes MUSIC_START; EOS sample is a replay without a token)",
+      "ar_total_expected": "abc_replays_expected + transition_replays_expected + semantic_replays_expected",
+      "nar_velocity_replays_expected": "2 * ode_steps (midpoint: first velocity + midpoint velocity per step; 32 -> 64)",
+      "observed": "counts of ar_replay events (phase=abc/transition/semantic) and nar_velocity_replay events emitted at the actual GraphAR.graph.replay() / _VelocityGraph.velocity() call sites by the worker",
+      "no_inference": "expected values come from token counts + truncation flags; observed values are independent hook events; never inferred from token counts"
+    },
+    "n_requests": 19,
+    "n_ar_reconciled": 19,
+    "n_nar_reconciled": 19,
+    "ar_failures": [],
+    "nar_failures": [],
+    "observed_vs_expected_totals": {
+      "ar_replays": [
+        43701,
+        43701
+      ],
+      "nar_velocity_replays": [
+        1216,
+        1216
+      ]
+    },
+    "per_request_csv": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/GRAPH_REQUEST_RECONCILIATION.csv"
+  },
+  "graph_lifecycle": {
+    "events_total": 45284,
+    "ar_step_graph_captures_started": 8,
+    "ar_step_graph_captures_completed": 8,
+    "ar_step_graph_capture_failures": 0,
+    "ar_capture_seconds_total": 1.116,
+    "ar_capture_seconds_per": [
+      0.366,
+      0.094,
+      0.132,
+      0.087,
+      0.091,
+      0.149,
+      0.091,
+      0.107
+    ],
+    "ar_recapture_events": 0,
+    "ar_capture_uids": [
+      "ar_graph-567494-000002",
+      "ar_graph-567494-000005",
+      "ar_graph-567494-000009",
+      "ar_graph-567494-000012",
+      "ar_graph-567494-000015",
+      "ar_graph-567494-000018",
+      "ar_graph-567494-000021",
+      "ar_graph-567494-000024"
+    ],
+    "ar_capture_capacities": [
+      1536,
+      13568,
+      14336,
+      1536,
+      2560,
+      1024,
+      1536,
+      256
+    ],
+    "ar_session_cache_hits": 11,
+    "ar_session_cache_misses": 8,
+    "ar_session_evictions": 7,
+    "nar_velocity_capture_started": 9,
+    "nar_velocity_captures_completed": 9,
+    "nar_velocity_capture_failures": 0,
+    "nar_velocity_capture_seconds_per": [
+      1.124,
+      1.432,
+      1.636,
+      3.962,
+      0.208,
+      0.415,
+      0.158,
+      0.228,
+      0.064
+    ],
+    "nar_velocity_evictions": 8,
+    "nar_velocity_cache_hits": 10,
+    "nar_velocity_cache_captures": 9,
+    "nar_velocity_cache_other": [],
+    "nar_velocity_replays_total": 1216,
+    "ar_replays_total": 43701,
+    "ar_replays_by_phase": {
+      "abc": 9814,
+      "semantic": 33834,
+      "transition": 53
+    },
+    "topk_calls_total": 51,
+    "topk_calls_by_path": {
+      "fused_small_k": 51
+    },
+    "topk_calls_by_scope": {
+      "capture_warmup+graph_sampler": 24,
+      "capture_body+graph_sampler": 8,
+      "eager_first_sample+graph_sampler": 19
+    },
+    "eager_decode_steps": 35,
+    "eager_fallback_events": 0,
+    "eager_fallback_reasons": [],
+    "request_begin_events": 19,
+    "request_end_events": 19,
+    "request_abandoned_or_mismatch": 0,
+    "nar_velocity_graph_uids": [
+      "nar_velocity_graph-567494-000003",
+      "nar_velocity_graph-567494-000006",
+      "nar_velocity_graph-567494-000007",
+      "nar_velocity_graph-567494-000010",
+      "nar_velocity_graph-567494-000013",
+      "nar_velocity_graph-567494-000016",
+      "nar_velocity_graph-567494-000019",
+      "nar_velocity_graph-567494-000022",
+      "nar_velocity_graph-567494-000025"
+    ],
+    "ar_capture_count_by_capacity": {
+      "1536": 3,
+      "13568": 1,
+      "14336": 1,
+      "2560": 1,
+      "1024": 1,
+      "256": 1
+    },
+    "ar_capacity_recapture_events": 2,
+    "ar_capacity_recapture_list": [
+      {
+        "capacity": 1536,
+        "graph_uid": "ar_graph-567494-000012",
+        "request_id": "f02_shape_01.wav",
+        "capture_ordinal_for_capacity": 2
+      },
+      {
+        "capacity": 1536,
+        "graph_uid": "ar_graph-567494-000021",
+        "request_id": "f02_shape_04.wav",
+        "capture_ordinal_for_capacity": 3
+      }
+    ],
+    "ar_eviction_reasons": {
+      "pool_capacity_evict": 7,
+      "nar_velocity_graph": 8
+    }
+  },
+  "topk_deepselect": {
+    "topk_calls_total": 51,
+    "topk_calls_by_path": {
+      "fused_small_k": 51
+    },
+    "topk_calls_by_scope": {
+      "capture_warmup+graph_sampler": 24,
+      "capture_body+graph_sampler": 8,
+      "eager_first_sample+graph_sampler": 19
+    },
+    "topk_call_accounting": "topk_calls == 1 eager first sample + 4 per AR capture (3 capture warmup + 1 capture body); all requests reconcile",
+    "topk_failures": [],
+    "trace_analysis": {
+      "trace": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/state/instrumented/profile_f02_trace_01.json",
+      "trace_bytes": 5777052,
+      "trace_events_total": 23071,
+      "cats": {
+        "None": 58,
+        "cpu_op": 23009,
+        "user_annotation": 3,
+        "Trace": 1
+      },
+      "kernel_events_total": 0,
+      "topk_kernel_events": 0,
+      "topk_kernel_names": {},
+      "ar_replays_expected": 26,
+      "topk_kernel_per_replay": 0.0,
+      "top_kernels": [],
+      "topk_event_sample": [],
+      "gpu_kernel_events_recorded": false,
+      "note": "torch.profiler CPU+CUDA trace recorded CPU ops only on this ROCm build (cats: ['None', 'Trace', 'cpu_op', 'user_annotation']); no HIP/CUPTI kernel events were captured, so kernel-level topk counting is NOT established by this trace. DeepSelect evidence relies on the topk_call audit hook in the real sampler path and capture-body accounting."
+    },
+    "see": "DEEPSELECT_VERIFICATION.md"
+  },
+  "memory": {
+    "torch_per_request": [
+      {
+        "request_id": "f02_warmup",
+        "peak_memory_mb": 16972.0,
+        "max_allocated_bytes": 17090443264,
+        "max_reserved_bytes": 17796431872,
+        "windows_dedicated_peak_bytes": 15461781504,
+        "windows_shared_peak_bytes": 1126862848,
+        "windows_committed_peak_bytes": 20315635712
+      },
+      {
+        "request_id": "f02_short_01",
+        "peak_memory_mb": 18164.0,
+        "max_allocated_bytes": 17090430464,
+        "max_reserved_bytes": 19046334464,
+        "windows_dedicated_peak_bytes": 20515016704,
+        "windows_shared_peak_bytes": 1126862848,
+        "windows_committed_peak_bytes": 21845659648
+      },
+      {
+        "request_id": "f02_zh_full_01",
+        "peak_memory_mb": 22334.0,
+        "max_allocated_bytes": 19727696384,
+        "max_reserved_bytes": 23418896384,
+        "windows_dedicated_peak_bytes": 24971640832,
+        "windows_shared_peak_bytes": 1143742464,
+        "windows_committed_peak_bytes": 26319159296
+      },
+      {
+        "request_id": "f02_en_full_01",
+        "peak_memory_mb": 24940.0,
+        "max_allocated_bytes": 19983228928,
+        "max_reserved_bytes": 26151485440,
+        "windows_dedicated_peak_bytes": 24087797760,
+        "windows_shared_peak_bytes": 4786528256,
+        "windows_committed_peak_bytes": 29078106112
+      },
+      {
+        "request_id": "f02_long_01",
+        "peak_memory_mb": 26474.0,
+        "max_allocated_bytes": 21280577536,
+        "max_reserved_bytes": 27760001024,
+        "windows_dedicated_peak_bytes": 24294449152,
+        "windows_shared_peak_bytes": 6251470848,
+        "windows_committed_peak_bytes": 30749700096
+      },
+      {
+        "request_id": "f02_shape_01",
+        "peak_memory_mb": 18342.0,
+        "max_allocated_bytes": 17229112832,
+        "max_reserved_bytes": 19232980992,
+        "windows_dedicated_peak_bytes": 22329221120,
+        "windows_shared_peak_bytes": 1185665024,
+        "windows_committed_peak_bytes": 23702020096
+      },
+      {
+        "request_id": "f02_shape_02",
+        "peak_memory_mb": 19004.0,
+        "max_allocated_bytes": 17688780800,
+        "max_reserved_bytes": 19927138304,
+        "windows_dedicated_peak_bytes": 17231446016,
+        "windows_shared_peak_bytes": 1202442240,
+        "windows_committed_peak_bytes": 21299986432
+      },
+      {
+        "request_id": "f02_shape_03",
+        "peak_memory_mb": 14428.0,
+        "max_allocated_bytes": 14476056064,
+        "max_reserved_bytes": 15128854528,
+        "windows_dedicated_peak_bytes": 16500572160,
+        "windows_shared_peak_bytes": 1227636736,
+        "windows_committed_peak_bytes": 21299986432
+      },
+      {
+        "request_id": "f02_shape_04",
+        "peak_memory_mb": 18246.0,
+        "max_allocated_bytes": 17327848960,
+        "max_reserved_bytes": 19132317696,
+        "windows_dedicated_peak_bytes": 14559621120,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 15999430656
+      },
+      {
+        "request_id": "f02_stab_01",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17327003136,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 14559621120,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 15999430656
+      },
+      {
+        "request_id": "f02_stab_02",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17327449600,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 20737495040,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 22177304576
+      },
+      {
+        "request_id": "f02_stab_03",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17327926784,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 20737495040,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 22177304576
+      },
+      {
+        "request_id": "f02_stab_04",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17326663168,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 20737495040,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 22177304576
+      },
+      {
+        "request_id": "f02_stab_05",
+        "peak_memory_mb": 18668.0,
+        "max_allocated_bytes": 17329094144,
+        "max_reserved_bytes": 19574816768,
+        "windows_dedicated_peak_bytes": 14559621120,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 15999430656
+      },
+      {
+        "request_id": "f02_stab_06",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17326663168,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 20736962560,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 22176772096
+      },
+      {
+        "request_id": "f02_stab_07",
+        "peak_memory_mb": 18248.0,
+        "max_allocated_bytes": 17327967744,
+        "max_reserved_bytes": 19134414848,
+        "windows_dedicated_peak_bytes": 20736962560,
+        "windows_shared_peak_bytes": 1236029440,
+        "windows_committed_peak_bytes": 22176772096
+      },
+      {
+        "request_id": "f02_stab_08",
+        "peak_memory_mb": 18246.0,
+        "max_allocated_bytes": 17328111104,
+        "max_reserved_bytes": 19132317696,
+        "windows_dedicated_peak_bytes": 14590545920,
+        "windows_shared_peak_bytes": 1244413952,
+        "windows_committed_peak_bytes": 16038739968
+      },
+      {
+        "request_id": "f02_trace_capture",
+        "peak_memory_mb": 12400.0,
+        "max_allocated_bytes": 12043083264,
+        "max_reserved_bytes": 13002342400,
+        "windows_dedicated_peak_bytes": 14590545920,
+        "windows_shared_peak_bytes": 1252827136,
+        "windows_committed_peak_bytes": 16038739968
+      },
+      {
+        "request_id": "f02_trace_01",
+        "peak_memory_mb": 12234.0,
+        "max_allocated_bytes": 11778999808,
+        "max_reserved_bytes": 12828278784,
+        "windows_dedicated_peak_bytes": 14426988544,
+        "windows_shared_peak_bytes": 1252827136,
+        "windows_committed_peak_bytes": 15883595776
+      }
+    ],
+    "windows_source": "gpu_mem_sampler.ps1 Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory (dedicated/shared/committed), 1000 ms",
+    "windows_adapter_peaks": {
+      "instrumented": {
+        "n_samples": 1140,
+        "adapter": "luid_0x00000000_0x00013AF9_phys_0",
+        "t_min": "2026-12-26T22:50:48.8946428Z",
+        "t_max": "2026-12-26T23:10:37.6142721Z"
+      },
+      "uninstrumented": {
+        "n_samples": 295,
+        "adapter": "luid_0x00000000_0x00013AF9_phys_0",
+        "t_min": "2026-12-26T23:10:41.2407997Z",
+        "t_max": "2026-12-26T23:15:48.9799022Z"
+      }
+    },
+    "note": "torch max_allocated/max_reserved read from the worker audit hook at request_end (memory stats reset per request by gpu_worker). Windows dedicated includes ~1.3 GiB idle baseline and is an independent external counter; shared is WDDM spill, never added to dedicated VRAM."
+  },
+  "instrumentation_effect": {
+    "uninstrumented_session_ran": true,
+    "uninstrumented_session_summary": {
+      "session": "uninstrumented",
+      "started_utc": "2026-12-26T23:10:40.775299+00:00",
+      "ended_utc": "2026-12-26T23:15:49.365672+00:00",
+      "seconds": 308.59,
+      "error": null,
+      "requests": 5,
+      "audit_log": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_uninstrumented.jsonl",
+      "audit_log_exists": false,
+      "audit_log_bytes": 0,
+      "audit_log_sha256": null
+    },
+    "token_sequence_equality": [
+      {
+        "instrumented": "f02_short_01",
+        "uninstrumented": "f02_uninstr_short_01",
+        "instrumented_coverage": "fixed_short",
+        "abc_tokens.npy_equal": true,
+        "abc_tokens.npy_sha_inst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "abc_tokens.npy_sha_uninst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "semantic.npy_equal": true,
+        "semantic.npy_sha_inst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic.npy_sha_uninst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic_len_inst": 1024,
+        "semantic_len_uninst": 1024,
+        "prefix.npy_equal": true,
+        "prefix.npy_sha_inst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "prefix.npy_sha_uninst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "audio_wav_file_sha_equal": false,
+        "audio_data_sha_equal": true,
+        "audio_data_sha_inst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "audio_data_sha_uninst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "latent_npy_equal": true,
+        "audio_max_abs_diff": 0.0,
+        "audio_rms_diff": 0.0,
+        "audio_n_samples": 1966016,
+        "audio_sha_inst": "46a61e37604b07463d5b1448dc463d33971164aa3818994dedf9a2aae17043c2",
+        "audio_sha_uninst": "d88d04edf3518bd0541ca05b4bd539716d39cec3eca967dc32a0194d76a486ac",
+        "client_wall_s_inst": 22.222119,
+        "client_wall_s_uninst": 21.96667,
+        "ar_total_inst": 15.813279515976319,
+        "ar_total_uninst": 15.495315931999357,
+        "abc_seconds_inst": 1.660588786995504,
+        "abc_seconds_uninst": 1.6577433820057195,
+        "semantic_seconds_inst": 14.119846699002665,
+        "semantic_seconds_uninst": 13.804182013001991
+      },
+      {
+        "instrumented": "f02_short_01",
+        "uninstrumented": "f02_uninstr_short_02",
+        "instrumented_coverage": "fixed_short",
+        "abc_tokens.npy_equal": true,
+        "abc_tokens.npy_sha_inst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "abc_tokens.npy_sha_uninst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "semantic.npy_equal": true,
+        "semantic.npy_sha_inst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic.npy_sha_uninst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic_len_inst": 1024,
+        "semantic_len_uninst": 1024,
+        "prefix.npy_equal": true,
+        "prefix.npy_sha_inst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "prefix.npy_sha_uninst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "audio_wav_file_sha_equal": false,
+        "audio_data_sha_equal": true,
+        "audio_data_sha_inst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "audio_data_sha_uninst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "latent_npy_equal": true,
+        "audio_max_abs_diff": 0.0,
+        "audio_rms_diff": 0.0,
+        "audio_n_samples": 1966016,
+        "audio_sha_inst": "46a61e37604b07463d5b1448dc463d33971164aa3818994dedf9a2aae17043c2",
+        "audio_sha_uninst": "695944188e21bf43f31a9f7aedc968b6184923f1b3a8d4915397103ae3f09ff4",
+        "client_wall_s_inst": 22.222119,
+        "client_wall_s_uninst": 21.717397,
+        "ar_total_inst": 15.813279515976319,
+        "ar_total_uninst": 15.446765412023524,
+        "abc_seconds_inst": 1.660588786995504,
+        "abc_seconds_uninst": 1.6481438579794485,
+        "semantic_seconds_inst": 14.119846699002665,
+        "semantic_seconds_uninst": 13.767233666003449
+      },
+      {
+        "instrumented": "f02_short_01",
+        "uninstrumented": "f02_uninstr_short_03",
+        "instrumented_coverage": "fixed_short",
+        "abc_tokens.npy_equal": true,
+        "abc_tokens.npy_sha_inst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "abc_tokens.npy_sha_uninst": "b4124a168fea30e989d95fe40156ec06744d9ae181462c6e8d09d3baff413d43",
+        "semantic.npy_equal": true,
+        "semantic.npy_sha_inst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic.npy_sha_uninst": "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "semantic_len_inst": 1024,
+        "semantic_len_uninst": 1024,
+        "prefix.npy_equal": true,
+        "prefix.npy_sha_inst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "prefix.npy_sha_uninst": "c5fd0db822777442cd2cfb25ba740005511e085b4e23f1fb5f2ef3a955c9ca82",
+        "audio_wav_file_sha_equal": false,
+        "audio_data_sha_equal": true,
+        "audio_data_sha_inst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "audio_data_sha_uninst": "593494677f206c089ee8c3383fc1b5ca82407de4d6ac32d6ac884dea318d3f02",
+        "latent_npy_equal": true,
+        "audio_max_abs_diff": 0.0,
+        "audio_rms_diff": 0.0,
+        "audio_n_samples": 1966016,
+        "audio_sha_inst": "46a61e37604b07463d5b1448dc463d33971164aa3818994dedf9a2aae17043c2",
+        "audio_sha_uninst": "9dbfbe9f833121a613cf1ca16f9d9cb702f5657f5e52ceabf27c7dbbb33a064a",
+        "client_wall_s_inst": 22.222119,
+        "client_wall_s_uninst": 21.7138,
+        "ar_total_inst": 15.813279515976319,
+        "ar_total_uninst": 15.45914038902265,
+        "abc_seconds_inst": 1.660588786995504,
+        "abc_seconds_uninst": 1.6455238649796229,
+        "semantic_seconds_inst": 14.119846699002665,
+        "semantic_seconds_uninst": 13.781881255010376
+      },
+      {
+        "instrumented": "f02_zh_full_01",
+        "uninstrumented": "f02_uninstr_zh_full_01",
+        "instrumented_coverage": "full_chinese_song",
+        "abc_tokens.npy_equal": true,
+        "abc_tokens.npy_sha_inst": "206ed6846b9314b876d8c76d004135cc311e33482f9afd42f8d4d764fe6b14a5",
+        "abc_tokens.npy_sha_uninst": "206ed6846b9314b876d8c76d004135cc311e33482f9afd42f8d4d764fe6b14a5",
+        "semantic.npy_equal": true,
+        "semantic.npy_sha_inst": "3b464aefdde35115d153181e01c65abf46e11796d89e1255fc81b5dc0f16f921",
+        "semantic.npy_sha_uninst": "3b464aefdde35115d153181e01c65abf46e11796d89e1255fc81b5dc0f16f921",
+        "semantic_len_inst": 4642,
+        "semantic_len_uninst": 4642,
+        "prefix.npy_equal": true,
+        "prefix.npy_sha_inst": "a7a61be754cac2adf6274e682bd0f5502c4de0a1bfab87a40e9b8ec9cdcfa9de",
+        "prefix.npy_sha_uninst": "a7a61be754cac2adf6274e682bd0f5502c4de0a1bfab87a40e9b8ec9cdcfa9de",
+        "audio_wav_file_sha_equal": false,
+        "audio_data_sha_equal": true,
+        "audio_data_sha_inst": "ad7775c03f7619634b194690be8c62e646f3c7eda2b31c6ef18aa612aeabd237",
+        "audio_data_sha_uninst": "ad7775c03f7619634b194690be8c62e646f3c7eda2b31c6ef18aa612aeabd237",
+        "latent_npy_equal": true,
+        "audio_max_abs_diff": 0.0,
+        "audio_rms_diff": 0.0,
+        "audio_n_samples": 8912576,
+        "audio_sha_inst": "7ed55c8872d79c3d16e73a6f9768da5bc43d2e150d5aa011e2766e3cc8d6abe6",
+        "audio_sha_uninst": "a0e8a11491770194448061c55970b0bfd1379f419715244102aeb17b13021215",
+        "client_wall_s_inst": 158.031847,
+        "client_wall_s_uninst": 157.478175,
+        "ar_total_inst": 110.38187507001567,
+        "ar_total_uninst": 108.8549951989844,
+        "abc_seconds_inst": 24.76622926699929,
+        "abc_seconds_uninst": 24.35085140101728,
+        "semantic_seconds_inst": 85.28635714302072,
+        "semantic_seconds_uninst": 84.07404195700656
+      }
+    ],
+    "stability_8_consecutive": {
+      "n": 8,
+      "semantic_token_hash_unique": 1,
+      "semantic_token_hashes": [
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b",
+        "39e0f2f30c595ace6aa9f78871874b4adf47eb9ee383ebc2fa7950b7bf827b1b"
+      ],
+      "replay_counts": [
+        1154,
+        1154,
+        1154,
+        1154,
+        1154,
+        1154,
+        1154,
+        1154
+      ],
+      "nar_velocity_replay_counts": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "client_wall_s": [
+        22.194,
+        22.098,
+        21.883,
+        22.188,
+        22.734,
+        21.968,
+        22.046,
+        22.22
+      ],
+      "all_ar_reconciled": true
+    },
+    "paths_unchanged": "every instrumented request response yue2_timing.abc/semantic execution=cuda_graph, sampler=deepselect_step_graph, attention=flash, cfg_branches=1 (same as v1.4)",
+    "timing_note": "timings are wall timings from the same server binary; see md for comparison table",
+    "wav_metadata_note": "wav file sha256 differs between otherwise identical repeats because libsndfile writes a PEAK-chunk timestamp byte (offset 60); decoded samples and the data chunk are bit-identical"
+  },
+  "sessions": {
+    "instrumented": {
+      "session_begin": {
+        "session": "instrumented",
+        "started_utc": "2026-12-26T22:50:48.459544+00:00",
+        "server_ready_s": 48.735530118021416,
+        "server_pid": 567215,
+        "identity_sha256": "5800e2561ac9a625a43801c5229b87c18fc60a39604b8f4eacd0f87f5ec872ed",
+        "identity_checks_errors": [],
+        "graph_audit_hook": true,
+        "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+        "runtime_source_digest": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+        "worker_pid": 567494,
+        "audit_log_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_instrumented.jsonl",
+        "graph_audit_identity": {
+          "graph_audit_hook": true,
+          "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+          "hook_version": "graph-audit-v15-1",
+          "schema": "yue2-graph-audit-event/1",
+          "installed": true,
+          "pid": 567494,
+          "sites": [],
+          "events_log": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_instrumented.jsonl"
+        }
+      },
+      "session_summary": {
+        "session": "instrumented",
+        "started_utc": "2026-12-26T22:50:48.459544+00:00",
+        "ended_utc": "2026-12-26T23:10:37.753889+00:00",
+        "seconds": 1189.294,
+        "error": null,
+        "requests": 19,
+        "audit_log": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_instrumented.jsonl",
+        "audit_log_exists": true,
+        "audit_log_bytes": 16384462,
+        "audit_log_sha256": "fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831"
+      },
+      "api_pid": 567215,
+      "worker_pid": 567494,
+      "worker_identity": {
+        "pid": 567494,
+        "graph_audit_hook": true,
+        "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+        "graph_audit": {
+          "graph_audit_hook": true,
+          "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+          "hook_version": "graph-audit-v15-1",
+          "schema": "yue2-graph-audit-event/1",
+          "installed": true,
+          "pid": 567494,
+          "sites": [],
+          "events_log": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_instrumented.jsonl"
+        }
+      }
+    },
+    "uninstrumented": {
+      "session_begin": {
+        "session": "uninstrumented",
+        "started_utc": "2026-12-26T23:10:40.775299+00:00",
+        "server_ready_s": 55.18050737900194,
+        "server_pid": 572821,
+        "identity_sha256": "3555982a6d462dc7ced0e3884a85a27c12157b1a59bf7e2e4253bcc6f3dde6b7",
+        "identity_checks_errors": [],
+        "graph_audit_hook": false,
+        "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+        "runtime_source_digest": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+        "worker_pid": 572963,
+        "audit_log_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_uninstrumented.jsonl",
+        "graph_audit_identity": {
+          "graph_audit_hook": false,
+          "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+          "hook_version": "graph-audit-v15-1",
+          "schema": "yue2-graph-audit-event/1",
+          "installed": false,
+          "pid": 572963,
+          "sites": [],
+          "events_log": null
+        }
+      },
+      "session_summary": {
+        "session": "uninstrumented",
+        "started_utc": "2026-12-26T23:10:40.775299+00:00",
+        "ended_utc": "2026-12-26T23:15:49.365672+00:00",
+        "seconds": 308.59,
+        "error": null,
+        "requests": 5,
+        "audit_log": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/raw/graph_replay_events_uninstrumented.jsonl",
+        "audit_log_exists": false,
+        "audit_log_bytes": 0,
+        "audit_log_sha256": null
+      }
+    }
+  },
+  "limitations": [
+    "Replay-event counts are produced by a source-level audit hook inside the same worker process; they are independent of response token counts but not an external hardware counter.",
+    "Kernel-level topk count was NOT obtained: the torch.profiler CPU+CUDA trace of the small probe request f02_trace_01 (5,777,052 B, 23,071 events) recorded 23,009 cpu_op and 0 kernel events on this ROCm build, so no kernel trace or device-side counter exists for topk. DeepSelect evidence is the sampler-path topk_call audit hook plus capture-body accounting (51/51 reconciled), i.e. hook-level only.",
+    "Instrumentation is env-gated and additive; source digest changes from 55f85... to 6d6a002d... because of the audit patch (+ F04 reference path patch bb9d...).",
+    "W7900D (H) 1154/64 numbers are not used or cited as RX 7900 XTX evidence."
+  ]
+}

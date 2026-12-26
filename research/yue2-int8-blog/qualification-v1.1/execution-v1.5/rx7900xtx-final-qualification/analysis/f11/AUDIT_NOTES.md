@@ -51,12 +51,12 @@ All retained. Wording fixed in BLOG_CLAIMS V15-GEN-02 and WSB_FULL_RESULTS §5.2
 - All other quoted summary numbers agreed with WSB_STATISTICS.json.
 
 ## 3. Gate and judgement consistency
-- `FINAL_ACCEPTANCE.json` gate_status has 4 PASS, 4 FAIL, 2 BLOCKED, 7 PENDING, 1 PASS_WITH_SCOPE.
+- `FINAL_ACCEPTANCE.json` gate_status (23:25Z) has 6 PASS, 4 FAIL, 2 BLOCKED, 5 PENDING, 1 PASS_WITH_SCOPE (after F02).
 - `MISSION_STATUS.json` / `SCOREBOARD.md` / `LIVE_PROGRESS.md` / `RECOVERY_CHECKPOINT.json` match.
 - `BLOG_CLAIMS.md` hard blocklist aligns with the gate guidance (same failure/blocked list).
 
 ## 4. Still open at snapshot (will need a later update if it closes)
-- F02 HIP graph matrix (in flight; only smoke 1154 AR replays / NAR 64/64).
+- F02 closed **PASS (hook-level)** at 23:25Z after the 23:00Z draft: 19 requests, AR 43,701/43,701, NAR 1,216/1,216, topk 51/51, 15/15 hook sites, 0 eager fallback; gates HIP_GRAPH_PASS/DEEPSELECT_PASS updated to PASS in FINAL_ACCEPTANCE and claim rows V15-GRAPH-01/V15-DS-01 rewritten. Limits retained: source-level hook (not hardware counter), torch.profiler CPU-only (no kernel-level topk count).
 - F03 VAE matrix (in flight; only smoke V1 boundary1024).
 - F10 R/B ablation (queued; only RTF recompute done).
 - F12 publication / remote verification (lead).

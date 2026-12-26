@@ -1,15 +1,15 @@
 {
   "schema": "yue2-qualification-v1.5-status/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "updated_utc": "2026-12-26T23:05:00Z",
+  "updated_utc": "2026-12-26T23:25:00Z",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchor_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
   "gates": {
     "ENVIRONMENT_PASS": "PASS",
     "DATA_INTEGRITY_PASS": "PASS",
-    "HIP_GRAPH_PASS": "PENDING",
-    "DEEPSELECT_PASS": "PENDING",
+    "HIP_GRAPH_PASS": "PASS",
+    "DEEPSELECT_PASS": "PASS",
     "VAE_NUMERICS_PASS": "PENDING",
     "VAE_PERFORMANCE_MEASURED": "PENDING",
     "INT8_HARDWARE_PASS": "PASS",
@@ -27,7 +27,7 @@
   },
   "items": {
     "F01": "PASS",
-    "F02": "RUNNING",
+    "F02": "PASS",
     "F03": "RUNNING",
     "F04": "FAIL",
     "F05": "BLOCKED",
@@ -61,16 +61,16 @@
       "selected_capped": 3
     }
   },
-  "notes": "v1.5 snapshot 23:05Z: F11 deliverable set written (BLOG_*, AUTHOR_REVIEW, EVIDENCE_INDEX, TECHNICAL_BRIEF_EN, FINAL_REPORT_ZH, LIMITATIONS, REPRODUCE, WSB_FULL_RESULTS, FINAL_ACCEPTANCE). F02/F03/F10 still in flight; F12 lead-owned pending. Corrected audit finding: 376/384 ABC EOS, 378/384 semantic EOS, 10 generation-capped candidates (3 selected) - all 384 EOS/EOS is false.",
+  "notes": "v1.5 snapshot 23:05Z: F11 deliverable set written (BLOG_*, AUTHOR_REVIEW, EVIDENCE_INDEX, TECHNICAL_BRIEF_EN, FINAL_REPORT_ZH, LIMITATIONS, REPRODUCE, WSB_FULL_RESULTS, FINAL_ACCEPTANCE). F02/F03/F10 still in flight; F12 lead-owned pending. Corrected audit finding: 376/384 ABC EOS, 378/384 semantic EOS, 10 generation-capped candidates (3 selected) - all 384 EOS/EOS is false. F02 PASS at 23:25Z (HIP graph + DeepSelect hook-level): 19 requests, 43701 AR replays observed==expected, 1216 NAR replays, 15/15 hook sites, 0 eager fallback; no kernel-level topk count.",
   "gate_counts": {
-    "PASS": 4,
+    "PASS": 6,
     "FAIL": 4,
     "BLOCKED": 2,
-    "PENDING": 7,
+    "PENDING": 5,
     "PASS_WITH_SCOPE": 1,
     "total": 18
   },
-  "snapshot_utc": "2026-12-26T23:05:00Z",
+  "snapshot_utc": "2026-12-26T23:25:00Z",
   "headline": {
     "offline_weighted_rtf": 0.93815195,
     "rtf_p50": 0.910882,
@@ -96,8 +96,8 @@
     "selected_960": "FAIL",
     "vllm_status": "vLLM 0.36.0+rocm101 built; Qwen3-ASR loaded 83.17 s; first real audio failed audio encoder F.conv2d hipErrorInvalidValue (20/20 probes)",
     "asr_reproducibility": "attributed to evaluator patch 0011 batch 8->1 + near-tie; full-env D1/D2 reproduce v1.4 8/8; not remediated",
-    "f02_progress": "instrumented matrix in flight at 22:50:48Z; 4 requests done at snapshot (warmup, short, zh full, en full)",
+    "f02_progress": "PASS at 23:25Z: 19/19 instrumented requests reconciled; AR 43701/43701; NAR 1216/1216; 51/51 topk calls; 8 AR captures 8/8; 0 eager fallback; instrumentation output bit-identical (short, zh_full); hook digest c090b684...",
     "f03_progress": "smoke only at snapshot",
-    "f10_progress": "queued behind F02 at snapshot"
+    "f10_progress": "f10_smoke_1024 running since 23:17:36Z (S01_1024_R_legacy warmup + 1024-01 ok at snapshot); full ablation pending"
   }
 }

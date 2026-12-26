@@ -2,7 +2,7 @@
 
 **Updated UTC:** 2026-12-26T23:05:00Z · **Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION
 **Branch:** validation/yue2-int8-v15-final-qualification (base 2e3b348; PR #57 draft) · **Evidence root:** E
-**Status:** review snapshot; F02/F03/F10 in flight; F12 (publish) lead-owned.
+**Status:** review snapshot at 23:25Z; F02 PASS (hook-level); F03/F10 in flight; F12 (publish) lead-owned.
 
 ## Coverage (v1.5 re-audit of the inherited v1.4 B0 ledger)
 
@@ -22,11 +22,11 @@ No fake zeros: not-yet-evaluated is PENDING. Inherited v1.4 numbers are frozen e
 
 | status | gates |
 |---|---|
-| **PASS (4)** | ENVIRONMENT_PASS, DATA_INTEGRITY_PASS, INT8_HARDWARE_PASS, BLOG_CLAIMS_AUDITED |
+| **PASS (6)** | ENVIRONMENT_PASS, DATA_INTEGRITY_PASS, INT8_HARDWARE_PASS, HIP_GRAPH_PASS, DEEPSELECT_PASS (hook-level), BLOG_CLAIMS_AUDITED |
 | **PASS_WITH_SCOPE (1)** | ASR_REPRODUCIBILITY_RESOLVED (attribution + D1/D2 reproduction; NOT remediated) |
 | **FAIL (4)** | INT8_NUMERICS_PASS, FORCED_REPLAY_PASS, WSB_1920_PASS, SELECTED_960_PASS |
 | **BLOCKED (2)** | NATIVE_PER_PASS, Q3O_FULL_PASS |
-| **PENDING (7)** | HIP_GRAPH_PASS, DEEPSELECT_PASS, VAE_NUMERICS_PASS, VAE_PERFORMANCE_MEASURED, PERFORMANCE_ATTRIBUTION_COMPLETE, GITHUB_PUBLISHED, REMOTE_VERIFIED |
+| **PENDING (5)** | VAE_NUMERICS_PASS, VAE_PERFORMANCE_MEASURED, PERFORMANCE_ATTRIBUTION_COMPLETE, GITHUB_PUBLISHED, REMOTE_VERIFIED |
 
 Judgements (details `FINAL_ACCEPTANCE.json`): ENGINEERING_BLOG_READY = YES_WITH_SCOPE; FULL_SCIENTIFIC_QUALIFICATION = NO; AMD_PUBLICATION_REVIEW_READY = NO.
 
@@ -37,4 +37,5 @@ Judgements (details `FINAL_ACCEPTANCE.json`): ENGINEERING_BLOG_READY = YES_WITH_
 - Selected-192 (four-metric): micro PER 17.406889%, SongBench 6.716364, MuQ-MuLan 0.504464, AllMusicCaps 0.410076, Q3O PENDING.
 - INT8 numeric gate: dequant rel L2 max **0.00151846 > 1e-4 (FAIL)**; corrected reference 0/6,164,480 mismatch; forced replay top-1 **0.961738** < 0.99, rel-L2 max **0.059733** > 0.01 (FAIL).
 - Native ROCm vLLM PER: 0/1536 (vLLM 0.36.0 load → audio encoder F.conv2d hipErrorInvalidValue). ASR = transformers-rocm-fallback.
-- Q3O 0/384 (BLOCKED). 
+- Q3O 0/384 (BLOCKED).
+- F02 PASS (hook-level): 19/19 instrumented requests reconciled; AR replays 43,701/43,701 (9814 abc + 53 transition + 33834 semantic); NAR 1,216/1,216; 51/51 topk calls on fused_small_k; 8 AR captures 8/8; 0 eager fallback; hook digest c090b684…; outputs bit-identical to uninstrumented (short, zh_full); no device-side topk count.

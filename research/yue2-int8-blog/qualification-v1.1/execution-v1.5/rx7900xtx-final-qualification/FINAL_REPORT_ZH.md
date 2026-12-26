@@ -3,7 +3,7 @@
 **Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION`  
 **Branch:** `validation/yue2-int8-v15-final-qualification`（base `2e3b348`，PR #57 draft；锚点 PR #55 `d09fc2a`、PR #56 `2e3b348`）  
 **Evidence root:** `research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/`（E）  
-**Snapshot:** 2026-12-26T23:00Z（2026-12-27 07:00 CST）  
+**Snapshot:** 2026-12-26T23:25Z（F02 addendum；初稿 23:00Z；2026-12-27 07:25 CST）  
 **Status:** 送审快照，**不是**最终通过、不是 AMD 或作者背书、不是已发布稿。
 
 配套文件：`BLOG_CLAIMS.md`（逐条状态）、`EVIDENCE_INDEX.md`（claim → 数据 → 复算 → SHA）、`FINAL_ACCEPTANCE.json`（18 门 + 3 个独立判断）、`WSB_FULL_RESULTS.md`（全量质量表）、`TECHNICAL_BRIEF_EN.md`（英文简版）、`TECHNICAL_BRIEF_EN.md` / `BLOG_EN.md` / `BLOG_ZH.md` / `AUTHOR_REVIEW.md` / `LIMITATIONS.md` / `REPRODUCE.md`。
@@ -13,7 +13,7 @@
 - **工程可行性成立（有范围）**：RX 7900 XTX 24 GB + WSL2 + ROCm 10.1.0 上，v1.4 继承的 B0 ledger 有 **384/384** 正式候选（192 prompt × 2，94 zh / 98 en），每槽 `status=success`、`attempts_used=1`。[V15-GEN-01] 384 条合计 **离线加权 RTF 0.93815195**（1.066× 实时），P50 0.910882，P95 1.106166，308/384 RTF<1。[V15-GEN-03]
 - **质量只在四指标、描述性层面成立**：1536 次 ASR repeats（全部 `transformers-rocm-fallback`）、1536/1920 候选指标值、192 选优、768/960 选优指标值。选优 192 描述性均值：micro PER 17.406889%、SongBench 6.716364、MuQ-MuLan 0.504464、AllMusicCaps 0.410076。**Q3O 0/384**。[V15-WSB-02..04]
 - **科学门未过**：`INT8_NUMERICS_PASS` = FAIL（原 dequant 0.00151846 > 1e-4 保留）、`FORCED_REPLAY_PASS` = FAIL（0.961738 / 0.059733）、`NATIVE_PER_PASS` = BLOCKED、`Q3O_FULL_PASS` = BLOCKED、`WSB_1920_PASS` = FAIL、`SELECTED_960_PASS` = FAIL。
-- **本快照仍在跑**：F02 HIP Graph、F03 VAE、F10 R/B 消融未完成 → 相应门 PENDING，本报告不写 PASS 或加速数字；F12 GitHub 发布/远端验证由 lead 完成。
+- **F02 已于 23:25Z 通过（hook 级）**：19 条 instrumented 请求，AR 43,701/43,701 replay，NAR 1,216/1,216，51/51 topk 调用，15/15 hook 站点，0 eager fallback；输出与 uninstrumented 逐位相同。**仍在跑**：F03 VAE、F10 R/B 消融 → 相应门 PENDING；F12 GitHub 发布/远端验证由 lead 完成。
 - **不可写**："无损 / 非劣"、"数值门通过"、"native vLLM PER"、"五指标齐 / 1920 / 960 / Q3O 分"、"384 条全 EOS/EOS"、"纯 24 GB 驻留"、"W7900D 加速比是整曲加速"、"B4-Safe rows=1 已启用"、"作者/AMD 背书"。清单见 `BLOG_CLAIMS.md` §2。
 
 ## 1. 18 门状态（快照）
@@ -22,8 +22,8 @@
 |---|---|---|
 | ENVIRONMENT_PASS | **PASS** | `evidence/v15_environment_verification.json` 8/8；`F01_ENVIRONMENT_HISTORY_AUDIT.md` |
 | DATA_INTEGRITY_PASS | **PASS** | `INDEPENDENT_RECOMPUTE.json`：0 errors，counts/hash/slots/selection 全一致（4-of-5 状态） |
-| HIP_GRAPH_PASS | **PENDING** | F02 矩阵快照时在跑；仅 smoke |
-| DEEPSELECT_PASS | **PENDING** | F02 一部分，在跑 |
+| HIP_GRAPH_PASS | **PASS** | F02：19 请求；43,701/43,701 AR replay；1,216/1,216 NAR；15/15 hook 站点；0 eager fallback；hook 级 |
+| DEEPSELECT_PASS | **PASS**（hook 级） | 51/51 topk 调用（fused_small_k）；19/19 step_graph；无 kernel 级计数 |
 | VAE_NUMERICS_PASS | **PENDING** | F03 在跑；仅 smoke |
 | VAE_PERFORMANCE_MEASURED | **PENDING** | F03 在跑；仅 smoke |
 | INT8_HARDWARE_PASS | **PASS** | `INT8_ISA_VERIFICATION.json`：16× `v_dot4_i32_i8`、两个 kernel、extension `12c4e7fc…` |
@@ -98,11 +98,12 @@
 - 未做：逐变量 env 隔离、H 侧直接 batch8 回放；**未修复**——两个 ledger 是不同 evaluator 配置，不能混用；单配置 384×4 重跑约 5.72 h。
 - 结论：`ASR_REPRODUCIBILITY_RESOLVED` = PASS_WITH_SCOPE（归因+复现）；若按"已修复/单配置重跑"理解，则为 NOT DONE。
 
-## 7. 本快照仍在跑的 F02 / F03 / F10
+## 7. F02 PASS（hook 级）；F03 / F10 仍在跑
 
-- **F02 HIP Graph**：真实 worker 的 hook 已安装（digest c090b684…）；smoke: 1154 次 observed==expected AR replay（127 abc + 3 transition + 1024 semantic）、NAR 64/64。完整 shape 矩阵（fixed short / zh full / en full / long / length switching / ≥8 consecutive）快照时仍在跑。响应里的 `cuda_graph`、`deepselect_step_graph` 是代码路径标签，不是计数。
-- **F03 VAE**：仅 smoke（V1 boundary1024：first call 4.136 s，steady 0.412 s，write 0.063 s，torch peak reserved 9.026 GB）；完整 V0/V1 数值 + 边界 + 计时 + PCM24 比较尚未完成。
-- **F10 R/B 消融**：prereg 已有（10 pair 1024 / 5 pair 2048 / 8 natural pair），排队未跑。没有 v1.5 加速结论。
+- **F02 HIP Graph — PASS。** 真实 worker（hook digest c090b684…，15/15 必需站点，worker pid 567494 == worker identity pid；fail-loud 测试会抛错）上做了 19 条 instrumented 请求：warmup、fixed short、zh full、en full、long song、4 条 shape switch（1024→2048→512→1024）、8 条连续 fixed-short、2 条小 trace 探针。观测 == 期望：**43,701/43,701 次 AR 主图 replay**（9,814 abc + 53 transition + 33,834 semantic）、**1,216/1,216 次 NAR velocity replay**（每条 64 = 2×32 ODE）、8 次 AR capture 8/8 成功、0 次 eager fallback；19/19 请求对账。与 uninstrumented 会话比对：token 数组、latent、音频样本数据逐位相同（short、zh_full）；墙钟 22.17 vs 21.80 s（+1.7%）、158.03 vs 157.48 s（+0.35%）。限制：同一 worker 内的源码级 hook（不是外部硬件计数器）；无 kernel 级 topk 计数。响应标签不是证据。[V15-GRAPH-01, V15-GRAPH-02]
+- **F02 DeepSelect — PASS（hook 级）。** step-graph 分支 19/19 进入；51/51 次 topk 调用有账（19 eager first sample + 24 capture warmup + 8 capture body；topk_calls = 1 + 4×captures，19/19），全部在 fused small-k AMDGPU 路径（rows=1, width=184832, k=100, k_pad=512），无 fallback 路径。torch.profiler 仅记录 CPU ops（0 kernel events）：hook 级、非 kernel 级计数。不是 NVIDIA DeepSelect；ROCm 路径是 flash-float AMDGPU adapter。[V15-DS-01]
+- **F03 VAE**：仍仅 smoke（V1 boundary1024：first call 4.136 s，steady 0.412 s，write 0.063 s，torch peak reserved 9.026 GB）；完整 V0/V1 数值 + 边界 + 计时 + PCM24 比较尚未完成。
+- **F10 R/B 消融**：f10_smoke_1024 于 23:17Z 开始（S01_1024_R_legacy：identity OK、warmup OK、1024-01 wall 25.90 s，截至快照）；完整矩阵未跑；无 v1.5 加速结论。
 
 ## 8. native vLLM 与 Q3O（BLOCKED）
 
@@ -111,7 +112,7 @@
 
 ## 9. MISSION §15 的 14 个问题 — 逐条回答
 
-1. **HIP Graph 是否真的启用了？真实 replay 数？** v1.4 的响应标签与组件 capture 有，但 v1.5 独立 hook 的完整矩阵在快照时仍在跑。smoke：hook 装在真实 worker，1154 次 observed==expected AR replay（127+3+1024），NAR 64/64。**完整 gate PENDING；不能引用 W7900D 的 1154/64 作为本机 gate 结果。**
+1. **HIP Graph 是否真的启用了？真实 replay 数？** 是，F02 PASS（hook 级）：19 条 instrumented 请求中，AR 主图 replay 43,701 次 observed == expected（9,814 abc + 53 transition + 33,834 semantic），NAR 1,216/1,216，15/15 hook 站点，0 eager fallback，输出与 uninstrumented 逐位一致。是同一 worker 内源码级 hook，不是硬件计数器；无 kernel 级 topk 计数。不能引用 W7900D 的 1154/64 作为本机结果。
 2. **优化 VAE 是否通过数值门槛？bit-identical？加速？** 尚无 v1.5 完整结果（F03 in-flight）。smoke 只有 V1 boundary1024 的计时。不宣称 PASS、bit-identical 或 speedup。
 3. **INT8 数值误差根因？修了吗？原门槛过了吗？** 根因：651 个旧参考 scale 倒数乘法 + 17 个 rotation 舍入（共 668 / 6,164,480）。修正参考后 0/6,164,480、六项 activation-level PASS，但 forced replay 仍 FAIL（0.961738 / 0.059733）；生产 kernel B0 未改。**F04 门按原阈值 FAIL。**
 4. **AMD INT8 DOT4 硬件指令真的用了吗？** 是：gfx1100 device code 16 条 `v_dot4_i32_i8`（静态），两个 kernel 存在，extension 与 dispatch 匹配。不是 WMMA；不是动态计数。
@@ -122,13 +123,13 @@
 9. **Q3O 384/384？** 否，0/384，BLOCKED；容量 39.38 GiB streamed experts vs 23.47 GiB RAM；13/35 load 可跑；单音频 disk-hybrid 探针 pending；不补零。
 10. **WildSongBench 最终五指标 all-384 / selected-192 表？** 只有四指标（PER / SongBench / MuQ-MuLan / AllMusicCaps）；表见 §3 与 `WSB_FULL_RESULTS.md`。Q3O 全缺。全 384: 37.616932 / 6.709830 / 0.501164 / 0.405755；选优 192: 17.406889 / 6.716364 / 0.504464 / 0.410076。**五指标不完整。**
 11. **哪些数值/性能结论可以直接进 AMD 博客？** 环境 8/8、384/384 覆盖、离线 RTF 0.93815、四指标表（带 n、四指标、描述性、CI）、ASR 差异披露与复现、数值门 FAIL 及根因/修正参考解释、ISA 16 dot4、Q3O/vLLM 阻塞、24 GB WDDM shared 边界、贡献边界与许可。详见 `BLOG_CLAIMS.md` §1 和 §4。
-12. **还缺什么证据？对发布影响？** F02、F03、F10、F04 B1/extended 细节、F06 env 隔离/batch8、F05 native、F07 Q3O、F12 发布/远端。影响：`FULL_SCIENTIFIC_QUALIFICATION` = NO；`AMD_PUBLICATION_REVIEW_READY` = NO/条件性；工程博客只能按四指标 + 负面结果范围发布，须删除 blocklist 句子。
+12. **还缺什么证据？对发布影响？** F03、F10、F04 B1/extended 细节、F06 env 隔离/batch8、F05 native、F07 Q3O、F12 发布/远端。影响：`FULL_SCIENTIFIC_QUALIFICATION` = NO；`AMD_PUBLICATION_REVIEW_READY` = NO/条件性；工程博客只能按四指标 + 负面结果范围发布，须删除 blocklist 句子。
 13. **GitHub PR URL、最终 commit SHA、evidence index、远端验证？** PR #57（draft，base = PR #56 head branch）https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57；锚点 d09fc2a / 2e3b348；v1.5 最终 commit 由 lead 在发布时设置；证据入口 `EVIDENCE_INDEX.md`；**远端验证尚待 lead 完成（REMOTE_VERIFIED = PENDING）**。
-14. **是否建议开始正式联合起草和发布审阅？** 建议以"有范围、含负面结果的 engineering review draft"进入联合审阅（`ENGINEERING_BLOG_READY` 判断见 FINAL_ACCEPTANCE）；不建议宣称 `FULL_SCIENTIFIC_QUALIFICATION` 或 AMD 已批准。是否以现在这份四指标稿单独发布，请 lead 与作者/AMD 在审阅后决定；F02/F03/F10 若在发布前完成，应更新相关段落。
+14. **是否建议开始正式联合起草和发布审阅？** 建议以"有范围、含负面结果的 engineering review draft"进入联合审阅（`ENGINEERING_BLOG_READY` 判断见 FINAL_ACCEPTANCE）；不建议宣称 `FULL_SCIENTIFIC_QUALIFICATION` 或 AMD 已批准。是否以现在这份四指标稿单独发布，请 lead 与作者/AMD 在审阅后决定；F03/F10 若在发布前完成，应更新相关段落。
 
 ## 10. 需在发布前决定的事项
 
-- F02/F03/F10 若在本快照之后完成，必须更新 `FINAL_ACCEPTANCE.json` 与博客有关段落，并重新生成 manifest/hash；不要把未完成当 PASS。
+- F03/F10 若在本快照之后完成，必须更新 `FINAL_ACCEPTANCE.json` 与博客有关段落，并重新生成 manifest/hash；不要把未完成当 PASS。F02 的 PASS 证据已写入（23:25Z）。
 - 该由 lead 完成 F12（commit、push、PR #57、manifest、fresh clone 验证）。本报告不声称已发布。
 - 引用的官方 demo 是作者 demo，不是本机测量；标题需 AMD/作者确认 "near-real-time" 与 "AMD Radeon" 的用法。
 - 所有 license/署名按 `AUTHOR_REVIEW.md` §3 与各模型卡；CC BY-NC 4.0 是非商用。

@@ -2,9 +2,9 @@
  "schema": "yue2-v15-native-per-qualification/1",
  "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
  "gate": "NATIVE_PER_PASS",
- "verdict": "BLOCKED",
- "status_detail": "ENGINE_LOADS_BUT_AUDIO_ENCODER_CONV2D_HIPERRORINVALIDVALUE",
- "recorded_utc": "2026-12-26T23:04:00Z",
+ "verdict": "PENDING_FULL_1536",
+ "status_detail": "NATIVE_SINGLE_AUDIO_PROVEN_VIA_KV_CACHE_CAP_FULL_1536_PENDING",
+ "recorded_utc": "2026-12-26T23:22:48Z",
  "author": "vllm-native (F05)",
  "target": {
   "version_specified": "native ROCm vLLM 0.19.1",
@@ -30,20 +30,24 @@
  "what_was_proven": [
   "Isolated env built (runtime-vllm101): 254 packages, 22GB venv; vllm 0.36.0+rocm101 imports.",
   "Runtime platform: torch 2.14.0+rocm10.1.0, HIP 7.16.26385, torch.cuda.is_available()=True, device AMD Radeon RX 7900 XTX, gcnArchName gfx1100, 25,728,102,400 B; vllm.platforms.current_platform = RocmPlatform (is_rocm=True, is_cuda=False); /dev/dxg present, /dev/kfd absent.",
-  "vLLM V1 engine loaded Qwen3ASRForConditionalGeneration from the frozen Qwen3-ASR-1.7B snapshot (rev 7278e1e7...) in 83.17s: dtype bfloat16, max_model_len 16384, gpu_memory_utilization 0.85, max_num_seqs 1, enable_prefix_caching False, limit_mm_per_prompt {'audio':1}, seed 0; encoder cache 8192 tokens profiled with 1 audio item; TRITON_ATTN decoder backend; torch.compile 35.23s; weights loaded."
+  "vLLM V1 engine loaded Qwen3ASRForConditionalGeneration from the frozen Qwen3-ASR-1.7B snapshot (rev 7278e1e7...) in 83.17s: dtype bfloat16, max_model_len 16384, gpu_memory_utilization 0.85, max_num_seqs 1, enable_prefix_caching False, limit_mm_per_prompt {'audio':1}, seed 0; encoder cache 8192 tokens profiled with 1 audio item; TRITON_ATTN decoder backend; torch.compile 35.23s; weights loaded.",
+  "Root cause of conv2d hipErrorInvalidValue = memory pressure at default KV allocation (standalone conv2d all PASS incl non-contiguous bf16); FIXED by kv_cache_memory_bytes=2500000000.",
+  "Native single-audio transcript produced: B_p108_c1 (132.24s, EN): 215 generated tokens, finish_reason stop, 5.037s (RTF 0.0381), prompt_tokens 1734, engine load 77.9s; text begins language English<asr_text>I walked the shore with empty hands...",
+  "Equivalence vs v1.4 fallback (same audio/ref): native PER 0.02075 (11/530) vs fallback 0.06415; tokens 215 vs 206; both stop; NOT transcript-identical (text_exact False, phoneme_exact False)."
  ],
  "what_was_not_proven": [
-  "No real audio transcription completed: first audio inference crashed the EngineCore.",
-  "No generated tokens, no transcript, no PER row; asr_repeats_native_B.jsonl does not exist.",
-  "Native PER (1536/1536) NOT achieved; NATIVE_PER_PASS is BLOCKED.",
-  "NATIVE_PER = 0/1536 native rows; v1.4 transformers-rocm-fallback PER remains the only PER evidence and is NOT native vLLM."
+  "Formal 1536 native rows do not exist yet (0/1536); NATIVE_PER_PASS not yet achieved.",
+  "No multi-sample prompt-equivalence probe: only sdk prompt tested on 1 audio; vllm/no-system prompt variant not tested.",
+  "Transcript-level equivalence to v1.4 fallback is NOT exact on the 1 sample (native better on PER)."
  ],
  "blocker": {
   "stage": "audio encoder (eager mm encoder) on first real audio step",
   "exception": "torch.AcceleratorError: CUDA error: invalid argument (hipErrorInvalidValue)",
   "location": "vllm/model_executor/models/qwen3_omni_moe_thinker.py:569 embed_audio_features -> F.gelu(self.conv2d1(padded_feature)) -> F.conv2d(...)",
   "tensor": "audio 224.519s -> 22400 mel frames; n_window=50 -> chunk_size=100 -> 224 chunks; padded_feature shape (224,1,128,100) non-contiguous bf16; conv2d1=Conv2d(1,480,kernel=3,stride=2,padding=1)",
-  "consequence": "EngineCore process died; all 20 probe attempts (10 slots x sdk/vllm) returned EngineDeadError; 0 ok rows."
+  "consequence": "EngineCore process died; all 20 probe attempts (10 slots x sdk/vllm) returned EngineDeadError; 0 ok rows.",
+  "resolved": true,
+  "resolution": "kv_cache_memory_bytes=2500000000 (KV 21,760 tokens) → conv2d passes, generation succeeds."
  },
  "attempts": [
   {
@@ -65,6 +69,18 @@
   {
    "step": "conv2d direct repro (queued, lock contended)",
    "result": "PENDING_AT_WRITE"
+  },
+  {
+   "step": "standalone conv2d repro (f05_debug_conv.py)",
+   "result": "ALL PASS (contig/noncontig bf16, batches 8..224, fp32) → not layout/dtype"
+  },
+  {
+   "step": "retry engine single audio with kv_cache_memory_bytes=2.5e9",
+   "result": "SUCCESS B_p108_c1: 215 tokens, stop, 5.037s, PER 0.02075 vs fallback 0.06415"
+  },
+  {
+   "step": "formal 1536 run",
+   "result": "pending lead slot"
   }
  ],
  "evidence": {
@@ -80,12 +96,10 @@
   "runner_scripts": "scripts/run_native_per_v15.py; scripts/f05_vllm_worker.py; analysis/f05/f05_engine_probe.py; analysis/f05/f05_runtime_verify.py",
   "fingerprint": "analysis/f05/runtime_fingerprint.json (sha256 38f00c7a68ca51b5cd085bb238e2de14a706425c656fb44c65f0f7af5fa08294)"
  },
- "honest_statement": "Native ROCm vLLM PER was NOT completed. vLLM 0.36.0+rocm101 installed and loaded Qwen3-ASR-1.7B on RX 7900 XTX, but the first real audio inference died in the audio encoder conv2d (hipErrorInvalidValue); zero native transcripts/PER rows exist. This is not a native PASS and must not be described as vLLM 0.19.1.",
+ "honest_statement": "Native ROCm vLLM single-audio transcription is PROVEN on RX 7900 XTX (vLLM 0.36.0+rocm101, Qwen3ASRForConditionalGeneration, gfx1100, kv_cache_memory_bytes=2.5GB) but the formal 1536-call native PER run has NOT been executed yet. NATIVE_PER_PASS remains PENDING; do not call transformer-rocm-fallback PER native.",
  "next_steps": [
-  "Run the queued standalone conv2d repro (contiguous vs non-contiguous, batch sizes, bf16/fp32, MIOPEN_FIND_MODE) to identify whether the failure is layout-, shape-, dtype- or memory-related.",
-  "If non-contiguous bf16 conv is the cause: patch qwen3_omni_moe_thinker.py embed_audio_features to call .contiguous() before conv2d (save patch), rerun single-audio probe.",
-  "If memory pressure at gpu_memory_utilization 0.85: retry with kv_cache_memory_bytes cap (leaving encoder headroom) or lower gpu_memory_utilization (documented deviation).",
-  "If a single-audio native transcription is obtained: run prompt-form equivalence probe (sdk vs vllm prompt) vs v1.4 fallback before any formal 1536 run; then run run_native_per_v15.py.",
-  "If unfixable in budget: keep NATIVE_PER=BLOCKED and disclose that PER came only from transformers-rocm-fallback (v1.4)."
+  "Run E/scripts/run_native_per_v15.py (already has kv cap 2.5e9, sdk prompt, 4 repeats, resumable ledger) for 1536 rows.",
+  "Score with evaluator historical_per.PerScorer (validated 384/384 reference tokens) and write E/asr_repeats_native_B.jsonl.",
+  "Report equivalence vs fallback across all 384 (text/per differences)."
  ]
 }

@@ -45,6 +45,11 @@ def main():
         'topk_kernel_per_replay': (round(len(topk) / a.ar_replays, 4) if a.ar_replays else None),
         'top_kernels': top,
         'topk_event_sample': [{k: e.get(k) for k in ('name', 'ts', 'dur')} for e in topk[:5]],
+        'gpu_kernel_events_recorded': len(kern) > 0,
+        'note': ('torch.profiler CPU+CUDA trace recorded CPU ops only on this ROCm build (cats: %s); '
+                 'no HIP/CUPTI kernel events were captured, so kernel-level topk counting is NOT '
+                 'established by this trace. DeepSelect evidence relies on the topk_call audit hook '
+                 'in the real sampler path and capture-body accounting.' % sorted(cats)),
     }
     Path(a.out).write_text(json.dumps(out, indent=1) + '\n')
     print(json.dumps({k: out[k] for k in ('trace_bytes', 'trace_events_total', 'cats',

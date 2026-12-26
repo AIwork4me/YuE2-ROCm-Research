@@ -1,6 +1,6 @@
 # TECHNICAL BRIEF (EN) — YuE2 INT8 H128 v1.5 qualification on Radeon RX 7900 XTX 24 GB
 
-**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Branch:** `validation/yue2-int8-v15-final-qualification` · **Snapshot:** 2026-12-26T23:00Z (2026-12-27 07:00 CST) · **Evidence root:** E (`execution-v1.5/rx7900xtx-final-qualification/`).
+**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Branch:** `validation/yue2-int8-v15-final-qualification` · **Snapshot:** 2026-12-26T23:25Z (F02 addendum; draft cut 23:00Z; 2026-12-27 07:00 CST) · **Evidence root:** E (`execution-v1.5/rx7900xtx-final-qualification/`).
 
 **This is a review snapshot, not final acceptance and not an AMD- or author-endorsed publication.** Claim IDs refer to `BLOG_CLAIMS.md`; claim → raw data → recompute maps are in `EVIDENCE_INDEX.md`; gate-by-gate status is in `FINAL_ACCEPTANCE.json`.
 
@@ -13,7 +13,7 @@
 - **The INT8 numeric gate is FAIL**: original dequant rel-L2 max 0.00151846 > 1e-4; forced replay R/B top-1 0.961738 < 0.99, rel-L2 max 0.059733 > 0.01. A corrected exact reference explains 668/6,164,480 activation mismatches and passes six activation-level items, but does not rescue the forced replay. "Lossless" is not claimed. [V15-NUM-01, V15-NUM-02, V15-NUM-04, V15-NUM-08]
 - **Native ROCm vLLM PER was not achieved** (0/1536): vLLM 0.36.0+rocm101 builds and loads Qwen3-ASR, then the first real audio fails in the audio encoder `F.conv2d` with `hipErrorInvalidValue`. vLLM 0.19.1 has no ROCm 10.1 wheel. [V15-VLLM-01..03]
 - **Q3O blocked**: at 23.48 GiB free VRAM the planner puts 13 layers resident and streams 35 layers = 39.38 GiB expert weights vs 23.47 GiB host RAM; a 13/35 load test passes, the single-audio disk-hybrid probe is pending. [V15-Q3O-01..04]
-- At this snapshot the **F02** graph-replay audit, **F03** VAE V0/V1 qualification and **F10** R/B ablation are still in flight; no PASS is claimed for them here. **F12** publication/remote verification is pending the lead. [V15-GRAPH-01, V15-VAE-01, V15-PERF-01]
+- **F02 HIP Graph / DeepSelect is PASS (hook-level)** at 23:25Z; **F03** VAE V0/V1 qualification and **F10** R/B ablation are still in flight; no PASS is claimed for them here. **F12** publication/remote verification is pending the lead. [V15-GRAPH-01, V15-DS-01, V15-VAE-01, V15-PERF-01]
 
 ## 2. Gate snapshot (18 gates)
 
@@ -21,8 +21,8 @@
 |---|---|---|
 | ENVIRONMENT_PASS | **PASS** | `evidence/v15_environment_verification.json`: 8/8 runtime checks after WSL restart |
 | DATA_INTEGRITY_PASS | **PASS** | `INDEPENDENT_RECOMPUTE.json`: 0 errors, all hashes/counts/slots/selection consistent (4-of-5 state) |
-| HIP_GRAPH_PASS | **PENDING** | F02 matrix in flight at snapshot; smoke only |
-| DEEPSELECT_PASS | **PENDING** | part of F02, in flight |
+| HIP_GRAPH_PASS | **PASS** | F02: 19 requests; 43,701/43,701 AR replays; 1,216/1,216 NAR; 15/15 hook sites; 0 eager fallback; hook-level evidence |
+| DEEPSELECT_PASS | **PASS** (hook-level) | 51/51 topk calls (fused_small_k); 19/19 step_graph; no kernel-level count |
 | VAE_NUMERICS_PASS | **PENDING** | F03 in flight; smoke only |
 | VAE_PERFORMANCE_MEASURED | **PENDING** | F03 in flight; smoke only |
 | INT8_HARDWARE_PASS | **PASS** | `INT8_ISA_VERIFICATION.json`: 16 `v_dot4_i32_i8`, both kernels, extension 12c4e7fc… |
@@ -93,9 +93,12 @@ Attribution: the only scoring-relevant change is evaluator patch 0011, inner ASR
 
 Not done: per-variable env isolation and direct H-side batch8 replay; **not remediated** — the two ledgers remain different evaluator configurations, must not be mixed, and a single-config 384×4 rerun would cost ~5.72 h. [V15-ASR-04, V15-ASR-05]
 
-## 8. F02 / F03 / F10 — in-flight at snapshot
+## 8. F02 PASS (hook-level); F03 / F10 in flight
 
-- **F02 HIP graph / DeepSelect**: hook installed in the real worker (digest c090b684…); smoke observed==expected 1154 AR replays (127 abc + 3 transition + 1024 semantic), NAR 64/64. Full per-shape matrix and ≥8 consecutive-request audit were still running at snapshot. Response labels (`cuda_graph`, `deepselect_step_graph`, `attention=flash`) are code-path labels, not counters. [V15-GRAPH-01..03]
+- **F02 HIP graph — PASS.** In the real worker (hook digest c090b684…, 15/15 required sites, pid 567494 == worker identity pid; fail-loud tests raise) 19 instrumented requests covered warmup, fixed short, zh full, en full, long song, 4 shape switches (1024→2048→512→1024), 8 consecutive fixed-short and 2 trace probes. Observed == expected: **43,701/43,701 AR main-graph replays** (9,814 abc + 53 transition + 33,834 semantic), **1,216/1,216 NAR velocity replays** (64 per request = 2×32 ODE steps), 8 AR captures (8/8 ok, 0 failures), 0 eager fallbacks; 19/19 requests reconciled. Outputs unchanged vs an uninstrumented session: token arrays, latent and audio sample data bit-identical (short, zh_full); wall 22.17 vs 21.80 s (+1.7%), 158.03 vs 157.48 s (+0.35%). Limits: source-level hook in the same worker (not an external hardware counter); no kernel-level topk count. Response labels are not the evidence. [V15-GRAPH-01, V15-GRAPH-02]
+- **F02 DeepSelect — PASS (hook-level).** Step-graph branch entered 19/19; 51/51 topk calls accounted (19 eager first sample + 24 capture warmup + 8 capture body; topk_calls = 1 + 4×captures, 19/19), all on the fused small-k AMDGPU path (rows=1, width=184832, k=100, k_pad=512), no fallback path. torch.profiler recorded CPU ops only (0 kernel events): hook-level, not kernel-level, count. Not NVIDIA DeepSelect; the ROCm path is the flash-float AMDGPU adapter. [V15-DS-01]
+- **F03 VAE**: smoke only — V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB. Full V0/V1 numerics+boundary+timing matrix pending. No v1.5 VAE PASS yet. [V15-VAE-01]
+- **F10 R/B ablation**: f10_smoke_1024 started 23:17Z (S01_1024_R_legacy: identity OK, warmup OK, 1024-01 wall 25.90 s at snapshot); full matrix pending; no v1.5 speed-up claim. [V15-PERF-01]
 - **F03 VAE**: smoke only — V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB. Full V0/V1 numerics+boundary+timing matrix pending. No v1.5 VAE PASS yet. [V15-VAE-01]
 - **F10 R/B ablation**: preregistered, queued; no v1.5 speed-up claim. [V15-PERF-01]
 
@@ -107,7 +110,7 @@ Q3O: 0/384 PENDING. 23.48 GiB free VRAM → planner 13 resident / 35 streamed; s
 
 ## 10. The 11 historical issues (closed; details in BLOG_CLAIMS §3)
 
-I01 mixed snapshots → single snapshot; I02 stale scoring status → 4/5 + Q3O present; I03 B4-Safe rows=1 → INT8 GEMV kRowsPerWarp=4, B4-Safe BF16-only; I04 WMMA → 16 `v_dot4_i32_i8`; I05 24GB → WDDM shared spill disclosed, no pure residency; I06 graph label → independent hooks (smoke only; full gate pending); I07 fixed-request speedup → not transferable; F10 pending; I08 tolerance → gate FAIL, no lossless; I09 fallback → not native vLLM; I10 W7900D → separate machine, undefined for this claim; I11 author demo → official demo only, not our measurement.
+I01 mixed snapshots → single snapshot; I02 stale scoring status → 4/5 + Q3O present; I03 B4-Safe rows=1 → INT8 GEMV kRowsPerWarp=4, B4-Safe BF16-only; I04 WMMA → 16 `v_dot4_i32_i8`; I05 24GB → WDDM shared spill disclosed, no pure residency; I06 graph label → independent 19-request hook audit, PASS (hook-level), 43,701/43,701 AR replays; I07 fixed-request speedup → not transferable; F10 pending; I08 tolerance → gate FAIL, no lossless; I09 fallback → not native vLLM; I10 W7900D → separate machine, undefined for this claim; I11 author demo → official demo only, not our measurement.
 
 ## 11. What may enter a public claim — and what must be deleted
 

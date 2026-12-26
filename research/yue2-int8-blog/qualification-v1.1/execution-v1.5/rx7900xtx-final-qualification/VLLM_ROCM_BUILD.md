@@ -5,7 +5,7 @@
 - Device: AMD Radeon RX 7900 XTX, gfx1100, 24 GB, WSL2 Ubuntu-24.04, ROCm 10.1.0 (HIP 7.16.26385)
 - Start UTC: 2026-12-26T22:03Z; evidence root E = `execution-v1.5/rx7900xtx-final-qualification/`
 
-> STATUS: ENV BUILT + RUNTIME VERIFIED + engine loads; first audio inference FAILED (audio-encoder conv2d hipErrorInvalidValue); root-cause debugging in progress; NATIVE_PER not passed. See §5-§6.
+> STATUS: ENV BUILT + RUNTIME VERIFIED + engine loads; first audio inference FAILED then ROOT CAUSE RESOLVED via kv_cache_memory_bytes=2.5GB; one native transcript produced (B_p108_c1, PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 not yet run → NATIVE_PER not yet PASS. See §5-§6.
 
 ## 1. Question
 
@@ -158,4 +158,32 @@ $R/venv/bin/python E/analysis/f05/f05_engine_probe.py --out E/analysis/f05/probe
   see `E/VLLM_RUNTIME_VERIFICATION.json`.
 ### 6.1 Root-cause debugging (append-only)
 
-PENDING_DEBUG_RESULT
+1. Standalone conv2d repro `analysis/f05/f05_debug_conv.py` (no vLLM, ~24 GB free) — **all cases PASSED**:
+   contiguous bf16 (224,1,128,100) 3.19 s; transposed non-contiguous bf16 OK; contiguous-after-transpose OK;
+   batches n=8/32/112 OK; fp32 full OK (`analysis/f05/f05_debug_conv.log`).
+   → conv2d itself (shape / layout / dtype) is NOT the fault.
+2. Hypothesis: memory pressure from default KV-cache allocation at gpu_memory_utilization=0.85
+   (weights ~4.4 GiB + ~15 GB KV cache leaves only ~3.6 GB headroom for the audio encoder).
+3. Retry with **kv_cache_memory_bytes=2,500,000,000** (2.5e9): engine loaded 77.9 s; KV cache 21,760 tokens
+   (1.33x concurrency for 16,384-token requests); **first audio SUCCESS** (B_p108_c1, 132.24 s):
+   generated 215 tokens, finish_reason stop, 5.037 s, prompt_tokens 1734;
+   transcript begins `language English<asr_text>I walked the shore with empty hands, ...`.
+   → root cause = memory pressure at default KV allocation; capped KV leaves room for the audio encoder conv.
+4. Note: actual audio feature length for B_p075_c0 was 22451 frames → 225 chunks (not 224) → prompt 2934 tokens.
+
+### 6.2 Fixed native path — single-audio proof (first native transcript)
+
+- settings: same as §6 but with `kv_cache_memory_bytes=2500000000`; prompt='sdk'; SamplingParams(temperature=0.0,
+  max_tokens=4096); max_num_seqs=1; enable_prefix_caching=False; gpu_memory_utilization=0.85; dtype bfloat16;
+  max_model_len=16384; enforce_eager=False; seed=0; limit_mm_per_prompt={'audio':1}.
+- input: `B_p108_c1` (EN, 132.24 s, 16 kHz mono float32 from evaluator normalize_audios).
+- result: 215 generated tokens, finish_reason stop, 5.037 s (RTF 0.0381 ≈ 26x realtime), prompt_tokens 1734.
+- evidence: `analysis/f05/probe_retry.jsonl`, `probe_retry.log`, `probe_retry_engine.json`, `probe_retry_compare.json`,
+  `f05_debug_conv.log`, `f05_debug_outcome.json`, `patches/f05_conv_contiguous.patch` (not needed / not applied).
+- equivalence vs v1.4 fallback (same audio, same reference tokens via PerScorer): native PER 0.02075 (edits 11 /
+  ref 530, hyp phonemes 532) vs fallback PER 0.06415; tokens 215 vs 206; both `stop`; text NOT identical
+  (e.g. 'I walked the shore ... picked up dreams like broken bends' vs 'I walk the shore ... stuck dreams like broken bands').
+  → **transcript-level equivalence is NOT exact on this sample** (native is better on PER). prompt template sha256
+  `0f4c636e27aa9873c9cfdec51e4bebde56f2b7ee7f466b209f9225fcdfe3b52d`; prompt_tokens 16 (before audio expansion).
+  The alternative vllm/no-system-turn prompt was NOT tested (the first probe died before variant 2 ran).
+- Next: 384 x 4 = 1536 native calls with the fixed settings (runner `E/scripts/run_native_per_v15.py`, pending lead slot).

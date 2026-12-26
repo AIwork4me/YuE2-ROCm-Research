@@ -1,6 +1,6 @@
 # WSB_FULL_RESULTS — WildSongBench v1.5 snapshot (4 of 5 metrics; Q3O missing)
 
-**Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION · **Snapshot:** 2026-12-26T23:00Z · **Evidence root:** E (`execution-v1.5/rx7900xtx-final-qualification/`).
+**Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION · **Snapshot:** 2026-12-26T23:25Z (F02 addendum; quality unchanged) · **Evidence root:** E (`execution-v1.5/rx7900xtx-final-qualification/`).
 **Data source:** inherited v1.4 B0 ledger, independently recomputed in v1.5 (`INDEPENDENT_RECOMPUTE.json`). This is a **descriptive** single-campaign result; no BF16 arm, no significance/non-inferiority test.
 
 ## 0. Snapshot in one block (do not mix with old v1.4-v1.3 snapshots)

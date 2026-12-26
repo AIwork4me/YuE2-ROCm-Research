@@ -565,7 +565,7 @@ def main():
     print("wrote", ci_path)
     for g in GROUP_ORDER + ["overall"]:
         d = groups.get(g, {})
-        if d.get("n_pairs"):
+        if d.get("speedup_ratio_of_sums") is not None:
             print(g, "n=%d ratio=%.4f CI=%s red=%.4f saved=%.1f med=%.4f" % (
                 d["n_pairs"], d["speedup_ratio_of_sums"], d["ci95"]["ratio_of_sums"],
                 d["time_reduction"], d["saved_seconds"], d["paired_median_ratio"]))

@@ -1,6 +1,6 @@
 {
   "schema": "yue2-v15-recovery-checkpoint/1",
-  "updated_utc": "2026-12-26T23:05:00Z",
+  "updated_utc": "2026-12-26T23:25:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "base_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
@@ -19,20 +19,20 @@
     "F05 native vLLM build + runtime verify + engine probe failure (VLLM_ROCM_BUILD.md, VLLM_RUNTIME_VERIFICATION.json)",
     "F07 Q3O capacity RCA + load test + disk store (Q3O_CAPACITY_RCA.md, Q3O_PLACEMENT_VERIFICATION.json, Q3O_COVERAGE.json)",
     "F08/F09 WSB recompute + bootstrap (WSB_STATISTICS.json, WSB_BOOTSTRAP_CI.csv, INDEPENDENT_RECOMPUTE.json, WSB_FULL_RESULTS.md)",
-    "F11 docs snapshot: BLOG_ZH.md, BLOG_EN.md, BLOG_CLAIMS.md, AUTHOR_REVIEW.md, EVIDENCE_INDEX.md, TECHNICAL_BRIEF_EN.md, FINAL_REPORT_ZH.md, LIMITATIONS.md, REPRODUCE.md, FINAL_ACCEPTANCE.json"
+    "F11 docs snapshot: BLOG_ZH.md, BLOG_EN.md, BLOG_CLAIMS.md, AUTHOR_REVIEW.md, EVIDENCE_INDEX.md, TECHNICAL_BRIEF_EN.md, FINAL_REPORT_ZH.md, LIMITATIONS.md, REPRODUCE.md, FINAL_ACCEPTANCE.json",
+    "F02 HIP Graph + DeepSelect PASS (hook-level) at 23:25Z: 19 requests, AR 43701/43701, NAR 1216/1216, 51/51 topk, 0 eager fallback (HIP_GRAPH_VERIFICATION.json/.md, DEEPSELECT_VERIFICATION.md, GRAPH_REQUEST_RECONCILIATION.csv, GRAPH_REPLAY_EVENTS.jsonl)"
   ],
-  "gpu_state": "f02_graph_matrix holds gpu.lock since 2026-12-26T22:50:48Z; queue: f10_smoke_1024, q3o-single-probe, f05_debug_conv; status at snapshot: 4 F02 requests completed",
-  "next_action": "Collect F02/F03/F10; update gate statuses and dependent blog text; lead F12 commit/manifest/publish/remote verification; re-hash; FINAL_ACCEPTANCE.json snapshot date. Do not flip gates without evidence.",
+  "gpu_state": "f10_smoke_1024 holds gpu.lock since 2026-12-26T23:17:36Z; F02 graph matrix released lock 23:15:52Z (rc=0); F05 debug_conv released 23:17:36Z.",
+  "next_action": "Collect F03 VAE and F10 ablation; update gate statuses and docs; lead F12 commit/manifest/publish/remote verification; re-hash; FINAL_ACCEPTANCE.json snapshot. F02 is PASS; do not flip other gates without evidence.",
   "in_flight": [
-    "F02 graph matrix (4 requests done at snapshot)",
     "F03 VAE matrix (smoke only)",
-    "F10 R/B ablation (queued)"
+    "F10 R/B ablation (f10_smoke_1024 running since 23:17:36Z)"
   ],
   "gates": {
-    "PASS": 4,
+    "PASS": 6,
     "FAIL": 4,
     "BLOCKED": 2,
-    "PENDING": 7,
+    "PENDING": 5,
     "PASS_WITH_SCOPE": 1
   },
   "snapshot_utc": "2026-12-26T23:05:00Z"

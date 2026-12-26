@@ -47,6 +47,22 @@ def fnum(x, nd=3):
         return None
 
 
+def _fsha(p):
+    p = Path(p)
+    return __import__('hashlib').sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+
+def _wav_data_sha(p):
+    p = Path(p)
+    if not p.is_file():
+        return None
+    b = p.read_bytes()
+    i = b.find(b'data')
+    if i < 0:
+        return None
+    return __import__('hashlib').sha256(b[i + 8:]).hexdigest()
+
+
 def load_session(name):
     sd = F02 / ('state' if name == 'instrumented' else 'state_uninstrumented') / name
     out = {'dir': sd, 'records': rd_jsonl(sd / 'requests_summary.jsonl')}
@@ -170,6 +186,26 @@ def analyze():
         key = '+'.join(e.get('scopes') or ['none'])
         lifecycle['topk_calls_by_scope'][key] = lifecycle['topk_calls_by_scope'].get(key, 0) + 1
 
+    # capacity-level recapture: a capture for a capacity bucket that was captured before
+    # (after its session was evicted by a shape switch) is a re-capture.
+    seen_cap = {}
+    cap_recaps = []
+    for e in capture_start:
+        cap = e.get('capacity')
+        seen_cap.setdefault(cap, 0)
+        seen_cap[cap] += 1
+        if seen_cap[cap] > 1:
+            cap_recaps.append({'capacity': cap, 'graph_uid': e.get('graph_uid'),
+                               'request_id': e.get('request_id'),
+                               'capture_ordinal_for_capacity': seen_cap[cap]})
+    lifecycle['ar_capture_count_by_capacity'] = {str(k): v for k, v in seen_cap.items()}
+    lifecycle['ar_capacity_recapture_events'] = len(cap_recaps)
+    lifecycle['ar_capacity_recapture_list'] = cap_recaps
+    lifecycle['ar_eviction_reasons'] = {}
+    for e in evictions:
+        r = str(e.get('reason', e.get('graph_kind')))
+        lifecycle['ar_eviction_reasons'][r] = lifecycle['ar_eviction_reasons'].get(r, 0) + 1
+
     # ---------- per request reconciliation ----------
     rows = []
     for rec in inst['records']:
@@ -218,6 +254,7 @@ def analyze():
             'ar_captures_this_request': len(cap),
             'ar_capture_seconds': fnum(sum(e.get('seconds') or 0 for e in cap), 3),
             'ar_recapture': bool(cap and cap[-1].get('recapture')),
+            'ar_capacity_recapture': bool(cap and (cap[-1].get('graph_uid') in {x['graph_uid'] for x in cap_recaps})),
             'ar_evictions_this_request': len([e for e in evc if e.get('graph_kind') == 'ar_session']),
             'nar_evictions_this_request': len([e for e in evc if e.get('graph_kind') == 'nar_velocity_graph']),
             'abc_tokens': ex['abc_tokens'], 'abc_truncated': ex['abc_truncated'],
@@ -255,6 +292,10 @@ def analyze():
             'max_allocated_bytes': ((rend[-1].get('memory') or {}).get('max_allocated_bytes') if rend else None),
             'max_reserved_bytes': ((rend[-1].get('memory') or {}).get('max_reserved_bytes') if rend else None),
             'wav_sha256': rec.get('wav_sha256'),
+            'wav_data_sha256': _wav_data_sha(F02 / 'state' / 'instrumented' / 'requests' / rec['req_id'] / (rec['req_id'] + '.wav')),
+            'semantic_npy_sha256': _fsha(F02 / 'state' / 'instrumented' / 'requests' / rec['req_id'] / 'artifacts' / 'semantic.npy'),
+            'abc_npy_sha256': _fsha(F02 / 'state' / 'instrumented' / 'requests' / rec['req_id'] / 'artifacts' / 'abc_tokens.npy'),
+            'latent_npy_sha256': _fsha(F02 / 'state' / 'instrumented' / 'requests' / rec['req_id'] / 'artifacts' / 'latent.npy'),
         }
         rows.append(row)
 
@@ -278,6 +319,7 @@ def analyze():
     compare = []
     inst_by_id = {r.get('req_id'): r for r in inst['records']}
     unin_by_id = {r.get('req_id'): r for r in unin['records']}
+    rows_by_id = {r['request_id']: r for r in rows}
     # short compare: instrumented short_01 (after warmup) vs uninstrumented short_01..03
     pairs = [('f02_short_01', 'f02_uninstr_short_01'), ('f02_short_01', 'f02_uninstr_short_02'),
              ('f02_short_01', 'f02_uninstr_short_03'), ('f02_zh_full_01', 'f02_uninstr_zh_full_01')]
@@ -299,7 +341,24 @@ def analyze():
                     comp['semantic_len_inst'] = len(la); comp['semantic_len_uninst'] = len(lb)
             else:
                 comp[fn + '_equal'] = None
-        comp['audio_sha_equal'] = (ra.get('wav_sha256') == rb.get('wav_sha256'))
+        comp['audio_wav_file_sha_equal'] = (ra.get('wav_sha256') == rb.get('wav_sha256'))
+        _da_sha = _wav_data_sha(da / (ia + '.wav'))
+        _db_sha = _wav_data_sha(db / (ib + '.wav'))
+        comp['audio_data_sha_equal'] = bool(_da_sha is not None and _da_sha == _db_sha)
+        comp['audio_data_sha_inst'] = _da_sha
+        comp['audio_data_sha_uninst'] = _db_sha
+        comp['latent_npy_equal'] = (_fsha(da / 'artifacts' / 'latent.npy') is not None and _fsha(da / 'artifacts' / 'latent.npy') == _fsha(db / 'artifacts' / 'latent.npy'))
+        try:
+            import soundfile as _sf, numpy as _np
+            _xa, _sra = _sf.read(str(da / (ia + '.wav')), dtype='float64', always_2d=True)
+            _xb, _srb = _sf.read(str(db / (ib + '.wav')), dtype='float64', always_2d=True)
+            if _xa.shape == _xb.shape:
+                _d = _xa - _xb
+                comp['audio_max_abs_diff'] = float(_np.max(_np.abs(_d)))
+                comp['audio_rms_diff'] = float(_np.sqrt((_d * _d).mean()))
+                comp['audio_n_samples'] = int(_xa.shape[0])
+        except Exception as _exc:
+            comp['audio_diff_error'] = str(_exc)
         comp['audio_sha_inst'] = ra.get('wav_sha256'); comp['audio_sha_uninst'] = rb.get('wav_sha256')
         for k in ('client_wall_s',):
             comp[k + '_inst'] = ra.get(k); comp[k + '_uninst'] = rb.get(k)

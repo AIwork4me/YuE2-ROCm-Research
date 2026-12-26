@@ -1,7 +1,7 @@
 {
   "schema": "yue2-v15-final-acceptance/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "snapshot_utc": "2026-12-26T23:05:00Z",
+  "snapshot_utc": "2026-12-26T23:25:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchors": {
     "v1_4": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
@@ -22,8 +22,8 @@
   "gate_status": {
     "ENVIRONMENT_PASS": "PASS",
     "DATA_INTEGRITY_PASS": "PASS",
-    "HIP_GRAPH_PASS": "PENDING",
-    "DEEPSELECT_PASS": "PENDING",
+    "HIP_GRAPH_PASS": "PASS",
+    "DEEPSELECT_PASS": "PASS",
     "VAE_NUMERICS_PASS": "PENDING",
     "VAE_PERFORMANCE_MEASURED": "PENDING",
     "INT8_HARDWARE_PASS": "PASS",
@@ -40,10 +40,10 @@
     "REMOTE_VERIFIED": "PENDING"
   },
   "gate_counts": {
-    "PASS": 4,
+    "PASS": 6,
     "FAIL": 4,
     "BLOCKED": 2,
-    "PENDING": 7,
+    "PENDING": 5,
     "PASS_WITH_SCOPE": 1,
     "total": 18
   },
@@ -68,25 +68,27 @@
       "detail": "verdict PASS_4_OF_5_NO_Q3O, n_errors=0; 384 unique slots / 192 prompt pairs / 1536 ASR repeats / 384 each of PER, SongBench, MuQ-MuLan, AllMusicCaps / 0 Q3O / 192 selected; input hashes recorded. This gate covers integrity of the 4-of-5 snapshot, not Q3O completeness."
     },
     "HIP_GRAPH_PASS": {
-      "status": "PENDING",
+      "status": "PASS",
       "criterion": "F02 independent per-request HIP-graph replay audit (6 shapes + >=8 consecutive requests) from real worker hooks.",
       "evidence": [
-        "analysis/f02/state/instrumented/requests_summary.jsonl",
-        "analysis/f02/logs/f02_matrix.log",
-        "analysis/f02/raw/smoke_graph_replay_events.jsonl"
+        "HIP_GRAPH_VERIFICATION.json",
+        "HIP_GRAPH_VERIFICATION.md",
+        "GRAPH_REQUEST_RECONCILIATION.csv",
+        "GRAPH_REPLAY_EVENTS.jsonl",
+        "analysis/f02/raw/f02_analysis_summary.json"
       ],
-      "detail": "At snapshot the instrumented F02 matrix was still running (warmup, fixed-short, zh full, en full completed; remaining shapes/consecutive schedule pending). Smoke only: hook installed digest c090b684...; 1154 observed==expected AR replays (127 abc + 3 transition + 1024 semantic) + NAR 64/64. Full deliverables HIP_GRAPH_VERIFICATION.*, GRAPH_REPLAY_EVENTS.jsonl, GRAPH_REQUEST_RECONCILIATION.csv were not yet present. No PASS claimed.",
-      "blocker": "F02 matrix in flight at snapshot."
+      "detail": "F02 PASS. Hook installed in the real worker (pid 567494 == worker identity pid; 15/15 required sites; digest c090b684...; fail-loud tests: badpath/missingsite/badidentity raised). 19 instrumented requests: warmup, fixed short, zh full, en full, long song, 4 shape switches (sem 1024->2048->512->1024), 8 consecutive fixed-short, 2 trace probes. AR replays observed==expected 43701/43701 (abc 9814 + transition 53 + semantic 33834); NAR velocity replays 1216/1216; all 19/19 reconciled; 8 AR captures 8/8 ok; 0 eager fallbacks; 0 capture failures. Instrumentation output unchanged: token arrays, latent, audio sample data bit-identical to uninstrumented (short, zh_full); wall short 22.17 vs 21.80 s (+1.7%), zh 158.03 vs 157.48 s (+0.35%). Limits: source-level in-worker audit hook (not an external hardware counter); no device-side topk kernel count (torch.profiler CPU-only trace, no rocprof).",
+      "addendum": "F02 completed after the 23:00Z draft snapshot; the docs and this file were updated at 23:25Z."
     },
     "DEEPSELECT_PASS": {
-      "status": "PENDING",
+      "status": "PASS",
       "criterion": "F02 independent DeepSelect/top-k verification; not from a hard-coded response label.",
       "evidence": [
-        "analysis/f02/ (pending)",
-        "B4_SAFE_REVIEW.md §3"
+        "DEEPSELECT_VERIFICATION.md",
+        "HIP_GRAPH_VERIFICATION.json::topk_deepselect",
+        "GRAPH_REQUEST_RECONCILIATION.csv"
       ],
-      "detail": "Response label sampler=deepselect_step_graph is a hard-coded branch label and not proof. The independent evidence is part of F02 and was not complete at snapshot.",
-      "blocker": "F02 in flight."
+      "detail": "DEEPSELECT_PASS (hook-level) = PASS. DeepSelect-compatible step-graph branch entered 19/19 (ar_path step_graph); 0 eager fallback; 51/51 topk calls accounted (19 eager first sample + 24 capture warmup + 8 capture body; topk_calls = 1 + 4*captures holds 19/19), all on the fused small-k AMDGPU top-k path (rows=1, width=184832, k=100, k_pad=512; path fused_small_k), 0 fallback-path calls. Top-k hook is in the real sampler path; capture-body count exists per capture. Limits: hook-level evidence only; torch.profiler on this ROCm build recorded CPU ops only (0 kernel events), rocprof not collected -> no kernel-level top-k count; not NVIDIA DeepSelect (ROCm routes the name to flash-float AMDGPU adapter)."
     },
     "VAE_NUMERICS_PASS": {
       "status": "PENDING",
@@ -250,12 +252,12 @@
         "Use only VERIFIED / VERIFIED_WITH_SCOPE claims from BLOG_CLAIMS.md §1.",
         "Keep all four disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER not achieved; Q3O 0/384; RTF 0.93815 offline not streaming.",
         "Do not claim lossless/non-inferior; no complete five-metric WSB; no pure 24-GB residency; no AMD/author endorsement; author demo is the authors' official demo, not this run.",
-        "Do not make pending F02 / F03 / F10 outcomes into passed claims; if they complete before publication, update the snapshot, FINAL_ACCEPTANCE and manifest.",
+        "Do not make pending F03 / F10 outcomes into passed claims; if they complete before publication, update the snapshot, FINAL_ACCEPTANCE and manifest. F02 HIP graph / DeepSelect PASS (hook-level) was added at 23:25Z.",
         "Label W7900D comparisons as separate-machine context (only in the ASR audit / winner-change comparison).",
         "Complete the lead-owned F12 commit/manifest/remote verification before actual publication."
       ],
       "reasons": [
-        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, numeric RCA and ASR attribution are all evidence-backed and explainable.",
+        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, F02 HIP-graph/DeepSelect hook-level verification, numeric RCA and ASR attribution are all evidence-backed and explainable.",
         "The blocked/failed gates are honestly disclosed and the blocklist removes overclaims."
       ]
     },
@@ -269,8 +271,6 @@
         "Q3O_FULL_PASS (BLOCKED)",
         "WSB_1920_PASS (FAIL)",
         "SELECTED_960_PASS (FAIL)",
-        "HIP_GRAPH_PASS (PENDING at snapshot)",
-        "DEEPSELECT_PASS (PENDING)",
         "VAE_NUMERICS_PASS (PENDING)",
         "VAE_PERFORMANCE_MEASURED (PENDING)",
         "PERFORMANCE_ATTRIBUTION_COMPLETE (PENDING)"
@@ -280,13 +280,13 @@
         "INT8 numeric gate fails under frozen thresholds (dequant 0.00151846; forced replay 0.961738 / 0.059733).",
         "Native ROCm vLLM PER not achieved (0/1536 native; all fallback).",
         "No same-machine BF16 arm; no non-inferiority test.",
-        "F02/F03/F10 were still in flight at snapshot."
+        "F03 and F10 were still in flight at snapshot (F02 is now PASS, hook-level)."
       ],
       "what_would_close_it": [
         "Q3O 384/384 on an authorized adequate node (>=48 GB VRAM) or an exact local path.",
         "INT8 numeric fix+revalidation under the original thresholds, including forced replay.",
         "Native vLLM PER 1536/1536 or an explicitly authorized evaluator decision.",
-        "F02/F03/F10 gates closed PASS.",
+        "F03 VAE and F10 R/B gates closed PASS.",
         "A single-config reproducible PER (5.72 h rerun) and remediation of the evaluator difference."
       ]
     },
@@ -385,25 +385,6 @@
         "SCOPE: attribution and reproducibility only; remediation not done; no mixing of ledgers."
       ]
     },
-    "HIP_GRAPH_PASS": {
-      "status": "PENDING",
-      "usable": [
-        "Smoke only: hook digest c090b684...; 1154 observed==expected AR replays (127+3+1024) + NAR 64/64 (smoke not gate).",
-        "Response labels are code-path labels, not counters."
-      ],
-      "delete_or_scope": [
-        "DELETE 'HIP Graph fully verified' until HIP_GRAPH_VERIFICATION and the full matrix exist."
-      ]
-    },
-    "DEEPSELECT_PASS": {
-      "status": "PENDING",
-      "usable": [
-        "Response sampler label is a hard-coded branch label; independent verification is part of F02 pending."
-      ],
-      "delete_or_scope": [
-        "DELETE any 'DeepSelect verified' claim before F02 completes."
-      ]
-    },
     "VAE_NUMERICS_PASS": {
       "status": "PENDING",
       "usable": [
@@ -470,7 +451,7 @@
     "pending F02/F03/F10 results presented as passed"
   ],
   "residual_uncertainty": [
-    "F02 HIP graph/DeepSelect matrix and F03 VAE matrix and F10 R/B ablation were in flight at snapshot (all PENDING).",
+    "F03 VAE matrix and F10 R/B ablation were in flight at snapshot (PENDING); F02 HIP graph / DeepSelect is PASS (hook-level) at 23:25Z.",
     "F04 corrected-reference activation pass is reference-path evidence; forced replay fails; extended run partial (1 mismatch detail and boundary probes missing); B1 not measured.",
     "F06 env isolation and direct H-side batch8 replay pending; not remediated (no 5.72 h single-config PER rerun).",
     "F05 native vLLM failed at audio-encoder F.conv2d hipErrorInvalidValue; no native inference; vLLM 0.36.0 != specified 0.19.1.",
@@ -484,7 +465,27 @@
     "Lead completes F12 commit/push/PR#57/manifest and fresh-clone remote verification.",
     "Author/AMD review answers the items in AUTHOR_REVIEW.md §4 and agrees on scope, title, licences/citations.",
     "All four headline disclosures remain in any published version.",
-    "Any later F02/F03/F10 evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication."
+    "Any later F03/F10 evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication. F02 evidence was added at 23:25Z."
   ],
-  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision."
+  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision. F02 HIP graph + DeepSelect PASS (hook-level) added at 23:25Z: 19 requests, 43701/43701 AR replays, 1216/1216 NAR, 51/51 topk calls, 0 eager fallback; no device-side topk count.",
+  "newly_closed_gates": {
+    "HIP_GRAPH_PASS": {
+      "status": "PASS",
+      "evidence": [
+        "HIP_GRAPH_VERIFICATION.json",
+        "HIP_GRAPH_VERIFICATION.md",
+        "GRAPH_REQUEST_RECONCILIATION.csv",
+        "GRAPH_REPLAY_EVENTS.jsonl"
+      ],
+      "note": "19/19 requests reconciled; AR 43701/43701; NAR 1216/1216; 15/15 hook sites; digest c090b684...; 0 eager fallback."
+    },
+    "DEEPSELECT_PASS": {
+      "status": "PASS",
+      "evidence": [
+        "DEEPSELECT_VERIFICATION.md",
+        "HIP_GRAPH_VERIFICATION.json::topk_deepselect"
+      ],
+      "note": "hook-level PASS; 51/51 topk calls all fused_small_k; 19/19 step_graph; no kernel-level count."
+    }
+  }
 }

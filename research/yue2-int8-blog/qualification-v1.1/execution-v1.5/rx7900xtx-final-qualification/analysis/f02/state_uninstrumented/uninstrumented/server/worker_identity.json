@@ -1,0 +1,66 @@
+{
+  "pid": 572963,
+  "runtime": {
+    "int8_enabled": true,
+    "quant_dispatch": {
+      "mode": "fused",
+      "quant_ref": "exact",
+      "fused": true,
+      "requested": "1",
+      "symbol": "quantize_act_h128",
+      "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+      "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+      "extension_version": "12c4e7fc6b19df56"
+    },
+    "patch_info": {
+      "source": "delta",
+      "delta_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b/ar_int8.safetensors",
+      "patched_modules": 165,
+      "delta_weight_tensors": 165,
+      "listed_modules": 165,
+      "keep_bf16_manifest": [
+        "*.v",
+        "16.down",
+        "17.down",
+        "9.down"
+      ],
+      "lm_head": "bf16",
+      "dispatch": {
+        "mode": "fused",
+        "quant_ref": "exact",
+        "fused": true,
+        "requested": "1",
+        "symbol": "quantize_act_h128",
+        "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+        "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+        "extension_version": "12c4e7fc6b19df56"
+      }
+    },
+    "patch_quant_config_keep": [
+      "*.v",
+      "16.down",
+      "17.down",
+      "9.down"
+    ],
+    "patch_quant_config_scope": "ar_linears_only",
+    "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+    "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+    "extension_symbols": {
+      "linear": true,
+      "quantize_act_h128": true
+    }
+  },
+  "vae_release_variant": "legacy",
+  "graph_audit_hook": false,
+  "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "graph_audit": {
+    "graph_audit_hook": false,
+    "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "hook_version": "graph-audit-v15-1",
+    "schema": "yue2-graph-audit-event/1",
+    "installed": false,
+    "pid": 572963,
+    "sites": [],
+    "events_log": null
+  }
+}

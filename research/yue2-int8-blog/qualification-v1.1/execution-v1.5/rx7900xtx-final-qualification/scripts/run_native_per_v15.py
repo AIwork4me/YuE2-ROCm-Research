@@ -113,9 +113,12 @@ def read_done_raw():
             except Exception: pass
     return done
 
-def phase_generate(prompt_variant, limit=0):
+def phase_generate(prompt_variant, limit=0, batch_repeats=1, only_slots=''):
     meta = slot_meta(); done = read_done_raw()
     slots = load_slots()
+    if only_slots:
+        want = set(x.strip() for x in only_slots.split(',') if x.strip())
+        slots = [s for s in slots if s['slot_id'] in want]
     tasks = []
     for s in slots:
         sid = s['slot_id']
@@ -133,11 +136,20 @@ def phase_generate(prompt_variant, limit=0):
                 'VLLM_CACHE_ROOT': str(RUNTIME/'vllm_cache'),
                 'TORCHINDUCTOR_CACHE_DIR': str(RUNTIME/'inductor_cache'),
                 'TRITON_CACHE_DIR': str(RUNTIME/'triton_cache'), 'XDG_CACHE_HOME': str(RUNTIME/'xdg_cache')})
-    cmd = [str(RUNTIME/'venv/bin/python'), str(E/'scripts/f05_vllm_worker.py'),
-           '--tasks', str(TASKS), '--out', str(RAW),
-           '--engine-info', str(E/'analysis/f05/native_engine_info.json'),
-           '--max-tokens', '4096', '--max-model-len', '16384', '--gpu-mem', '0.85']
-    log = E/'analysis/f05/native_generate.log'
+    if batch_repeats > 1:
+        cmd = [str(RUNTIME/'venv/bin/python'), str(E/'scripts/f05_vllm_worker_batch.py'),
+               '--tasks', str(TASKS), '--out', str(RAW),
+               '--engine-info', str(E/'analysis/f05/native_engine_info_batch.json'),
+               '--batch-repeats', str(batch_repeats), '--max-tokens', '4096', '--max-model-len', '16384',
+               '--gpu-mem', '0.85', '--kv-cache-memory-bytes', '2500000000']
+        log = E/'analysis/f05/native_generate_batch.log'
+    else:
+        cmd = [str(RUNTIME/'venv/bin/python'), str(E/'scripts/f05_vllm_worker.py'),
+               '--tasks', str(TASKS), '--out', str(RAW),
+               '--engine-info', str(E/'analysis/f05/native_engine_info.json'),
+               '--max-tokens', '4096', '--max-model-len', '16384', '--gpu-mem', '0.85',
+               '--kv-cache-memory-bytes', '2500000000']
+        log = E/'analysis/f05/native_generate.log'
     print('WORKER_CMD', ' '.join(cmd)[:500], flush=True)
     with log.open('a') as fh:
         rc = subprocess.call(cmd, env=env, stdout=fh, stderr=subprocess.STDOUT)
@@ -146,10 +158,16 @@ def phase_generate(prompt_variant, limit=0):
 
 def phase_score(prompt_variant):
     sys.path.insert(0, str(EV/'vendor')); sys.path.insert(0, str(EV/'src'))
+    import nltk
+    nltk.data.path[:] = ['/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm/evaluation_models/nltk_data']
     from historical_per import PerScorer, edit_distance
     from qwen_asr.inference.utils import parse_asr_output
     meta = slot_meta(); sc = PerScorer()
-    raw = [json.loads(l) for l in RAW.read_text().splitlines() if l.strip()]
+    raw = []
+    for l in RAW.read_text().splitlines():
+        if not l.strip(): continue
+        try: raw.append(json.loads(l))
+        except Exception: continue
     by = {}
     for r in raw:
         if 'error' in r: continue
@@ -201,16 +219,21 @@ def sha_fingerprint(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 def main():
+    global RAW
     ap = argparse.ArgumentParser()
     ap.add_argument('--phase', choices=['prepare','generate','score','all','status'], default='status')
     ap.add_argument('--prompt-variant', default=PROMPT_VARIANT)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--batch-repeats', type=int, default=1)
+    ap.add_argument('--only-slots', default='')
     args = ap.parse_args()
+    if args.batch_repeats > 1:
+        RAW = E/'analysis/f05/native_raw_gen_batch.jsonl'
     if args.phase == 'status':
         print('raw', len(read_done_raw()), 'final exists', FINAL.exists())
         return
     if args.phase in ('prepare','all'): phase_prepare(args.limit)
-    if args.phase in ('generate','all'): phase_generate(args.prompt_variant, args.limit)
+    if args.phase in ('generate','all'): phase_generate(args.prompt_variant, args.limit, args.batch_repeats, args.only_slots)
     if args.phase in ('score','all'): phase_score(args.prompt_variant)
 
 if __name__ == '__main__': main()

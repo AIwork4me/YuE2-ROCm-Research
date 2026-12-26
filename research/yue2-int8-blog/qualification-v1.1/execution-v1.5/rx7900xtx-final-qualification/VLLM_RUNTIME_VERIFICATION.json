@@ -178,7 +178,12 @@
   "attempted": 20,
   "ok": 0,
   "errors": 20,
-  "first_error": "EngineDeadError('EngineCore encountered an issue. See stack trace (above) for the root cause.')"
+  "first_error": "EngineDeadError (EngineCore conv2d hipErrorInvalidValue)",
+  "retry_after_fix": {
+   "attempted": 1,
+   "ok": 1,
+   "errors": 0
+  }
  },
  "probe_equivalence": null,
  "runtime_fingerprint": {
@@ -186,14 +191,60 @@
   "file": "analysis/f05/runtime_fingerprint.json"
  },
  "evidence_files": [
-  "analysis/f05/runtime_verify.json",
-  "analysis/f05/runtime_verify.log",
-  "analysis/f05/probe_raw.jsonl",
-  "analysis/f05/probe_raw_engine.json",
-  "analysis/f05/probe_run.log",
+  "VLLM_ROCM_BUILD.md",
+  "analysis/f05/NATIVE_VLLM_PREREG.md",
+  "analysis/f05/f05_debug_conv.log",
+  "analysis/f05/f05_debug_outcome.json",
   "analysis/f05/probe_compare.json",
   "analysis/f05/probe_manifest.json",
-  "analysis/f05/NATIVE_VLLM_PREREG.md",
-  "VLLM_ROCM_BUILD.md"
- ]
+  "analysis/f05/probe_raw.jsonl",
+  "analysis/f05/probe_raw_engine.json",
+  "analysis/f05/probe_retry.jsonl",
+  "analysis/f05/probe_retry.log",
+  "analysis/f05/probe_retry_compare.json",
+  "analysis/f05/probe_retry_engine.json",
+  "analysis/f05/probe_run.log",
+  "analysis/f05/runtime_verify.json",
+  "analysis/f05/runtime_verify.log",
+  "patches/f05_conv_contiguous.patch"
+ ],
+ "updated_utc": "2026-12-26T23:22:42Z",
+ "verdict": "NATIVE_SINGLE_AUDIO_PROVEN_FULL_1536_PENDING",
+ "root_cause_and_fix": {
+  "symptom": "torch.AcceleratorError: CUDA error: invalid argument (hipErrorInvalidValue) at qwen3_omni_moe_thinker.py:569 embed_audio_features F.conv2d(conv2d1) on padded_feature (225,1,128,100) bf16",
+  "standalone_repro": "all conv2d shapes incl non-contiguous bf16, batch 8..224, fp32 PASS (analysis/f05/f05_debug_conv.log) -> not layout/dtype/shape",
+  "cause": "memory pressure: default KV allocation at gpu_memory_utilization=0.85 (~15GB KV) left too little headroom for audio encoder conv workspace",
+  "fix": "kv_cache_memory_bytes=2500000000 (KV cache 21,760 tokens, 1.33x concurrency for 16,384-token request)",
+  "fix_evidence": "analysis/f05/probe_retry.jsonl success after cap"
+ },
+ "native_single_audio_proof": {
+  "slot_id": "B_p108_c1",
+  "audio_seconds": 132.2386875,
+  "prompt_tokens": 1734,
+  "generated_tokens": 215,
+  "finish_reason": "stop",
+  "elapsed_s": 5.037,
+  "rtf": 0.0381,
+  "prompt_variant": "sdk",
+  "prompt_template_sha256": "0f4c636e27aa9873c9cfdec51e4bebde56f2b7ee7f466b209f9225fcdfe3b52d",
+  "text_head": "language English<asr_text>I walked the shore with empty hands, picked up dreams like broken bends. The ocean laughed at every step, a secret kept, a secret kept. The waves they tease, they pull me near, but I held tight to souvenirs. A pocket full of sand slipping through my hands. I tried to hold t",
+  "engine_load_seconds": 77.8954439163208,
+  "load_seconds": 77.8954439163208,
+  "kv_cache_memory_bytes": 2500000000,
+  "equivalence_vs_v14_fallback": {
+   "native_per": 0.020754716981132074,
+   "fallback_per": 0.06415094339622641,
+   "native_edits": 11,
+   "reference_phonemes": 530,
+   "native_hyp_phonemes": 532,
+   "native_generated_tokens": 215,
+   "fallback_generated_tokens": 206,
+   "finish_reason": "stop",
+   "fallback_finish": "stop",
+   "text_exact": false,
+   "phoneme_exact": false,
+   "per_exact": false,
+   "note": "NOT transcript-identical on this 1 sample; native PER lower (0.02075 vs 0.06415)"
+  }
+ }
 }

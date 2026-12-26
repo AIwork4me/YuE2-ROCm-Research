@@ -1,6 +1,6 @@
 # LIMITATIONS — v1.5 残留不确定性、未完成门与不可越界的结论
 
-**Snapshot:** 2026-12-26T23:00Z · **Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION · **Evidence root:** E.
+**Snapshot:** 2026-12-26T23:25Z (F02 addendum) · **Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION · **Evidence root:** E.
 本文件列出审阅者应看到的所有限制。`FINAL_ACCEPTANCE.json` 的失败门与可写边界与本文一致；claim 状态见 `BLOG_CLAIMS.md`。
 
 ## 1. 证据基础与适用边界
@@ -16,13 +16,21 @@
 | 项 | 状态 / 缺口 | 影响 |
 |---|---|---|
 | Q3O | **0/384**（Q3O_FULL_PASS=BLOCKED） | 没有 Q3O 分数，没有五指标表，也没有 1920/960 完整；选优是四指标选优。`WSB_1920_PASS`=FAIL、`SELECTED_960_PASS`=FAIL。 |
-| F02 HIP Graph / DeepSelect | 快照时矩阵在跑；只有 smoke（1154 replay 等） | HIP_GRAPH_PASS / DEEPSELECT_PASS=PENDING；不能用响应标签或 smoke 当 "verified"；不能写 "all replays verified"。 |
+| F02 HIP Graph / DeepSelect | **PASS（hook 级，23:25Z）**：19 请求；43,701/43,701 AR replay；1,216/1,216 NAR；51/51 topk 调用；15/15 hook 站点；0 eager fallback | 通过但只是 hook 级：同一 worker 内源码级 audit hook（不是外部硬件计数器）；torch.profiler 仅 CPU ops（0 kernel events），无 kernel 级 topk 计数；输出与 uninstrumented 逐位相同（short、zh_full；墙钟 +1.7%/+0.35%）。不能写 "kernel 级 topk 已计数"，也不能用响应标签当证据。 |
 | F03 VAE | 快照时仅有 smoke | VAE_NUMERICS_PASS / VAE_PERFORMANCE_MEASURED=PENDING；没有 v1.5 bit-identical/speedup 结论。 |
 | F10 R/B | 快照时排队未跑 | PERFORMANCE_ATTRIBUTION_COMPLETE=PENDING；没有 v1.5 R/B 加速或 fixed-request/whole-song 结论。 |
 | F04 B1 candidate | 未获得 GPU 锁，无数字 | 无 B1 结论；生产 B0 未改；extended 细节与边界探针未做。 |
 | F06 剩余 | env 逐变量隔离、H 侧 batch8 回放未做；**未修复** | 31 个 PER 差与 2 个 winner flip 保留；两个 ledger 是不同 evaluator 配置；不能混用或声称 "已修复/一致"。 |
 | F05 native vLLM | 0/1536；第一次真实音频 audio encoder conv2d 失败 | NATIVE_PER_PASS=BLOCKED；所有 ASR 是 `transformers-rocm-fallback`；没有 "official native evaluator" 结论。 |
 | F12 | 发布/远端验证由 lead 做 | GITHUB_PUBLISHED / REMOTE_VERIFIED=PENDING；本快照不声称已发布或已远端核验。 |
+
+### 2.1 F02 的边界（PASS 后仍成立）
+
+- Replay 计数来自**同一 worker 进程内的源码级 audit hook**（每次真实 replay 调用一条事件），独立于 token 计数但不是外部硬件计数器。
+- torch.profiler CPU+CUDA trace 在本次 ROCm build 上只记录了 CPU ops（23,009 cpu_op / 0 kernel events）；rocprof 未采集 → **没有 kernel 级 topk 计数**。DeepSelect 是 hook 级 PASS：真实 sampler 路径 topk_call 计数 + capture-body 记账 + step-graph 分支门槛 + 响应字段，不叫 kernel trace。
+- 不是 NVIDIA DeepSelect；ROCm 上该名字指向 flash-float AMDGPU adapter（`fast_topk_amdgpu`）。
+- 仪器化只读、env-gated；输出（token 数组、latent、音频 sample 数据）与 uninstrumented 会话逐位相同；计时差在噪声内（short +1.7%，zh_full +0.35%）。
+- 1 条 warmup、2 条小 trace 探针、uninstrumented 会话不属于 6 个覆盖项；`source digest` 因 F04 reference 补丁 + F02 audit 补丁变为 6d6a002d…（不是 v1.4 baseline 55f85be4…）。
 
 ## 3. 质量数字的统计与测量限制
 

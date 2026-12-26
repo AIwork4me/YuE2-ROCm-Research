@@ -2,7 +2,7 @@
 
 > 英文候选标题：*Bringing Near-Real-Time Music Generation to AMD Radeon: Optimizing YuE2 with ROCm and INT8 Quantization*
 >
-> **送审稿 — v1.5 证据快照，2026-12-26T23:00Z（2026-12-27 07:00 CST）。** 本文是面向 YuE2 作者与 AMD 审阅的联合技术博客候选稿，**不是** AMD 已背书或作者已批准的发布稿，也不代表上游合并或 AMD 认证。文中每个数字都带 `BLOG_CLAIMS.md` 的 claim ID；逐文件证据地图见 `EVIDENCE_INDEX.md`。未特别注明时，路径相对于 v1.5 证据根目录 `execution-v1.5/rx7900xtx-final-qualification/`，`D/` 指 v1.4，`H/` 指 v1.3。
+> **送审稿 — v1.5 证据快照，2026-12-26T23:25Z（F02 addendum；23:00Z 初稿；2026-12-27 07:25 CST）。** 本文是面向 YuE2 作者与 AMD 审阅的联合技术博客候选稿，**不是** AMD 已背书或作者已批准的发布稿，也不代表上游合并或 AMD 认证。文中每个数字都带 `BLOG_CLAIMS.md` 的 claim ID；逐文件证据地图见 `EVIDENCE_INDEX.md`。未特别注明时，路径相对于 v1.5 证据根目录 `execution-v1.5/rx7900xtx-final-qualification/`，`D/` 指 v1.4，`H/` 指 v1.3。
 
 **一页结论。** 在一张 AMD Radeon RX 7900 XTX 24 GB 上（Windows 11 + WSL2 + ROCm 10.1.0），YuE2-3B 配合已发布的 INT8 H128 delta，为 192 个 WildSongBench prompt（各 2 个候选）完成了 **384/384** 条正式候选歌曲：从歌词与风格到 48 kHz 双声道 FLAC 的完整链路。384 条请求合计的**离线加权 RTF 为 0.93815195**（1.066× 实时），308/384 条 RTF 小于 1。[V15-GEN-01, V15-GEN-03] WildSongBench 五个指标完成四个：**1536 次 ASR repeats**、**1536/1920 个候选指标值**、192 条选优、**768/960 个选优指标值**；选优 192 条（四指标选优）的描述性均值为 micro PER **17.4069%**、SongBench **6.716364**、MuQ-MuLan **0.504464**、AllMusicCaps **0.410076**，**Q3O 缺 0/384**。[V15-WSB-02, V15-WSB-04]
 
@@ -29,6 +29,8 @@ gfx1100 设备码里有 **16 条 `v_dot4_i32_i8` 指令**，GEMV 与激活量化
 v1.5 **没有**重新生成；它审计并独立复算继承的 v1.4 B0 ledger，并新增验证实验（INT8 数值、图 replay 钩子、VAE、R/B 归因、ASR 可复现性、native vLLM、Q3O）。[V15-ENV-04] 384 槽位 ledger 是 192 prompt × 2 候选——94 个中文、98 个英文 prompt——每槽 `status=success`、`attempts_used=1`。[V15-GEN-01]
 
 协议是冻结的：cot=full、CFG=1.0、ODE32 midpoint、ABC ≤ 4096 token、semantic ≤ 9000 token、分阶段重置 seed。没有丢 prompt，没有按 seed 去重，没有删除截断，没有按质量筛行。[D `SCOPE.md`；`PREREGISTRATION_V15.json`]
+
+**图执行是真的，不只是一个标签。** 在 384 ledger 之外的一次 19 请求审计中，同一 worker 内的 env-gated hook 统计到 **43,701 次 AR 主图 replay**（期望 43,701；9,814 abc + 53 transition + 33,834 semantic）、1,216 次 NAR velocity replay、8/8 AR capture、0 eager fallback；19/19 请求对账通过。DeepSelect 兼容的 step-graph 分支 19/19 进入，51/51 次 top-k 调用走 fused small-k AMDGPU 路径。token 数组、latent、音频样本数据与 uninstrumented 会话逐位相同。这是 hook 级证据（无 device 侧 top-k 计数）。[V15-GRAPH-01, V15-DS-01]
 
 审计中我们更正了一点：**并非所有歌曲都以自然 EOS 结束**。376/384 条 ABC 和 378/384 条 semantic 序列以 EOS 结束；10 个候选至少命中一次生成上限（8 个 ABC、6 个 semantic、4 个两者都命中），其中 3 个被选优。[V15-GEN-02] 它们仍留在 ledger 中。任何 "384 条全部 EOS/EOS" 的说法都是错的，已删除。
 
@@ -90,13 +92,15 @@ RCA 发现不匹配主要来自参考实现而非 kernel：668 个不匹配码�
 
 **F04 数值门是 FAIL。这里没有任何 "无损"、"非劣" 或 "全部阈值通过"。** 同量化输入 GEMV 逐位一致是 kernel 算术检验，不是质量结论。由于生产 B0 二进制未变（kernel sha、extension、`.so`、设备码、ISA 都相同；只有 `int8_h128.py` 的参考路径改了），384 条 v1.4 B0 生成/评分仍是 B0 ledger。[V15-NUM-05, V15-NUM-08, V15-NUM-09]
 
-## 7. 没能闭合的部分：native vLLM、Q3O 与仍在跑的门
+## 7. native vLLM、Q3O、HIP Graph 与仍然开放的部分
 
 **native ROCm vLLM PER 没有做成。** vLLM 0.19.1 只有 ROCm 7.2.x / Python 3.12 的 wheel，装不进冻结的 ROCm 10.1 栈（且禁止安装 ROCm 7.x）。我们按单独补充协议在隔离的 Python 3.14 环境里构建了 vLLM 0.36.0+rocm101；`Qwen3ASRForConditionalGeneration` 用 83.17 s 载入了冻结的 Qwen3-ASR-1.7B 快照——随后第一条真实音频在 audio encoder 的 `F.conv2d`（`qwen3_omni_moe_thinker.py:569`）处报 `hipErrorInvalidValue`，20 次探针全部失败。import 与模型加载不是推理。[V15-VLLM-01, V15-VLLM-02] 表后所有 ASR repeat 都是 `transformers-rocm-fallback`；NATIVE_PER_PASS 为 BLOCKED。[V15-VLLM-03]
 
 **Q3O 缺失。** 在 23.48 GiB free VRAM 下，冻结 planner 选 13 个常驻 / 35 个流式 expert 层。35 个流式层需要 39.38 GiB expert 权重，而 WSL RAM 23.47 GiB、memlock 64 MiB：原版 pinned hybrid store 不可行。13/35 分层加载在 24 GB 上能成功（76 s，17.46 GiB allocated，9.46 GiB host high-water），磁盘 mmap expert store 也在张量级相等——但端到端单音频等价探针和全 384 评分没有完成。Q3O 为 0/384、PENDING，绝不补零。[V15-Q3O-01, V15-Q3O-02, V15-Q3O-03, V15-Q3O-04]
 
-**本快照还在跑的部分。** F02 独立 HIP graph replay 审计、F03 VAE V0/V1 数值与计时矩阵、F10 R/B 融合量化消融在本稿冻结时均未完成。graph smoke 显示 hook 已装入，1154 次 observed==expected 的 AR replay（127 abc + 3 transition + 1024 semantic），NAR 64/64——仅为 smoke，不是门；响应中的 `cuda_graph` / `deepselect_step_graph` 等字段是代码路径标签，不是计数器。[V15-GRAPH-01, V15-GRAPH-02, V15-GRAPH-03, V15-VAE-01, V15-PERF-01] 本稿不写任何 graph、VAE 或 R/B 加速结论。
+**HIP Graph 与 DeepSelect 已验证（hook 级）。** 在 23:00Z 截稿之后，F02 完成了 19 条请求的 instrumented 矩阵。真实 worker 中 env-gated 的审计 hook（digest c090b684…，15/15 必需站点，worker pid 匹配）观测到 **43,701 次 AR 主图 replay**（9,814 abc + 53 transition + 33,834 semantic），与独立期望值完全相等；**1,216 次 NAR velocity replay**（每条 64 = 2×32 ODE 步），8/8 AR capture，0 次 eager fallback。token 数组、latent 与音频样本数据与 uninstrumented 会话逐位相同（short、zh_full），墙钟 +1.7% / +0.35%。DeepSelect 在 hook 级 PASS：51/51 次 topk 调用有账（19 次 eager first sample + 24 次 capture warmup + 8 次 capture body；`topk_calls = 1 + 4×captures`，19/19），全部走 fused small-k AMDGPU top-k 路径（k=100，k_pad=512），无 fallback。限制：这是同一 worker 内的源码级审计 hook，不是硬件计数器；torch.profiler 只记录了 CPU ops（0 kernel events），因此没有 kernel 级 top-k 计数。[V15-GRAPH-01, V15-DS-01]
+
+**本快照还在跑的部分。** F03 VAE V0/V1 数值与计时矩阵、F10 R/B 融合量化消融在本稿冻结时未完成。[V15-VAE-01, V15-PERF-01] 本稿不写任何 VAE 或 R/B 加速结论。响应中的 `cuda_graph` / `deepselect_step_graph` 等字段仍是代码路径标签，不是计数器——graph 结论来自 hook 审计。[V15-GRAPH-02]
 
 ## 8. 24 GB 边界与内存故事
 

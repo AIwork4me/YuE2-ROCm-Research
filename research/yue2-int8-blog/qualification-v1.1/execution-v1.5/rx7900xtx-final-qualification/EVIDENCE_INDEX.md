@@ -1,6 +1,6 @@
 # EVIDENCE_INDEX — v1.5 claim → experiment → raw data → recompute → fixed SHA
 
-**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:00Z · **Evidence root:** `qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/` (E).
+**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:25Z (F02 addendum; draft cut 23:00Z) · **Evidence root:** `qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/` (E).
 
 This index maps every claim family in `BLOG_CLAIMS.md` and every headline number to (a) an experiment ID from `PREREGISTRATION_V15.json::experiment_order`, (b) the raw data file, (c) the recompute/verify script, and (d) a fixed GitHub reference. Paths below are relative to E unless prefixed `D/` or `H/`.
 
@@ -39,7 +39,7 @@ In the tables below, `V15:<rel>` = the v1.5 URL template applied to `<rel>` (fin
 | V15-NUM-04 | E02 | `FORCED_REPLAY_R_B.json`; `analysis/f04/forced_replay/compare_R_B.json`; `compare_Rold_B.json`; `compare_Rold_R.json` | `analysis/f04/f04_replay_compare.py`; `scripts/run_forced_replay.py` | V15:FORCED_REPLAY_R_B.json |
 | V15-NUM-06 | E02 | `INT8_ISA_VERIFICATION.json`; `KERNEL_PATCH.diff` | `scripts/verify_int8_isa_v15.py` | V15:INT8_ISA_VERIFICATION.json |
 | V15-NUM-07/09 | E02 | `RESULT_APPLICABILITY.md`; `NUMERICAL_QUALIFICATION.md` §6; `analysis/f04/B0_snapshot/SHA256SUMS.txt` | ISA/extension hash comparison; no B1 build | V15:RESULT_APPLICABILITY.md |
-| V15-GRAPH-01/02/03, V15-DS-01 | E04 (F02) | in-flight: `analysis/f02/state/instrumented/requests_summary.jsonl`, `analysis/f02/logs/f02_matrix.log`, `analysis/f02/raw/smoke_graph_replay_events.jsonl`; deliverables `HIP_GRAPH_VERIFICATION.*`, `DEEPSELECT_VERIFICATION.md`, `GRAPH_REPLAY_EVENTS.jsonl`, `GRAPH_REQUEST_RECONCILIATION.csv` (to appear) | `analysis/f02/f02_analyze.py`, `f02_graph_runner.py` | V15:analysis/f02/ (pending final files) |
+| V15-GRAPH-01/02/03, V15-DS-01 | E04 (F02) — PASS at 23:25Z | `HIP_GRAPH_VERIFICATION.json`; `HIP_GRAPH_VERIFICATION.md`; `DEEPSELECT_VERIFICATION.md`; `GRAPH_REQUEST_RECONCILIATION.csv`; `GRAPH_REPLAY_EVENTS.jsonl`; `analysis/f02/raw/f02_analysis_summary.json`; `analysis/f02/raw/topk_trace_analysis.json`; `patches/graph_audit_v15.patch` | `analysis/f02/f02_analyze.py`; `f02_graph_runner.py`; `f02_profile_analyze.py` | V15:HIP_GRAPH_VERIFICATION.json; V15:DEEPSELECT_VERIFICATION.md |
 | V15-VAE-01 | E03 (F03) | in-flight: `analysis/f03/runs/smoke_v1_boundary1024/worker_result.json`, `analysis/f03/logs/smoke_v1.log`; deliverables `VAE_NUMERICS.json`, `VAE_QUALIFICATION.md`, `VAE_TIMING_RAW.csv`, `VAE_PCM24_COMPARISON.csv`, `VAE_BOUNDARY_TESTS.json` (to appear) | `scripts/v15_analyze_vae.py`; `scripts/v15_vae_worker.py`; `scripts/v15_vae_run_one.sh` | V15:analysis/f03/ (pending final files) |
 | V15-PERF-01 | E09 (F10) | in-flight: `analysis/f10/ABLATION_PREREGISTRATION.json`, `analysis/f10/slot_plan.json`; deliverables `PERFORMANCE_ABLATION_R_B.md`, `PERFORMANCE_PAIRS.csv`, `PERFORMANCE_RAW.jsonl`, `PERFORMANCE_CI.json` (to appear) | `scripts/f10_ablation_driver.py`; `scripts/f10_analysis.py` | V15:analysis/f10/ (pending final files) |
 | V15-VLLM-01/02/03 | E06 (F05) | `VLLM_ROCM_BUILD.md`; `VLLM_RUNTIME_VERIFICATION.json`; `analysis/f05/runtime_verify.json`; `analysis/f05/probe_raw.jsonl`; `analysis/f05/probe_run.log`; `analysis/f05/NATIVE_VLLM_PREREG.md` | `analysis/f05/f05_runtime_verify.py`; `f05_engine_probe.py`; `scripts/run_native_per_v15.py` | V15:VLLM_RUNTIME_VERIFICATION.json; V15:VLLM_ROCM_BUILD.md |
@@ -80,7 +80,7 @@ The exact per-file SHA-256 for every public v1.5 file is in `MANIFEST_SHA256.txt
 | E01 | environment re-verification (8/8) | done — PASS | `evidence/v15_environment_verification.json` |
 | E02 | INT8 numerics RCA / corrected reference / forced replay (F04) | done — gate FAIL | `NUMERICAL_QUALIFICATION.md`, `INT8_NUMERICS_RCA.md`, `FORCED_REPLAY_R_B.json` |
 | E03 | VAE V0/V1 numerics + timing (F03) | in-flight at snapshot | `analysis/f03/`; deliverables `VAE_*` |
-| E04 | HIP Graph replay hooks + DeepSelect (F02) | in-flight at snapshot (smoke only) | `analysis/f02/`; deliverables `HIP_GRAPH_VERIFICATION.*` |
+| E04 | HIP Graph replay hooks + DeepSelect (F02) | **PASS (hook-level) at 23:25Z**: 19 requests, AR 43,701/43,701, NAR 1,216/1,216, topk 51/51, 15/15 hook sites, 0 eager fallback | `HIP_GRAPH_VERIFICATION.json/.md`, `DEEPSELECT_VERIFICATION.md`, `GRAPH_REQUEST_RECONCILIATION.csv`, `GRAPH_REPLAY_EVENTS.jsonl` |
 | E05 | cross-platform ASR RCA + reproducibility (F06) | done at attribution level; remediation not done | `ASR_DIFFERENCE_RCA.md`, `PER_REPRODUCIBILITY.md` |
 | E06 | native ROCm vLLM PER (F05) | BLOCKED: model load works, first real audio fails | `VLLM_ROCM_BUILD.md`, `VLLM_RUNTIME_VERIFICATION.json` |
 | E07 | Q3O capacity path (F07) | BLOCKED: 0/384; load + disk store verified | `Q3O_CAPACITY_RCA.md`, `Q3O_COVERAGE.json` |

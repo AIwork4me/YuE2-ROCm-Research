@@ -1,6 +1,6 @@
 # AUTHOR_REVIEW — 贡献边界、许可/引用与需要作者、AMD 确认的问题
 
-**送审稿 — v1.5 证据快照，2026-12-26T23:00Z。** 本文面向 YuE2 作者与 AMD 审阅者，不是 AMD 或作者的名义发布；没有上游合并、没有 AMD 认证、没有作者签字。数字与证据入口见 `BLOG_CLAIMS.md` / `EVIDENCE_INDEX.md`；本文件只讨论**归属与审阅问题**。
+**送审稿 — v1.5 证据快照，2026-12-26T23:25Z（F02 addendum）。** 本文面向 YuE2 作者与 AMD 审阅者，不是 AMD 或作者的名义发布；没有上游合并、没有 AMD 认证、没有作者签字。数字与证据入口见 `BLOG_CLAIMS.md` / `EVIDENCE_INDEX.md`；本文件只讨论**归属与审阅问题**。
 
 **Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION`；branch `validation/yue2-int8-v15-final-qualification`；锚点 v1.4 `2e3b34817af7a717ad1c84b81440eb70cf425c8a`（PR #56）、v1.3 `d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f`（PR #55）。v1.5 的最终 commit 由 lead 在发布时设置（最后已发布的 v1.5 scaffold 为 `a60e2d233f239a6a568c12a30ee66bf6c7f296b0`）。
 

@@ -36,6 +36,7 @@ def main():
     ap.add_argument('--max-model-len', type=int, default=16384)
     ap.add_argument('--gpu-mem', type=float, default=0.85)
     ap.add_argument('--enforce-eager', action='store_true')
+    ap.add_argument('--kv-cache-memory-bytes', type=int, default=None)
     ap.add_argument('--limit', type=int, default=0)
     args = ap.parse_args()
     outp = Path(args.out); outp.parent.mkdir(parents=True, exist_ok=True)
@@ -50,17 +51,19 @@ def main():
     from vllm import LLM, SamplingParams
     print('vllm', vllm.__version__, 'torch', torch.__version__, 'hip', torch.version.hip, flush=True)
     t0 = time.time()
-    llm = LLM(model=SNAP, dtype='bfloat16', gpu_memory_utilization=args.gpu_mem,
+    lk = dict(model=SNAP, dtype='bfloat16', gpu_memory_utilization=args.gpu_mem,
               max_model_len=args.max_model_len, max_num_seqs=1, seed=0,
               enforce_eager=bool(args.enforce_eager), limit_mm_per_prompt={'audio': 1},
               enable_prefix_caching=False, disable_log_stats=False)
+    if args.kv_cache_memory_bytes: lk['kv_cache_memory_bytes'] = args.kv_cache_memory_bytes
+    llm = LLM(**lk)
     load_s = time.time() - t0
     print('ENGINE_LOADED_S', round(load_s, 1), flush=True)
     info = {'schema': 'yue2-v15-f05-vllm-engine-info/1', 'load_seconds': load_s,
             'vllm_version': vllm.__version__, 'torch_version': torch.__version__, 'torch_hip': torch.version.hip,
             'python': __import__('sys').version, 'model_path': SNAP, 'dtype_arg': 'bfloat16',
             'gpu_memory_utilization': args.gpu_mem, 'max_model_len': args.max_model_len,
-            'enforce_eager': bool(args.enforce_eager), 'enable_prefix_caching': False, 'max_num_seqs': 1,
+            'enforce_eager': bool(args.enforce_eager), 'enable_prefix_caching': False, 'max_num_seqs': 1, 'kv_cache_memory_bytes': args.kv_cache_memory_bytes,
             'n_tasks_this_worker': len(todo)}
     try: info['architectures'] = list(llm.model_config.architectures)
     except Exception as e: info['architectures_err'] = repr(e)
