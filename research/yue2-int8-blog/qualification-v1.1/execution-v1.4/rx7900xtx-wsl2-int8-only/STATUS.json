@@ -1,0 +1,38 @@
+{
+  "schema": "yue2-qual-v14-live-status/1",
+  "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+  "updated_utc": "2026-12-26T20:55:42Z",
+  "heartbeat_utc": "2026-12-26T20:55:42Z",
+  "phase": "exited",
+  "pid": 547269,
+  "supervisor_started_utc": "2026-12-25T00:50:56Z",
+  "current_batch": null,
+  "generation_valid_local": 384,
+  "generation_target": 384,
+  "generation_remaining": 0,
+  "asr_repeats_complete": 1536,
+  "metric_values_complete": 1536,
+  "selected_complete": 192,
+  "q3o_complete": 0,
+  "last_generation": {
+    "slot_id": "B_p185_c0",
+    "client_wall_s": 122.925827,
+    "finished_utc": "2026-12-26T20:31:44.759380+00:00"
+  },
+  "pipeline_stage": {
+    "stage": "after_vae_decode",
+    "log_age_s": 1431.9,
+    "log": "wsb_b09_B_1798316924.log"
+  },
+  "mean_valid_wall_s": 211.9,
+  "eta_generation_min_from_first_batches": 0.0,
+  "eta_basis": "mean client_wall_s over completed valid B rows x remaining (excludes warmup/load/restart; estimates only)",
+  "blocked_slots": [],
+  "no_progress": 0,
+  "gates": {
+    "GEN_FULL": "PASS",
+    "ASR_FULL": "PENDING",
+    "METRICS_FULL": "PENDING",
+    "REMOTE_VERIFIED": "NOT_EXECUTED"
+  }
+}

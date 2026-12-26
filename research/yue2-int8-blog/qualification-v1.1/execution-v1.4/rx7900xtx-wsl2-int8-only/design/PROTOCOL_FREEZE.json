@@ -1,0 +1,119 @@
+{
+  "schema": "yue2-v14-protocol-freeze/1",
+  "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+  "frozen_utc": "2026-12-25T00:38:32Z",
+  "review": "lead self-review; no human sign-off claimed",
+  "status": "FROZEN_GENERATION_PREREQUISITES; Q3O placement PENDING_PROBE",
+  "files": {
+    "PREREGISTRATION_WSL2.json": {
+      "sha256": "7abb097df74d524cd6e76efc37e1d66257e329bf563d277e0baa2fa384dc2bb6",
+      "bytes": 26155
+    },
+    "RUNTIME_FINGERPRINT.json": {
+      "sha256": "0b21903722062b1b432924b3411dc3103c3a9a351c8fe5b1644d6f813ea84540",
+      "bytes": 3698
+    },
+    "SCOPE.md": {
+      "sha256": "e48fd77f7399862593be4cab076a91c2048258e4effb3b5967d373a6efe3ee84",
+      "bytes": 8449
+    },
+    "campaign_mode.json": {
+      "sha256": "4a2ea717c7886b15c6bf5bad142f801c8d9a58d1e3888c611dd444d6ab31e0d9",
+      "bytes": 1793
+    },
+    "design/CAPACITY_POLICY_24GB.json": {
+      "sha256": "5f493778d32086c9adbe2e439db7ec82a06a84a025b3976c46dc3958f04ee194",
+      "bytes": 9003
+    },
+    "design/SOURCE_PROTOCOL_HASHES.json": {
+      "sha256": "faa135818c03f3bf71ad3921042e1d2c0cba2d502f7ed5bf51b06e55f2e4a560",
+      "bytes": 5000
+    },
+    "env_v14.sh": {
+      "sha256": "4463b9e9c7e0a77542781ee30566294658e3c6b5d9a8f9babe2df8cd07891a73",
+      "bytes": 5045
+    },
+    "patches/0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch": {
+      "sha256": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+      "bytes": 39390
+    },
+    "patches/0002-flash-float-gfx1100.patch": {
+      "sha256": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+      "bytes": 3506
+    },
+    "patches/0003-v14-24gb-memory-controls.patch": {
+      "sha256": "479a184f76669023cd1a27b36ca96a73e9103cd74c4bc382c1f5fe3616e477f7",
+      "bytes": 56683
+    },
+    "patches/evaluator/0006-0007-0009-wsb-evaluator-rocm.patch": {
+      "sha256": "855edd4bacfe7b69c8ff7f5dd3a29591aaf2bfc3942467a8274350dbeda20554",
+      "bytes": 4669
+    },
+    "patches/evaluator/0006-0007-wsb-evaluator-rocm.patch": {
+      "sha256": "761d2762cf590b61a16b0c64192717584629b538879f66ce7400e45622520071",
+      "bytes": 5776
+    },
+    "patches/evaluator/0009-wsb-reuse-per-rocm-lock.patch": {
+      "sha256": "9f609baecb4ee7127d8a5a47f580fa1ad2c22459f7a8b2503662bdc076d06b95",
+      "bytes": 3739
+    },
+    "patches/evaluator/0010-wsb-torch-eager-backend-allowlist.patch": {
+      "sha256": "dd3756e75bf1a4c7303545d7587be8819465d2b537ddf555093fa2294551ffe0",
+      "bytes": 532
+    },
+    "patches/evaluator/0011-wsb-per-rocm-batch1.patch": {
+      "sha256": "7c4094105ba962dad656f7157b9bf1acf781ffe5e0a6920dac6af30c44483f04",
+      "bytes": 1902
+    },
+    "protocol/PREREGISTRATION.json": {
+      "sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+      "bytes": 21412
+    },
+    "protocol/data_dictionary.md": {
+      "sha256": "cb65d90439d88273581c79d358d2a8bf53d2384dbba861db216fba31a330362b",
+      "bytes": 4048
+    },
+    "protocol/inclusion_failure_rules.md": {
+      "sha256": "b8401cb8ded5a00abf2b410e00cbb7cfd29d34ba90f0340865e64cd71c30c626",
+      "bytes": 3244
+    },
+    "protocol/mechanism_slots.csv": {
+      "sha256": "cc009f4fe478a00f42f377ea2f0e311d1e44691c85e6daa2871c796ccb332607",
+      "bytes": 8132
+    },
+    "protocol/redaction_change_log.md": {
+      "sha256": "82c7bead919383713e7a6c747147275602b1fa8b3fa63df51882bf2636e26555",
+      "bytes": 2216
+    },
+    "protocol/targets_languages.json": {
+      "sha256": "86c3c7c4401077cd1d600b4ecc7f25fc1229cf57334b295cefe64e6c8dffba1d",
+      "bytes": 8533
+    },
+    "protocol/wsb_slots.csv": {
+      "sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+      "bytes": 29664
+    },
+    "protocol/wsb_slots_B_384.csv": {
+      "sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+      "bytes": 15241
+    }
+  },
+  "protocol_hash_bindings": {
+    "source_q_preregistration_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+    "q_wsb_slots_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+    "b_roster_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+    "source_protocol_copied_unchanged": true,
+    "source_q_preregistration_sha256_expected": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+    "q_wsb_slots_sha256_expected": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+    "b_roster_sha256_expected": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda"
+  },
+  "preflight_sha256": "a8f4a4b87e7c72a10c3d4513efa036b3412a61ce4e64364a2c5fff37ab58609b",
+  "environment_verification_sha256": "61cc27467ad3accd8ad77233df658cc3db394c422229b98b944e0380e387396e",
+  "runtime_fingerprint_sha256": "0b21903722062b1b432924b3411dc3103c3a9a351c8fe5b1644d6f813ea84540",
+  "capacity_probe_sha256": "5f493778d32086c9adbe2e439db7ec82a06a84a025b3976c46dc3958f04ee194",
+  "current_blocked_scope": [
+    "Q3O full-length scoring placement pending",
+    "ASR/evaluator venv pending",
+    "all formal generation still 0 at freeze"
+  ]
+}

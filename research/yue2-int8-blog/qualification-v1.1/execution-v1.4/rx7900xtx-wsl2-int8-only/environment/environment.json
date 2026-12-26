@@ -1,0 +1,61 @@
+{
+  "schema": "yue2-qualification-environment/1",
+  "recorded_utc": "2026-12-23T13:00:10Z",
+  "hardware": {
+    "gpu": "AMD Radeon Pro W7900D",
+    "gcn_arch": "gfx1100",
+    "gfx_agents": [
+      "gfx11",
+      "gfx1100"
+    ],
+    "gpu_total_memory_bytes": 51522830336,
+    "gpu_multiprocessor_count": 48,
+    "cpu_threads": 128,
+    "system_memory_bytes": 540696518656,
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel_release": "6.8.0-79-generic",
+    "python": "3.12.3",
+    "torch": "2.14.0+rocm10.1.0",
+    "torch_hip": "7.16.26385",
+    "rocminfo_sha256": "d62f14ce2c67a131a0600503cc47bf206ebe0ce172fc6ee43a33acc8e770ede7"
+  },
+  "storage": {
+    "volumes": [
+      {
+        "alias": "volume_local_overlay",
+        "type": "overlayfs",
+        "total_bytes": 204010946560,
+        "free_bytes": 190465966080,
+        "role": "generation artifacts, scoring caches, evaluator env; ephemeral container overlay"
+      },
+      {
+        "alias": "volume_workspace_nfs",
+        "type": "nfs4",
+        "total_bytes": 26843545600,
+        "free_bytes": 8068792320,
+        "role": "public repo and small ledgers"
+      },
+      {
+        "alias": "volume_tmpfs",
+        "type": "tmpfs",
+        "total_bytes": 4294967296,
+        "free_bytes": 4271198208,
+        "role": "transient scratch"
+      }
+    ]
+  },
+  "redaction": {
+    "published": "anonymous device/volume aliases, capacities, hashes, versions, validation status",
+    "excluded": [
+      "mount lines",
+      "private DNS",
+      "IPs",
+      "PVC",
+      "hostnames",
+      "accounts",
+      "credentials",
+      "hardware unique IDs",
+      "machine-local absolute paths"
+    ]
+  }
+}

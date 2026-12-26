@@ -1,0 +1,586 @@
+{
+  "schema": "yue2-qualification-v1.4-wsl2-protocol/1",
+  "protocol_id": "yue2-int8-blog-qualification-v1.4-wsl2",
+  "status": "DRAFT_PENDING_LEAD_REVIEW_NOT_FROZEN",
+  "draft": true,
+  "recorded_utc": "2026-12-25T00:14:50.910Z",
+  "freeze_rule": "After lead review, promote to PREREGISTRATION_WSL2.json; record sha256 in design/PROTOCOL_FREEZE.json before the first formal generation. A changed file requires a new protocol version and invalidates affected records.",
+  "campaign": {
+    "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+    "campaign_rel": "execution-v1.4/rx7900xtx-wsl2-int8-only",
+    "allowed_arms": [
+      "B"
+    ],
+    "forbidden_arms": [
+      "A",
+      "R"
+    ],
+    "forbidden_job_classes": [
+      "new_A_bf16_jobs",
+      "new_R_nonfused_jobs",
+      "mechanism_93_slot_jobs"
+    ],
+    "new_a_jobs": 0,
+    "new_r_jobs": 0,
+    "mechanism_jobs": 0,
+    "previous_campaigns": {
+      "execution_v1_2": {
+        "role": "historical_excluded",
+        "rows_used": 0
+      },
+      "execution_v1_3": {
+        "role": "calibration_only_excluded_from_denominators",
+        "rows_used": 0,
+        "generation_rows": 76,
+        "asr_repeats": 304,
+        "metric_values": 380,
+        "selected_pairs": 37
+      }
+    }
+  },
+  "hardware": {
+    "platform": "Windows 11 Pro host + WSL2 Ubuntu-24.04 (no bare-metal Linux)",
+    "host_os": "Microsoft Windows 11 Pro 10.0.26300 (build 26300.10251)",
+    "host_cpu": "13th Gen Intel(R) Core(TM) i7-13700K; 24 logical processors",
+    "host_ram_bytes": 34115710976,
+    "host_motherboard": "Gigabyte B760M AORUS ELITE",
+    "wsl": {
+      "distro": "Ubuntu-24.04",
+      "distro_release": "Ubuntu 24.04.3 LTS",
+      "wsl_version": "3.0.5.0",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "wsl_ram_bytes": 25198284800,
+      "wsl_swap_bytes": 17179869184,
+      "commit_limit_bytes": 29779009536,
+      "max_map_count": 65530,
+      "nofile_limit": 65536,
+      "memlock_soft_bytes": 10485760,
+      "memlock_hard_bytes": 67108864,
+      "devices": {
+        "dev_dxg_present": true,
+        "dev_kfd_present": false,
+        "wsl_libdxcore_present": true
+      }
+    },
+    "gpu": {
+      "name": "AMD Radeon RX 7900 XTX",
+      "vendor": "AMD",
+      "gcn_arch": "gfx1100",
+      "gpu_count": 1,
+      "vram_bytes": 25769803776,
+      "vram_gib": 24,
+      "pnp_device_id": "PCI\\VEN_1002&DEV_744C&SUBSYS_0E3B1002&REV_C8\\6&13FD3BF3&0&00000008",
+      "windows_driver_version": "32.0.32029.2010",
+      "windows_driver_date": "2026-11-18",
+      "note": "RX 7900 XTX, not a W7900D; gfx1100 alone is NOT an identity gate. VRAM must be confirmed by the hardware probe (torch.cuda.get_device_properties total_memory and Windows GPU adapter counters) before freeze."
+    },
+    "hardware_gate": {
+      "gpu_name_must_equal": "AMD Radeon RX 7900 XTX",
+      "gcn_arch_must_start_with": "gfx1100",
+      "gpu_count_required": 1,
+      "vram_bytes_min": 24000000000,
+      "vram_bytes_max": 26000000000,
+      "forbidden_gpu_name_substrings": [
+        "W7900",
+        "W7900D"
+      ],
+      "require_dev_dxg": true,
+      "require_dev_kfd_absent": true,
+      "fail_closed_on_missing_fields": true
+    },
+    "disk": {
+      "root_fs": "/dev/sdd",
+      "total_bytes_approx": 1081112158208,
+      "free_bytes_approx": 885000000000,
+      "note": "approx from df -h at probe time: 1007G size, 825G available"
+    },
+    "measurement_note": "WDDM shared memory: Windows dedicated/shared GPU counters, torch allocated/reserved, HIP device use and system RAM are separate clocks. Never add allocated+reserved or claim pure 24 GB residency. WSL2 exposes no /dev/kfd, no /sys/class/drm, no rocm-smi; use Windows-side counters with a timeout child process."
+  },
+  "software_pins": {
+    "sglang_fork": "yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork@5a105f03787dd0e6cea184fcff3353afa9857534",
+    "flash_float_jit": "yiakwy-xpu-ml-framework-team/flash-float-jit-kernels@ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0",
+    "rocm": "10.1.0",
+    "hip": "7.16.26385",
+    "torch": "2.14.0+rocm10.1.0",
+    "torchvision": "0.29.0a0+rocm10.1.0",
+    "torchaudio": "2.11.0.3+rocm10.1.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "base_model": "m-a-p/YuE2-3B@8f24312f187763b9854adeec87e437e2b03bbff1",
+    "int8_delta": "yiakwy-xpu-team/YuE2-3B-INT8-H128@039ec60a5fafdef914b47962234648cc12e81611",
+    "vae_legacy": "m-a-p/YuE2-Vae-legacy@b54118f0fc462f08999d1ec07e88817f4ee3f770",
+    "vae_default_reference_only": "m-a-p/YuE2-Vae@9a63959a7e34304bd31ef7bf9940ba03ee978c51",
+    "dataset": "m-a-p/WildSongBench@e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
+    "evaluator_release": "2026.09.09.2",
+    "evaluator_bundle_sha256": "bd550b36f1fc43cad3254a9897dd3a078e50c4eb9e8d4f295ac4b5e81d1fc4fd",
+    "evaluator_freeze_commit": "3e8e4d519c784c6d4fefa43d9afd99b702fa4f4b",
+    "asr": "Qwen/Qwen3-ASR-1.7B@7278e1e70fe206f11671096ffdd38061171dd6e5",
+    "q3o": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695"
+  },
+  "artifact_hashes": {
+    "base_model_safetensors": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "int8_delta_safetensors": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+    "vae_default_safetensors": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346",
+    "vae_legacy_safetensors": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+    "wsb_prompts": "1b554a824eba8e02eabe02299e48ed2215764931b8f05535cf8c6d250ddf8326",
+    "wsb_manifest": "859e5225d319912efb64d587d1d5eb6cf0abc9fb162cc3d5f02d1688cff2edc0",
+    "upstream_song_json": "6b590fc427a8262e2c07d4097ae213384d70d9ac9d62357bb0d26485eb19fc50",
+    "upstream_song_source": "multimodal-art-projection/YuE@1116bea76032bee5668e5f097294d082fa0b84f0/examples/song.json"
+  },
+  "source_protocol": {
+    "qualification_protocol_path": "research/yue2-int8-blog/qualification-v1.1/protocol/PREREGISTRATION.json",
+    "qualification_protocol_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+    "q_wsb_slots_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+    "b_roster_path": "execution-v1.3/rocm101-int8-only/protocol/wsb_slots_B_384.csv",
+    "b_roster_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+    "b_roster_projection_sha256": "f6a80efd55c6a72ad0edab97b882ee144fbe698166a22516a803371336d0eee3",
+    "targets_languages_sha256": "86c3c7c4401077cd1d600b4ecc7f25fc1229cf57334b295cefe64e6c8dffba1d",
+    "inclusion_failure_rules_sha256": "b8401cb8ded5a00abf2b410e00cbb7cfd29d34ba90f0340865e64cd71c30c626",
+    "data_dictionary_sha256": "cb65d90439d88273581c79d358d2a8bf53d2384dbba861db216fba31a330362b",
+    "kernel_tolerance_sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+    "vae_tolerance_sha256": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+    "evaluator_contract_sha256": "5fd29b8acb301694a9fa522cf26e59e45b9e02867fba0242626b7c3ba0fdacc5",
+    "patch_0001_sha256": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+    "patch_0002_sha256": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+    "h_v13_runtime_fingerprint_sha256": "efe96c396605831c5c555abedf1e58117f71838bb93904e2390095ebad77a21b",
+    "note": "Q/H bytes are the source of truth; v1.4 must copy the B roster and targets_languages verbatim into D/protocol (hashes above) and write a v1.4 roster_projection.json; do not edit Q protocol."
+  },
+  "roster": {
+    "rows": 384,
+    "prompts": 192,
+    "candidates_per_prompt": 2,
+    "blocks": 12,
+    "rows_per_block": 32,
+    "unique_seeds": 210,
+    "zh_prompts": 94,
+    "en_prompts": 98,
+    "zh_candidates": 188,
+    "en_candidates": 196,
+    "seed_rule": "candidate 0 = 831001 + prompt_index; candidate 1 = 831019 + prompt_index",
+    "slot_id_rule": "B_p{i:03d}_c{j}",
+    "ordering": "original 768-row relative order restricted to arm B; block 1 starts B_p187_c0 (ordinal 33), block 12 ends B_p024_c1 (ordinal 736)",
+    "exact_set_required": true,
+    "no_dedup_by_seed": true
+  },
+  "env_fixed": {
+    "YUE2_CAMPAIGN_REL": "execution-v1.4/rx7900xtx-wsl2-int8-only",
+    "YUE2_CAMPAIGN_ID": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+    "YUE2_ARMS": "B",
+    "YUE2_SCORE_METRICS": "per,songbench,mulan,allmusiccaps,q3o",
+    "YUE2_EXPECT_ROCM": "rocm10.1.0",
+    "USE_INT8": "1",
+    "SGLANG_YUE2_INT8": "1",
+    "SGLANG_YUE2_INT8_SCOPE": "all",
+    "SGLANG_YUE2_INT8_LM_HEAD": "0",
+    "SGLANG_YUE2_INT8_KEEP_BF16": "*.v,17.down,9.down,16.down",
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1",
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_FAST_SAMPLER": "1",
+    "SGLANG_YUE2_STEP_GRAPH": "1",
+    "SGLANG_YUE2_EAGER_DECODE": "auto",
+    "SGLANG_YUE2_FAST_NAR": "1",
+    "SGLANG_YUE2_SESSION": "1",
+    "SGLANG_YUE2_NAR_QUERY_CHUNK": "auto",
+    "SGLANG_YUE2_VELOCITY_GRAPH": "1",
+    "MIOPEN_FIND_MODE": "FAST",
+    "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+    "OMP_WAIT_POLICY": "passive",
+    "GOMP_SPINCOUNT": "0",
+    "KMP_BLOCKTIME": "0"
+  },
+  "variants": {
+    "B": {
+      "description": "BF16 base + published INT8 H128 delta + AMD HIP fused H128 activation quantization (quantize_act_h128, gemv_int8_block_kernel) + validated v1.4 companion optimizations",
+      "SGLANG_YUE2_INT8": "1",
+      "SGLANG_YUE2_INT8_SCOPE": "all",
+      "SGLANG_YUE2_INT8_LM_HEAD": "0",
+      "SGLANG_YUE2_INT8_KEEP_BF16": "*.v,17.down,9.down,16.down",
+      "SGLANG_YUE2_INT8_FUSED_QUANT": "1"
+    },
+    "A": {
+      "allowed": false,
+      "reason": "new A (BF16) jobs must remain 0 in v1.4"
+    },
+    "R": {
+      "allowed": false,
+      "reason": "new R (non-fused) jobs must remain 0 in v1.4"
+    }
+  },
+  "common_execution": {
+    "single_gpu": 1,
+    "batch_size": 1,
+    "concurrency": 1,
+    "initial_supervisor_batch": 2,
+    "one_request_at_a_time": true,
+    "flash_float_sampler": true,
+    "vae": "YuE2-Vae-legacy (V1), FP32, core=1024, halo=16, MIOPEN_FIND_MODE=FAST, benchmark=0",
+    "vae_core_frames": 1024,
+    "vae_halo_frames": 16,
+    "warmup_mode": "off",
+    "warmups": "excluded from the 384 denominator; recorded separately per server restart",
+    "threads": "24 logical CPUs in WSL; no affinity changes",
+    "sampling_rate": 48000,
+    "channels": 2,
+    "audio_encoding": "FLOAT WAV source -> official clamp(-1,1) order -> native FP32->PCM24 FLAC; no PCM16 intermediate"
+  },
+  "wsb_generation": {
+    "dataset": "m-a-p/WildSongBench@e361b85a8d7365d3079fa9647641a87ce3c8c5b5",
+    "rows": 192,
+    "candidates": 2,
+    "arms": [
+      "B"
+    ],
+    "slots": 384,
+    "pairs": 192,
+    "shards": 12,
+    "params": {
+      "cot": "full",
+      "cfg_scale": 1,
+      "ode_steps": 32,
+      "ode_method": "midpoint",
+      "context": 24576,
+      "abc_max_tokens": 4096,
+      "semantic_max_tokens": 9000,
+      "vae_core_frames": 1024,
+      "vae_halo_frames": 16,
+      "sample_rate": 48000,
+      "channels": 2,
+      "vae": "YuE2-Vae-legacy"
+    },
+    "sampling": {
+      "abc": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 30,
+        "repetition_penalty": 1.005,
+        "penalty_window": 100,
+        "min_tokens": 32
+      },
+      "semantic": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 100,
+        "repetition_penalty": 1.2,
+        "penalty_window": 50,
+        "min_tokens": 200
+      }
+    },
+    "seeds": {
+      "candidate_0": "831001+i",
+      "candidate_1": "831019+i",
+      "reset_phases": [
+        "abc",
+        "semantic",
+        "nar"
+      ]
+    },
+    "early_eos": "valid observed outcome; retained; reported separately from cap/truncation",
+    "no_manual_selection": true
+  },
+  "evaluation": {
+    "asr": {
+      "model": "Qwen/Qwen3-ASR-1.7B@7278e1e70fe206f11671096ffdd38061171dd6e5",
+      "repeats": 4,
+      "temperature": 0,
+      "top_p": 1,
+      "top_k": -1,
+      "max_new_tokens": 4096,
+      "seed": 0,
+      "primary_engine": "native ROCm vLLM 0.19.1+rocm724 if verified; otherwise explicitly disclosed transformers-rocm-fallback (never described as native vLLM)",
+      "fallback": "transformers only as separately disclosed diagnostic; no cross-backend mixing; a backend switch requires all 384 candidates x 4 repeats on one backend"
+    },
+    "selection": {
+      "per_transcript_tuple": "(PER, edits, abs(hyp_phonemes-ref_phonemes), repeat_index)",
+      "per_candidate_tuple": "(PER, edits, abs(hyp_phonemes-ref_phonemes), candidate_index)",
+      "formula": "micro PER = 100 * sum(edits) / sum(reference_phonemes)"
+    },
+    "metrics": [
+      "PER",
+      "SongBench",
+      "MuQ-MuLan",
+      "AllMusicCaps",
+      "Q3O"
+    ],
+    "budgets": {
+      "candidates": 384,
+      "asr_repeats": 1536,
+      "selected_per_arm": 192,
+      "selected_total": 192,
+      "metric_results_target": 1920,
+      "selected_metric_values_target": 960
+    },
+    "q3o": {
+      "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695",
+      "full_length_only": true,
+      "forbid_audio_truncation": true,
+      "forbid_substitute_model": true,
+      "forbid_zero_fill": true,
+      "placement_mode": "TO_BE_FROZEN_AFTER_CAPACITY_PROBE",
+      "reserve_gib": "TO_BE_FROZEN_AFTER_CAPACITY_PROBE",
+      "inherited_h_34_14_hybrid": false,
+      "reason": "H hybrid 34/14 recorded vram_peak_alloc_gib up to 44.21 on 48 GB; WSL memlock hard limit 64 MiB blocks multi-GiB pinned expert buffers; 24 GB placement must be re-qualified without truncation."
+    },
+    "bootstrap": {
+      "unit": "prompt",
+      "paired_stratified_by_language": true,
+      "resamples": 20000,
+      "seed": 74074,
+      "interval": "two-sided 95%",
+      "use": "descriptive only"
+    },
+    "noninferiority_reference_limits": "not applicable in v1.4: no same-machine BF16 baseline and no cross-platform non-inferiority/nonloss claim permitted"
+  },
+  "inclusion_rules": {
+    "valid_request": "HTTP 200, intended server variant identity, positive finite timings, decodable 48 kHz stereo audio, authoritative audio/request hashes, required token/latent/plan artifacts, disclosed verification adapter.",
+    "failure_policy": "record every attempt; technical validity only decides inclusion; never filter by audio quality, score, length or latency; same slot/params/seed at most 2 automatic retries (3 attempts total); then isolate and continue; no new seeds.",
+    "early_eos": "valid observed outcome; retained; reported separately from cap/truncation",
+    "no_manual_selection": true,
+    "invalid_data_never_in_formal": "old v1.2/v1.3 rows, probes, warmups, unverified platform rows or A/R rows are never in the 384 denominator"
+  },
+  "failure_retry_rules": {
+    "max_attempts_total": 3,
+    "same_slot_same_params_same_seed": true,
+    "quarantine_after_3": true,
+    "no_seed_resampling": true,
+    "rerun_after_root_cause_fix_uses_original_params": true
+  },
+  "capacity_policy_24gb": {
+    "status": "DRAFT_POLICY_PENDING_PROBE",
+    "reference_policy_file": "design/DRAFT_CAPACITY_POLICY_24GB.json",
+    "single_gpu_mutex": "one shared flock (YUE2_GPU_LOCK) covering generation, PER, other metric stages and Q3O; one GPU task at a time",
+    "handoff": "own child must fully exit; then confirm GPU dedicated usage returned to baseline (Windows GPU adapter counter) and torch.cuda.mem_get_info free before next owner acquires",
+    "max_simultaneous_gpu_tasks": 1,
+    "generation_batch_size": 1,
+    "concurrency": 1,
+    "candidate_placement": "to be frozen after capacity probes (NAR graph pool/AR graph session/Q3O placement)",
+    "q3o_placement": "TO_BE_FROZEN",
+    "forbidden_assumptions": [
+      "pure 24 GB residency",
+      "WDDM shared memory counts as dedicated VRAM",
+      "H 34/14 placement reused",
+      "H 44.21 GiB peak inherited",
+      "pinned buffers can exceed memlock hard limit 64 MiB"
+    ],
+    "receipts_required": [
+      "schema yue2-qual-24gb-receipt/1",
+      "torch allocated/reserved peak",
+      "torch mem_get_info before/after",
+      "Windows GPU adapter dedicated/shared usage samples",
+      "process identity",
+      "placement mode+reserve",
+      "run_id",
+      "fingerprint",
+      "audio_sha256",
+      "metric+backend+evaluator identity"
+    ]
+  },
+  "pre_registered_probes": [
+    {
+      "id": "P0_DEV_DEMO",
+      "role": "developer demo + independent audit",
+      "source": "multimodal-art-projection/YuE@1116bea76032bee5668e5f097294d082fa0b84f0/examples/song.json sha256 6b590f...",
+      "params": {
+        "cot": "full",
+        "seed": 831001,
+        "abc_max_tokens": 128,
+        "semantic_max_tokens": 1024,
+        "vae_core_frames": 1024,
+        "vae_halo_frames": 16,
+        "ode_steps": 32,
+        "cfg_scale": 1
+      },
+      "require": [
+        "actual length",
+        "EOS",
+        "first request",
+        "at least 3 steady-state"
+      ],
+      "excluded_from_formal_denominator": true
+    },
+    {
+      "id": "P1_MIGRATION",
+      "role": "migration probe vs H calibration",
+      "slots": [
+        "B_p059_c0",
+        "B_p059_c1",
+        "B_p183_c0",
+        "B_p183_c1"
+      ],
+      "extra": [
+        "one English sample",
+        "p164 pair",
+        "B_p086_c1 (approx 344.32 s)",
+        "B_p118_c0 (approx 339.92 s)",
+        "B_p035_c1 (old peak sample)"
+      ],
+      "compare": [
+        "seeds",
+        "dual-stream hashes",
+        "duration",
+        "PCM24",
+        "FLAC",
+        "stage latency",
+        "peak"
+      ],
+      "byte_equality_required": false,
+      "excluded_from_formal_denominator": true
+    },
+    {
+      "id": "P2_TWO_TRACK_CLOSED_LOOP",
+      "role": "first full closed loop",
+      "detail": "one prompt two B candidates -> 8 ASR repeats, 10 metric values, 1 selection receipt, independent recompute",
+      "excluded_from_formal_denominator": true
+    },
+    {
+      "id": "P3_FULL_384",
+      "role": "formal denominator",
+      "detail": "all 384 B slots from the B roster in original relative order"
+    },
+    {
+      "id": "P4_STABILITY",
+      "role": "capacity/stability",
+      "detail": "cold start, short<->long switching, at least 8 consecutive requests, restart policy test; count restart+load+warmup in workflow cost"
+    },
+    {
+      "id": "P5_CAPACITY_SIGNAL",
+      "role": "capacity only (not scored)",
+      "detail": "deterministic generated 360 s test signal for full-length Q3O capacity and frame integrity"
+    },
+    {
+      "id": "P6_CAPACITY_GENERATION",
+      "role": "capacity only",
+      "detail": "single-song peak and 8-request cache growth probe for NAR graph pool / AR graph session / VaE",
+      "excluded_from_formal_denominator": true
+    }
+  ],
+  "statistics": {
+    "per": "micro PER = 100 * sum(edits) / sum(reference_phonemes); other four metrics arithmetic mean",
+    "selection": "first min over 4 ASR repeats per candidate; then min over the two candidates; raw precision, no rounding of selection values",
+    "slices": [
+      "all_384_candidates",
+      "selected_192",
+      "zh",
+      "en"
+    ],
+    "missing": "PENDING never zero; no imputation",
+    "bootstrap": {
+      "unit": "prompt",
+      "paired_stratified_by_language": true,
+      "resamples": 20000,
+      "seed": 74074,
+      "interval": "two-sided 95%",
+      "descriptive_only": true
+    },
+    "noninferiority_claims_allowed": false,
+    "cross_platform_speed_claims_allowed": false,
+    "historical_rtf_comparison_allowed": false
+  },
+  "entry_validation": {
+    "rule": "the same frozen configuration digest is validated at service start, each generation accept, scoring, validation and publish",
+    "required_checks": [
+      "campaign_id == YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+      "campaign_rel == execution-v1.4/rx7900xtx-wsl2-int8-only",
+      "allowed_arms == ['B']",
+      "score_metrics == all five",
+      "roster sha256 == aa360305...",
+      "runtime fingerprint == D/RUNTIME_FINGERPRINT.json sha256",
+      "GPU name/arch/VRAM gate",
+      "vae release legacy + sha b6d28362...",
+      "base 1d55c42c... delta 20a95c25...",
+      "all env_fixed values exact",
+      "no /opt/rocm or /opt/venv mapped",
+      "no old campaign rows in denominator"
+    ],
+    "fail_closed": true
+  },
+  "deltas_from_q_and_h": [
+    {
+      "id": "D01",
+      "area": "hardware",
+      "from": "W7900D gfx1100 48 GB, Ubuntu 24.04 Linux host, kernel 6.8.0-79",
+      "to": "AMD Radeon RX 7900 XTX gfx1100 24 GB, Windows 11 26300 + WSL2 Ubuntu 24.04.3, kernel 6.18.58.1-microsoft-standard-WSL2"
+    },
+    {
+      "id": "D02",
+      "area": "memory",
+      "from": "host RAM 540 GB, container RAM large",
+      "to": "host RAM 31.77 GiB, WSL RAM 23.47 GiB, swap 16 GiB, commit limit 27.7 GiB, memlock soft 10 MiB / hard 64 MiB"
+    },
+    {
+      "id": "D03",
+      "area": "gpu_api",
+      "from": "/dev/kfd, amdgpu, rocm-smi, /sys/class/drm",
+      "to": "/dev/dxg + DXCore only; no /dev/kfd; no /sys/class/drm; rocm-smi unavailable; Windows display driver 32.0.32029.2010; WDDM shared memory"
+    },
+    {
+      "id": "D04",
+      "area": "campaign",
+      "from": "MISSION YuE2 INT8 1.3 ROCm 10.1.0 Restored Production Candidate / execution-v1.3/rocm101-int8-only",
+      "to": "YUE2-INT8-1.4-RX7900XTX-WSL2-B / execution-v1.4/rx7900xtx-wsl2-int8-only"
+    },
+    {
+      "id": "D05",
+      "area": "arms",
+      "from": "Q protocol lists A/B; H executed B only",
+      "to": "B only; 384 = 192x2 B roster; A/R/mechanism all zero"
+    },
+    {
+      "id": "D06",
+      "area": "vae",
+      "from": "Q common_execution says default YuE2-Vae but wsb_generation says legacy; H fixed legacy V1",
+      "to": "legacy V1 only (YuE2-Vae-legacy, b54118f0..., FP32 core 1024 halo 16 FAST benchmark 0)"
+    },
+    {
+      "id": "D07",
+      "area": "env",
+      "from": "env_v13.sh (no VELOCITY_GRAPH, batch 8)",
+      "to": "add SGLANG_YUE2_VELOCITY_GRAPH=1 and USE_INT8=1; scheduler batch 2, model BS=1 concurrency=1; all fixed values re-asserted"
+    },
+    {
+      "id": "D08",
+      "area": "q3o_placement",
+      "from": "H hybrid 34 GPU /14 CPU, Q3O_RESERVE_GIB=4.5 on 48 GB; peak vram_alloc 44.21 GiB",
+      "to": "re-probe on 24 GB; hybrid pinned infeasible under 64 MiB memlock; layered/disk-mapped staged policy must be frozen; H placement and numbers not inherited"
+    },
+    {
+      "id": "D09",
+      "area": "fingerprint",
+      "from": "v1.3 fingerprint efe96c39... (W7900D, 6.8 kernel, 48 GB)",
+      "to": "new v1.4 fingerprint including GPU identity, WSL2/host driver, vram, capacity policy and code/weights; never defaults to W7900D"
+    },
+    {
+      "id": "D10",
+      "area": "history",
+      "from": "H 76 generation / 304 ASR / 380 metric values / 37 pairs",
+      "to": "calibration only; all v1.2 and v1.3 records excluded from all v1.4 denominators"
+    },
+    {
+      "id": "D11",
+      "area": "statistics",
+      "from": "Q had cross-arm and noninferiority reference limits",
+      "to": "no cross-platform non-inferiority or speed claim; bootstrap descriptive only; no same-machine BF16 baseline"
+    },
+    {
+      "id": "D12",
+      "area": "paths",
+      "from": "H under execution-v1.3/...; v1.2 state",
+      "to": "D=execution-v1.4/rx7900xtx-wsl2-int8-only; fresh state root /home/rocm/yue2-int8-blog-1.4/state-v14; fresh caches under runtime-rocm101"
+    },
+    {
+      "id": "D13",
+      "area": "counts",
+      "from": "Q evaluation budgets 768 candidates / 3072 ASR / 3840 metric values / 384 selected",
+      "to": "B-only 384 / 1536 / 1920 / 192 selected / 960 selected metric values"
+    }
+  ],
+  "draft_open_items": [
+    "Lead review and freeze signature/sha256; promote DRAFT_ files to canonical names.",
+    "Confirm task-1 actual source/runtime paths (SGLANG_REPO, FLASH_FLOAT_REPO, runtime root) and patch set; env_v14 defaults are provisional.",
+    "Hardware probe must confirm RX 7900 XTX 24 GB, torch total_memory, driver and WSL identity; record exact 24 GB bytes.",
+    "Freeze v1.4 capacity policy after probes: NAR graph pool size, AR graph session policy, Q3O placement mode/reserve; Q3O may need disk-backed staging given memlock 64 MiB and RAM 23.5 GiB.",
+    "Decide PER backend (native ROCm vLLM 0.19.1 availability) before any ASR.",
+    "Materialize D/protocol (copy H B roster verbatim; targets; new roster_projection).",
+    "Implement and test the script adaptations in design/ADAPTATION_PLAN.md; no formal run until all gates pass."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "yue2-v14-q3o-24gb-capacity-probe/1",
+  "recorded_utc": "2026-12-26T21:07:31Z",
+  "device": "AMD Radeon RX 7900 XTX (gfx1100), WSL2 /dev/dxg",
+  "torch": "2.14.0+rocm10.1.0",
+  "cuda_available": true,
+  "vram": {
+    "free_bytes": 24973443072,
+    "total_bytes": 25728102400,
+    "free_GiB": 23.26,
+    "total_GiB": 23.96
+  },
+  "planner_results": [
+    {
+      "mode": "layered",
+      "reserve_GiB": 4.0,
+      "resident_layers": 13,
+      "streamed_layers": 35,
+      "cpu_expert_bytes": 42278584320,
+      "cpu_expert_GiB": 39.38,
+      "expert_bytes_resident": 15699210240,
+      "expert_bytes_resident_GiB": 14.62
+    },
+    {
+      "mode": "layered",
+      "reserve_GiB": 4.5,
+      "resident_layers": 13,
+      "streamed_layers": 35,
+      "cpu_expert_bytes": 42278584320,
+      "cpu_expert_GiB": 39.38,
+      "expert_bytes_resident": 15699210240,
+      "expert_bytes_resident_GiB": 14.62
+    },
+    {
+      "mode": "hybrid",
+      "reserve_GiB": 4.0,
+      "resident_layers": 13,
+      "streamed_layers": 35,
+      "cpu_expert_bytes": 42278584320,
+      "cpu_expert_GiB": 39.38,
+      "expert_bytes_resident": 15699210240,
+      "expert_bytes_resident_GiB": 14.62
+    },
+    {
+      "mode": "hybrid",
+      "reserve_GiB": 4.5,
+      "resident_layers": 13,
+      "streamed_layers": 35,
+      "cpu_expert_bytes": 42278584320,
+      "cpu_expert_GiB": 39.38,
+      "expert_bytes_resident": 15699210240,
+      "expert_bytes_resident_GiB": 14.62
+    }
+  ],
+  "host_memory": {
+    "MemTotal_kB": 24607700,
+    "MemAvailable_kB": 23485896,
+    "MemTotal_GiB": 23.47,
+    "MemAvailable_GiB": 22.4
+  },
+  "memlock": {
+    "soft_kB": 65536,
+    "hard_kB": 65536
+  },
+  "finding": "With measured free VRAM, the frozen Q3O planner chooses at most 13 resident layers in both layered and hybrid modes, leaving 35 streamed layers. The current hybrid implementation materialises those 35 layers' expert weights as pinned host buffers: 42,278,584,320 bytes (39.38 GiB), exceeding MemTotal (23.47 GiB), MemAvailable (22.4 GiB) and the 64 MiB memlock limit. A 24GB placement with the frozen engine is therefore not feasible; no substitute/truncation/zero-fill was used.",
+  "verdict": "Q3O_24GB_PLACEMENT_NOT_FEASIBLE_WITH_FROZEN_ENGINE",
+  "q3o_values": 0
+}

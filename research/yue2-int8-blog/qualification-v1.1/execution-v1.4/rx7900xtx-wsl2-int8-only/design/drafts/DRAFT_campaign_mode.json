@@ -1,0 +1,52 @@
+{
+  "schema": "yue2-qual-campaign-mode/1",
+  "campaign": "execution-v1.4/rx7900xtx-wsl2-int8-only",
+  "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+  "description": "DRAFT v1.4 B-only WildSongBench qualification on Windows 11 + WSL2, AMD Radeon RX 7900 XTX 24 GB (gfx1100), isolated ROCm 10.1.0. New independent 384-slot B campaign; no A/R/mechanism jobs; no historical rows reused.",
+  "allowed_arms": [
+    "B"
+  ],
+  "forbidden_arms": [
+    "A",
+    "R"
+  ],
+  "score_metrics": [
+    "per",
+    "songbench",
+    "mulan",
+    "allmusiccaps",
+    "q3o"
+  ],
+  "planned_generation_slots": 384,
+  "planned_asr_repeats": 1536,
+  "planned_candidate_metric_values": 1920,
+  "planned_selected_prompts": 192,
+  "planned_selected_metric_values": 960,
+  "require_all_five_metrics": true,
+  "require_runtime_fingerprint": true,
+  "forbid_new_a_jobs": true,
+  "forbid_mechanism_jobs": true,
+  "require_hardware_identity": true,
+  "platform": "windows11-wsl2",
+  "hardware_gate": {
+    "gpu_name_must_equal": "AMD Radeon RX 7900 XTX",
+    "gcn_arch_must_start_with": "gfx1100",
+    "gpu_count": 1,
+    "vram_bytes_min": 24000000000,
+    "vram_bytes_max": 26000000000,
+    "forbidden_gpu_name_substrings": [
+      "W7900",
+      "W7900D"
+    ],
+    "require_dev_dxg": true,
+    "require_dev_kfd_absent": true
+  },
+  "require_v14_config_digest": true,
+  "require_24gb_receipts": true,
+  "forbid_historical_scoring_merge": true,
+  "forbid_cross_platform_records": true,
+  "require_exact_b_roster": "protocol/wsb_slots_B_384.csv",
+  "b_roster_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+  "status": "DRAFT_PENDING_LEAD_REVIEW_NOT_FROZEN",
+  "note": "DRAFT only. Before first formal run: lead reviews, copies to campaign_mode.json, records sha256, and every entry validates it. b_only.validate_mode requires schema/campaign/allowed_arms/metrics/counts fields exactly as in execution-v1.3; extra fields are additive v1.4 gates."
+}

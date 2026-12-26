@@ -1,0 +1,55 @@
+{
+  "schema": "yue2-v14-runtime-fingerprint-supplement/1",
+  "canonical_fingerprint_sha256": "308577162a9d281d79aed5fd9812a643ef24e61ec0d88d285ba3bfe5d0f9258a",
+  "note": "Supplementary hardware/driver/object provenance; the canonical fingerprint hash stays 308577162... so formal records remain bound to it.",
+  "runtime": {
+    "gcn": "gfx1100",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "gpu_mem_get_info_free_bytes": 24471728128,
+    "gpu_mem_get_info_total_bytes": 25728102400,
+    "gpu_mp_count": 48,
+    "gpu_total_memory_bytes": 25728102400,
+    "hip": "7.16.26385",
+    "idle_free_bytes": 24604372992,
+    "machine": "x86_64",
+    "numpy": "2.5.3",
+    "prefix": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv",
+    "python": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3",
+    "python_version": "3.12.3",
+    "torch": "2.14.0+rocm10.1.0",
+    "torchaudio": "2.11.0.3+rocm10.1.0",
+    "torchvision": "0.29.0a0+rocm10.1.0",
+    "transformers": "5.17.0",
+    "triton": "3.8.0+git669b31ac.rocm10.1.0",
+    "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2"
+  },
+  "hardware": {
+    "host_os": "Windows 11 Pro 10.0.26300",
+    "wsl_version": "3.0.5.0",
+    "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "host_cpu": "13th Gen Intel Core i7-13700K (24 logical)",
+    "host_ram_bytes": 34115710976,
+    "wsl_ram_bytes": 25198284800,
+    "wsl_swap_bytes": 17179869184,
+    "memlock_hard_bytes": 67108864,
+    "windows_gpu_driver": "32.0.32029.2010 (2026-11-18)",
+    "dev_dxg": true,
+    "dev_kfd": false
+  },
+  "compiled_objects": {
+    "int8_extension_so": "37dacb4bc4c345754d175af375fcc2f125370a7f6dbaed28563a42d75b90452a",
+    "int8_object": "7289797ee114f3b5852761708e1ac1b96b81a7cab81315e8135d3325c4dfdd20",
+    "int8_device_gfx1100": "62b4d39cd42a4741f95e1ebe5c0bb10346351e1009d798a8dac7926f7c0c142b",
+    "hip_add_extension": "see ENVIRONMENT_VERIFICATION.json::fresh_hip_compilation"
+  },
+  "patches": {
+    "0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+    "0002-flash-float-gfx1100.patch": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+    "0003-v14-24gb-memory-controls.patch": "479a184f76669023cd1a27b36ca96a73e9103cd74c4bc382c1f5fe3616e477f7"
+  },
+  "capacity_policy_sha256": "5f493778d32086c9adbe2e439db7ec82a06a84a025b3976c46dc3958f04ee194",
+  "evidence_hashes": {
+    "ENVIRONMENT_VERIFICATION": "61cc27467ad3accd8ad77233df658cc3db394c422229b98b944e0380e387396e",
+    "preflight_full": "a8f4a4b87e7c72a10c3d4513efa036b3412a61ce4e64364a2c5fff37ab58609b"
+  }
+}
