@@ -1,6 +1,6 @@
 # YuE2 INT8 B-only Scoreboard (execution-v1.3/rocm101-int8-only)
 
-Updated: `2026-12-26T13:46:49Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
+Updated: `2026-12-26T14:25:54Z`. **Only arm B**; A/R are historical and excluded. Missing values are `PENDING`, never zero.
 
 ## Gates
 
@@ -18,7 +18,7 @@ Updated: `2026-12-26T13:46:49Z`. **Only arm B**; A/R are historical and excluded
 
 ## Coverage (formal B denominators)
 
-- Generation: public unique B 372/384; local valid B 372/384; new A jobs 0.
+- Generation: public unique B 380/384; local valid B 380/384; new A jobs 0.
 - ASR repeats: 1488/1536; backends `{'transformers-rocm-fallback': 1488}`; native vLLM qualified: **False**.
 - Candidate metric values: 1860/1920 — PER 372/384, SongBench 372/384, MuQ-MuLan 372/384, AllMusicCaps 372/384, Q3O 372/384.
 - Selected: 185/192 rows; five-metric complete 185/192; selected values 925/960.
@@ -46,7 +46,7 @@ Updated: `2026-12-26T13:46:49Z`. **Only arm B**; A/R are historical and excluded
 
 ## Blockers / explicit claims status
 
-- B generation 372/384 public, local 372; remaining slots PENDING.
+- B generation 380/384 public, local 380; remaining slots PENDING.
 - B ASR repeats 1488/1536 ({'transformers-rocm-fallback': 1488}); native vLLM qualified=False.
 - B candidate metric values 1860/1920: PER=372/384, SongBench=372/384, MuQ-MuLan=372/384, AllMusicCaps=372/384, Q3O=372/384
 - B selected rows 185/192, five-metric complete 185/192, selected values 925/960.
