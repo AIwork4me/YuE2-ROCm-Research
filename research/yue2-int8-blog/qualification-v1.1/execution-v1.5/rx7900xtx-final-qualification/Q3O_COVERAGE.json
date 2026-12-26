@@ -1,0 +1,31 @@
+{
+ "schema": "yue2-v15-q3o-coverage/1",
+ "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+ "metric": "Q3O",
+ "arm": "B",
+ "recorded_utc": "2026-12-26T23:00:30Z",
+ "status": "BLOCKED_PENDING",
+ "required": 384,
+ "observed": 0,
+ "complete": 0,
+ "invalid": 0,
+ "missing": 384,
+ "coverage": "0/384",
+ "coverage_fraction": 0,
+ "zero_filled": false,
+ "results_file": "Q3O_RESULTS_B.jsonl",
+ "results_file_bytes": 0,
+ "results_file_rows": 0,
+ "expected_slots": 384,
+ "expected_slots_source": "state-v14/wsb/evaluation_inputs_B.jsonl (384 rows = 192 prompts x 2 candidates)",
+ "pending_reason": "BLOCKED partial (F07 time-box ended): stock frozen engine needs 39.38 GiB pinned host experts (host 23.47 GiB, 64 MiB memlock); layered 13/35 load PASS on 24 GB (76 s, 17.46 GiB GPU, 9.46 GiB host HWM); disk-mmap hybrid implemented (tensor-level equality PASS); single-audio probe UNRUN (attempt 1 failed at a flash_attn stub import gate, fixed; attempt 2 pre-empted for higher-priority GPU jobs). Q3O_FULL_PASS=BLOCKED. No zero-fill.",
+ "evidence": {
+  "capacity_rca": "Q3O_CAPACITY_RCA.md",
+  "execution_plan": "Q3O_EXECUTION_PLAN.json",
+  "placement_verification": "Q3O_PLACEMENT_VERIFICATION.json",
+  "audio_transfer_manifest": "Q3O_AUDIO_TRANSFER_MANIFEST.csv",
+  "bandwidth_probe": "analysis/q3o/q3o_bandwidth_probe.json",
+  "load_test_log": "logs/q3o/q3o_load_test.log",
+  "probe_log": "logs/q3o/q3o_single_B_p020_c1.log"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "schema": "yue2-v15-q3o-placement-verification/1",
+ "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+ "recorded_utc": "2026-12-26T23:00:30Z",
+ "goal": "Verify that the 24 GB disk-backed hybrid placement loads and reproduces the v1.3 Q3O arithmetic (same model, bf16, sdpa, deterministic top-k, frozen scoring).",
+ "status": "BLOCKED_PARTIAL",
+ "candidate": "B_p020_c1",
+ "reference_v13": {
+  "source": "H/metric_results_B.jsonl (metric=Q3O, slot_id=B_p020_c1)",
+  "value": 3.888888888888889,
+  "overall_0_5": 3.888888888888889,
+  "generated_tokens": 156,
+  "prompt_tokens": 2078,
+  "seconds": 31.638,
+  "finish_reason": "stop",
+  "engine_variant": "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID",
+  "same_source_audio": true,
+  "audio_sha256_flac": "657e153c77ed66a3178b9591460239ac57155337a26690aff2ea32adb794e0c7",
+  "audio_sha256_q3o_mp3": "59acf587639104b1706985968b509e6a4fac244a6911e751cba2c4e71e47e134",
+  "audio_seconds": 121.479,
+  "seed": 831039
+ },
+ "placement": {
+  "engine_module": "scripts/q3o_rocm_engine_v15.py",
+  "engine_variant_new": "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID_DISK",
+  "base_engine": "D/scripts/q3o_rocm_engine.py (sha256 91d9b5bf...) unchanged copy + disk streaming additions",
+  "mode": "hybrid_disk",
+  "planner": "q3o_rocm_engine.plan_placement(cfg, free=25208197120, mode='hybrid', reserve=4 GiB) unchanged",
+  "resident_layers": 13,
+  "streamed_layers": 35,
+  "receipt": {
+   "free_vram_bytes": 25208197120,
+   "reserve_bytes": 4294967296,
+   "vocab_lm_head_bytes": 1245708288,
+   "audio_tower_bytes": 1259520000,
+   "per_layer_dense_bytes": 38273536,
+   "per_layer_expert_bytes": 1207959552,
+   "budget_for_experts_bytes": 16570871808,
+   "expert_bytes_resident": 15703474176,
+   "cpu_pinned_expert_bytes": 42278584320
+  },
+  "host_side_change": "39.38 GiB streamed experts: pinned host buffers (stock) -> read-only mmap over the existing 15 safetensors shards, on-demand 9.44 MB copy into a per-layer GPU stage_buf. pinned_bytes=0 (default 64 MiB memlock untouched).",
+  "arithmetic_change": "none: same weights, same bf16 dtype, same make_moe_forward loop order (expert_hit ascending), same deterministic_topk (stable sort), same sdpa attention, same greedy generation and frozen scoring"
+ },
+ "load_test": {
+  "job": "q3o-load-test",
+  "log": "logs/q3o/q3o_load_test.log",
+  "script": "v15ops/q3o_load_test.py (Windows helper dir)",
+  "acquire_utc": "2026-12-26T22:23:41Z",
+  "release_utc": "2026-12-26T22:25:01Z",
+  "total_seconds": 80,
+  "rc": 0,
+  "free_vram_before_bytes": 25208197120,
+  "total_vram_bytes": 25728102400,
+  "load_seconds": 76,
+  "after_load": {
+   "free_GiB": 5.838,
+   "allocated_GiB": 17.46,
+   "reserved_GiB": 17.52,
+   "vmhwm_kB": 9922616,
+   "vmhwm_GiB": 9.46,
+   "vmrss_kB": 9922616,
+   "vmswap_kB": 0
+  },
+  "meta_check": {
+   "thinker.model.layers.0.mlp.experts.0.gate_proj.weight": "cuda:0 bfloat16",
+   "thinker.model.layers.47.mlp.experts.0.gate_proj.weight": "meta bfloat16",
+   "thinker.model.layers.47.self_attn.q_proj.weight": "meta bfloat16",
+   "thinker.model.layers.47.mlp.gate.weight": "meta bfloat16"
+  },
+  "conclusion": "from_pretrained(device_map=layered 13/35, low_cpu_mem_usage=True, dtype=bfloat16, sdpa) SUCCEEDS on the 24 GB host: CPU-mapped streamed layers stay on meta (no 39.38 GiB host allocation), GPU holds 17.46 GiB (13 resident layers + audio tower + embed + lm_head). The v1.4 statement that stock loading materialises CPU layers to RAM is not what this transformers/accelerate combination does; the blocker is only _install_hybrid's pinned-buffer allocation."
+ },
+ "single_audio_probe": {
+  "status": "NOT_RUN (attempt1 import gate fixed; attempt2 waiter pre-empted; F07 time-box ended)",
+  "job": "q3o-single-probe",
+  "script": "scripts/q3o_single_v15.py",
+  "note": "runs frozen PaperQ3OScorer.score for B_p020_c1 with the new engine; logs at logs/q3o/q3o_single_B_p020_c1.log, output at analysis/q3o/q3o_single_B_p020_c1.json, routing trace at analysis/q3o/q3o_routing_trace_B_p020_c1.json",
+  "attempts": [
+   {
+    "attempt": 1,
+    "acquire_utc": "2026-12-26T22:50:44Z",
+    "release_utc": "2026-12-26T22:50:48Z",
+    "duration_s": 4,
+    "rc_python": 1,
+    "stage": "import_environment",
+    "error": "ValueError: flash_attn.__spec__ is None -> transformers.utils.import_utils._is_package_available -> importlib.util.find_spec('flash_attn')",
+    "cause": "flash_attn 2.8.3 wheel cannot import on ROCm host (libcudart.so.12 missing); admission stub lacked ModuleSpec",
+    "fix": "stub now has importlib.machinery.ModuleSpec + __package__; verified transformers import + is_flash_attn_2_available()",
+    "remediation": "q3o-single-probe re-queued 22:51:30Z; log logs/q3o/q3o_single_B_p020_c1.log",
+    "logged_in_failure_ledger": true
+   },
+   {
+    "attempt": 2,
+    "requeued_utc": "2026-12-26T22:57:47Z",
+    "killed_utc": "~2026-12-26T22:59:50Z",
+    "stage": "gpu_lock_queue",
+    "error": "waiter killed by lead to let f10_smoke_1024 (higher priority) go after f05_debug_conv; probe itself did not run",
+    "remediation": "not requeued again before F07 time-box ended; exact command documented in Q3O_EXECUTION_PLAN.json"
+   }
+  ],
+  "queued_utc": "2026-12-26T22:51:30Z",
+  "post_probe_hook": "scripts/q3o_after_probe.py (wired into the queued q3o_run_single.sh)"
+ },
+ "numeric_equivalence": {
+  "status": "PENDING"
+ },
+ "verdict": "BLOCKED PARTIAL: load test PASS (13/35 layered from_pretrained on 24 GB, 76 s, 17.46 GiB GPU, 9.46 GiB host HWM, streamed layers meta); DiskExpertStore tensor-level equality PASS (4 sampled experts); end-to-end single-audio numeric equivalence NOT MEASURED because the queue never reached the probe in the F07 time-box (attempt1 failed at flash_attn stub import gate, fixed; attempt2 waiter pre-empted for f10). Q3O 0/384 PENDING (no zero fill). Q3O_FULL_PASS BLOCKED.",
+ "disk_store_selftest": {
+  "status": "PASS (CPU only)",
+  "script": "v15ops/q3o_diskstore_selftest.py",
+  "experts_indexed": 4480,
+  "bad_size_count": 0,
+  "sampled_experts": [
+   [
+    14,
+    0
+   ],
+   [
+    14,
+    127
+   ],
+   [
+    47,
+    63
+   ],
+   [
+    20,
+    5
+   ]
+  ],
+  "sampled_tensors": 12,
+  "result": "torch.equal(mmap-read tensor, safe_open tensor) == True for all sampled tensors",
+  "mmap_files_opened": 3,
+  "bytes_read": 37748736
+ },
+ "remaining": [
+  "run q3o-single-probe when GPU lock available: bash E/scripts/v15_gpu_run.sh q3o-single-probe bash /mnt/c/Users/Rocm/Desktop/YuE2/v15ops/q3o_run_single.sh ; then python E/scripts/q3o_after_probe.py (auto-invoked by the runner)",
+  "verify value 3.888888888888889, generated_tokens 156, prompt_tokens 2078 against v1.3",
+  "run scripts/q3o_routing_analysis.py on the routing trace to quantify expert LRU upside",
+  "384/384 needs >=48 GB VRAM node (v1.3: 6.33 h) or >=45-50 GiB host RAM + memlock >=40 GiB (~16 h estimate)"
+ ]
+}

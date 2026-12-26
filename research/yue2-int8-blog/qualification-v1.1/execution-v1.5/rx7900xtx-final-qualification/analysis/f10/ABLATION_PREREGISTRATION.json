@@ -1,0 +1,1152 @@
+{
+ "schema": "yue2-v15-f10-rb-ablation-preregistration/1",
+ "protocol_id": "yue2-int8-blog-qualification-v1.5-f10",
+ "campaign_id": "YUE2-INT8-1.5-PERF-RB",
+ "status": "FROZEN_BEFORE_V15_F10_EXECUTION",
+ "recorded_utc": "2026-12-26T22:18:36Z",
+ "author": "perf (F10)",
+ "mission_ref": "MISSION.md section 10 (F10); PREREGISTRATION_V15.json (frozen)",
+ "scope": "Additional small R/B performance ablation only. B-only quality remains the formal evaluation. No quality conclusion is drawn from this experiment.",
+ "prior_evidence_used_as_design_input_only": [
+  "H (v1.3 W7900D) evidence/performance/* — reference only; NOT v1.5 numbers on RX 7900 XTX",
+  "D protocol/mechanism_slots.csv, protocol/PREREGISTRATION.json mechanism_specs — reuse prompt/seed/budget settings"
+ ],
+ "arms": {
+  "B": {
+   "label": "B (fused)",
+   "role": "primary comparison arm",
+   "env": {
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1"
+   },
+   "description": "INT8 H128 + HIP fused activation quantization (quantize_act_h128); B0 kernel unchanged.",
+   "expected_quant_dispatch": {
+    "mode": "fused",
+    "fused": true,
+    "symbol": "quantize_act_h128"
+   }
+  },
+  "R_legacy": {
+   "label": "R (legacy Python reference)",
+   "role": "PRIMARY baseline",
+   "env": {
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "0",
+    "SGLANG_YUE2_INT8_QUANT_REF": "legacy"
+   },
+   "description": "author original Python activation quantization: bf16 matmul Hadamard rotation + torch scalar division (pre-F04 semantics, same as historical W7900D R definition).",
+   "expected_quant_dispatch": {
+    "mode": "reference",
+    "fused": false,
+    "quant_ref": "legacy",
+    "symbol": null
+   }
+  },
+  "R_exact": {
+   "label": "R_exact (v1.5 corrected Python reference)",
+   "role": "SECONDARY exploratory only (optional)",
+   "env": {
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "0",
+    "SGLANG_YUE2_INT8_QUANT_REF": "exact"
+   },
+   "description": "v1.5 F04 corrected reference: fp64 Hadamard rotation, correctly-rounded fp32 scale division. Numerically equivalent quantization to the fused kernel (F04). NOT mixed into primary tables; reported only as a labelled secondary comparison if budget permits.",
+   "expected_quant_dispatch": {
+    "mode": "reference",
+    "fused": false,
+    "quant_ref": "exact",
+    "symbol": null
+   }
+  }
+ },
+ "arm_semantics_decision": "Lead decision 2026-12-26: PRIMARY R = author original Python activation quantization (pre-F04). F04 reference correction changed Python reference semantics, so the reference path gained env switch SGLANG_YUE2_INT8_QUANT_REF=exact(default)|legacy. R_legacy sets legacy + FUSED_QUANT=0; R_exact sets exact + FUSED_QUANT=0; B stays FUSED_QUANT=1. Both R paths and source digests are documented.",
+ "held_constant": [
+  "GPU: AMD Radeon RX 7900 XTX 24GB gfx1100, WSL2, ROCm 10.1.0, torch 2.14.0+rocm10.1.0, HIP 7.16.26385 (same as v1.4/v1.5 env)",
+  "models/weights: YuE2-3B base; INT8 delta yue2-3b (H128); legacy VAE; unchanged hashes",
+  "request: same style/lyrics prompt, seed, ode_steps=32, abc_max_tokens, semantic_max_tokens, cfg_scale=1.0, cot=full, abc=null, vae_core_frames=1024, vae_halo_frames=16",
+  "execution: same flags as v1.4 B: INT8 scope all, keep BF16 *.v,17.down,9.down,16.down, JIT GEMV, fast sampler, step graph, eager decode auto, fast NAR, session, NAR query chunk auto, velocity graph, capacity 24GB flags, MIOPEN FIND_MODE FAST, benchmark 0",
+  "attention flash; execution cuda_graph; sampler deepselect_step_graph; NAR fast; legacy VAE core=1024 halo=16",
+  "only the activation quantization implementation differs between R and B (plus the v1.5 reference arithmetic variant for R_legacy/R_exact)"
+ ],
+ "design": {
+  "pair_counts": {
+   "fixed_1024": 10,
+   "fixed_2048": 5,
+   "natural": 8
+  },
+  "groups": {
+   "1024": {
+    "semantic_max_tokens": 1024,
+    "abc_max_tokens": 128,
+    "ode_steps": 32,
+    "prompt": "upstream_song (en, restricted)",
+    "seeds": [
+     831001
+    ],
+    "note": "reuse H-era M01-M10 exactly: all 10 pairs are repeated identical 1024-budget requests (same prompt/seed)."
+   },
+   "2048": {
+    "semantic_max_tokens": 2048,
+    "abc_max_tokens": 128,
+    "ode_steps": 32,
+    "prompt": "upstream_song (en, restricted)",
+    "seeds": [
+     831001,
+     831002,
+     831003,
+     831004,
+     831005
+    ],
+    "note": "M21-M23 reused from H-era length_ode32_2048; two NEW v1.5 specs added: seeds 831004, 831005, same prompt/settings, to reach >=5 pairs."
+   },
+   "natural": {
+    "semantic_max_tokens": 9000,
+    "abc_max_tokens": 4096,
+    "ode_steps": 32,
+    "prompts": [
+     "prompt_short_zh",
+     "prompt_full_zh",
+     "prompt_short_en",
+     "prompt_full_en"
+    ],
+    "seeds": [
+     831001,
+     831002
+    ],
+    "note": "reuse H-era M24-M31 exactly: 4 zh + 4 en pairs (zh short/full, en short/full), naturally ending (no forced truncation)."
+   }
+  },
+  "pairs": [
+   {
+    "pair_id": "1024-01",
+    "group": "1024",
+    "spec_id": "M01",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "1024-02",
+    "group": "1024",
+    "spec_id": "M02",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "1024-03",
+    "group": "1024",
+    "spec_id": "M03",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "1024-04",
+    "group": "1024",
+    "spec_id": "M04",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "1024-05",
+    "group": "1024",
+    "spec_id": "M05",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 3,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "1024-06",
+    "group": "1024",
+    "spec_id": "M06",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 3,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "1024-07",
+    "group": "1024",
+    "spec_id": "M07",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "B-first",
+    "block": 4,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "1024-08",
+    "group": "1024",
+    "spec_id": "M08",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "B-first",
+    "block": 4,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "1024-09",
+    "group": "1024",
+    "spec_id": "M09",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 5,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "1024-10",
+    "group": "1024",
+    "spec_id": "M10",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 1024,
+    "pair_order": "R_legacy-first",
+    "block": 5,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "2048-01",
+    "group": "2048",
+    "spec_id": "M21",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 2048,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "2048-02",
+    "group": "2048",
+    "spec_id": "M22",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831002,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 2048,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "2048-03",
+    "group": "2048",
+    "spec_id": "M23",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831003,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 2048,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "2048-04",
+    "group": "2048",
+    "spec_id": "N2048-04",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831004,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 2048,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "2048-05",
+    "group": "2048",
+    "spec_id": "N2048-05",
+    "prompt_key": "upstream_song",
+    "prompt_index": 0,
+    "language": "en",
+    "seed": 831005,
+    "ode_steps": 32,
+    "abc_max_tokens": 128,
+    "semantic_max_tokens": 2048,
+    "pair_order": "R_legacy-first",
+    "block": 3,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "NAT-01",
+    "group": "natural",
+    "spec_id": "M24",
+    "prompt_key": "prompt_short_zh",
+    "prompt_index": 1,
+    "language": "zh",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "NAT-02",
+    "group": "natural",
+    "spec_id": "M25",
+    "prompt_key": "prompt_short_zh",
+    "prompt_index": 1,
+    "language": "zh",
+    "seed": 831002,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "R_legacy-first",
+    "block": 1,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "NAT-03",
+    "group": "natural",
+    "spec_id": "M26",
+    "prompt_key": "prompt_full_zh",
+    "prompt_index": 2,
+    "language": "zh",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "NAT-04",
+    "group": "natural",
+    "spec_id": "M27",
+    "prompt_key": "prompt_full_zh",
+    "prompt_index": 2,
+    "language": "zh",
+    "seed": 831002,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "B-first",
+    "block": 2,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "NAT-05",
+    "group": "natural",
+    "spec_id": "M28",
+    "prompt_key": "prompt_short_en",
+    "prompt_index": 3,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "R_legacy-first",
+    "block": 3,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "NAT-06",
+    "group": "natural",
+    "spec_id": "M29",
+    "prompt_key": "prompt_short_en",
+    "prompt_index": 3,
+    "language": "en",
+    "seed": 831002,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "R_legacy-first",
+    "block": 3,
+    "block_pos": 2
+   },
+   {
+    "pair_id": "NAT-07",
+    "group": "natural",
+    "spec_id": "M30",
+    "prompt_key": "prompt_full_en",
+    "prompt_index": 4,
+    "language": "en",
+    "seed": 831001,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "B-first",
+    "block": 4,
+    "block_pos": 1
+   },
+   {
+    "pair_id": "NAT-08",
+    "group": "natural",
+    "spec_id": "M31",
+    "prompt_key": "prompt_full_en",
+    "prompt_index": 4,
+    "language": "en",
+    "seed": 831002,
+    "ode_steps": 32,
+    "abc_max_tokens": 4096,
+    "semantic_max_tokens": 9000,
+    "pair_order": "B-first",
+    "block": 4,
+    "block_pos": 2
+   }
+  ],
+  "interleave_rule": "Pairs are grouped in blocks (1024: 5 blocks of 2 pairs; 2048: 2,2,1; natural: 4 blocks of 2). Within a block the first arm alternates R_legacy-first / B-first across blocks (block 1 R-first, block 2 B-first, ...). Consecutive same-arm requests are merged into one server session (values measured with a fresh server process). The resulting member sequence is given in execution_order (46 members).",
+  "execution_order": [
+   {
+    "order": 1,
+    "session_index": 1,
+    "pair_id": "1024-01",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 2,
+    "session_index": 1,
+    "pair_id": "1024-02",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 3,
+    "session_index": 2,
+    "pair_id": "1024-01",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 4,
+    "session_index": 2,
+    "pair_id": "1024-02",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 5,
+    "session_index": 2,
+    "pair_id": "1024-03",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 6,
+    "session_index": 2,
+    "pair_id": "1024-04",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 7,
+    "session_index": 3,
+    "pair_id": "1024-03",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 8,
+    "session_index": 3,
+    "pair_id": "1024-04",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 9,
+    "session_index": 3,
+    "pair_id": "1024-05",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 10,
+    "session_index": 3,
+    "pair_id": "1024-06",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 11,
+    "session_index": 4,
+    "pair_id": "1024-05",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 12,
+    "session_index": 4,
+    "pair_id": "1024-06",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 13,
+    "session_index": 4,
+    "pair_id": "1024-07",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 14,
+    "session_index": 4,
+    "pair_id": "1024-08",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 15,
+    "session_index": 5,
+    "pair_id": "1024-07",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 16,
+    "session_index": 5,
+    "pair_id": "1024-08",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 17,
+    "session_index": 5,
+    "pair_id": "1024-09",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 18,
+    "session_index": 5,
+    "pair_id": "1024-10",
+    "group": "1024",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 19,
+    "session_index": 6,
+    "pair_id": "1024-09",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 20,
+    "session_index": 6,
+    "pair_id": "1024-10",
+    "group": "1024",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 21,
+    "session_index": 7,
+    "pair_id": "2048-01",
+    "group": "2048",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 22,
+    "session_index": 7,
+    "pair_id": "2048-02",
+    "group": "2048",
+    "arm": "R_legacy",
+    "seed": 831002
+   },
+   {
+    "order": 23,
+    "session_index": 8,
+    "pair_id": "2048-01",
+    "group": "2048",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 24,
+    "session_index": 8,
+    "pair_id": "2048-02",
+    "group": "2048",
+    "arm": "B",
+    "seed": 831002
+   },
+   {
+    "order": 25,
+    "session_index": 8,
+    "pair_id": "2048-03",
+    "group": "2048",
+    "arm": "B",
+    "seed": 831003
+   },
+   {
+    "order": 26,
+    "session_index": 8,
+    "pair_id": "2048-04",
+    "group": "2048",
+    "arm": "B",
+    "seed": 831004
+   },
+   {
+    "order": 27,
+    "session_index": 9,
+    "pair_id": "2048-03",
+    "group": "2048",
+    "arm": "R_legacy",
+    "seed": 831003
+   },
+   {
+    "order": 28,
+    "session_index": 9,
+    "pair_id": "2048-04",
+    "group": "2048",
+    "arm": "R_legacy",
+    "seed": 831004
+   },
+   {
+    "order": 29,
+    "session_index": 9,
+    "pair_id": "2048-05",
+    "group": "2048",
+    "arm": "R_legacy",
+    "seed": 831005
+   },
+   {
+    "order": 30,
+    "session_index": 10,
+    "pair_id": "2048-05",
+    "group": "2048",
+    "arm": "B",
+    "seed": 831005
+   },
+   {
+    "order": 31,
+    "session_index": 11,
+    "pair_id": "NAT-01",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 32,
+    "session_index": 11,
+    "pair_id": "NAT-02",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831002
+   },
+   {
+    "order": 33,
+    "session_index": 12,
+    "pair_id": "NAT-01",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 34,
+    "session_index": 12,
+    "pair_id": "NAT-02",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831002
+   },
+   {
+    "order": 35,
+    "session_index": 12,
+    "pair_id": "NAT-03",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 36,
+    "session_index": 12,
+    "pair_id": "NAT-04",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831002
+   },
+   {
+    "order": 37,
+    "session_index": 13,
+    "pair_id": "NAT-03",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 38,
+    "session_index": 13,
+    "pair_id": "NAT-04",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831002
+   },
+   {
+    "order": 39,
+    "session_index": 13,
+    "pair_id": "NAT-05",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 40,
+    "session_index": 13,
+    "pair_id": "NAT-06",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831002
+   },
+   {
+    "order": 41,
+    "session_index": 14,
+    "pair_id": "NAT-05",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 42,
+    "session_index": 14,
+    "pair_id": "NAT-06",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831002
+   },
+   {
+    "order": 43,
+    "session_index": 14,
+    "pair_id": "NAT-07",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831001
+   },
+   {
+    "order": 44,
+    "session_index": 14,
+    "pair_id": "NAT-08",
+    "group": "natural",
+    "arm": "B",
+    "seed": 831002
+   },
+   {
+    "order": 45,
+    "session_index": 15,
+    "pair_id": "NAT-07",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831001
+   },
+   {
+    "order": 46,
+    "session_index": 15,
+    "pair_id": "NAT-08",
+    "group": "natural",
+    "arm": "R_legacy",
+    "seed": 831002
+   }
+  ],
+  "sessions": [
+   {
+    "session_index": 1,
+    "session_tag": "S01_1024_R_legacy",
+    "group": "1024",
+    "arm": "R_legacy",
+    "members": [
+     "1024-01",
+     "1024-02"
+    ],
+    "n_requests": 2
+   },
+   {
+    "session_index": 2,
+    "session_tag": "S02_1024_B",
+    "group": "1024",
+    "arm": "B",
+    "members": [
+     "1024-01",
+     "1024-02",
+     "1024-03",
+     "1024-04"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 3,
+    "session_tag": "S03_1024_R_legacy",
+    "group": "1024",
+    "arm": "R_legacy",
+    "members": [
+     "1024-03",
+     "1024-04",
+     "1024-05",
+     "1024-06"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 4,
+    "session_tag": "S04_1024_B",
+    "group": "1024",
+    "arm": "B",
+    "members": [
+     "1024-05",
+     "1024-06",
+     "1024-07",
+     "1024-08"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 5,
+    "session_tag": "S05_1024_R_legacy",
+    "group": "1024",
+    "arm": "R_legacy",
+    "members": [
+     "1024-07",
+     "1024-08",
+     "1024-09",
+     "1024-10"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 6,
+    "session_tag": "S06_1024_B",
+    "group": "1024",
+    "arm": "B",
+    "members": [
+     "1024-09",
+     "1024-10"
+    ],
+    "n_requests": 2
+   },
+   {
+    "session_index": 7,
+    "session_tag": "S07_2048_R_legacy",
+    "group": "2048",
+    "arm": "R_legacy",
+    "members": [
+     "2048-01",
+     "2048-02"
+    ],
+    "n_requests": 2
+   },
+   {
+    "session_index": 8,
+    "session_tag": "S08_2048_B",
+    "group": "2048",
+    "arm": "B",
+    "members": [
+     "2048-01",
+     "2048-02",
+     "2048-03",
+     "2048-04"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 9,
+    "session_tag": "S09_2048_R_legacy",
+    "group": "2048",
+    "arm": "R_legacy",
+    "members": [
+     "2048-03",
+     "2048-04",
+     "2048-05"
+    ],
+    "n_requests": 3
+   },
+   {
+    "session_index": 10,
+    "session_tag": "S10_2048_B",
+    "group": "2048",
+    "arm": "B",
+    "members": [
+     "2048-05"
+    ],
+    "n_requests": 1
+   },
+   {
+    "session_index": 11,
+    "session_tag": "S11_natural_R_legacy",
+    "group": "natural",
+    "arm": "R_legacy",
+    "members": [
+     "NAT-01",
+     "NAT-02"
+    ],
+    "n_requests": 2
+   },
+   {
+    "session_index": 12,
+    "session_tag": "S12_natural_B",
+    "group": "natural",
+    "arm": "B",
+    "members": [
+     "NAT-01",
+     "NAT-02",
+     "NAT-03",
+     "NAT-04"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 13,
+    "session_tag": "S13_natural_R_legacy",
+    "group": "natural",
+    "arm": "R_legacy",
+    "members": [
+     "NAT-03",
+     "NAT-04",
+     "NAT-05",
+     "NAT-06"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 14,
+    "session_tag": "S14_natural_B",
+    "group": "natural",
+    "arm": "B",
+    "members": [
+     "NAT-05",
+     "NAT-06",
+     "NAT-07",
+     "NAT-08"
+    ],
+    "n_requests": 4
+   },
+   {
+    "session_index": 15,
+    "session_tag": "S15_natural_R_legacy",
+    "group": "natural",
+    "arm": "R_legacy",
+    "members": [
+     "NAT-07",
+     "NAT-08"
+    ],
+    "n_requests": 2
+   }
+  ],
+  "server_session": "fresh server process per session (one arm env only), port 39100, state-v15/perf; server started and stopped inside the same v15 flock acquisition; one GPU job at a time.",
+  "warmup": {
+   "shape": "ODE32 ABC128 SEM1024 (same as v1.4 short warmup; upstream_song prompt; seed 999001)",
+   "placement": "one warmup after each server start, before formal requests (v1.4 parity)",
+   "counted_in_analysis": false
+  },
+  "retry_policy": "HTTP/validation failures retried in the same session up to 2 retries; all attempts recorded. A member is valid only if every gate passes; invalid/missing is recorded as such and never zero-filled.",
+  "validity_gates": [
+   "HTTP 200 and audio.wav exists, 48 kHz stereo, finite, duration>0",
+   "yue2_effective_request: cot=full, external_abc=false, cfg_scale=1.0, seed=spec seed",
+   "response yue2_runtime_identity.quant_dispatch == server worker runtime quant_dispatch",
+   "B: quant_dispatch.mode=fused, fused=true, symbol=quantize_act_h128",
+   "R_legacy: quant_dispatch.mode=reference, fused=false, quant_ref=legacy",
+   "R_exact: quant_dispatch.mode=reference, fused=false, quant_ref=exact",
+   "timing: attention=flash, execution=cuda_graph, sampler=deepselect_step_graph, yue2_nar_fast=true",
+   "abc_tokens.npy and semantic.npy exist; token counts from stop records"
+  ],
+  "invalid_handling": "A failed member is retried (<=2). If still failed it is excluded from the paired analysis and reported as missing; its pair may be excluded from paired median (and reported). No zero fill. Session abort on identity gate failure (fail closed)."
+ },
+ "endpoints": {
+  "primary": "client_wall_s: wall time of POST /v1/audio/generations measured with time.perf_counter() around the HTTP call (includes HTTP transport, excludes server start/warmup/load).",
+  "secondary": [
+   "server_inference_s (server-reported inference_time_s)",
+   "yue2_timing.abc.seconds (AR ABC stage)",
+   "yue2_timing.semantic.seconds (AR Semantic stage)",
+   "yue2_timing.semantic.transition_seconds",
+   "yue2_timing.abc.prefill_seconds and semantic.prefill_seconds (reported 0.0 by v1.4 interface: prefill not separately instrumented)",
+   "yue2_stage_seconds.yue2_nar_seconds (NAR)",
+   "yue2_stage_seconds.yue2_vae_decode_seconds, yue2_vae_write_seconds, yue2_vae_seconds",
+   "derived: ar_seconds=abc+semantic; ar_ms_per_token=1000*ar_seconds/(abc_tokens+semantic_tokens)",
+   "audio_seconds (wav frames/48000), rtf=client_wall_s/audio_seconds",
+   "peak_memory_mb (server-reported torch peak memory); Windows GPU dedicated/shared peak bytes (per-request, from Windows GPU Adapter Memory counters)",
+   "token counts (abc/semantic output/content tokens) and stop reasons; token-sequence equality between arms"
+  ],
+  "all_stage_ratios": "Ratio of sums (sum R / sum B) for every endpoint; primary inference uses client_wall_s only."
+ },
+ "statistics": {
+  "speedup": "sum(T_R)/sum(T_B) over valid pairs (per group and overall)",
+  "time_reduction": "1 - sum(T_B)/sum(T_R)",
+  "saved_seconds": "sum(T_R) - sum(T_B)",
+  "paired_median": "median over pairs of T_R,i / T_B,i (also median of per-pair difference T_R,i - T_B,i)",
+  "bootstrap": {
+   "resamples": 20000,
+   "seed": 74074,
+   "rng": "numpy.random.default_rng(74074)",
+   "unit": "pair (resample pair indices with replacement within group)",
+   "overall": "stratified by group: resample n_g pairs within each group; combine sums across groups",
+   "ci": "two-sided 95% percentile interval [q2.5, q97.5] of the bootstrap replicates",
+   "statistics_bootstrapped": [
+    "ratio_of_sums",
+    "time_reduction",
+    "saved_seconds",
+    "paired_median_ratio",
+    "median_saved_seconds"
+   ]
+  },
+  "point_estimates": "ratio of sums and paired median from the observed valid pairs; CI from bootstrap",
+  "secondary_arm_rule": "R_exact is optional secondary; if run, reported separately and never included in primary CI.",
+  "no_peeking": "Preregistration frozen before execution; no optional stopping; stopping only if time budget runs out and missing slots reported."
+ },
+ "acceptance_semantics": {
+  "pass_definition": "F10 PASS = the planned primary design is executed with valid per-row dispatch proof (10x1024 pairs, >=5x2048 pairs, >=8 natural pairs) and all four deliverables exist with recomputed statistics. The sign/magnitude of any speedup is a result, not a pass criterion.",
+  "association_caution": "Primary result = association under interleaved paired block design on a single GPU; not a causal guarantee beyond the identical-settings comparison.",
+  "non_significance_rule": "If the 95% CI for ratio of sums includes 1.0, state that no clear speedup was demonstrated; do not claim a speedup. Negative or near-zero results are reported verbatim.",
+  "historical_reference": "H-era W7900D numbers (1.2326x fixed short; 1.1217x natural) are reference only and never v1.5 numbers."
+ },
+ "divergence_disclosure": {
+  "statement": "R and B may diverge in generated tokens (quantization arithmetic differs) and therefore in output length / audio duration. For every pair we record abc/semantic token counts, token-sequence equality, audio duration and RTF. A per-pair token-equality flag is reported. The primary timing ratio is NOT token-matched by construction; fixed-trajectory replay (same token sequence forced for both arms) isolates the timing difference from length and sampling divergence.",
+  "equality_recorded": [
+   "tokens_equal (both abc and semantic identical)",
+   "abc_tokens/semantic_tokens per arm",
+   "audio_seconds per arm",
+   "audio_sha256 equality"
+  ]
+ },
+ "forced_replay": {
+  "purpose": "isolate output-length and sampling-divergence effects by forcing the exact same token sequence through both arms.",
+  "trajectory": "state-v14/wsb/candidates/B/B_p187_c0 (v1.4 zero-shot B candidate, natural song: 2435 abc + 2 + 6998 semantic tokens)",
+  "method": "D/scripts/run_forced_replay.py + forced_replay_worker.py (--arms R,B; --max-semantic 0 full sequence, 9435 steps); R = corrected exact reference (v1.5), B = fused. Same worker per arm; step_times_s recorded.",
+  "timing_metrics": [
+   "step_time_median_s per arm",
+   "step_time_ratio = ref_step_time_median_s / cand_step_time_median_s",
+   "per-phase medians (abc/transition/semantic)",
+   "prefill_seconds",
+   "load_seconds"
+  ],
+  "numeric_metrics": [
+   "top1_match_rate",
+   "relative_l2_max",
+   "first_top1_divergence",
+   "greedy_sequence_equal"
+  ],
+  "coordination": "numerics F04 runs the same forced replay into E/analysis/f04/forced_replay (B,R,R_old); F10 reuses its worker_result.json step timings (same worker, same trajectory) and records sha256.",
+  "note": "Forced replay timing is supplementary mechanism evidence; not part of the primary paired CI. R_legacy forced replay timing is not required (numerics R_old exists if available)."
+ },
+ "memory_telemetry": {
+  "server_peak_memory_mb": "per-response peak_memory_mb (torch peak allocated)",
+  "windows_gpu_counters": "external PowerShell sampler every 1 s: Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory (dedicated/shared/committed bytes per adapter); peak per request = max over samples inside the [started_utc, finished_utc] window for the adapter with the largest dedicated usage. WDDM shared memory is never counted as dedicated VRAM.",
+  "wsl_sysfs_vram": "unavailable in WSL2 (no /sys/class/drm/card*/device/mem_info_vram_used) -> null, not zero usage."
+ },
+ "temperature_frequency": "not available: WSL2 has no hwmon/rocm-smi; Windows GPU performance counter sets expose no GPU temperature or clock counters. Recorded null with availability note; never fabricated.",
+ "source_pins": {
+  "int8_h128_py_v15_final_sha256": "27b2da842329cc33b8e18e499c9b922e3913e54b04d5730db68938015fb764e5",
+  "int8_h128_py_v14_B0_sha256": "55bf56014f2a4a7ae261a5828e6791545b4931f25d7d7bfcaa40f43ffe3bbc88",
+  "block_int8_gemv_cu_sha256": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+  "extension_version": "12c4e7fc6b19df56",
+  "f04_reference_correction_prereg": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/REFERENCE_CORRECTION_PREREG.md",
+  "f04_reference_correction_prereg_sha256": "6251fd2f280f2693c8e2ad5f5af8bd413f09f6edda7eb21429aeca238c53e7f8",
+  "d_preregistration_sha256": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+  "v15_preregistration_sha256": "81e24db2c68949e7322f8389f42065fb3c00e4a2d9f30a48b4bbf27413d1e66d",
+  "d_serve_script_sha256": "3476b52761adcd7d154d789a8b39870bfa48a51e3e3cf165e699af4e5125065c",
+  "v15_serve_adapter_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/scripts/f10_serve_yue2_perf.sh"
+ },
+ "deliverables": [
+  "PERFORMANCE_ABLATION_R_B.md",
+  "PERFORMANCE_PAIRS.csv",
+  "PERFORMANCE_RAW.jsonl",
+  "PERFORMANCE_CI.json"
+ ],
+ "files": {
+  "slot_plan": "analysis/f10/slot_plan.json",
+  "raw_ledger": "state-v15/perf/ledger/* (local); public raw: PERFORMANCE_RAW.jsonl",
+  "analysis_dir": "analysis/f10/",
+  "logs_dir": "logs/f10/"
+ },
+ "known_limitations": [
+  "client_wall_s includes HTTP transport; server_inference_s is server-side only.",
+  "prefill_seconds reported as 0.0 by the interface for both arms (not separately instrumented); included in stage seconds.",
+  "No GPU temperature/clock counters exposed in WSL2; null reported.",
+  "Fixed 1024/2048 pairs reuse the same upstream_song prompt and seed; they are repeated identical workloads (timing variance only), not independent prompts.",
+  "Natural pair R/B token counts may diverge; timing ratio may reflect both speed and length; fixed-trajectory replay is the length-controlled supplement.",
+  "Single GPU, single host; no multi-GPU or throughput claims; offline RTF, not streaming/full-duplex.",
+  "Warmups and server start/load time excluded from paired timing (disclosed separately in total wall accounting).",
+  "R_legacy = original author Python reference; after the F04 reference correction (v1.5 exact) it is not numerically equal to the fused quantization. R_exact secondary is numerically equivalent."
+ ]
+}

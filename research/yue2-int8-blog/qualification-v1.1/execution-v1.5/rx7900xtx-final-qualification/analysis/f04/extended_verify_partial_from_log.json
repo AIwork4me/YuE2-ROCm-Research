@@ -1,0 +1,60 @@
+{
+ "schema": "yue2-qual-v15-f04-extended-partial/1",
+ "status": "PARTIAL: 4/4 trajectories completed in first run; the script then crashed on a CPU-vs-CUDA tensor device bug while constructing edge probes, before writing its JSON. A fixed rerun (device bug fixed, also saves captures and mismatch detail) was queued but its GPU-lock waiter was terminated by the queue before acquiring (22:54Z) -> no rerun.",
+ "source": "E/logs/f04_post_diag.log (traj lines of first extended run)",
+ "trajectories": [
+  {
+   "slot": "B_p031_c0",
+   "label": "zh_short",
+   "calls": 2310,
+   "codes": 6164480,
+   "corrected_code_mismatch": 1,
+   "old_code_mismatch": 728
+  },
+  {
+   "slot": "B_p022_c0",
+   "label": "zh_long",
+   "calls": 2310,
+   "codes": 6164480,
+   "corrected_code_mismatch": 0,
+   "old_code_mismatch": 707
+  },
+  {
+   "slot": "B_p120_c0",
+   "label": "en_short",
+   "calls": 2310,
+   "codes": 6164480,
+   "corrected_code_mismatch": 0,
+   "old_code_mismatch": 797
+  },
+  {
+   "slot": "B_p101_c0",
+   "label": "en_long",
+   "calls": 2310,
+   "codes": 6164480,
+   "corrected_code_mismatch": 0,
+   "old_code_mismatch": 864
+  }
+ ],
+ "trajectory_total": {
+  "calls": 9240,
+  "codes": 24657920,
+  "corrected_code_mismatch": 1,
+  "old_code_mismatch": 3096,
+  "corrected_code_agreement": 0.9999999594450789,
+  "old_code_agreement": 0.9998744419642858
+ },
+ "combined_with_original_2310": {
+  "codes": 30822400,
+  "corrected_code_mismatch": 1,
+  "corrected_code_agreement": 0.9999999675560631,
+  "old_code_mismatch": 3764,
+  "old_code_agreement": 0.9998778810215947
+ },
+ "gaps": [
+  "which module/element produced the single corrected-reference mismatch in zh_short (B_p031_c0) is not recorded",
+  "dequant relative L2 for that activation is not recorded",
+  "edge/random boundary probes not completed (fixed script ready)"
+ ],
+ "note": "the 1 mismatch is 1/24,657,920 codes => corrected agreement 0.999999959; max code diff 1; dequant L2 of that activation unknown but expected <= the original 0.0015 envelope (not claimed)."
+}

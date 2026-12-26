@@ -1,0 +1,20 @@
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:07:21.863000 553282 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:07:21.863000 553282 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+zeros sp bits 0x2ead26c4 sf bits 0x2ead26c5 vals 7.874015328646067e-11 7.874016022535457e-11
+zeros all sp [783099588 783099588 783099588 783099588] sf [783099589 783099589 783099589 783099589]
+scale 0.01 n 48 n_diff_exact_f32div 0 n_sf_eq_recip 44 n_sf_eq_div 44 n_sp_eq_div 48
+  idx 0 sp 0x3951a346 sf 0x3951a347 canddiv 0x3951a346 recip 0x3951a345
+  idx 2 sp 0x3951a346 sf 0x3951a347 canddiv 0x3951a346 recip 0x3951a345
+  idx 24 sp 0x3950a142 sf 0x3950a143 canddiv 0x3950a142 recip 0x3950a141
+  idx 34 sp 0x3950a142 sf 0x3950a143 canddiv 0x3950a142 recip 0x3950a141
+  sf diff from sp bits hist [44, 4, 0, 0, 0]
+scale 1.0 n 48 n_diff_exact_f32div 0 n_sf_eq_recip 47 n_sf_eq_div 47 n_sp_eq_div 48
+  idx 6 sp 0x3cb060c1 sf 0x3cb060c2 canddiv 0x3cb060c1 recip 0x3cb060c0
+  sf diff from sp bits hist [47, 1, 0, 0, 0]
+scale 10.0 n 48 n_diff_exact_f32div 0 n_sf_eq_recip 47 n_sf_eq_div 47 n_sp_eq_div 48
+  idx 6 sp 0x3e51a346 sf 0x3e51a347 canddiv 0x3e51a346 recip 0x3e51a345
+  sf diff from sp bits hist [47, 1, 0, 0, 0]
+scale 100.0 n 48 n_diff_exact_f32div 1 n_sf_eq_recip 47 n_sf_eq_div 48 n_sp_eq_div 47
+  idx 39 sp 0x40102040 sf 0x40102041 canddiv 0x40102041 recip 0x40102040
+  sf diff from sp bits hist [47, 1, 0, 0, 0]

@@ -1,0 +1,130 @@
+{
+ "hook": {
+  "hook_installed_events": 1,
+  "hook_verified_events": 1,
+  "hook_installed_pids": [
+   562452
+  ],
+  "hook_verified_pids": [
+   562452
+  ],
+  "hook_installed_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "hook_verified_sites": [
+   "ar.stage_request",
+   "cuda_graph.capture",
+   "cuda_graph.graphar_step",
+   "cuda_graph.pool",
+   "cuda_graph.replay_step",
+   "cuda_graph.step_eager",
+   "fast_topk_amdgpu.topk",
+   "fastpath.fast_sampler",
+   "fastpath.graph_sampler",
+   "nar_fast.velocity_capture",
+   "nar_fast.velocity_pool",
+   "nar_fast.velocity_replay",
+   "song.looped_fallback",
+   "song.step_graph",
+   "vae.stage_request_end"
+  ],
+  "hook_verified_required": [
+   "cuda_graph.capture",
+   "cuda_graph.replay_step",
+   "cuda_graph.step_eager",
+   "cuda_graph.pool",
+   "cuda_graph.graphar_step",
+   "song.step_graph",
+   "song.looped_fallback",
+   "nar_fast.velocity_capture",
+   "nar_fast.velocity_replay",
+   "nar_fast.velocity_pool",
+   "fastpath.graph_sampler",
+   "fastpath.fast_sampler",
+   "fast_topk_amdgpu.topk",
+   "ar.stage_request",
+   "vae.stage_request_end"
+  ],
+  "hook_verified_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "worker_identity_pid": 562452,
+  "worker_identity_graph_audit_hook": true,
+  "worker_identity_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "identity_graph_audit_hook": true,
+  "identity_graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "api_pid": 562227,
+  "runtime_source_digest": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+  "hook_pid_is_worker_pid": true
+ },
+ "lifecycle": {
+  "events_total": 1243,
+  "ar_step_graph_captures_started": 1,
+  "ar_step_graph_captures_completed": 1,
+  "ar_step_graph_capture_failures": 0,
+  "ar_capture_seconds_total": 0.359,
+  "ar_capture_seconds_per": [
+   0.359
+  ],
+  "ar_recapture_events": 0,
+  "ar_capture_uids": [
+   "ar_graph-562452-000002"
+  ],
+  "ar_capture_capacities": [
+   null
+  ],
+  "ar_session_cache_hits": 0,
+  "ar_session_cache_misses": 1,
+  "ar_session_evictions": 0,
+  "nar_velocity_capture_started": 1,
+  "nar_velocity_captures_completed": 1,
+  "nar_velocity_capture_failures": 0,
+  "nar_velocity_capture_seconds_per": [
+   1.429
+  ],
+  "nar_velocity_evictions": 0,
+  "nar_velocity_cache_hits": 0,
+  "nar_velocity_cache_captures": 1,
+  "nar_velocity_cache_other": [],
+  "nar_velocity_replays_total": 64,
+  "ar_replays_total": 1154,
+  "ar_replays_by_phase": {
+   "abc": 127,
+   "semantic": 1024,
+   "transition": 3
+  },
+  "topk_calls_total": 5,
+  "topk_calls_by_path": {
+   "fused_small_k": 5
+  },
+  "topk_calls_by_scope": {
+   "capture_warmup+graph_sampler": 3,
+   "capture_body+graph_sampler": 1,
+   "eager_first_sample+graph_sampler": 1
+  },
+  "eager_decode_steps": 2,
+  "eager_fallback_events": 0,
+  "eager_fallback_reasons": [],
+  "request_begin_events": 1,
+  "request_end_events": 1,
+  "request_abandoned_or_mismatch": 0,
+  "nar_velocity_graph_uids": [
+   "nar_velocity_graph-562452-000003"
+  ]
+ },
+ "compare": [],
+ "stability": {
+  "n": 0,
+  "semantic_token_hash_unique": 0,
+  "semantic_token_hashes": [],
+  "replay_counts": [],
+  "nar_velocity_replay_counts": [],
+  "client_wall_s": [],
+  "all_ar_reconciled": true
+ },
+ "winmem": {
+  "instrumented": {
+   "n_samples": 74,
+   "adapter": "luid_0x00000000_0x00013AF9_phys_0",
+   "t_min": "2026-12-26T22:25:02.0465204Z",
+   "t_max": "2026-12-26T22:26:20.2284632Z"
+  },
+  "uninstrumented": null
+ }
+}

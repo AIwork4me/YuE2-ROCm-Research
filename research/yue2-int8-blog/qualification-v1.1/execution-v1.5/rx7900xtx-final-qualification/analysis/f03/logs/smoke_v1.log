@@ -1,0 +1,6 @@
+[v15_vae_run_one] variant=V1 start=1 reps=2 out=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f03/runs/smoke_v1_boundary1024
+[v15_vae_run_one] MIOPEN_FIND_MODE=FAST MIOPEN_USER_DB_PATH=/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/miopen_cache/user_db MIOPEN_CUSTOM_CACHE_DIR=/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/miopen_cache/custom
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+{"id": "boundary_1024", "frames": 1024, "first_call_seconds": 4.13585, "gpu_median_s": 0.411643, "d2h_median_s": 0.005618, "write_median_s": 0.063051, "peak_vram_sysfs_bytes": 0, "torch_peak_reserved_bytes": 9026142208, "fp32_sha256": "4c7e9672aae0868356f2ec1e078779a8b6fcf21a4eecb4b411d640c88629c552"}
+[v15_vae_run_one] worker exit=0

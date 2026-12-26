@@ -1,0 +1,114 @@
+# F04 KERNEL_PATCH.diff — NO PRODUCTION KERNEL CHANGE (B0 kept); reference-path correction only
+#
+# DECISION (lead, 2026-12-26): the production fused kernel is NOT modified. B0 stays;
+# the 384 v1.4 results remain applicable.
+#
+# B0 production kernel: src/sglang/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
+#   sha256 07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a  (UNCHANGED)
+# B0 extension version hash: 12c4e7fc6b19df56 (unchanged; extension name/so unchanged)
+# B0 int8_h128.py sha256 55bf56014f2a4a7ae261a5828e6791545b4931f25d7d7bfcaa40f43ffe3bbc88
+# B1 int8_h128.py sha256 27b2da842329cc33b8e18e499c9b922e3913e54b04d5730db68938015fb764e5
+# B0 snapshot: analysis/f04/B0_snapshot/int8_h128.py.B0
+#
+# WHAT CHANGED (int8_h128.py ONLY; reference path only):
+#   * _quantize_activation now dispatches on SGLANG_YUE2_INT8_QUANT_REF:
+#       exact  (default, v1.5 corrected): fp64 Hadamard rotation -> one RNE bf16 round
+#              -> amax -> correctly-rounded fp32 max(amax,1e-8)/127 -> round-half-even -> clamp
+#       legacy (v1.4 author reference): bf16 matmul _rotate + scalar _activation_scale
+#   * 0 -> legacy; SGLANG_YUE2_INT8_FUSED_QUANT=1 unaffected (fused kernel path).
+#   * quant_dispatch() now also reports 'quant_ref': 'exact'|'legacy' (identity field).
+#   * no weight-quantisation change, no model weights, no thresholds changed.
+#
+# --- reference-path correction patch (same text as patches/reference_quant_exact_v15.patch) ---
+
+--- a/src/sglang/python/sglang/srt/models/yue2/int8_h128.py
++++ b/src/sglang/python/sglang/srt/models/yue2/int8_h128.py
+@@ -35,6 +35,7 @@
+ _H128_COEFF = float(torch.tensor(1.0 / math.sqrt(_BLOCK), dtype=torch.bfloat16).item())
+ _QUANT_DISPATCH = None
+ _DISPATCH_ENV = None
++_DISPATCH_REF = None
+ _SCALE_MIN = 1e-8
+ 
+ 
+@@ -125,9 +126,11 @@
+     requires the compiled extension to export ``quantize_act_h128``; a missing
+     symbol is a hard error rather than a silent fallback.
+     """
+-    global _QUANT_DISPATCH, _DISPATCH_ENV
++    global _QUANT_DISPATCH, _DISPATCH_ENV, _DISPATCH_REF
+     raw = os.environ.get("SGLANG_YUE2_INT8_FUSED_QUANT", "1")
+-    if _QUANT_DISPATCH is not None and not force and _DISPATCH_ENV == raw:
++    qref = _activation_quant_ref_mode()
++    if (_QUANT_DISPATCH is not None and not force and _DISPATCH_ENV == raw
++            and _DISPATCH_REF == qref):
+         return _QUANT_DISPATCH
+     requested = _fused_quant_requested()
+     mod = _module()
+@@ -137,11 +140,13 @@
+             "SGLANG_YUE2_INT8_FUSED_QUANT=1 but compiled extension "
+             f"{mod.__name__} does not export quantize_act_h128"
+         )
+-    if _DISPATCH_ENV != raw:
++    if _DISPATCH_ENV != raw or _DISPATCH_REF != qref:
+         Int8H128Linear._act_cache = None
+         _DISPATCH_ENV = raw
++        _DISPATCH_REF = qref
+     _QUANT_DISPATCH = {
+         "mode": "fused" if requested else "reference",
++        "quant_ref": qref,
+         "fused": bool(requested),
+         "requested": raw,
+         "symbol": "quantize_act_h128" if requested else None,
+@@ -191,7 +196,8 @@
+     return q, scale.squeeze(1).float()
+ 
+ 
+-def _quantize_activation(x: torch.Tensor, h: torch.Tensor):
++def _quantize_activation_legacy(x: torch.Tensor, h: torch.Tensor):
++    """v1.4 reference arithmetic, kept for the legacy R arm (F10 ablation)."""
+     rotated = _rotate(x.to(torch.bfloat16), h)
+     blocks = rotated.view(1, -1, h.shape[0])
+     scale = _activation_scale(blocks.float().abs().amax(dim=2, keepdim=True))
+@@ -199,6 +205,40 @@
+     return q.view(1, -1), scale.view(-1).float()
+ 
+ 
++def _activation_quant_ref_mode() -> str:
++    """Reference-path arithmetic selection (ignored by the fused path).
++
++    ``SGLANG_YUE2_INT8_QUANT_REF``:
++      * ``exact`` (default, v1.5): fp64 Hadamard rotation + correctly-rounded
++        float32 scale division max(amax, 1e-8) / 127;
++      * ``legacy`` (v1.4): bf16 matmul rotation + scalar amax/127 lowering.
++    Only applies when SGLANG_YUE2_INT8_FUSED_QUANT=0.
++    """
++    raw = os.environ.get("SGLANG_YUE2_INT8_QUANT_REF", "exact").strip().lower()
++    if raw in {"exact", "v15", "v1.5"}:
++        return "exact"
++    if raw in {"legacy", "v14", "v1.4"}:
++        return "legacy"
++    raise ValueError(
++        "SGLANG_YUE2_INT8_QUANT_REF must be exact or legacy, got "
++        f"{os.environ.get('SGLANG_YUE2_INT8_QUANT_REF')!r}")
++
++
++def _quantize_activation(x: torch.Tensor, h: torch.Tensor):
++    """Activation reference quantization; exact v1.5 definition by default."""
++    if _activation_quant_ref_mode() == "legacy":
++        return _quantize_activation_legacy(x, h)
++    xb = x.to(torch.bfloat16)
++    nb = xb.shape[-1] // h.shape[0]
++    rot64 = xb.view(1, nb, h.shape[0]).to(torch.float64) @ h.to(torch.float64)
++    rotated = rot64.view(1, -1).to(torch.bfloat16)
++    rb = rotated.view(1, nb, h.shape[0]).float()
++    amax = rb.abs().amax(dim=2, keepdim=True).clamp_min(_SCALE_MIN)
++    scale = (amax.to(torch.float64) / 127.0).float()
++    q = torch.round(rb / scale).clamp(-127, 127).to(torch.int8)
++    return q.view(1, -1), scale.view(-1).float()
++
++
+ def _quantize_activation_fused(x: torch.Tensor, h: torch.Tensor, module_fn):
+     xb = x.to(torch.bfloat16)
+     if xb.numel() != xb.shape[-1] or xb.shape[-1] % h.shape[0]:
+

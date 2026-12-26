@@ -1,0 +1,377 @@
+{
+ "schema": "yue2-qual-v15-int8-numerics-before-after/1",
+ "campaign": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+ "generated_utc": "2026-12-27T06:56:00+08:00",
+ "thresholds_source": "execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json sha256 c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2 (unchanged)",
+ "thresholds": {
+  "scale_relative_diff_max": 1e-06,
+  "quant_code_exact_agreement_min": 0.999,
+  "quant_code_max_abs_diff": 1,
+  "dequant_relative_l2_max": 0.0001,
+  "gemv_bf16_output_exact_agreement_min": 0.99,
+  "gemv_relative_l2_max": 0.001,
+  "forced_replay_rb_top1_agreement_min": 0.99,
+  "forced_replay_rb_relative_l2_max": 0.01
+ },
+ "baseline_old_reference_v14": {
+  "arm": "B0 fused kernel vs v1.4 (original) Python reference arithmetic (bf16 matmul rotation + scalar amax/127 lowering)",
+  "evidence": "analysis/f04/baseline_repro.json (fresh v1.5 reproduction, same arguments as v1.4)",
+  "metrics": {
+   "captured_linear_calls": 2310,
+   "distinct_modules": 165,
+   "K_values": [
+    2048,
+    6144
+   ],
+   "total_codes": 6164480,
+   "total_code_mismatches": 668,
+   "code_exact_agreement": 0.9998916372508305,
+   "scale_max_rel_diff": 1.0587119447791338e-07,
+   "dequant_relative_l2_max": 0.0015184577787294984,
+   "code_max_abs_diff": 1,
+   "by_K": {
+    "2048": {
+     "modules": 140,
+     "codes": 4014080,
+     "mismatches": 394,
+     "scale_max_rel_diff": 1.0587119447791338e-07,
+     "dequant_relative_l2_max": 0.0015184577787294984
+    },
+    "6144": {
+     "modules": 25,
+     "codes": 2150400,
+     "mismatches": 274,
+     "scale_max_rel_diff": 1.0587119447791338e-07,
+     "dequant_relative_l2_max": 0.0008316886960528791
+    }
+   }
+  },
+  "tolerance_check": {
+   "scale_rel_diff_ok": true,
+   "edge_scale_rel_diff_ok": true,
+   "code_agreement_ok": true,
+   "code_max_diff_ok": true,
+   "dequant_rel_l2_ok": false,
+   "gemv_exact_ok": true,
+   "gemv_rel_l2_ok": true
+  },
+  "verdict": "FAIL \u2014 dequant_relative_l2_max 0.0015184577787294984 > 1e-4 (all other kernel_tolerance items PASS)",
+  "inherited_v14_evidence": "execution-v1.4/.../evidence/performance/activation_numerics.json (read-only, not modified)"
+ },
+ "root_cause": {
+  "summary": "no kernel arithmetic bug: 668 code mismatches are reference-side rounding artifacts; 651 scale-only, 17 rotation, 0 unexplained",
+  "total": {
+   "codes": 6164480,
+   "mismatch": 668,
+   "rot_diff": 418,
+   "scale_diff": 2319,
+   "mismatch_rot": 17,
+   "mismatch_scale_only": 651,
+   "mismatch_other": 0
+  },
+  "sim_totals": {
+   "c1_ref_true_div": 17,
+   "c2_exact_rot_only": 651,
+   "c3_exact_rot_true_div": 0,
+   "c4_kernel_with_ref_scale": 17
+  },
+  "block_level": {
+   "diff_ex_ref": 416,
+   "diff_ex_f32mm": 258,
+   "diff_f32mm_ref": 485,
+   "diff_f32mm_k": 257,
+   "diff_ex_k": 7,
+   "amax_ex_ne_k": 0,
+   "sf_ne_td_k": 0,
+   "sp_ne_td_ref": 2319,
+   "sp_ne_recip_ref": 0,
+   "cand_ex_mismatch": 0,
+   "cand_f32mm_mismatch": 22,
+   "cand_ex_deq_max": 0.0,
+   "cand_f32mm_deq_max": 0.0007685081800445914,
+   "cand_ex_scale_ne": 0,
+   "cand_f32mm_scale_ne": 1
+  },
+  "mechanism": "old torch scalar amax/127 is lowered to amax*float32(1/127) (1-ulp scale, 2319/48160 blocks) -> 651 flips; old bf16-matmul rotation differs from the exact fp64 Hadamard transform (416/6,164,480 bf16 values) while the fused butterfly differs at only 7 -> 17 flips. exact rotation + true division -> 0 mismatches."
+ },
+ "corrected_reference_v15_exact": {
+  "definition": "bf16 input -> fp64 normalized Sylvester-Hadamard (same bf16 coefficient matrix) -> one RNE bf16 round -> amax -> correctly-rounded fp32 max(amax,1e-8)/127 -> RNE round-half-even -> clamp [-127,127]",
+  "prereg": "analysis/f04/REFERENCE_CORRECTION_PREREG.md",
+  "evidence": "analysis/f04/corrected_reference_verify.json (original 2310-call capture, same verify script, patched reference only)",
+  "metrics": {
+   "captured_linear_calls": 2310,
+   "distinct_modules": 165,
+   "K_values": [
+    2048,
+    6144
+   ],
+   "total_codes": 6164480,
+   "total_code_mismatches": 0,
+   "code_exact_agreement": 1.0,
+   "scale_max_rel_diff": 0.0,
+   "dequant_relative_l2_max": 0.0,
+   "code_max_abs_diff": 0,
+   "by_K": {
+    "2048": {
+     "modules": 140,
+     "codes": 4014080,
+     "mismatches": 0,
+     "scale_max_rel_diff": 0.0,
+     "dequant_relative_l2_max": 0.0
+    },
+    "6144": {
+     "modules": 25,
+     "codes": 2150400,
+     "mismatches": 0,
+     "scale_max_rel_diff": 0.0,
+     "dequant_relative_l2_max": 0.0
+    }
+   }
+  },
+  "tolerance_check": {
+   "scale_rel_diff_ok": true,
+   "edge_scale_rel_diff_ok": true,
+   "code_agreement_ok": true,
+   "code_max_diff_ok": true,
+   "dequant_rel_l2_ok": true,
+   "gemv_exact_ok": true,
+   "gemv_rel_l2_ok": true
+  },
+  "edge_tests": {
+   "zeros": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "nearzero": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "tiny_below_eps": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "threshold_below": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "threshold_above": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "negative_extreme": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "positive_extreme": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "common": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   },
+   "values_near_scale_threshold": {
+    "scale_max_abs_diff": 0.0,
+    "scale_max_rel_diff": 0.0,
+    "code_mismatch": 0,
+    "code_agreement": 1.0,
+    "dequant_relative_l2": 0.0,
+    "scale_nonfinite": false,
+    "scale_positive": true
+   }
+  },
+  "gemv_same_quant_input": {
+   "modules_checked": 165,
+   "exact_agreement_min": 1.0,
+   "exact_agreement_mean": 1.0,
+   "max_abs_diff_max": 0.0,
+   "relative_l2_max": 0.0,
+   "by_K": {
+    "2048": {
+     "modules": 140,
+     "exact_agreement_min": 1.0,
+     "relative_l2_max": 0.0
+    },
+    "6144": {
+     "modules": 25,
+     "exact_agreement_min": 1.0,
+     "relative_l2_max": 0.0
+    }
+   }
+  },
+  "verdict": "PASS under corrected reference (six kernel_tolerance items)"
+ },
+ "kernel_change": {
+  "production_kernel_changed": false,
+  "b0_kernel_sha256": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+  "extension_version": "12c4e7fc6b19df56",
+  "reference_patch": "E/patches/reference_quant_exact_v15.patch; E/KERNEL_PATCH.diff (no kernel change)",
+  "reference_switch": "SGLANG_YUE2_INT8_QUANT_REF=exact (default) | legacy; quant_dispatch.quant_ref",
+  "b0_int8_h128_sha256": "55bf56014f2a4a7ae261a5828e6791545b4931f25d7d7bfcaa40f43ffe3bbc88",
+  "b1_int8_h128_sha256": "27b2da842329cc33b8e18e499c9b922e3913e54b04d5730db68938015fb764e5"
+ },
+ "extended_verification_partial": {
+  "status": "PARTIAL: 4/4 trajectories completed in first run; the script then crashed on a CPU-vs-CUDA tensor device bug while constructing edge probes, before writing its JSON. A fixed rerun (device bug fixed, also saves captures and mismatch detail) was queued but its GPU-lock waiter was terminated by the queue before acquiring (22:54Z) -> no rerun.",
+  "source": "E/logs/f04_post_diag.log (traj lines of first extended run)",
+  "trajectories": [
+   {
+    "slot": "B_p031_c0",
+    "label": "zh_short",
+    "calls": 2310,
+    "codes": 6164480,
+    "corrected_code_mismatch": 1,
+    "old_code_mismatch": 728
+   },
+   {
+    "slot": "B_p022_c0",
+    "label": "zh_long",
+    "calls": 2310,
+    "codes": 6164480,
+    "corrected_code_mismatch": 0,
+    "old_code_mismatch": 707
+   },
+   {
+    "slot": "B_p120_c0",
+    "label": "en_short",
+    "calls": 2310,
+    "codes": 6164480,
+    "corrected_code_mismatch": 0,
+    "old_code_mismatch": 797
+   },
+   {
+    "slot": "B_p101_c0",
+    "label": "en_long",
+    "calls": 2310,
+    "codes": 6164480,
+    "corrected_code_mismatch": 0,
+    "old_code_mismatch": 864
+   }
+  ],
+  "trajectory_total": {
+   "calls": 9240,
+   "codes": 24657920,
+   "corrected_code_mismatch": 1,
+   "old_code_mismatch": 3096,
+   "corrected_code_agreement": 0.9999999594450789,
+   "old_code_agreement": 0.9998744419642858
+  },
+  "combined_with_original_2310": {
+   "codes": 30822400,
+   "corrected_code_mismatch": 1,
+   "corrected_code_agreement": 0.9999999675560631,
+   "old_code_mismatch": 3764,
+   "old_code_agreement": 0.9998778810215947
+  },
+  "gaps": [
+   "which module/element produced the single corrected-reference mismatch in zh_short (B_p031_c0) is not recorded",
+   "dequant relative L2 for that activation is not recorded",
+   "edge/random boundary probes not completed (fixed script ready)"
+  ],
+  "note": "the one corrected-reference mismatch is in zh_short (B_p031_c0); its module/element/dequant are unmeasured because the fixed rerun did not get the GPU lock."
+ },
+ "b1_candidate_attempt": {
+  "status": "attempted_not_completed",
+  "what": "isolated fp64-butterfly kernel copy analysis/f04/csrc/block_int8_gemv_b1.cu (sha256 f4036ff9...), separate module yue2_int8_block_gemv_b1_f04; NOT production csrc; no production kernel change",
+  "blocked_by": "GPU lock queue: b1 chain (extended rerun + B1 verify + B1 replay) queued 22:43Z, never acquired; waiter terminated 22:54Z by lead queue reorder; time-box expired",
+  "measured": null,
+  "verdict": "no B1 numbers -> no B1 claim; cannot know whether B1 would close the residual forced-replay divergence"
+ },
+ "forced_replay_R_B": {
+  "verdict": {
+   "thresholds": {
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01
+   },
+   "top1_agreement_ok": false,
+   "relative_l2_ok": false,
+   "PASS": false
+  },
+  "thresholds": {
+   "forced_replay_rb_top1_agreement_min": 0.99,
+   "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "top1_match_rate": 0.9617382087970323,
+  "relative_l2_max": 0.059732571278030534,
+  "relative_l2_median": 0.006754032956076345,
+  "first_top1_divergence": {
+   "index": 210,
+   "phase": "abc",
+   "ref_top1": 96750,
+   "cand_top1": 91
+  },
+  "steps": 9435,
+  "old_R_comparisons": {
+   "R_old_vs_B": {
+    "top1_match_rate": 0.9613142554319025,
+    "relative_l2_max": 0.12534165539767772,
+    "first_top1_divergence": {
+     "index": 135,
+     "phase": "abc",
+     "ref_top1": 18,
+     "cand_top1": 16
+    }
+   },
+   "R_old_vs_R": {
+    "top1_match_rate": 0.9580286168521462,
+    "relative_l2_max": 0.0746449613616796,
+    "first_top1_divergence": {
+     "index": 135,
+     "phase": "abc",
+     "ref_top1": 18,
+     "cand_top1": 16
+    }
+   }
+  }
+ },
+ "overall": {
+  "original_reference_comparison_FAIL_retained": true,
+  "corrected_reference_activation_2310_PASS": true,
+  "extended_corrected_reference_mismatch": "1 / 24,657,920 codes (agreement 0.999999959)",
+  "forced_replay_corrected_reference_FAIL": true,
+  "F04_gate_verdict": "FAIL (original thresholds unchanged; forced-replay fails and the old-reference comparison fails)",
+  "thresholds_changed": false,
+  "production_kernel_changed": false,
+  "lossless_claim": null,
+  "note": "A tolerance pass is not a lossless claim. INT8 vs BF16 quality is not claimed from these reference-comparison numbers. The corrected-reference activation-level PASS (2310 calls) does not lift the F04 gate while forced replay fails."
+ }
+}

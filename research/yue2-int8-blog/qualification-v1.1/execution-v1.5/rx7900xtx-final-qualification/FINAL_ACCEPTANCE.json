@@ -1,0 +1,490 @@
+{
+  "schema": "yue2-v15-final-acceptance/1",
+  "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+  "snapshot_utc": "2026-12-26T23:05:00Z",
+  "branch": "validation/yue2-int8-v15-final-qualification",
+  "anchors": {
+    "v1_4": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
+    "v1_3": "d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f",
+    "v1_5_scaffold": "a60e2d233f239a6a568c12a30ee66bf6c7f296b0",
+    "v1_5_final_commit": "SET_BY_LEAD_AT_PUBLICATION",
+    "pr55": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/55",
+    "pr56": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/56",
+    "pr57": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57"
+  },
+  "status_legend": {
+    "PASS": "evidence satisfies the gate; affirmative claim allowed with stated scope",
+    "FAIL": "tested and misses a frozen criterion; only the negative finding is allowed",
+    "BLOCKED": "could not be completed within this environment/authorization",
+    "PENDING": "not finished at snapshot; no verdict claimed",
+    "PASS_WITH_SCOPE": "scoped criterion is satisfied; qualifier mandatory; not equivalent to an unconditional PASS"
+  },
+  "gate_status": {
+    "ENVIRONMENT_PASS": "PASS",
+    "DATA_INTEGRITY_PASS": "PASS",
+    "HIP_GRAPH_PASS": "PENDING",
+    "DEEPSELECT_PASS": "PENDING",
+    "VAE_NUMERICS_PASS": "PENDING",
+    "VAE_PERFORMANCE_MEASURED": "PENDING",
+    "INT8_HARDWARE_PASS": "PASS",
+    "INT8_NUMERICS_PASS": "FAIL",
+    "FORCED_REPLAY_PASS": "FAIL",
+    "NATIVE_PER_PASS": "BLOCKED",
+    "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
+    "Q3O_FULL_PASS": "BLOCKED",
+    "WSB_1920_PASS": "FAIL",
+    "SELECTED_960_PASS": "FAIL",
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
+    "BLOG_CLAIMS_AUDITED": "PASS",
+    "GITHUB_PUBLISHED": "PENDING",
+    "REMOTE_VERIFIED": "PENDING"
+  },
+  "gate_counts": {
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 2,
+    "PENDING": 7,
+    "PASS_WITH_SCOPE": 1,
+    "total": 18
+  },
+  "gates": {
+    "ENVIRONMENT_PASS": {
+      "status": "PASS",
+      "criterion": "F01 environment & history audit PASS; v1.5 environment re-verified on the RX 7900 XTX.",
+      "evidence": [
+        "evidence/v15_environment_verification.json",
+        "F01_ENVIRONMENT_HISTORY_AUDIT.md"
+      ],
+      "detail": "8/8 runtime checks PASS after WSL restart; 0 old-environment libraries; identity AMD Radeon RX 7900 XTX gfx1100; branch based on 2e3b348; no newer remote valid work at audit; v1.3/v1.4 untouched."
+    },
+    "DATA_INTEGRITY_PASS": {
+      "status": "PASS",
+      "criterion": "Independent CPU recompute from raw rows: identity, hashes, counts, selection, metrics; no errors.",
+      "evidence": [
+        "INDEPENDENT_RECOMPUTE.json",
+        "WSB_STATISTICS.json",
+        "WSB_BOOTSTRAP_CI.csv"
+      ],
+      "detail": "verdict PASS_4_OF_5_NO_Q3O, n_errors=0; 384 unique slots / 192 prompt pairs / 1536 ASR repeats / 384 each of PER, SongBench, MuQ-MuLan, AllMusicCaps / 0 Q3O / 192 selected; input hashes recorded. This gate covers integrity of the 4-of-5 snapshot, not Q3O completeness."
+    },
+    "HIP_GRAPH_PASS": {
+      "status": "PENDING",
+      "criterion": "F02 independent per-request HIP-graph replay audit (6 shapes + >=8 consecutive requests) from real worker hooks.",
+      "evidence": [
+        "analysis/f02/state/instrumented/requests_summary.jsonl",
+        "analysis/f02/logs/f02_matrix.log",
+        "analysis/f02/raw/smoke_graph_replay_events.jsonl"
+      ],
+      "detail": "At snapshot the instrumented F02 matrix was still running (warmup, fixed-short, zh full, en full completed; remaining shapes/consecutive schedule pending). Smoke only: hook installed digest c090b684...; 1154 observed==expected AR replays (127 abc + 3 transition + 1024 semantic) + NAR 64/64. Full deliverables HIP_GRAPH_VERIFICATION.*, GRAPH_REPLAY_EVENTS.jsonl, GRAPH_REQUEST_RECONCILIATION.csv were not yet present. No PASS claimed.",
+      "blocker": "F02 matrix in flight at snapshot."
+    },
+    "DEEPSELECT_PASS": {
+      "status": "PENDING",
+      "criterion": "F02 independent DeepSelect/top-k verification; not from a hard-coded response label.",
+      "evidence": [
+        "analysis/f02/ (pending)",
+        "B4_SAFE_REVIEW.md §3"
+      ],
+      "detail": "Response label sampler=deepselect_step_graph is a hard-coded branch label and not proof. The independent evidence is part of F02 and was not complete at snapshot.",
+      "blocker": "F02 in flight."
+    },
+    "VAE_NUMERICS_PASS": {
+      "status": "PENDING",
+      "criterion": "F03 VAE V0 vs V1 numeric thresholds (max_abs<=5e-4, NRMSE<=1e-5, SNR>=80 dB, multires<=1e-4, peak/rms/silence/clip<=1e-4), boundary tests, PCM24 comparison.",
+      "evidence": [
+        "analysis/f03/runs/smoke_v1_boundary1024/worker_result.json",
+        "analysis/f03/logs/smoke_v1.log"
+      ],
+      "detail": "At snapshot only smoke: V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB. Full V0/V1 matrix and deliverables not present. No PASS claimed.",
+      "blocker": "F03 matrix in flight."
+    },
+    "VAE_PERFORMANCE_MEASURED": {
+      "status": "PENDING",
+      "criterion": "F03 cold start, GPU decode latency, GPU-synced steady state, audio write, peak VRAM, WDDM shared, V0/V1 speedup, whole-song contribution.",
+      "evidence": [
+        "analysis/f03/runs/smoke_v1_boundary1024/worker_result.json"
+      ],
+      "detail": "Only smoke timing available at snapshot; no full V0/V1 timing table and no speedup claim.",
+      "blocker": "F03 matrix in flight."
+    },
+    "INT8_HARDWARE_PASS": {
+      "status": "PASS",
+      "criterion": "gfx1100 INT8 hardware path actually used: ISA + runtime dispatch + extension identity.",
+      "evidence": [
+        "INT8_ISA_VERIFICATION.json",
+        "INT8_NUMERICS_RCA.md",
+        "RESULT_APPLICABILITY.md"
+      ],
+      "detail": "Unchanged B0 extension 12c4e7fc6b19df56: device code 16 v_dot4_i32_i8, both gemv_int8_block_kernel and quantize_act_h128 kernel present; .so 37dacb4b..., device 62b4d39c..., object 7289797e...; runtime identity patched_modules=165, dispatch fused. Static ISA, not dynamic per-step call counts; not WMMA."
+    },
+    "INT8_NUMERICS_PASS": {
+      "status": "FAIL",
+      "criterion": "Original kernel_tolerance thresholds unchanged (scale rel <=1e-6; code agreement >=0.999; max code diff <=1; dequant rel L2 <=1e-4; GEMV exact >=0.99; GEMV rel L2 <=1e-3) plus forced replay thresholds >=0.99 / <=0.01.",
+      "evidence": [
+        "NUMERICAL_QUALIFICATION.md",
+        "INT8_NUMERICS_BEFORE_AFTER.json",
+        "INT8_LAYER_ERROR.csv",
+        "INT8_FIRST_DIVERGENCE.json"
+      ],
+      "detail": "The inherited old-reference dequant relative L2 max is 0.00151846 > 1e-4 (FAIL, retained). Corrected exact reference gives 0/6,164,480 code mismatch and dequant L2 0 on 2310 calls (six activation-level items PASS), and extended gives 1/24,657,920; but F04 gate remains FAIL because the old-reference FAIL is retained and forced replay fails. Thresholds not relaxed; no lossless claim.",
+      "blocker": "Frozen original threshold missed; forced replay also FAIL."
+    },
+    "FORCED_REPLAY_PASS": {
+      "status": "FAIL",
+      "criterion": "Forced replay R (corrected reference) vs B0: top1 >=0.99 and relative L2 max <=0.01.",
+      "evidence": [
+        "FORCED_REPLAY_R_B.json",
+        "NUMERICAL_QUALIFICATION.md §5"
+      ],
+      "detail": "B_p187_c0, 9435 steps: top1 0.961738 (<0.99), relative L2 max 0.059733 (>0.01), median 0.006754; first top1 divergence step 210; first nonzero logit diff step 27. old-R vs B top1 0.961314, relL2 0.125342."
+    },
+    "NATIVE_PER_PASS": {
+      "status": "BLOCKED",
+      "criterion": "Native ROCm vLLM PER 1536/1536 on RX 7900 XTX with proof of engine, model load, real audio inference, decoding.",
+      "evidence": [
+        "VLLM_ROCM_BUILD.md",
+        "VLLM_RUNTIME_VERIFICATION.json",
+        "analysis/f05/probe_run.log",
+        "analysis/f05/probe_raw.jsonl"
+      ],
+      "detail": "vLLM 0.19.1 has no ROCm 10.1 wheel (rocm721 only). Isolated vLLM 0.36.0+rocm101/Py3.14 env built; Qwen3ASRForConditionalGeneration loaded in 83.17 s; first real audio fails in audio encoder F.conv2d at qwen3_omni_moe_thinker.py:569 with hipErrorInvalidValue; 20/20 probe attempts failed (EngineDeadError). 0/1536 native repeats; all 1536 ASR repeats are transformers-rocm-fallback.",
+      "blocker": "Audio encoder conv2d hipErrorInvalidValue on vLLM 0.36.0+rocm101; 0.19.1 unavailable on ROCm 10.1."
+    },
+    "ASR_REPRODUCIBILITY_RESOLVED": {
+      "status": "PASS_WITH_SCOPE",
+      "criterion": "F06 attribution + retest of same-audio cross-platform PER difference.",
+      "evidence": [
+        "ASR_DIFFERENCE_RCA.md",
+        "PER_REPRODUCIBILITY.md",
+        "ASR_CROSS_PLATFORM_AUDIT.csv",
+        "analysis/f06/reproducibility_agreement.csv"
+      ],
+      "detail": "Attributed to evaluator patch 0011 inner ASR batch 8->1 + greedy near-tie sensitivity (audio/formula/truncation/model/selection ruled out; truncation explains 1/31). With full v1.4 worker env, D1 (p065_c1 alone) and D2 (original 8-candidate batch) reproduce v1.4 exactly 8/8 slots incl. text; E1 (missing env extras) deterministic but differs 7/8. Scope: attribution and reproducibility. NOT remediated: no single-config 384x4 PER rerun (~5.72 h); env isolation and direct H-side batch8 replay pending; the two ledgers must not be mixed. If 'resolved' is read as a repaired consistent PER, this gate is FAIL/not done.",
+      "blocker": "Remediation not done; env isolation and batch8 replay pending."
+    },
+    "Q3O_FULL_PASS": {
+      "status": "BLOCKED",
+      "criterion": "Q3O 384/384, same model/semantics, missing values not zero-filled.",
+      "evidence": [
+        "Q3O_COVERAGE.json",
+        "Q3O_CAPACITY_RCA.md",
+        "Q3O_PLACEMENT_VERIFICATION.json",
+        "Q3O_RESULTS_B.jsonl"
+      ],
+      "detail": "Q3O 0/384 PENDING. 23.48 GiB free VRAM; frozen planner 13 resident / 35 streamed layers; 35 streamed layers need 39.38 GiB expert weights vs 23.47 GiB WSL RAM and 64 MiB memlock -> stock pinned hybrid infeasible. 13/35 layered load PASS (76 s; 17.46 GiB allocated/17.52 reserved; VmHWM 9.46 GiB; streamed layers stay meta). Disk mmap expert store tensor-level equality PASS. End-to-end single-audio B_p020_c1 probe and 384 scoring not done.",
+      "blocker": "24 GB host RAM / memlock capacity; single-audio disk-hybrid probe pending."
+    },
+    "WSB_1920_PASS": {
+      "status": "FAIL",
+      "criterion": "384 candidates x 5 metrics = 1920 candidate metric values complete.",
+      "evidence": [
+        "WSB_STATISTICS.json",
+        "Q3O_COVERAGE.json",
+        "INDEPENDENT_RECOMPUTE.json"
+      ],
+      "detail": "1536/1920 = 4 of 5 metrics (PER, SongBench, MuQ-MuLan, AllMusicCaps complete; Q3O 0/384 missing). No Q3O zero-fill. Gate FAIL (not PASS)."
+    },
+    "SELECTED_960_PASS": {
+      "status": "FAIL",
+      "criterion": "192 selected prompts x 5 metrics = 960 selected metric values complete.",
+      "evidence": [
+        "WSB_STATISTICS.json",
+        "selected_192_B.csv"
+      ],
+      "detail": "Selected 192/192 prompts exist but carry 768/960 metric values (four-metric selection, Q3O missing). Gate FAIL."
+    },
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": {
+      "status": "PENDING",
+      "criterion": "F10 dedicated R/B ablation (>=10 pairs 1024, >=5 pairs 2048, >=8 natural pairs) + RTF recompute from 384 formal B candidates.",
+      "evidence": [
+        "RTF_FULL_384.csv",
+        "PERFORMANCE_BREAKDOWN.md",
+        "analysis/f10/ABLATION_PREREGISTRATION.json",
+        "analysis/f10/slot_plan.json"
+      ],
+      "detail": "RTF recompute PASS (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; sum wall 81364.538 s / audio 86728.528 s). F10 R/B ablation in flight at snapshot; no PERFORMANCE_ABLATION_R_B.md / PERFORMANCE_CI.json. No v1.5 R/B attribution claim.",
+      "blocker": "F10 ablation in flight at snapshot."
+    },
+    "BLOG_CLAIMS_AUDITED": {
+      "status": "PASS",
+      "criterion": "F11: every blog claim has an ID + status + evidence/recompute; 11 historical issues closed; contribution boundary and licences reviewed; blocklist explicit.",
+      "evidence": [
+        "BLOG_CLAIMS.md",
+        "BLOG_EN.md",
+        "BLOG_ZH.md",
+        "AUTHOR_REVIEW.md",
+        "EVIDENCE_INDEX.md",
+        "TECHNICAL_BRIEF_EN.md",
+        "FINAL_REPORT_ZH.md",
+        "LIMITATIONS.md",
+        "REPRODUCE.md"
+      ],
+      "detail": "This file's deliverable set: claim ledger with VERIFIED/VERIFIED_WITH_SCOPE/UNVERIFIED/FAILED/BLOCKED statuses; 11 issues resolved; hard blocklist; author review; evidence index. Self-audit by the docs teammate; final authority remains raw data."
+    },
+    "GITHUB_PUBLISHED": {
+      "status": "PENDING",
+      "criterion": "F12: commit + push validation/yue2-int8-v15-final-qualification, PR #57 (draft) updated, manifest committed.",
+      "evidence": [
+        "PR #57 draft (https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57)",
+        "MANIFEST_SHA256.txt (to be built)"
+      ],
+      "detail": "Lead-owned F12. At snapshot: branch exists with scaffold commit a60e2d2 and PR #57 is a draft; the v1.5 docs/data commit, manifest and push are not in this snapshot. Do not claim published.",
+      "blocker": "Lead F12 pending."
+    },
+    "REMOTE_VERIFIED": {
+      "status": "PENDING",
+      "criterion": "F12: fresh clone of final SHA from GitHub; verify manifest per-file SHA256, path depth, independent CPU recompute, denominators, identities, doc links/numbers, gate vs raw data, receipt.",
+      "evidence": [
+        "REMOTE_VERIFICATION.json (to be written)"
+      ],
+      "detail": "Lead-owned F12. Not done at snapshot; no claim of remote verification.",
+      "blocker": "Lead F12 pending."
+    }
+  },
+  "independent_judgements": {
+    "ENGINEERING_BLOG_READY": {
+      "verdict": "YES_WITH_SCOPE",
+      "is_ready": true,
+      "scope": "A scoped engineering review draft can enter author/AMD review and, if the scope is accepted, be published as an engineering blog.",
+      "conditions": [
+        "Use only VERIFIED / VERIFIED_WITH_SCOPE claims from BLOG_CLAIMS.md §1.",
+        "Keep all four disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER not achieved; Q3O 0/384; RTF 0.93815 offline not streaming.",
+        "Do not claim lossless/non-inferior; no complete five-metric WSB; no pure 24-GB residency; no AMD/author endorsement; author demo is the authors' official demo, not this run.",
+        "Do not make pending F02 / F03 / F10 outcomes into passed claims; if they complete before publication, update the snapshot, FINAL_ACCEPTANCE and manifest.",
+        "Label W7900D comparisons as separate-machine context (only in the ASR audit / winner-change comparison).",
+        "Complete the lead-owned F12 commit/manifest/remote verification before actual publication."
+      ],
+      "reasons": [
+        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, numeric RCA and ASR attribution are all evidence-backed and explainable.",
+        "The blocked/failed gates are honestly disclosed and the blocklist removes overclaims."
+      ]
+    },
+    "FULL_SCIENTIFIC_QUALIFICATION": {
+      "verdict": "NO",
+      "is_qualified": false,
+      "failed_or_open_gates": [
+        "INT8_NUMERICS_PASS (FAIL)",
+        "FORCED_REPLAY_PASS (FAIL)",
+        "NATIVE_PER_PASS (BLOCKED)",
+        "Q3O_FULL_PASS (BLOCKED)",
+        "WSB_1920_PASS (FAIL)",
+        "SELECTED_960_PASS (FAIL)",
+        "HIP_GRAPH_PASS (PENDING at snapshot)",
+        "DEEPSELECT_PASS (PENDING)",
+        "VAE_NUMERICS_PASS (PENDING)",
+        "VAE_PERFORMANCE_MEASURED (PENDING)",
+        "PERFORMANCE_ATTRIBUTION_COMPLETE (PENDING)"
+      ],
+      "reasons": [
+        "No complete five-metric WildSongBench scoring (Q3O 0/384), so 1920/960 gates fail.",
+        "INT8 numeric gate fails under frozen thresholds (dequant 0.00151846; forced replay 0.961738 / 0.059733).",
+        "Native ROCm vLLM PER not achieved (0/1536 native; all fallback).",
+        "No same-machine BF16 arm; no non-inferiority test.",
+        "F02/F03/F10 were still in flight at snapshot."
+      ],
+      "what_would_close_it": [
+        "Q3O 384/384 on an authorized adequate node (>=48 GB VRAM) or an exact local path.",
+        "INT8 numeric fix+revalidation under the original thresholds, including forced replay.",
+        "Native vLLM PER 1536/1536 or an explicitly authorized evaluator decision.",
+        "F02/F03/F10 gates closed PASS.",
+        "A single-config reproducible PER (5.72 h rerun) and remediation of the evaluator difference."
+      ]
+    },
+    "AMD_PUBLICATION_REVIEW_READY": {
+      "verdict": "NO",
+      "is_ready": false,
+      "reasons": [
+        "Not an AMD-endorsed or author-approved draft; author/AMD confirmation items in AUTHOR_REVIEW.md §4 are unanswered.",
+        "Several scientific gates fail/block (numeric, forced replay, native PER, Q3O, WSB completeness).",
+        "v1.5 publication and remote verification (F12) are pending the lead.",
+        "No AMD legal/licence sign-off; weights CC BY-NC 4.0 (non-commercial).",
+        "Title uses 'AMD Radeon' and 'near-real-time': requires AMD/author agreement and the explicit offline-RTF framing."
+      ],
+      "conditions_for_review": [
+        "Lead completes F12 commit + remote verification.",
+        "Authors/AMD accept the scoped engineering-review framing (four metrics, negative results disclosed) and the licence/citation wording.",
+        "If a full scientific AMD publication is intended, first close the failed/blocked gates above or explicitly narrow the claim in writing."
+      ]
+    }
+  },
+  "failed_gate_claim_guidance": {
+    "INT8_NUMERICS_PASS": {
+      "status": "FAIL",
+      "usable": [
+        "The inherited original dequant rel-L2 0.00151846 > 1e-4 FAIL is disclosed.",
+        "RCA: 651/668 scale-reciprocal rounding + 17/668 rotation rounding.",
+        "Corrected exact reference: 0/6,164,480 mismatch, dequant L2 0.0, six activation-level kernel_tolerance items PASS (scope: reference path only; production B0 unchanged).",
+        "Extended 1/24,657,920 (1/30,822,400 combined), partial.",
+        "Same-quantized-input GEMV exact 1.0; ISA 16 v_dot4_i32_i8."
+      ],
+      "delete_or_scope": [
+        "DELETE 'lossless', 'non-inferior', 'numeric gate passed', 'all thresholds passed'.",
+        "SCOPE the corrected-reference pass to the six kernel_tolerance items; never as a pass of the whole F04 gate."
+      ]
+    },
+    "FORCED_REPLAY_PASS": {
+      "status": "FAIL",
+      "usable": [
+        "Top-1 0.961738 < 0.99, rel-L2 max 0.059733 > 0.01, median 0.006754, first top-1 divergence step 210; old-R failure numbers.",
+        "Disclose as a negative numeric finding."
+      ],
+      "delete_or_scope": [
+        "DELETE any 'R/B equivalent' or 'forced replay passed' claim."
+      ]
+    },
+    "NATIVE_PER_PASS": {
+      "status": "BLOCKED",
+      "usable": [
+        "vLLM 0.36.0+rocm101 build + Qwen3-ASR load 83.17 s; first real-audio audio-encoder F.conv2d hipErrorInvalidValue; 20/20 probes failed.",
+        "vLLM 0.19.1 unavailable for ROCm 10.1 (rocm721 only).",
+        "All 1536 ASR repeats are transformers-rocm-fallback."
+      ],
+      "delete_or_scope": [
+        "DELETE 'native vLLM PER', 'official native evaluator', any claim of evaluator equivalence.",
+        "SCOPE all per/ASR numbers to the transformers-rocm-fallback backend and its evaluator config."
+      ]
+    },
+    "Q3O_FULL_PASS": {
+      "status": "BLOCKED",
+      "usable": [
+        "Q3O 0/384 PENDING, never zero-filled.",
+        "Capacity arithmetic 39.38 GiB streamed experts vs 23.47 GiB host RAM; 13/35 load PASS; disk store tensor-level equality PASS; single-audio probe pending.",
+        "Q3O_FULL_PASS is BLOCKED."
+      ],
+      "delete_or_scope": [
+        "DELETE five-metric WSB conclusions, any Q3O mean, '1920/1920', '960/960'.",
+        "SCOPE the selection to a four-metric selection."
+      ]
+    },
+    "WSB_1920_PASS": {
+      "status": "FAIL",
+      "usable": [
+        "Four-metric tables for all 384 and selected 192, with n=384/n=192 and the 'four of five' caveat; 1536 ASR repeats; CI table; diagnostics."
+      ],
+      "delete_or_scope": [
+        "DELETE 'full WildSongBench', '1920/1920', any implication Q3O exists.",
+        "SCOPE all quality statements to four metrics, descriptive, single campaign."
+      ]
+    },
+    "SELECTED_960_PASS": {
+      "status": "FAIL",
+      "usable": [
+        "Selected-192 four-metric aggregates; four-metric selection rule and its caveat."
+      ],
+      "delete_or_scope": [
+        "DELETE 'five-metric selected 192', '960/960'."
+      ]
+    },
+    "ASR_REPRODUCIBILITY_RESOLVED": {
+      "status": "PASS_WITH_SCOPE",
+      "usable": [
+        "223/31/12/72.3935; 57/2; attribution to evaluator patch 0011 batch 8→1 + near-tie; D1/D2 exact reproduction 8/8; E1 env sensitivity."
+      ],
+      "delete_or_scope": [
+        "DELETE 'the 31 PER differences were fixed', 'ledgers comparable', 'single-config rerun done'.",
+        "SCOPE: attribution and reproducibility only; remediation not done; no mixing of ledgers."
+      ]
+    },
+    "HIP_GRAPH_PASS": {
+      "status": "PENDING",
+      "usable": [
+        "Smoke only: hook digest c090b684...; 1154 observed==expected AR replays (127+3+1024) + NAR 64/64 (smoke not gate).",
+        "Response labels are code-path labels, not counters."
+      ],
+      "delete_or_scope": [
+        "DELETE 'HIP Graph fully verified' until HIP_GRAPH_VERIFICATION and the full matrix exist."
+      ]
+    },
+    "DEEPSELECT_PASS": {
+      "status": "PENDING",
+      "usable": [
+        "Response sampler label is a hard-coded branch label; independent verification is part of F02 pending."
+      ],
+      "delete_or_scope": [
+        "DELETE any 'DeepSelect verified' claim before F02 completes."
+      ]
+    },
+    "VAE_NUMERICS_PASS": {
+      "status": "PENDING",
+      "usable": [
+        "Smoke only: V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB."
+      ],
+      "delete_or_scope": [
+        "DELETE any v1.5 VAE PASS/bit-identical/speedup claim until VAE_NUMERICS exists."
+      ]
+    },
+    "VAE_PERFORMANCE_MEASURED": {
+      "status": "PENDING",
+      "usable": [
+        "Smoke timing only."
+      ],
+      "delete_or_scope": [
+        "DELETE any v1.5 VAE speedup or whole-song RTF contribution claim before the matrix exists."
+      ]
+    },
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": {
+      "status": "PENDING",
+      "usable": [
+        "RTF recompute from the 384 formal B candidates (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; 81364.538 s / 86728.528 s).",
+        "Stage breakdown and supervised accounting."
+      ],
+      "delete_or_scope": [
+        "DELETE any v1.5 R/B speedup or attribution claim until F10 completes; never use W7900D 1.2326x/1.1217x as v1.5 whole-song speedup."
+      ]
+    },
+    "GITHUB_PUBLISHED": {
+      "status": "PENDING",
+      "usable": [
+        "PR #57 is a draft on branch validation/yue2-int8-v15-final-qualification; scaffold a60e2d2."
+      ],
+      "delete_or_scope": [
+        "DELETE 'published', 'merged', 'remote verified' before lead F12."
+      ]
+    },
+    "REMOTE_VERIFIED": {
+      "status": "PENDING",
+      "usable": [
+        "Nothing yet."
+      ],
+      "delete_or_scope": [
+        "DELETE 'fresh clone verified' before lead F12."
+      ]
+    }
+  },
+  "hard_blocklist": [
+    "INT8 H128 is lossless / non-inferior / no quality loss",
+    "numeric gate passed / all numeric thresholds pass",
+    "forced replay R/B passed",
+    "native ROCm vLLM PER completed / official native evaluator equivalent",
+    "all five WildSongBench metrics complete / 1920:1920 / 960:960 / any Q3O mean",
+    "all 384 candidates ended EOS/EOS",
+    "pure 24 GB VRAM residency / WDDM shared counted as dedicated VRAM",
+    "W7900D fixed-request speedup is a whole-song speedup / INT8 vs BF16 speedup",
+    "HIP Graph verified from a response label alone",
+    "INT8 GEMV is B4-Safe rows=1 in the locked INT8 path",
+    "INT8 dot4 instructions are WMMA",
+    "AMD-endorsed / AMD-certified / author-approved publication / upstream merged",
+    "the authors' demo is this RX 7900 XTX run's output",
+    "the 31 cross-platform PER differences were fixed / a consistent 384x4 PER rerun was done",
+    "the WSB numbers are a BF16-vs-INT8 quality comparison or human preference result",
+    "pending F02/F03/F10 results presented as passed"
+  ],
+  "residual_uncertainty": [
+    "F02 HIP graph/DeepSelect matrix and F03 VAE matrix and F10 R/B ablation were in flight at snapshot (all PENDING).",
+    "F04 corrected-reference activation pass is reference-path evidence; forced replay fails; extended run partial (1 mismatch detail and boundary probes missing); B1 not measured.",
+    "F06 env isolation and direct H-side batch8 replay pending; not remediated (no 5.72 h single-config PER rerun).",
+    "F05 native vLLM failed at audio-encoder F.conv2d hipErrorInvalidValue; no native inference; vLLM 0.36.0 != specified 0.19.1.",
+    "F07 Q3O 0/384; single-audio disk-hybrid equivalence probe pending; full 384 timing not measured.",
+    "No same-machine BF16 arm; no non-inferiority test; no human listening study.",
+    "WDDM shared spill (5.88 GiB for B_p187 c1; 157/384 torch peak reserved >24,576 MiB); no pure 24 GB residency.",
+    "v1.5 did not re-run generation; 384 B0 ledger inherited from v1.4 (same hashes).",
+    "v1.5 final commit, manifest, remote verification are lead-owned F12 and pending at snapshot."
+  ],
+  "publication_prerequisites": [
+    "Lead completes F12 commit/push/PR#57/manifest and fresh-clone remote verification.",
+    "Author/AMD review answers the items in AUTHOR_REVIEW.md §4 and agrees on scope, title, licences/citations.",
+    "All four headline disclosures remain in any published version.",
+    "Any later F02/F03/F10 evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication."
+  ],
+  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision."
+}

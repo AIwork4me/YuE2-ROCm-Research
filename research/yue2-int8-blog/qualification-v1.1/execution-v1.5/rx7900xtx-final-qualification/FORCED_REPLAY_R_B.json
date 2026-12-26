@@ -1,0 +1,239 @@
+{
+ "schema": "yue2-qual-v15-forced-replay-R-B/1",
+ "campaign": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+ "trajectory": {
+  "slot": "B_p187_c0",
+  "trajectory_dir": "/home/rocm/yue2-int8-blog-1.4/state-v14/wsb/candidates/B/B_p187_c0",
+  "sequence_tokens": 9435,
+  "abc_tokens": 2435,
+  "semantic_tokens": 6998,
+  "sequence_sha256": "d2df21dbecb3d6c7f2c370b5a45e86974f9600bd25bb260bb6f1a75e4672c71f",
+  "prefix_sha256": "a8c732be56f14030a746f90c045c6629e3e1464a9ced66e7240ee3c03a37d74b"
+ },
+ "arms": {
+  "R": "corrected Python activation quantization reference: patched int8_h128._quantize_activation (fp64 rotation, correctly-rounded fp32 scale), SGLANG_YUE2_INT8_FUSED_QUANT=0",
+  "B": "fused B0 HIP activation quantization kernel quantize_act_h128, SGLANG_YUE2_INT8_FUSED_QUANT=1 (kernel unchanged, ext 12c4e7fc6b19df56)",
+  "R_old": "v1.4 reference arithmetic (bf16 matmul rotation + scalar amax/127 reciprocal multiply); old reference evaluated through a local monkeypatch worker only; not a production state"
+ },
+ "thresholds": {
+  "forced_replay_rb_top1_agreement_min": 0.99,
+  "forced_replay_rb_relative_l2_max": 0.01
+ },
+ "R_B": {
+  "ref_arm": "R",
+  "cand_arm": "B",
+  "sequence_sha256_equal": true,
+  "prefix_sha256_equal": true,
+  "steps": 9435,
+  "first_top1_divergence": {
+   "index": 210,
+   "phase": "abc",
+   "ref_top1": 96750,
+   "cand_top1": 91
+  },
+  "top1_match_rate": 0.9617382087970323,
+  "top5_overlap_mean": 0.9703232644409115,
+  "max_abs_diff": 0.796875,
+  "relative_l2_max": 0.059732571278030534,
+  "relative_l2_median": 0.006754032956076345,
+  "phases": {
+   "abc": {
+    "n": 2435,
+    "max_abs_diff_max": 0.796875,
+    "relative_l2_median": 0.0068397145633673625,
+    "relative_l2_max": 0.059732571278030534,
+    "top1_match_rate": 0.995482546201232,
+    "top5_overlap_mean": 0.9909650924024641,
+    "ref_time_median_s": 0.022621,
+    "cand_time_median_s": 0.014662
+   },
+   "transition": {
+    "n": 2,
+    "max_abs_diff_max": 0.125,
+    "relative_l2_median": 0.021340668963828403,
+    "relative_l2_max": 0.03313824687712248,
+    "top1_match_rate": 1.0,
+    "top5_overlap_mean": 1.0,
+    "ref_time_median_s": 0.0241005,
+    "cand_time_median_s": 0.016267499999999997
+   },
+   "semantic": {
+    "n": 6998,
+    "max_abs_diff_max": 0.5,
+    "relative_l2_median": 0.00672238438542053,
+    "relative_l2_max": 0.049461330376047885,
+    "top1_match_rate": 0.9499857102029151,
+    "top5_overlap_mean": 0.963132323521006,
+    "ref_time_median_s": 0.028508,
+    "cand_time_median_s": 0.020654
+   }
+  },
+  "ref_step_time_median_s": 0.0269695,
+  "cand_step_time_median_s": 0.019112499999999998,
+  "step_time_ratio_ref_over_cand": 1.4110922171353828,
+  "greedy_sequence_equal": false
+ },
+ "verdict": {
+  "thresholds": {
+   "forced_replay_rb_top1_agreement_min": 0.99,
+   "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "top1_agreement_ok": false,
+  "relative_l2_ok": false,
+  "PASS": false
+ },
+ "old_reference_comparisons": {
+  "R_old_vs_B": {
+   "ref_arm": "R",
+   "cand_arm": "B",
+   "sequence_sha256_equal": true,
+   "prefix_sha256_equal": true,
+   "steps": 9435,
+   "first_top1_divergence": {
+    "index": 135,
+    "phase": "abc",
+    "ref_top1": 18,
+    "cand_top1": 16
+   },
+   "top1_match_rate": 0.9613142554319025,
+   "top5_overlap_mean": 0.9707472178060413,
+   "max_abs_diff": 0.5,
+   "relative_l2_max": 0.12534165539767772,
+   "relative_l2_median": 0.006813781973841405,
+   "phases": {
+    "abc": {
+     "n": 2435,
+     "max_abs_diff_max": 0.5,
+     "relative_l2_median": 0.007134002450894377,
+     "relative_l2_max": 0.12534165539767772,
+     "top1_match_rate": 0.9958932238193019,
+     "top5_overlap_mean": 0.9918685831622176,
+     "ref_time_median_s": 0.01833,
+     "cand_time_median_s": 0.014662
+    },
+    "transition": {
+     "n": 2,
+     "max_abs_diff_max": 0.15625,
+     "relative_l2_median": 0.008258768167786765,
+     "relative_l2_max": 0.012143328060233976,
+     "top1_match_rate": 1.0,
+     "top5_overlap_mean": 1.0,
+     "ref_time_median_s": 0.019794,
+     "cand_time_median_s": 0.016267499999999997
+    },
+    "semantic": {
+     "n": 6998,
+     "max_abs_diff_max": 0.4990234375,
+     "relative_l2_median": 0.00674383505012765,
+     "relative_l2_max": 0.045530574941985064,
+     "top1_match_rate": 0.9492712203486711,
+     "top5_overlap_mean": 0.9633895398685339,
+     "ref_time_median_s": 0.024251,
+     "cand_time_median_s": 0.020654
+    }
+   },
+   "ref_step_time_median_s": 0.0227675,
+   "cand_step_time_median_s": 0.019112499999999998,
+   "step_time_ratio_ref_over_cand": 1.191236102027469,
+   "greedy_sequence_equal": false
+  },
+  "R_old_vs_R": {
+   "ref_arm": "R",
+   "cand_arm": "R",
+   "sequence_sha256_equal": true,
+   "prefix_sha256_equal": true,
+   "steps": 9435,
+   "first_top1_divergence": {
+    "index": 135,
+    "phase": "abc",
+    "ref_top1": 18,
+    "cand_top1": 16
+   },
+   "top1_match_rate": 0.9580286168521462,
+   "top5_overlap_mean": 0.969263381028087,
+   "max_abs_diff": 0.65625,
+   "relative_l2_max": 0.0746449613616796,
+   "relative_l2_median": 0.006813512562392577,
+   "phases": {
+    "abc": {
+     "n": 2435,
+     "max_abs_diff_max": 0.65625,
+     "relative_l2_median": 0.00708311040148616,
+     "relative_l2_max": 0.0746449613616796,
+     "top1_match_rate": 0.9946611909650924,
+     "top5_overlap_mean": 0.9921149897330597,
+     "ref_time_median_s": 0.01833,
+     "cand_time_median_s": 0.022621
+    },
+    "transition": {
+     "n": 2,
+     "max_abs_diff_max": 0.1875,
+     "relative_l2_median": 0.01805295421679351,
+     "relative_l2_max": 0.02414465543451201,
+     "top1_match_rate": 1.0,
+     "top5_overlap_mean": 1.0,
+     "ref_time_median_s": 0.019794,
+     "cand_time_median_s": 0.0241005
+    },
+    "semantic": {
+     "n": 6998,
+     "max_abs_diff_max": 0.4814453125,
+     "relative_l2_median": 0.006730336329874395,
+     "relative_l2_max": 0.05667722187891679,
+     "top1_match_rate": 0.9452700771649043,
+     "top5_overlap_mean": 0.9613032294941413,
+     "ref_time_median_s": 0.024251,
+     "cand_time_median_s": 0.028508
+    }
+   },
+   "ref_step_time_median_s": 0.0227675,
+   "cand_step_time_median_s": 0.0269695,
+   "step_time_ratio_ref_over_cand": 0.8441943677116742,
+   "greedy_sequence_equal": false
+  }
+ },
+ "step_time_median_s": {
+  "R": 0.0269695,
+  "B": 0.019112499999999998,
+  "R_old": 0.0227675
+ },
+ "worker_meta": {
+  "R": {
+   "load_seconds": 10.5376,
+   "prefill_seconds": 0.585937,
+   "sequence_tokens": 9435,
+   "vocab": 184704
+  },
+  "B": {
+   "load_seconds": 17.3094,
+   "prefill_seconds": 0.541655,
+   "sequence_tokens": 9435,
+   "vocab": 184704
+  },
+  "R_old": {
+   "load_seconds": 9.9553,
+   "prefill_seconds": 0.714019,
+   "sequence_tokens": 9435,
+   "vocab": 184704
+  }
+ },
+ "posthoc": {
+  "first_nonzero_logit_diff_step_R_B": 27,
+  "steps_with_any_logit_diff_R_B": 9408,
+  "steps_total": 9435,
+  "first_nonzero_diff": {
+   "max_abs_diff": 0.0625,
+   "relative_l2": 0.0035756658762693405,
+   "n_diff_elements": 66954,
+   "vocab": 184704
+  },
+  "note": "R(exact) and B0 logits are bit-identical for steps 0-26, then diverge after the first rare fp32-butterfly boundary event; consistent with the 7/6,164,480 exact-vs-kernel bf16 boundary count on the standard capture (0 code flips there) and 1/24,657,920 on the extended capture. See INT8_NUMERICS_RCA.md section 10."
+ },
+ "b1_candidate_attempt": {
+  "status": "attempted_not_completed",
+  "blocked_by": "GPU lock queue; waiter terminated 22:54Z before lock; time-box expired",
+  "production_kernel_changed": false,
+  "measured": null
+ },
+ "verdict_note": "Forced replay thresholds (0.99 / 0.01) FAIL under the corrected exact reference. Old-reference FAIL retained; original thresholds unchanged. Not a lossless claim."
+}

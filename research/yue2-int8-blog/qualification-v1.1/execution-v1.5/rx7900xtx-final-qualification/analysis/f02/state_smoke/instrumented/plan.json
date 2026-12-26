@@ -1,0 +1,42 @@
+[
+ {
+  "req_id": "f02_warmup",
+  "coverage": "warmup",
+  "prompt": "upstream",
+  "seed": 999001,
+  "abc_max_tokens": 128,
+  "semantic_max_tokens": 1024,
+  "ode_steps": 32,
+  "profile": false
+ },
+ {
+  "req_id": "f02_short_01",
+  "coverage": "fixed_short",
+  "prompt": "upstream",
+  "seed": 831001,
+  "abc_max_tokens": 128,
+  "semantic_max_tokens": 1024,
+  "ode_steps": 32,
+  "profile": false
+ },
+ {
+  "req_id": "f02_trace_capture",
+  "coverage": "deepelect_trace_probe_capture",
+  "prompt": "upstream",
+  "seed": 831001,
+  "abc_max_tokens": 8,
+  "semantic_max_tokens": 16,
+  "ode_steps": 32,
+  "profile": false
+ },
+ {
+  "req_id": "f02_trace_01",
+  "coverage": "deepelect_trace_probe",
+  "prompt": "upstream",
+  "seed": 831001,
+  "abc_max_tokens": 8,
+  "semantic_max_tokens": 16,
+  "ode_steps": 32,
+  "profile": true
+ }
+]

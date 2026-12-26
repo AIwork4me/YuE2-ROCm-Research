@@ -1,0 +1,395 @@
+	.amdgcn_target "amdgcn-amd-amdhsa--gfx1100"
+	.amdhsa_code_object_version 5
+	.text
+	.globl	_bmm_outer_product_kernel       ; -- Begin function _bmm_outer_product_kernel
+	.p2align	8
+	.type	_bmm_outer_product_kernel,@function
+_bmm_outer_product_kernel:              ; @_bmm_outer_product_kernel
+.Lfunc_begin0:
+	.file	1 "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/_native/ops/bmm_outer_product" "triton_kernels.py"
+	.loc	1 27 0                          ; triton_kernels.py:27:0
+	.cfi_sections .debug_frame
+	.cfi_startproc
+; %bb.0:
+	.cfi_escape 0x0f, 0x04, 0x30, 0x36, 0xe9, 0x02 ; CFA is 0 in private_wave aspace
+	.cfi_undefined 16
+	s_load_b32 s9, s[0:1], 0x1c
+.Ltmp0:
+	.loc	1 50 13 prologue_end            ; triton_kernels.py:50:13
+	s_abs_i32 s5, s15
+	v_mov_b32_e32 v2, 0
+.Ltmp1:
+	.file	2 "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/triton/language" "standard.py"
+	.loc	2 43 13                         ; standard.py:43:13 @[ triton_kernels.py:46:14 ]
+	s_waitcnt lgkmcnt(0)
+	s_add_i32 s2, s9, 31
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+	.loc	2 43 12 is_stmt 0               ; standard.py:43:12 @[ triton_kernels.py:46:14 ]
+	s_ashr_i32 s3, s2, 31
+	s_lshr_b32 s3, s3, 27
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+	s_add_i32 s2, s2, s3
+	s_ashr_i32 s10, s2, 5
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+.Ltmp2:
+	.loc	1 50 13 is_stmt 1               ; triton_kernels.py:50:13
+	s_abs_i32 s2, s10
+	v_cvt_f32_u32_e32 v1, s2
+	s_sub_i32 s4, 0, s2
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_2) | instid1(VALU_DEP_1)
+	v_rcp_f32_e32 v1, v1
+	s_waitcnt_depctr depctr_va_vdst(0)
+	v_mul_f32_e32 v1, 0x4f7ffffe, v1
+	v_cvt_u32_f32_e32 v1, v1
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_2) | instid1(SALU_CYCLE_1)
+	v_readfirstlane_b32 s3, v1
+	.loc	1 55 28                         ; triton_kernels.py:55:28
+	v_and_b32_e32 v1, 31, v0
+	.loc	1 50 13                         ; triton_kernels.py:50:13
+	s_mul_i32 s4, s4, s3
+	s_mul_hi_u32 s4, s3, s4
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(SKIP_4) | instid1(SALU_CYCLE_1)
+	s_add_i32 s3, s3, s4
+	s_xor_b32 s4, s15, s10
+	s_mul_hi_u32 s3, s5, s3
+	s_ashr_i32 s8, s4, 31
+	s_mul_i32 s6, s3, s2
+	s_sub_i32 s4, s5, s6
+	s_add_i32 s5, s3, 1
+	s_sub_i32 s6, s4, s2
+	s_cmp_ge_u32 s4, s2
+	s_cselect_b32 s3, s5, s3
+	s_cselect_b32 s4, s6, s4
+	s_add_i32 s11, s3, 1
+	s_cmp_ge_u32 s4, s2
+	s_load_b128 s[4:7], s[0:1], 0x8
+	s_cselect_b32 s11, s11, s3
+	s_load_b64 s[2:3], s[0:1], 0x24
+	s_xor_b32 s11, s11, s8
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+	s_sub_i32 s8, s11, s8
+	.loc	1 51 14                         ; triton_kernels.py:51:14
+	s_mul_i32 s10, s8, s10
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+	s_sub_i32 s10, s15, s10
+	.loc	1 55 10                         ; triton_kernels.py:55:10
+	v_lshl_or_b32 v1, s10, 5, v1
+	s_delay_alu instid0(VALU_DEP_1)
+	.loc	1 58 14                         ; triton_kernels.py:58:14
+	v_cmp_gt_i32_e32 vcc_lo, s9, v1
+	.loc	1 61 9                          ; triton_kernels.py:61:9
+	s_and_saveexec_b32 s9, vcc_lo
+	s_cbranch_execz .LBB0_2
+; %bb.1:
+	.loc	1 0 9 is_stmt 0                 ; triton_kernels.py:0:9
+	s_clause 0x1
+	s_load_b32 s10, s[0:1], 0x20
+	s_load_b64 s[0:1], s[0:1], 0x0
+	.loc	1 61 17                         ; triton_kernels.py:61:17
+	v_ashrrev_i32_e32 v2, 31, v1
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_2) | instid1(SALU_CYCLE_1)
+	v_lshlrev_b64 v[2:3], 2, v[1:2]
+	.loc	1 61 25                         ; triton_kernels.py:61:25
+	s_waitcnt lgkmcnt(0)
+	s_mul_i32 s10, s8, s10
+	.loc	1 61 17                         ; triton_kernels.py:61:17
+	s_ashr_i32 s11, s10, 31
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
+	s_lshl_b64 s[10:11], s[10:11], 2
+	s_add_u32 s0, s0, s10
+	s_addc_u32 s1, s1, s11
+	v_add_co_u32 v2, s0, s0, v2
+	s_delay_alu instid0(VALU_DEP_1)
+	v_add_co_ci_u32_e64 v3, null, s1, v3, s0
+	.loc	1 61 9                          ; triton_kernels.py:61:9
+	global_load_b32 v2, v[2:3], off
+.LBB0_2:
+	.loc	1 0 9                           ; triton_kernels.py:0:9
+	s_or_b32 exec_lo, exec_lo, s9
+	.loc	1 62 25 is_stmt 1               ; triton_kernels.py:62:25
+	s_waitcnt lgkmcnt(0)
+	s_mul_i32 s0, s8, s2
+	.loc	1 68 19                         ; triton_kernels.py:68:19
+	s_mul_i32 s8, s8, s3
+	.loc	1 62 17                         ; triton_kernels.py:62:17
+	s_ashr_i32 s1, s0, 31
+	.loc	1 67 5                          ; triton_kernels.py:67:5
+	s_mov_b32 s3, 0x31027000
+	.loc	1 62 17                         ; triton_kernels.py:62:17
+	s_lshl_b64 s[0:1], s[0:1], 2
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(SKIP_4) | instid1(VALU_DEP_1)
+	s_add_u32 s0, s4, s0
+	s_addc_u32 s1, s5, s1
+	.loc	1 62 9 is_stmt 0                ; triton_kernels.py:62:9
+	s_load_b32 s2, s[0:1], 0x0
+	.loc	1 67 5 is_stmt 1                ; triton_kernels.py:67:5
+	v_and_b32_e32 v0, 0x60, v0
+	s_and_b32 s1, s7, 0xffff
+	v_cmp_eq_u32_e64 s0, 0, v0
+	v_add_lshl_u32 v0, v1, s8, 2
+	s_and_b32 vcc_lo, s0, vcc_lo
+	s_mov_b32 s0, s6
+	s_delay_alu instid0(VALU_DEP_1)
+	v_cndmask_b32_e32 v0, 0x80000000, v0, vcc_lo
+	.loc	1 64 11                         ; triton_kernels.py:64:11
+	s_waitcnt vmcnt(0) lgkmcnt(0)
+	v_mul_f32_e32 v1, s2, v2
+	.loc	1 67 5                          ; triton_kernels.py:67:5
+	s_mov_b32 s2, 0x7ffffffe
+	buffer_store_b32 v1, v0, s[0:3], 0 offen
+	.loc	1 27 1                          ; triton_kernels.py:27:1
+	s_endpgm
+.Ltmp3:
+.Lfunc_end0:
+	.size	_bmm_outer_product_kernel, .Lfunc_end0-_bmm_outer_product_kernel
+	.cfi_endproc
+	.section	.rodata,"a",@progbits
+	.p2align	6, 0x0
+	.amdhsa_kernel _bmm_outer_product_kernel
+		.amdhsa_group_segment_fixed_size 0
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_kernarg_size 64
+		.amdhsa_user_sgpr_count 15
+		.amdhsa_user_sgpr_dispatch_ptr 0
+		.amdhsa_user_sgpr_queue_ptr 0
+		.amdhsa_user_sgpr_kernarg_segment_ptr 1
+		.amdhsa_user_sgpr_dispatch_id 0
+		.amdhsa_user_sgpr_private_segment_size 0
+		.amdhsa_wavefront_size32 1
+		.amdhsa_uses_dynamic_stack 0
+		.amdhsa_enable_private_segment 0
+		.amdhsa_system_sgpr_workgroup_id_x 1
+		.amdhsa_system_sgpr_workgroup_id_y 0
+		.amdhsa_system_sgpr_workgroup_id_z 0
+		.amdhsa_system_sgpr_workgroup_info 0
+		.amdhsa_system_vgpr_workitem_id 0
+		.amdhsa_next_free_vgpr 4
+		.amdhsa_next_free_sgpr 16
+		.amdhsa_reserve_vcc 1
+		.amdhsa_float_round_mode_32 0
+		.amdhsa_float_round_mode_16_64 0
+		.amdhsa_float_denorm_mode_32 3
+		.amdhsa_float_denorm_mode_16_64 3
+		.amdhsa_dx10_clamp 1
+		.amdhsa_ieee_mode 1
+		.amdhsa_fp16_overflow 0
+		.amdhsa_workgroup_processor_mode 1
+		.amdhsa_memory_ordered 1
+		.amdhsa_forward_progress 1
+		.amdhsa_shared_vgpr_count 0
+		.amdhsa_inst_pref_size ((instprefsize(.Lfunc_end0-_bmm_outer_product_kernel)<<4)&1008)>>4
+		.amdhsa_exception_fp_ieee_invalid_op 0
+		.amdhsa_exception_fp_denorm_src 0
+		.amdhsa_exception_fp_ieee_div_zero 0
+		.amdhsa_exception_fp_ieee_overflow 0
+		.amdhsa_exception_fp_ieee_underflow 0
+		.amdhsa_exception_fp_ieee_inexact 0
+		.amdhsa_exception_int_div_zero 0
+	.end_amdhsa_kernel
+	.text
+                                        ; -- End function
+	.set .L_bmm_outer_product_kernel.num_vgpr, 4
+	.set .L_bmm_outer_product_kernel.num_agpr, 0
+	.set .L_bmm_outer_product_kernel.numbered_sgpr, 16
+	.set .L_bmm_outer_product_kernel.num_named_barrier, 0
+	.set .L_bmm_outer_product_kernel.private_seg_size, 0
+	.set .L_bmm_outer_product_kernel.uses_vcc, 1
+	.set .L_bmm_outer_product_kernel.uses_flat_scratch, 0
+	.set .L_bmm_outer_product_kernel.has_dyn_sized_stack, 0
+	.set .L_bmm_outer_product_kernel.has_recursion, 0
+	.set .L_bmm_outer_product_kernel.has_indirect_call, 0
+	.section	.AMDGPU.csdata,"",@progbits
+; Kernel info:
+; codeLenInByte = 456
+; TotalNumSgprs: 18
+; NumVgprs: 4
+; ScratchSize: 0
+; MemoryBound: 0
+; FloatMode: 240
+; IeeeMode: 1
+; LDSByteSize: 0 bytes/workgroup (compile time only)
+; SGPRBlocks: 0
+; VGPRBlocks: 0
+; NumSGPRsForWavesPerEU: 18
+; NumVGPRsForWavesPerEU: 4
+; Occupancy: 16
+; WaveLimiterHint : 0
+; COMPUTE_PGM_RSRC2:SCRATCH_EN: 0
+; COMPUTE_PGM_RSRC2:USER_SGPR: 15
+; COMPUTE_PGM_RSRC2:TRAP_HANDLER: 0
+; COMPUTE_PGM_RSRC2:TGID_X_EN: 1
+; COMPUTE_PGM_RSRC2:TGID_Y_EN: 0
+; COMPUTE_PGM_RSRC2:TGID_Z_EN: 0
+; COMPUTE_PGM_RSRC2:TIDIG_COMP_CNT: 0
+	.text
+	.p2alignl 7, 3214868480
+	.fill 96, 4, 3214868480
+	.section	.AMDGPU.gpr_maximums,"",@progbits
+	.set amdgpu.max_num_vgpr, 0
+	.set amdgpu.max_num_agpr, 0
+	.set amdgpu.max_num_sgpr, 0
+	.set amdgpu.max_num_named_barrier, 0
+	.text
+	.section	.debug_abbrev,"",@progbits
+	.byte	1                               ; Abbreviation Code
+	.byte	17                              ; DW_TAG_compile_unit
+	.byte	1                               ; DW_CHILDREN_yes
+	.byte	37                              ; DW_AT_producer
+	.byte	14                              ; DW_FORM_strp
+	.byte	19                              ; DW_AT_language
+	.byte	5                               ; DW_FORM_data2
+	.byte	3                               ; DW_AT_name
+	.byte	14                              ; DW_FORM_strp
+	.byte	16                              ; DW_AT_stmt_list
+	.byte	23                              ; DW_FORM_sec_offset
+	.byte	27                              ; DW_AT_comp_dir
+	.byte	14                              ; DW_FORM_strp
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	2                               ; Abbreviation Code
+	.byte	46                              ; DW_TAG_subprogram
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	3                               ; DW_AT_name
+	.byte	14                              ; DW_FORM_strp
+	.byte	32                              ; DW_AT_inline
+	.byte	11                              ; DW_FORM_data1
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	3                               ; Abbreviation Code
+	.byte	46                              ; DW_TAG_subprogram
+	.byte	1                               ; DW_CHILDREN_yes
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	49                              ; DW_AT_abstract_origin
+	.byte	19                              ; DW_FORM_ref4
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	4                               ; Abbreviation Code
+	.byte	29                              ; DW_TAG_inlined_subroutine
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	49                              ; DW_AT_abstract_origin
+	.byte	19                              ; DW_FORM_ref4
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	88                              ; DW_AT_call_file
+	.byte	11                              ; DW_FORM_data1
+	.byte	89                              ; DW_AT_call_line
+	.byte	11                              ; DW_FORM_data1
+	.byte	87                              ; DW_AT_call_column
+	.byte	11                              ; DW_FORM_data1
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	0                               ; EOM(3)
+	.section	.debug_info,"",@progbits
+.Lcu_begin0:
+	.long	.Ldebug_info_end0-.Ldebug_info_start0 ; Length of Unit
+.Ldebug_info_start0:
+	.short	4                               ; DWARF version number
+	.long	.debug_abbrev                   ; Offset Into Abbrev. Section
+	.byte	8                               ; Address Size (in bytes)
+	.byte	1                               ; Abbrev [1] 0xb:0x4c DW_TAG_compile_unit
+	.long	.Linfo_string0                  ; DW_AT_producer
+	.short	2                               ; DW_AT_language
+	.long	.Linfo_string1                  ; DW_AT_name
+	.long	.Lline_table_start0             ; DW_AT_stmt_list
+	.long	.Linfo_string2                  ; DW_AT_comp_dir
+	.quad	.Lfunc_begin0                   ; DW_AT_low_pc
+	.long	.Lfunc_end0-.Lfunc_begin0       ; DW_AT_high_pc
+	.byte	2                               ; Abbrev [2] 0x2a:0x6 DW_TAG_subprogram
+	.long	.Linfo_string3                  ; DW_AT_name
+	.byte	1                               ; DW_AT_inline
+	.byte	3                               ; Abbrev [3] 0x30:0x26 DW_TAG_subprogram
+	.quad	.Lfunc_begin0                   ; DW_AT_low_pc
+	.long	.Lfunc_end0-.Lfunc_begin0       ; DW_AT_high_pc
+	.long	42                              ; DW_AT_abstract_origin
+	.byte	4                               ; Abbrev [4] 0x41:0x14 DW_TAG_inlined_subroutine
+	.long	42                              ; DW_AT_abstract_origin
+	.quad	.Ltmp1                          ; DW_AT_low_pc
+	.long	.Ltmp2-.Ltmp1                   ; DW_AT_high_pc
+	.byte	1                               ; DW_AT_call_file
+	.byte	46                              ; DW_AT_call_line
+	.byte	14                              ; DW_AT_call_column
+	.byte	0                               ; End Of Children Mark
+	.byte	0                               ; End Of Children Mark
+.Ldebug_info_end0:
+	.section	.debug_str,"MS",@progbits,1
+.Linfo_string0:
+	.asciz	"triton"                        ; string offset=0 ; triton
+.Linfo_string1:
+	.asciz	"triton_kernels.py"             ; string offset=7 ; triton_kernels.py
+.Linfo_string2:
+	.asciz	"/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/_native/ops/bmm_outer_product" ; string offset=25 ; /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/_native/ops/bmm_outer_product
+.Linfo_string3:
+	.asciz	"_bmm_outer_product_kernel"     ; string offset=141 ; _bmm_outer_product_kernel
+	.section	".note.GNU-stack","",@progbits
+	.amdgpu_metadata
+---
+amdhsa.kernels:
+  - .args:
+      - .address_space:  global
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .offset:         24
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         28
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         32
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         36
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         40
+        .size:           4
+        .value_kind:     by_value
+      - .address_space:  global
+        .offset:         48
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         56
+        .size:           8
+        .value_kind:     global_buffer
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 64
+    .max_flat_workgroup_size: 128
+    .name:           _bmm_outer_product_kernel
+    .private_segment_fixed_size: 0
+    .sgpr_count:     18
+    .sgpr_spill_count: 0
+    .symbol:         _bmm_outer_product_kernel.kd
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     4
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+amdhsa.target:   amdgcn-amd-amdhsa--gfx1100
+amdhsa.version:
+  - 1
+  - 2
+...
+
+	.end_amdgpu_metadata
+	.section	.debug_line,"",@progbits
+.Lline_table_start0:

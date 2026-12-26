@@ -1,0 +1,377 @@
+=== post_diag start 2026-12-26T22:26:50Z ===
+[1] corrected verify 22:26:50
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 310/628 [00:00<00:00, 3098.61it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 4089.74it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:27:06.274000 563170 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:27:06.274000 563170 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:27:06.284000 563170 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:27:06.284000 563170 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+{
+  "out": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/corrected_reference_verify.json",
+  "captured": 2310,
+  "real": {
+    "total_codes": 6164480,
+    "total_code_mismatches": 0,
+    "code_exact_agreement": 1.0,
+    "scale_max_rel_diff": 0.0,
+    "dequant_relative_l2_max": 0.0,
+    "code_max_abs_diff": 0,
+    "by_K": {
+      "2048": {
+        "modules": 140,
+        "codes": 4014080,
+        "mismatches": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "6144": {
+        "modules": 25,
+        "codes": 2150400,
+        "mismatches": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      }
+    },
+    "worst_modules": [
+      {
+        "key": "0.q",
+        "layer": 0,
+        "alias": "q",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "0.k",
+        "layer": 0,
+        "alias": "k",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "0.o",
+        "layer": 0,
+        "alias": "o",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "0.gate",
+        "layer": 0,
+        "alias": "gate",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "0.up",
+        "layer": 0,
+        "alias": "up",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "0.down",
+        "layer": 0,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "1.q",
+        "layer": 1,
+        "alias": "q",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "1.k",
+        "layer": 1,
+        "alias": "k",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "1.o",
+        "layer": 1,
+        "alias": "o",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      },
+      {
+        "key": "1.gate",
+        "layer": 1,
+        "alias": "gate",
+        "phase": "abc",
+        "K": 2048,
+        "scale_max_rel_diff": 0.0,
+        "code_mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2": 0.0
+      }
+    ]
+  },
+  "gemv": {
+    "modules_checked": 165,
+    "exact_agreement_min": 1.0,
+    "exact_agreement_mean": 1.0,
+    "max_abs_diff_max": 0.0,
+    "relative_l2_max": 0.0,
+    "by_K": {
+      "2048": {
+        "modules": 140,
+        "exact_agreement_min": 1.0,
+        "relative_l2_max": 0.0
+      },
+      "6144": {
+        "modules": 25,
+        "exact_agreement_min": 1.0,
+        "relative_l2_max": 0.0
+      }
+    }
+  },
+  "tol": {
+    "scale_rel_diff_ok": true,
+    "edge_scale_rel_diff_ok": true,
+    "code_agreement_ok": true,
+    "code_max_diff_ok": true,
+    "dequant_rel_l2_ok": true,
+    "gemv_exact_ok": true,
+    "gemv_rel_l2_ok": true
+  }
+}
+corrected_verify rc=0 22:27:13
+[2] extended verify 22:27:13
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 295/628 [00:00<00:00, 2942.01it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 3834.55it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:27:24.414000 563395 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:27:24.414000 563395 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:27:24.426000 563395 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:27:24.426000 563395 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+traj B_p031_c0 zh_short 2310 codes 6164480 corr_mis 1 old_mis 728 12.3
+traj B_p022_c0 zh_long 2310 codes 6164480 corr_mis 0 old_mis 707 16.1
+traj B_p120_c0 en_short 2310 codes 6164480 corr_mis 0 old_mis 797 19.8
+traj B_p101_c0 en_long 2310 codes 6164480 corr_mis 0 old_mis 864 24.3
+Traceback (most recent call last):
+  File "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/f04_extended_verify.py", line 221, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/f04_extended_verify.py", line 160, in main
+    "sparse_one_2048": torch.zeros((1, 2048), device="cuda", dtype=torch.bfloat16).index_fill_(1, torch.tensor([0]), 1.0),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+extended_verify rc=1 22:27:45
+[3] forced replay B 22:27:45
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  36%|███▋      | 229/628 [00:00<00:00, 2273.61it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 3477.90it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:28:08.284000 563561 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:28:08.284000 563561 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:28:08.399000 563561 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:28:08.399000 563561 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+B replay 256/9435
+B replay 512/9435
+B replay 768/9435
+B replay 1024/9435
+B replay 1280/9435
+B replay 1536/9435
+B replay 1792/9435
+B replay 2048/9435
+B replay 2304/9435
+B replay 2560/9435
+B replay 2816/9435
+B replay 3072/9435
+B replay 3328/9435
+B replay 3584/9435
+B replay 3840/9435
+B replay 4096/9435
+B replay 4352/9435
+B replay 4608/9435
+B replay 4864/9435
+B replay 5120/9435
+B replay 5376/9435
+B replay 5632/9435
+B replay 5888/9435
+B replay 6144/9435
+B replay 6400/9435
+B replay 6656/9435
+B replay 6912/9435
+B replay 7168/9435
+B replay 7424/9435
+B replay 7680/9435
+B replay 7936/9435
+B replay 8192/9435
+B replay 8448/9435
+B replay 8704/9435
+B replay 8960/9435
+B replay 9216/9435
+{"arm": "B", "steps": 9435, "median_s": 0.019112499999999998, "load_s": 17.3094}
+replay_B rc=0 22:31:35
+[3] forced replay R 22:31:35
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:   3%|▎         | 16/628 [00:00<00:04, 127.01it/s]Loading weights:   5%|▍         | 30/628 [00:00<00:04, 129.96it/s]Loading weights:   8%|▊         | 51/628 [00:00<00:03, 160.40it/s]Loading weights:  12%|█▏        | 75/628 [00:00<00:02, 189.79it/s]Loading weights:  16%|█▌        | 101/628 [00:00<00:02, 200.74it/s]Loading weights:  21%|██▏       | 134/628 [00:00<00:02, 234.68it/s]Loading weights:  25%|██▌       | 160/628 [00:00<00:01, 240.68it/s]Loading weights:  29%|██▉       | 185/628 [00:00<00:01, 228.15it/s]Loading weights:  33%|███▎      | 208/628 [00:01<00:02, 203.92it/s]Loading weights:  37%|███▋      | 230/628 [00:01<00:01, 207.59it/s]Loading weights:  41%|████      | 258/628 [00:01<00:01, 223.83it/s]Loading weights:  45%|████▌     | 283/628 [00:01<00:01, 228.43it/s]Loading weights:  49%|████▉     | 307/628 [00:01<00:01, 226.38it/s]Loading weights:  53%|█████▎    | 330/628 [00:01<00:01, 207.40it/s]Loading weights:  58%|█████▊    | 367/628 [00:01<00:01, 249.99it/s]Loading weights:  70%|██████▉   | 438/628 [00:01<00:00, 374.88it/s]Loading weights: 100%|██████████| 628/628 [00:01<00:00, 347.33it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:31:50.194000 564149 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:31:50.194000 564149 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:31:50.205000 564149 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:31:50.205000 564149 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+R replay 256/9435
+R replay 512/9435
+R replay 768/9435
+R replay 1024/9435
+R replay 1280/9435
+R replay 1536/9435
+R replay 1792/9435
+R replay 2048/9435
+R replay 2304/9435
+R replay 2560/9435
+R replay 2816/9435
+R replay 3072/9435
+R replay 3328/9435
+R replay 3584/9435
+R replay 3840/9435
+R replay 4096/9435
+R replay 4352/9435
+R replay 4608/9435
+R replay 4864/9435
+R replay 5120/9435
+R replay 5376/9435
+R replay 5632/9435
+R replay 5888/9435
+R replay 6144/9435
+R replay 6400/9435
+R replay 6656/9435
+R replay 6912/9435
+R replay 7168/9435
+R replay 7424/9435
+R replay 7680/9435
+R replay 7936/9435
+R replay 8192/9435
+R replay 8448/9435
+R replay 8704/9435
+R replay 8960/9435
+R replay 9216/9435
+{"arm": "R", "steps": 9435, "median_s": 0.0269695, "load_s": 10.5376}
+replay_R rc=0 22:36:31
+[3] forced replay R_old (SGLANG_YUE2_INT8_QUANT_REF=legacy) 22:36:31
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 237/628 [00:00<00:00, 2367.14it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 3507.04it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:36:45.035000 564946 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:36:45.035000 564946 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:36:45.091000 564946 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:36:45.091000 564946 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+R replay 256/9435
+R replay 512/9435
+R replay 768/9435
+R replay 1024/9435
+R replay 1280/9435
+R replay 1536/9435
+R replay 1792/9435
+R replay 2048/9435
+R replay 2304/9435
+R replay 2560/9435
+R replay 2816/9435
+R replay 3072/9435
+R replay 3328/9435
+R replay 3584/9435
+R replay 3840/9435
+R replay 4096/9435
+R replay 4352/9435
+R replay 4608/9435
+R replay 4864/9435
+R replay 5120/9435
+R replay 5376/9435
+R replay 5632/9435
+R replay 5888/9435
+R replay 6144/9435
+R replay 6400/9435
+R replay 6656/9435
+R replay 6912/9435
+R replay 7168/9435
+R replay 7424/9435
+R replay 7680/9435
+R replay 7936/9435
+R replay 8192/9435
+R replay 8448/9435
+R replay 8704/9435
+R replay 8960/9435
+R replay 9216/9435
+{"arm": "R", "steps": 9435, "median_s": 0.0227675, "load_s": 9.9553}
+replay_R_old rc=0 22:40:47
+[4] compare 22:40:47
+R_B {'top1_match_rate': 0.9617382087970323, 'relative_l2_max': 0.059732571278030534, 'relative_l2_median': 0.006754032956076345, 'max_abs_diff': 0.796875, 'first_top1_divergence': {'index': 210, 'phase': 'abc', 'ref_top1': 96750, 'cand_top1': 91}, 'greedy_sequence_equal': False, 'steps': 9435}
+Rold_B {'top1_match_rate': 0.9613142554319025, 'relative_l2_max': 0.12534165539767772, 'relative_l2_median': 0.006813781973841405, 'max_abs_diff': 0.5, 'first_top1_divergence': {'index': 135, 'phase': 'abc', 'ref_top1': 18, 'cand_top1': 16}, 'greedy_sequence_equal': False, 'steps': 9435}
+Rold_R {'top1_match_rate': 0.9580286168521462, 'relative_l2_max': 0.0746449613616796, 'relative_l2_median': 0.006813512562392577, 'max_abs_diff': 0.65625, 'first_top1_divergence': {'index': 135, 'phase': 'abc', 'ref_top1': 18, 'cand_top1': 16}, 'greedy_sequence_equal': False, 'steps': 9435}
+{
+ "thresholds": {
+  "forced_replay_rb_top1_agreement_min": 0.99,
+  "forced_replay_rb_relative_l2_max": 0.01
+ },
+ "top1_agreement_ok": false,
+ "relative_l2_ok": false,
+ "PASS": false
+}
+compare rc=0 22:41:07
+=== post_diag done 2026-12-26T22:41:07Z ===

@@ -1,12 +1,40 @@
-# YuE2 INT8 1.5 — SCOREBOARD (living)
+# YuE2 INT8 1.5 — SCOREBOARD (living snapshot)
 
-| quantity | inherited v1.4 local | v1.5 target | v1.5 verified |
-|---|---:|---:|---:|
-| Generation B | 384 | 384 | 0 |
-| ASR repeats | 1536 | 1536 | 0 |
-| Candidate metric values | 1536 | 1920 | 0 |
-| Selected prompts | 192 | 192 | 0 |
-| Selected metric values | 768 | 960 | 0 |
-| Q3O values | 0 | 384 | 0 |
+**Updated UTC:** 2026-12-26T23:05:00Z · **Campaign:** YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION
+**Branch:** validation/yue2-int8-v15-final-qualification (base 2e3b348; PR #57 draft) · **Evidence root:** E
+**Status:** review snapshot; F02/F03/F10 in flight; F12 (publish) lead-owned.
 
-No fake zeros: not-yet-evaluated is PENDING. Inherited v1.4 numbers are frozen evidence, not v1.5 PASS.
+## Coverage (v1.5 re-audit of the inherited v1.4 B0 ledger)
+
+| quantity | v1.4 ledger | v1.5 target | v1.5 verified | gate |
+|---|---:|---:|---:|---|
+| Generation B | 384 | 384 | **384** (inherited B0, re-audited) | — (covered) |
+| ASR repeats | 1536 | 1536 | **1536** (all `transformers-rocm-fallback`) | — (covered) |
+| Candidate metric values | 1536 | 1920 | **1536** | `WSB_1920_PASS` = **FAIL** |
+| Selected prompts | 192 | 192 | **192** (four-metric selection) | — (covered) |
+| Selected metric values | 768 | 960 | **768** | `SELECTED_960_PASS` = **FAIL** |
+| Q3O values | 0 | 384 | **0 — PENDING, not zero-filled** | `Q3O_FULL_PASS` = **BLOCKED** |
+
+No fake zeros: not-yet-evaluated is PENDING. Inherited v1.4 numbers are frozen evidence, not a v1.5 PASS where the gate fails.
+**EOS correction:** 376/384 ABC EOS, 378/384 semantic EOS; 10 candidates hit at least one generation cap (3 selected). "All 384 EOS/EOS" is wrong.
+
+## Gate snapshot (18 gates)
+
+| status | gates |
+|---|---|
+| **PASS (4)** | ENVIRONMENT_PASS, DATA_INTEGRITY_PASS, INT8_HARDWARE_PASS, BLOG_CLAIMS_AUDITED |
+| **PASS_WITH_SCOPE (1)** | ASR_REPRODUCIBILITY_RESOLVED (attribution + D1/D2 reproduction; NOT remediated) |
+| **FAIL (4)** | INT8_NUMERICS_PASS, FORCED_REPLAY_PASS, WSB_1920_PASS, SELECTED_960_PASS |
+| **BLOCKED (2)** | NATIVE_PER_PASS, Q3O_FULL_PASS |
+| **PENDING (7)** | HIP_GRAPH_PASS, DEEPSELECT_PASS, VAE_NUMERICS_PASS, VAE_PERFORMANCE_MEASURED, PERFORMANCE_ATTRIBUTION_COMPLETE, GITHUB_PUBLISHED, REMOTE_VERIFIED |
+
+Judgements (details `FINAL_ACCEPTANCE.json`): ENGINEERING_BLOG_READY = YES_WITH_SCOPE; FULL_SCIENTIFIC_QUALIFICATION = NO; AMD_PUBLICATION_REVIEW_READY = NO.
+
+## Headline numbers (single snapshot; RX 7900 XTX only)
+
+- Offline weighted RTF **0.93815195**, P50 0.910882, P95 1.106166, mean 0.921264; RTF<1 308/384; Σwall 81,364.538 s / Σaudio 86,728.528 s. Not streaming.
+- All-384: micro PER 37.616932% (inflated by retained ASR truncation; not a quality estimate), SongBench 6.709830, MuQ-MuLan 0.501164, AllMusicCaps 0.405755, Q3O PENDING.
+- Selected-192 (four-metric): micro PER 17.406889%, SongBench 6.716364, MuQ-MuLan 0.504464, AllMusicCaps 0.410076, Q3O PENDING.
+- INT8 numeric gate: dequant rel L2 max **0.00151846 > 1e-4 (FAIL)**; corrected reference 0/6,164,480 mismatch; forced replay top-1 **0.961738** < 0.99, rel-L2 max **0.059733** > 0.01 (FAIL).
+- Native ROCm vLLM PER: 0/1536 (vLLM 0.36.0 load → audio encoder F.conv2d hipErrorInvalidValue). ASR = transformers-rocm-fallback.
+- Q3O 0/384 (BLOCKED). 

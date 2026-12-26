@@ -1,0 +1,49 @@
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:10:27.365000 555101 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:10:27.365000 555101 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+diag extension built 0.1372852325439453
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:   1%|▏         | 9/628 [00:00<00:06, 88.77it/s]Loading weights:   3%|▎         | 18/628 [00:00<00:15, 38.79it/s]Loading weights:   4%|▍         | 27/628 [00:00<00:12, 48.93it/s]Loading weights:   5%|▌         | 34/628 [00:00<00:11, 52.05it/s]Loading weights:   7%|▋         | 43/628 [00:00<00:09, 59.49it/s]Loading weights:   8%|▊         | 50/628 [00:00<00:09, 62.09it/s]Loading weights:  10%|█         | 65/628 [00:01<00:07, 79.62it/s]Loading weights:  13%|█▎        | 81/628 [00:01<00:05, 100.32it/s]Loading weights:  15%|█▍        | 94/628 [00:01<00:05, 103.47it/s]Loading weights:  17%|█▋        | 105/628 [00:01<00:05, 87.93it/s]Loading weights:  18%|█▊        | 115/628 [00:01<00:06, 85.13it/s]Loading weights:  20%|█▉        | 125/628 [00:01<00:05, 85.98it/s]Loading weights:  21%|██▏       | 135/628 [00:01<00:05, 83.06it/s]Loading weights:  24%|██▎       | 149/628 [00:01<00:05, 89.69it/s]Loading weights:  25%|██▌       | 159/628 [00:02<00:06, 71.05it/s]Loading weights:  27%|██▋       | 169/628 [00:02<00:06, 74.23it/s]Loading weights:  29%|██▉       | 182/628 [00:02<00:05, 86.35it/s]Loading weights:  31%|███       | 192/628 [00:02<00:05, 80.82it/s]Loading weights:  32%|███▏      | 201/628 [00:02<00:06, 64.61it/s]Loading weights:  34%|███▍      | 212/628 [00:02<00:05, 72.84it/s]Loading weights:  36%|███▌      | 225/628 [00:02<00:04, 81.81it/s]Loading weights:  38%|███▊      | 241/628 [00:03<00:04, 81.55it/s]Loading weights:  40%|███▉      | 250/628 [00:03<00:04, 79.42it/s]Loading weights:  41%|████▏     | 260/628 [00:03<00:04, 82.30it/s]Loading weights:  43%|████▎     | 270/628 [00:03<00:04, 84.66it/s]Loading weights:  45%|████▍     | 282/628 [00:03<00:04, 84.54it/s]Loading weights:  47%|████▋     | 293/628 [00:03<00:03, 90.01it/s]Loading weights:  48%|████▊     | 304/628 [00:03<00:03, 84.98it/s]Loading weights:  52%|█████▏    | 324/628 [00:04<00:03, 100.75it/s]Loading weights:  54%|█████▍    | 339/628 [00:04<00:02, 102.38it/s]Loading weights:  56%|█████▌    | 350/628 [00:04<00:02, 104.00it/s]Loading weights:  57%|█████▋    | 361/628 [00:04<00:02, 100.77it/s]Loading weights:  60%|█████▉    | 374/628 [00:04<00:02, 105.69it/s]Loading weights:  61%|██████▏   | 385/628 [00:04<00:02, 87.29it/s] Loading weights:  64%|██████▍   | 402/628 [00:04<00:02, 100.31it/s]Loading weights:  66%|██████▋   | 417/628 [00:04<00:02, 104.87it/s]Loading weights:  68%|██████▊   | 428/628 [00:05<00:02, 89.61it/s] Loading weights:  70%|██████▉   | 438/628 [00:05<00:02, 86.18it/s]Loading weights: 100%|██████████| 628/628 [00:05<00:00, 119.23it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:10:40.129000 555101 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:10:40.129000 555101 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:10:40.138000 555101 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:10:40.138000 555101 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+captured 2310 activations 18.977500200271606
+seq 0 t 19.1
+first divergence at seq 11 1.down flat 4041
+seq 200 t 19.6
+seq 400 t 20.1
+seq 600 t 20.5
+seq 800 t 21.0
+seq 1000 t 21.5
+seq 1200 t 22.0
+seq 1400 t 22.6
+seq 1600 t 23.2
+seq 1800 t 23.8
+seq 2000 t 24.3
+seq 2200 t 24.9
+{
+ "schema": "yue2-qual-v15-int8-mechanism-summary/1",
+ "captures": 2310,
+ "total": {
+  "codes": 6164480,
+  "mismatch": 668,
+  "rot_diff": 418,
+  "scale_diff": 2319,
+  "mismatch_rot": 17,
+  "mismatch_scale_only": 651,
+  "mismatch_other": 0
+ },
+ "sim_totals": {
+  "c1_ref_true_div": 17,
+  "c2_exact_rot_only": 651,
+  "c3_exact_rot_true_div": 0,
+  "c4_kernel_with_ref_scale": 17
+ },
+ "first_divergence_seq": 11
+}
+diag rc=0

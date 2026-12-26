@@ -1,0 +1,84 @@
+{
+ "schema": "yue2-v15-f06-summary/1",
+ "workstream": "F06 cross-platform ASR consistency (independent recompute, RCA, reproducibility experiment, truncation analysis)",
+ "completed_utc": "2026-12-26T22:54:46.402Z",
+ "status": "COMPLETE_WITH_PENDING_FOLLOWUPS",
+ "verdict": "31 PER differences + 2 winner flips among the 223 audio-identical slots are explained by evaluator configuration change 0011 (inner ASR batch 8->1) plus near-tie sensitivity of greedy Qwen3-ASR decoding; full v1.4 worker environment reproduces v1.4 exactly (D1 alone + D2 original 8-candidate batch, 8/8); E1 (probe env missing OMP_NUM_THREADS=8 / FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE) gave deterministic but different values; truncation is not causal; not remediated (needs a fresh single-config 384x4 PER pass, ~5.7h measured).",
+ "claims_confirmed": {
+  "slots": 384,
+  "audio_identical_all3": 223,
+  "per_diff_among_identical": 31,
+  "gt_1pp_among_identical": 12,
+  "gt_5pp_among_identical": 5,
+  "max_pp_diff": 72.3935389133627,
+  "max_pp_diff_slot": "B_p085_c1",
+  "prompts_both_candidates_identical": 57,
+  "winner_flips_among_57": [
+   75,
+   114
+  ],
+  "v13_truncated_4of4_candidates": 15,
+  "v14_truncated_4of4_candidates": 20,
+  "repeats_identical_within_candidate_both_runs": true
+ },
+ "experiments": {
+  "e1_trial1": {
+   "env": "probe env (no OMP=8, no FLASH flag)",
+   "group": "focus8",
+   "wsb_rocm_asr_batch": 1,
+   "load_s": 13.7,
+   "group_s": 353.1,
+   "match_D_per": "1/8 (B_p085_c1 only)",
+   "match_H_per": "0/8",
+   "equals_trial2": "8/8 exact"
+  },
+  "e1_trial2": {
+   "env": "probe env",
+   "group": "focus8",
+   "wsb_rocm_asr_batch": 1,
+   "load_s": 13.8,
+   "group_s": 345.1
+  },
+  "d1": {
+   "env": "full v1.4 worker env",
+   "group": "B_p065_c1 alone",
+   "wsb_rocm_asr_batch": 1,
+   "load_s": 13.1,
+   "group_s": 75.3,
+   "match_D_per": "1/1 exact (51.2476%, 534 edits, 1111 hyp, 590 tok, text equal)"
+  },
+  "d2": {
+   "env": "full v1.4 worker env",
+   "group": "original v1.4 8-candidate batch for p065 (p039,p040,p044,p065)",
+   "wsb_rocm_asr_batch": 1,
+   "load_s": 11.7,
+   "group_s": 363.7,
+   "match_D_per": "8/8 exact",
+   "match_H_per": "4/8 (the H==D ones)"
+  },
+  "iso_omp": "PENDING (f06_iso_env waiter queued; did not run before report)",
+  "iso_flash": "PENDING (same waiter)",
+  "batch8_full_env": "PENDING (not run; GPU queue)"
+ },
+ "deliverables": {
+  "ASR_CROSS_PLATFORM_AUDIT.csv": "384 rows, 60 cols, one per slot; hashes, PER, edits, repeats, truncation, empty, winner flags",
+  "ASR_TRUNCATION_ANALYSIS.csv": "71 rows = 35 truncated + 15 empty union + top10/bottom10 PER per run",
+  "ASR_DIFFERENCE_RCA.md": "RCA, attribution, residual uncertainty, corrected-PER requirements",
+  "PER_REPRODUCIBILITY.md": "protocol, machine identity, seeds, results, agreement table references",
+  "analysis/f06/winner_flips.csv": "the 2 in-scope winner flips (p075, p114)",
+  "analysis/f06/winner_flips_all56.csv": "all 56 prompt winner changes over 192 (context)",
+  "analysis/f06/reproducibility_agreement.csv": "25 new results (E1 x2, D1, D2) vs D/H with match flags",
+  "analysis/f06/summary_stats.json": "counts/lists from the recompute",
+  "analysis/f06/claim_checks.json": "all claim assertions PASS",
+  "analysis/f06/v14_batch_groups.json": "recovered 58 v1.4 batch_seconds groups",
+  "analysis/f06/_v13_batch_hypothesis.json": "hypothesized 49 v1.3 batches (from generation order + RECOVERY_LOG 4,12,...,384)",
+  "analysis/f06/F06_DELIVERABLES_SHA256.json": "sha256 manifest"
+ },
+ "gaps": [
+  "ISO-OMP / ISO-FLASH env isolation pending (queued waiter; 2x~90s when lock free)",
+  "batch8 full-env replay pending (would directly confirm patch 0011 -> H values)",
+  "H transcripts are not in the public ledger (counts only)",
+  "H evaluator working state not preserved (asr_internal_batch absent; pre-0011 inference)",
+  "v1.4 duplicated re-scores (6 candidates) overwrote receipts; equality unknown"
+ ]
+}

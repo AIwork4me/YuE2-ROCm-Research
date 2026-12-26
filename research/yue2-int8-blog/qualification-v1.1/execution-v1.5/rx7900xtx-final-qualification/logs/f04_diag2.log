@@ -1,0 +1,40 @@
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:26:29.358000 562994 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:26:29.358000 562994 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 265/628 [00:00<00:00, 2637.93it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 3755.32it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:26:37.536000 562994 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:26:37.536000 562994 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:26:37.549000 562994 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:26:37.549000 562994 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+captured 2310 11.933876514434814
+seq 0 12.1
+seq 400 13.4
+seq 800 14.7
+seq 1200 16.1
+seq 1600 17.6
+seq 2000 19.0
+{
+ "total": {
+  "diff_ex_ref": 416,
+  "diff_ex_f32mm": 258,
+  "diff_f32mm_ref": 485,
+  "diff_f32mm_k": 257,
+  "diff_ex_k": 7,
+  "amax_ex_ne_k": 0,
+  "sf_ne_td_k": 0,
+  "sp_ne_td_ref": 2319,
+  "sp_ne_recip_ref": 0,
+  "cand_ex_mismatch": 0,
+  "cand_f32mm_mismatch": 22,
+  "cand_ex_deq_max": 0.0,
+  "cand_f32mm_deq_max": 0.0007685081800445914,
+  "cand_ex_scale_ne": 0,
+  "cand_f32mm_scale_ne": 1
+ },
+ "detail7": 7
+}

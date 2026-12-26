@@ -1,15 +1,39 @@
 {
   "schema": "yue2-v15-recovery-checkpoint/1",
-  "updated_utc": "2026-12-26T22:02:39.811Z",
+  "updated_utc": "2026-12-26T23:05:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "base_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
-  "phase": "PHASE0_COMPLETE_EXECUTION_STARTED",
+  "phase": "PHASE1_EXECUTION_IN_PROGRESS",
   "completed": [
     "E00 Phase0 snapshot",
-    "PREREGISTRATION_V15.json",
-    "MISSION.md",
-    "branch created"
+    "PREREGISTRATION_V15",
+    "MISSION.md (F11 doc set)",
+    "F01 audit PASS",
+    "v15 env verification 8/8",
+    "baseline independent recompute (PASS_4_OF_5_NO_Q3O)",
+    "RTF recompute",
+    "PERFORMANCE_BREAKDOWN.md",
+    "v15 branch pushed, PR #57 draft created",
+    "F04 numerics RCA + corrected reference + forced replay FAIL (NUMERICAL_QUALIFICATION.md, INT8_NUMERICS_RCA.md, INT8_NUMERICS_BEFORE_AFTER.json, FORCED_REPLAY_R_B.json, INT8_ISA_VERIFICATION.json, RESULT_APPLICABILITY.md)",
+    "F06 ASR difference RCA + reproducibility probe (ASR_DIFFERENCE_RCA.md, PER_REPRODUCIBILITY.md, audit CSVs)",
+    "F05 native vLLM build + runtime verify + engine probe failure (VLLM_ROCM_BUILD.md, VLLM_RUNTIME_VERIFICATION.json)",
+    "F07 Q3O capacity RCA + load test + disk store (Q3O_CAPACITY_RCA.md, Q3O_PLACEMENT_VERIFICATION.json, Q3O_COVERAGE.json)",
+    "F08/F09 WSB recompute + bootstrap (WSB_STATISTICS.json, WSB_BOOTSTRAP_CI.csv, INDEPENDENT_RECOMPUTE.json, WSB_FULL_RESULTS.md)",
+    "F11 docs snapshot: BLOG_ZH.md, BLOG_EN.md, BLOG_CLAIMS.md, AUTHOR_REVIEW.md, EVIDENCE_INDEX.md, TECHNICAL_BRIEF_EN.md, FINAL_REPORT_ZH.md, LIMITATIONS.md, REPRODUCE.md, FINAL_ACCEPTANCE.json"
   ],
-  "gpu_state": "idle",
-  "next_action": "start E01/F04/F06/F02 workstreams"
+  "gpu_state": "f02_graph_matrix holds gpu.lock since 2026-12-26T22:50:48Z; queue: f10_smoke_1024, q3o-single-probe, f05_debug_conv; status at snapshot: 4 F02 requests completed",
+  "next_action": "Collect F02/F03/F10; update gate statuses and dependent blog text; lead F12 commit/manifest/publish/remote verification; re-hash; FINAL_ACCEPTANCE.json snapshot date. Do not flip gates without evidence.",
+  "in_flight": [
+    "F02 graph matrix (4 requests done at snapshot)",
+    "F03 VAE matrix (smoke only)",
+    "F10 R/B ablation (queued)"
+  ],
+  "gates": {
+    "PASS": 4,
+    "FAIL": 4,
+    "BLOCKED": 2,
+    "PENDING": 7,
+    "PASS_WITH_SCOPE": 1
+  },
+  "snapshot_utc": "2026-12-26T23:05:00Z"
 }
