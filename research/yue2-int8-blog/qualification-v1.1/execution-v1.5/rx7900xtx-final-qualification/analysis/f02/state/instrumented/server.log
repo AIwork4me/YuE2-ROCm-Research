@@ -281,3 +281,45 @@ target AMD gpu arch gfx1100
 [12-27 07:03:17] YuE2_MEM24GB {"allocated_mib": 13914.1, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "frames": 9000, "has_session": true, "host_mem_available_mib": 18792.1, "host_rss_mib": 4431.0, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 13966.9, "max_reserved_mib": 14748.0, "mem_free_mib": 8670.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 14616.0, "stage": "before_nar", "time": 1798326197.235}
 [12-27 07:03:17] YuE2_MEM24GB {"allocated_mib": 13914.1, "ar_length": 7929, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18792.1, "host_rss_mib": 4431.0, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 13966.9, "max_reserved_mib": 14748.0, "mem_free_mib": 8670.1, "mem_total_mib": 24536.2, "nar_length": 5365, "pid": 567494, "replays": 64, "reserved_mib": 14616.0, "stage": "velocity_graph_evicted", "time": 1798326197.312}
 [12-27 07:03:21] YuE2_MEM24GB {"allocated_mib": 15098.3, "ar_length": 14119, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18787.5, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "nar_length": 9002, "pid": 567494, "query_chunk_size": 1024, "reserved_mib": 16214.0, "seconds": 4.037, "shapes": 1, "stage": "velocity_graph_captured", "time": 1798326201.6}
+[12-27 07:05:25] YuE2_MEM24GB {"allocated_mib": 15096.2, "busy_fallbacks": 0, "capture_failures": 0, "capture_seconds": 8.478, "captures": 4, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "evicted_replays": 256, "evictions": 3, "fallbacks": 0, "full_fallbacks": 0, "hits": 1, "host_mem_available_mib": 18768.2, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "max_shapes_effective": 1, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "pid": 567494, "replays": 320, "reserved_mib": 16214.0, "shape_count": 1, "shapes": [[14119, 9000, 1024]], "stage": "nar_velocity_pool", "time": 1798326325.483}
+[12-27 07:05:25] YuE2_MEM24GB {"allocated_mib": 15096.2, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18768.2, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16214.0, "stage": "after_session_release", "time": 1798326325.484}
+[12-27 07:05:25] YuE2_MEM24GB {"allocated_mib": 15096.2, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "fast_path": true, "frames": 9000, "host_mem_available_mib": 18768.2, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16214.0, "stage": "after_nar", "time": 1798326325.485}
+[12-27 07:05:25] YuE2_MEM24GB {"allocated_mib": 15096.2, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "fused_released": false, "host_mem_available_mib": 18768.2, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16214.0, "stage": "after_nar_release", "time": 1798326325.486}
+[12-27 07:05:25] NAR path=session-fast frames=9000 (borrowed AR KV)
+[12-27 07:05:25] [Yue2NARStage] finished in 128.2512 seconds
+[12-27 07:05:25] [Yue2ArtifactExportStage] started...
+[12-27 07:05:25] [Yue2ArtifactExportStage] finished in 0.0052 seconds
+[12-27 07:05:25] [Yue2VAEDecodeStage] started...
+[12-27 07:05:25] YuE2_MEM24GB {"allocated_mib": 15096.2, "core_frames": 1024, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "halo_frames": 16, "host_mem_available_mib": 18768.4, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15774.8, "max_reserved_mib": 16214.0, "mem_free_mib": 7069.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16214.0, "stage": "before_vae", "time": 1798326325.492}
+[12-27 07:05:41] YuE2_MEM24GB {"allocated_mib": 15096.2, "core_frames": 1024, "cuda_available": true, "decode_seconds": 16.488, "device_index": 0, "event": "yue2_memory", "halo_frames": 16, "host_mem_available_mib": 18641.0, "host_rss_mib": 4570.9, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 20294.7, "max_reserved_mib": 26474.0, "mem_free_mib": 3498.1, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 19778.0, "stage": "after_vae_decode", "time": 1798326341.98}
+[12-27 07:05:42] [Yue2VAEDecodeStage] finished in 16.7073 seconds
+[12-27 07:05:42] Pixel data generated successfully in [92m438.62[0;0m seconds
+[12-27 07:05:42] Peak memory usage: 26474.00 MB
+[2026-12-27 07:05:42] [32mINFO[0m:     127.0.0.1:39386 - "[1mPOST /v1/audio/generations HTTP/1.1[0m" [32m200 OK[0m
+[12-27 07:05:42] Sampling params:
+                       width: -1
+                      height: -1
+                  num_frames: 1
+                         fps: 24
+                      prompt: <redacted, len=728>
+                  neg_prompt: <redacted, len=392>
+                        seed: 831001
+                 infer_steps: 32
+      num_outputs_per_prompt: 1
+              guidance_scale: 1.0
+     embedded_guidance_scale: 6.0
+                    n_tokens: None
+                  flow_shift: None
+                  image_path: None
+                 save_output: True
+            output_file_path: /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/state/instrumented/requests/f02_shape_01/f02_shape_01.wav.png
+        
+[12-27 07:05:42] Running pipeline stages: ['Yue2PrepareRequestStage', 'Yue2ARStage', 'Yue2NARStage', 'Yue2ArtifactExportStage', 'Yue2VAEDecodeStage']
+[12-27 07:05:42] [Yue2PrepareRequestStage] started...
+[12-27 07:05:42] [Yue2PrepareRequestStage] finished in 0.0012 seconds
+[12-27 07:05:42] [Yue2ARStage] started...
+[12-27 07:05:42] YuE2_MEM24GB {"allocated_mib": 15096.2, "cfg_scale": 1.0, "cot": "full", "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18754.3, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15096.2, "max_reserved_mib": 16300.0, "mem_free_mib": 6983.7, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16300.0, "stage": "ar_stage_start", "time": 1798326342.827}
+[12-27 07:05:42] YuE2_MEM24GB {"allocated_mib": 15096.2, "branches": 1, "capacity": 14336, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18754.3, "host_rss_mib": 4439.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15096.2, "max_reserved_mib": 16300.0, "mem_free_mib": 6983.7, "mem_total_mib": 24536.2, "pid": 567494, "reserved_mib": 16300.0, "stage": "graph_session_evicted", "time": 1798326342.829}
+[12-27 07:05:43] YuE2_MEM24GB {"allocated_mib": 13667.1, "branch_count": 1, "capacity": 1536, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18755.3, "host_rss_mib": 4437.9, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15096.2, "max_reserved_mib": 16300.0, "mem_free_mib": 8360.7, "mem_total_mib": 24536.2, "pid": 567494, "prefix_tokens": 128, "reserved_mib": 14924.0, "stage": "ar_session_acquired", "time": 1798326343.127}
+[rank0]:[W1227 07:05:43.479237385 Graph.cpp:76] Warning: CUDAGraph.register_generator_state() is deprecated, and will be removed in a future PyTorch release. It is now a no-op and can be safely removed from your code. (function operator())
+[12-27 07:05:44] YuE2_MEM24GB {"allocated_mib": 13669.6, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 18748.3, "host_rss_mib": 4447.1, "host_rss_peak_mib": 9334.5, "max_allocated_mib": 15096.2, "max_reserved_mib": 16300.0, "mem_free_mib": 8348.7, "mem_total_mib": 24536.2, "output_tokens": 128, "path": "step_graph", "pid": 567494, "reserved_mib": 14936.0, "stage": "after_abc", "time": 1798326344.857}
