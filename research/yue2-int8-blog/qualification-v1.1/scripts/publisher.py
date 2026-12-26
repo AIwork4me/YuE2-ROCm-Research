@@ -310,10 +310,17 @@ class Publisher:
             else:
                 local = (self.q / rel).read_bytes()
                 lsha = sha256(local); nbytes = len(local)
-            remote = readback_path(sub, head)
-            rsha = sha256(remote)
+            rsha = None
+            remote = b""
+            for _attempt in range(5):
+                remote = readback_path(sub, head)
+                rsha = sha256(remote)
+                if lsha == rsha:
+                    break
+                time.sleep(3)
             if lsha != rsha:
-                raise RuntimeError(f"remote readback mismatch {rel}@{head}")
+                raise RuntimeError(f"remote readback mismatch {rel}@{head} "
+                                   f"(local={lsha[:12]} remote={rsha[:12]} bytes={len(remote)})")
             files.append({"path": sub, "sha256": lsha, "remote_sha256": rsha,
                           "bytes": len(remote), "match": True})
         receipt = {"verified_utc": utcnow(), "commit": head,
