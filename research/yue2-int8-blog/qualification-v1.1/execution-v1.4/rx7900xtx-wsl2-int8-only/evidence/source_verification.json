@@ -1,0 +1,64 @@
+{
+  "schema": "yue2-v14-sources-verification/1",
+  "checked_utc": "2026-12-25T00:22:39Z",
+  "repos": {
+    "sglang": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/src/sglang",
+      "pinned_commit": "5a105f03787dd0e6cea184fcff3353afa9857534",
+      "expected_github_tree": "abae946d2a1becaff7401771ec06d63f8e4b0126",
+      "clean_commit": "d0acbf10c905c6915f31ce9844110869fe5c2dbc",
+      "clean_tree": "abae946d2a1becaff7401771ec06d63f8e4b0126",
+      "patched_commit": "2bd1256954774ac5f78d41c037f5f62061bdbce1",
+      "patched_tree": "9d48bb9f509d5bc04173efc598d5fda2c355927a",
+      "clean_tree_matches_github": true,
+      "working_tree_clean": true,
+      "patch_commit_subject": "apply H/patches/0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch",
+      "changed_files": [
+        "experimental/yue2/http_api.py",
+        "python/sglang/multimodal_gen/configs/sample/yue2.py",
+        "python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py",
+        "python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py",
+        "python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4.py",
+        "python/sglang/srt/layers/quantization/quark/schemes/quark_w4a4_mxfp4_moe.py",
+        "python/sglang/srt/layers/quantization/quark_int4fp8_moe.py",
+        "python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu",
+        "python/sglang/srt/models/yue2/int8_h128.py"
+      ],
+      "changed_file_count": 9,
+      "patch_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/patches/0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch",
+      "patch_sha256": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+      "patch_sha256_expected": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+      "patch_sha256_match": true,
+      "reverse_apply_check_rc": 0,
+      "reverse_apply_check": true,
+      "diff_equals_patch_text": true,
+      "ok": true
+    },
+    "flash-float": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/src/flash-float",
+      "pinned_commit": "ce4bdb51fa4361591cbd7c6a3552cfe352c2d5e0",
+      "expected_github_tree": "f9fe4dfe7e1ffd0b97892530cf1bed9388a263c7",
+      "clean_commit": "dc516c4e1127120e8e703949787cbdf27bc7432c",
+      "clean_tree": "f9fe4dfe7e1ffd0b97892530cf1bed9388a263c7",
+      "patched_commit": "70a28e2439005d0a5b0458af8c2d2680ec90993e",
+      "patched_tree": "f6edf10d4abf4972b0058db591aa140f548fa26f",
+      "clean_tree_matches_github": true,
+      "working_tree_clean": true,
+      "patch_commit_subject": "apply H/patches/0002-flash-float-gfx1100.patch",
+      "changed_files": [
+        "jit_kernel/helper_rocm.py",
+        "jit_kernel/topk_indexer.py"
+      ],
+      "changed_file_count": 2,
+      "patch_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/patches/0002-flash-float-gfx1100.patch",
+      "patch_sha256": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+      "patch_sha256_expected": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2",
+      "patch_sha256_match": true,
+      "reverse_apply_check_rc": 0,
+      "reverse_apply_check": true,
+      "diff_equals_patch_text": true,
+      "ok": true
+    }
+  },
+  "ok": true
+}

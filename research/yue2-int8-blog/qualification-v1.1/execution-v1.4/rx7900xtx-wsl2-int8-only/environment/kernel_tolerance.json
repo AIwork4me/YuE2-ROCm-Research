@@ -1,0 +1,16 @@
+{
+  "schema": "yue2-qual-kernel-tolerance/1",
+  "registered_before_numerical_runs": true,
+  "scale_contract": "max(amax, 1e-8) / 127",
+  "thresholds": {
+    "scale_relative_diff_max": 0.000001,
+    "quant_code_exact_agreement_min": 0.999,
+    "quant_code_max_abs_diff": 1,
+    "dequant_relative_l2_max": 0.0001,
+    "gemv_bf16_output_exact_agreement_min": 0.99,
+    "gemv_relative_l2_max": 0.001,
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "notes": "Thresholds reflect FP32 scale precision (one ulp ~1.2e-7), BF16 output rounding, and same-quant-input kernel arithmetic expectations. INT8 vs BF16 overall error is reported descriptively, not expected to be bit-identical."
+}

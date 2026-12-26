@@ -1,0 +1,557 @@
+# v1.4 RECOVERY LOG
+
+- `2026-12-25T00:50:56Z` — v1.4 generation supervisor started pid=337962 batch_size=2
+- `2026-12-25T00:50:56Z` — batch auto_20261225T005056Z start slots=['B_p059_c0', 'B_p059_c1']
+- `2026-12-25T00:59:41Z` — batch auto_20261225T005056Z done rc=0 added=['B_p059_c0', 'B_p059_c1'] total=4
+- `2026-12-25T01:12:33Z` — v1.4 generation supervisor started pid=340576 batch_size=2
+- `2026-12-25T01:12:33Z` — batch auto_20261225T011233Z start slots=['B_p175_c0', 'B_p175_c1']
+- `2026-12-25T01:23:04Z` — batch auto_20261225T011233Z done rc=0 added=['B_p175_c0', 'B_p175_c1'] total=6
+- `2026-12-25T01:35Z` — INC-001 non-WSB listening probe aborted after NAR stall; see INCIDENTS.md; excluded from WSB.
+- `2026-12-25T02:16:15Z` — batch auto_20261225T021615Z start slots=['B_p004_c0', 'B_p004_c1']
+- `2026-12-25T02:24:32Z` — batch auto_20261225T021615Z done rc=0 added=['B_p004_c0', 'B_p004_c1'] total=8
+- `2026-12-25T02:28:49Z` — v1.4 generation supervisor started pid=354185 batch_size=2
+- `2026-12-25T02:30:12Z` — v1.4 generation supervisor started pid=354302 batch_size=2
+- `2026-12-25T02:30:12Z` — batch auto_20261225T023012Z start slots=['B_p189_c0', 'B_p189_c1']
+- `2026-12-25T02:34:38Z` — batch auto_20261225T023012Z done rc=0 added=['B_p189_c0', 'B_p189_c1'] total=10
+- `2026-12-25T02:34:38Z` — batch auto_20261225T023438Z start slots=['B_p177_c0', 'B_p177_c1']
+- `2026-12-25T02:40:39Z` — batch auto_20261225T023438Z done rc=0 added=['B_p177_c0', 'B_p177_c1'] total=12
+- `2026-12-25T02:40:39Z` — batch auto_20261225T024039Z start slots=['B_p173_c0', 'B_p173_c1']
+- `2026-12-25T02:50:33Z` — batch auto_20261225T024039Z done rc=0 added=['B_p173_c0', 'B_p173_c1'] total=14
+- `2026-12-25T03:03:03Z` — v1.4 generation supervisor started pid=357878 batch_size=2
+- `2026-12-25T03:03:03Z` — batch auto_20261225T030303Z start slots=['B_p116_c0', 'B_p116_c1']
+- `2026-12-25T03:09:45Z` — batch auto_20261225T030303Z done rc=0 added=['B_p116_c0', 'B_p116_c1'] total=16
+- `2026-12-25T03:09:45Z` — batch auto_20261225T030945Z start slots=['B_p103_c0', 'B_p103_c1']
+- `2026-12-25T03:15:27Z` — batch auto_20261225T030945Z done rc=0 added=['B_p103_c0', 'B_p103_c1'] total=18
+- `2026-12-25T03:15:27Z` — batch auto_20261225T031527Z start slots=['B_p153_c0', 'B_p153_c1']
+- `2026-12-25T03:25:50Z` — batch auto_20261225T031527Z done rc=0 added=['B_p153_c0', 'B_p153_c1'] total=20
+- `2026-12-25T03:38:00Z` — v1.4 generation supervisor started pid=361268 batch_size=2
+- `2026-12-25T03:38:00Z` — batch auto_20261225T033800Z start slots=['B_p014_c0', 'B_p014_c1']
+- `2026-12-25T03:45:58Z` — batch auto_20261225T033800Z done rc=0 added=['B_p014_c0', 'B_p014_c1'] total=22
+- `2026-12-25T03:45:58Z` — batch auto_20261225T034558Z start slots=['B_p154_c0', 'B_p154_c1']
+- `2026-12-25T03:51:34Z` — batch auto_20261225T034558Z done rc=0 added=['B_p154_c0', 'B_p154_c1'] total=24
+- `2026-12-25T04:01:18Z` — v1.4 generation supervisor started pid=363843 batch_size=2
+- `2026-12-25T04:01:18Z` — batch auto_20261225T040118Z start slots=['B_p034_c0', 'B_p034_c1']
+- `2026-12-25T04:10:09Z` — batch auto_20261225T040118Z done rc=0 added=['B_p034_c0', 'B_p034_c1'] total=26
+- `2026-12-25T04:10:09Z` — batch auto_20261225T041009Z start slots=['B_p046_c0', 'B_p046_c1']
+- `2026-12-25T04:18:35Z` — batch auto_20261225T041009Z done rc=0 added=['B_p046_c0', 'B_p046_c1'] total=28
+- `2026-12-25T04:23:12Z` — v1.4 generation supervisor started pid=366384 batch_size=2
+- `2026-12-25T04:23:12Z` — batch auto_20261225T042312Z start slots=['B_p150_c0', 'B_p150_c1']
+- `2026-12-25T04:31:23Z` — batch auto_20261225T042312Z done rc=0 added=['B_p150_c0', 'B_p150_c1'] total=30
+- `2026-12-25T04:31:23Z` — batch auto_20261225T043123Z start slots=['B_p183_c0', 'B_p183_c1']
+- `2026-12-25T04:37:59Z` — batch auto_20261225T043123Z done rc=0 added=['B_p183_c0', 'B_p183_c1'] total=32
+- `2026-12-25T04:42:15Z` — v1.4 generation supervisor started pid=368778 batch_size=2
+- `2026-12-25T04:42:15Z` — batch auto_20261225T044215Z start slots=['B_p151_c0', 'B_p151_c1']
+- `2026-12-25T04:42:30Z` — batch auto_20261225T044215Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:42:30Z` — batch auto_20261225T044230Z start slots=['B_p151_c0', 'B_p151_c1']
+- `2026-12-25T04:42:40Z` — batch auto_20261225T044230Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:42:40Z` — batch auto_20261225T044240Z start slots=['B_p151_c0', 'B_p151_c1']
+- `2026-12-25T04:42:50Z` — batch auto_20261225T044240Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:42:50Z` — isolated blocked slots after 3 no-progress batches: ['B_p151_c0', 'B_p151_c1']
+- `2026-12-25T04:42:50Z` — batch auto_20261225T044250Z start slots=['B_p027_c0', 'B_p027_c1']
+- `2026-12-25T04:43:00Z` — batch auto_20261225T044250Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:43:00Z` — batch auto_20261225T044300Z start slots=['B_p027_c0', 'B_p027_c1']
+- `2026-12-25T04:43:10Z` — batch auto_20261225T044300Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:43:10Z` — batch auto_20261225T044310Z start slots=['B_p027_c0', 'B_p027_c1']
+- `2026-12-25T04:43:20Z` — batch auto_20261225T044310Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:43:20Z` — isolated blocked slots after 3 no-progress batches: ['B_p027_c0', 'B_p027_c1']
+- `2026-12-25T04:43:20Z` — batch auto_20261225T044320Z start slots=['B_p172_c0', 'B_p172_c1']
+- `2026-12-25T04:43:30Z` — batch auto_20261225T044320Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:43:30Z` — batch auto_20261225T044330Z start slots=['B_p172_c0', 'B_p172_c1']
+- `2026-12-25T04:43:40Z` — batch auto_20261225T044330Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:43:40Z` — batch auto_20261225T044340Z start slots=['B_p172_c0', 'B_p172_c1']
+- `2026-12-25T04:43:50Z` — batch auto_20261225T044340Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:43:50Z` — isolated blocked slots after 3 no-progress batches: ['B_p172_c0', 'B_p172_c1']
+- `2026-12-25T04:43:50Z` — batch auto_20261225T044350Z start slots=['B_p121_c0', 'B_p121_c1']
+- `2026-12-25T04:44:00Z` — batch auto_20261225T044350Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:44:01Z` — batch auto_20261225T044401Z start slots=['B_p121_c0', 'B_p121_c1']
+- `2026-12-25T04:44:11Z` — batch auto_20261225T044401Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:44:11Z` — batch auto_20261225T044411Z start slots=['B_p121_c0', 'B_p121_c1']
+- `2026-12-25T04:44:21Z` — batch auto_20261225T044411Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:44:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p121_c0', 'B_p121_c1']
+- `2026-12-25T04:44:21Z` — batch auto_20261225T044421Z start slots=['B_p107_c0', 'B_p107_c1']
+- `2026-12-25T04:44:31Z` — batch auto_20261225T044421Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:44:31Z` — batch auto_20261225T044431Z start slots=['B_p107_c0', 'B_p107_c1']
+- `2026-12-25T04:44:41Z` — batch auto_20261225T044431Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:44:41Z` — batch auto_20261225T044441Z start slots=['B_p107_c0', 'B_p107_c1']
+- `2026-12-25T04:44:51Z` — batch auto_20261225T044441Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:44:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p107_c0', 'B_p107_c1']
+- `2026-12-25T04:44:51Z` — batch auto_20261225T044451Z start slots=['B_p075_c0', 'B_p075_c1']
+- `2026-12-25T04:45:01Z` — batch auto_20261225T044451Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:45:01Z` — batch auto_20261225T044501Z start slots=['B_p075_c0', 'B_p075_c1']
+- `2026-12-25T04:45:11Z` — batch auto_20261225T044501Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:45:11Z` — batch auto_20261225T044511Z start slots=['B_p075_c0', 'B_p075_c1']
+- `2026-12-25T04:45:21Z` — batch auto_20261225T044511Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:45:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p075_c0', 'B_p075_c1']
+- `2026-12-25T04:45:21Z` — batch auto_20261225T044521Z start slots=['B_p077_c0', 'B_p077_c1']
+- `2026-12-25T04:45:31Z` — batch auto_20261225T044521Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:45:31Z` — batch auto_20261225T044531Z start slots=['B_p077_c0', 'B_p077_c1']
+- `2026-12-25T04:45:41Z` — batch auto_20261225T044531Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:45:41Z` — batch auto_20261225T044541Z start slots=['B_p077_c0', 'B_p077_c1']
+- `2026-12-25T04:45:51Z` — batch auto_20261225T044541Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:45:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p077_c0', 'B_p077_c1']
+- `2026-12-25T04:45:51Z` — batch auto_20261225T044551Z start slots=['B_p035_c0', 'B_p035_c1']
+- `2026-12-25T04:46:01Z` — batch auto_20261225T044551Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:46:01Z` — batch auto_20261225T044601Z start slots=['B_p035_c0', 'B_p035_c1']
+- `2026-12-25T04:46:11Z` — batch auto_20261225T044601Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:46:11Z` — batch auto_20261225T044611Z start slots=['B_p035_c0', 'B_p035_c1']
+- `2026-12-25T04:46:21Z` — batch auto_20261225T044611Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:46:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p035_c0', 'B_p035_c1']
+- `2026-12-25T04:46:21Z` — batch auto_20261225T044621Z start slots=['B_p013_c0', 'B_p013_c1']
+- `2026-12-25T04:46:31Z` — batch auto_20261225T044621Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:46:31Z` — batch auto_20261225T044631Z start slots=['B_p013_c0', 'B_p013_c1']
+- `2026-12-25T04:46:41Z` — batch auto_20261225T044631Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:46:41Z` — batch auto_20261225T044641Z start slots=['B_p013_c0', 'B_p013_c1']
+- `2026-12-25T04:46:51Z` — batch auto_20261225T044641Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:46:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p013_c0', 'B_p013_c1']
+- `2026-12-25T04:46:51Z` — batch auto_20261225T044651Z start slots=['B_p180_c0', 'B_p180_c1']
+- `2026-12-25T04:47:01Z` — batch auto_20261225T044651Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:47:01Z` — batch auto_20261225T044701Z start slots=['B_p180_c0', 'B_p180_c1']
+- `2026-12-25T04:47:11Z` — batch auto_20261225T044701Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:47:11Z` — batch auto_20261225T044711Z start slots=['B_p180_c0', 'B_p180_c1']
+- `2026-12-25T04:47:21Z` — batch auto_20261225T044711Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:47:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p180_c0', 'B_p180_c1']
+- `2026-12-25T04:47:21Z` — batch auto_20261225T044721Z start slots=['B_p167_c0', 'B_p167_c1']
+- `2026-12-25T04:47:31Z` — batch auto_20261225T044721Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:47:31Z` — batch auto_20261225T044731Z start slots=['B_p167_c0', 'B_p167_c1']
+- `2026-12-25T04:47:41Z` — batch auto_20261225T044731Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:47:41Z` — batch auto_20261225T044741Z start slots=['B_p167_c0', 'B_p167_c1']
+- `2026-12-25T04:47:51Z` — batch auto_20261225T044741Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:47:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p167_c0', 'B_p167_c1']
+- `2026-12-25T04:47:51Z` — batch auto_20261225T044751Z start slots=['B_p072_c0', 'B_p072_c1']
+- `2026-12-25T04:48:01Z` — batch auto_20261225T044751Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:48:01Z` — batch auto_20261225T044801Z start slots=['B_p072_c0', 'B_p072_c1']
+- `2026-12-25T04:48:11Z` — batch auto_20261225T044801Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:48:11Z` — batch auto_20261225T044811Z start slots=['B_p072_c0', 'B_p072_c1']
+- `2026-12-25T04:48:21Z` — batch auto_20261225T044811Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:48:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p072_c0', 'B_p072_c1']
+- `2026-12-25T04:48:21Z` — batch auto_20261225T044821Z start slots=['B_p029_c0', 'B_p029_c1']
+- `2026-12-25T04:48:31Z` — batch auto_20261225T044821Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:48:31Z` — batch auto_20261225T044831Z start slots=['B_p029_c0', 'B_p029_c1']
+- `2026-12-25T04:48:41Z` — batch auto_20261225T044831Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:48:41Z` — batch auto_20261225T044841Z start slots=['B_p029_c0', 'B_p029_c1']
+- `2026-12-25T04:48:51Z` — batch auto_20261225T044841Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:48:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p029_c0', 'B_p029_c1']
+- `2026-12-25T04:48:51Z` — batch auto_20261225T044851Z start slots=['B_p067_c0', 'B_p067_c1']
+- `2026-12-25T04:49:01Z` — batch auto_20261225T044851Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:49:01Z` — batch auto_20261225T044901Z start slots=['B_p067_c0', 'B_p067_c1']
+- `2026-12-25T04:49:11Z` — batch auto_20261225T044901Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:49:11Z` — batch auto_20261225T044911Z start slots=['B_p067_c0', 'B_p067_c1']
+- `2026-12-25T04:49:21Z` — batch auto_20261225T044911Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:49:21Z` — isolated blocked slots after 3 no-progress batches: ['B_p067_c0', 'B_p067_c1']
+- `2026-12-25T04:49:21Z` — batch auto_20261225T044921Z start slots=['B_p089_c0', 'B_p089_c1']
+- `2026-12-25T04:49:31Z` — batch auto_20261225T044921Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:49:31Z` — batch auto_20261225T044931Z start slots=['B_p089_c0', 'B_p089_c1']
+- `2026-12-25T04:49:41Z` — batch auto_20261225T044931Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:49:41Z` — batch auto_20261225T044941Z start slots=['B_p089_c0', 'B_p089_c1']
+- `2026-12-25T04:49:51Z` — batch auto_20261225T044941Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:49:51Z` — isolated blocked slots after 3 no-progress batches: ['B_p089_c0', 'B_p089_c1']
+- `2026-12-25T04:49:51Z` — batch auto_20261225T044951Z start slots=['B_p133_c0', 'B_p133_c1']
+- `2026-12-25T04:50:01Z` — batch auto_20261225T044951Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:50:01Z` — batch auto_20261225T045001Z start slots=['B_p133_c0', 'B_p133_c1']
+- `2026-12-25T04:50:11Z` — batch auto_20261225T045001Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:50:12Z` — batch auto_20261225T045012Z start slots=['B_p133_c0', 'B_p133_c1']
+- `2026-12-25T04:50:22Z` — batch auto_20261225T045012Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:50:22Z` — isolated blocked slots after 3 no-progress batches: ['B_p133_c0', 'B_p133_c1']
+- `2026-12-25T04:50:22Z` — batch auto_20261225T045022Z start slots=['B_p056_c0', 'B_p056_c1']
+- `2026-12-25T04:50:32Z` — batch auto_20261225T045022Z produced no new valid rows rc=0 no_progress=1
+- `2026-12-25T04:50:32Z` — batch auto_20261225T045032Z start slots=['B_p056_c0', 'B_p056_c1']
+- `2026-12-25T04:50:42Z` — batch auto_20261225T045032Z produced no new valid rows rc=0 no_progress=2
+- `2026-12-25T04:50:42Z` — batch auto_20261225T045042Z start slots=['B_p056_c0', 'B_p056_c1']
+- `2026-12-25T04:50:52Z` — batch auto_20261225T045042Z produced no new valid rows rc=0 no_progress=3
+- `2026-12-25T04:50:52Z` — isolated blocked slots after 3 no-progress batches: ['B_p056_c0', 'B_p056_c1']
+- `2026-12-25T04:51:51Z` — v1.4 generation supervisor started pid=374789 batch_size=2
+- `2026-12-25T04:51:51Z` — batch auto_20261225T045151Z start slots=['B_p151_c0', 'B_p151_c1']
+- 2026-12-25T04:52Z — INC-002: block-1 exhausted; wrapper hard-coded --only-block 1 -> 34 false blocked slots; patched wrapper+supervisor to pass block; cleared blockers; resumed block 2.
+- `2026-12-25T05:00:32Z` — batch auto_20261225T045151Z done rc=0 added=['B_p151_c0', 'B_p151_c1'] total=34
+- `2026-12-25T05:00:32Z` — batch auto_20261225T050032Z start slots=['B_p027_c0', 'B_p027_c1']
+- `2026-12-25T05:08:43Z` — batch auto_20261225T050032Z done rc=0 added=['B_p027_c0', 'B_p027_c1'] total=36
+- `2026-12-25T05:19:22Z` — v1.4 generation supervisor started pid=377410 batch_size=2
+- `2026-12-25T05:19:22Z` — batch auto_20261225T051922Z start slots=['B_p172_c0', 'B_p172_c1']
+- `2026-12-25T05:30:38Z` — batch auto_20261225T051922Z done rc=0 added=['B_p172_c0', 'B_p172_c1'] total=38
+- `2026-12-25T05:33:50Z` — v1.4 generation supervisor started pid=378889 batch_size=2
+- `2026-12-25T05:33:50Z` — batch auto_20261225T053350Z start slots=['B_p121_c0', 'B_p121_c1']
+- `2026-12-25T05:43:06Z` — batch auto_20261225T053350Z done rc=0 added=['B_p121_c0', 'B_p121_c1'] total=40
+- `2026-12-25T05:43:16Z` — batch auto_20261225T054316Z start slots=['B_p107_c0', 'B_p107_c1']
+- `2026-12-25T05:48:07Z` — batch auto_20261225T054316Z done rc=0 added=['B_p107_c0', 'B_p107_c1'] total=42
+- `2026-12-25T05:51:34Z` — v1.4 generation supervisor started pid=381150 batch_size=2
+- `2026-12-25T05:51:34Z` — batch auto_20261225T055134Z start slots=['B_p075_c0', 'B_p075_c1']
+- `2026-12-25T06:00:25Z` — batch auto_20261225T055134Z done rc=0 added=['B_p075_c0', 'B_p075_c1'] total=44
+- `2026-12-25T06:00:25Z` — batch auto_20261225T060025Z start slots=['B_p077_c0', 'B_p077_c1']
+- `2026-12-25T06:09:26Z` — batch auto_20261225T060025Z done rc=0 added=['B_p077_c0', 'B_p077_c1'] total=46
+- `2026-12-25T06:13:46Z` — v1.4 generation supervisor started pid=383732 batch_size=2
+- `2026-12-25T06:13:46Z` — batch auto_20261225T061346Z start slots=['B_p035_c0', 'B_p035_c1']
+- `2026-12-25T06:24:03Z` — batch auto_20261225T061346Z done rc=0 added=['B_p035_c0', 'B_p035_c1'] total=48
+- `2026-12-25T06:24:13Z` — batch auto_20261225T062413Z start slots=['B_p013_c0', 'B_p013_c1']
+- `2026-12-25T06:33:14Z` — batch auto_20261225T062413Z done rc=0 added=['B_p013_c0', 'B_p013_c1'] total=50
+- `2026-12-25T06:33:14Z` — batch auto_20261225T063314Z start slots=['B_p180_c0', 'B_p180_c1']
+- `2026-12-25T06:42:25Z` — batch auto_20261225T063314Z done rc=0 added=['B_p180_c0', 'B_p180_c1'] total=52
+- `2026-12-25T06:48:11Z` — v1.4 generation supervisor started pid=387715 batch_size=2
+- `2026-12-25T06:48:11Z` — batch auto_20261225T064811Z start slots=['B_p167_c0', 'B_p167_c1']
+- `2026-12-25T06:54:32Z` — batch auto_20261225T064811Z done rc=0 added=['B_p167_c0', 'B_p167_c1'] total=54
+- `2026-12-25T06:54:33Z` — batch auto_20261225T065433Z start slots=['B_p072_c0', 'B_p072_c1']
+- `2026-12-25T07:02:23Z` — batch auto_20261225T065433Z done rc=0 added=['B_p072_c0', 'B_p072_c1'] total=56
+- `2026-12-25T07:06:58Z` — v1.4 generation supervisor started pid=390077 batch_size=2
+- `2026-12-25T07:06:58Z` — batch auto_20261225T070658Z start slots=['B_p029_c0', 'B_p029_c1']
+- `2026-12-25T07:13:39Z` — batch auto_20261225T070658Z done rc=0 added=['B_p029_c0', 'B_p029_c1'] total=58
+- `2026-12-25T07:13:39Z` — batch auto_20261225T071339Z start slots=['B_p067_c0', 'B_p067_c1']
+- `2026-12-25T07:22:30Z` — batch auto_20261225T071339Z done rc=0 added=['B_p067_c0', 'B_p067_c1'] total=60
+- `2026-12-25T07:22:30Z` — batch auto_20261225T072230Z start slots=['B_p089_c0', 'B_p089_c1']
+- `2026-12-25T07:31:46Z` — batch auto_20261225T072230Z done rc=0 added=['B_p089_c0', 'B_p089_c1'] total=62
+- `2026-12-25T07:31:46Z` — batch auto_20261225T073146Z start slots=['B_p133_c0', 'B_p133_c1']
+- `2026-12-25T07:44:08Z` — batch auto_20261225T073146Z done rc=0 added=['B_p133_c0', 'B_p133_c1'] total=64
+- `2026-12-25T07:51:04Z` — v1.4 generation supervisor started pid=394759 batch_size=2
+- `2026-12-25T07:51:04Z` — batch auto_20261225T075104Z start slots=['B_p056_c0', 'B_p056_c1']
+- `2026-12-25T07:57:50Z` — batch auto_20261225T075104Z done rc=0 added=['B_p056_c0', 'B_p056_c1'] total=66
+- `2026-12-25T07:57:50Z` — batch auto_20261225T075750Z start slots=['B_p058_c0', 'B_p058_c1']
+- `2026-12-25T08:08:21Z` — batch auto_20261225T075750Z done rc=0 added=['B_p058_c0', 'B_p058_c1'] total=68
+- `2026-12-25T08:18:43Z` — v1.4 generation supervisor started pid=397290 batch_size=2
+- `2026-12-25T08:18:43Z` — batch auto_20261225T081843Z start slots=['B_p096_c0', 'B_p096_c1']
+- `2026-12-25T08:27:29Z` — batch auto_20261225T081843Z done rc=0 added=['B_p096_c0', 'B_p096_c1'] total=70
+- `2026-12-25T08:27:29Z` — batch auto_20261225T082729Z start slots=['B_p131_c0', 'B_p131_c1']
+- `2026-12-25T08:35:50Z` — batch auto_20261225T082729Z done rc=0 added=['B_p131_c0', 'B_p131_c1'] total=72
+- `2026-12-25T08:40:31Z` — v1.4 generation supervisor started pid=399625 batch_size=2
+- `2026-12-25T08:40:31Z` — batch auto_20261225T084031Z start slots=['B_p162_c0', 'B_p162_c1']
+- `2026-12-25T08:48:13Z` — batch auto_20261225T084031Z done rc=0 added=['B_p162_c0', 'B_p162_c1'] total=74
+- `2026-12-25T08:48:13Z` — batch auto_20261225T084813Z start slots=['B_p025_c0', 'B_p025_c1']
+- `2026-12-25T08:53:49Z` — batch auto_20261225T084813Z done rc=0 added=['B_p025_c0', 'B_p025_c1'] total=76
+- `2026-12-25T08:53:49Z` — batch auto_20261225T085349Z start slots=['B_p135_c0', 'B_p135_c1']
+- `2026-12-25T09:04:04Z` — batch auto_20261225T085349Z done rc=0 added=['B_p135_c0', 'B_p135_c1'] total=78
+- `2026-12-25T09:04:04Z` — batch auto_20261225T090404Z start slots=['B_p127_c0', 'B_p127_c1']
+- `2026-12-25T09:14:51Z` — batch auto_20261225T090404Z done rc=0 added=['B_p127_c0', 'B_p127_c1'] total=80
+- `2026-12-25T09:23:48Z` — v1.4 generation supervisor started pid=404185 batch_size=2
+- `2026-12-25T09:23:48Z` — batch auto_20261225T092348Z start slots=['B_p115_c0', 'B_p115_c1']
+- `2026-12-25T09:27:09Z` — batch auto_20261225T092348Z done rc=0 added=['B_p115_c0', 'B_p115_c1'] total=82
+- `2026-12-25T09:27:09Z` — batch auto_20261225T092709Z start slots=['B_p086_c0', 'B_p086_c1']
+- `2026-12-25T09:39:20Z` — batch auto_20261225T092709Z done rc=0 added=['B_p086_c0', 'B_p086_c1'] total=84
+- `2026-12-25T09:39:20Z` — batch auto_20261225T093920Z start slots=['B_p042_c0', 'B_p042_c1']
+- `2026-12-25T09:51:17Z` — batch auto_20261225T093920Z done rc=0 added=['B_p042_c0', 'B_p042_c1'] total=86
+- `2026-12-25T10:03:34Z` — v1.4 generation supervisor started pid=407648 batch_size=2
+- `2026-12-25T10:03:34Z` — batch auto_20261225T100334Z start slots=['B_p158_c0', 'B_p158_c1']
+- `2026-12-25T10:13:36Z` — batch auto_20261225T100334Z done rc=0 added=['B_p158_c0', 'B_p158_c1'] total=88
+- `2026-12-25T10:13:36Z` — batch auto_20261225T101336Z start slots=['B_p118_c0', 'B_p118_c1']
+- `2026-12-25T10:26:07Z` — batch auto_20261225T101336Z done rc=0 added=['B_p118_c0', 'B_p118_c1'] total=90
+- `2026-12-25T10:29:59Z` — v1.4 generation supervisor started pid=410311 batch_size=2
+- `2026-12-25T10:29:59Z` — batch auto_20261225T102959Z start slots=['B_p137_c0', 'B_p137_c1']
+- `2026-12-25T10:37:35Z` — batch auto_20261225T102959Z done rc=0 added=['B_p137_c0', 'B_p137_c1'] total=92
+- `2026-12-25T10:37:35Z` — batch auto_20261225T103735Z start slots=['B_p037_c0', 'B_p037_c1']
+- `2026-12-25T10:46:11Z` — batch auto_20261225T103735Z done rc=0 added=['B_p037_c0', 'B_p037_c1'] total=94
+- `2026-12-25T10:46:11Z` — batch auto_20261225T104611Z start slots=['B_p048_c0', 'B_p048_c1']
+- `2026-12-25T10:53:22Z` — batch auto_20261225T104611Z done rc=0 added=['B_p048_c0', 'B_p048_c1'] total=96
+- `2026-12-25T10:58:49Z` — v1.4 generation supervisor started pid=413733 batch_size=2
+- `2026-12-25T10:58:49Z` — batch auto_20261225T105849Z start slots=['B_p117_c0', 'B_p117_c1']
+- `2026-12-25T11:09:00Z` — batch auto_20261225T105849Z done rc=0 added=['B_p117_c0', 'B_p117_c1'] total=98
+- `2026-12-25T11:09:00Z` — batch auto_20261225T110900Z start slots=['B_p030_c0', 'B_p030_c1']
+- `2026-12-25T11:14:51Z` — batch auto_20261225T110900Z done rc=0 added=['B_p030_c0', 'B_p030_c1'] total=100
+- `2026-12-25T11:14:51Z` — batch auto_20261225T111451Z start slots=['B_p018_c0', 'B_p018_c1']
+- `2026-12-25T11:22:38Z` — batch auto_20261225T111451Z done rc=0 added=['B_p018_c0', 'B_p018_c1'] total=102
+- `2026-12-25T11:22:38Z` — batch auto_20261225T112238Z start slots=['B_p026_c0', 'B_p026_c1']
+- `2026-12-25T11:32:14Z` — batch auto_20261225T112238Z done rc=0 added=['B_p026_c0', 'B_p026_c1'] total=104
+- `2026-12-25T11:39:11Z` — v1.4 generation supervisor started pid=418266 batch_size=2
+- `2026-12-25T11:39:11Z` — batch auto_20261225T113911Z start slots=['B_p002_c0', 'B_p002_c1']
+- `2026-12-25T11:48:43Z` — batch auto_20261225T113911Z done rc=0 added=['B_p002_c0', 'B_p002_c1'] total=106
+- `2026-12-25T11:48:43Z` — batch auto_20261225T114843Z start slots=['B_p168_c0', 'B_p168_c1']
+- `2026-12-25T11:55:44Z` — batch auto_20261225T114843Z done rc=0 added=['B_p168_c0', 'B_p168_c1'] total=108
+- `2026-12-25T11:55:44Z` — batch auto_20261225T115544Z start slots=['B_p160_c0', 'B_p160_c1']
+- `2026-12-25T12:03:10Z` — batch auto_20261225T115544Z done rc=0 added=['B_p160_c0', 'B_p160_c1'] total=110
+- `2026-12-25T12:03:10Z` — batch auto_20261225T120310Z start slots=['B_p132_c0', 'B_p132_c1']
+- `2026-12-25T12:09:41Z` — batch auto_20261225T120310Z done rc=0 added=['B_p132_c0', 'B_p132_c1'] total=112
+- `2026-12-25T12:16:28Z` — v1.4 generation supervisor started pid=422633 batch_size=2
+- `2026-12-25T12:16:28Z` — batch auto_20261225T121628Z start slots=['B_p090_c0', 'B_p090_c1']
+- `2026-12-25T12:28:15Z` — batch auto_20261225T121628Z done rc=0 added=['B_p090_c0', 'B_p090_c1'] total=114
+- `2026-12-25T12:28:15Z` — batch auto_20261225T122815Z start slots=['B_p087_c0', 'B_p087_c1']
+- `2026-12-25T12:39:36Z` — batch auto_20261225T122815Z done rc=0 added=['B_p087_c0', 'B_p087_c1'] total=116
+- `2026-12-25T12:39:36Z` — batch auto_20261225T123936Z start slots=['B_p052_c0', 'B_p052_c1']
+- `2026-12-25T12:47:03Z` — batch auto_20261225T123936Z done rc=0 added=['B_p052_c0', 'B_p052_c1'] total=118
+- `2026-12-25T12:47:03Z` — batch auto_20261225T124703Z start slots=['B_p092_c0', 'B_p092_c1']
+- `2026-12-25T12:55:59Z` — batch auto_20261225T124703Z done rc=0 added=['B_p092_c0', 'B_p092_c1'] total=120
+- `2026-12-25T13:17:15Z` — v1.4 generation supervisor started pid=427397 batch_size=2
+- `2026-12-25T13:17:15Z` — batch auto_20261225T131715Z start slots=['B_p021_c0', 'B_p021_c1']
+- `2026-12-25T13:44:37Z` — supervisor stopped gracefully; batch auto_20261225T131715Z rc=-15 added=[]
+- 2026-12-25T13:44Z — INC-003: p021 before_vae stalled >20min (frames 6246); supervisor aborted; scheduler killed; retry after GPU baseline. completed=120 unchanged.
+- `2026-12-25T13:45:12Z` — v1.4 generation supervisor started pid=428627 batch_size=2
+- `2026-12-25T13:45:12Z` — batch auto_20261225T134512Z start slots=['B_p021_c0', 'B_p021_c1']
+- `2026-12-25T13:53:32Z` — supervisor stopped gracefully; batch auto_20261225T134512Z rc=-15 added=[]
+- `2026-12-25T13:53:39Z` — v1.4 generation supervisor started pid=429157 batch_size=2
+- `2026-12-25T13:53:39Z` — batch auto_20261225T135339Z start slots=['B_p088_c0', 'B_p088_c1']
+- `2026-12-25T14:02:49Z` — supervisor stopped gracefully; batch auto_20261225T135339Z rc=-15 added=[]
+- `2026-12-25T14:03:02Z` — v1.4 generation supervisor started pid=430057 batch_size=2
+- `2026-12-25T14:03:02Z` — batch auto_20261225T140302Z start slots=['B_p088_c0', 'B_p088_c1']
+- `2026-12-25T14:10:08Z` — batch auto_20261225T140302Z done rc=0 added=['B_p088_c0', 'B_p088_c1'] total=122
+- `2026-12-25T14:20:10Z` — v1.4 generation supervisor started pid=431231 batch_size=2
+- `2026-12-25T14:20:10Z` — batch auto_20261225T142010Z start slots=['B_p152_c0', 'B_p152_c1']
+- `2026-12-25T14:29:57Z` — batch auto_20261225T142010Z done rc=0 added=['B_p152_c0', 'B_p152_c1'] total=124
+- `2026-12-25T14:29:57Z` — batch auto_20261225T142957Z start slots=['B_p081_c0', 'B_p081_c1']
+- `2026-12-25T14:38:19Z` — batch auto_20261225T142957Z done rc=0 added=['B_p081_c0', 'B_p081_c1'] total=126
+- `2026-12-25T14:38:19Z` — batch auto_20261225T143819Z start slots=['B_p182_c0', 'B_p182_c1']
+- `2026-12-25T14:46:20Z` — batch auto_20261225T143819Z done rc=0 added=['B_p182_c0', 'B_p182_c1'] total=128
+- `2026-12-25T14:52:37Z` — v1.4 generation supervisor started pid=434631 batch_size=2
+- `2026-12-25T14:52:37Z` — batch auto_20261225T145237Z start slots=['B_p129_c0', 'B_p129_c1']
+- `2026-12-25T15:05:24Z` — batch auto_20261225T145237Z done rc=0 added=['B_p129_c0', 'B_p129_c1'] total=130
+- `2026-12-25T15:05:24Z` — batch auto_20261225T150524Z start slots=['B_p188_c0', 'B_p188_c1']
+- `2026-12-25T15:14:36Z` — batch auto_20261225T150524Z done rc=0 added=['B_p188_c0', 'B_p188_c1'] total=132
+- `2026-12-25T15:14:36Z` — batch auto_20261225T151436Z start slots=['B_p093_c0', 'B_p093_c1']
+- `2026-12-25T15:21:23Z` — batch auto_20261225T151436Z done rc=0 added=['B_p093_c0', 'B_p093_c1'] total=134
+- `2026-12-25T15:21:23Z` — batch auto_20261225T152123Z start slots=['B_p119_c0', 'B_p119_c1']
+- `2026-12-25T15:31:55Z` — batch auto_20261225T152123Z done rc=0 added=['B_p119_c0', 'B_p119_c1'] total=136
+- `2026-12-25T15:31:55Z` — batch auto_20261225T153155Z start slots=['B_p033_c0', 'B_p033_c1']
+- `2026-12-25T15:38:56Z` — batch auto_20261225T153155Z done rc=0 added=['B_p033_c0', 'B_p033_c1'] total=138
+- `2026-12-25T15:38:56Z` — batch auto_20261225T153856Z start slots=['B_p036_c0', 'B_p036_c1']
+- `2026-12-25T15:48:43Z` — batch auto_20261225T153856Z done rc=0 added=['B_p036_c0', 'B_p036_c1'] total=140
+- `2026-12-25T15:48:43Z` — batch auto_20261225T154843Z start slots=['B_p031_c0', 'B_p031_c1']
+- `2026-12-25T15:55:29Z` — batch auto_20261225T154843Z done rc=0 added=['B_p031_c0', 'B_p031_c1'] total=142
+- `2026-12-25T15:55:29Z` — batch auto_20261225T155529Z start slots=['B_p054_c0', 'B_p054_c1']
+- `2026-12-25T16:00:40Z` — batch auto_20261225T155529Z done rc=0 added=['B_p054_c0', 'B_p054_c1'] total=144
+- `2026-12-25T16:00:40Z` — batch auto_20261225T160040Z start slots=['B_p108_c0', 'B_p108_c1']
+- `2026-12-25T16:05:26Z` — batch auto_20261225T160040Z done rc=0 added=['B_p108_c0', 'B_p108_c1'] total=146
+- `2026-12-25T16:05:26Z` — batch auto_20261225T160526Z start slots=['B_p084_c0', 'B_p084_c1']
+- `2026-12-25T16:13:07Z` — batch auto_20261225T160526Z done rc=0 added=['B_p084_c0', 'B_p084_c1'] total=148
+- `2026-12-25T16:13:07Z` — batch auto_20261225T161307Z start slots=['B_p050_c0', 'B_p050_c1']
+- `2026-12-25T16:22:44Z` — batch auto_20261225T161307Z done rc=0 added=['B_p050_c0', 'B_p050_c1'] total=150
+- `2026-12-25T16:22:44Z` — batch auto_20261225T162244Z start slots=['B_p028_c0', 'B_p028_c1']
+- `2026-12-25T16:29:30Z` — batch auto_20261225T162244Z done rc=0 added=['B_p028_c0', 'B_p028_c1'] total=152
+- `2026-12-25T23:43:55Z` — v1.4 generation supervisor started pid=447100 batch_size=2
+- `2026-12-25T23:43:55Z` — batch auto_20261225T234355Z start slots=['B_p099_c0', 'B_p099_c1']
+- `2026-12-25T23:53:07Z` — batch auto_20261225T234355Z done rc=0 added=['B_p099_c0', 'B_p099_c1'] total=154
+- `2026-12-25T23:53:07Z` — batch auto_20261225T235307Z start slots=['B_p015_c0', 'B_p015_c1']
+- `2026-12-26T00:00:53Z` — batch auto_20261225T235307Z done rc=0 added=['B_p015_c0', 'B_p015_c1'] total=156
+- `2026-12-26T00:00:53Z` — batch auto_20261226T000053Z start slots=['B_p098_c0', 'B_p098_c1']
+- `2026-12-26T00:07:55Z` — batch auto_20261226T000053Z done rc=0 added=['B_p098_c0', 'B_p098_c1'] total=158
+- `2026-12-26T00:07:55Z` — batch auto_20261226T000755Z start slots=['B_p069_c0', 'B_p069_c1']
+- `2026-12-26T00:16:21Z` — batch auto_20261226T000755Z done rc=0 added=['B_p069_c0', 'B_p069_c1'] total=160
+- `2026-12-26T00:23:58Z` — batch auto_20261226T002358Z start slots=['B_p163_c0', 'B_p163_c1']
+- `2026-12-26T00:32:15Z` — batch auto_20261226T002358Z done rc=0 added=['B_p163_c0', 'B_p163_c1'] total=162
+- `2026-12-26T00:32:15Z` — batch auto_20261226T003215Z start slots=['B_p147_c0', 'B_p147_c1']
+- `2026-12-26T00:39:51Z` — batch auto_20261226T003215Z done rc=0 added=['B_p147_c0', 'B_p147_c1'] total=164
+- `2026-12-26T00:39:51Z` — batch auto_20261226T003951Z start slots=['B_p140_c0', 'B_p140_c1']
+- `2026-12-26T00:48:18Z` — batch auto_20261226T003951Z done rc=0 added=['B_p140_c0', 'B_p140_c1'] total=166
+- `2026-12-26T00:48:18Z` — batch auto_20261226T004818Z start slots=['B_p003_c0', 'B_p003_c1']
+- `2026-12-26T00:55:29Z` — batch auto_20261226T004818Z done rc=0 added=['B_p003_c0', 'B_p003_c1'] total=168
+- `2026-12-26T00:55:29Z` — batch auto_20261226T005529Z start slots=['B_p123_c0', 'B_p123_c1']
+- `2026-12-26T01:05:11Z` — batch auto_20261226T005529Z done rc=0 added=['B_p123_c0', 'B_p123_c1'] total=170
+- `2026-12-26T01:05:11Z` — batch auto_20261226T010511Z start slots=['B_p083_c0', 'B_p083_c1']
+- `2026-12-26T01:12:07Z` — batch auto_20261226T010511Z done rc=0 added=['B_p083_c0', 'B_p083_c1'] total=172
+- `2026-12-26T01:12:07Z` — batch auto_20261226T011207Z start slots=['B_p057_c0', 'B_p057_c1']
+- `2026-12-26T01:21:54Z` — batch auto_20261226T011207Z done rc=0 added=['B_p057_c0', 'B_p057_c1'] total=174
+- `2026-12-26T01:21:54Z` — batch auto_20261226T012154Z start slots=['B_p097_c0', 'B_p097_c1']
+- `2026-12-26T01:29:45Z` — batch auto_20261226T012154Z done rc=0 added=['B_p097_c0', 'B_p097_c1'] total=176
+- `2026-12-26T01:42:23Z` — batch auto_20261226T014223Z start slots=['B_p101_c0', 'B_p101_c1']
+- `2026-12-26T01:52:45Z` — batch auto_20261226T014223Z done rc=0 added=['B_p101_c0', 'B_p101_c1'] total=178
+- `2026-12-26T01:52:45Z` — batch auto_20261226T015245Z start slots=['B_p190_c0', 'B_p190_c1']
+- `2026-12-26T01:59:07Z` — batch auto_20261226T015245Z done rc=0 added=['B_p190_c0', 'B_p190_c1'] total=180
+- `2026-12-26T01:59:07Z` — batch auto_20261226T015907Z start slots=['B_p063_c0', 'B_p063_c1']
+- `2026-12-26T02:08:29Z` — batch auto_20261226T015907Z done rc=0 added=['B_p063_c0', 'B_p063_c1'] total=182
+- `2026-12-26T02:08:29Z` — batch auto_20261226T020829Z start slots=['B_p016_c0', 'B_p016_c1']
+- `2026-12-26T02:16:36Z` — batch auto_20261226T020829Z done rc=0 added=['B_p016_c0', 'B_p016_c1'] total=184
+- `2026-12-26T02:16:36Z` — batch auto_20261226T021636Z start slots=['B_p061_c0', 'B_p061_c1']
+- `2026-12-26T02:24:48Z` — batch auto_20261226T021636Z done rc=0 added=['B_p061_c0', 'B_p061_c1'] total=186
+- `2026-12-26T02:24:48Z` — batch auto_20261226T022448Z start slots=['B_p000_c0', 'B_p000_c1']
+- `2026-12-26T02:30:39Z` — batch auto_20261226T022448Z done rc=0 added=['B_p000_c0', 'B_p000_c1'] total=188
+- `2026-12-26T02:30:39Z` — batch auto_20261226T023039Z start slots=['B_p041_c0', 'B_p041_c1']
+- `2026-12-26T02:37:51Z` — batch auto_20261226T023039Z done rc=0 added=['B_p041_c0', 'B_p041_c1'] total=190
+- `2026-12-26T02:37:51Z` — batch auto_20261226T023751Z start slots=['B_p032_c0', 'B_p032_c1']
+- `2026-12-26T02:45:47Z` — batch auto_20261226T023751Z done rc=0 added=['B_p032_c0', 'B_p032_c1'] total=192
+- `2026-12-26T02:45:47Z` — batch auto_20261226T024547Z start slots=['B_p105_c0', 'B_p105_c1']
+- `2026-12-26T02:51:48Z` — batch auto_20261226T024547Z done rc=0 added=['B_p105_c0', 'B_p105_c1'] total=194
+- `2026-12-26T03:23:20Z` — batch auto_20261226T032320Z start slots=['B_p128_c0', 'B_p128_c1']
+- `2026-12-26T03:30:56Z` — batch auto_20261226T032320Z done rc=0 added=['B_p128_c0', 'B_p128_c1'] total=196
+- `2026-12-26T03:30:56Z` — batch auto_20261226T033056Z start slots=['B_p082_c0', 'B_p082_c1']
+- `2026-12-26T03:36:58Z` — batch auto_20261226T033056Z done rc=0 added=['B_p082_c0', 'B_p082_c1'] total=198
+- `2026-12-26T03:36:58Z` — batch auto_20261226T033658Z start slots=['B_p009_c0', 'B_p009_c1']
+- `2026-12-26T03:45:10Z` — batch auto_20261226T033658Z done rc=0 added=['B_p009_c0', 'B_p009_c1'] total=200
+- `2026-12-26T03:45:10Z` — batch auto_20261226T034510Z start slots=['B_p066_c0', 'B_p066_c1']
+- `2026-12-26T03:53:31Z` — batch auto_20261226T034510Z done rc=0 added=['B_p066_c0', 'B_p066_c1'] total=202
+- `2026-12-26T03:53:31Z` — batch auto_20261226T035331Z start slots=['B_p191_c0', 'B_p191_c1']
+- `2026-12-26T04:04:29Z` — batch auto_20261226T035331Z done rc=0 added=['B_p191_c0', 'B_p191_c1'] total=204
+- `2026-12-26T04:04:29Z` — batch auto_20261226T040429Z start slots=['B_p136_c0', 'B_p136_c1']
+- `2026-12-26T04:13:16Z` — batch auto_20261226T040429Z done rc=0 added=['B_p136_c0', 'B_p136_c1'] total=206
+- `2026-12-26T04:13:16Z` — batch auto_20261226T041316Z start slots=['B_p134_c0', 'B_p134_c1']
+- `2026-12-26T04:20:37Z` — batch auto_20261226T041316Z done rc=0 added=['B_p134_c0', 'B_p134_c1'] total=208
+- `2026-12-26T04:20:37Z` — batch auto_20261226T042037Z start slots=['B_p047_c0', 'B_p047_c1']
+- `2026-12-26T04:27:04Z` — batch auto_20261226T042037Z done rc=0 added=['B_p047_c0', 'B_p047_c1'] total=210
+- `2026-12-26T04:45:48Z` — batch auto_20261226T044548Z start slots=['B_p095_c0', 'B_p095_c1']
+- `2026-12-26T04:57:05Z` — batch auto_20261226T044548Z done rc=0 added=['B_p095_c0', 'B_p095_c1'] total=212
+- `2026-12-26T04:57:05Z` — batch auto_20261226T045705Z start slots=['B_p113_c0', 'B_p113_c1']
+- `2026-12-26T05:11:44Z` — batch auto_20261226T045705Z done rc=0 added=['B_p113_c0', 'B_p113_c1'] total=214
+- `2026-12-26T05:11:44Z` — batch auto_20261226T051144Z start slots=['B_p164_c0', 'B_p164_c1']
+- `2026-12-26T05:25:47Z` — batch auto_20261226T051144Z done rc=0 added=['B_p164_c0', 'B_p164_c1'] total=216
+- `2026-12-26T05:25:47Z` — batch auto_20261226T052547Z start slots=['B_p159_c0', 'B_p159_c1']
+- `2026-12-26T05:34:59Z` — batch auto_20261226T052547Z done rc=0 added=['B_p159_c0', 'B_p159_c1'] total=218
+- `2026-12-26T05:34:59Z` — batch auto_20261226T053459Z start slots=['B_p012_c0', 'B_p012_c1']
+- `2026-12-26T05:43:32Z` — batch auto_20261226T053459Z done rc=0 added=['B_p012_c0', 'B_p012_c1'] total=220
+- `2026-12-26T05:43:32Z` — batch auto_20261226T054332Z start slots=['B_p078_c0', 'B_p078_c1']
+- `2026-12-26T05:50:59Z` — batch auto_20261226T054332Z done rc=0 added=['B_p078_c0', 'B_p078_c1'] total=222
+- `2026-12-26T05:50:59Z` — batch auto_20261226T055059Z start slots=['B_p071_c0', 'B_p071_c1']
+- `2026-12-26T05:58:51Z` — batch auto_20261226T055059Z done rc=0 added=['B_p071_c0', 'B_p071_c1'] total=224
+- `2026-12-26T05:58:51Z` — batch auto_20261226T055851Z start slots=['B_p005_c0', 'B_p005_c1']
+- `2026-12-26T06:06:38Z` — batch auto_20261226T055851Z done rc=0 added=['B_p005_c0', 'B_p005_c1'] total=226
+- `2026-12-26T06:39:36Z` — batch auto_20261226T063936Z start slots=['B_p070_c0', 'B_p070_c1']
+- `2026-12-26T06:49:19Z` — batch auto_20261226T063936Z done rc=0 added=['B_p070_c0', 'B_p070_c1'] total=228
+- `2026-12-26T06:49:19Z` — batch auto_20261226T064919Z start slots=['B_p114_c0', 'B_p114_c1']
+- `2026-12-26T07:02:03Z` — batch auto_20261226T064919Z done rc=0 added=['B_p114_c0', 'B_p114_c1'] total=230
+- `2026-12-26T07:02:03Z` — batch auto_20261226T070203Z start slots=['B_p181_c0', 'B_p181_c1']
+- `2026-12-26T07:09:55Z` — batch auto_20261226T070203Z done rc=0 added=['B_p181_c0', 'B_p181_c1'] total=232
+- `2026-12-26T07:09:55Z` — batch auto_20261226T070955Z start slots=['B_p111_c0', 'B_p111_c1']
+- `2026-12-26T07:22:53Z` — batch auto_20261226T070955Z done rc=0 added=['B_p111_c0', 'B_p111_c1'] total=234
+- `2026-12-26T07:22:53Z` — batch auto_20261226T072253Z start slots=['B_p085_c0', 'B_p085_c1']
+- `2026-12-26T07:33:16Z` — batch auto_20261226T072253Z done rc=0 added=['B_p085_c0', 'B_p085_c1'] total=236
+- `2026-12-26T07:33:16Z` — batch auto_20261226T073316Z start slots=['B_p079_c0', 'B_p079_c1']
+- `2026-12-26T07:38:27Z` — batch auto_20261226T073316Z done rc=0 added=['B_p079_c0', 'B_p079_c1'] total=238
+- `2026-12-26T07:38:27Z` — batch auto_20261226T073827Z start slots=['B_p008_c0', 'B_p008_c1']
+- `2026-12-26T07:45:40Z` — batch auto_20261226T073827Z done rc=0 added=['B_p008_c0', 'B_p008_c1'] total=240
+- `2026-12-26T07:45:40Z` — batch auto_20261226T074540Z start slots=['B_p094_c0', 'B_p094_c1']
+- `2026-12-26T07:52:31Z` — batch auto_20261226T074540Z done rc=0 added=['B_p094_c0', 'B_p094_c1'] total=242
+- `2026-12-26T08:05:04Z` — batch auto_20261226T080504Z start slots=['B_p122_c0', 'B_p122_c1']
+- `2026-12-26T08:15:32Z` — batch auto_20261226T080504Z done rc=0 added=['B_p122_c0', 'B_p122_c1'] total=244
+- `2026-12-26T08:15:32Z` — batch auto_20261226T081532Z start slots=['B_p040_c0', 'B_p040_c1']
+- `2026-12-26T08:23:30Z` — batch auto_20261226T081532Z done rc=0 added=['B_p040_c0', 'B_p040_c1'] total=246
+- `2026-12-26T08:23:30Z` — batch auto_20261226T082330Z start slots=['B_p044_c0', 'B_p044_c1']
+- `2026-12-26T08:30:47Z` — batch auto_20261226T082330Z done rc=0 added=['B_p044_c0', 'B_p044_c1'] total=248
+- `2026-12-26T08:30:47Z` — batch auto_20261226T083047Z start slots=['B_p039_c0', 'B_p039_c1']
+- `2026-12-26T08:37:59Z` — batch auto_20261226T083047Z done rc=0 added=['B_p039_c0', 'B_p039_c1'] total=250
+- `2026-12-26T08:37:59Z` — batch auto_20261226T083759Z start slots=['B_p065_c0', 'B_p065_c1']
+- `2026-12-26T08:49:47Z` — batch auto_20261226T083759Z done rc=0 added=['B_p065_c0', 'B_p065_c1'] total=252
+- `2026-12-26T08:49:47Z` — batch auto_20261226T084947Z start slots=['B_p165_c0', 'B_p165_c1']
+- `2026-12-26T08:56:53Z` — batch auto_20261226T084947Z done rc=0 added=['B_p165_c0', 'B_p165_c1'] total=254
+- `2026-12-26T08:56:53Z` — batch auto_20261226T085653Z start slots=['B_p126_c0', 'B_p126_c1']
+- `2026-12-26T09:06:51Z` — batch auto_20261226T085653Z done rc=0 added=['B_p126_c0', 'B_p126_c1'] total=256
+- `2026-12-26T09:06:51Z` — batch auto_20261226T090651Z start slots=['B_p148_c0', 'B_p148_c1']
+- `2026-12-26T09:13:28Z` — batch auto_20261226T090651Z done rc=0 added=['B_p148_c0', 'B_p148_c1'] total=258
+- `2026-12-26T09:27:01Z` — batch auto_20261226T092701Z start slots=['B_p104_c0', 'B_p104_c1']
+- `2026-12-26T09:37:49Z` — batch auto_20261226T092701Z done rc=0 added=['B_p104_c0', 'B_p104_c1'] total=260
+- `2026-12-26T09:37:49Z` — batch auto_20261226T093749Z start slots=['B_p184_c0', 'B_p184_c1']
+- `2026-12-26T09:44:01Z` — batch auto_20261226T093749Z done rc=0 added=['B_p184_c0', 'B_p184_c1'] total=262
+- `2026-12-26T09:44:01Z` — batch auto_20261226T094401Z start slots=['B_p007_c0', 'B_p007_c1']
+- `2026-12-26T09:49:52Z` — batch auto_20261226T094401Z done rc=0 added=['B_p007_c0', 'B_p007_c1'] total=264
+- `2026-12-26T09:49:52Z` — batch auto_20261226T094952Z start slots=['B_p064_c0', 'B_p064_c1']
+- `2026-12-26T09:59:50Z` — batch auto_20261226T094952Z done rc=0 added=['B_p064_c0', 'B_p064_c1'] total=266
+- `2026-12-26T09:59:50Z` — batch auto_20261226T095950Z start slots=['B_p178_c0', 'B_p178_c1']
+- `2026-12-26T10:08:22Z` — batch auto_20261226T095950Z done rc=0 added=['B_p178_c0', 'B_p178_c1'] total=268
+- `2026-12-26T10:08:22Z` — batch auto_20261226T100822Z start slots=['B_p091_c0', 'B_p091_c1']
+- `2026-12-26T10:18:29Z` — batch auto_20261226T100822Z done rc=0 added=['B_p091_c0', 'B_p091_c1'] total=270
+- `2026-12-26T10:18:29Z` — batch auto_20261226T101829Z start slots=['B_p185_c0', 'B_p185_c1']
+- `2026-12-26T10:33:41Z` — supervisor stopped gracefully; batch auto_20261226T101829Z rc=-15 added=[]
+- `2026-12-26T10:33:45Z` — v1.4 generation supervisor started pid=498489 batch_size=2
+- `2026-12-26T10:33:45Z` — batch auto_20261226T103345Z start slots=['B_p185_c0', 'B_p138_c0']
+- `2026-12-26T10:34:03Z` — supervisor stopped gracefully; batch auto_20261226T103345Z rc=-15 added=[]
+- `2026-12-26T10:34:07Z` — v1.4 generation supervisor started pid=498776 batch_size=2
+- `2026-12-26T10:34:07Z` — batch auto_20261226T103407Z start slots=['B_p185_c1', 'B_p138_c0']
+- `2026-12-26T10:42:23Z` — batch auto_20261226T103407Z done rc=0 added=['B_p138_c0', 'B_p185_c1'] total=272
+- `2026-12-26T10:42:24Z` — batch auto_20261226T104224Z start slots=['B_p138_c1', 'B_p010_c0']
+- `2026-12-26T10:52:11Z` — batch auto_20261226T104224Z done rc=0 added=['B_p010_c0', 'B_p138_c1'] total=274
+- `2026-12-26T11:05:10Z` — batch auto_20261226T110510Z start slots=['B_p010_c1', 'B_p110_c0']
+- `2026-12-26T11:13:27Z` — batch auto_20261226T110510Z done rc=0 added=['B_p010_c1', 'B_p110_c0'] total=276
+- `2026-12-26T11:13:27Z` — batch auto_20261226T111327Z start slots=['B_p110_c1', 'B_p142_c0']
+- `2026-12-26T11:24:55Z` — batch auto_20261226T111327Z done rc=0 added=['B_p110_c1', 'B_p142_c0'] total=278
+- `2026-12-26T11:24:55Z` — batch auto_20261226T112455Z start slots=['B_p142_c1', 'B_p169_c0']
+- `2026-12-26T11:33:32Z` — batch auto_20261226T112455Z done rc=0 added=['B_p142_c1', 'B_p169_c0'] total=280
+- `2026-12-26T11:33:32Z` — batch auto_20261226T113332Z start slots=['B_p169_c1', 'B_p170_c0']
+- `2026-12-26T11:41:49Z` — batch auto_20261226T113332Z done rc=0 added=['B_p169_c1', 'B_p170_c0'] total=282
+- `2026-12-26T11:41:50Z` — batch auto_20261226T114150Z start slots=['B_p170_c1', 'B_p149_c0']
+- `2026-12-26T11:51:32Z` — batch auto_20261226T114150Z done rc=0 added=['B_p149_c0', 'B_p170_c1'] total=284
+- `2026-12-26T11:51:32Z` — batch auto_20261226T115132Z start slots=['B_p149_c1', 'B_p106_c0']
+- `2026-12-26T11:58:14Z` — batch auto_20261226T115132Z done rc=0 added=['B_p149_c1'] total=285
+- `2026-12-26T11:58:14Z` — batch auto_20261226T115814Z start slots=['B_p106_c0', 'B_p106_c1']
+- `2026-12-26T12:05:26Z` — batch auto_20261226T115814Z done rc=0 added=['B_p106_c0', 'B_p106_c1'] total=287
+- `2026-12-26T12:05:26Z` — batch auto_20261226T120526Z start slots=['B_p139_c0', 'B_p139_c1']
+- `2026-12-26T12:19:15Z` — batch auto_20261226T120526Z done rc=0 added=['B_p139_c0', 'B_p139_c1'] total=289
+- `2026-12-26T12:32:59Z` — batch auto_20261226T123259Z start slots=['B_p109_c0', 'B_p109_c1']
+- `2026-12-26T12:43:32Z` — batch auto_20261226T123259Z done rc=0 added=['B_p109_c0', 'B_p109_c1'] total=291
+- `2026-12-26T12:43:32Z` — batch auto_20261226T124332Z start slots=['B_p156_c0', 'B_p156_c1']
+- `2026-12-26T12:51:04Z` — batch auto_20261226T124332Z done rc=0 added=['B_p156_c0', 'B_p156_c1'] total=293
+- `2026-12-26T12:51:04Z` — batch auto_20261226T125104Z start slots=['B_p022_c0', 'B_p022_c1']
+- `2026-12-26T13:01:32Z` — batch auto_20261226T125104Z done rc=0 added=['B_p022_c0', 'B_p022_c1'] total=295
+- `2026-12-26T13:01:32Z` — batch auto_20261226T130132Z start slots=['B_p124_c0', 'B_p124_c1']
+- `2026-12-26T13:10:50Z` — batch auto_20261226T130132Z done rc=0 added=['B_p124_c0', 'B_p124_c1'] total=297
+- `2026-12-26T13:10:50Z` — batch auto_20261226T131050Z start slots=['B_p146_c0', 'B_p146_c1']
+- `2026-12-26T13:19:37Z` — batch auto_20261226T131050Z done rc=0 added=['B_p146_c0', 'B_p146_c1'] total=299
+- `2026-12-26T13:19:37Z` — batch auto_20261226T131937Z start slots=['B_p062_c0', 'B_p062_c1']
+- `2026-12-26T13:26:34Z` — batch auto_20261226T131937Z done rc=0 added=['B_p062_c0', 'B_p062_c1'] total=301
+- `2026-12-26T13:26:34Z` — batch auto_20261226T132634Z start slots=['B_p157_c0', 'B_p157_c1']
+- `2026-12-26T13:30:55Z` — batch auto_20261226T132634Z done rc=0 added=['B_p157_c0', 'B_p157_c1'] total=303
+- `2026-12-26T13:30:55Z` — batch auto_20261226T133055Z start slots=['B_p068_c0', 'B_p068_c1']
+- `2026-12-26T13:39:02Z` — batch auto_20261226T133055Z done rc=0 added=['B_p068_c0', 'B_p068_c1'] total=305
+- `2026-12-26T13:58:41Z` — batch auto_20261226T135841Z start slots=['B_p145_c0', 'B_p145_c1']
+- `2026-12-26T14:06:34Z` — batch auto_20261226T135841Z done rc=0 added=['B_p145_c0', 'B_p145_c1'] total=307
+- `2026-12-26T14:06:34Z` — batch auto_20261226T140634Z start slots=['B_p143_c0', 'B_p143_c1']
+- `2026-12-26T14:14:51Z` — batch auto_20261226T140634Z done rc=0 added=['B_p143_c0', 'B_p143_c1'] total=309
+- `2026-12-26T14:14:51Z` — batch auto_20261226T141451Z start slots=['B_p102_c0', 'B_p102_c1']
+- `2026-12-26T14:26:44Z` — batch auto_20261226T141451Z done rc=0 added=['B_p102_c0', 'B_p102_c1'] total=311
+- `2026-12-26T14:26:44Z` — batch auto_20261226T142644Z start slots=['B_p112_c0', 'B_p112_c1']
+- `2026-12-26T14:40:52Z` — batch auto_20261226T142644Z done rc=0 added=['B_p112_c0', 'B_p112_c1'] total=313
+- `2026-12-26T14:40:52Z` — batch auto_20261226T144052Z start slots=['B_p174_c0', 'B_p174_c1']
+- `2026-12-26T14:47:30Z` — batch auto_20261226T144052Z done rc=0 added=['B_p174_c0', 'B_p174_c1'] total=315
+- `2026-12-26T14:47:30Z` — batch auto_20261226T144730Z start slots=['B_p049_c0', 'B_p049_c1']
+- `2026-12-26T14:55:37Z` — batch auto_20261226T144730Z done rc=0 added=['B_p049_c0', 'B_p049_c1'] total=317
+- `2026-12-26T14:55:37Z` — batch auto_20261226T145537Z start slots=['B_p006_c0', 'B_p006_c1']
+- `2026-12-26T15:02:34Z` — batch auto_20261226T145537Z done rc=0 added=['B_p006_c0', 'B_p006_c1'] total=319
+- `2026-12-26T15:02:34Z` — batch auto_20261226T150234Z start slots=['B_p171_c0', 'B_p171_c1']
+- `2026-12-26T15:14:02Z` — batch auto_20261226T150234Z done rc=0 added=['B_p171_c0', 'B_p171_c1'] total=321
+- `2026-12-26T15:28:16Z` — batch auto_20261226T152816Z start slots=['B_p080_c0', 'B_p080_c1']
+- `2026-12-26T15:36:54Z` — batch auto_20261226T152816Z done rc=0 added=['B_p080_c0', 'B_p080_c1'] total=323
+- `2026-12-26T15:36:54Z` — batch auto_20261226T153654Z start slots=['B_p045_c0', 'B_p045_c1']
+- `2026-12-26T15:44:27Z` — batch auto_20261226T153654Z done rc=0 added=['B_p045_c0', 'B_p045_c1'] total=325
+- `2026-12-26T15:44:27Z` — batch auto_20261226T154427Z start slots=['B_p043_c0', 'B_p043_c1']
+- `2026-12-26T15:52:10Z` — batch auto_20261226T154427Z done rc=0 added=['B_p043_c0', 'B_p043_c1'] total=327
+- `2026-12-26T15:52:10Z` — batch auto_20261226T155210Z start slots=['B_p166_c0', 'B_p166_c1']
+- `2026-12-26T15:59:52Z` — batch auto_20261226T155210Z done rc=0 added=['B_p166_c0', 'B_p166_c1'] total=329
+- `2026-12-26T15:59:52Z` — batch auto_20261226T155952Z start slots=['B_p020_c0', 'B_p020_c1']
+- `2026-12-26T16:04:43Z` — batch auto_20261226T155952Z done rc=0 added=['B_p020_c0', 'B_p020_c1'] total=331
+- `2026-12-26T16:04:43Z` — batch auto_20261226T160443Z start slots=['B_p074_c0', 'B_p074_c1']
+- `2026-12-26T16:11:55Z` — batch auto_20261226T160443Z done rc=0 added=['B_p074_c0', 'B_p074_c1'] total=333
+- `2026-12-26T16:11:55Z` — batch auto_20261226T161155Z start slots=['B_p100_c0', 'B_p100_c1']
+- `2026-12-26T16:19:52Z` — batch auto_20261226T161155Z done rc=0 added=['B_p100_c0', 'B_p100_c1'] total=335
+- `2026-12-26T16:19:52Z` — batch auto_20261226T161952Z start slots=['B_p017_c0', 'B_p017_c1']
+- `2026-12-26T16:29:09Z` — batch auto_20261226T161952Z done rc=0 added=['B_p017_c0', 'B_p017_c1'] total=337
+- `2026-12-26T16:47:49Z` — batch auto_20261226T164749Z start slots=['B_p073_c0', 'B_p073_c1']
+- `2026-12-26T16:59:12Z` — batch auto_20261226T164749Z done rc=0 added=['B_p073_c0', 'B_p073_c1'] total=339
+- `2026-12-26T16:59:12Z` — batch auto_20261226T165912Z start slots=['B_p019_c0', 'B_p019_c1']
+- `2026-12-26T17:06:30Z` — batch auto_20261226T165912Z done rc=0 added=['B_p019_c0', 'B_p019_c1'] total=341
+- `2026-12-26T17:06:30Z` — batch auto_20261226T170630Z start slots=['B_p011_c0', 'B_p011_c1']
+- `2026-12-26T17:12:27Z` — batch auto_20261226T170630Z done rc=0 added=['B_p011_c0', 'B_p011_c1'] total=343
+- `2026-12-26T17:12:27Z` — batch auto_20261226T171227Z start slots=['B_p051_c0', 'B_p051_c1']
+- `2026-12-26T17:20:14Z` — batch auto_20261226T171227Z done rc=0 added=['B_p051_c0', 'B_p051_c1'] total=345
+- `2026-12-26T17:20:14Z` — batch auto_20261226T172014Z start slots=['B_p060_c0', 'B_p060_c1']
+- `2026-12-26T17:26:51Z` — batch auto_20261226T172014Z done rc=0 added=['B_p060_c0', 'B_p060_c1'] total=347
+- `2026-12-26T17:26:51Z` — batch auto_20261226T172651Z start slots=['B_p161_c0', 'B_p161_c1']
+- `2026-12-26T17:35:08Z` — batch auto_20261226T172651Z done rc=0 added=['B_p161_c0', 'B_p161_c1'] total=349
+- `2026-12-26T17:35:08Z` — batch auto_20261226T173508Z start slots=['B_p179_c0', 'B_p179_c1']
+- `2026-12-26T17:46:01Z` — batch auto_20261226T173508Z done rc=0 added=['B_p179_c0', 'B_p179_c1'] total=351
+- `2026-12-26T17:46:01Z` — batch auto_20261226T174601Z start slots=['B_p038_c0', 'B_p038_c1']
+- `2026-12-26T17:53:43Z` — batch auto_20261226T174601Z done rc=0 added=['B_p038_c0', 'B_p038_c1'] total=353
+- `2026-12-26T18:06:22Z` — batch auto_20261226T180622Z start slots=['B_p055_c0', 'B_p055_c1']
+- `2026-12-26T18:15:34Z` — batch auto_20261226T180622Z done rc=0 added=['B_p055_c0', 'B_p055_c1'] total=355
+- `2026-12-26T18:15:34Z` — batch auto_20261226T181534Z start slots=['B_p144_c0', 'B_p144_c1']
+- `2026-12-26T18:27:18Z` — batch auto_20261226T181534Z done rc=0 added=['B_p144_c0', 'B_p144_c1'] total=357
+- `2026-12-26T18:27:18Z` — batch auto_20261226T182718Z start slots=['B_p130_c0', 'B_p130_c1']
+- `2026-12-26T18:34:45Z` — batch auto_20261226T182718Z done rc=0 added=['B_p130_c0', 'B_p130_c1'] total=359
+- `2026-12-26T18:34:45Z` — batch auto_20261226T183445Z start slots=['B_p001_c0', 'B_p001_c1']
+- `2026-12-26T18:41:53Z` — batch auto_20261226T183445Z done rc=0 added=['B_p001_c0', 'B_p001_c1'] total=361
+- `2026-12-26T18:41:53Z` — batch auto_20261226T184153Z start slots=['B_p120_c0', 'B_p120_c1']
+- `2026-12-26T18:52:05Z` — batch auto_20261226T184153Z done rc=0 added=['B_p120_c0', 'B_p120_c1'] total=363
+- `2026-12-26T18:52:05Z` — batch auto_20261226T185205Z start slots=['B_p076_c0', 'B_p076_c1']
+- `2026-12-26T18:58:22Z` — batch auto_20261226T185205Z done rc=0 added=['B_p076_c0', 'B_p076_c1'] total=365
+- `2026-12-26T18:58:22Z` — batch auto_20261226T185822Z start slots=['B_p186_c0', 'B_p186_c1']
+- `2026-12-26T19:05:00Z` — batch auto_20261226T185822Z done rc=0 added=['B_p186_c0', 'B_p186_c1'] total=367
+- `2026-12-26T19:05:00Z` — batch auto_20261226T190500Z start slots=['B_p023_c0', 'B_p023_c1']
+- `2026-12-26T19:15:02Z` — batch auto_20261226T190500Z done rc=0 added=['B_p023_c0', 'B_p023_c1'] total=369
+- `2026-12-26T19:27:06Z` — batch auto_20261226T192706Z start slots=['B_p141_c0', 'B_p141_c1']
+- `2026-12-26T19:34:54Z` — batch auto_20261226T192706Z done rc=0 added=['B_p141_c0', 'B_p141_c1'] total=371
+- `2026-12-26T19:34:54Z` — batch auto_20261226T193454Z start slots=['B_p125_c0', 'B_p125_c1']
+- `2026-12-26T19:46:27Z` — batch auto_20261226T193454Z done rc=0 added=['B_p125_c0', 'B_p125_c1'] total=373
+- `2026-12-26T19:46:27Z` — batch auto_20261226T194627Z start slots=['B_p176_c0', 'B_p176_c1']
+- `2026-12-26T19:56:40Z` — batch auto_20261226T194627Z done rc=0 added=['B_p176_c0', 'B_p176_c1'] total=375
+- `2026-12-26T19:56:40Z` — batch auto_20261226T195640Z start slots=['B_p053_c0', 'B_p053_c1']
+- `2026-12-26T20:02:53Z` — batch auto_20261226T195640Z done rc=0 added=['B_p053_c0', 'B_p053_c1'] total=377
+- `2026-12-26T20:02:53Z` — batch auto_20261226T200253Z start slots=['B_p155_c0', 'B_p155_c1']
+- `2026-12-26T20:08:24Z` — batch auto_20261226T200253Z done rc=0 added=['B_p155_c0', 'B_p155_c1'] total=379
+- `2026-12-26T20:08:24Z` — batch auto_20261226T200824Z start slots=['B_p024_c0', 'B_p024_c1']
+- `2026-12-26T20:15:21Z` — batch auto_20261226T200824Z done rc=0 added=['B_p024_c0', 'B_p024_c1'] total=381
+- `2026-12-26T20:15:21Z` — generation loop finished: completed=381 blocked=['B_p021_c0', 'B_p021_c1', 'B_p185_c0']
+- `2026-12-26T20:19:02Z` — v1.4 generation supervisor started pid=547269 batch_size=2
+- `2026-12-26T20:19:02Z` — batch auto_20261226T201902Z start slots=['B_p021_c0', 'B_p021_c1']
+- `2026-12-26T20:28:34Z` — batch auto_20261226T201902Z done rc=0 added=['B_p021_c0', 'B_p021_c1'] total=383
+- `2026-12-26T20:28:34Z` — batch auto_20261226T202834Z start slots=['B_p185_c0']
+- `2026-12-26T20:31:51Z` — batch auto_20261226T202834Z done rc=0 added=['B_p185_c0'] total=384
+- `2026-12-26T20:55:42Z` — generation loop finished: completed=384 blocked=[]
+
+- 2026-12-26T20:19–20:31Z: cleared blocked list after 381; clean retry completed B_p021_c0/c1 and B_p185_c0; ledger reached 384 unique slots / 192 complete pairs. Q3O still 0.

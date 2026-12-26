@@ -1,0 +1,53 @@
+{
+  "schema": "yue2-v14-windows-gpu-memory-samples/1",
+  "source_file": "formal_b187_pair_gpu_sampler.jsonl",
+  "interval_ms": 1000,
+  "adapter_luid": "luid_0x00000000_0x00013AF9_phys_0",
+  "note": "Windows GPU Adapter Memory counters; dedicated is not summable with torch allocated; shared memory spill is reported separately.",
+  "per_candidate": {
+    "B_p187_c0": {
+      "window_utc": [
+        "2026-12-25T00:39:50.015314+00:00",
+        "2026-12-25T00:44:25.417802+00:00"
+      ],
+      "samples": 267,
+      "windows_dedicated_peak_bytes": 25145663488,
+      "windows_dedicated_peak_gib": 23.4187,
+      "windows_shared_peak_bytes": 2730196992,
+      "windows_shared_peak_gib": 2.5427,
+      "windows_committed_peak_bytes": 28000219136,
+      "windows_committed_peak_gib": 26.0772,
+      "windows_host_free_min_bytes": 519471104,
+      "torch_peak_memory_mb": 23170.0,
+      "torch_peak_memory_gib": 22.627,
+      "wddm_shared_spill_observed": true,
+      "note": "torch peak_memory_mb is max reserved; Windows dedicated/shared counters are an independent external source and may include renderer baseline (~1.33 GiB dedicated)."
+    },
+    "B_p187_c1": {
+      "window_utc": [
+        "2026-12-25T00:44:34.223192+00:00",
+        "2026-12-25T00:50:13.476555+00:00"
+      ],
+      "samples": 327,
+      "windows_dedicated_peak_bytes": 24336089088,
+      "windows_dedicated_peak_gib": 22.6647,
+      "windows_shared_peak_bytes": 6318436352,
+      "windows_shared_peak_gib": 5.8845,
+      "windows_committed_peak_bytes": 30772854784,
+      "windows_committed_peak_gib": 28.6595,
+      "windows_host_free_min_bytes": 8491008,
+      "torch_peak_memory_mb": 25790.0,
+      "torch_peak_memory_gib": 25.1855,
+      "wddm_shared_spill_observed": true,
+      "note": "torch peak_memory_mb is max reserved; Windows dedicated/shared counters are an independent external source and may include renderer baseline (~1.33 GiB dedicated)."
+    }
+  },
+  "global": {
+    "samples": 683,
+    "dedicated_peak_gib": 23.4187,
+    "shared_peak_gib": 5.8845,
+    "committed_peak_gib": 28.6595,
+    "dedicated_min_gib": 1.3324,
+    "last_dedicated_gib": 1.3324
+  }
+}

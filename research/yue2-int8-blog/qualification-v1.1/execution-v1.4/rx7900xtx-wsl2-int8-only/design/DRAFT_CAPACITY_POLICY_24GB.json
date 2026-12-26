@@ -1,0 +1,92 @@
+{
+  "schema": "yue2-qual-v14-capacity-policy/1",
+  "status": "DRAFT_TEMPLATE_NOT_FROZEN_NO_PROBE_DATA",
+  "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+  "created_utc": "2026-12-25T00:15:11.396Z",
+  "policy_id": "TO_BE_ASSIGNED (e.g. v14-cap-<n>-<short hash>)",
+  "hardware_limits_observed": {
+    "gpu_vram_bytes_nominal": 25769803776,
+    "wsl_ram_bytes": 25198284800,
+    "host_ram_bytes": 34115710976,
+    "wsl_swap_bytes": 17179869184,
+    "commit_limit_bytes": 29779009536,
+    "memlock_soft_bytes": 10485760,
+    "memlock_hard_bytes": 67108864,
+    "max_map_count": 65530
+  },
+  "probing_rules": [
+    "All capacity probes use the same B and same GPU; they are not part of the 384 formal denominator.",
+    "One factor at a time; record before/after; keep sampling order and math unless a new version is declared.",
+    "Measure at: service load, warmup, ABC, semantic, NAR weight fusion / graph capture / replay, VAE, after request release.",
+    "Synchronize and reset segment peaks at safe child-process boundaries; keep a separate request-level max.",
+    "Record torch allocated/reserved, torch mem_get_info, HIP device use, Windows GPU dedicated/shared counters, system RAM, page file, CPU offload, other processes separately.",
+    "WDDM shared-memory migration is reported as observed (Windows shared counter), never as pure 24 GB VRAM residency.",
+    "If any policy changes the arithmetic path or loses a frozen acceleration, declare a new version and re-qualify; do not silently fall back."
+  ],
+  "fields_to_freeze_after_probe": {
+    "nar_velocity_graph_pool_max_active_shapes": null,
+    "nar_graph_release_policy": null,
+    "ar_graph_session_policy": null,
+    "ar_graph_session_max_buckets": null,
+    "ar_eager_decode": "auto (fixed env; must be verified from runtime identity)",
+    "nar_query_chunk": "auto (fixed env; verify actual tile used)",
+    "vae_core_frames": 1024,
+    "vae_halo_frames": 16,
+    "q3o_placement_mode": null,
+    "q3o_reserve_gib": null,
+    "q3o_resident_layers": null,
+    "q3o_cpu_offload_strategy": null,
+    "q3o_staging_strategy": null,
+    "restart_policy_between_phases": null,
+    "cold_start_policy": null,
+    "warmup_count_per_service_start": 1,
+    "max_consecutive_requests_before_restart": null,
+    "handoff_vram_floor_bytes": null
+  },
+  "forbidden_heritage": [
+    "H 34/14 hybrid placement",
+    "H Q3O_RESERVE_GIB 4.5 / 4.0 unchanged",
+    "H Q3O vram_peak_alloc_gib 44.21",
+    "any claim of pure 24 GB residency",
+    "any assumption that pinned memory can exceed 64 MiB hard memlock"
+  ],
+  "q3o_design_constraints_known_now": [
+    "Q3O hybrid uses pin_memory=True pinned expert buffers (q3o_rocm_engine.py _pinned_expert_buffer / _install_hybrid) -> tens of GiB; memlock hard is 64 MiB -> hybrid infeasible without a change (do not raise system limits silently).",
+    "WSL RAM 23.47 GiB < Q3O bf16 weight size (~70.5 GB on disk per H) -> pure CPU offload does not fit either; need disk-backed mmap/sharded loading with bounded cache, or a placement strategy that was proven to fit.",
+    "Q3O full-length audio only; no truncation, no substitute model, no zero fill; if capacity cannot be solved, Q3O stays PENDING while other four metrics and generation finish.",
+    "q3o_rocm_runner build_placement must read actual free VRAM (torch.cuda.mem_get_info), not hardcoded 48 GB; never tune to 34/14."
+  ],
+  "receipt_schema_yue2_qual_24gb_receipt_1_fields": [
+    "schema",
+    "receipt_id",
+    "utc",
+    "run_id",
+    "campaign_id",
+    "runtime_fingerprint",
+    "role (generation|per|songbench|mulan|allmusiccaps|q3o)",
+    "slot_id",
+    "audio_sha256",
+    "metric",
+    "backend",
+    "evaluator_identity",
+    "policy_id",
+    "torch_max_memory_allocated_bytes",
+    "torch_max_memory_reserved_bytes",
+    "torch_mem_get_info_free_bytes_before/after",
+    "torch_mem_get_info_total_bytes",
+    "windows_gpu_dedicated_bytes_samples",
+    "windows_gpu_shared_bytes_samples",
+    "windows_system_ram_used_bytes",
+    "vram_peak_alloc_gib",
+    "placement",
+    "resident_layers",
+    "reserve_bytes",
+    "pinned_bytes",
+    "note"
+  ],
+  "freeze_record_requirements": [
+    "Written only after all capacity probes pass (single song, 8-request cache growth, full-length Q3O).",
+    "Must state policy_id, probe evidence paths+sha256, chosen values for every field above, limits and negative results.",
+    "Must be copied into PREREGISTRATION_WSL2.json before the first formal run and its sha256 recorded in design/PROTOCOL_FREEZE.json."
+  ]
+}

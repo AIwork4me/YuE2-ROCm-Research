@@ -1,0 +1,115 @@
+[2026-12-25 08:30:26] aiter MXFP4 kernels not available: No module named 'aiter'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.glm_image during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.hunyuan3d_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.lingbot_world_causal_dmd_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.ming_image_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.mova_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.pi05 during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.sana_wm_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[2026-12-25 08:30:29] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.sana_wm_realtime_pipeline during discovery due to import failure: No module named 'sgl_kernel'
+[12-25 08:30:30] Enabling large component offloading for GPU with low device memory
+[12-25 08:30:30] Attention backend not specified. Using 'aiter' by default on ROCm to match SGLang SRT defaults.
+[12-25 08:30:30] server_args: {"model_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b", "model_subfolder": null, "model_variant": null, "model_id": null, "served_model_name": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b", "backend": "auto", "attention_backend": "aiter", "enable_attention_backend_autotune": false, "attention_backend_config": {}, "component_attention_backends": {}, "cache_dit_config": null, "nccl_port": null, "enable_nccl_nvls": false, "trust_remote_code": false, "revision": null, "num_gpus": 1, "performance_mode": "auto", "base_gpu_id": 0, "gpu_ids": null, "nnodes": 1, "node_rank": 0, "dist_init_addr": null, "tp_size": 1, "sp_degree": 1, "ulysses_degree": 1, "ring_degree": 1, "kv_gather_degree": 1, "sp_split_auto": false, "dp_size": 1, "enable_cfg_parallel": false, "cfg_parallel_degree": 1, "encoder_parallel": "auto", "hsdp_replicate_dim": 1, "hsdp_shard_dim": 1, "dist_timeout": 3600, "scheduler_rpc_timeout": null, "pipeline_class_name": null, "lora_path": null, "lora_nickname": "default", "lora_scale": 1.0, "lora_alpha": null, "lora_merge_mode": "auto", "lora_weight_name": null, "component_paths": {}, "component_weights_paths": {}, "component_direct_gpu_weight_loading": {}, "component_quantizations": {}, "component_precisions": {}, "component_quantization_ignored_layers": {}, "load_diffusion_decoder": false, "transformer_weights_path": null, "minimax_h3_adaln_cache_path": null, "minimax_h3_adaln_online": false, "minimax_h3_adaln_plan_width": 4, "minimax_h3_adaln_host_cache_gb": 8.0, "quantization": null, "quantization_ignored_layers": null, "lora_target_modules": null, "component_residency": null, "cpu_offload_components": null, "dit_cpu_offload": true, "direct_gpu_weight_loading": false, "dit_layerwise_offload": false, "layerwise_offload_components": null, "dit_offload_prefetch_size": 0.0, "dit_layerwise_resident_layers": 0.0, "dit_layerwise_residency_policy": "leading", "dit_layerwise_residency_lifetime": "forward", "layerwise_prefetch_size": {}, "layerwise_resident_layers": {}, "layerwise_residency_policy": {}, "layerwise_residency_lifetime": {}, "offload_during_compile": true, "text_encoder_cpu_offload": true, "image_encoder_cpu_offload": true, "vae_cpu_offload": false, "use_fsdp_inference": false, "pin_cpu_memory": true, "ltx2_two_stage_device_mode": null, "comfyui_mode": false, "enable_torch_compile": false, "regional_compile": false, "enable_breakable_cuda_graph": false, "bcg_text_buckets": null, "enable_layerwise_nvtx_marker": false, "warmup_mode": "off", "warmup_resolutions": null, "warmup_num_frames": null, "warmup_steps": 1, "warmup_sampling_params": null, "disable_autocast": false, "master_port": 30005, "host": "127.0.0.1", "port": 30085, "enable_metrics": false, "webui": false, "webui_port": 12312, "scheduler_port": 5604, "scheduler_ports": [5604], "batching_mode": "dynamic", "batching_max_size": 1, "batching_delay_ms": 0.0, "batching_config": null, "enable_batching_metrics": false, "strict_ports": false, "output_path": "outputs/", "input_save_path": "inputs/uploads", "prompt_file_path": null, "model_paths": {}, "model_loaded": {"transformer": true, "vae": true, "video_vae": true, "audio_vae": true, "video_dit": true, "audio_dit": true, "dual_tower_bridge": true}, "boundary_ratio": null, "disagg_role": "monolithic", "disagg_timeout": 3600, "disagg_downstream_wait_timeout": 1800, "disagg_dispatch_policy": "round_robin", "disagg_mode": false, "disagg_instance_id": 0, "disagg_max_slots_per_instance": 8, "disagg_transfer_redundancy": 1.25, "disagg_role_device": "auto", "disagg_transfer_backend": "auto", "disagg_transfer_pool_size": 268435456, "disagg_transfer_pin_memory": "auto", "disagg_p2p_hostname": "127.0.0.1", "disagg_ib_device": null, "disagg_server_addr": null, "encoder_urls": null, "denoiser_urls": null, "decoder_urls": null, "encoder_tp": null, "denoiser_tp": null, "denoiser_sp": null, "denoiser_ulysses": null, "denoiser_ring": null, "decoder_sp": null, "pool_work_endpoint": null, "pool_result_endpoint": null, "pool_control_endpoint": null, "pool_control_advertised_endpoint": null, "log_level": "info", "log_requests": false, "log_requests_level": 2, "log_requests_format": "text", "log_requests_target": null, "uvicorn_access_log_exclude_prefixes": [], "enable_cache_report": false, "disable_conditioning_cache": false, "conditioning_cache_max_size_mb": 512.0, "enable_trace": false, "otlp_traces_endpoint": "localhost:4317", "otlp_service_name": null, "srt_encoder_url": null, "srt_encoder_connect_timeout": 3.05, "srt_encoder_timeout": 100, "pe_server_url": null, "prompt_enhancer_config": null}
+[12-25 08:30:30] Starting server...
+aiter MXFP4 kernels not available: No module named 'aiter'
+[12-25 08:30:37] Scheduler (dp replica 0) bind at endpoint: tcp://127.0.0.1:5604
+[12-25 08:30:37] torch.compile cache: TORCHINDUCTOR_CACHE_DIR=/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/xdg_cache/sgl_diffusion/torch_compile_cache/inductor TRITON_CACHE_DIR=/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache
+[12-25 08:30:37] Initializing distributed environment with world_size=1, device=cuda:0, timeout=3600
+[12-25 08:30:37] Setting distributed timeout to 3600 seconds
+[12-25 08:30:38] No pipeline_class_name specified, using model_index.json
+[93m[12-25 08:30:38] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.glm_image during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.hunyuan3d_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.lingbot_world_causal_dmd_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.ming_image_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.mova_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.pi05 during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.sana_wm_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[93m[12-25 08:30:39] Skipping pipeline module sglang.multimodal_gen.runtime.pipelines.sana_wm_realtime_pipeline during discovery due to import failure: No module named 'sgl_kernel'[0;0m
+[12-25 08:30:39] Using pipeline from model_index.json: Yue2Pipeline
+[12-25 08:30:39] Loading pipeline modules...
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 304/628 [00:00<00:00, 3010.90it/s]Loading weights: 100%|██████████| 628/628 [00:00<00:00, 4063.50it/s]
+[12-25 08:30:45] YuE2_MEM24GB {"allocated_mib": 6926.0, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 20316.7, "host_rss_mib": 2490.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 6926.0, "max_reserved_mib": 6936.0, "mem_free_mib": 16079.8, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 6936.0, "stage": "after_base_model_load", "time": 1798158645.334}
+[92mSuccessfully preprocessed all matching files.[0m
+[rank0]:W1225 08:30:45.435000 334588 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+[rank0]:W1225 08:30:45.435000 334588 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[12-25 08:31:06] YuE2 JIT GEMV enabled on 397 bf16 linear layers
+[92mSuccessfully preprocessed all matching files.[0m
+[rank0]:W1225 08:31:06.874000 334588 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+[rank0]:W1225 08:31:06.874000 334588 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[12-25 08:31:29] YuE2 INT8 delta checkpoint loaded on 165 linears
+[12-25 08:31:29] YuE2_MEM24GB {"allocated_mib": 8180.1, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 20030.1, "host_rss_mib": 2591.7, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8180.1, "max_reserved_mib": 8182.0, "mem_free_mib": 14910.1, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 8182.0, "stage": "after_model_load", "time": 1798158689.225}
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[12-25 08:31:30] YuE2_MEM24GB {"allocated_mib": 8687.8, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19495.6, "host_rss_mib": 3709.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8687.8, "max_reserved_mib": 8696.0, "mem_free_mib": 14395.1, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 8696.0, "stage": "after_vae_load", "time": 1798158690.012}
+[12-25 08:31:30] YuE2_MEM24GB {"allocated_mib": 8687.8, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19474.9, "host_rss_mib": 3743.9, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8687.8, "max_reserved_mib": 8696.0, "mem_free_mib": 14395.1, "mem_total_mib": 24536.2, "model_dir": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b", "pid": 334588, "reserved_mib": 8696.0, "stage": "after_load", "time": 1798158690.11, "vae_dir": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy"}
+[12-25 08:31:30] Creating pipeline stages...
+[12-25 08:31:30] Pipeline instantiated
+[12-25 08:31:30] Worker 0: Initialized device, model, and distributed environment.
+[12-25 08:31:30] Worker 0: Scheduler loop started.
+[12-25 08:31:30] [server-load] workers_ready_monotonic_ns=1752276835433
+[12-25 08:31:30] Starting FastAPI server.
+[2026-12-25 08:31:30] [32mINFO[0m:     Started server process [[36m334428[0m]
+[2026-12-25 08:31:30] [32mINFO[0m:     Waiting for application startup.
+[12-25 08:31:30] ZMQ Broker is listening for offline jobs on tcp://127.0.0.1:30086
+[2026-12-25 08:31:30] [32mINFO[0m:     Application startup complete.
+[2026-12-25 08:31:30] [32mINFO[0m:     Uvicorn running on [1mhttp://127.0.0.1:30085[0m (Press CTRL+C to quit)
+[2026-12-25 08:31:31] [32mINFO[0m:     127.0.0.1:35924 - "[1mGET /health HTTP/1.1[0m" [32m200 OK[0m
+[2026-12-25 08:31:36] [32mINFO[0m:     127.0.0.1:35928 - "[1mGET /v1/audio/identity HTTP/1.1[0m" [32m200 OK[0m
+[12-25 08:31:36] Sampling params:
+                       width: -1
+                      height: -1
+                  num_frames: 1
+                         fps: 24
+                      prompt: <redacted, len=606>
+                  neg_prompt: <redacted, len=392>
+                        seed: 831001
+                 infer_steps: 32
+      num_outputs_per_prompt: 1
+              guidance_scale: 1.0
+     embedded_guidance_scale: 6.0
+                    n_tokens: None
+                  flow_shift: None
+                  image_path: None
+                 save_output: True
+            output_file_path: /home/rocm/yue2-int8-blog-1.4/state-v14/probes/p0/requests/r0/audio.wav.png
+        
+[12-25 08:31:36] Running pipeline stages: ['Yue2PrepareRequestStage', 'Yue2ARStage', 'Yue2NARStage', 'Yue2ArtifactExportStage', 'Yue2VAEDecodeStage']
+[12-25 08:31:36] [Yue2PrepareRequestStage] started...
+[12-25 08:31:36] [Yue2PrepareRequestStage] finished in 0.0003 seconds
+[12-25 08:31:36] [Yue2ARStage] started...
+[12-25 08:31:36] YuE2_MEM24GB {"allocated_mib": 8687.8, "cfg_scale": 1.0, "cot": "full", "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19486.2, "host_rss_mib": 3238.7, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8687.8, "max_reserved_mib": 8696.0, "mem_free_mib": 14371.1, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 8696.0, "stage": "ar_stage_start", "time": 1798158696.894}
+[12-25 08:31:36] YuE2_MEM24GB {"allocated_mib": 8855.8, "branch_count": 1, "capacity": 1536, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19481.3, "host_rss_mib": 3243.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8855.8, "max_reserved_mib": 8876.0, "mem_free_mib": 14185.8, "mem_total_mib": 24536.2, "pid": 334588, "prefix_tokens": 128, "reserved_mib": 8876.0, "stage": "ar_session_acquired", "time": 1798158696.929}
+target AMD gpu arch gfx1100
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[rank0]:[W1225 08:31:43.275553429 Graph.cpp:76] Warning: CUDAGraph.register_generator_state() is deprecated, and will be removed in a future PyTorch release. It is now a no-op and can be safely removed from your code. (function operator())
+[12-25 08:31:44] YuE2_MEM24GB {"allocated_mib": 8891.0, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19124.0, "host_rss_mib": 3537.1, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8898.0, "max_reserved_mib": 8922.0, "mem_free_mib": 13990.7, "mem_total_mib": 24536.2, "output_tokens": 128, "path": "step_graph", "pid": 334588, "reserved_mib": 8922.0, "stage": "after_abc", "time": 1798158704.782}
+[12-25 08:31:58] YuE2_MEM24GB {"allocated_mib": 8891.0, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19286.1, "host_rss_mib": 3537.1, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8898.0, "max_reserved_mib": 8922.0, "mem_free_mib": 13943.2, "mem_total_mib": 24536.2, "output_tokens": 1024, "path": "step_graph", "pid": 334588, "reserved_mib": 8922.0, "stage": "after_semantic", "time": 1798158718.588}
+[12-25 08:31:58] YuE2_MEM24GB {"abc_tokens": 128, "allocated_mib": 8890.6, "capacity": 1536, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19286.1, "host_rss_mib": 3537.1, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8898.0, "max_reserved_mib": 8922.0, "mem_free_mib": 13943.2, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 8922.0, "semantic_tokens": 1024, "stage": "after_ar", "time": 1798158718.589}
+[12-25 08:31:58] [Yue2ARStage] finished in 21.6950 seconds
+[12-25 08:31:58] [Yue2NARStage] started...
+[12-25 08:31:58] YuE2_MEM24GB {"allocated_mib": 8890.6, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "frames": 1024, "has_session": true, "host_mem_available_mib": 19285.1, "host_rss_mib": 3537.1, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 8898.0, "max_reserved_mib": 8922.0, "mem_free_mib": 13943.2, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 8922.0, "stage": "before_nar", "time": 1798158718.59}
+[12-25 08:31:58] YuE2 NAR kernels: Triton fallback (No module named 'sgl_kernel')
+[12-25 08:31:58] YuE2_MEM24GB {"allocated_mib": 10682.6, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19284.1, "host_rss_mib": 3537.1, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 10682.6, "max_reserved_mib": 10714.0, "mem_free_mib": 12147.6, "mem_total_mib": 24536.2, "n_layers": 28, "pid": 334588, "reserved_mib": 10714.0, "stage": "nar_fused_weights_built", "time": 1798158718.694}
+[12-25 08:31:59] YuE2_MEM24GB {"allocated_mib": 11003.4, "ar_length": 1283, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19234.9, "host_rss_mib": 3635.5, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "mem_free_mib": 11650.9, "mem_total_mib": 24536.2, "nar_length": 1026, "pid": 334588, "query_chunk_size": null, "reserved_mib": 11196.0, "seconds": 1.326, "shapes": 1, "stage": "velocity_graph_captured", "time": 1798158719.95}
+[12-25 08:32:05] YuE2_MEM24GB {"allocated_mib": 11003.4, "busy_fallbacks": 0, "capture_failures": 0, "capture_seconds": 1.326, "captures": 1, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "evicted_replays": 0, "evictions": 0, "fallbacks": 0, "full_fallbacks": 0, "hits": 0, "host_mem_available_mib": 19247.5, "host_rss_mib": 3638.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "max_shapes_effective": 1, "mem_free_mib": 11685.3, "mem_total_mib": 24536.2, "pid": 334588, "replays": 64, "reserved_mib": 11196.0, "shape_count": 1, "shapes": [[1283, 1024, null]], "stage": "nar_velocity_pool", "time": 1798158725.81}
+[12-25 08:32:05] YuE2_MEM24GB {"allocated_mib": 11003.4, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "host_mem_available_mib": 19247.5, "host_rss_mib": 3638.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "mem_free_mib": 11685.3, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 11196.0, "stage": "after_session_release", "time": 1798158725.81}
+[12-25 08:32:05] YuE2_MEM24GB {"allocated_mib": 11003.4, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "fast_path": true, "frames": 1024, "host_mem_available_mib": 19247.5, "host_rss_mib": 3638.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "mem_free_mib": 11685.3, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 11196.0, "stage": "after_nar", "time": 1798158725.811}
+[12-25 08:32:05] YuE2_MEM24GB {"allocated_mib": 11003.4, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "fused_released": false, "host_mem_available_mib": 19247.5, "host_rss_mib": 3638.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "mem_free_mib": 11685.3, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 11196.0, "stage": "after_nar_release", "time": 1798158725.812}
+[12-25 08:32:05] NAR path=session-fast frames=1024 (borrowed AR KV)
+[12-25 08:32:05] [Yue2NARStage] finished in 7.2226 seconds
+[12-25 08:32:05] [Yue2ArtifactExportStage] started...
+[12-25 08:32:05] [Yue2ArtifactExportStage] finished in 0.0011 seconds
+[12-25 08:32:05] [Yue2VAEDecodeStage] started...
+[12-25 08:32:05] YuE2_MEM24GB {"allocated_mib": 11003.4, "core_frames": 1024, "cuda_available": true, "device_index": 0, "event": "yue2_memory", "halo_frames": 16, "host_mem_available_mib": 19246.8, "host_rss_mib": 3638.6, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 11075.6, "max_reserved_mib": 11196.0, "mem_free_mib": 11685.3, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 11196.0, "stage": "before_vae", "time": 1798158725.814}
+[12-25 08:32:10] YuE2_MEM24GB {"allocated_mib": 11258.5, "core_frames": 1024, "cuda_available": true, "decode_seconds": 4.227, "device_index": 0, "event": "yue2_memory", "halo_frames": 16, "host_mem_available_mib": 18586.1, "host_rss_mib": 4907.4, "host_rss_peak_mib": 9413.8, "max_allocated_mib": 16298.7, "max_reserved_mib": 16972.0, "mem_free_mib": 6976.6, "mem_total_mib": 24536.2, "pid": 334588, "reserved_mib": 15892.0, "stage": "after_vae_decode", "time": 1798158730.04}
+[12-25 08:32:10] [Yue2VAEDecodeStage] finished in 4.2567 seconds
+[12-25 08:32:10] Pixel data generated successfully in [92m33.20[0;0m seconds
+[12-25 08:32:10] Peak memory usage: 16972.00 MB
+[2026-12-25 08:32:10] [32mINFO[0m:     127.0.0.1:35934 - "[1mPOST /v1/audio/generations HTTP/1.1[0m" [32m200 OK[0m
+[2026-12-25 08:32:11] [32mINFO[0m:     Shutting down
+[2026-12-25 08:32:11] [32mINFO[0m:     Waiting for application shutdown.
+[12-25 08:32:11] FastAPI app is shutting down...
+[2026-12-25 08:32:11] [32mINFO[0m:     Application shutdown complete.
+[2026-12-25 08:32:11] [32mINFO[0m:     Finished server process [[36m334428[0m]
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

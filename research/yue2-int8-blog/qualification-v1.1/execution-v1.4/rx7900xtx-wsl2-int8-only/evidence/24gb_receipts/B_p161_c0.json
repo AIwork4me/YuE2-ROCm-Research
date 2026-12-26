@@ -1,0 +1,32 @@
+{
+  "schema": "yue2-qual-v14-24gb-receipt/1",
+  "receipt_id": "24gb-gen-8eea2d8a190ab2c3",
+  "utc": "2026-12-26T17:31:06.581946+00:00",
+  "campaign_id": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+  "runtime_fingerprint": "308577162a9d281d79aed5fd9812a643ef24e61ec0d88d285ba3bfe5d0f9258a",
+  "role": "generation",
+  "slot_id": "B_p161_c0",
+  "audio_sha256": "6643c598b7525e1032a466566acbbedd1f0825c5ca4eb28c51f5e780d225542e",
+  "metric": "generation",
+  "backend": "ROCm10.1/ROCm-gfx1100/WSL2",
+  "evaluator_identity": null,
+  "policy_id": "v14-24gb-pool-controls-v1",
+  "policy_sha256": "5f493778d32086c9adbe2e439db7ec82a06a84a025b3976c46dc3958f04ee194",
+  "torch_peak_memory_mb_max_reserved": 22592.0,
+  "torch_peak_reserved_mib": 22592.0,
+  "windows_gpu_dedicated_peak_bytes": 23785743633,
+  "windows_gpu_shared_peak_bytes": 2652142305,
+  "windows_gpu_committed_peak_bytes": 26646943472,
+  "windows_host_free_min_bytes": 6354161664,
+  "windows_samples": 176,
+  "wddm_shared_spill_observed": true,
+  "audio_seconds": 224.83866666666665,
+  "client_wall_s": 185.28231,
+  "rtf": 0.8240678204816491,
+  "peak_vram_raw_field": 0,
+  "peak_vram_raw_field_note": "0 = sysfs unavailable in WSL2; use Windows counters; do not read 0 as zero usage",
+  "source_files": [
+    "generation_runs_B.jsonl",
+    "evidence/probes/additional_windows_memory_rounds2_3.json"
+  ]
+}

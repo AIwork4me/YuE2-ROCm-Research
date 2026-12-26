@@ -1,0 +1,1350 @@
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+index 57965c1..bf2ec97 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+@@ -16,6 +16,7 @@ from sglang.srt.models.yue2.protocol import (
+     negative_prefix,
+     token_prefixes,
+ )
++from sglang.srt.models.yue2.capacity_24gb import log_memory
+ from sglang.srt.models.yue2.sampling import generate_tokens
+ 
+ 
+@@ -39,6 +40,7 @@ class Yue2ARStage(PipelineStage):
+         cfg_scale = request.cfg_scale if request.cfg_scale is not None else request.guidance
+ 
+         started = time.perf_counter()
++        log_memory("ar_stage_start", cot=request.cot, cfg_scale=cfg_scale)
+         if self._session_path_enabled():
+             from sglang.srt.models.yue2.cuda_graph import default_session_pool
+             from sglang.srt.models.yue2.song import generate_song_tokens
+@@ -52,6 +54,8 @@ class Yue2ARStage(PipelineStage):
+                 model, [token_prefixes(request, tokenizer)] if cfg_scale == 1
+                 else [token_prefixes(request, tokenizer), negative],
+                 song_token_budget(generation_config.abc, generation_config.semantic))
++            log_memory("ar_session_acquired", branch_count=session.branches,
++                       capacity=session.capacity, prefix_tokens=len(session.prefixes[0]))
+             def _generate():
+                 return generate_song_tokens(
+                     model, session, tokenizer, request,
+@@ -81,6 +85,9 @@ class Yue2ARStage(PipelineStage):
+             except Exception:
+                 default_session_pool.release(session)
+                 raise
++            log_memory("after_ar", abc_tokens=len(abc_ids),
++                       semantic_tokens=len(semantic_ids),
++                       capacity=session.capacity)
+             abc = tokenizer.decode(abc_ids) if abc_ids else None
+             batch.extra.update(
+                 {
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+index c660fb5..c73c74d 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py
+@@ -9,7 +9,9 @@ from sglang.multimodal_gen.runtime.pipelines_core.stages.base import PipelineSta
+ from sglang.multimodal_gen.runtime.server_args import ServerArgs
+ from sglang.multimodal_gen.runtime.utils.logging_utils import init_logger
+ 
++from sglang.srt.models.yue2.capacity_24gb import log_memory
+ from sglang.srt.models.yue2.nar import synthesize as nar_synthesize
++from sglang.srt.models.yue2.nar_fast import release_fused_nar_weights
+ from sglang.srt.models.yue2.protocol import CODEC_OFFSET, CONTEXT, SongRequest
+ 
+ 
+@@ -102,6 +104,8 @@ class Yue2NARStage(PipelineStage):
+                         batch, session, batch.extra.get("yue2_session_lease"))
+         logger.info("Batched NAR: %d rows in %.2fs", len(batches),
+                     time.perf_counter() - started)
++        log_memory("after_nar_batched", rows=len(batches))
++        release_fused_nar_weights(self.model)
+ 
+         for batch, latent in zip(batches, latents):
+             batch.extra.update(
+@@ -132,6 +136,7 @@ class Yue2NARStage(PipelineStage):
+         lease = batch.extra.get("yue2_session_lease")
+ 
+         started = time.perf_counter()
++        log_memory("before_nar", has_session=session is not None, frames=len(codec))
+         latents, fast_path = None, False
+         try:
+             # The fast path borrows the AR session KV as the NAR prefix KV.
+@@ -178,6 +183,10 @@ class Yue2NARStage(PipelineStage):
+             if session is not None:
+                 self._release_session(batch, session, lease)
+ 
++        log_memory("after_nar", fast_path=fast_path, frames=len(codec))
++        fused_released = release_fused_nar_weights(model)
++        log_memory("after_nar_release", fused_released=fused_released)
++
+         batch.extra.update(
+             {
+                 "yue2_latents": latents,
+@@ -205,3 +214,4 @@ class Yue2NARStage(PipelineStage):
+             default_session_pool.release(session)
+         batch.extra.pop("yue2_session", None)
+         batch.extra.pop("yue2_session_lease", None)
++        log_memory("after_session_release")
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
+index 72f3f9b..983409f 100644
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
+@@ -14,6 +14,8 @@ from sglang.multimodal_gen.runtime.utils.logging_utils import init_logger
+ 
+ logger = init_logger(__name__)
+ 
++from sglang.srt.models.yue2.capacity_24gb import log_memory
++
+ 
+ class Yue2VAEDecodeStage(PipelineStage):
+     """Decode YuE2 NAR latents into 48 kHz stereo audio."""
+@@ -105,8 +107,11 @@ class Yue2VAEDecodeStage(PipelineStage):
+     def forward(self, batch: Req, server_args: ServerArgs) -> Req:
+         core, halo, sample_rate = self._decode_params(batch)
+         started = time.perf_counter()
++        log_memory("before_vae", core_frames=core, halo_frames=halo)
+         audio = self._decode(self._latent(batch), core, halo)
+         decode_seconds = time.perf_counter() - started
++        log_memory("after_vae_decode", core_frames=core, halo_frames=halo,
++                   decode_seconds=round(decode_seconds, 3))
+         return self._finish(batch, audio, sample_rate, started, decode_seconds)
+ 
+     def run_grouped_requests(self, batches: list[Req], server_args: ServerArgs):
+diff --git a/python/sglang/srt/model_loader/yue2_loader.py b/python/sglang/srt/model_loader/yue2_loader.py
+index 5994185..08a5881 100644
+--- a/python/sglang/srt/model_loader/yue2_loader.py
++++ b/python/sglang/srt/model_loader/yue2_loader.py
+@@ -9,6 +9,7 @@ from pathlib import Path
+ import torch
+ 
+ from sglang.srt.models.yue2.modeling_vae import YuE2VAE, YuE2VAEConfig
++from sglang.srt.models.yue2.capacity_24gb import log_memory
+ from sglang.srt.models.yue2.modeling_yue2 import YuE2ForCausalLM
+ from sglang.srt.models.yue2.tokenization_yue2 import YuE2TextTokenizer
+ 
+@@ -64,6 +65,7 @@ class Yue2Runtime:
+             low_cpu_mem_usage=True,
+         ).to(device)
+         model.eval()
++        log_memory("after_base_model_load")
+ 
+         # ROCm: route batch-1 bf16 decode linears through the JIT GEMV
+         # (SGLANG_YUE2_JIT_GEMV=1). No-op on CUDA or when disabled.
+@@ -100,6 +102,7 @@ class Yue2Runtime:
+                     "YuE2 INT8 H128/block128 AR path enabled on %d linears", n
+                 )
+ 
++        log_memory("after_model_load")
+         vae_config = YuE2VAEConfig.from_pretrained(str(vae_dir), local_files_only=True)
+         vae = YuE2VAE(vae_config)
+         from safetensors.torch import load_file
+@@ -107,9 +110,12 @@ class Yue2Runtime:
+         state = load_file(str(vae_dir / "model.safetensors"))
+         vae.load_state_dict(state, strict=True)
+         vae.to(device=device, dtype=torch.float32).eval()
++        log_memory("after_vae_load")
+ 
+         tokenizer_dir = model_dir
+         if not (tokenizer_dir / "qwen.tiktoken").exists():
+             tokenizer_dir = base_model_dir
+         tokenizer = YuE2TextTokenizer(tokenizer_dir / "qwen.tiktoken")
+-        return cls(model_dir, vae_dir, device, model, vae, tokenizer)
++        runtime = cls(model_dir, vae_dir, device, model, vae, tokenizer)
++        log_memory("after_load", model_dir=str(model_dir), vae_dir=str(vae_dir))
++        return runtime
+diff --git a/python/sglang/srt/models/yue2/capacity_24gb.py b/python/sglang/srt/models/yue2/capacity_24gb.py
+new file mode 100644
+index 0000000..ae2afbb
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/capacity_24gb.py
+@@ -0,0 +1,186 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Opt-in 24 GB VRAM capacity controls and memory telemetry for YuE2.
++
++All behavioural changes are gated by ``SGLANG_YUE2_CAPACITY_24GB=1``.  With
++the gate unset the historical v1.3 / H pools and weight lifetime are kept
++byte-for-byte (apart from the lossless query-tiling fallback fix in
++``nar_fast.py``, see the design note).
++
++Gate-on policy:
++  * VelocityGraphPool keeps ONE captured velocity graph shape.  A different
++    shape is evicted (after a device synchronize + gc + empty_cache) before
++    the new capture.
++  * GraphSessionPool keeps ONE idle GraphAR session in total instead of up to
++    four per (branches, capacity) bucket.  Idle sessions of another bucket
++    are evicted before a new GraphAR is allocated; a borrowed session is
++    never touched.
++  * optionally (SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED=1) the fused NAR weights
++    are released after the NAR stage.  A captured velocity graph bakes the
++    fused weight addresses into its replay, so this mode first evicts the
++    velocity graph; the next NAR request rebuilds weights and recaptures.
++  * one JSON log line per stage with torch allocated/reserved peaks and
++    mem_get_info.
++
++Every knob is read at call time so tests can toggle it with monkeypatch.
++"""
++from __future__ import annotations
++
++import gc
++import json
++import logging
++import os
++import time
++
++_LOGGER = logging.getLogger(__name__)
++
++_TRUE_VALUES = {"1", "true", "yes", "on"}
++_FALSE_VALUES = {"0", "false", "no", "off", ""}
++
++
++def env_flag(name: str, default: bool = False) -> bool:
++    """Parse a conventional 0/1 environment switch without raising."""
++    raw = os.environ.get(name)
++    if raw is None:
++        return default
++    value = raw.strip().lower()
++    if value in _TRUE_VALUES:
++        return True
++    if value in _FALSE_VALUES:
++        return False
++    return default
++
++
++def env_int(name: str, default: int, minimum: int | None = None) -> int:
++    raw = os.environ.get(name)
++    if raw is None or not str(raw).strip():
++        return default
++    try:
++        value = int(str(raw).strip())
++    except ValueError:
++        return default
++    if minimum is not None:
++        value = max(minimum, value)
++    return value
++
++
++def capacity_24gb_enabled() -> bool:
++    return env_flag("SGLANG_YUE2_CAPACITY_24GB", False)
++
++
++def velocity_graph_limit(legacy_max: int) -> int:
++    """Number of captured velocity graph shapes to retain."""
++    if not capacity_24gb_enabled():
++        return legacy_max
++    return min(legacy_max, env_int("SGLANG_YUE2_VELOCITY_GRAPH_SHAPES", 1, minimum=1))
++
++
++def graph_idle_session_limit(max_sessions_per_key: int) -> int | None:
++    """Total idle GraphSessionPool sessions; None means legacy per-key only."""
++    if not capacity_24gb_enabled():
++        return None
++    return env_int("SGLANG_YUE2_GRAPH_IDLE_SESSIONS", 1, minimum=1)
++
++
++def free_fused_nar_enabled() -> bool:
++    # Opt-in: freeing the weights requires dropping the captured velocity
++    # graph (its kernels read the fused weight addresses), so it costs a
++    # recapture on the next NAR request.  Off by default.
++    return capacity_24gb_enabled() and env_flag(
++        "SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED", False)
++
++
++def memory_log_enabled() -> bool:
++    return env_flag("SGLANG_YUE2_MEMORY_LOG", capacity_24gb_enabled())
++
++
++def _host_memory_snapshot() -> dict:
++    """Cheap /proc readings, useful to attribute WDDM shared-memory spill."""
++    result = {}
++    try:
++        with open("/proc/self/status", encoding="ascii", errors="ignore") as handle:
++            for line in handle:
++                if line.startswith("VmRSS:"):
++                    result["host_rss_mib"] = round(int(line.split()[1]) / 1024.0, 1)
++                elif line.startswith("VmHWM:"):
++                    result["host_rss_peak_mib"] = round(int(line.split()[1]) / 1024.0, 1)
++        with open("/proc/meminfo", encoding="ascii", errors="ignore") as handle:
++            for line in handle:
++                if line.startswith("MemAvailable:"):
++                    result["host_mem_available_mib"] = round(int(line.split()[1]) / 1024.0, 1)
++                    break
++    except Exception:
++        pass
++    return result
++
++
++def cuda_memory_snapshot() -> dict:
++    """torch CUDA allocator + driver counters in MiB (never raises)."""
++    snapshot: dict = {"cuda_available": False}
++    try:
++        import torch
++
++        if not torch.cuda.is_available():
++            return snapshot
++        snapshot["cuda_available"] = True
++        snapshot["device_index"] = int(torch.cuda.current_device())
++        to_mib = 1.0 / 1048576.0
++        snapshot["allocated_mib"] = round(torch.cuda.memory_allocated() * to_mib, 1)
++        snapshot["reserved_mib"] = round(torch.cuda.memory_reserved() * to_mib, 1)
++        snapshot["max_allocated_mib"] = round(
++            torch.cuda.max_memory_allocated() * to_mib, 1)
++        snapshot["max_reserved_mib"] = round(
++            torch.cuda.max_memory_reserved() * to_mib, 1)
++        try:
++            free, total = torch.cuda.mem_get_info()
++            snapshot["mem_free_mib"] = round(free * to_mib, 1)
++            snapshot["mem_total_mib"] = round(total * to_mib, 1)
++        except Exception as exc:  # pragma: no cover - driver specific
++            snapshot["mem_get_info_error"] = f"{type(exc).__name__}: {exc}"
++    except Exception as exc:  # telemetry must never break a request
++        snapshot["error"] = f"{type(exc).__name__}: {exc}"
++    return snapshot
++
++
++def memory_snapshot() -> dict:
++    """Full snapshot: torch allocator/device counters plus host RSS."""
++    snapshot = cuda_memory_snapshot()
++    snapshot.update(_host_memory_snapshot())
++    return snapshot
++
++
++def log_memory(stage: str, **extra) -> dict | None:
++    """Emit one structured ``YuE2_MEM24GB`` line for a stage boundary."""
++    if not memory_log_enabled():
++        return None
++    record = {"event": "yue2_memory", "stage": str(stage),
++              "pid": os.getpid(), "time": round(time.time(), 3)}
++    record.update(memory_snapshot())
++    record.update(extra)
++    try:
++        _LOGGER.info("YuE2_MEM24GB %s", json.dumps(record, sort_keys=True, default=str))
++    except Exception:
++        _LOGGER.info("YuE2_MEM24GB stage=%s", stage)
++    return record
++
++
++def cuda_synchronize() -> None:
++    try:
++        import torch
++
++        if torch.cuda.is_available():
++            torch.cuda.synchronize()
++    except Exception:
++        pass
++
++
++def cuda_cleanup() -> None:
++    """Synchronize, collect Python garbage and return cached allocator blocks."""
++    cuda_synchronize()
++    gc.collect()
++    try:
++        import torch
++
++        if torch.cuda.is_available():
++            torch.cuda.empty_cache()
++    except Exception:
++        pass
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+index e0741f5..4f8072b 100644
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -17,6 +17,12 @@ from numbers import Integral
+ import torch
+ import torch.nn.functional as F
+ 
++from .capacity_24gb import (
++    cuda_cleanup,
++    cuda_synchronize,
++    graph_idle_session_limit,
++    log_memory,
++)
+ from .fa3 import varlen_attention
+ 
+ 
+@@ -507,6 +513,24 @@ class GraphAR:
+             self.positions_i32.copy_(self.positions)
+ 
+ 
++def _dispose_graph_session(session) -> None:
++    """Safely drop one GraphAR session's KV and captured decode graph.
++
++    Called only for a session that is idle (never for a borrowed session) and
++    after the NAR stage has released it: synchronize first, then close (which
++    clears the graph and the per-layer KV lists), gc, empty_cache.
++    """
++    capacity = getattr(session, "capacity", None)
++    branches = getattr(session, "branches", None)
++    cuda_synchronize()
++    log_memory("graph_session_evicted", capacity=capacity, branches=branches)
++    try:
++        session.close()
++    except Exception:
++        pass
++    cuda_cleanup()
++
++
+ class GraphSessionPool:
+     """Process-wide pool of AR decode sessions, keyed by (branches, capacity).
+ 
+@@ -514,11 +538,21 @@ class GraphSessionPool:
+     requests; on ROCm's sliced eager path it caches the KV buffers instead.
+     Sessions are borrowed for the whole request (AR phases and the NAR stage's
+     KV reuse) and returned via :meth:`release`.
++
++    With ``SGLANG_YUE2_CAPACITY_24GB=1`` a pool-wide idle cap (default 1,
++    ``SGLANG_YUE2_GRAPH_IDLE_SESSIONS``) replaces the per-bucket-only bound.
++    Idle sessions of other capacity buckets are evicted before a new GraphAR
++    is allocated.  Only idle sessions are ever evicted, so a session borrowed
++    by the NAR stage stays valid until ``release`` returns it.
+     """
+ 
+-    def __init__(self, bucket: int = 256, max_sessions_per_key: int = 4):
++    def __init__(self, bucket: int = 256, max_sessions_per_key: int = 4,
++                 total_idle_limit: int | None = None):
+         self.bucket = int(bucket)
+         self.max_sessions_per_key = int(max_sessions_per_key)
++        if total_idle_limit is None:
++            total_idle_limit = graph_idle_session_limit(self.max_sessions_per_key)
++        self.total_idle_limit = total_idle_limit
+         self._idle: dict[tuple[int, int], list] = {}
+         self._live = 0
+         self._lock = threading.Lock()
+@@ -527,6 +561,25 @@ class GraphSessionPool:
+         need = max(map(len, prefixes)) + int(max_tokens)
+         return -(-need // self.bucket) * self.bucket
+ 
++    def _idle_total_locked(self) -> int:
++        return sum(len(bucket) for bucket in self._idle.values())
++
++    def _evict_excess_locked(self, keep_at_most: int) -> list:
++        """Pop oldest idle sessions until at most ``keep_at_most`` remain."""
++        victims = []
++        while self._idle and self._idle_total_locked() > keep_at_most:
++            key = next(iter(self._idle))
++            bucket = self._idle[key]
++            victims.append(bucket.pop(0))
++            if not bucket:
++                del self._idle[key]
++        return victims
++
++    def _pop_all_idle_locked(self) -> list:
++        victims = [session for bucket in self._idle.values() for session in bucket]
++        self._idle.clear()
++        return victims
++
+     def acquire(self, model, prefixes, max_tokens):
+         prefixes = [list(prefix) for prefix in prefixes]
+         capacity = self.capacity_for(prefixes, max_tokens)
+@@ -535,13 +588,23 @@ class GraphSessionPool:
+         budget = capacity - max(map(len, prefixes))
+         key = (len(prefixes), capacity)
+         session = None
++        victims = []
+         with self._lock:
+             idle = self._idle.get(key)
+             if idle:
+                 session = idle.pop()
++                if not idle:
++                    del self._idle[key]
++            elif self.total_idle_limit is not None and self._idle:
++                # Capacity mode: an idle session of another capacity bucket
++                # cannot serve this request (capacity/context would change),
++                # so free it BEFORE allocating the new GraphAR.
++                victims = self._pop_all_idle_locked()
+         if session is not None:
+             session.reopen(prefixes, budget)
+             return session
++        for victim in victims:
++            _dispose_graph_session(victim)
+         session = GraphAR(model, prefixes, budget)
+         with self._lock:
+             self._live += 1
+@@ -551,17 +614,40 @@ class GraphSessionPool:
+         if session is None or session.closed:
+             return
+         key = (session.branches, session.capacity)
++        victims = []
++        drop_session = False
+         with self._lock:
++            if self.total_idle_limit is not None:
++                # Never double-count an already-idle session.
++                if any(existing is session for bucket in self._idle.values()
++                       for existing in bucket):
++                    return
++                # The returned session itself counts towards the total idle
++                # budget: evict the oldest idle session(s) to make room.
++                victims = self._evict_excess_locked(self.total_idle_limit - 1)
+             idle = self._idle.setdefault(key, [])
+             if len(idle) < self.max_sessions_per_key:
+                 idle.append(session)
+-                return
+-        session.close()
++            else:
++                drop_session = True
++                if not idle:
++                    del self._idle[key]
++        for victim in victims:
++            _dispose_graph_session(victim)
++        if drop_session:
++            if self.total_idle_limit is not None:
++                _dispose_graph_session(session)
++            else:
++                # Legacy per-key overflow path: keep the historical close().
++                session.close()
+ 
+     def stats(self) -> dict:
+         with self._lock:
++            idle = {str(k): len(v) for k, v in self._idle.items()}
+             return {"live_sessions": self._live,
+-                    "idle": {str(k): len(v) for k, v in self._idle.items()}}
++                    "idle": idle,
++                    "idle_total": sum(idle.values()),
++                    "total_idle_limit": self.total_idle_limit}
+ 
+ 
+ default_session_pool = GraphSessionPool()
+diff --git a/python/sglang/srt/models/yue2/nar_fast.py b/python/sglang/srt/models/yue2/nar_fast.py
+index 3b22161..b0691c5 100644
+--- a/python/sglang/srt/models/yue2/nar_fast.py
++++ b/python/sglang/srt/models/yue2/nar_fast.py
+@@ -10,10 +10,20 @@ from __future__ import annotations
+ import logging
+ import os
+ import threading
++import time
+ 
+ import torch
+ import torch.nn.functional as F
+ 
++from .capacity_24gb import (
++    capacity_24gb_enabled,
++    cuda_cleanup,
++    cuda_synchronize,
++    free_fused_nar_enabled,
++    log_memory,
++    memory_log_enabled,
++    velocity_graph_limit,
++)
+ from .fa3 import varlen_attention
+ from .protocol import MUSIC_END, chunk_ranges
+ 
+@@ -125,9 +135,35 @@ def model_fused_nar_weights(model):
+             layers.append((qkv, gate_up))
+         model._yue2_fused_nar_weights = layers
+         cached = layers
++        log_memory("nar_fused_weights_built", n_layers=len(layers))
+     return cached
+ 
+ 
++def release_fused_nar_weights(model) -> bool:
++    """Drop the persistent fused NAR weights (opt-in 24 GB capacity mode).
++
++    A captured velocity graph bakes the fused QKV / gate-up weight addresses
++    into its replay, so those tensors must stay alive for as long as the graph
++    does.  This helper therefore evicts every idle velocity graph first (after
++    a device synchronize + gc + empty_cache); if any graph is still busy the
++    weights are kept and False is returned.  The next NAR request rebuilds
++    them on demand through ``model_fused_nar_weights`` (same torch.cat math)
++    and recaptures its velocity graph.
++    """
++    if not free_fused_nar_enabled():
++        return False
++    if getattr(model, "_yue2_fused_nar_weights", None) is None:
++        return False
++    dropped = default_velocity_pool.drop_all()
++    if default_velocity_pool.stats().get("shape_count", 0):
++        log_memory("nar_fused_weights_kept", busy_graphs=1)
++        return False
++    model._yue2_fused_nar_weights = None
++    cuda_cleanup()
++    log_memory("nar_fused_weights_released", dropped_velocity_graphs=dropped)
++    return True
++
++
+ def _flash_varlen(q, k, v, cu_q, cu_k, max_q, max_k):
+     return varlen_attention(q, k, v, cu_q, cu_k, max_q, max_k)
+ 
+@@ -455,6 +491,11 @@ class _VelocityGraph(SessionNAR):
+     replay never bakes request-specific scalars into the capture.
+     """
+ 
++    # Set while ``solve`` has replays queued; the pool never evicts a busy
++    # graph and never shares one between two requests.
++    in_use = False
++    replay_count = 0
++
+     def __init__(self, model, session, ar_length, noise, branch=0,
+                  query_chunk_size=None):
+         super().__init__(model, session, ar_length, noise, branch=branch,
+@@ -475,6 +516,10 @@ class _VelocityGraph(SessionNAR):
+         with torch.cuda.graph(self.graph):
+             self.output_buf = self._velocity_impl(self.state_buf)
+ 
++        # The captured kernels read the fused QKV / gate-up weight addresses
++        # directly.  self.fused (and the model-level cache) must outlive the
++        # graph; release_fused_nar_weights evicts graphs before freeing them.
++
+     def load(self, session, ar_length, noise, branch=0):
+         """Refresh the borrowed AR KV and the noise buffer for a new request."""
+         self.ar_length = int(ar_length)
+@@ -494,25 +539,105 @@ class _VelocityGraph(SessionNAR):
+         self.state_buf.copy_(state)
+         self.shifted_buf.copy_(self.model._shift_t_value(raw_t, self.device, self.dtype))
+         self.graph.replay()
++        self.replay_count += 1
+         return self.output_buf
+ 
++    @torch.inference_mode()
++    def solve(self, steps):
++        # Marks the graph busy while its replays are queued.  The pool only
++        # evicts graphs with ``in_use == False``.
++        self.in_use = True
++        try:
++            return super().solve(steps)
++        finally:
++            self.in_use = False
++
++    def close(self):
++        """Drop all Python references to the captured graph and its buffers."""
++        self.graph = None
++        self.output_buf = None
++        self.state_buf = None
++        self.shifted_buf = None
++        self.fused = None
++        self.keys = None
++        self.values = None
++        self.query_tiles = None
++        self.cu_q = None
++        self.cu_k = None
++        self.nar_pos = None
++        self.pos_emb = None
++
+     @torch.inference_mode()
+     def _velocity_impl(self, state):
+         return super().velocity(state, None, self.shifted_buf)
+ 
+ 
++def _dispose_velocity_graph(graph) -> None:
++    """Safely release one captured velocity graph.
++
++    The caller has already removed the graph from the pool.  Synchronize the
++    device before dropping the captured graph and its KV buffers, then collect
++    garbage and ask the caching allocator to return the blocks.  A later
++    capture allocates a fresh graph and fresh buffers.
++    """
++    cuda_synchronize()
++    log_memory(
++        "velocity_graph_evicted",
++        ar_length=getattr(graph, "ar_length", None),
++        nar_length=getattr(graph, "nar_length", None),
++        replays=int(getattr(graph, "replay_count", 0)),
++    )
++    try:
++        graph.close()
++    except Exception:
++        pass
++    cuda_cleanup()
++
++
+ class VelocityGraphPool:
+-    """Pools captured velocity graphs keyed by (ar_length, latent_frames)."""
++    """Pools captured velocity graphs keyed by (ar_length, latent_frames, tile).
++
++    With ``SGLANG_YUE2_CAPACITY_24GB=1`` the pool keeps at most one shape (see
++    ``velocity_graph_limit``): a miss for another shape evicts the old graph
++    after synchronize/gc/empty_cache and then captures a fresh one.  A graph is
++    marked ``in_use`` for the duration of its ``solve``; it is never evicted
++    while in use (the request falls back to SessionNAR instead).
++    """
+ 
+     def __init__(self, max_shapes: int = 8):
+         self.max_shapes = int(max_shapes)
+         self._graphs: dict[tuple, _VelocityGraph] = {}
+         self._lock = threading.Lock()
++        self._counters = {
++            "hits": 0,
++            "captures": 0,
++            "capture_failures": 0,
++            "capture_seconds": 0.0,
++            "evictions": 0,
++            "evicted_replays": 0,
++            "busy_fallbacks": 0,
++            "full_fallbacks": 0,
++            "fallbacks": 0,
++        }
++
++    def _limit(self) -> int:
++        return velocity_graph_limit(self.max_shapes)
+ 
+     def acquire(self, model, session, ar_length, noise, branch=0,
+                 query_chunk_size=None):
+         key = (int(ar_length), int(noise.shape[0]),
+                None if query_chunk_size is None else int(query_chunk_size))
++        if capacity_24gb_enabled():
++            return self._acquire_capacity(
++                key, model, session, ar_length, noise, branch, query_chunk_size
++            )
++        return self._acquire_legacy(
++            key, model, session, ar_length, noise, branch, query_chunk_size
++        )
++
++    def _acquire_legacy(self, key, model, session, ar_length, noise, branch,
++                        query_chunk_size):
++        graph = None
+         with self._lock:
+             graph = self._graphs.get(key)
+             if graph is None and len(self._graphs) < self.max_shapes:
+@@ -524,20 +649,155 @@ class VelocityGraphPool:
+                 except Exception:
+                     # CUDA graph capture is not available on every ROCm
+                     # runtime; keep the fast NAR path alive eagerly.
++                    self._counters["capture_failures"] += 1
++                    self._counters["fallbacks"] += 1
+                     return SessionNAR(
+                         model, session, ar_length, noise, branch=branch,
+                         query_chunk_size=query_chunk_size,
+                     )
+                 self._graphs[key] = graph
++                self._counters["captures"] += 1
+                 return graph
+         if graph is not None:
++            self._counters["hits"] += 1
++            graph.load(session, ar_length, noise, branch=branch)
++            return graph
++        with self._lock:
++            self._counters["full_fallbacks"] += 1
++            self._counters["fallbacks"] += 1
++        # The lossless exact query tiling is honoured on this fallback too.
++        return SessionNAR(
++            model, session, ar_length, noise, branch=branch,
++            query_chunk_size=query_chunk_size,
++        )
++
++    def _acquire_capacity(self, key, model, session, ar_length, noise, branch,
++                          query_chunk_size):
++        evicted = []
++        graph = None
++        hit = False
++        busy = False
++        with self._lock:
++            graph = self._graphs.get(key)
++            if graph is not None and not getattr(graph, "in_use", False):
++                # LRU touch: the most recently used shape goes to the end.
++                self._graphs.pop(key)
++                self._graphs[key] = graph
++                self._counters["hits"] += 1
++                hit = True
++            elif graph is not None:
++                # Same shape is busy in another thread: never share state
++                # buffers and never evict a graph whose replays are queued.
++                self._counters["busy_fallbacks"] += 1
++                busy = True
++            else:
++                limit = max(1, self._limit())
++                while self._graphs and len(self._graphs) >= limit:
++                    old_key = next(iter(self._graphs))
++                    victim = self._graphs.pop(old_key)
++                    if getattr(victim, "in_use", False):
++                        self._graphs[old_key] = victim
++                        self._counters["busy_fallbacks"] += 1
++                        busy = True
++                        break
++                    evicted.append(victim)
++                    self._counters["evictions"] += 1
++                    self._counters["evicted_replays"] += int(
++                        getattr(victim, "replay_count", 0))
++                if not busy and len(self._graphs) >= limit:
++                    busy = True
++            if busy:
++                self._counters["fallbacks"] += 1
++        if hit:
++            # The previous request's replays are finished; make that a device
++            # ordering guarantee before rewriting the graph input buffers.
++            cuda_synchronize()
+             graph.load(session, ar_length, noise, branch=branch)
+             return graph
+-        return SessionNAR(model, session, ar_length, noise, branch=branch)
++        for victim in evicted:
++            _dispose_velocity_graph(victim)
++        if busy:
++            return SessionNAR(
++                model, session, ar_length, noise, branch=branch,
++                query_chunk_size=query_chunk_size,
++            )
++        started = time.perf_counter()
++        try:
++            graph = _VelocityGraph(
++                model, session, ar_length, noise, branch=branch,
++                query_chunk_size=query_chunk_size,
++            )
++        except Exception:
++            elapsed = time.perf_counter() - started
++            with self._lock:
++                self._counters["capture_failures"] += 1
++                self._counters["fallbacks"] += 1
++                self._counters["capture_seconds"] += elapsed
++            log_memory("velocity_graph_capture_failed",
++                       seconds=round(elapsed, 3))
++            return SessionNAR(
++                model, session, ar_length, noise, branch=branch,
++                query_chunk_size=query_chunk_size,
++            )
++        elapsed = time.perf_counter() - started
++        with self._lock:
++            self._graphs[key] = graph
++            self._counters["captures"] += 1
++            self._counters["capture_seconds"] += elapsed
++        log_memory(
++            "velocity_graph_captured",
++            seconds=round(elapsed, 3),
++            shapes=len(self._graphs),
++            ar_length=int(ar_length),
++            nar_length=int(noise.shape[0]) + 2,
++            query_chunk_size=query_chunk_size,
++        )
++        return graph
++
++    def drop_all(self) -> int:
++        """Evict every idle pooled graph; return the number dropped.
++
++        Used before freeing the fused NAR weights: a captured velocity graph
++        reads those weight addresses during replay, so the weights are only
++        safe to drop once no graph that captured them remains.  Graphs marked
++        ``in_use`` are left alone (the caller checks stats and keeps the
++        weights in that case).
++        """
++        victims = []
++        with self._lock:
++            for key in list(self._graphs):
++                graph = self._graphs[key]
++                if getattr(graph, "in_use", False):
++                    continue
++                victims.append(self._graphs.pop(key))
++                self._counters["evictions"] += 1
++                self._counters["evicted_replays"] += int(
++                    getattr(graph, "replay_count", 0))
++        for victim in victims:
++            _dispose_velocity_graph(victim)
++        return len(victims)
+ 
+     def stats(self) -> dict:
+         with self._lock:
+-            return {"shapes": sorted(self._graphs.keys())}
++            replays = self._counters["evicted_replays"] + sum(
++                int(getattr(graph, "replay_count", 0))
++                for graph in self._graphs.values()
++            )
++            return {
++                "shapes": sorted(self._graphs.keys()),
++                "shape_count": len(self._graphs),
++                "max_shapes_effective": self._limit(),
++                "replays": replays,
++                "hits": self._counters["hits"],
++                "captures": self._counters["captures"],
++                "capture_failures": self._counters["capture_failures"],
++                "capture_seconds": round(self._counters["capture_seconds"], 3),
++                "evictions": self._counters["evictions"],
++                "evicted_replays": self._counters["evicted_replays"],
++                "busy_fallbacks": self._counters["busy_fallbacks"],
++                "full_fallbacks": self._counters["full_fallbacks"],
++                "fallbacks": self._counters["fallbacks"],
++            }
+ 
+ 
+ default_velocity_pool = VelocityGraphPool()
+@@ -584,3 +844,6 @@ def synthesize_from_session(model, session, prefix_len, codec, seed, fed_codec,
+     finally:
+         if isinstance(engine, SessionNAR) and not isinstance(engine, _VelocityGraph):
+             engine.keys = engine.values = None
++            engine.fused = None
++        if memory_log_enabled():
++            log_memory("nar_velocity_pool", **default_velocity_pool.stats())
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+index 01a1c91..529ca6f 100644
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -14,6 +14,7 @@ import time
+ 
+ import torch
+ 
++from .capacity_24gb import log_memory
+ from .protocol import ABC_END, MUSIC_END, Sampling, SongRequest, token_prefixes
+ from .sampling import _decode_loop, synchronize
+ 
+@@ -171,6 +172,7 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+             "abc", abc_sampling, ABC_END, logits[:1])
+         fed_abc = abc_replays  # each replay decoded one ABC token
+         abc_seconds = time.perf_counter() - start
++        log_memory("after_abc", path="step_graph", output_tokens=len(abc_ids))
+ 
+         # Phase 2: forced transition into the semantic prefix.
+         transition_start = time.perf_counter()
+@@ -193,6 +195,7 @@ def _generate_song_tokens_step_graph(model, session, tokenizer, request: SongReq
+         "semantic", semantic_sampling, MUSIC_END,
+         logits[:1] if request.abc is not None else None)
+     fed_codec = max(semantic_replays - (0 if request.abc is not None else 1), 0)
++    log_memory("after_semantic", path="step_graph", output_tokens=len(codec_ids))
+ 
+     semantic_timing = {"seconds": time.perf_counter() - t0, "prefill_seconds": 0.0,
+                        "output_tokens": len(codec_ids), "content_tokens": len(codec_ids),
+@@ -277,6 +280,7 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+             start=start, prefill_seconds=time.perf_counter() - start,
+             execution=execution, attention=attention, prefix_tokens=len(prefix),
+             cfg_branches=1 if cfg_scale == 1 else 2)
++        log_memory("after_abc", path="looped", output_tokens=len(abc_ids))
+ 
+         # Phase 2: feed the semantic-prefix tail, then decode codec tokens.
+         transition_start = time.perf_counter()
+@@ -299,6 +303,7 @@ def _generate_song_tokens_looped(model, session, tokenizer, request: SongRequest
+         execution=execution, attention=attention, prefix_tokens=len(semantic_prefix),
+         cfg_branches=1 if cfg_scale == 1 else 2)
+     
++    log_memory("after_semantic", path="looped", output_tokens=len(codec_ids))
+     semantic_timing["transition_seconds"] = transition_seconds
+     semantic_timing["truncated"] = bool(semantic_open)
+     abc_timing["truncated"] = bool(abc_open)
+diff --git a/test/registered/unit/models/test_yue2_capacity_24gb.py b/test/registered/unit/models/test_yue2_capacity_24gb.py
+new file mode 100644
+index 0000000..c69c934
+--- /dev/null
++++ b/test/registered/unit/models/test_yue2_capacity_24gb.py
+@@ -0,0 +1,440 @@
++# SPDX-License-Identifier: Apache-2.0
++"""CPU/mock unit tests for the opt-in 24 GB YuE2 capacity controls.
++
++Runs without a GPU and (when torch is not installed) with a tiny torch stub.
++From the repository root:
++
++    python3 -m unittest discover -s test/registered/unit/models \
++        -p 'test_yue2_capacity_24gb.py' -v
++"""
++from __future__ import annotations
++
++import importlib.util
++import os
++import sys
++import types
++import unittest
++from pathlib import Path
++from unittest import mock
++
++_HERE = Path(__file__).resolve()
++ROOT = next(p for p in _HERE.parents
++            if (p / "python/sglang/srt/models/yue2/nar_fast.py").is_file())
++YUE2_DIR = ROOT / "python/sglang/srt/models/yue2"
++PKG = "_yue2_capacity_tests"
++
++
++def _install_torch_stub():
++    """Minimal torch module so the two pool modules import on a CPU-only box."""
++    try:
++        import torch  # noqa: F401
++
++        return
++    except Exception:
++        pass
++    torch = types.ModuleType("torch")
++    torch.__path__ = []
++    nn = types.ModuleType("torch.nn")
++    functional = types.ModuleType("torch.nn.functional")
++    nn.functional = functional
++    torch.nn = nn
++    torch.inference_mode = lambda *a, **k: (lambda fn: fn)
++    cuda = types.SimpleNamespace(is_available=lambda: False)
++    torch.cuda = cuda
++    sys.modules["torch"] = torch
++    sys.modules["torch.nn"] = nn
++    sys.modules["torch.nn.functional"] = functional
++
++
++def _load_modules():
++    _install_torch_stub()
++    if PKG in sys.modules:
++        return (sys.modules[PKG + ".capacity_24gb"],
++                sys.modules[PKG + ".cuda_graph"],
++                sys.modules[PKG + ".nar_fast"])
++    pkg = types.ModuleType(PKG)
++    pkg.__path__ = [str(YUE2_DIR)]
++    sys.modules[PKG] = pkg
++    fa3 = types.ModuleType(PKG + ".fa3")
++    fa3.varlen_attention = lambda *a, **k: None
++    sys.modules[PKG + ".fa3"] = fa3
++    protocol = types.ModuleType(PKG + ".protocol")
++    protocol.MUSIC_END = 151852
++    protocol.chunk_ranges = lambda *a, **k: [(0, 0)]
++    sys.modules[PKG + ".protocol"] = protocol
++
++    loaded = {}
++    for name in ("capacity_24gb", "cuda_graph", "nar_fast"):
++        spec = importlib.util.spec_from_file_location(
++            PKG + "." + name, YUE2_DIR / (name + ".py"))
++        module = importlib.util.module_from_spec(spec)
++        sys.modules[PKG + "." + name] = module
++        spec.loader.exec_module(module)
++        loaded[name] = module
++    return loaded["capacity_24gb"], loaded["cuda_graph"], loaded["nar_fast"]
++
++
++cap, cg, nf = _load_modules()
++
++CAP_ENV = "SGLANG_YUE2_CAPACITY_24GB"
++MEM_ENV = "SGLANG_YUE2_MEMORY_LOG"
++
++
++class Noise:
++    def __init__(self, frames: int = 4):
++        self.shape = (frames, 64)
++
++
++class FakeVelocityGraph:
++    made = []
++
++    def __init__(self, model, session, ar_length, noise, branch=0,
++                 query_chunk_size=None):
++        self.ar_length = int(ar_length)
++        self.nar_length = int(noise.shape[0]) + 2
++        self.branch = branch
++        self.query_chunk_size = query_chunk_size
++        self.in_use = False
++        self.replay_count = 0
++        self.closed = False
++        self.loads = []
++        FakeVelocityGraph.made.append(self)
++
++    def load(self, session, ar_length, noise, branch=0):
++        self.loads.append((ar_length, noise.shape[0], branch))
++
++    def close(self):
++        self.closed = True
++
++
++class FakeSessionNAR:
++    made = []
++
++    def __init__(self, model, session, ar_length, noise, branch=0,
++                 query_chunk_size=None):
++        self.ar_length = int(ar_length)
++        self.branch = branch
++        self.query_chunk_size = query_chunk_size
++        FakeSessionNAR.made.append(self)
++
++
++class FakeGraphAR:
++    made = []
++
++    def __init__(self, model, prefixes, max_tokens):
++        self.branches = len(prefixes)
++        self.capacity = max(map(len, prefixes)) + int(max_tokens)
++        self.closed = False
++        self.reopened = 0
++        self.budget = int(max_tokens)
++        FakeGraphAR.made.append(self)
++
++    def reopen(self, prefixes, max_tokens):
++        if self.closed:
++            raise RuntimeError("reopen on a closed session")
++        assert max(map(len, prefixes)) + int(max_tokens) <= self.capacity
++        self.budget = int(max_tokens)
++        self.reopened += 1
++
++    def close(self):
++        self.closed = True
++
++
++def _prefix(n: int):
++    return list(range(n))
++
++
++class EnvMixin(unittest.TestCase):
++    def setUp(self):
++        self._saved = {k: os.environ.get(k) for k in (
++            CAP_ENV, MEM_ENV, "SGLANG_YUE2_VELOCITY_GRAPH_SHAPES",
++            "SGLANG_YUE2_GRAPH_IDLE_SESSIONS",
++            "SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED")}
++        for key in self._saved:
++            os.environ.pop(key, None)
++        os.environ[MEM_ENV] = "0"
++        FakeVelocityGraph.made = []
++        FakeSessionNAR.made = []
++        FakeGraphAR.made = []
++
++    def tearDown(self):
++        for key, value in self._saved.items():
++            if value is None:
++                os.environ.pop(key, None)
++            else:
++                os.environ[key] = value
++
++
++class CapacityFlagTests(EnvMixin):
++    def test_flags_default_off_and_turn_on(self):
++        self.assertFalse(cap.capacity_24gb_enabled())
++        self.assertEqual(cap.velocity_graph_limit(8), 8)
++        self.assertIsNone(cap.graph_idle_session_limit(4))
++        os.environ[CAP_ENV] = "1"
++        self.assertTrue(cap.capacity_24gb_enabled())
++        self.assertEqual(cap.velocity_graph_limit(8), 1)
++        self.assertEqual(cap.graph_idle_session_limit(4), 1)
++        os.environ["SGLANG_YUE2_VELOCITY_GRAPH_SHAPES"] = "3"
++        self.assertEqual(cap.velocity_graph_limit(8), 3)
++        os.environ["SGLANG_YUE2_GRAPH_IDLE_SESSIONS"] = "2"
++        self.assertEqual(cap.graph_idle_session_limit(4), 2)
++
++    def test_memory_log_gating_and_record(self):
++        self.assertIsNone(cap.log_memory("off"))
++        os.environ[CAP_ENV] = "1"
++        os.environ[MEM_ENV] = "1"
++        fake_snapshot = {"cuda_available": True, "allocated_mib": 1.0,
++                         "reserved_mib": 2.0, "max_allocated_mib": 3.0,
++                         "mem_free_mib": 4.0, "mem_total_mib": 5.0}
++        with mock.patch.object(cap, "cuda_memory_snapshot",
++                               lambda: dict(fake_snapshot)):
++            record = cap.log_memory("unit", extra_value=7)
++        self.assertIsInstance(record, dict)
++        self.assertEqual(record["stage"], "unit")
++        self.assertEqual(record["extra_value"], 7)
++        for key in fake_snapshot:
++            self.assertEqual(record[key], fake_snapshot[key])
++
++
++class VelocityGraphPoolTests(EnvMixin):
++    def _patch(self):
++        stack = mock.patch.multiple(
++            nf,
++            _VelocityGraph=FakeVelocityGraph,
++            SessionNAR=FakeSessionNAR,
++            cuda_synchronize=mock.DEFAULT,
++            cuda_cleanup=mock.DEFAULT,
++        )
++        patched = stack.start()
++        self.addCleanup(stack.stop)
++        return patched
++
++    def test_legacy_pool_full_fallback_honours_query_chunk(self):
++        self._patch()
++        pool = nf.VelocityGraphPool(max_shapes=1)
++        a = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(a, FakeVelocityGraph)
++        b = pool.acquire(None, None, 11, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(b, FakeSessionNAR)
++        self.assertEqual(b.query_chunk_size, 1024)
++        s = pool.stats()
++        self.assertEqual(s["full_fallbacks"], 1)
++        self.assertEqual(s["shape_count"], 1)
++        self.assertEqual(s["shape_count"], 1)
++
++    def test_legacy_keeps_default_eight_shapes(self):
++        self._patch()
++        pool = nf.VelocityGraphPool()
++        for ar in range(12):
++            pool.acquire(None, None, ar, Noise(4), query_chunk_size=None)
++        self.assertEqual(pool.stats()["shape_count"], 8)
++        self.assertEqual(pool.stats()["evictions"], 0)
++
++    def test_capacity_pool_keeps_one_shape_and_evicts_before_recapture(self):
++        patched = self._patch()
++        os.environ[CAP_ENV] = "1"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        g1 = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(g1, FakeVelocityGraph)
++        g1.replay_count = 7
++        self.assertEqual(pool.stats()["shape_count"], 1)
++        hit = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        self.assertIs(hit, g1)
++        self.assertEqual(len(g1.loads), 1)
++        self.assertEqual(pool.stats()["hits"], 1)
++        g2 = pool.acquire(None, None, 20, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(g2, FakeVelocityGraph)
++        self.assertTrue(g1.closed)
++        self.assertFalse(g2.closed)
++        s = pool.stats()
++        self.assertEqual(s["shape_count"], 1)
++        self.assertEqual(s["evictions"], 1)
++        self.assertEqual(s["evicted_replays"], 7)
++        self.assertEqual(s["captures"], 2)
++        self.assertEqual(s["fallbacks"], 0)
++        self.assertEqual(s["max_shapes_effective"], 1)
++        self.assertGreater(patched["cuda_synchronize"].call_count, 0)
++        self.assertGreater(patched["cuda_cleanup"].call_count, 0)
++
++    def test_capacity_pool_never_evicts_a_busy_graph(self):
++        patched = self._patch()
++        os.environ[CAP_ENV] = "1"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        g1 = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        g1.in_use = True
++        fallback = pool.acquire(None, None, 20, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(fallback, FakeSessionNAR)
++        self.assertEqual(fallback.query_chunk_size, 1024)
++        self.assertFalse(g1.closed)
++        self.assertEqual(pool.stats()["busy_fallbacks"], 1)
++        self.assertEqual(patched["cuda_synchronize"].call_count, 0)
++        self.assertEqual(patched["cuda_cleanup"].call_count, 0)
++        self.assertEqual(pool.stats()["evictions"], 0)
++
++    def test_capacity_capture_failure_falls_back_with_query_chunk(self):
++        self._patch()
++        os.environ[CAP_ENV] = "1"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        boom = mock.Mock(side_effect=RuntimeError("capture unsupported"))
++        with mock.patch.object(nf, "_VelocityGraph", boom):
++            fallback = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        self.assertIsInstance(fallback, FakeSessionNAR)
++        self.assertEqual(fallback.query_chunk_size, 1024)
++        s = pool.stats()
++        self.assertEqual(s["capture_failures"], 1)
++        self.assertEqual(s["fallbacks"], 1)
++        self.assertEqual(s["shape_count"], 0)
++
++    def test_capacity_shapes_override_is_respected(self):
++        self._patch()
++        os.environ[CAP_ENV] = "1"
++        os.environ["SGLANG_YUE2_VELOCITY_GRAPH_SHAPES"] = "2"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        pool.acquire(None, None, 10, Noise(4))
++        pool.acquire(None, None, 20, Noise(4))
++        self.assertEqual(pool.stats()["shape_count"], 2)
++        pool.acquire(None, None, 30, Noise(4))
++        self.assertEqual(pool.stats()["shape_count"], 2)
++        self.assertEqual(pool.stats()["evictions"], 1)
++
++    def test_release_fused_nar_weights_is_opt_in(self):
++        model = types.SimpleNamespace(_yue2_fused_nar_weights=[[1]])
++        self.assertFalse(nf.release_fused_nar_weights(model))
++        self.assertIsNotNone(model._yue2_fused_nar_weights)
++        os.environ[CAP_ENV] = "1"
++        self.assertFalse(nf.release_fused_nar_weights(model))
++        self.assertIsNotNone(model._yue2_fused_nar_weights)
++        os.environ["SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED"] = "1"
++        with mock.patch.object(nf, "cuda_cleanup"):
++            self.assertTrue(nf.release_fused_nar_weights(model))
++        self.assertIsNone(model._yue2_fused_nar_weights)
++        self.assertFalse(nf.release_fused_nar_weights(model))
++
++    def test_release_fused_nar_weights_evicts_graph_first(self):
++        self._patch()
++        os.environ[CAP_ENV] = "1"
++        os.environ["SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED"] = "1"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        g = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        model = types.SimpleNamespace(_yue2_fused_nar_weights=[[1]])
++        with mock.patch.object(nf, "default_velocity_pool", pool):
++            self.assertTrue(nf.release_fused_nar_weights(model))
++        self.assertTrue(g.closed)
++        self.assertIsNone(model._yue2_fused_nar_weights)
++        self.assertEqual(pool.stats()["shape_count"], 0)
++
++    def test_release_fused_nar_weights_keeps_weights_when_graph_busy(self):
++        self._patch()
++        os.environ[CAP_ENV] = "1"
++        os.environ["SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED"] = "1"
++        pool = nf.VelocityGraphPool(max_shapes=8)
++        g = pool.acquire(None, None, 10, Noise(4), query_chunk_size=1024)
++        g.in_use = True
++        model = types.SimpleNamespace(_yue2_fused_nar_weights=[[1]])
++        with mock.patch.object(nf, "default_velocity_pool", pool):
++            self.assertFalse(nf.release_fused_nar_weights(model))
++        self.assertIsNotNone(model._yue2_fused_nar_weights)
++        self.assertFalse(g.closed)
++
++
++class GraphSessionPoolTests(EnvMixin):
++    def setUp(self):
++        super().setUp()
++        patcher = mock.patch.object(cg, "GraphAR", FakeGraphAR)
++        patcher.start()
++        self.addCleanup(patcher.stop)
++        sync = mock.patch.object(cg, "cuda_synchronize")
++        sync.start()
++        self.addCleanup(sync.stop)
++        cleanup = mock.patch.object(cg, "cuda_cleanup")
++        cleanup.start()
++        self.addCleanup(cleanup.stop)
++
++    def test_legacy_pool_unbounded_across_buckets(self):
++        pool = cg.GraphSessionPool(bucket=256)
++        self.assertIsNone(pool.total_idle_limit)
++        s1 = pool.acquire(None, [_prefix(100)], 300)   # capacity 512
++        s2 = pool.acquire(None, [_prefix(300)], 300)   # capacity 768
++        self.assertEqual((s1.capacity, s2.capacity), (512, 768))
++        pool.release(s1)
++        pool.release(s2)
++        self.assertEqual(pool.stats()["idle_total"], 2)
++        s3 = pool.acquire(None, [_prefix(600)], 300)   # capacity 1024
++        self.assertEqual(pool.stats()["idle_total"], 2)  # legacy: no eviction
++        self.assertFalse(s1.closed)
++        self.assertFalse(s2.closed)
++        self.assertIsNot(s3, s1)
++
++    def test_capacity_pool_total_idle_one_and_evicts_before_alloc(self):
++        os.environ[CAP_ENV] = "1"
++        pool = cg.GraphSessionPool(bucket=256)
++        self.assertEqual(pool.total_idle_limit, 1)
++        s1 = pool.acquire(None, [_prefix(100)], 300)
++        pool.release(s1)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        s2 = pool.acquire(None, [_prefix(300)], 300)
++        self.assertTrue(s1.closed)
++        self.assertFalse(s2.closed)
++        self.assertEqual(pool.stats()["idle_total"], 0)
++        pool.release(s2)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        reused = pool.acquire(None, [_prefix(300)], 300)
++        self.assertIs(reused, s2)
++        self.assertGreaterEqual(reused.reopened, 1)
++
++    def test_release_over_cap_evicts_oldest_idle(self):
++        os.environ[CAP_ENV] = "1"; os.environ[MEM_ENV] = "0"
++        pool = cg.GraphSessionPool(bucket=256)
++        s1 = pool.acquire(None, [_prefix(100)], 300)
++        s2 = pool.acquire(None, [_prefix(300)], 300)
++        pool.release(s1)
++        pool.release(s2)
++        self.assertTrue(s1.closed)
++        self.assertFalse(s2.closed)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        self.assertEqual(list(pool._idle), [(1, 768)])
++
++    def test_borrowed_session_is_never_evicted_by_another_acquire(self):
++        os.environ[CAP_ENV] = "1"
++        pool = cg.GraphSessionPool(bucket=256)
++        borrowed = pool.acquire(None, [_prefix(100)], 300)
++        other = pool.acquire(None, [_prefix(300)], 300)
++        self.assertFalse(borrowed.closed)
++        self.assertFalse(other.closed)
++        self.assertEqual(pool.stats()["idle_total"], 0)
++        pool.release(borrowed)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        # The second release may evict the older idle session, never the live one
++        pool.release(other)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        self.assertTrue(borrowed.closed)
++
++    def test_capacity_idle_limit_env_override(self):
++        os.environ[CAP_ENV] = "1"
++        os.environ["SGLANG_YUE2_GRAPH_IDLE_SESSIONS"] = "2"
++        pool = cg.GraphSessionPool(bucket=256)
++        self.assertEqual(pool.total_idle_limit, 2)
++        s1 = pool.acquire(None, [_prefix(100)], 300)
++        s2 = pool.acquire(None, [_prefix(300)], 300)
++        pool.release(s1)
++        pool.release(s2)
++        self.assertEqual(pool.stats()["idle_total"], 2)
++        s3 = pool.acquire(None, [_prefix(600)], 300)
++        self.assertEqual(pool.stats()["idle_total"], 0)
++        self.assertTrue(s1.closed)
++        self.assertTrue(s2.closed)
++        self.assertFalse(s3.closed)
++
++    def test_legacy_per_key_cap_still_applies(self):
++        pool = cg.GraphSessionPool(bucket=256, max_sessions_per_key=1)
++        s1 = pool.acquire(None, [_prefix(100)], 300)
++        s2 = pool.acquire(None, [_prefix(100)], 300)
++        self.assertIsNot(s1, s2)
++        pool.release(s1)
++        pool.release(s2)
++        self.assertEqual(pool.stats()["idle_total"], 1)
++        self.assertTrue(s2.closed)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

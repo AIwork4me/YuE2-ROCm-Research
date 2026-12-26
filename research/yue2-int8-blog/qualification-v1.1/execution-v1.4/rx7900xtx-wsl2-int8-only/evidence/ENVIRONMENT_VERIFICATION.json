@@ -1,0 +1,123 @@
+{
+  "checks": {
+    "dynamic_library_provenance": {
+      "detail": {
+        "key_libs": {
+          "libMIOpen": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1"
+          ],
+          "libamdhip64": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7"
+          ],
+          "libaotriton": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50"
+          ],
+          "libhipblaslt": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1"
+          ],
+          "libhsa-runtime64": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1"
+          ],
+          "librocblas": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5"
+          ],
+          "libtorch_hip": [
+            "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so"
+          ]
+        },
+        "new_env_lib_count": 102,
+        "old_env_libs": [],
+        "unique_loaded_so": 135
+      },
+      "status": "PASS"
+    },
+    "fresh_hip_compilation": {
+      "detail": {
+        "extension": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_verify_hip_add_v1_88756f10/yue2_verify_hip_add_v1_88756f10.so",
+        "extension_symbol": "hip_add",
+        "hip_compiler": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/bin/hipcc",
+        "ldd_old_env_hits": [],
+        "process_maps_old_env_hits": [],
+        "rocm_home": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel"
+      },
+      "status": "PASS"
+    },
+    "gpu_allocation_and_matmul": {
+      "detail": {
+        "bf16": {
+          "max_abs_err_64": 0.248657
+        },
+        "fp16": {
+          "max_abs_err_64": 0.031082
+        },
+        "fp32": {
+          "max_abs_err_64": 0.00013
+        }
+      },
+      "status": "PASS"
+    },
+    "hip_graph_capture_replay": {
+      "detail": {
+        "capture_ok": true,
+        "replay_counter": 3,
+        "replay_values_changed": true,
+        "replays": 3
+      },
+      "status": "PASS"
+    },
+    "identity_and_gfx1100": {
+      "detail": {
+        "dev_dxg": true,
+        "dev_kfd": false,
+        "executable": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3",
+        "gcnArchName": "gfx1100",
+        "gpu": "AMD Radeon RX 7900 XTX",
+        "hip": "7.16.26385",
+        "memory_bytes": 25728102400,
+        "python": "3.12.3",
+        "roc": "10.1.0",
+        "torch": "2.14.0+rocm10.1.0",
+        "torchaudio": "2.11.0.3+rocm10.1.0",
+        "torchvision": "0.29.0a0+rocm10.1.0",
+        "triton": "3.8.0+git669b31ac.rocm10.1.0",
+        "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2"
+      },
+      "status": "PASS"
+    },
+    "miopen_convolution": {
+      "detail": {
+        "backend": "MIOpen via ATen conv2d",
+        "fp16_finite": true,
+        "fp32_max_abs_err": 1.526e-05
+      },
+      "status": "PASS"
+    },
+    "native_flash_attention_seqused_k": {
+      "detail": {
+        "attention_backend": "native ATen _flash_attention_forward (AOTriton)",
+        "max_abs_diff_vs_reference": 0.004307,
+        "mean_abs_diff_vs_reference": 0.000723,
+        "schema_has_seqused_k": true,
+        "seqused_k_non_null": true,
+        "tail_poison_leak_max_diff": 0.0
+      },
+      "status": "PASS"
+    },
+    "triton_compile_execute": {
+      "detail": {
+        "compile_cache_dir": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache",
+        "compiled_artifacts_sample": [
+          "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache/VASN5ALMG4IAZ64I25QGR367FEE4ZWY2LTAM4FP652KKXJBJHQJA/add_kernel.hsaco",
+          "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache/HCF2RNSY5VOWZKO3GRO4ECBLXWCSJXPMV2ZO6Y4JXLXJZW3H6ZGA/add_kernel.hsaco"
+        ],
+        "n": 4096,
+        "verified": true
+      },
+      "status": "PASS"
+    }
+  },
+  "environment_root": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101",
+  "result": "PASS",
+  "schema": "yue2-rocm101-runtime-verification-v14-wsl2/1",
+  "verified_utc": "2026-12-25T00:29:48Z"
+}

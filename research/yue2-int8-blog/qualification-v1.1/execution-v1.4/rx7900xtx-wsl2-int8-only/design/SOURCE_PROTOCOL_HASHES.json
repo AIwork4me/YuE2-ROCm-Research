@@ -1,0 +1,95 @@
+{
+  "schema": "yue2-qual-v14-source-protocol-hashes/1",
+  "recorded_utc": "2026-12-25T00:15:11.396Z",
+  "q_root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1",
+  "h_root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.3/rocm101-int8-only",
+  "d_root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only",
+  "hashes_measured_by": "sha256sum over the checked-out files in WSL Ubuntu-24.04",
+  "files": {
+    "Q/protocol/PREREGISTRATION.json": "ec8c5902d7738d6f2bb1d7496815df1d8de4882a3423364d170e98685305cf39",
+    "Q/protocol/wsb_slots.csv": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+    "Q/protocol/targets_languages.json": "86c3c7c4401077cd1d600b4ecc7f25fc1229cf57334b295cefe64e6c8dffba1d",
+    "Q/protocol/inclusion_failure_rules.md": "b8401cb8ded5a00abf2b410e00cbb7cfd29d34ba90f0340865e64cd71c30c626",
+    "Q/protocol/data_dictionary.md": "cb65d90439d88273581c79d358d2a8bf53d2384dbba861db216fba31a330362b",
+    "Q/environment/kernel_tolerance.json": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+    "Q/environment/vae_tolerance.json": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+    "Q/patches/evaluator/EVALUATOR_CONTRACT.md": "5fd29b8acb301694a9fa522cf26e59e45b9e02867fba0242626b7c3ba0fdacc5",
+    "H/protocol/wsb_slots_B_384.csv": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+    "H/protocol/targets_languages.json": "86c3c7c4401077cd1d600b4ecc7f25fc1229cf57334b295cefe64e6c8dffba1d",
+    "H/protocol/roster_projection.json": "f6a80efd55c6a72ad0edab97b882ee144fbe698166a22516a803371336d0eee3",
+    "H/patches/0001-sglang-gfx1100-compat-fused-int8-quant-server-identity.patch": "7c7de7906ca5588b9b63d66e6425666d37d6cdf9f303e4467b330c87a8f1bf2f",
+    "H/patches/0002-flash-float-gfx1100.patch": "c22aa71173845b5b8231e28ef5c2397a23a6e682350b3993565d9b54b9fa49f2"
+  },
+  "identity_checks": {
+    "q_targets_equals_h_targets": true,
+    "h_b_roster_rows_including_header": 385,
+    "h_b_roster_exists": true,
+    "q_wsb_slots_rows_including_header": 769
+  },
+  "roster_invariants": {
+    "rows": 384,
+    "prompts": 192,
+    "candidates_per_prompt": 2,
+    "blocks": 12,
+    "rows_per_block": 32,
+    "unique_seeds": 210,
+    "zh_prompts": 94,
+    "en_prompts": 98,
+    "zh_candidates": 188,
+    "en_candidates": 196,
+    "seed_rule_ok": true,
+    "all_arm_b": true,
+    "first_slot": "B_p187_c0",
+    "first_ordinal": 33,
+    "last_slot": "B_p024_c1",
+    "last_ordinal": 736,
+    "block_rows": {
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 32,
+      "7": 32,
+      "8": 32,
+      "9": 32,
+      "10": 32,
+      "11": 32,
+      "12": 32
+    }
+  },
+  "roster_projection_v14_proposed": {
+    "schema": "yue2-qual-b-only-roster-projection/1",
+    "source": "protocol/wsb_slots.csv",
+    "source_rows": 768,
+    "source_sha256": "83c9fc709e5b4b45e7db51b0427efb94f9f0b15374b1e0ec18ce8fa8220d7c37",
+    "projection": "protocol/wsb_slots_B_384.csv",
+    "projection_rows": 384,
+    "projection_sha256": "aa3603050e596f64d2b64d7f7442da44386bee9cae2b814812689b7487567eda",
+    "selection": "arm == 'B' only, original relative order preserved",
+    "arms_projected": [
+      "B"
+    ],
+    "note": "Same values as H/protocol/roster_projection.json (sha f6a80e...), recomputed for v1.4. Copy H B roster byte-identically into D/protocol."
+  },
+  "h_reference_only_calibration": {
+    "generation_rows": 76,
+    "asr_repeats": 304,
+    "metric_values": 380,
+    "selected_pairs": 37,
+    "client_wall_s_sum": 19412.218672,
+    "audio_s_sum": 17369.538667,
+    "rtf": 1.117601,
+    "h_runtime_fingerprint_sha256": "efe96c396605831c5c555abedf1e58117f71838bb93904e2390095ebad77a21b",
+    "note": "H numbers are historical calibration only; never part of v1.4 denominators, speed claims or pass/fail inheritance."
+  },
+  "required_d_protocol_materialization": [
+    "D/protocol/wsb_slots_B_384.csv  <- byte copy of H/protocol/wsb_slots_B_384.csv (sha aa360305...)",
+    "D/protocol/targets_languages.json <- byte copy of Q/H protocol/targets_languages.json (sha 86c3c7c4...)",
+    "D/protocol/roster_projection.json <- content of roster_projection_v14_proposed (verify sha when written)",
+    "D/protocol/PREREGISTRATION.json   <- copied Q protocol (sha ec8c5902...) as source-of-truth archive; v1.4 overrides live in PREREGISTRATION_WSL2.json",
+    "D/protocol/inclusion_failure_rules.md and data_dictionary.md <- byte copies from Q",
+    "D/environment/{kernel_tolerance.json,vae_tolerance.json} <- byte copies from Q"
+  ],
+  "source_protocol_boundaries": "The Q protocol remains the unchanged source for sampling/budget/inclusion/selection/bootstrap/tolerances. v1.4 changes are limited to platform, campaign identity, B-only projection, legacy VAE, capacity policy and 24 GB receipts, as recorded in deltas_from_q_and_h."
+}

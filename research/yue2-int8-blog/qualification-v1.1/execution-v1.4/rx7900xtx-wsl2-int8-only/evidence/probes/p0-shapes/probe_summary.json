@@ -1,0 +1,242 @@
+{
+  "tag": "p0_shapes",
+  "utc": "2026-12-25T00:37:29Z",
+  "requests": [
+    {
+      "request": 0,
+      "semantic_max_tokens": 1024,
+      "http_status": 200,
+      "client_wall_s": 25.943765,
+      "wav_exists": true,
+      "wav_bytes": 15728216,
+      "has_timing": true,
+      "yue2_nar_fast": true,
+      "inference_time_s": 25.925577106999985,
+      "peak_memory_mb": 16972.0,
+      "timing": {
+        "abc": {
+          "seconds": 2.303445596999836,
+          "prefill_seconds": 0.0,
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 128,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "semantic": {
+          "seconds": 13.84826754300002,
+          "prefill_seconds": 0.0,
+          "output_tokens": 1024,
+          "content_tokens": 1024,
+          "transition_seconds": 0.027340774999856876,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 258,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "total_seconds": 16.26671499400004
+      },
+      "stage_seconds": {
+        "yue2_nar_seconds": 6.755226326000184,
+        "yue2_vae_seconds": 2.8997854090002875,
+        "yue2_vae_decode_seconds": 2.8725023960000726,
+        "yue2_vae_write_seconds": 0.02644198600000891,
+        "yue2_audio_seconds": 40.958666666666666
+      },
+      "stop_counts": {
+        "abc": {
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true
+        },
+        "semantic": {
+          "output_tokens": 1024,
+          "content_tokens": 1024,
+          "truncated": true
+        }
+      }
+    },
+    {
+      "request": 1,
+      "semantic_max_tokens": 768,
+      "http_status": 200,
+      "client_wall_s": 18.527417,
+      "wav_exists": true,
+      "wav_bytes": 11796056,
+      "has_timing": true,
+      "yue2_nar_fast": true,
+      "inference_time_s": 18.511879032999786,
+      "peak_memory_mb": 15756.0,
+      "timing": {
+        "abc": {
+          "seconds": 1.7266078239999842,
+          "prefill_seconds": 0.0,
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 128,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "semantic": {
+          "seconds": 10.235505615999955,
+          "prefill_seconds": 0.0,
+          "output_tokens": 768,
+          "content_tokens": 768,
+          "transition_seconds": 0.027276544999949692,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 258,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "total_seconds": 12.229048851999778
+      },
+      "stage_seconds": {
+        "yue2_nar_seconds": 4.899048295999819,
+        "yue2_vae_seconds": 1.3799915169997803,
+        "yue2_vae_decode_seconds": 1.3242838599999232,
+        "yue2_vae_write_seconds": 0.05477078700005222,
+        "yue2_audio_seconds": 30.718666666666667
+      },
+      "stop_counts": {
+        "abc": {
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true
+        },
+        "semantic": {
+          "output_tokens": 768,
+          "content_tokens": 768,
+          "truncated": true
+        }
+      }
+    },
+    {
+      "request": 2,
+      "semantic_max_tokens": 1024,
+      "http_status": 200,
+      "client_wall_s": 22.868222,
+      "wav_exists": true,
+      "wav_bytes": 15728216,
+      "has_timing": true,
+      "yue2_nar_fast": true,
+      "inference_time_s": 22.84534002500004,
+      "peak_memory_mb": 18216.0,
+      "timing": {
+        "abc": {
+          "seconds": 1.7696337299998959,
+          "prefill_seconds": 0.0,
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 128,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "semantic": {
+          "seconds": 13.833199003999653,
+          "prefill_seconds": 0.0,
+          "output_tokens": 1024,
+          "content_tokens": 1024,
+          "transition_seconds": 0.027315908999753447,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 258,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "total_seconds": 15.865334883999822
+      },
+      "stage_seconds": {
+        "yue2_nar_seconds": 6.429916045000027,
+        "yue2_vae_seconds": 0.5465864309999233,
+        "yue2_vae_decode_seconds": 0.4457819029998973,
+        "yue2_vae_write_seconds": 0.09984108999969976,
+        "yue2_audio_seconds": 40.958666666666666
+      },
+      "stop_counts": {
+        "abc": {
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true
+        },
+        "semantic": {
+          "output_tokens": 1024,
+          "content_tokens": 1024,
+          "truncated": true
+        }
+      }
+    },
+    {
+      "request": 3,
+      "semantic_max_tokens": 512,
+      "http_status": 200,
+      "client_wall_s": 13.716668,
+      "wav_exists": true,
+      "wav_bytes": 7863896,
+      "has_timing": true,
+      "yue2_nar_fast": true,
+      "inference_time_s": 13.706232199999704,
+      "peak_memory_mb": 14154.0,
+      "timing": {
+        "abc": {
+          "seconds": 1.7305856399998447,
+          "prefill_seconds": 0.0,
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 128,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "semantic": {
+          "seconds": 6.753749884999706,
+          "prefill_seconds": 0.0,
+          "output_tokens": 512,
+          "content_tokens": 512,
+          "transition_seconds": 0.026947336999910476,
+          "truncated": true,
+          "execution": "cuda_graph",
+          "attention": "flash",
+          "prefix_tokens": 258,
+          "cfg_branches": 1,
+          "sampler": "deepselect_step_graph"
+        },
+        "total_seconds": 8.745962391000376
+      },
+      "stage_seconds": {
+        "yue2_nar_seconds": 4.0759736999998495,
+        "yue2_vae_seconds": 0.8807237700002588,
+        "yue2_vae_decode_seconds": 0.8605329739998524,
+        "yue2_vae_write_seconds": 0.019212429000162956,
+        "yue2_audio_seconds": 20.478666666666665
+      },
+      "stop_counts": {
+        "abc": {
+          "output_tokens": 128,
+          "content_tokens": 128,
+          "truncated": true
+        },
+        "semantic": {
+          "output_tokens": 512,
+          "content_tokens": 512,
+          "truncated": true
+        }
+      }
+    }
+  ]
+}
