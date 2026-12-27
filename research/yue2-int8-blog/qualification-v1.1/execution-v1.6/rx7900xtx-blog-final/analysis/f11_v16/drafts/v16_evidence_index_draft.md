@@ -5,7 +5,7 @@
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch / base:** `validation/yue2-int8-v16-blog-final` / `452b5c3ce5d098576ff98f460c84f54272be03f5` (PR #57 head)
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final` — all paths below are relative to F unless explicitly prefixed.
 - **Final freeze:** 2026-12-27T21:50:00Z (F04–F07; figures 15:58:18Z); final anchor and publication records in `FINAL_ACCEPTANCE.json` / `REMOTE_VERIFICATION.json`.
-- **Final anchor:** content commit `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1376; `REMOTE_VERIFICATION.json`; `FINAL_ACCEPTANCE.json` authoritative.
+- **Final anchor:** content commit `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387; `REMOTE_VERIFICATION.json`; `FINAL_ACCEPTANCE.json` authoritative.
 
 ## 0. Fixed-path convention
 
@@ -14,7 +14,7 @@
 
 
 - The fixed-path column below uses the final prefix (content anchor above); paths are final and linkable.
-- Other final fields: `FINAL_ACCEPTANCE.json`; `https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58`; `d8dde012e489b87d26f89a363805cd456e5b61f3`; `recorded in REMOTE_VERIFICATION.json.manifest_sha256`; `1376`; `REMOTE_VERIFICATION.json.expected_sha`; `REMOTE_VERIFICATION.json`; `PR #58 + final manifest/REMOTE_VERIFICATION.json`; `2026-12-27T21:50:00Z`.
+- Other final fields: `FINAL_ACCEPTANCE.json`; `https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58`; `d8dde012e489b87d26f89a363805cd456e5b61f3`; `recorded in REMOTE_VERIFICATION.json.manifest_sha256`; `1387`; `REMOTE_VERIFICATION.json.expected_sha`; `REMOTE_VERIFICATION.json`; `PR #58 + final manifest/REMOTE_VERIFICATION.json`; `2026-12-27T21:50:00Z`.
 - See `v16_blog_evidence_freeze_draft.md` §3 for the final anchor register; all final anchors are recorded in `FINAL_ACCEPTANCE.json` and `REMOTE_VERIFICATION.json`.
 
 ## 1. Workstream status at this cut (F00–F12)
@@ -33,7 +33,7 @@
 | **F09** | final acceptance, 23 gates, counts, six judgements, claim audit | **COMPLETE** | `FINAL_ACCEPTANCE.json`; `SCOREBOARD.md`; `MISSION_STATUS.json` v3 | no claim ID (acceptance record) |
 | **F10** | repair independent-audit data errors; independent CPU recompute | **COMPLETE** | `V16_F10_REPORT.md` | `V16-F10-01..07` |
 | **F11** | blog evidence freeze, claims, 12 figures, reports, reproduction | **COMPLETE** — 12/12 figures; `BLOG_CLAIMS_AUDITED=PASS` | `v16_blog_claims_draft.md`, `v16_final_report_zh_draft.md`, `v16_technical_report_en_draft.md`, companions, `FIGURES_MANIFEST.json` | `V16-F11-01..02` |
-| **F12** | GitHub publication, clean-clone verification | **COMPLETE** — content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1376 | `REMOTE_VERIFICATION.json`; `PUBLICATION_MANIFEST.json`; `FINAL_ACCEPTANCE.json` | no claim ID (publication record) |
+| **F12** | GitHub publication, clean-clone verification | **COMPLETE** — content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387 | `REMOTE_VERIFICATION.json`; `PUBLICATION_MANIFEST.json`; `FINAL_ACCEPTANCE.json` | no claim ID (publication record) |
 
 **Final gate state (`FINAL_ACCEPTANCE.json`):** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. `BLOG_CLAIMS_AUDITED=PASS`; `GITHUB_PUBLISHED=PASS`; `REMOTE_VERIFIED=PASS`; no IN_PROGRESS/PENDING. `MISSION_STATUS.json` v3 and `SCOREBOARD.md` agree.
 
@@ -54,7 +54,7 @@
 | **F10** — `V16-F10-01..07` | `V16_F10_REPORT.md` | `analysis/f10_v16/F10_V16_SUMMARY.json`; `INDEPENDENT_RECOMPUTE_V16.json`; `CORRECTIONS_V16.json`; `RTF_COHORTS.json`; `F10_V16_MANIFEST.json` | `scripts/v16_independent_recompute.py`; `v16_f10_run_all.sh`; `v16_f10_rtf_recompute.py`; `v16_f10_repair_winner_changes.py` | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/V16_F10_REPORT.md` |
 | **WSB / inherited baseline** — `V16-WSB-01..06` | `WSB_FULL_RESULTS.md`; `V16_F10_REPORT.md`; `v16_final_report_zh_draft.md` §4 / `v16_technical_report_en_draft.md` §10 | `WSB_STATISTICS.json`; `WSB_BOOTSTRAP_CI.csv`; `bootstrap_rows.json`; `asr_repeats_native_B.jsonl`; `metric_results_B.jsonl`; `candidate_scores_B.csv`; `selected_192_B.csv` | `scripts/v16_independent_recompute.py`; `analysis/baseline_recompute/INDEPENDENT_RECOMPUTE.json` | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/WSB_STATISTICS.json` |
 | **F11** — `V16-F11-01..02` | `v16_blog_claims_draft.md`; `v16_final_report_zh_draft.md`; `v16_technical_report_en_draft.md`; `v16_limitations_draft.md`; `v16_reproduce_draft.md`; `v16_author_review_draft.md`; three companion documents | `analysis/f11_v16/figures/FIGURES_MANIFEST.json` (12/12); 58 chart_data files; `analysis/f11_v16/CLAIM_NUMERIC_AUDIT*.md`; `SECRET_SCAN_V16.json`; `DEDUP_HARDLINKS.json`; `v16_drafts_manifest.json` | `analysis/f11_v16/figures/plot_f11_foundational.py`; `plot_f11_mechanistic.py`; `plot_f11_vae.py` | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f11_v16/figures/FIGURES_MANIFEST.json` |
-| **F12** — publication record | `PR #58 + final manifest/REMOTE_VERIFICATION.json`; `REMOTE_VERIFICATION.json` | final `MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`, `REMOTE_VERIFICATION.json`; manifest entries 1376 | `scripts/v16_build_publication_manifest.py`; `scripts/v16_remote_verify.py` | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/REMOTE_VERIFICATION.json` |
+| **F12** — publication record | `PR #58 + final manifest/REMOTE_VERIFICATION.json`; `REMOTE_VERIFICATION.json` | final `MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`, `REMOTE_VERIFICATION.json`; manifest entries 1387 | `scripts/v16_build_publication_manifest.py`; `scripts/v16_remote_verify.py` | `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/REMOTE_VERIFICATION.json` |
 
 ## 3. Evidence-use rules and gaps
 

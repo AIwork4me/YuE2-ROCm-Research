@@ -5,7 +5,7 @@
 Sources: `v16_blog_claims_draft.md`（final claim ledger）、`v16_pending_inputs.md`（closed audit trail）、`FINAL_ACCEPTANCE.json`。Baseline-style predecessor: v1.5 `AUTHOR_REVIEW.md`（history only）。
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5`（PR #57 head）
-- **Final freeze / anchors:** 2026-12-27T21:50:00Z; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1376. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family F04/F05/F06/F07 verdicts as recorded. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements recorded.
+- **Final freeze / anchors:** 2026-12-27T21:50:00Z; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family F04/F05/F06/F07 verdicts as recorded. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements recorded.
 
 ## 1. 一句话边界
 
@@ -58,7 +58,7 @@ v1.6 的新增工作仍是**资格验证线**：B1/B2 候选构建与测量、�
 - **F05 ASR：** **已交付**（`V16_F05_ASR_REPORT.md`）：`ASR_BATCH_CAUSAL_EXPERIMENT=PASS`；`ASR_ENVIRONMENT_ISOLATION=PASS`；OMP_NUM_THREADS 单机机制（16 conditions；holdout8 8/8 D_exact）；inner 2/4/8 改变 7/8 focus8；B8 不重现 H（0/8）；A_I8_full NOT_COMPLETED（timeout）+ OOM v1 无 claim；A8 robust exploratory（D_exact 4/50；anomaly31 h_triple 4/31）；H↔D UNPROVEN；no remediation；31 PER differences 仍在。
 - **F06 native anomaly：** **已交付**（`V16_F06_NATIVE_REPORT.md`）：`NATIVE_PER_ANOMALY_AUDIT = F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`；12 anomaly slots（8 截断 + 4 空）保留、未改记录、无 rerun；sensitivity 为 exploratory 新 evaluator 设计、未采用。
 - **F07 R/B ablation：** **已交付**（`V16_F07_ABLATION_REPORT.md`）：`R_B_PERFORMANCE_ABLATION=PASS`；76 pairs / 152 rows；152/152 dispatch；8/8 replay；48,888 timed steps；fixed 1024/2048/4096 clear，natural CI includes 1.0 → no clear speedup；overall 1.1164×；replay 1.2115×；`INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 已被 FINAL_ACCEPTANCE 接受；0 design deviations/exclusions；5 incidents 记录；no production change。
-- **F09 / F11 / F12：** **已全部完成。** `FINAL_ACCEPTANCE.json`（23 门、counts、六项 final judgements、claim audit、12/12 图）与 `REMOTE_VERIFICATION.json` 已记录；`BLOG_CLAIMS_AUDITED=PASS`、`GITHUB_PUBLISHED=PASS`、`REMOTE_VERIFIED=PASS`；content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`、PR #58、manifest entries 1376。
+- **F09 / F11 / F12：** **已全部完成。** `FINAL_ACCEPTANCE.json`（23 门、counts、六项 final judgements、claim audit、12/12 图）与 `REMOTE_VERIFICATION.json` 已记录；`BLOG_CLAIMS_AUDITED=PASS`、`GITHUB_PUBLISHED=PASS`、`REMOTE_VERIFIED=PASS`；content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`、PR #58、manifest entries 1387。
 - **环境：** `ENVIRONMENT_IDENTITY=PASS` 为 FINAL_ACCEPTANCE 最终门；basis 是继承 v1.5 8/8；`ENVIRONMENT_LOCK.json` 未做 v1.6 fresh 8/8。
 - **最终状态已刷新：** `FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z）、`MISSION_STATUS.json` v3（provisional:false）与 `SCOREBOARD.md` 均为 final；最终门计数 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT 已进 gate JSON。
 

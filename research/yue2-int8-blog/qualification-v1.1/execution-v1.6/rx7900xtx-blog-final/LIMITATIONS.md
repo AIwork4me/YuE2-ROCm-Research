@@ -1,7 +1,7 @@
 # LIMITATIONS — v1.6 残留不确定性、最终门与不可越界的结论（FINAL；F04–F07 已集成；F09/F12 已完成）
 
 **Status: FINAL / FROZEN（2026-12-27T21:50:00Z）— F04、F05、F06、F07 已交并集成；证据 workstream 全部完成；F09/F12 已完成；`FINAL_ACCEPTANCE.json` 是最终验收。** **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Evidence root:** F = `execution-v1.6/rx7900xtx-blog-final` · **Final freeze:** 2026-12-27T21:50:00Z.
-**Gate source:** `F/FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z；23 gates、counts、六项 final judgements）为权威；与 `MISSION_STATUS.json` v3（provisional:false）、`SCOREBOARD.md` 一致。F04 verdicts 取 `V16_F04_VAE_REPORT.md` §0；F06 取 `F06_V16_VERDICT.json`；F05 取 `GATE_VERDICTS_F05.json`；F07 取 `V16_F07_VERDICT.json`。** `F/FINAL_ACCEPTANCE.json` 是 v1.6 最终验收；最终 anchor 为 `d8dde012e489b87d26f89a363805cd456e5b61f3`（PR #58，manifest entries 1376）。
+**Gate source:** `F/FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z；23 gates、counts、六项 final judgements）为权威；与 `MISSION_STATUS.json` v3（provisional:false）、`SCOREBOARD.md` 一致。F04 verdicts 取 `V16_F04_VAE_REPORT.md` §0；F06 取 `F06_V16_VERDICT.json`；F05 取 `GATE_VERDICTS_F05.json`；F07 取 `V16_F07_VERDICT.json`。** `F/FINAL_ACCEPTANCE.json` 是 v1.6 最终验收；最终 anchor 为 `d8dde012e489b87d26f89a363805cd456e5b61f3`（PR #58，manifest entries 1387）。
 
 本文件列出审阅者应看到的所有限制。`BLOG_CLAIMS.md` 给出可写 claim；`analysis/f11_v16/drafts/v16_pending_inputs.md` §7 给出不一致清单。
 
@@ -24,7 +24,7 @@
 | F06 native anomaly | **已交付**：`NATIVE_PER_ANOMALY_AUDIT = F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`；12 anomaly slots（8 截断 + 4 空） | **不是 evaluator engineering defect；冻结 384×4 native PER 记录不变；无 384×4 rerun；异常保留、未过滤**；详见 §8 与 V16-F06-01..14 |
 | F07 R/B ablation | **已交付**：`R_B_PERFORMANCE_ABLATION=PASS`（V16_F07_VERDICT.json；21:10Z）；76 pairs / 152 rows；152/152 dispatch | fixed 1024/2048/4096 clear；**natural CI includes 1.0 → no clear speedup**；overall 1.1164×；replay 1.2115×；详见 §10 与 V16-F07-01..16 |
 | INT8_PRODUCTION_PERFORMANCE | **PASS_WITH_SCOPE**（FINAL_ACCEPTANCE 已接受） | F07 fixed 1024/2048/4096 + overall + replay clear；**natural CI includes 1.0**；single host；R_legacy-vs-B only |
-| F09/F11/F12 | **已完成**：FINAL_ACCEPTANCE（23 门）、claim audit（BLOG_CLAIMS_AUDITED=PASS）、publish（GITHUB_PUBLISHED=PASS）、remote verify（REMOTE_VERIFIED=PASS）；**12 图 12/12 已存在**（manifest 15:58:18Z） | 最终 23 门快照、最终 gate counts、content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`、manifest entries 1376 |
+| F09/F11/F12 | **已完成**：FINAL_ACCEPTANCE（23 门）、claim audit（BLOG_CLAIMS_AUDITED=PASS）、publish（GITHUB_PUBLISHED=PASS）、remote verify（REMOTE_VERIFIED=PASS）；**12 图 12/12 已存在**（manifest 15:58:18Z） | 最终 23 门快照、最终 gate counts、content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`、manifest entries 1387 |
 
 **最终门计数（23 门）：17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT。** `INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`ENGINEERING_BLOG_READY=YES_WITH_SCOPE`；`AMD_EDITORIAL_REVIEW_READY=NO`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。** Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`。
 

@@ -6,7 +6,7 @@
 - **Branch / base：** `validation/yue2-int8-v16-blog-final` / `452b5c3ce5d098576ff98f460c84f54272be03f5`（PR #57 head）
 - **Evidence root（F）：** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **历史只读：** E = `execution-v1.5/rx7900xtx-final-qualification`；D = `execution-v1.4/rx7900xtx-wsl2-int8-only`
-- **最终冻结 / anchor：** 2026-12-27T21:50:00Z；F04 11:23:23Z、F06 11:28:14Z、F05 verdicts 15:50:00Z、F07 report 21:11:17Z / verdict 21:10:35Z。**门来源：** `F/FINAL_ACCEPTANCE.json`（snapshot_utc 2026-12-27T21:22:42Z）；与 `MISSION_STATUS.json` v3、`SCOREBOARD.md` 一致。**Content anchor：** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR：** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **manifest entries：** 1376。
+- **最终冻结 / anchor：** 2026-12-27T21:50:00Z；F04 11:23:23Z、F06 11:28:14Z、F05 verdicts 15:50:00Z、F07 report 21:11:17Z / verdict 21:10:35Z。**门来源：** `F/FINAL_ACCEPTANCE.json`（snapshot_utc 2026-12-27T21:22:42Z）；与 `MISSION_STATUS.json` v3、`SCOREBOARD.md` 一致。**Content anchor：** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR：** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **manifest entries：** 1387。
 - **Claim ledger：** `v16_blog_claims_draft.md`（106 active claims，13 families；V16-* claim ID）。**审计/不一致记录：** `v16_pending_inputs.md`（全部历史 placeholder 已关闭；最终 anchor 与记录见 §5）。
 
 > **阅读规则：** 本稿使用已交付并集成报告的 v1.6 证据（F01/F02/F03/F04/F05/F06/F07/F08/F10）与继承的 v1.5 native-PER 基线。**F04 §3.6、F06 §3.7、F05 §3.8、F07 §3.9 均已交付并集成；F09/F12 已完成并冻结：`FINAL_ACCEPTANCE.json`、`REMOTE_VERIFICATION.json`、`BLOG_CLAIMS_AUDITED=PASS`、`GITHUB_PUBLISHED=PASS`、`REMOTE_VERIFIED=PASS`（见 §5–§6）。** 不再有任何占位符；旧 v1.5 数值仅作历史，不得用作 v1.6 claim。
@@ -233,7 +233,7 @@
 
 - **最终门计数（23 门）: 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT.** `BLOG_CLAIMS_AUDITED=PASS`；`GITHUB_PUBLISHED=PASS`；`REMOTE_VERIFIED=PASS`（`REMOTE_VERIFICATION.json`）。
 - **六项最终 judgement:** `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`AMD_EDITORIAL_REVIEW_READY=NO`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。**Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`.
-- **FINAL_COMMIT_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR_URL:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **PR_HEAD_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) · **MANIFEST_ENTRY_COUNT:** 1376 · **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
+- **FINAL_COMMIT_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR_URL:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **PR_HEAD_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) · **MANIFEST_ENTRY_COUNT:** 1387 · **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
 - **FIXED_PATH_PREFIX:** `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **MANIFEST_SHA256:** recorded in REMOTE_VERIFICATION.json.manifest_sha256 · **REMOTE_VERIFICATION_SHA:** REMOTE_VERIFICATION.json.expected_sha · **REMOTE_VERIFICATION:** REMOTE_VERIFICATION.json · **PUBLICATION:** PR #58 + final manifest/REMOTE_VERIFICATION.json.
 
@@ -264,7 +264,7 @@
 | WINNER_SELECTION_CORRECTNESS | PASS | V16-F10-01/02 |
 | RTF_COHORT_CORRECTNESS | PASS | V16-F10-03/04 |
 | BLOG_CLAIMS_AUDITED | **PASS** | final claim ledger audit accepted; FINAL_ACCEPTANCE |
-| GITHUB_PUBLISHED | **PASS** | PR #58；content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`；manifest entries 1376 |
+| GITHUB_PUBLISHED | **PASS** | PR #58；content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`；manifest entries 1387 |
 | REMOTE_VERIFIED | **PASS** | `REMOTE_VERIFICATION.json`；expected_sha `REMOTE_VERIFICATION.json.expected_sha` |
 
 **最终门计数（23 门）：17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT。** `BLOG_CLAIMS_AUDITED=PASS`；`GITHUB_PUBLISHED=PASS`；`REMOTE_VERIFIED=PASS`。
@@ -318,7 +318,7 @@
 - **最终记录已写定：** `FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z）是权威 23 门最终验收；`MISSION_STATUS.json` v3（`provisional:false`）与 `SCOREBOARD.md` 与之相同；`FINAL_FREEZE_DATE=2026-12-27T21:50:00Z`。此前“05:41:36Z 快照/ F09/F12 尚待”的语句已被取代，不再适用。
 - **最终门计数 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT；** `BLOG_CLAIMS_AUDITED=PASS`、`GITHUB_PUBLISHED=PASS`、`REMOTE_VERIFIED=PASS`；`INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 已接受（不是 F07 verdict JSON 字段，而是 FINAL_ACCEPTANCE 门）。无 IN_PROGRESS/PENDING。
 - **最终六项 judgement：** `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`AMD_EDITORIAL_REVIEW_READY=NO`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。**Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`。
-- **anchor / publication：** FINAL_COMMIT_SHA `d8dde012e489b87d26f89a363805cd456e5b61f3`；PR #58；manifest entries 1376；FINAL_FREEZE_DATE `2026-12-27T21:50:00Z`；MANIFEST_SHA256 recorded in REMOTE_VERIFICATION.json.manifest_sha256；REMOTE_VERIFICATION_SHA is REMOTE_VERIFICATION.json.expected_sha；PUBLICATION = PR #58 + final manifest/REMOTE_VERIFICATION.json。
+- **anchor / publication：** FINAL_COMMIT_SHA `d8dde012e489b87d26f89a363805cd456e5b61f3`；PR #58；manifest entries 1387；FINAL_FREEZE_DATE `2026-12-27T21:50:00Z`；MANIFEST_SHA256 recorded in REMOTE_VERIFICATION.json.manifest_sha256；REMOTE_VERIFICATION_SHA is REMOTE_VERIFICATION.json.expected_sha；PUBLICATION = PR #58 + final manifest/REMOTE_VERIFICATION.json。
 - 门词汇从 v1.5（18 门）换到 v1.6（23 门）；不要把两套混在同一表。v1.5 旧句（B1 未跑、0.961738/step 210、1/24.66M 未定位、旧 fallback PER 单元格、旧 RTF selected 列、旧 VAE 11-input 14.83×）已被 V16 claim 取代，只作历史引用。
 - `INT8_FORCED_REPLAY=PASS_WITH_SCOPE` 仅 R_exact-vs-B1；不得写成 B0 通过。`INT8_ACTIVATION_NUMERICS` 不是普通 FAIL 文案，而是 `FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY`。
 - `ENVIRONMENT_IDENTITY=PASS` 的 basis 仍是继承 v1.5 8/8；`ENVIRONMENT_LOCK.json` 未做 v1.6 fresh 8/8 recheck。
