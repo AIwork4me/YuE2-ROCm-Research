@@ -1,14 +1,14 @@
-# REPRODUCE (v1.6 DRAFT) — paths, commands, data availability, costs
+# REPRODUCE (v1.6 FINAL) — paths, commands, data availability, costs
 
-**Status: DRAFT — F04 (VAE), F05 (ASR), F06 (native anomaly audit) and F07 (R/B ablation) are integrated 2026-12-27; F09/F12 finalization is lead-pending.** This guide covers the completed v1.6 evidence (F01/F02/F03/F04/F05/F06/F07/F08/F10/F11 figures) and the inherited v1.5 native-PER baseline. It is not a final publication guide.
+**Status: FINAL / FROZEN (2026-12-27T21:50:00Z) — F04 (VAE), F05 (ASR), F06 (native anomaly audit) and F07 (R/B ablation) are integrated; F09/F12 finalization is complete.** This guide covers the completed v1.6 evidence (F01/F02/F03/F04/F05/F06/F07/F08/F10/F11 figures), the inherited v1.5 native-PER baseline, and the final acceptance/publication records.
 
-**Gate state after F04/F05/F06/F07 (using the draft `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` recommendation):** 14 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 0 IN_PROGRESS / 3 PENDING (23 gates). No v1.6 FINAL_ACCEPTANCE; F09/F12 pending.
+**Final gate state (`FINAL_ACCEPTANCE.json`; 23 gates):** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT. `BLOG_CLAIMS_AUDITED=PASS`; `GITHUB_PUBLISHED=PASS`; `REMOTE_VERIFIED=PASS`; no IN_PROGRESS/PENDING.
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5`
 - **F (evidence root):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **E (v1.5 read-only baseline):** `.../execution-v1.5/rx7900xtx-final-qualification` · **D (v1.4 history):** `.../execution-v1.4/rx7900xtx-wsl2-int8-only`
 - **State / queue:** `/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q`; queue logs `state-v16/queue/logs/<job_id>.log`
-- **Draft cut:** 2026-12-27 ~21:11Z (2026-12-28 05:11 CST). **Gate sources:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `F06_V16_VERDICT.json`; F05 gates from `GATE_VERDICTS_F05.json`; F07 from `V16_F07_VERDICT.json`; other gates from `F/MISSION_STATUS.json` (`as_of_utc 2026-12-27T05:41:36Z`, still pre-F04/F05/F06/F07). `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is a draft recommendation pending lead/F09.
+- **Final freeze:** 2026-12-27T21:50:00Z; content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family verdicts: F04 §0, F06 verdict JSON, GATE_VERDICTS_F05.json, V16_F07_VERDICT.json.
 
 ```bash
 Q=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1
@@ -25,7 +25,7 @@ D/E are read-only history — do not write there. All new outputs belong under F
 - **In the branch (after the lead freezes it):** `PREREGISTRATION_V16.json`, `MISSION.md`, all delivered v1.6 reports and summary JSON/CSV, recompute and analysis scripts, v1.6 patches, and all evidence required to recompute the numbers in the F01/F02/F03/F04/F05/F06/F07/F08/F10 reports and F11 figures.
 - **Local only (hash-referenced, not committed):** per-candidate audio (FLAC/WAV/MP3), latent/token `.npy`, state logs, model weights, evaluator assets, Triton/MIOpen caches, and the two runtime trees. Do not publish lyrics, audio, transcripts, weights or tokens.
 - **CPU-only:** F10 repairs/validator/tests, F08 recompute, F01 oracle math (R_oracle/reference validation) on the saved captures, F02 compare scripts, F04 summary/quality analysis (after captures exist), F05 analysis/validation tables and feature test (after raw results exist), F06 frozen-input audit/findings/report (after sensitivity jobs), F07 analysis/replay/report, F11 figures.
-- **GPU required:** B1/B2 build/load/dispatch, quant capture, forced replay, repeatability/diag captures, microbenchmarks, F04 VAE V0/V1 decode + quality evaluation, F05 ASR stages R/E/B/V/A/A8, F06 E0 replay + sensitivity arms, F07 R/B ablation + fixed-trajectory replay, and all pending F09/F12 finalization.
+- **GPU required:** B1/B2 build/load/dispatch, quant capture, forced replay, repeatability/diag captures, microbenchmarks, F04 VAE V0/V1 decode + quality evaluation, F05 ASR stages R/E/B/V/A/A8, F06 E0 replay + sensitivity arms, F07 R/B ablation + fixed-trajectory replay.
 
 ## 1. Fast CPU checks (no GPU)
 
@@ -86,7 +86,7 @@ python3 analysis/f11_v16/figures/plot_f11_mechanistic.py
 python3 analysis/f11_v16/figures/plot_f11_vae.py
 ```
 
-Expect **12/12**: fig01–fig12 (PNG 300 dpi + SVG + chart_data CSV + manifest); source READMEs: `analysis/f11_v16/chart_data/README_DATA_SOURCES.md`, `README_MECHANISTIC_DATA.md`, `README_VAE_DATA.md`; manifest `analysis/f11_v16/figures/FIGURES_MANIFEST.json` (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data). `FIGURES_MANIFEST.json` is complete, but `BLOG_CLAIMS_AUDITED` remains PENDING — do not claim an accepted claim audit from figure count.
+Expect **12/12**: fig01–fig12 (PNG 300 dpi + SVG + chart_data CSV + manifest); source READMEs: `analysis/f11_v16/chart_data/README_DATA_SOURCES.md`, `README_MECHANISTIC_DATA.md`, `README_VAE_DATA.md`; manifest `analysis/f11_v16/figures/FIGURES_MANIFEST.json` (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data). `FIGURES_MANIFEST.json` is complete; `BLOG_CLAIMS_AUDITED=PASS` accepted the final claim ledger.
 
 ### 1.6 F04 — VAE summary / identity / quality checks (CPU; after artifacts exist)
 
@@ -142,7 +142,7 @@ source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh
 ```
 
 - ROCm 10.1.0 / HIP 7.16.26385 / torch 2.14.0+rocm10.1.0 / Triton 3.8.0+git669b31ac.rocm10.1.0 / Python 3.12.3; native vLLM 0.36.0+rocm101 (Python 3.14) in `runtime-vllm101`.
-- `ENVIRONMENT_IDENTITY` is provisional PASS based on the inherited v1.5 8/8 recheck plus the v1.6 snapshot/lock. `ENVIRONMENT_LOCK.json` explicitly says it is **not a fresh v1.6 8/8 recheck**; do not claim one.
+- `ENVIRONMENT_IDENTITY=PASS` is final in FINAL_ACCEPTANCE; its basis is the inherited v1.5 8/8 recheck plus the v1.6 snapshot/lock. `ENVIRONMENT_LOCK.json` explicitly says it is **not a fresh v1.6 8/8 recheck**; do not claim one.
 - Every GPU experiment must be submitted through `/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q` (single-GPU queue). Never run a GPU command directly on the shared host.
 - Do not use `/opt/rocm` 7.2.4 or old venvs; do not create `/dev/kfd`.
 
@@ -182,7 +182,7 @@ v16q submit --id f03_b2_microbench_interleaved --priority 1000 --script $F/analy
 
 Artifacts: `analysis/f03_v16/B2_QUANT_VERIFY.json`, `B2_SYNTHETIC_MATRIX_VERIFY.json`, `B2_MICROBENCH_INTERLEAVED.json`, `B2_REPLAY_VS_REXACT.json`, `B2_DECISION_INPUT.json`, `forced_replay/B2_audit/`. Expected: R_oracle-vs-B2 0; R_exact-vs-B2 25 codes / scale 0.005319 / dequant 7.685e-4; replay top1 0.973079, relL2 max 0.061319. **B2 is NOT ADOPTED.**
 
-### 3.4 F08 — graph recompute only (no new GPU job at draft cut)
+### 3.4 F08 — graph recompute only (no new GPU job)
 
 The F08 numbers are a v1.6 CPU re-tally of the inherited v1.5 instrumented-worker evidence (hook digest c090b684…). No new v1.6 instrumented worker was run because no production path changed. If a production change is adopted, rerun the production regression. `python3 analysis/f08_v16/f08_recompute.py` → `GRAPH_RECOMPUTE_V16.json`; report `V16_F08_GRAPH_REPORT.md`.
 
@@ -212,11 +212,11 @@ Artifacts: `analysis/f05_v16/results/*.json`, `stage_summaries/*.json`, `manifes
 
 Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F/scripts/v16_f07_job_*.sh` (31 jobs total: 15 first-submission failures with zero rows from the wrapper placeholder bug, 15 successful r2, 1 r3 instrumented rerun). Drivers/scripts: `scripts/v16_f07_ablation_driver.py`, `v16_f07_serve_yue2_perf.sh`, `v16_f07_run_perf.sh`, `v16_f07_replay_runner.py`, `v16_f07_run_replay.sh`, `v16_f07_analysis.py`, `v16_f07_replay_analysis.py`, `v16_f07_report.py`. Per-trajectory replay: `analysis/f07_v16/replay/<arm>/<trajectory>/{timed,instrumented}.json`. See report §11–12 and `V16_F07_DEVIATIONS_AND_INCIDENTS.json`. Expected: 76 pairs / 152 rows; 152/152 dispatch; 8/8 replay; 48,888 timed steps; natural inconclusive; no design deviations.
 
-## 4. F09 / F12 pending — lead finalization (no new evidence commands yet)
+## 4. F09 / F12 finalization — COMPLETE (no new evidence commands)
 
-- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE` and F12 publication/remote verification are still lead-owned: `[[PENDING-F09/F12: FINAL_ACCEPTANCE]]`, `[[PENDING-F09/F12: PUBLICATION]]`. No reproduction command is invented for them.
-- `MISSION_STATUS.json`/`SCOREBOARD.md` are still pre-F04/F05/F06/F07 snapshots; `MISSION_STATUS` must be refreshed by lead. `BLOG_CLAIMS_AUDITED`, `GITHUB_PUBLISHED`, `REMOTE_VERIFIED` remain PENDING.
-- The current draft gate count uses the draft recommendation `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` (lead/F09 confirm): 14 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 0 IN_PROGRESS / 3 PENDING = 23.
+- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
+- `MISSION_STATUS.json` v3 (provisional:false), `SCOREBOARD.md` and `FINAL_ACCEPTANCE.json` agree on the final 23 gates. `BLOG_CLAIMS_AUDITED=PASS`, `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`.
+- Final gate state: 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements: `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`, `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`, `INT8_NUMERICAL_QUALIFICATION=NO_GO`, `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`, `AMD_EDITORIAL_REVIEW_READY=NO`, `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
 ## 5. Costs and resource notes (completed evidence)
 
@@ -233,34 +233,34 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 - Do not publish raw transcripts, lyrics, audio, weights, tokens, or secrets. Store transcript hash/length and counts; the per-candidate quality values are aggregate numbers only.
 - Public package: reports, summary JSON/CSV, scripts, manifests and sha256 lists. Local-only data is referenced by hash/size, not redistributed.
-- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are inherited v1.5-path manifests and do not cover the new v1.6 files; F12 must rebuild them. Do not claim a remote-verified v1.6 commit — `REMOTE_VERIFIED` is PENDING.
+- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are rebuilt for v1.6 at the final anchor (manifest entries 1369; `MANIFEST_SHA256` recorded in REMOTE_VERIFICATION.json.manifest_sha256). `REMOTE_VERIFIED=PASS` via `REMOTE_VERIFICATION.json` (expected_sha `REMOTE_VERIFICATION.json.expected_sha`).
 
 ## 7. Known gotchas from the completed work
 
-1. `F/FINAL_ACCEPTANCE.json` is v1.5; use `MISSION_STATUS.json` provisional only and state so. It is still the 05:41:36Z pre-F04/F05/F06/F07 snapshot: use F04 report §0 for the four VAE gate verdicts, the F06 verdict for `NATIVE_PER_ANOMALY_AUDIT`, `GATE_VERDICTS_F05.json` for the two ASR gates and `V16_F07_VERDICT.json` for `R_B_PERFORMANCE_ABLATION`. There is no v1.6 FINAL_ACCEPTANCE yet. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is a draft recommendation pending lead/F09: do not claim all-green.
+1. `F/FINAL_ACCEPTANCE.json` is now the v1.6 final acceptance (23 gates, snapshot 2026-12-27T21:22:42Z; counts 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT). `MISSION_STATUS.json` v3 is final (provisional:false); use `FINAL_ACCEPTANCE.json` as authoritative. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is accepted.
 2. v1.6 gate names differ from v1.5; do not mix `INT8_NUMERICS_PASS` with `INT8_ACTIVATION_NUMERICS`.
 3. `INT8_FORCED_REPLAY=PASS_WITH_SCOPE` is only R_exact-vs-B1. B0 vs R_exact remains FAIL (0.977424 / 0.059733).
 4. Strict top1 uses canonical `np.argmax` (first index). 0.961738 / step 210 is the legacy `top_rows` value — do not quote it as the gate number.
 5. Graph “19 / 43,701 / 1,216” includes one warmup; headline is 18 / 42,547 / 1,152. Hook-level only, not rocprof/hardware counters.
 6. F10 `selected_v16_final` equals v15-native (derived); cohort RTF change is not a speed gain. Do not use the old `selected` column or old fallback PER cells.
 7. VAE wording: decode 3.54% audio, 3.77% client wall; decode+write 3.84% client wall. v1.6 F04 timing is **14.60×** (48 real latents); v1.5 14.83× is an 11-input historical value; neither is an independent decoder or whole-song acceleration.
-8. `ENVIRONMENT_IDENTITY=PASS` is provisional/inherited; `ENVIRONMENT_LOCK` says no fresh v1.6 8/8 check.
+8. `ENVIRONMENT_IDENTITY=PASS` is final in FINAL_ACCEPTANCE; its basis is inherited v1.5 8/8 and `ENVIRONMENT_LOCK` says no fresh v1.6 8/8 check.
 9. v1.5 `V15-NUM-07` (B1 never ran), old residual wording, old tie values, old WSB docs and old VAE 11-input 14.83× are superseded; see `v16_blog_claims_draft.md` §4.
-10. F04: numeric thresholds PASS 51/51 but **PCM24 0/51**; `VAE_WINNER_STABILITY=NOT_CLEAN` (native 1/24 flip prompt 12; fallback 6/24); **`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`**; V0 two-process only 17/51 (34/51 single-process); never write a clean VAE PASS/lossless. `MISSION_STATUS.json` is still the pre-F04 snapshot — use F04 report §0 verdicts.
+10. F04: numeric thresholds PASS 51/51 but **PCM24 0/51**; `VAE_WINNER_STABILITY=NOT_CLEAN` (native 1/24 flip prompt 12; fallback 6/24); **`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`**; V0 two-process only 17/51 (34/51 single-process); never write a clean VAE PASS/lossless. `MISSION_STATUS.json` v3 is final; use F04 report §0 / FINAL_ACCEPTANCE.
 12. F06: use exact verdict **`F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`** (not a generic PASS); `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`; 8 loops + 4 empties retained; no rerun; sensitivity arms exploratory only (cap8192 worse; seg30/force-language/repetition-stop are new evaluator designs, not adopted).
 13. F05: both gates PASS, but do NOT read that as remediation or H↔D resolution: OMP_NUM_THREADS single-machine mechanism (1 candidate + holdout8); B8 does not reproduce H (0/8); A_I8_full NOT_COMPLETED; A8 v1 OOM no claim; A8 robust v2 exploratory only (D_exact 4/50, anomaly31 h_triple 4/31); H↔D cause UNPROVEN; no remediation.
 14. F07: `R_B_PERFORMANCE_ABLATION=PASS` (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); fixed 1024/2048/4096 clear, **natural 1.0784× CI [0.9403,1.1999] includes 1.0 → no clear speedup**, overall 1.1164×, replay 1.2115×; quant sub-stage 6.6567× is not end-to-end; single host; R_exact not timed; v1.5 F10 not pooled. Do not claim blanket speedup or natural-length clear speedup.
-15. F07 incidents: INC-F07-01 launch placeholder, INC-F07-02 bootstrap cluster fix, INC-F07-03 sampler gap, INC-F07-04 R_a_r2 zeros→r3, INC-F07-05 host disk; 0 design deviations/exclusions; 31 jobs=15 failed+15 r2+1 r3. Recommendation: `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` (lead/F09 confirm); never plain PASS.
-11. Manifests and remote verification are pending; no final commit SHA is claimed.
+15. F07 incidents: INC-F07-01 launch placeholder, INC-F07-02 bootstrap cluster fix, INC-F07-03 sampler gap, INC-F07-04 R_a_r2 zeros→r3, INC-F07-05 host disk; 0 design deviations/exclusions; 31 jobs=15 failed+15 r2+1 r3. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is accepted in FINAL_ACCEPTANCE; never plain PASS.
+11. Final manifest and remote verification are recorded: `REMOTE_VERIFICATION.json` (REMOTE_VERIFIED=PASS), content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`, PR #58, manifest entries 1369.
 
-## 8. Reviewer-facing minimum checklist before final F11/F12
+## 8. Reviewer-facing minimum checklist — final (all closed)
 
-- [x] F07 report delivered (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); F04/F05/F06/F07 integrated; gate verdicts + the `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` recommendation propagated to the draft. Final claim audit and acceptance remain pending.
-- [ ] v1.6 FINAL_ACCEPTANCE (23 gates) + 6 judgements written; top-level v1.5 docs replaced (via lead).
-- [ ] Claim ledger audit accepted (`BLOG_CLAIMS_AUDITED`); numeric audit artifacts exist but gate remains PENDING; no placeholder remains.
+- [x] F07 report delivered (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); F04–F07 integrated; gate verdicts propagated to FINAL_ACCEPTANCE.
+- [x] v1.6 FINAL_ACCEPTANCE (23 gates) + 6 judgements written; top-level final docs delivered.
+- [x] Claim ledger audit accepted (`BLOG_CLAIMS_AUDITED=PASS`); numeric audit accepted; no placeholder remains.
 - [x] Figures 12/12 delivered; 12/12 figure manifest and chart data complete (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data, 3 plot scripts).
-- [ ] Manifest rebuild and clean-clone remote verification done; commit SHA quoted.
-- [ ] Recheck `ENVIRONMENT_IDENTITY` basis and status-text staleness (see `v16_pending_inputs.md` §7).
-- [ ] Confirm no production change was adopted (B0 kept); otherwise F08 and RTF cohorts re-run/re-derived.
+- [x] Manifest rebuild and clean-clone remote verification done; content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369.
+- [x] `ENVIRONMENT_IDENTITY` basis and status-text staleness reviewed; MISSION_STATUS v3 is final (provisional:false).
+- [x] Confirmed no production change (B0 kept); F08 and RTF cohorts remain valid.
 
-*This is an F11 reproduction draft (F04+F05+F06+F07 integrated; F09/F12 lead-pending); the v1.5 REPRODUCE.md remains the baseline-style template until final F11 replaces it.*
+*This is the FINAL / FROZEN F11 reproduction guide (F04–F07 integrated; F09/F12 complete); the v1.5 REPRODUCE.md remains baseline-style history.*

@@ -35,6 +35,7 @@ def main():
         got=sha(p)
         if got!=want: mismatch.append({'path':rel,'want':want,'got':got})
     out['manifest']={'entries':len(entries),'n_bad_path':len(bad),'n_missing':len(miss),'n_mismatch':len(mismatch),'bad_path':bad[:20],'missing':miss[:20],'mismatch':mismatch[:20]}
+    out['manifest_sha256']=sha(ep); out['manifest_entries']=len(entries); out['manifest_sha256_file_bytes']=ep.stat().st_size
     if bad or miss or mismatch: errors.append('manifest verification failed')
     mset={str(Path(rel).relative_to(REPO_REL)) for _,rel in entries}
     actual=set()

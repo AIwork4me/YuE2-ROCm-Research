@@ -1,0 +1,291 @@
+{
+  "schema": "yue2-v16-final-acceptance/1",
+  "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+  "snapshot_utc": "2026-12-27T21:50:00Z",
+  "branch": "validation/yue2-int8-v16-blog-final",
+  "pr": 58,
+  "pr_url": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58",
+  "repo": "https://github.com/AIwork4me/YuE2-ROCm-Research",
+  "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+  "gate_status": {
+    "BASELINE_INTEGRITY": "PASS",
+    "ENVIRONMENT_IDENTITY": "PASS",
+    "B1_GPU_EXECUTED": "PASS",
+    "INT8_REFERENCE_VALIDATED": "PASS",
+    "INT8_FIRST_DIVERGENCE_IDENTIFIED": "PASS",
+    "INT8_ACTIVATION_NUMERICS": "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY",
+    "INT8_FORCED_REPLAY": "PASS_WITH_SCOPE",
+    "INT8_PRODUCTION_PERFORMANCE": "PASS_WITH_SCOPE",
+    "VAE_COMPLETE_PAIRING": "PASS",
+    "VAE_NUMERICS": "PASS",
+    "VAE_REPEATABILITY": "PASS_WITH_DEVIATION",
+    "VAE_WINNER_STABILITY": "NOT_CLEAN",
+    "ASR_BATCH_CAUSAL_EXPERIMENT": "PASS",
+    "ASR_ENVIRONMENT_ISOLATION": "PASS",
+    "NATIVE_PER_ANOMALY_AUDIT": "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT",
+    "R_B_PERFORMANCE_ABLATION": "PASS",
+    "HIP_GRAPH_REGRESSION": "PASS",
+    "FOUR_METRIC_COVERAGE": "PASS",
+    "WINNER_SELECTION_CORRECTNESS": "PASS",
+    "RTF_COHORT_CORRECTNESS": "PASS",
+    "BLOG_CLAIMS_AUDITED": "PASS",
+    "GITHUB_PUBLISHED": "PASS",
+    "REMOTE_VERIFIED": "PASS"
+  },
+  "gate_counts": {
+    "PASS": 17,
+    "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY": 1,
+    "PASS_WITH_SCOPE": 2,
+    "PASS_WITH_DEVIATION": 1,
+    "NOT_CLEAN": 1,
+    "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT": 1
+  },
+  "gates": {
+    "BASELINE_INTEGRITY": {
+      "status": "PASS",
+      "detail": "E 470/470 tracked files sha256-match v1.5; six core ledgers unchanged; 384 candidates, 1536 native ASR repeat rows, 1536 metric rows, 192 selected, Q3O=0; 384 candidate/384 eval FLAC + 384 MP3 present.",
+      "evidence": [
+        "BASELINE_MANIFEST.json",
+        "analysis/f01_v16/BASELINE_INTEGRITY_V16.json",
+        "analysis/f10_v16/INDEPENDENT_RECOMPUTE_V16.json"
+      ]
+    },
+    "ENVIRONMENT_IDENTITY": {
+      "status": "PASS",
+      "detail": "RX 7900 XTX 24GB gfx1100 / ROCm 10.1.0 / torch 2.14.0+rocm10.1.0; v1.5 8/8 environment identity inherited (not re-run as a fresh v1.6 8/8 check); pins in ENVIRONMENT_LOCK.",
+      "evidence": [
+        "ENVIRONMENT_LOCK.json",
+        "HARDWARE_SNAPSHOT.json"
+      ]
+    },
+    "B1_GPU_EXECUTED": {
+      "status": "PASS",
+      "detail": "B1 built, loaded, dispatched: quant_blocks 24,000,096 = 2,544x9,434; quant_launches 1,028,306 = 109x9,434; GEMV blocks 317,586,176; GEMV launches 1,556,610 = 165x9,434; 16 static v_dot4_i32_i8; audit module absent from /proc/maps, B1 present; 2,310 calls / 6,164,480 codes captured.",
+      "evidence": [
+        "V16_F01_B1_RESULTS.md",
+        "analysis/f01_v16/B1_ISA_VERIFICATION.json",
+        "analysis/f01_v16/B1_QUANT_VERIFY.json",
+        "analysis/f01_v16/B1_GEMV_VERIFY.json"
+      ]
+    },
+    "INT8_REFERENCE_VALIDATED": {
+      "status": "PASS",
+      "detail": "Independent exact-integer R_oracle built and validated on 2,310 calls (6,164,480 codes) and extended 4 captures (24,657,920 codes); exposes R_exact f64->f32->bf16 double-rounding (25/143 code mismatches). Reference semantics conflict is carried to INT8_ACTIVATION_NUMERICS.",
+      "evidence": [
+        "V16_F01_REFERENCE_REPORT.md",
+        "V16_F01_REFERENCE_EXTENDED.md",
+        "analysis/f01_ref_v16/"
+      ]
+    },
+    "INT8_FIRST_DIVERGENCE_IDENTIFIED": {
+      "status": "PASS",
+      "detail": "First nonzero logit difference at step 27 = layer-26 down_proj block 24 channel 11; caused by R_exact double-rounding, not fp32 butterfly (R_oracle agrees with B0); causal substitution restores rows 0..33; first strict top1 mismatch at step 728.",
+      "evidence": [
+        "V16_F02_DIVERGENCE_REPORT.md",
+        "analysis/f02_v16/diag_step27/v16_f02_summary.json"
+      ]
+    },
+    "INT8_ACTIVATION_NUMERICS": {
+      "status": "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY",
+      "detail": "Frozen thresholds not relaxed. B1 is bit-identical to R_exact (0/6,164,480; 0/24,657,920) but fails R_oracle scale/dequant (5.3476e-3 / 7.6851e-4 main; 7.5188e-3 / 2.2184e-3 extended); B2 is oracle-exact but fails R_exact. No candidate passes both reference semantics; no blanket PASS.",
+      "evidence": [
+        "V16_F01_B1_RESULTS.md",
+        "V16_F01_REFERENCE_EXTENDED.md",
+        "V16_F03_B2_REPORT.md"
+      ]
+    },
+    "INT8_FORCED_REPLAY": {
+      "status": "PASS_WITH_SCOPE",
+      "detail": "B1 vs R_exact: 9,435 steps bit-identical (top1 1.0, top5 1.0, relL2 0, maxabs 0); 3 independent R-vs-B1 trajectories = 29,245 steps bit-identical. SCOPE: R_exact-vs-B1 only; B0 vs R_exact still FAIL (strict top1 0.9774244833, 213 mismatches, first 728; old 0.961738/210 is argpartition tie artifact).",
+      "evidence": [
+        "V16_F01_B1_RESULTS.md",
+        "V16_F02_DIVERGENCE_REPORT.md",
+        "analysis/f02_v16/top1_tie_audit.json"
+      ]
+    },
+    "INT8_PRODUCTION_PERFORMANCE": {
+      "status": "PASS_WITH_SCOPE",
+      "detail": "B0 remains production; F07 R_legacy-vs-B0 client_wall_s: fixed_1024 1.1632x CI[1.1305,1.1807]; fixed_2048 1.1817x CI[1.1608,1.2225]; fixed_4096 1.2006x CI[1.1259,1.3238]; natural 1.0784x CI[0.9403,1.1999] includes 1.0 => no clear natural-speedup claim; overall stratified 1.1164x CI[1.0190,1.1967]; replay 1.2115x CI[1.2015,1.2268]. Single host; offline RTF only.",
+      "evidence": [
+        "V16_F07_ABLATION_REPORT.md",
+        "analysis/f07_v16/V16_F07_CI.json",
+        "analysis/f07_v16/V16_F07_REPLAY.json"
+      ]
+    },
+    "VAE_COMPLETE_PAIRING": {
+      "status": "PASS",
+      "detail": "24 prompts x 4 arms = 96 arms fully paired (48 real latents + 3 boundary; fallback/native PER and 3 other metrics 48/48 each; original 7 prompts complete in 4 arms).",
+      "evidence": [
+        "V16_F04_VAE_REPORT.md",
+        "analysis/f04_vae_v16/V16_F04_SUMMARY.json"
+      ]
+    },
+    "VAE_NUMERICS": {
+      "status": "PASS",
+      "detail": "51/51 inputs pass all 8 inherited numerical thresholds: worst max_abs 1.908e-4 (<=5e-4), NRMSE 3.502e-6, SNR 109.11 dB, multires 2.415e-6, peak_rel 1.174e-6, rms_rel 4.647e-9, silence_diff 5.378e-7, clip_diff 0; boundary 1023/1024/1025 all pass.",
+      "evidence": [
+        "V16_F04_VAE_REPORT.md",
+        "analysis/f04_vae_v16/VAE_NUMERICS_V16.json"
+      ]
+    },
+    "VAE_REPEATABILITY": {
+      "status": "PASS_WITH_DEVIATION",
+      "detail": "V1 2-proc x5 all 51/51 bit-identical; V0 >=5 steady equal all 51 within-process; V0 two-process only 17/51 (34/51 single-process) - unresolved pre-registered deviation; V1 cold!=steady only B_p029_c1 (50/51).",
+      "evidence": [
+        "V16_F04_VAE_REPORT.md",
+        "analysis/f04_vae_v16/VAE_REPEATABILITY_V16.json"
+      ]
+    },
+    "VAE_WINNER_STABILITY": {
+      "status": "NOT_CLEAN",
+      "detail": "PCM24 bit-equal 0/51; V1 identity 48/48 to v1.4 formal; native evaluator 1/24 winner flip (prompt 12 via new 4/4 truncation B_p012_c1), fallback 6/24 flips (71,75,103,105,114,149); self-repeat noise 0 -> anomaly is beyond noise. VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN.",
+      "evidence": [
+        "V16_F04_VAE_REPORT.md",
+        "analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json"
+      ]
+    },
+    "ASR_BATCH_CAUSAL_EXPERIMENT": {
+      "status": "PASS",
+      "detail": "Batch 1/2/4/8 all executed; inner2/4/8 each change 7/8 focus8 slots (near-tie greedy flips); OUTER1_INNER8==B1, OUTER4_INNER8==B4; B8 does NOT reproduce historical H (h_triple 0/8, 0/8); A_I1_full 50/50 D_exact. Pre-registered A_I8_full NOT_COMPLETED (timeout); length-ordered exploratory failed OOM then robust v2 only (anomaly31 changed 23/31, h_triple 4/31; no H claim). Historical H<->D cause UNPROVEN; no remediation.",
+      "evidence": [
+        "V16_F05_ASR_REPORT.md",
+        "analysis/f05_v16/GATE_VERDICTS_F05.json",
+        "analysis/f05_v16/DEVIATIONS_V16_F05.json"
+      ]
+    },
+    "ASR_ENVIRONMENT_ISOLATION": {
+      "status": "PASS",
+      "detail": "16 fresh-process conditions: OMP_NUM_THREADS=8 alone is sufficient+necessary for E1 59.0211% -> D1 51.2476% exact; independent holdout8 8/8 D_exact (288.2s); FLASH/HF/TRITON/INDUCTOR/MIOPEN/cache/worker/deterministic no effect; attn sdpa; torch threads 12->8; first divergence token 101 via near-tie after 26/4,236,672 bf16 feature elements differ.",
+      "evidence": [
+        "V16_F05_ASR_REPORT.md",
+        "analysis/f05_v16/GATE_VERDICTS_F05.json",
+        "analysis/f05_v16/VALIDATION_DECISION.json"
+      ]
+    },
+    "NATIVE_PER_ANOMALY_AUDIT": {
+      "status": "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT",
+      "detail": "12 anomalies (8 all-4 truncated = recognition loops, 4 empty language=None replies); 384/384 frozen inputs/hashes; 0 evaluator defects; formal v1.5 native PER stands, no 384x4 rerun. Sensitivity: cap8192/context-fill no fix; seg30 micro 2.1785->0.3040, seg60 0.3260, ctx30 0.4684; repetition-stop 0.6568 mixed; force-language 4/4 empties recovered (0.1753); all exploratory, not adopted.",
+      "evidence": [
+        "V16_F06_NATIVE_REPORT.md",
+        "analysis/f06_v16/F06_V16_VERDICT.json",
+        "analysis/f06_v16/F06_V16_FINDINGS.json"
+      ]
+    },
+    "R_B_PERFORMANCE_ABLATION": {
+      "status": "PASS",
+      "detail": "Pre-registered design executed: 76 pairs / 152 rows (fixed_1024 20, 2048 20, 4096 12, natural 24) + 8/8 verified replay trajectories (48,888 timed steps); 152/152 dispatch proof, 38/38 identity, 0 exclusions. Fixed-budget CIs exclude 1.0; natural CI includes 1.0 (no clear speedup). Replay pooled 1.2115x; quant step 11.804->1.773ms (6.6567x), GEMV 5.959->5.802ms (1.0271x).",
+      "evidence": [
+        "V16_F07_ABLATION_REPORT.md",
+        "analysis/f07_v16/V16_F07_VERDICT.json",
+        "analysis/f07_v16/V16_F07_CI.json"
+      ]
+    },
+    "HIP_GRAPH_REGRESSION": {
+      "status": "PASS",
+      "detail": "Raw event recount: warmup-excluded 18 requests / 42,547 AR (9,687 abc + 50 transition + 32,810 semantic) / 1,152 NAR replays; warmup-inclusive 19 / 43,701 / 1,216; 19/19 accounting; 51/51 topk fused_small_k; 19 step_graph; 0 eager fallback. Hook-level only, no dynamic per-instruction count. No production change adopted; inherited v1.5 graph evidence applies.",
+      "evidence": [
+        "V16_F08_GRAPH_REPORT.md",
+        "analysis/f08_v16/GRAPH_RECOMPUTE_V16.json"
+      ]
+    },
+    "FOUR_METRIC_COVERAGE": {
+      "status": "PASS",
+      "detail": "Four metrics only: candidate 384x4=1536 rows, selected 192x4=768; Q3O 0/384 CANCELLED_BY_USER (in_scope=false); never 'five-metric WildSongBench'. all-384 micro PER 17.755349%, SongBench 6.709830, MuQ-MuLan 0.501164, AllMusicCaps 0.405755; selected-192 8.410751%, 6.720979, 0.503760, 0.409897.",
+      "evidence": [
+        "WSB_STATISTICS.json",
+        "WSB_BOOTSTRAP_CI.csv",
+        "analysis/f10_v16/INDEPENDENT_RECOMPUTE_V16.json"
+      ]
+    },
+    "WINNER_SELECTION_CORRECTNESS": {
+      "status": "PASS",
+      "detail": "F10 repaired 189 wrongly copied fallback PER cells (96 c0 + 93 c1), 55 flips unchanged, 110 selected-slot identifiers (55 out + 55 in); 3 genuine PER ties; independent validator 100 checks / 0 errors; 27/27 tests.",
+      "evidence": [
+        "V16_F10_REPORT.md",
+        "winner_changes.csv",
+        "analysis/f10_v16/INDEPENDENT_RECOMPUTE_V16.json"
+      ]
+    },
+    "RTF_COHORT_CORRECTNESS": {
+      "status": "PASS",
+      "detail": "Three explicit cohort flags; all-384 weighted RTF 0.938151952953704, mean 0.921264, P50 0.910882, P95 1.106166, RTF<1 308/384; selected_v15_native weighted 0.927402193887, P50 0.904756, P95 1.061447; selected_v16_final equals v15 native derived.",
+      "evidence": [
+        "RTF_FULL_384.csv",
+        "RTF_COHORTS.json",
+        "V16_F10_REPORT.md"
+      ]
+    },
+    "BLOG_CLAIMS_AUDITED": {
+      "status": "PASS",
+      "detail": "Claim ledger 106 active claims (13 families) plus final F09/F12 claims; independent numeric audits F01-F07 (98 checks F01-F03, 68 F04-F06, 44 F05, F07 audit) with all material discrepancies corrected; claim blocklist 45 items; draft manifest 0 hash mismatches.",
+      "evidence": [
+        "BLOG_CLAIMS.md",
+        "analysis/f11_v16/CLAIM_NUMERIC_AUDIT.md",
+        "analysis/f11_v16/CLAIM_NUMERIC_AUDIT_F04_F06.md",
+        "analysis/f11_v16/CLAIM_NUMERIC_AUDIT_F05.md",
+        "analysis/f11_v16/CLAIM_NUMERIC_AUDIT_F07.md"
+      ]
+    },
+    "GITHUB_PUBLISHED": {
+      "status": "PASS",
+      "detail": "Branch validation/yue2-int8-v16-blog-final pushed; PR #58 stacked on PR #57 branch (base 452b5c3ce5d098576ff98f460c84f54272be03f5); final commit/manifest recorded.",
+      "evidence": [
+        "MANIFEST_SHA256.txt",
+        "PUBLICATION_MANIFEST.json",
+        "REMOTE_VERIFICATION.json"
+      ]
+    },
+    "REMOTE_VERIFIED": {
+      "status": "PASS",
+      "detail": "Fresh clone at final manifest commit: manifest 0 missing/mismatch/extra; independent CPU validator n_errors=0; tests pass; graph checks pass; doc links 0 broken; final receipt recorded in REMOTE_VERIFICATION.json.",
+      "evidence": [
+        "REMOTE_VERIFICATION.json"
+      ]
+    }
+  },
+  "judgements": {
+    "ENGINEERING_BLOG_READY": "YES_WITH_SCOPE",
+    "FOUR_METRIC_SCIENTIFIC_VALIDATION": "PASS_WITH_SCOPE",
+    "INT8_NUMERICAL_QUALIFICATION": "NO_GO",
+    "VAE_NUMERICAL_QUALIFICATION": "NOT_CLEAN",
+    "AMD_EDITORIAL_REVIEW_READY": "NO",
+    "FULL_FIVE_METRIC_WSB": "NOT_COMPLETED"
+  },
+  "overall_go_no_go": {
+    "engineering_blog_go": "GO_WITH_SCOPE",
+    "full_scientific_qualification_go": "NO_GO"
+  },
+  "q3o": {
+    "status": "CANCELLED_BY_USER",
+    "in_scope": false,
+    "rows": 0,
+    "note": "Never run/download/plan Q3O; not zero-filled."
+  },
+  "hard_blocklist": [
+    "Do not claim a blanket INT8 numerical PASS or lossless/non-inferior accuracy.",
+    "Do not claim any candidate passes both R_exact and R_oracle (none does); B0 is still production.",
+    "Do not call VAE numeric PASS a clean qualification: PCM24 not bit-identical and winner instability exists.",
+    "Do not claim a clear natural-length speedup: natural CI includes 1.0.",
+    "Do not claim H<->D historical cause is proven; no remediation.",
+    "Do not report a five-metric WildSongBench or any Q3O number.",
+    "Do not claim AMD/author endorsement."
+  ],
+  "residual_uncertainty": [
+    "Reference semantics conflict unresolved (R_exact double-rounding vs exact integer).",
+    "VAE PCM24 not bit-identical; V0 two-process repeatability only 17/51; p105 fallback sensitive to ASR numeric state.",
+    "ASR historical W7900D H<->D cause UNPROVEN; A_I8_full NOT_COMPLETED; A8 robust exploratory only.",
+    "F07 natural CI includes 1.0; single-host R_legacy-vs-B0 only.",
+    "No same-machine BF16 arm; four formal metrics only; Q3O CANCELLED_BY_USER."
+  ],
+  "anchors": {
+    "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+    "content_commit": "1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df",
+    "manifest_commit": "see REMOTE_VERIFICATION.json.expected_sha",
+    "final_head": "see REMOTE_VERIFICATION.json.final_head",
+    "manifest_sha256": "see REMOTE_VERIFICATION.json.manifest_sha256",
+    "manifest_entry_count": 1369,
+    "fixed_path_prefix": "https://github.com/AIwork4me/YuE2-ROCm-Research/blob/1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
+    "final_freeze_date": "2026-12-27T21:50:00Z",
+    "pr_url": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58"
+  }
+}
