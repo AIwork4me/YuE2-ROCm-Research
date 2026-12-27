@@ -1,0 +1,259 @@
+{
+  "schema": "yue2-v15-independent-recompute/1",
+  "created_utc": "2026-12-27T00:57:46Z",
+  "tag": "v15",
+  "root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/native_v15",
+  "inputs": {
+    "candidate_scores_B.csv": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
+    "selected_192_B.csv": "4a45a0293db63285538235efcc3a5fa473b37507197a3b3fd70ff8cb58235cde",
+    "asr_repeats_B.jsonl": "51c00f91c285b3704e799590d06231b11a0408bc7058797de8c7afd1199c8733",
+    "metric_results_B.jsonl": "f466504b32e3591f10cbdcae614052fcc0d42b255991b732679e99c47bb9ae85",
+    "generation_runs_B.jsonl": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9"
+  },
+  "checks": {
+    "slots_rows_384": true,
+    "candidate_rows_384": true,
+    "candidate_slots_unique": true,
+    "prompt_pairs_192": true,
+    "candidate_index_counts": [
+      192,
+      192
+    ],
+    "generation_rows_384_unique": true,
+    "metric_counts": {
+      "AllMusicCaps": 384,
+      "MuQ-MuLan": 384,
+      "SongBench": 384,
+      "PER": 384
+    },
+    "q3o_complete_384": false,
+    "asr_repeat_rows_1536": true,
+    "asr_backends": [
+      "native-vllm-rocm101-0.36.0"
+    ],
+    "asr_slots_384": true,
+    "selected_rows_192": true
+  },
+  "errors": [],
+  "n_errors": 0,
+  "warnings": [],
+  "counts": {
+    "candidate_rows": 384,
+    "asr_repeats": 1536,
+    "metric_rows": 1536,
+    "selected_rows": 192,
+    "q3o_rows": 0
+  },
+  "aggregates": {
+    "all_384": {
+      "n": 384,
+      "sum_edits": 55081,
+      "sum_ref_phonemes": 310222,
+      "micro_PER_pct": 17.755349394949423,
+      "mean_SongBench": 6.709829833003737,
+      "n_SongBench": 384,
+      "mean_MuQ-MuLan": 0.5011635964813953,
+      "n_MuQ-MuLan": 384,
+      "mean_AllMusicCaps": 0.40575450029064086,
+      "n_AllMusicCaps": 384,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    },
+    "selected_192": {
+      "n": 192,
+      "sum_edits": 13046,
+      "sum_ref_phonemes": 155111,
+      "micro_PER_pct": 8.410751010566626,
+      "mean_SongBench": 6.720979255224978,
+      "n_SongBench": 192,
+      "mean_MuQ-MuLan": 0.5037604446988553,
+      "n_MuQ-MuLan": 192,
+      "mean_AllMusicCaps": 0.4098971752464422,
+      "n_AllMusicCaps": 192,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    },
+    "all_384_en": {
+      "n": 196,
+      "sum_edits": 36079,
+      "sum_ref_phonemes": 164944,
+      "micro_PER_pct": 21.87348433407702,
+      "mean_SongBench": 6.650179092112505,
+      "n_SongBench": 196,
+      "mean_MuQ-MuLan": 0.48750701782350636,
+      "n_MuQ-MuLan": 196,
+      "mean_AllMusicCaps": 0.4148226931325293,
+      "n_AllMusicCaps": 196,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    },
+    "selected_en": {
+      "n": 98,
+      "sum_edits": 6451,
+      "sum_ref_phonemes": 82472,
+      "micro_PER_pct": 7.822048695314773,
+      "mean_SongBench": 6.669376409436106,
+      "n_SongBench": 98,
+      "mean_MuQ-MuLan": 0.49067708165669927,
+      "n_MuQ-MuLan": 98,
+      "mean_AllMusicCaps": 0.41963811632606907,
+      "n_AllMusicCaps": 98,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    },
+    "all_384_zh": {
+      "n": 188,
+      "sum_edits": 19002,
+      "sum_ref_phonemes": 145278,
+      "micro_PER_pct": 13.079750547226697,
+      "mean_SongBench": 6.772018903294596,
+      "n_SongBench": 188,
+      "mean_MuQ-MuLan": 0.5154013061460029,
+      "n_MuQ-MuLan": 188,
+      "mean_AllMusicCaps": 0.39630042690228906,
+      "n_AllMusicCaps": 188,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    },
+    "selected_zh": {
+      "n": 94,
+      "sum_edits": 6595,
+      "sum_ref_phonemes": 72639,
+      "micro_PER_pct": 9.079144812015583,
+      "mean_SongBench": 6.774777966792098,
+      "n_SongBench": 94,
+      "mean_MuQ-MuLan": 0.517400546593869,
+      "n_MuQ-MuLan": 94,
+      "mean_AllMusicCaps": 0.3997417260357674,
+      "n_AllMusicCaps": 94,
+      "mean_Q3O": null,
+      "n_Q3O": 0
+    }
+  },
+  "diagnostics": {
+    "candidates_any_truncated": 8,
+    "candidates_all4_truncated": 8,
+    "all4_truncated_slots": [
+      "B_p012_c0",
+      "B_p053_c0",
+      "B_p090_c0",
+      "B_p101_c0",
+      "B_p103_c0",
+      "B_p105_c1",
+      "B_p135_c0",
+      "B_p139_c1"
+    ],
+    "any_truncated_slots": [
+      "B_p012_c0",
+      "B_p053_c0",
+      "B_p090_c0",
+      "B_p101_c0",
+      "B_p103_c0",
+      "B_p105_c1",
+      "B_p135_c0",
+      "B_p139_c1"
+    ],
+    "candidates_with_empty_repeat": 4,
+    "empty_slots": [
+      "B_p120_c0",
+      "B_p120_c1",
+      "B_p125_c1",
+      "B_p188_c1"
+    ],
+    "truncated_repeats": 32,
+    "selected_192_any_truncated": [
+      "B_p103_c0",
+      "B_p139_c1"
+    ],
+    "selected_192_all4_truncated": [
+      "B_p103_c0",
+      "B_p139_c1"
+    ],
+    "per_top10": [
+      [
+        "B_p135_c0",
+        13.395652173913044
+      ],
+      [
+        "B_p090_c0",
+        10.691729323308271
+      ],
+      [
+        "B_p171_c0",
+        1.4890282131661443
+      ],
+      [
+        "B_p054_c0",
+        1.0
+      ],
+      [
+        "B_p120_c0",
+        1.0
+      ],
+      [
+        "B_p120_c1",
+        1.0
+      ],
+      [
+        "B_p125_c1",
+        1.0
+      ],
+      [
+        "B_p188_c1",
+        1.0
+      ],
+      [
+        "B_p105_c1",
+        0.9876256767208044
+      ],
+      [
+        "B_p101_c0",
+        0.6313236313236313
+      ]
+    ],
+    "per_bottom10": [
+      [
+        "B_p131_c0",
+        0.0
+      ],
+      [
+        "B_p136_c1",
+        0.0
+      ],
+      [
+        "B_p129_c1",
+        0.0011148272017837235
+      ],
+      [
+        "B_p079_c0",
+        0.001851851851851852
+      ],
+      [
+        "B_p079_c1",
+        0.001851851851851852
+      ],
+      [
+        "B_p186_c1",
+        0.0020876826722338203
+      ],
+      [
+        "B_p074_c0",
+        0.002173913043478261
+      ],
+      [
+        "B_p074_c1",
+        0.002173913043478261
+      ],
+      [
+        "B_p181_c1",
+        0.0022346368715083797
+      ],
+      [
+        "B_p143_c0",
+        0.0024691358024691358
+      ]
+    ],
+    "per_gt_100": 3
+  },
+  "verdict": "PASS_4_OF_5_NO_Q3O"
+}

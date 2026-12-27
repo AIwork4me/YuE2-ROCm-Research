@@ -57,13 +57,16 @@ def main():
                     fmt(100 * d["time_reduction"], 2), fmt(d["saved_seconds"], 2)))
         A("Under identical settings (INT8 H128, ODE32, graph + flash attention + deepselect sampler, NAR, VAE, warmup, same prompt/seed/budget), the only change between arms is the activation-quantization implementation: "
           "R = author original Python activation quantization (pre-F04 reference: bf16 Hadamard matmul rotation + torch scalar division), B = HIP fused activation quantization (quantize_act_h128, B0 kernel). "
-          + " ".join(parts) + ".")
+          + "; ".join(parts) + ".")
         if ov.get("speedup_ratio_of_sums") is not None:
             A("")
             A("**Overall (23 pairs, stratified bootstrap): speedup %sx, 95%% CI %s, time reduction %s%%, saved %s s; paired median ratio %s (CI %s).**" % (
                 fmt(ov["speedup_ratio_of_sums"], 4), ci_pair(ov["ci95"]["ratio_of_sums"]),
                 fmt(100 * ov["time_reduction"], 2), fmt(ov["saved_seconds"], 2),
                 fmt(ov["paired_median_ratio"], 4), ci_pair(ov["ci95"]["paired_median_ratio"])))
+            A("")
+            A("CI reading (pre-registered rule): fixed-1024 CI excludes 1.0 -> clear speedup; fixed-2048 CI includes 1.0 -> **no clear speedup demonstrated at 2048** (n=5, 4/5 pairs >1, wide CI from R/B token-length divergence); natural CI excludes 1.0 (7/8 pairs >1); overall stratified CI excludes 1.0. "
+              "The overall ratio-of-sums (1.1134x) is time-weighted and dominated by the long natural and 2048 requests, whereas the overall paired median (1.1846) weights all 23 pairs equally and is dominated by the short fixed-1024 pairs; the pre-registered primary endpoint is the ratio of sums.")
     A("")
     A("This is a small supplementary R/B ablation only — the formal B-only quality evaluation is unchanged and no quality claim is drawn from these timings. "
       "All numbers below come from new v1.5 RX 7900 XTX runs; the historical W7900D figures are reference only and are not used as v1.5 numbers.")
@@ -155,6 +158,9 @@ def main():
         A("- **overall:** stratified across the three groups (n=%d); pooled-unstratified sensitivity speedup %sx, CI %s." % (
             ov["n_pairs"], fmt(sens.get("speedup_ratio_of_sums"), 4), ci_pair(sens.get("ci95_ratio_of_sums"))))
     A("")
+    A("CI interpretation (pre-registered rule): fixed-1024 CI excludes 1.0 (clear speedup); fixed-2048 CI includes 1.0 -> no clear speedup demonstrated at 2048 (n=5, 4/5 pairs >1, wide CI from R/B token/length divergence); natural CI excludes 1.0 (n=8, 7/8 pairs >1); overall stratified CI excludes 1.0. "
+      "Point estimates: 1024 1.1863x, 2048 1.1491x, natural 1.0955x, overall 1.1134x. The overall paired median (1.1846) weights all 23 pairs equally (dominated by the short fixed-1024 pairs); the ratio-of-sums (1.1134x) is time-weighted; the primary endpoint is the ratio of sums.")
+    A("")
     A("Per-pair detail (all columns incl. stage seconds, tokens, memory, dispatch: " + c("PERFORMANCE_PAIRS.csv") + "):")
     A("")
     A("| pair | group | order | seed | T_R (s) | T_B (s) | ratio R/B | saved (s) | tokens R (abc+sem) | tokens B | token seq equal |")
@@ -182,9 +188,13 @@ def main():
             vals.append(fmt(v["ratio_R_over_B"], 4) if v else "n/a")
         A("| %s | %s | %s | %s | %s |" % (name, vals[0], vals[1], vals[2], vals[3]))
     A("")
-    A("Reading: the difference is concentrated in the AR decode stages (ABC + Semantic): the fused kernel speeds the AR step and reduces ABC/semantic seconds; NAR and VAE are unchanged (ratio ≈ 1.00) and audio length is identical. "
-      "This is consistent with the mechanism: only the AR activation quantization implementation changed (INT8 GEMV quantization), and the same number of AR steps is executed at fixed budget. "
-      "ABC / semantic / AR stage sums are in PERFORMANCE_CI.json by_endpoint_ratio_of_sums; prefill_seconds is reported as 0.0 for both arms (not separately instrumented).")
+    A("Reading (three qualifications matter):")
+    A("- **fixed 1024 (token/length-matched):** audio 40.9587 s and token counts 128+1024 are identical in both arms. The difference is concentrated in the AR decode stages: ABC 1.2713x, Semantic 1.2631x, AR 1.2639x; NAR 0.9971x and VAE decode 0.9436x are ~unchanged (noise, VAE slightly favours R). This matches the mechanism: only AR activation quantization changed and the same number of AR steps was executed (fixed budget).")
+    A("- **2048 / natural (not token-matched):** R/B token counts and audio lengths diverge. 2048: R total tokens 9360 vs B 9462 (+1.1% B), mean audio 69.76 vs 70.57 s (+1.2% B); natural: R 50932 vs B 52757 tokens (+3.6% B), mean audio 179.78 vs 186.98 s (+4.0% B). Because B did more work its NAR/VAE stage seconds look faster (natural NAR 0.9434x, VAE decode 0.9559x; audio_seconds 0.9615x) without any change to those implementations; stage ratios at those budgets are length-confounded and are NOT pure per-token speedups.")
+    A("- The clean length-controlled per-step isolation is the fixed-trajectory replay (section 7): R_legacy/B step-time median ratio 1.1912x on the exact same 9435-token sequence. The AR-only gain at 1024 (1.2639x) is larger than that per-step figure because the AR stage includes prefill plus the ABC->semantic transitions and the reference overhead repeats per activation-quantization call; both agree in direction and magnitude.")
+    A("")
+    A("ABC / semantic / AR stage sums are in PERFORMANCE_CI.json by_endpoint_ratio_of_sums; prefill_seconds is reported as 0.0 for both arms (not separately instrumented).")
+    A("Component-level timing notes: the serving interface exposes no per-kernel quantization-kernel or INT8 GEMV timers (no profiler was used inside the timed path, to keep instrumentation separate). The finest-grained timing available is the forced-replay per-step median (19.11 ms B vs 22.77 ms R_legacy = 1.1912x), which covers the full AR decode step including activation quantization and the INT8 GEMV; the quantize_act_h128 dispatch is proven per row. AR prefill is reported as 0.0 (not separately instrumented).")
     A("")
 
     A("## 6. Token divergence and output equality")
@@ -200,8 +210,8 @@ def main():
                 d.get("semantic_tokens_equal_pairs", 0), d.get("R_total_tokens_sum", 0),
                 d.get("B_total_tokens_sum", 0), fmt(d.get("mean_R_audio_s"), 3), fmt(d.get("mean_B_audio_s"), 3)))
     A("")
-    A("As preregistered, R and B can diverge in sampled tokens. In the fixed-budget groups the token *counts* are the same (the budget caps ABC/SEM), but the sampled semantic token sequences differ: "
-      "the quantization arithmetic differs (legacy reference vs fused kernel), so a top-1 flip can occur at some steps. That is disclosed per pair. Timing conclusions are not token-matched; the forced replay below is.")
+    A("As preregistered, R and B can diverge in sampled tokens. In the fixed-1024 group the token counts are the same (128+1024 in all 20 rows; ABC token sequence equal in 10/10, semantic sequence differs in 10/10): the budget caps the counts but the sampled semantic tokens differ because the quantization arithmetic differs (legacy reference vs fused kernel), so a top-1 flip can occur at some steps. "
+      "At 2048 and natural both ABC and semantic tokens differ, and so do token counts and audio duration (2048: R 9360 vs B 9462 tokens; natural: R 50932 vs B 52757). That is disclosed per pair. Timing conclusions are therefore not token-matched; the fixed-trajectory replay below is.")
     A("")
 
     fr = ci.get("forced_replay")
@@ -243,6 +253,8 @@ def main():
         if rpk:
             A("- Server-reported " + c("peak_memory_mb") + " (torch peak allocated): R mean %s MB (max %s), B mean %s MB (max %s)." % (
                 fmt(sum(rpk) / len(rpk), 0), fmt(max(rpk), 0), fmt(sum(bpk) / len(bpk), 0), fmt(max(bpk), 0)))
+        ncov = sum(1 for r in rr if r.get("windows_gpu_dedicated_peak_bytes") or r.get("B_windows_dedicated_peak_bytes"))
+        A("- Windows memory sampler coverage: %d/%d pairs have at least one arm covered (all 1024; NAT-01..NAT-04 both arms; NAT-05 R only). The 1 s PowerShell sampler ran 22:20:50Z -> 01:21:03Z (3 h cap) and stopped mid-NAT-05; NAT-06..NAT-08 and all 2048 rows have no Windows counter value -> null (no zero fill). Server-reported peak_memory_mb is available for all 46 rows." % (ncov, len(rr)))
         if rd:
             A("- Windows GPU Adapter Memory counters (1 s external sampler; per-request max inside [started_utc, finished_utc]): dedicated peak range R %s–%s GB, B %s–%s GB; shared peak max ~%s GB. "
               "The 1 s sampler catches allocation spikes only coarsely (values vary run-to-run); treat as indicative. WDDM shared memory is never counted as dedicated VRAM." % (
@@ -262,7 +274,7 @@ def main():
     A("- Paired timing total: sum of successful " + c("client_wall_s") + " = %s s (all primary rows); sum of session wall (server ready + warmup + requests, excludes shutdown) = %s s; sum of warmups = %s s; sessions completed = %s; attempts = %s (failed attempts: %s)." % (
         fmt(wa.get("sum_success_client_wall_s"), 1), fmt(wa.get("sum_session_wall_s"), 1), fmt(wa.get("sum_warmup_wall_s"), 1),
         wa.get("n_sessions_completed"), wa.get("n_attempts"), wa.get("n_failed_attempts")))
-    A("- Successful-request timing is NOT total wall: over the whole F10 execution the lock-holding wall includes server startups (~34–48 s per session), warmups (~26–31 s), shutdown and the queue wait. The driver invocation windows are in PERFORMANCE_CI.json wall_accounting.driver_invocations.")
+    A("- Successful-request timing is NOT total wall: over the whole F10 execution the lock-holding wall includes server startups (~34–48 s per session), warmups (~26–31 s), shutdown and the queue wait. Driver invocation windows: 1024 23:17:36Z->23:32:13Z (877 s), natural 00:56:03Z->01:46:45Z (3043 s), 2048 01:46:45Z->01:58:02Z (677 s); lock-queue waiting before those windows is not included. Full windows are in PERFORMANCE_CI.json wall_accounting.driver_invocations.")
     A("- Context — v1.4 formal B 384 (already in PERFORMANCE_BREAKDOWN.md, independently re-verified here): weighted RTF 0.93815195, P50 0.910882, P95 1.106166, RTF<1 308/384; sum client_wall 81364.5 s vs supervised campaign window 43.68 h (35.92 h excluding a 7.24 h manual pause), 35 supervisor process starts, 248 batches / 245 starts, 384 attempts with 2 quarantined retried partial runs. Successful-request timing ≠ total wall. "
       "These v1.4 numbers are B-only (fused) offline generation RTF — not full-duplex/streaming, and not a v1.5 R measurement.")
     A("")
@@ -272,7 +284,7 @@ def main():
     for i, t in enumerate([
         "Only activation quantization differs: R is the pre-F04 Python reference; B is the fused HIP kernel. Both use the same INT8 H128 weights; the fused path is numerically not equal to the legacy reference (disclosed).",
         "Fixed 1024/2048 pairs reuse the same upstream_song prompt and seed (repeated identical workloads, timing variance only), following the H-era mechanism design; they are not independent prompts. Natural pairs cover zh/en short/full prompts and do end naturally.",
-        "R and B may sample different token sequences (semantic tokens differed in all fixed-budget pairs although counts matched). The primary ratio is therefore not token-matched; fixed-trajectory replay is the length-controlled supplement.",
+        "R and B may sample different token sequences: semantic tokens differed in all pairs; ABC tokens were equal only at 1024; token counts matched only at 1024; natural B produced +4.0% longer audio. The primary ratio is therefore token-matched only at 1024; fixed-trajectory replay is the length-controlled supplement.",
         "client_wall_s includes HTTP transport; server_inference_s is server-side. Both lead to the same conclusion (ratios differ <0.1%).",
         "prefill_seconds is reported 0.0 by the serving interface for both arms (not separately instrumented); its time is inside abc/semantic seconds.",
         "Temperature/frequency are not exposed in this WSL2 environment and are null.",

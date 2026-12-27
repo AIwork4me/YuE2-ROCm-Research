@@ -1,6 +1,6 @@
 {
   "schema": "yue2-v15-recovery-checkpoint/1",
-  "updated_utc": "2026-12-26T23:35:00Z",
+  "updated_utc": "2026-12-27T03:00:00Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "base_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
@@ -21,24 +21,22 @@
     "F08/F09 WSB recompute + bootstrap (WSB_STATISTICS.json, WSB_BOOTSTRAP_CI.csv, INDEPENDENT_RECOMPUTE.json, WSB_FULL_RESULTS.md)",
     "F11 docs snapshot: BLOG_ZH.md, BLOG_EN.md, BLOG_CLAIMS.md, AUTHOR_REVIEW.md, EVIDENCE_INDEX.md, TECHNICAL_BRIEF_EN.md, FINAL_REPORT_ZH.md, LIMITATIONS.md, REPRODUCE.md, FINAL_ACCEPTANCE.json",
     "F02 HIP Graph + DeepSelect PASS (hook-level) at 23:25Z: 19 requests, AR 43701/43701, NAR 1216/1216, 51/51 topk, 0 eager fallback (HIP_GRAPH_VERIFICATION.json/.md, DEEPSELECT_VERIFICATION.md, GRAPH_REQUEST_RECONCILIATION.csv, GRAPH_REPLAY_EVENTS.jsonl)",
-    "F05 update at 23:22Z: vLLM 0.36 single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1 215 tokens, PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 pending -> NATIVE_PER_PASS=PENDING (NATIVE_PER_QUALIFICATION.json)",
     "F12 interim: remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken) - REMOTE_VERIFICATION.json; GITHUB_PUBLISHED=REMOTE_VERIFIED=PASS (interim)",
-    "F10 partial 23:32Z: 1024-budget group 10 pairs complete (ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1); 2048 0/5 + natural 0/8 missing; semantic tokens differ 10/10; gate PENDING (PERFORMANCE_CI.json, PERFORMANCE_PAIRS.csv, PERFORMANCE_RAW.jsonl)"
+    "F05 NATIVE PER PASS (00:54:35Z): 1536/1536 native rows, 0 errors, all-4-identical 384/384; vLLM 0.36.0+rocm101; sequential; kv cap 2.5e9; run 4748 s; NATIVE_PER_QUALIFICATION.json, NATIVE_PER_RUN_LOG.md, asr_repeats_native_B.jsonl, asr_native_per_candidates.csv",
+    "Native-PER dataset switch (00:57Z): root candidate_scores/metric_results(1536 rows)/selected_192/asr_repeats/WSB_STATISTICS/CI/INDEPENDENT_RECOMPUTE updated; fallback moved to v14_fallback_inherited/; winner_changes 55 fallback->native, 79 v13->native; INDEPENDENT_RECOMPUTE PASS_4_OF_5_NO_Q3O n_errors 0",
+    "F10 COMPLETE 01:58Z: 23 pairs/46 members/15 sessions/0 failed, 46/46 dispatch proof; 1024 1.1863x clear, 2048 1.1491x CI includes 1.0 no clear speedup, natural 1.0955x length-confounded, overall stratified 1.1134x [1.0497,1.1858]; forced replay 1.1912x; PERFORMANCE_ATTRIBUTION_COMPLETE=PASS (PERFORMANCE_ABLATION_R_B.md, PERFORMANCE_CI.json, PERFORMANCE_PAIRS.csv, PERFORMANCE_RAW.jsonl, analysis/f10/F10_SUMMARY.json)",
+    "Q3O WORK CANCELLED BY USER (2026-12-27T02:38:51Z): insufficient VRAM; Q3O_FULL_PASS=CANCELLED_BY_USER (FINAL_ACCEPTANCE gate_status: CANCELLED); 0/384; evidence archived; no zero-fill; no further Q3O work; WSB_1920_PASS and SELECTED_960_PASS remain FAIL.",
+    "F03 SUPPLEMENTARY EXECUTED (02:57Z): frozen WSB PER paired validation 3/8 PER equal, 4/8 shift +0.13..+1.95 pp, 0/8 new ASR truncation, 1/7 prompts winner FLIP (p105 c1→c0; pre-existing v1.4 4/4-truncation outlier B_p105_c0 6.355→0.198 on V0 audio); no-winner-flip clause NOT cleanly satisfied → VAE_NUMERICS_PASS=FAIL (strict; numeric thresholds PASS); VAE_PERFORMANCE_MEASURED=PASS. Files: analysis/f03/supp_per/supp_per_summary.json; VAE_QUALIFICATION.md §2.1; VAE_NUMERICS.json."
   ],
-  "gpu_state": "f10_smoke_1024 released 23:32:13Z (rc=0; 20 valid members); f05_batch_validation acquired 23:32:13Z.",
-  "next_action": "F03 VAE, F10 2048/natural + forced replay, F05 formal native 1536 pending; after any updates lead must re-commit/re-manifest/re-verify (interim 072621e is superseded).",
-  "in_flight": [
-    "F03 VAE matrix (smoke only)",
-    "F10 2048/natural groups + forced replay (1024 group done)",
-    "F05 formal native 1536 (single-audio proof only)"
-  ],
+  "gpu_state": "f03_v0_start2 released 02:48:25Z (rc=0); GPU lock now free; no heavy jobs running.",
+  "next_action": "Lead: final manifest/commit/push/remote verification (last verify 072621e1 is pre-native/pre-F10/pre-VAE and superseded). Gate counts 11 PASS / 1 PASS_WITH_SCOPE / 5 FAIL / 1 CANCELLED_BY_USER / 0 PENDING.",
+  "in_flight": [],
   "gates": {
-    "PASS": 8,
-    "FAIL": 4,
-    "BLOCKED": 1,
-    "PENDING": 4,
-    "PASS_WITH_SCOPE": 1
+    "PASS": 11,
+    "PASS_WITH_SCOPE": 1,
+    "FAIL": 5,
+    "CANCELLED_BY_USER": 1
   },
-  "snapshot_utc": "2026-12-26T23:05:00Z",
+  "snapshot_utc": "2026-12-27T03:00:00Z",
   "remote_verified_commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2"
 }

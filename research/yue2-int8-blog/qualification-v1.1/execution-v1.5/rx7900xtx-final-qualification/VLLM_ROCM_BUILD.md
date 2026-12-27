@@ -5,7 +5,7 @@
 - Device: AMD Radeon RX 7900 XTX, gfx1100, 24 GB, WSL2 Ubuntu-24.04, ROCm 10.1.0 (HIP 7.16.26385)
 - Start UTC: 2026-12-26T22:03Z; evidence root E = `execution-v1.5/rx7900xtx-final-qualification/`
 
-> STATUS: ENV BUILT + RUNTIME VERIFIED + engine loads; first audio inference FAILED then ROOT CAUSE RESOLVED via kv_cache_memory_bytes=2.5GB; one native transcript produced (B_p108_c1, PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 not yet run → NATIVE_PER not yet PASS. See §5-§6.
+> STATUS: **F05 COMPLETE — NATIVE_PER_PASS with version deviation (vLLM 0.36.0+rocm101, not 0.19.1)**. 1536/1536 native PER rows produced 2026-12-26T23:35:27Z → 2026-12-27T00:54:35Z via sequential vLLM (max_num_seqs=1, kv_cache_memory_bytes=2.5e9, sdk prompt, greedy 4096). Native micro PER 17.755% (55,081/310,222) vs v1.4 fallback 37.617%; NOT transcript-equivalent (independent native protocol). See §6.3 + NATIVE_PER_RUN_LOG.md + NATIVE_PER_QUALIFICATION.json.
 
 ## 1. Question
 
@@ -133,10 +133,27 @@ amdsmi==27.1.0+7da43026
 - the EngineCore process died; all 20 probe attempts (10 slots × sdk/vllm) returned EngineDeadError
   (20 error rows in `probe_raw.jsonl`), no transcript was produced at this stage.
 - At this point native proof was NOT achieved. **RESOLVED LATER (see §6.1–6.2):** after `kv_cache_memory_bytes=2.5e9`,
-  a native single-audio transcript WAS produced (B_p108_c1, PER 0.02075). Current state: native single-audio
-  proof EXISTS; NATIVE_PER_PASS is PENDING the formal 1536 run; `E/asr_repeats_native_B.jsonl` is still pending.
+  a native single-audio transcript WAS produced (B_p108_c1, PER 0.02075), and the formal 1536 native PER run
+  COMPLETED (see §6.3): `E/asr_repeats_native_B.jsonl` has 1536 rows; NATIVE_PER_PASS = PASS.
 
 **Root-cause debugging initiated after this failure** — see §6.1 below.
+
+### 6.3 Formal 1536 native PER — COMPLETE (NATIVE_PER_PASS, version deviation)
+
+- Run: lock acquired 2026-12-26T23:35:27Z → finished 2026-12-27T00:54:35Z (4748 s); sequential `max_num_seqs=1`.
+- 1536/1536 rows in `E/asr_repeats_native_B.jsonl` (384 slots × 4 repeats), 0 errors, all4-identical 384/384 slots.
+- Batching was rejected by the pre-registered validation (batch4 nondeterminism; see `BATCH_VALIDATION_RESULT.md`);
+  sequential `max_num_seqs=1` used.
+- Timing: engine load 18.05 s (compile cache warm); generation sum 4568.9 s; mean 2.97 s/call; generated tokens 640,396;
+  audio 346,914.1 s; RTF 0.0132 (~76× realtime).
+- PER (canonical best-of-4, evaluator PerScorer): **native micro 17.755% (55,081 / 310,222), macro mean 18.909%,
+  median 6.378%** vs v1.4 fallback micro 37.617%, macro 38.068%, median 16.498%.
+- Agreement native vs fallback: best text exact 4/384; hyp phoneme count equal 27/384; per exact 7/384;
+  native better 360, worse 17, equal 7. Truncated repeats: 32 native (8 all-4-truncated slots) vs 80 fallback (20 slots).
+- → **native PER is NOT transcript-equivalent to the v1.4 transformers-rocm-fallback**; it is a new independent PER
+  protocol (much lower PER).
+- Deliverables: `asr_repeats_native_B.jsonl`, `asr_native_per_candidates.csv` (384-row PER table), `NATIVE_PER_RUN_LOG.md`,
+  `NATIVE_PER_QUALIFICATION.json` (verdict PASS), `analysis/f05/native_per_report.json`.
 
 ## 7. Reproduce
 

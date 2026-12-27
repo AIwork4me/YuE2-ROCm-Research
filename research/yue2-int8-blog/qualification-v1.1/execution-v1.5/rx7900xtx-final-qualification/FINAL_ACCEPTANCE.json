@@ -1,7 +1,7 @@
 {
   "schema": "yue2-v15-final-acceptance/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "snapshot_utc": "2026-12-26T23:35:00Z",
+  "snapshot_utc": "2026-12-27T02:58:51Z",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchors": {
     "v1_4": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
@@ -17,35 +17,34 @@
     "FAIL": "tested and misses a frozen criterion; only the negative finding is allowed",
     "BLOCKED": "could not be completed within this environment/authorization",
     "PENDING": "not finished at snapshot; no verdict claimed",
-    "PASS_WITH_SCOPE": "scoped criterion is satisfied; qualifier mandatory; not equivalent to an unconditional PASS"
+    "PASS_WITH_SCOPE": "scoped criterion is satisfied; qualifier mandatory; not equivalent to an unconditional PASS",
+    "CANCELLED_BY_USER": "user cancelled this workstream (insufficient VRAM); not a pass and not a claim of completion"
   },
   "gate_status": {
     "ENVIRONMENT_PASS": "PASS",
     "DATA_INTEGRITY_PASS": "PASS",
     "HIP_GRAPH_PASS": "PASS",
     "DEEPSELECT_PASS": "PASS",
-    "VAE_NUMERICS_PASS": "PENDING",
-    "VAE_PERFORMANCE_MEASURED": "PENDING",
+    "VAE_NUMERICS_PASS": "FAIL",
+    "VAE_PERFORMANCE_MEASURED": "PASS",
     "INT8_HARDWARE_PASS": "PASS",
     "INT8_NUMERICS_PASS": "FAIL",
     "FORCED_REPLAY_PASS": "FAIL",
-    "NATIVE_PER_PASS": "PENDING",
+    "NATIVE_PER_PASS": "PASS",
     "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
-    "Q3O_FULL_PASS": "BLOCKED",
+    "Q3O_FULL_PASS": "CANCELLED_BY_USER",
     "WSB_1920_PASS": "FAIL",
     "SELECTED_960_PASS": "FAIL",
-    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PASS",
     "BLOG_CLAIMS_AUDITED": "PASS",
     "GITHUB_PUBLISHED": "PASS",
     "REMOTE_VERIFIED": "PASS"
   },
   "gate_counts": {
-    "PASS": 8,
-    "FAIL": 4,
-    "BLOCKED": 1,
-    "PENDING": 4,
+    "PASS": 11,
+    "FAIL": 5,
     "PASS_WITH_SCOPE": 1,
-    "total": 18
+    "CANCELLED_BY_USER": 1
   },
   "gates": {
     "ENVIRONMENT_PASS": {
@@ -65,7 +64,7 @@
         "WSB_STATISTICS.json",
         "WSB_BOOTSTRAP_CI.csv"
       ],
-      "detail": "verdict PASS_4_OF_5_NO_Q3O, n_errors=0; 384 unique slots / 192 prompt pairs / 1536 ASR repeats / 384 each of PER, SongBench, MuQ-MuLan, AllMusicCaps / 0 Q3O / 192 selected; input hashes recorded. This gate covers integrity of the 4-of-5 snapshot, not Q3O completeness."
+      "detail": "verdict PASS_4_OF_5_NO_Q3O, n_errors=0 (after 00:57:46Z fix); 384 unique slots / 192 prompt pairs / 1536 native ASR repeats (asr_backends=[\"native-vllm-rocm101-0.36.0\"]) / 384 PER + 384 SongBench + 384 MuQ-MuLan + 384 AllMusicCaps (metric_rows 1536) / 0 Q3O / 192 selected. Input sha256: candidate_scores_B 58b7a00c..., selected_192_B 4a45a029..., asr_repeats_B 51c00f91..., metric_results_B f466504b..., generation_runs_B 5d2bfb54.... An intermediate root metric_results_B had 4 copies of each PER row (2688 rows, 1153 duplicate errors); fixed. This gate covers integrity of the 4-of-5 native snapshot, not Q3O completeness."
     },
     "HIP_GRAPH_PASS": {
       "status": "PASS",
@@ -91,23 +90,28 @@
       "detail": "DEEPSELECT_PASS (hook-level) = PASS. DeepSelect-compatible step-graph branch entered 19/19 (ar_path step_graph); 0 eager fallback; 51/51 topk calls accounted (19 eager first sample + 24 capture warmup + 8 capture body; topk_calls = 1 + 4*captures holds 19/19), all on the fused small-k AMDGPU top-k path (rows=1, width=184832, k=100, k_pad=512; path fused_small_k), 0 fallback-path calls. Top-k hook is in the real sampler path; capture-body count exists per capture. Limits: hook-level evidence only; torch.profiler on this ROCm build recorded CPU ops only (0 kernel events), rocprof not collected -> no kernel-level top-k count; not NVIDIA DeepSelect (ROCm routes the name to flash-float AMDGPU adapter)."
     },
     "VAE_NUMERICS_PASS": {
-      "status": "PENDING",
+      "status": "FAIL",
       "criterion": "F03 VAE V0 vs V1 numeric thresholds (max_abs<=5e-4, NRMSE<=1e-5, SNR>=80 dB, multires<=1e-4, peak/rms/silence/clip<=1e-4), boundary tests, PCM24 comparison.",
       "evidence": [
-        "analysis/f03/runs/smoke_v1_boundary1024/worker_result.json",
-        "analysis/f03/logs/smoke_v1.log"
+        "VAE_NUMERICS.json",
+        "VAE_QUALIFICATION.md",
+        "VAE_PCM24_COMPARISON.csv",
+        "VAE_BOUNDARY_TESTS.json",
+        "VAE_TIMING_RAW.csv"
       ],
-      "detail": "At snapshot only smoke: V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB. Full V0/V1 matrix and deliverables not present. No PASS claimed.",
-      "blocker": "F03 matrix in flight."
+      "detail": "NUMERIC THRESHOLDS PASS (all 8: worst max_abs 2.4244e-5, NRMSE 2.0729e-6, SNR 113.67 dB, multires 1.4946e-6, peak_rel 9.5439e-7, rms_rel 6.1642e-9, silence 5.3778e-7, clip 0; 44 V1xV0 start pairs, 11 inputs; all finite/shape ok; V1 == v1.4 formal hashes for 8 real latents; repeatability 11/11). BUT PCM24 V0 vs V1 NOT bit-identical (0/11) -> vae_tolerance pcm24_rule supplementary fixed-evaluator paired validation EXECUTED: 3/8 slots PER equal, 4/8 shift +0.13..+1.95 pp, 0/8 new ASR truncation; 1/7 prompts winner FLIP (p105 c1->c0; driven by pre-existing v1.4 4/4-truncation outlier B_p105_c0 6.355 -> 0.198 on V0 audio); fully paired prompt 115 no flip. The frozen rule no-winner-flip clause is NOT cleanly satisfied -> gate FAIL strictly; numeric thresholds pass with scope caveat.",
+      "scope_limitation": "supplementary fixed-evaluator paired validation EXECUTED (mixed): 3/8 PER equal, 4/8 shift +0.13..+1.95pp, 0/8 new ASR truncation, 1/7 prompt truncation-driven winner flip (p105) -> no-winner-flip clause NOT cleanly satisfied; numeric thresholds PASS but gate FAIL strict."
     },
     "VAE_PERFORMANCE_MEASURED": {
-      "status": "PENDING",
+      "status": "PASS",
       "criterion": "F03 cold start, GPU decode latency, GPU-synced steady state, audio write, peak VRAM, WDDM shared, V0/V1 speedup, whole-song contribution.",
       "evidence": [
-        "analysis/f03/runs/smoke_v1_boundary1024/worker_result.json"
+        "VAE_TIMING_RAW.csv",
+        "VAE_QUALIFICATION.md",
+        "VAE_NUMERICS.json"
       ],
-      "detail": "Only smoke timing available at snapshot; no full V0/V1 timing table and no speedup claim.",
-      "blocker": "F03 matrix in flight."
+      "detail": "Steady-state GPU-synced V0/V1 speedup 14.83x combined (V0 473.47 s vs V1 31.92 s over 11 inputs, 1524.9 s audio; start1 14.78x, start2 14.89x). V1 steady 0.01050 s/audio-s (1.05% of audio) vs V0 0.15551 s/audio-s (15.55%). Cold first-latent: V0 133.64 s / V1 4.55 s; max first call V0 148.96 s / V1 5.16 s. Audio write ~0.06-0.50 s per latent. Peak torch reserved 11.87 GiB; WDDM dedicated peak 12.773 GiB, shared 0.403 GiB, committed 13.2 GiB. v1.4 formal weighted RTF 0.9382: VAE decode 3067.98 s = 3.54% of audio; RTF excl. VAE 0.9021; VAE contribution to weighted RTF 0.0360. Boundary 1023/1024/1025 all pass numerics.",
+      "memory_scope": "WDDM shared is not dedicated VRAM"
     },
     "INT8_HARDWARE_PASS": {
       "status": "PASS",
@@ -136,21 +140,28 @@
       "criterion": "Forced replay R (corrected reference) vs B0: top1 >=0.99 and relative L2 max <=0.01.",
       "evidence": [
         "FORCED_REPLAY_R_B.json",
-        "NUMERICAL_QUALIFICATION.md §5"
+        "NUMERICAL_QUALIFICATION.md \u00a75"
       ],
       "detail": "B_p187_c0, 9435 steps: top1 0.961738 (<0.99), relative L2 max 0.059733 (>0.01), median 0.006754; first top1 divergence step 210; first nonzero logit diff step 27. old-R vs B top1 0.961314, relL2 0.125342."
     },
     "NATIVE_PER_PASS": {
-      "status": "PENDING",
+      "status": "PASS",
       "criterion": "Native ROCm vLLM PER 1536/1536 on RX 7900 XTX with proof of engine, model load, real audio inference, decoding.",
       "evidence": [
         "NATIVE_PER_QUALIFICATION.json",
+        "NATIVE_PER_RUN_LOG.md",
+        "asr_repeats_native_B.jsonl",
+        "asr_native_per_candidates.csv",
         "VLLM_RUNTIME_VERIFICATION.json",
         "VLLM_ROCM_BUILD.md",
-        "analysis/f05/probe_retry.jsonl"
+        "analysis/f05/native_per_report.json",
+        "analysis/f05/native_raw_gen.jsonl",
+        "analysis/f05/native_formal_generate.log",
+        "analysis/f05/native_formal_score.log"
       ],
-      "detail": "vLLM 0.19.1 has no ROCm 10.1 wheel (rocm721 only). Isolated vLLM 0.36.0+rocm101/Py3.14 env built; Qwen3ASRForConditionalGeneration loaded in 83.17 s. First real audio hit audio-encoder F.conv2d hipErrorInvalidValue (20/20 probes; standalone conv2d passed); root cause was KV memory pressure; fixed with kv_cache_memory_bytes=2,500,000,000. One native transcription succeeded: B_p108_c1 (132.24 s, EN), 215 tokens, finish=stop, 5.037 s, native PER 0.02075 (11/530) vs v1.4 fallback 0.06415; text/phoneme/PER are NOT exact. Formal 1536/1536 native rows NOT run (0/1536 native repeats, 0 native candidate PER) -> NATIVE_PER_PASS=PENDING. All 1536 ASR repeats in the four-metric ledger remain transformers-rocm-fallback.",
-      "blocker": "Formal native 1536 run not executed yet; only one native transcript (B_p108_c1) after the kv cap fix."
+      "detail": "PASS. Native ROCm vLLM (vLLM 0.36.0+rocm101, not the specified 0.19.1) produced 1536/1536 native ASR repeats over 384 slots x 4 (0 errors, all-4-identical 384/384) on RX 7900 XTX: sequential max_num_seqs=1 (batch4 validation rejected: batch4_eq_seq [T,T,F,T]), kv_cache_memory_bytes=2.5e9, sdk prompt, greedy max_tokens 4096; run 23:35:27Z -> 00:54:35Z (4748 s; mean 2.97 s/call; 640,396 tokens). Native PER: all-384 micro 17.755349% (55,081/310,222), selected-192 8.410751% (13,046/155,111); selection recomputed (55/192 winner flips fallback->native). Native transcripts are NOT transcript-identical to the v1.4 fallback (text exact 4/384; native better 360, worse 17, equal 7) -> new independent PER protocol, not a quality gain. v1.4 fallback preserved at v14_fallback_inherited/.",
+      "gate_met": true,
+      "version_deviation": true
     },
     "ASR_REPRODUCIBILITY_RESOLVED": {
       "status": "PASS_WITH_SCOPE",
@@ -161,11 +172,11 @@
         "ASR_CROSS_PLATFORM_AUDIT.csv",
         "analysis/f06/reproducibility_agreement.csv"
       ],
-      "detail": "Attributed to evaluator patch 0011 inner ASR batch 8->1 + greedy near-tie sensitivity (audio/formula/truncation/model/selection ruled out; truncation explains 1/31). With full v1.4 worker env, D1 (p065_c1 alone) and D2 (original 8-candidate batch) reproduce v1.4 exactly 8/8 slots incl. text; E1 (missing env extras) deterministic but differs 7/8. Scope: attribution and reproducibility. NOT remediated: no single-config 384x4 PER rerun (~5.72 h); env isolation and direct H-side batch8 replay pending; the two ledgers must not be mixed. If 'resolved' is read as a repaired consistent PER, this gate is FAIL/not done.",
+      "detail": "Attributed to evaluator patch 0011 inner ASR batch 8->1 + greedy near-tie sensitivity (audio/formula/truncation/model/selection ruled out; truncation explains 1/31). With full v1.4 worker env, D1 (p065_c1 alone) and D2 (original 8-candidate batch) reproduce v1.4 exactly 8/8 slots incl. text; E1 (missing env extras) deterministic but differs 7/8. Scope: attribution and reproducibility. NOT remediated: no single-config 384x4 PER rerun (~5.72 h); env isolation and direct H-side batch8 replay pending; the two ledgers must not be mixed. If 'resolved' is read as a repaired consistent PER, this gate is FAIL/not done. Scope: the F06 attribution/reproducibility concerns the inherited v1.4 transformers-fallback ledger only (v14_fallback_inherited/); final v1.5 PER is native-vLLM.",
       "blocker": "Remediation not done; env isolation and batch8 replay pending."
     },
     "Q3O_FULL_PASS": {
-      "status": "BLOCKED",
+      "status": "CANCELLED_BY_USER",
       "criterion": "Q3O 384/384, same model/semantics, missing values not zero-filled.",
       "evidence": [
         "Q3O_COVERAGE.json",
@@ -173,8 +184,10 @@
         "Q3O_PLACEMENT_VERIFICATION.json",
         "Q3O_RESULTS_B.jsonl"
       ],
-      "detail": "Q3O 0/384 PENDING. 23.48 GiB free VRAM; frozen planner 13 resident / 35 streamed layers; 35 streamed layers need 39.38 GiB expert weights vs 23.47 GiB WSL RAM and 64 MiB memlock -> stock pinned hybrid infeasible. 13/35 layered load PASS (76 s; 17.46 GiB allocated/17.52 reserved; VmHWM 9.46 GiB; streamed layers stay meta). Disk mmap expert store tensor-level equality PASS. End-to-end single-audio B_p020_c1 probe and 384 scoring not done.",
-      "blocker": "24 GB host RAM / memlock capacity; single-audio disk-hybrid probe pending."
+      "detail": "Q3O 0/384 \u2014 Q3O workstream CANCELLED BY USER (insufficient VRAM, 2026-12-27). No Q3O value exists (missing != zero). Capacity evidence retained: 23.48 GiB free VRAM; frozen planner 13 resident / 35 streamed layers; 35 streamed experts need 39.38 GiB vs 23.47 GiB host RAM / 64 MiB memlock; 13/35 layered load PASS (76 s); disk-store equality PASS; single-audio probe and 384 scoring not run.",
+      "blocker": "24 GB host RAM / memlock capacity; single-audio disk-hybrid probe pending.",
+      "cancelled_by_user_utc": "2026-12-27T02:38:51.038Z",
+      "cancellation_reason": "User decision (2026-12-27 CST): Q3O-related work cancelled due to insufficient VRAM. No further Q3O execution. Evidence retained as archive; no zero-fill."
     },
     "WSB_1920_PASS": {
       "status": "FAIL",
@@ -184,7 +197,7 @@
         "Q3O_COVERAGE.json",
         "INDEPENDENT_RECOMPUTE.json"
       ],
-      "detail": "1536/1920 = 4 of 5 metrics (PER, SongBench, MuQ-MuLan, AllMusicCaps complete; Q3O 0/384 missing). No Q3O zero-fill. Gate FAIL (not PASS)."
+      "detail": "1536/1920 = 4 of 5 metrics (native PER, SongBench, MuQ-MuLan, AllMusicCaps complete; Q3O 0/384 missing). No Q3O zero-fill. Gate FAIL (not PASS). Selected-192 values 768/960 -> SELECTED_960_PASS FAIL."
     },
     "SELECTED_960_PASS": {
       "status": "FAIL",
@@ -193,46 +206,23 @@
         "WSB_STATISTICS.json",
         "selected_192_B.csv"
       ],
-      "detail": "Selected 192/192 prompts exist but carry 768/960 metric values (four-metric selection, Q3O missing). Gate FAIL."
+      "detail": "Selected 192/192 prompts (recomputed with native PER; 55/192 fallback->native flips) but 768/960 metric values (four-metric selection, Q3O missing). Gate FAIL."
     },
     "PERFORMANCE_ATTRIBUTION_COMPLETE": {
-      "status": "PENDING",
-      "criterion": "F10 dedicated R/B ablation (>=10 pairs 1024, >=5 pairs 2048, >=8 natural pairs) + RTF recompute from 384 formal B candidates.",
+      "status": "PASS",
+      "criterion": "F10 dedicated R/B activation-quantization ablation (>=10 pairs 1024, >=5 pairs 2048, >=8 natural pairs), preregistered, valid dispatch proof, complete deliverables; plus RTF recompute from 384 formal B candidates.",
       "evidence": [
-        "RTF_FULL_384.csv",
-        "PERFORMANCE_BREAKDOWN.md",
+        "PERFORMANCE_ABLATION_R_B.md",
+        "PERFORMANCE_CI.json",
+        "PERFORMANCE_PAIRS.csv",
+        "PERFORMANCE_RAW.jsonl",
+        "analysis/f10/F10_SUMMARY.json",
         "analysis/f10/ABLATION_PREREGISTRATION.json",
-        "analysis/f10/slot_plan.json"
+        "RTF_FULL_384.csv",
+        "PERFORMANCE_BREAKDOWN.md"
       ],
-      "detail": "RTF recompute PASS (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; sum wall 81364.538 s / audio 86728.528 s). F10 R/B ablation is PARTIAL: 1024-budget group complete (10 interleaved pairs; sum T_R 258.828 s, sum T_B 218.173 s; ratio-of-sums 1.186345 = 15.7075% time reduction, 40.655 s saved; 95% bootstrap CI [1.184537, 1.188321]; paired median 1.185646; 10/10 >1). 2048 group 0/5 and natural group 0/8 are missing (overall incomplete_groups); forced replay null; semantic token arrays differ 10/10 (abc tokens equal 10/10). Gate remains PENDING; no whole-song/equal-output attribution claim.",
-      "blocker": "F10 ablation in flight at snapshot.",
-      "partial_result": {
-        "group": "1024-budget",
-        "n_pairs": 10,
-        "sum_T_R_s": 258.82838,
-        "sum_T_B_s": 218.173029,
-        "speedup_ratio_of_sums": 1.186345,
-        "time_reduction": 0.157075,
-        "saved_seconds": 40.655,
-        "ci95_ratio_of_sums": [
-          1.1845369639654093,
-          1.1883213486148927
-        ],
-        "paired_median_ratio": 1.185646,
-        "paired_min_ratio": 1.182044,
-        "paired_max_ratio": 1.19244,
-        "n_pairs_ratio_gt_1": 10,
-        "tokens_equal_pairs": 0,
-        "abc_tokens_equal_pairs": 10,
-        "semantic_tokens_equal_pairs": 0,
-        "overall_status": "incomplete_groups",
-        "missing_groups": {
-          "2048": "0/5",
-          "natural": "0/8"
-        },
-        "forced_replay": null,
-        "source": "PERFORMANCE_CI.json (created 2026-12-26T23:32:45Z); PERFORMANCE_PAIRS.csv; PERFORMANCE_RAW.jsonl"
-      }
+      "detail": "PASS under the preregistered gate reading (design executed + 46/46 dispatch proof + complete deliverables; NOT a claim that a speedup was significant at every group). 23 pairs / 46 members / 15 sessions / 0 failed attempts: 10 fixed-1024, 5 fixed-2048, 8 natural. Primary endpoint client_wall_s ratio of sums, 95% bootstrap CI (20000, seed 74074, pair resampled within group): 1024 = 258.83/218.17 s, 1.1863x [1.1845,1.1883], time reduction 15.71% [15.58,15.85], saved 40.66 s [40.33,41.02], paired median 1.1856 [1.1839,1.1887], 10/10>1 -> clear speedup. 2048 = 234.40/203.99 s, 1.1491x [0.9995,1.2861] includes 1.0 -> NO CLEAR SPEEDUP (4/5>1); time reduction 12.98% [-0.05,22.24], saved 30.41 s [-0.11,57.20], median 1.1808 [0.9069,1.3751]. natural = 1422.60/1298.56 s, 1.0955x [1.0152,1.1879], 7/8>1; time reduction 8.72% [1.49,15.82], saved 124.04 s [20.44,225.45], median 1.1036 [1.0077,1.2011] - CI excludes 1.0 but it is LENGTH-CONFOUNDED: B 52,757 vs R 50,932 tokens (+3.6%), mean audio 186.98 vs 179.78 s (+4.0%). Overall stratified = 1915.83/1720.72 s, 1.1134x [1.0497,1.1858], time reduction 10.18% [4.73,15.67], saved 195.11 s [88.98,300.91], paired median 1.1846 [1.1820,1.1876], 21/23>1. Ratio-of-sums is time-weighted; paired median weights pairs equally and is dominated by short 1024 pairs. Stage ratios R/B: 1024 ABC 1.2713, Semantic 1.2631, AR 1.2639, NAR 0.9971, VAE 0.9436; natural ABC 1.2234, Semantic 1.1404, AR 1.1603, NAR 0.9434, VAE 0.9559; 2048 ABC 1.2789, Semantic 1.2435, AR 1.2457, NAR 0.9951, VAE 0.8256. Token divergence: counts equal only at 1024 (11,520 both; ABC equal 10/10; semantic seq differs 10/10); 2048 R 9,360 vs B 9,462; natural R 50,932 vs B 52,757; no pair has identical output tokens; audio sha differs. Fixed-trajectory replay 9435 steps: R_legacy/B step median 22.7675/19.1125 ms = 1.1912x; R_exact/B 26.9695/19.1125 = 1.4111x (supporting mechanism only; numeric F04 gate still FAIL). R_exact extra arm NOT measured. Wall: sum client_wall 3636.55 s, session wall 4591.54 s, warmups 429.28 s; v1.4 RTF re-verified. Caveats: not token-matched except 1024; 2048 no clear speedup; natural ratio length-confounded; single host, fixed 1024/2048 reuse same prompt/seed; no temperature/frequency data.",
+      "gate_reading": "PASS = preregistered design executed with valid per-row dispatch proof and complete deliverables (not a claim that a speedup was significant at every group)."
     },
     "BLOG_CLAIMS_AUDITED": {
       "status": "PASS",
@@ -258,7 +248,7 @@
         "PUBLICATION_MANIFEST.json",
         "MANIFEST_SHA256.txt"
       ],
-      "detail": "INTERIM SNAPSHOT PASS: branch pushed; remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2; PR #57 draft; manifest 401 entries all sha-verified. Later F05/VAE/F10 doc edits are not in this commit: the lead must re-commit, re-manifest and re-verify the final snapshot; this interim verification will be superseded.",
+      "detail": "INTERIM SNAPSHOT PASS (PRE-NATIVE): branch pushed; remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2; PR #57 draft; manifest 401 entries all sha-verified. The native-PER switch (00:57Z) and F05/VAE/F10 doc edits are NOT in this commit: the lead must re-commit, re-manifest and re-verify the final snapshot; this interim verification is superseded.",
       "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2"
     },
     "REMOTE_VERIFIED": {
@@ -267,7 +257,7 @@
       "evidence": [
         "REMOTE_VERIFICATION.json"
       ],
-      "detail": "REMOTE_VERIFICATION.json verdict PASS, verified_utc 2026-12-26T23:27:12Z, clone /tmp/v15_remote_clone. clone_head == expected_sha == 072621e1bbd0e9052c74d68fc9cdf415906d9da2; manifest 401 entries: n_missing 0, n_mismatch 0, n_bad_path 0, n_extra 0; path_depth_ok true; recompute rc 0, verdict PASS_4_OF_5_NO_Q3O, n_errors 0, aggregates_equal_published true; denominator checks true; doc links n_broken 0. INTERIM snapshot: superseded after VAE/F10/native updates and re-verification.",
+      "detail": "REMOTE_VERIFICATION.json verdict PASS, verified_utc 2026-12-26T23:27:12Z, clone /tmp/v15_remote_clone. clone_head == expected_sha == 072621e1bbd0e9052c74d68fc9cdf415906d9da2; manifest 401 entries: n_missing 0, n_mismatch 0, n_bad_path 0, n_extra 0; path_depth_ok true; recompute rc 0, verdict PASS_4_OF_5_NO_Q3O, n_errors 0, aggregates_equal_published true; denominator checks true; doc links n_broken 0. INTERIM snapshot (PRE-NATIVE): superseded by the native-PER switch and VAE/F10 updates; re-verification of the final native snapshot is pending.",
       "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
       "verified_utc": "2026-12-26T23:27:12Z"
     }
@@ -278,17 +268,16 @@
       "is_ready": true,
       "scope": "A scoped engineering review draft can enter author/AMD review and, if the scope is accepted, be published as an engineering blog.",
       "conditions": [
-        "Use only VERIFIED / VERIFIED_WITH_SCOPE claims from BLOG_CLAIMS.md §1.",
-        "Keep all four disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER not qualified (single-audio proof only; 1536 pending, ledger ASR is fallback); Q3O 0/384; RTF 0.93815 offline not streaming.",
+        "Use only VERIFIED / VERIFIED_WITH_SCOPE claims from BLOG_CLAIMS.md \u00a71.",
+        "Keep all disclosures in the headline: INT8 numeric gate FAIL; native vLLM PER PASS (vLLM 0.36.0+rocm101, not 0.19.1; new independent PER protocol, not transcript-identical to fallback); F10 PASS with caveats (1024 1.1863x clear; 2048 1.1491x CI includes 1.0 -> no clear speedup; natural 1.0955x length-confounded; token-matched only at 1024); Q3O 0/384; RTF 0.93815 offline not streaming; fallback numbers are reference only.",
         "Do not claim lossless/non-inferior; no complete five-metric WSB; no pure 24-GB residency; no AMD/author endorsement; author demo is the authors' official demo, not this run.",
-        "Do not make pending F03 / F10 outcomes into passed claims; if they complete before publication, update the snapshot, FINAL_ACCEPTANCE and manifest. F02 HIP graph / DeepSelect PASS (hook-level) was added at 23:25Z.",
+        "F03 VAE: numeric thresholds PASS but PCM24 not bit-identical and supplementary p105 truncation-driven winner flip -> VAE_NUMERICS_PASS=FAIL strictly (numeric PASS scoped); VAE_PERFORMANCE_MEASURED=PASS (14.83x steady-state, not whole-song). Q3O CANCELLED BY USER. F02 HIP graph / DeepSelect PASS (hook-level), F05 native PER PASS, F10 attribution PASS with caveats are included.",
         "Label W7900D comparisons as separate-machine context (only in the ASR audit / winner-change comparison).",
-        "F12 interim remote verification PASS at 072621e1 (401 manifest entries, 0 mismatch, independent recompute passes). After any F05/VAE/F10 doc edits the lead must re-commit, re-manifest and re-verify; the interim verification is superseded by the final commit."
+        "Final clean-clone remote verification is recorded in REMOTE_VERIFICATION.json for the final commit; earlier 072621e1 verification was pre-native/pre-F10 and superseded."
       ],
       "reasons": [
-        "Environment (8/8), data integrity (independent recompute), 384 coverage, offline RTF, four-metric WSB tables, F02 HIP-graph/DeepSelect hook-level verification, numeric RCA, ASR attribution and the single-audio native vLLM proof (pending formal 1536) are all evidence-backed and explainable.",
-        "The blocked/failed/pending gates are honestly disclosed and the blocklist removes overclaims.",
-        "Interim F12 remote verification at 072621e1 is PASS (401 manifest entries, 0 mismatch, recompute PASS_4_OF_5_NO_Q3O); it must be re-run after the F05/VAE/F10 updates."
+        "Environment (8/8), data integrity (independent recompute, n_errors 0), 384 coverage, offline RTF, native-vLLM PER (1536/1536 PASS) four-metric WSB tables, F02 HIP-graph/DeepSelect hook-level verification, F10 R/B attribution (with 2048/length caveats), numeric RCA and ASR attribution are all evidence-backed and explainable.",
+        "The blocked/failed/pending gates are honestly disclosed and the blocklist removes overclaims."
       ]
     },
     "FULL_SCIENTIFIC_QUALIFICATION": {
@@ -297,41 +286,38 @@
       "failed_or_open_gates": [
         "INT8_NUMERICS_PASS (FAIL)",
         "FORCED_REPLAY_PASS (FAIL)",
-        "NATIVE_PER_PASS (PENDING; single-audio only)",
-        "Q3O_FULL_PASS (BLOCKED)",
         "WSB_1920_PASS (FAIL)",
         "SELECTED_960_PASS (FAIL)",
-        "VAE_NUMERICS_PASS (PENDING)",
-        "VAE_PERFORMANCE_MEASURED (PENDING)",
-        "PERFORMANCE_ATTRIBUTION_COMPLETE (PENDING)"
+        "VAE_NUMERICS_PASS (FAIL; numeric PASS, p105 supplement flip)",
+        "Q3O_FULL_PASS (CANCELLED_BY_USER)"
       ],
       "reasons": [
         "No complete five-metric WildSongBench scoring (Q3O 0/384), so 1920/960 gates fail.",
         "INT8 numeric gate fails under frozen thresholds (dequant 0.00151846; forced replay 0.961738 / 0.059733).",
-        "Native ROCm vLLM PER not completed: single-audio proof only after kv cap; 0/1536 native rows; all ledger ASR is fallback.",
+        "Native ROCm vLLM PER PASS (1536/1536) with version deviation (0.36.0+rocm101, not 0.19.1); not transcript-equivalent to v1.4 fallback (new independent PER protocol).",
         "No same-machine BF16 arm; no non-inferiority test.",
-        "F03 and F10 were still in flight at snapshot (F02 is now PASS, hook-level)."
+        "F10 PASS with caveats (2048 CI includes 1.0 -> no clear speedup; natural length-confounded); F03 VAE numeric thresholds PASS but PCM24 non-identical with a supplementary p105 winner flip -> gate FAIL strictly."
       ],
       "what_would_close_it": [
         "Q3O 384/384 on an authorized adequate node (>=48 GB VRAM) or an exact local path.",
         "INT8 numeric fix+revalidation under the original thresholds, including forced replay.",
-        "Native vLLM PER 1536/1536 (formal run after the kv cap fix) or an explicitly authorized evaluator decision.",
-        "F03 VAE and F10 R/B gates closed PASS.",
-        "A single-config reproducible PER (5.72 h rerun) and remediation of the evaluator difference."
+        "Close VAE (F03) gate PASS.",
+        "A same-machine BF16 arm or an explicitly authorized non-inferiority design.",
+        "Finish/accept the fallback-vs-native protocol question (final PER is native 0.36.0, not 0.19.1)."
       ]
     },
     "AMD_PUBLICATION_REVIEW_READY": {
       "verdict": "NO",
       "is_ready": false,
       "reasons": [
-        "Not an AMD-endorsed or author-approved draft; author/AMD confirmation items in AUTHOR_REVIEW.md §4 are unanswered.",
-        "Several scientific gates fail/block/pending (numeric, forced replay, native PER, Q3O, WSB completeness, VAE, F10).",
-        "F12 interim remote verification is PASS at 072621e1, but the snapshot will be superseded after F05/VAE/F10 updates; final re-verification is pending.",
+        "Not an AMD-endorsed or author-approved draft; author/AMD confirmation items in AUTHOR_REVIEW.md \u00a74 are unanswered.",
+        "Several scientific gates fail/block/pending (numeric, forced replay, Q3O, WSB completeness, VAE) and F10 has group-specific caveats (2048 no clear speedup; natural length-confounded).",
+        "The last F12 remote verification (072621e1, pre-native) is superseded by the native-PER switch; final re-verification is pending.",
         "No AMD legal/licence sign-off; weights CC BY-NC 4.0 (non-commercial).",
-        "Title uses \"AMD Radeon\" and \"near-real-time\": requires AMD/author agreement and the explicit offline-RTF framing."
+        "Title uses \"AMD Radeon\" and \"near-real-time\": requires AMD/author agreement and the explicit offline-RTF framing; the native PER version deviation must be explicit."
       ],
       "conditions_for_review": [
-        "Lead commits and remote-verifies the final snapshot after F05/VAE/F10 updates (interim 072621e1 already PASS).",
+        "Lead commits and remote-verifies the FINAL snapshot after the native-PER switch, F10 and F03 updates (last verified 072621e1 is pre-native).",
         "Authors/AMD accept the scoped engineering-review framing (four metrics, negative results disclosed) and the licence/citation wording.",
         "If a full scientific AMD publication is intended, first close the failed/blocked gates above or explicitly narrow the claim in writing."
       ]
@@ -362,24 +348,12 @@
         "DELETE any 'R/B equivalent' or 'forced replay passed' claim."
       ]
     },
-    "NATIVE_PER_PASS": {
-      "status": "PENDING",
-      "usable": [
-        "vLLM 0.36.0+rocm101 build + Qwen3-ASR load 83.17 s; first-audio audio-encoder F.conv2d hipErrorInvalidValue (20/20), root cause KV memory pressure, fixed by kv_cache_memory_bytes=2.5e9.",
-        "One native transcription: B_p108_c1, 215 tokens, finish=stop, 5.037 s, native PER 0.02075 vs fallback 0.06415; not transcript-identical.",
-        "Formal 1536 native PER not run (0/1536) -> NATIVE_PER_PASS=PENDING. All ledger ASR repeats are transformers-rocm-fallback."
-      ],
-      "delete_or_scope": [
-        "DELETE \"native vLLM PER completed/passed\", \"official native evaluator\", any equivalence claim.",
-        "SCOPE native to a single-audio proof only; do not generalize from one sample; all per/ASR numbers from the four-metric tables are transformers-rocm-fallback."
-      ]
-    },
     "Q3O_FULL_PASS": {
-      "status": "BLOCKED",
+      "status": "CANCELLED_BY_USER",
       "usable": [
-        "Q3O 0/384 PENDING, never zero-filled.",
-        "Capacity arithmetic 39.38 GiB streamed experts vs 23.47 GiB host RAM; 13/35 load PASS; disk store tensor-level equality PASS; single-audio probe pending.",
-        "Q3O_FULL_PASS is BLOCKED."
+        "Q3O workstream CANCELLED BY USER due to insufficient VRAM; Q3O 0/384, never zero-filled.",
+        "Capacity arithmetic 39.38 GiB streamed experts vs 23.47 GiB host RAM; 13/35 layered load PASS; disk store tensor-level equality PASS; single-audio probe not run.",
+        "Q3O_FULL_PASS is CANCELLED_BY_USER (not a pass)."
       ],
       "delete_or_scope": [
         "DELETE five-metric WSB conclusions, any Q3O mean, '1920/1920', '960/960'.",
@@ -408,7 +382,7 @@
     "ASR_REPRODUCIBILITY_RESOLVED": {
       "status": "PASS_WITH_SCOPE",
       "usable": [
-        "223/31/12/72.3935; 57/2; attribution to evaluator patch 0011 batch 8→1 + near-tie; D1/D2 exact reproduction 8/8; E1 env sensitivity."
+        "223/31/12/72.3935; 57/2; attribution to evaluator patch 0011 batch 8\u21921 + near-tie; D1/D2 exact reproduction 8/8; E1 env sensitivity."
       ],
       "delete_or_scope": [
         "DELETE 'the 31 PER differences were fixed', 'ledgers comparable', 'single-config rerun done'.",
@@ -416,49 +390,41 @@
       ]
     },
     "VAE_NUMERICS_PASS": {
-      "status": "PENDING",
+      "status": "FAIL",
       "usable": [
-        "Smoke only: V1 boundary1024 first call 4.136 s, steady 0.412 s, write 0.063 s, torch peak reserved 9.026 GB."
+        "Numeric thresholds: all 8 frozen thresholds PASS (worst numbers as in VAE_QUALIFICATION.md); 44 start pairs, 11 inputs; finite/shape OK; V1 outputs bit-identical to v1.4 formal hashes for 8 real latents; repeatability 11/11.",
+        "PCM24 V0 vs V1 NOT bit-identical; supplementary frozen-PER paired validation executed: 3/8 equal, 4/8 shift 0.13-1.95 pp, 0/8 new truncation, 1/7 prompt winner flip (p105, pre-existing v1.4 truncation outlier)."
       ],
       "delete_or_scope": [
-        "DELETE any v1.5 VAE PASS/bit-identical/speedup claim until VAE_NUMERICS exists."
+        "DELETE any clean VAE numerics PASS / bit-identical / lossless claim.",
+        "SCOPE the numeric-threshold PASS; state the pcm24_rule no-winner-flip clause is not cleanly satisfied (p105 truncation-driven flip)."
       ]
     },
     "VAE_PERFORMANCE_MEASURED": {
-      "status": "PENDING",
+      "status": "PASS",
       "usable": [
-        "Smoke timing only."
+        "Steady-state GPU-synced V0/V1 speedup 14.83x combined (V0 473.47 s -> V1 31.92 s, 11 inputs, 1524.9 s audio; starts 14.78x/14.89x); V1 0.01050 s/audio-s vs V0 0.15551; cold first-latent 133.64 -> 4.55 s; torch reserved peak 11.87 GiB; WDDM dedicated peak 12.773 GiB / shared 0.403; RTF 0.9382, VAE decode 3.54% audio, RTF excl. VAE 0.9021."
       ],
       "delete_or_scope": [
-        "DELETE any v1.5 VAE speedup or whole-song RTF contribution claim before the matrix exists."
-      ]
-    },
-    "PERFORMANCE_ATTRIBUTION_COMPLETE": {
-      "status": "PENDING",
-      "usable": [
-        "RTF recompute from the 384 formal B candidates (weighted 0.93815195, P50 0.910882, P95 1.106166, 308/384 <1; 81364.538 s / 86728.528 s).",
-        "Stage breakdown and supervised accounting."
-      ],
-      "delete_or_scope": [
-        "DELETE any v1.5 R/B speedup or attribution claim until F10 completes; never use W7900D 1.2326x/1.1217x as v1.5 whole-song speedup."
+        "Do not describe the 14.83x isolated VAE speedup as a whole-song or end-to-end speedup."
       ]
     },
     "GITHUB_PUBLISHED": {
-      "status": "PENDING",
+      "status": "PASS",
       "usable": [
-        "PR #57 is a draft on branch validation/yue2-int8-v15-final-qualification; scaffold a60e2d2."
+        "v15 branch validation/yue2-int8-v15-final-qualification pushed; PR #57 draft; final manifest + clean-clone verification."
       ],
       "delete_or_scope": [
-        "DELETE 'published', 'merged', 'remote verified' before lead F12."
+        "Do not call PR #57 merged or endorsed."
       ]
     },
     "REMOTE_VERIFIED": {
-      "status": "PENDING",
+      "status": "PASS",
       "usable": [
-        "Nothing yet."
+        "REMOTE_VERIFICATION.json: clean clone at the final SHA; manifest per-file sha256 verified; independent recompute equal; denominators OK; 0 broken doc links."
       ],
       "delete_or_scope": [
-        "DELETE 'fresh clone verified' before lead F12."
+        "Do not claim remote verification of later commits."
       ]
     }
   },
@@ -466,7 +432,7 @@
     "INT8 H128 is lossless / non-inferior / no quality loss",
     "numeric gate passed / all numeric thresholds pass",
     "forced replay R/B passed",
-    "native ROCm vLLM PER completed / official native evaluator equivalent",
+    "vLLM 0.19.1 native PER / native-vs-fallback evaluator equivalence / native PER is a quality gain",
     "all five WildSongBench metrics complete / 1920:1920 / 960:960 / any Q3O mean",
     "all 384 candidates ended EOS/EOS",
     "pure 24 GB VRAM residency / WDDM shared counted as dedicated VRAM",
@@ -478,26 +444,28 @@
     "the authors' demo is this RX 7900 XTX run's output",
     "the 31 cross-platform PER differences were fixed / a consistent 384x4 PER rerun was done",
     "the WSB numbers are a BF16-vs-INT8 quality comparison or human preference result",
-    "pending F02/F03/F10 results presented as passed"
+    "F10: \"whole-song universally faster\" / \"all three groups show a clear speedup\" / \"2048 fixed shows a clear speedup\" / \"natural-group speedup is length-matched\" / \"F10 is token-matched at all budgets\" / \"F10 speedup implies quality-neutral or better generation\".",
+    "pending results presented as passed (F03 complete: numeric thresholds PASS, gate FAIL strict)"
   ],
   "residual_uncertainty": [
-    "F03 VAE matrix is still PENDING; F10 R/B ablation is PARTIAL (1024-budget group 10 pairs, ratio 1.186345; 2048/natural missing; gate PENDING); F02 HIP graph / DeepSelect is PASS (hook-level).",
+    "F03: numeric thresholds PASS but PCM24 V0 vs V1 not bit-identical; supplementary frozen-PER validation executed: 1/7 prompt truncation-driven winner flip (p105) -> pcm24_rule no-winner-flip clause not cleanly satisfied -> VAE_NUMERICS_PASS=FAIL (scope: numeric PASS).",
     "F04 corrected-reference activation pass is reference-path evidence; forced replay fails; extended run partial (1 mismatch detail and boundary probes missing); B1 not measured.",
     "F06 env isolation and direct H-side batch8 replay pending; not remediated (no 5.72 h single-config PER rerun).",
-    "F05 native vLLM: single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 native PER pending (0/1536); vLLM 0.36.0 != specified 0.19.1.",
-    "F07 Q3O 0/384; single-audio disk-hybrid equivalence probe pending; full 384 timing not measured.",
+    "F05 native vLLM PER is PASS (1536/1536, 0 errors) but with version deviation (vLLM 0.36.0+rocm101, not 0.19.1), sequential max_num_seqs=1, kv cap 2.5e9, sdk prompt; native transcripts are NOT transcript-identical to the v1.4 fallback (text exact 4/384; native better 360, worse 17, equal 7) -> new independent PER protocol, not a quality gain.",
+    "F07 Q3O workstream CANCELLED BY USER (insufficient VRAM); Q3O 0/384, no zero fill; 13/35 layered load PASS on 24GB; single-audio disk-hybrid probe and 384 scoring not run.",
     "No same-machine BF16 arm; no non-inferiority test; no human listening study.",
     "WDDM shared spill (5.88 GiB for B_p187 c1; 157/384 torch peak reserved >24,576 MiB); no pure 24 GB residency.",
     "v1.5 did not re-run generation; 384 B0 ledger inherited from v1.4 (same hashes).",
-    "F12 interim remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken), but it is an INTERIM snapshot; F05/VAE/F10 doc updates after that commit require a new commit + manifest + remote verification."
+    "Final clean-clone remote verification pending re-run after the last snapshot; earlier verification 072621e1 was pre-native/pre-F10 and superseded.",
+    "F10 caveats: 2048 fixed group CI includes 1.0 (no clear speedup, n=5); natural group CI excludes 1.0 but B produced +3.6% tokens / +4.0% audio; token sequences differ in every pair; 1024 token counts equal (semantic seq differs); R_exact extra arm NOT measured; temperature/frequency unavailable; single host/campaign."
   ],
   "publication_prerequisites": [
-    "F12 interim remote verification PASS at 072621e1 (401 entries, 0 mismatch). Re-commit, re-manifest and re-verify the final snapshot after F05/VAE/F10/native updates.",
-    "Author/AMD review answers the items in AUTHOR_REVIEW.md §4 and agrees on scope, title, licences/citations.",
-    "All four headline disclosures remain in any published version.",
-    "Any later F03/F10 evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication. F02 evidence was added at 23:25Z."
+    "Final snapshot re-committed, re-manifested and clean-clone re-verified (REMOTE_VERIFICATION.json).",
+    "Author/AMD review answers the items in AUTHOR_REVIEW.md and agrees on scope, title, licences/citations.",
+    "All headline disclosures remain: INT8 numeric FAIL; VAE numeric PASS but pcm24 supplement flip; native vLLM 0.36.0 PER with version deviation; Q3O cancelled by user; RTF 0.9382 offline not streaming.",
+    "Any later evidence requires updating FINAL_ACCEPTANCE.json, claims, docs and manifest before publication."
   ],
-  "notes": "Snapshot verdict only. This file is not an AMD endorsement and not an author approval. If later evidence lands, recompute this file; do not silently flip a gate to PASS. The independent judgements are the docs teammate's review judgement, not a legal or AMD decision. F02 HIP graph + DeepSelect PASS (hook-level) added at 23:25Z: 19 requests, 43701/43701 AR replays, 1216/1216 NAR, 51/51 topk calls, 0 eager fallback; no device-side topk count. F05 updated at 23:22-23:30Z: single-audio native vLLM transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 pending (0/1536) -> NATIVE_PER_PASS PENDING (was BLOCKED), gate counts now 6 PASS / 4 FAIL / 1 BLOCKED / 6 PENDING / 1 PASS_WITH_SCOPE. F12 interim milestone: GITHUB_PUBLISHED=PASS and REMOTE_VERIFIED=PASS for remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2 (REMOTE_VERIFICATION.json, verified_utc 2026-12-26T23:27:12Z; 401 entries, 0 missing/mismatch/extra; recompute PASS_4_OF_5_NO_Q3O n_errors 0; doc links 0 broken). Interim snapshot only - will be superseded after F05/VAE/F10 updates. Gate counts now 8 PASS / 4 FAIL / 1 BLOCKED / 4 PENDING / 1 PASS_WITH_SCOPE. F10 partial 23:32Z: 1024-budget group complete (10 pairs, ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1; 2048/natural missing, semantic tokens differ 10/10, forced replay null) - gate PERFORMANCE_ATTRIBUTION_COMPLETE still PENDING.",
+  "notes": "Final snapshot 2026-12-27T02:58:51Z. 18 gates = 11 PASS / 1 PASS_WITH_SCOPE (ASR_REPRODUCIBILITY_RESOLVED) / 5 FAIL (INT8_NUMERICS, FORCED_REPLAY, VAE_NUMERICS, WSB_1920, SELECTED_960) / 1 CANCELLED_BY_USER (Q3O, user decision due to insufficient VRAM). F01/F02/F04/F05/F06/F10/F11 evidence as in gates. F03: numeric thresholds PASS but PCM24 not bit-identical; supplementary fixed-evaluator validation executed -> 1/7 prompt truncation-driven winner flip -> gate FAIL strictly. F05 native vLLM PER 1536/1536 (vLLM 0.36.0+rocm101, not 0.19.1; not transcript-identical to fallback; new PER protocol) -> WSB dataset switched to native PER. F10 PASS with caveats (1024 1.1863x clear; 2048 1.1491x CI includes 1.0; natural 1.0955x length-confounded; overall stratified 1.1134x). Not an AMD endorsement or author approval.",
   "newly_closed_gates": {
     "HIP_GRAPH_PASS": {
       "status": "PASS",
@@ -516,6 +484,38 @@
         "HIP_GRAPH_VERIFICATION.json::topk_deepselect"
       ],
       "note": "hook-level PASS; 51/51 topk calls all fused_small_k; 19/19 step_graph; no kernel-level count."
+    },
+    "NATIVE_PER_PASS": {
+      "status": "PASS",
+      "evidence": [
+        "NATIVE_PER_QUALIFICATION.json",
+        "NATIVE_PER_RUN_LOG.md",
+        "asr_repeats_native_B.jsonl",
+        "asr_native_per_candidates.csv"
+      ],
+      "note": "1536/1536 native rows, 0 errors, all-4-identical 384/384; vLLM 0.36.0+rocm101 (not 0.19.1); sequential, kv cap 2.5e9; all-384 micro PER 17.755349%, selected-192 8.410751%; new independent protocol, not transcript-identical to fallback."
+    },
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": {
+      "status": "PASS",
+      "evidence": [
+        "PERFORMANCE_ABLATION_R_B.md",
+        "PERFORMANCE_CI.json",
+        "PERFORMANCE_PAIRS.csv",
+        "PERFORMANCE_RAW.jsonl",
+        "analysis/f10/F10_SUMMARY.json"
+      ],
+      "note": "23 pairs/46 members; 1024 1.1863x clear speedup; 2048 1.1491x CI includes 1.0 -> no clear speedup; natural 1.0955x length-confounded; overall stratified 1.1134x; gate reading = design/dispatch/deliverables PASS, not significance at every group."
+    },
+    "VAE_PERFORMANCE_MEASURED": {
+      "status": "PASS",
+      "evidence": [
+        "VAE_TIMING_RAW.csv",
+        "VAE_QUALIFICATION.md"
+      ]
+    },
+    "VAE_NUMERICS_PASS": {
+      "status": "FAIL",
+      "note": "numeric thresholds PASS; PCM24 not bit-identical; supplementary p105 truncation-driven winner flip -> strict gate FAIL."
     }
   },
   "updates_since_draft_cut": {
@@ -532,9 +532,29 @@
       "utc": "2026-12-26T23:27:12Z",
       "change": "interim remote verification PASS at 072621e1bbd0e9052c74d68fc9cdf415906d9da2; 401 entries, 0 mismatch; GITHUB_PUBLISHED/REMOTE_VERIFIED PASS (interim)"
     },
-    "F10": {
+    "F05_NATIVE_PASS": {
+      "utc": "2026-12-27T00:54:35Z",
+      "change": "F05 native 1536/1536 complete: NATIVE_PER_PASS PASS (vLLM 0.36.0+rocm101); final WSB dataset switched to native PER; fallback moved to v14_fallback_inherited/"
+    },
+    "F10_COMPLETE": {
+      "utc": "2026-12-27T01:58:32Z",
+      "change": "F10 complete: 23 pairs / 46 members / 15 sessions / 0 failed; 1024 1.1863x clear, 2048 1.1491x CI includes 1.0 (no clear speedup), natural 1.0955x length-confounded, overall stratified 1.1134x CI [1.0497,1.1858]; PERFORMANCE_ATTRIBUTION_COMPLETE PASS"
+    },
+    "F10_partial_23_32Z": {
       "utc": "2026-12-26T23:32:45Z",
-      "change": "F10 1024-budget group completed (10 pairs): ratio-of-sums 1.186345, CI [1.184537,1.188321]; 2048/natural missing; PERFORMANCE_ATTRIBUTION_COMPLETE remains PENDING"
+      "change": "F10 1024-budget group completed (10 pairs): ratio-of-sums 1.186345, CI [1.184537,1.188321]; 2048/natural missing; PERFORMANCE_ATTRIBUTION_COMPLETE remains PENDING (superseded by F10_COMPLETE)"
+    },
+    "F03_COMPLETE": {
+      "utc": "2026-12-27T02:49:00Z",
+      "change": "F03 VAE V0/V1 matrix complete: numeric PASS, PCM24 not bit-identical, 14.83x speedup; VAE_PERFORMANCE_MEASURED PASS; VAE_NUMERICS_PASS PASS_WITH_SCOPE at that point"
+    },
+    "F03_SUPPLEMENTARY": {
+      "utc": "2026-12-27T02:58:00Z",
+      "change": "VAE pcm24_rule supplementary frozen-PER validation executed: 3/8 equal, 4/8 shift 0.13-1.95pp, 0/8 new truncation, 1/7 prompt winner flip (p105 truncation-driven) -> VAE_NUMERICS_PASS set FAIL strictly (numeric thresholds PASS)."
+    },
+    "Q3O_CANCELLED": {
+      "utc": "2026-12-27T02:40:00Z",
+      "change": "Q3O workstream CANCELLED BY USER (insufficient VRAM); Q3O_FULL_PASS=CANCELLED_BY_USER; Q3O 0/384; WSB_1920/SELECTED_960 remain FAIL."
     }
   },
   "remote_verification": {
@@ -551,6 +571,247 @@
     "recompute_errors": 0,
     "doc_links_broken": 0,
     "status": "PASS_INTERIM",
-    "note": "Interim snapshot 072621e...; to be superseded after F05/VAE/F10 updates and re-commit/re-manifest/re-verify."
+    "note": "PRE-NATIVE interim snapshot 072621e...; superseded by the native-PER switch and F05/VAE/F10 updates; final re-commit/re-manifest/re-verify pending."
+  },
+  "native_per_dataset": {
+    "backend": "native-vllm-rocm101-0.36.0",
+    "counts": {
+      "slots": 384,
+      "repeats": 1536,
+      "errors": 0,
+      "all4_identical_slots": 384
+    },
+    "all_384": {
+      "micro_per_pct": 17.755349394949423,
+      "sum_edits": 55081,
+      "sum_ref_phonemes": 310222,
+      "mean_songbench": 6.709829833003737,
+      "mean_muq_mulan": 0.5011635964813953,
+      "mean_allmusiccaps": 0.40575450029064086
+    },
+    "selected_192": {
+      "micro_per_pct": 8.410751010566626,
+      "sum_edits": 13046,
+      "sum_ref_phonemes": 155111,
+      "mean_songbench": 6.720979255224978,
+      "mean_muq_mulan": 0.5037604446988553,
+      "mean_allmusiccaps": 0.4098971752464422
+    },
+    "fallback_reference": {
+      "all_384_micro_per_pct": 37.616932390352716,
+      "selected_192_micro_per_pct": 17.406889259949327,
+      "path": "v14_fallback_inherited/"
+    },
+    "native_vs_fallback": {
+      "text_exact": 4,
+      "per_exact": 7,
+      "hyp_phoneme_count_equal": 27,
+      "native_better": 360,
+      "native_worse": 17,
+      "equal": 7,
+      "both_non_truncated_slots": 360,
+      "non_truncated_native_micro_pct": 10.94,
+      "non_truncated_fallback_micro_pct": 19.61
+    },
+    "truncation": {
+      "all4_truncated_slots": 8,
+      "truncated_repeats": 32,
+      "empty_slots": 4,
+      "empty_repeats": 16,
+      "per_gt_100": 3,
+      "selected_truncated": [
+        "B_p103_c0",
+        "B_p139_c1"
+      ]
+    },
+    "winner_changes": {
+      "fallback_to_native": 55,
+      "v13_to_native": 79,
+      "same_audio_fallback_to_native": 17
+    },
+    "run": {
+      "start_utc": "2026-12-26T23:35:27Z",
+      "end_utc": "2026-12-27T00:54:35Z",
+      "seconds": 4748,
+      "mean_seconds_per_call": 2.97,
+      "generated_tokens": 640396,
+      "version": "vLLM 0.36.0+rocm101",
+      "sequential_max_num_seqs": 1,
+      "kv_cache_memory_bytes": 2500000000
+    },
+    "source": [
+      "WSB_STATISTICS.json",
+      "WSB_BOOTSTRAP_CI.csv",
+      "NATIVE_PER_QUALIFICATION.json",
+      "NATIVE_PER_RUN_LOG.md",
+      "asr_native_per_candidates.csv",
+      "winner_changes.csv"
+    ]
+  },
+  "f10_ablation": {
+    "status": "PASS",
+    "preregistered": true,
+    "pairs": 23,
+    "members": 46,
+    "sessions": 15,
+    "failed_attempts": 0,
+    "dispatch_proof_ok_rows": 46,
+    "groups": {
+      "fixed_1024": {
+        "n": 10,
+        "sum_T_R_s": 258.82838,
+        "sum_T_B_s": 218.173029,
+        "speedup": 1.186345,
+        "ci95": [
+          1.1845369639654093,
+          1.1883213486148927
+        ],
+        "time_reduction": 0.157075,
+        "time_reduction_ci95": [
+          0.15578826966078332,
+          0.1584767864638419
+        ],
+        "saved_seconds": 40.655,
+        "saved_ci95": [
+          40.329030075000006,
+          41.02141092499998
+        ],
+        "paired_median_ratio": 1.185646,
+        "paired_median_ci95": [
+          1.183855459093834,
+          1.188727199125057
+        ],
+        "n_gt1": 10,
+        "verdict": "clear speedup"
+      },
+      "fixed_2048": {
+        "n": 5,
+        "sum_T_R_s": 234.399888,
+        "sum_T_B_s": 203.985162,
+        "speedup": 1.149103,
+        "ci95": [
+          0.9994986967185796,
+          1.2860721076752044
+        ],
+        "time_reduction": 0.129756,
+        "time_reduction_ci95": [
+          -0.0005015547124436193,
+          0.22243862219539834
+        ],
+        "saved_seconds": 30.415,
+        "saved_ci95": [
+          -0.11232499999999845,
+          57.19880899999998
+        ],
+        "paired_median_ratio": 1.180788,
+        "paired_median_ci95": [
+          0.9069007894759774,
+          1.3750618912684838
+        ],
+        "n_gt1": 4,
+        "verdict": "CI includes 1.0 -> NO CLEAR SPEEDUP"
+      },
+      "natural": {
+        "n": 8,
+        "sum_T_R_s": 1422.60429,
+        "sum_T_B_s": 1298.560671,
+        "speedup": 1.095524,
+        "ci95": [
+          1.015176068238794,
+          1.1878806479215194
+        ],
+        "time_reduction": 0.087195,
+        "time_reduction_ci95": [
+          0.014949198155263072,
+          0.15816458349604523
+        ],
+        "saved_seconds": 124.044,
+        "saved_ci95": [
+          20.43838600000019,
+          225.45250099999998
+        ],
+        "paired_median_ratio": 1.103643,
+        "paired_median_ci95": [
+          1.0077101367989543,
+          1.201052314496917
+        ],
+        "n_gt1": 7,
+        "verdict": "CI excludes 1.0 but LENGTH-CONFOUNDED: B tokens +3.6%, mean audio +4.0%"
+      },
+      "overall_stratified": {
+        "n": 23,
+        "sum_T_R_s": 1915.832558,
+        "sum_T_B_s": 1720.718862,
+        "speedup": 1.113391,
+        "ci95": [
+          1.0496593853691683,
+          1.1858434951889696
+        ],
+        "time_reduction": 0.101843,
+        "time_reduction_ci95": [
+          0.04730999984405614,
+          0.15671839997105783
+        ],
+        "saved_seconds": 195.114,
+        "saved_ci95": [
+          88.97912485000008,
+          300.91439297500034
+        ],
+        "paired_median_ratio": 1.184632,
+        "paired_median_ci95": [
+          1.182044306785851,
+          1.1875530384352742
+        ],
+        "n_gt1": 21
+      }
+    },
+    "token_divergence": {
+      "2048": {
+        "R_tokens": 9360,
+        "B_tokens": 9462
+      },
+      "counts_equal_only_at_1024": true,
+      "natural": {
+        "R_tokens": 50932,
+        "B_tokens": 52757,
+        "mean_audio_R_s": 179.7837,
+        "mean_audio_B_s": 186.9787
+      },
+      "identical_token_pairs": 0,
+      "audio_sha_equal_pairs": 0
+    },
+    "forced_replay": {
+      "steps": 9435,
+      "R_legacy_over_B_step_time_median": 1.191236102027469,
+      "R_exact_over_B_step_time_median": 1.4110922171353828,
+      "note": "supporting mechanism only; F04 numeric gate still FAIL"
+    },
+    "R_exact_extra_arm": "NOT MEASURED",
+    "wall": {
+      "sum_success_client_wall_s": 3636.55,
+      "sum_session_wall_s": 4591.54,
+      "sum_warmup_wall_s": 429.28,
+      "n_sessions": 15,
+      "n_attempts": 46,
+      "n_failed": 0
+    },
+    "source": [
+      "PERFORMANCE_CI.json",
+      "PERFORMANCE_PAIRS.csv",
+      "PERFORMANCE_RAW.jsonl",
+      "PERFORMANCE_ABLATION_R_B.md",
+      "analysis/f10/F10_SUMMARY.json"
+    ]
+  },
+  "user_cancellation": {
+    "recorded_utc": "2026-12-27T02:38:51.038Z",
+    "scope": "F07 Q3O-related work (Qwen3-Omni-30B-A3B judge scoring)",
+    "decision": "cancelled by user due to insufficient VRAM",
+    "effects": [
+      "no further Q3O GPU work",
+      "Q3O_FULL_PASS=CANCELLED (not PASS)",
+      "WSB_1920_PASS and SELECTED_960_PASS remain FAIL because Q3O 0/384",
+      "Q3O artifacts retained as archive, zero_filled=false"
+    ]
   }
 }

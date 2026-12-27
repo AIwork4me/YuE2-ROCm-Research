@@ -1,5 +1,7 @@
 # Q3O 24 GB capacity RCA — YuE2 INT8 1.5 (RX 7900 XTX / WSL2)
 
+**Postscript (2026-12-27T02:38:51Z):** the user cancelled all Q3O-related work due to insufficient VRAM. `Q3O_FULL_PASS` = **CANCELLED_BY_USER** (FINAL_ACCEPTANCE gate_status: `CANCELLED`); Q3O 0/384; evidence archived; no zero-fill; no further Q3O work. This capacity RCA is retained as archived evidence.
+
 Author: q3o (F07). Status: capacity analysis + measured feasibility probe, 2026-12-27.
 All paths below are under `Q = .../qualification-v1.1`; `E = Q/execution-v1.5/rx7900xtx-final-qualification`,
 `D = Q/execution-v1.4/rx7900xtx-wsl2-int8-only`, `H = Q/execution-v1.3/rocm101-int8-only`.
@@ -206,12 +208,12 @@ End-to-end numeric equivalence is therefore **NOT YET VERIFIED** in this RCA rev
 - New facts (v1.5): the 13/35 layered load itself works on 24 GB (76 s, 17.46 GiB GPU, 9.46 GiB host HWM),
   and a disk-backed replacement for the pinned store (`HYBRID_DISK`, mmap over existing shards) is
   implemented and value-exact at the tensor level. Its end-to-end numeric equivalence and throughput
-  are pending the single-audio probe (GPU-queue limited).
+  were not verified by the single-audio probe before the user cancelled all Q3O work.
 - Expected full-384 time on this host if the disk path works: ~15–50 h (optimistic all-warm-bound 4.2–13.6 h
   for the 2.64 GB/token streaming alone, plus disk misses); not practical for the session. The v1.3 48 GB
   reference did 384/384 in 6.33 h.
-- Q3O stays **0/384, PENDING**; no zero-fill, no substitute model, no precision/format change, no W7900D
-  numbers borrowed as RX 7900 XTX results. `Q3O_FULL_PASS` = **BLOCKED**.
+- Q3O stays **0/384, CANCELLED_BY_USER** (user decision 2026-12-27, insufficient VRAM); no zero-fill, no substitute model, no precision/format change, no W7900D
+  numbers borrowed as RX 7900 XTX results. `Q3O_FULL_PASS` = **CANCELLED_BY_USER** (FINAL_ACCEPTANCE gate_status: `CANCELLED`). No further Q3O work; evidence archived.
 - Resource that would enable full 384: a ≥48 GB VRAM Linux/ROCm node (proven v1.3 route, 6.33 h);
   or, on this 24 GB GPU, ≥~45–50 GiB host RAM + memlock ≥40 GiB for the stock pinned hybrid (~16 h).
   A 48 GB VRAM node is the only practical route. No authorised external node exists (lead-confirmed).

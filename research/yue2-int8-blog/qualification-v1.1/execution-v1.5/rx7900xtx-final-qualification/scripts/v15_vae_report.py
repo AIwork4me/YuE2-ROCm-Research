@@ -60,8 +60,11 @@ def main():
     A_("")
     if verdict == "PASS":
         A_("**F03 VERDICT: PASS** — all pre-registered `vae_tolerance.json` numeric thresholds hold for V1 (production FAST) vs V0 (original reference) on the same real latent bytes, all outputs are finite with correct shape/sample-rate/channels/length, and PCM24 samples / FLAC hashes are **bit-identical**.")
-    elif verdict == "NUMERIC_PASS_PCM24_NOT_BIT_IDENTICAL_SUPPLEMENT_REQUIRED":
-        A_("**F03 VERDICT: NUMERIC PASS; PCM24 NOT BIT-IDENTICAL — supplementary rule pending.** All pre-registered numeric thresholds hold for V1 vs V0, and all outputs are finite with correct shape/sample-rate/channels/length, but PCM24 samples / FLAC hashes are not bit-identical. Per `vae_tolerance.json`, non-bit-identical PCM24 is accepted only if the numeric thresholds hold *and* a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise. That evaluator validation was not performed inside F03 (see §2.1).")
+    elif verdict.startswith("NUMERIC_PASS_PCM24_NOT_BIT_IDENTICAL"):
+        if N.get("supplementary_fixed_evaluator_validation"):
+            A_("**F03 VERDICT: NUMERIC PASS; PCM24 NOT BIT-IDENTICAL; SUPPLEMENTARY FIXED-EVALUATOR VALIDATION EXECUTED — MIXED (p105 truncation-driven winner flip).** All pre-registered `vae_tolerance.json` numeric thresholds hold for V1 vs V0 on the same real latent bytes; all outputs finite with correct shape/sample-rate/channels/length; PCM24 samples/FLAC hashes not bit-identical (0/11). Under the pcm24_rule the frozen-PER paired validation was executed: 3/8 slots PER exactly equal, 4/8 shift <=1.95 pp, 0/8 new ASR truncations; fully paired prompt 115 no winner flip; prompt 105 flips c1->c0 because its v1.4 formal winner depended on a pre-existing 4/4 ASR-truncation outlier (B_p105_c0 PER 6.355 -> 0.198 on V0 audio). The no-winner-flip clause is NOT cleanly satisfied: F03 = numeric PASS with a disclosed supplementary caveat, not a clean bit-identical/lossless pass.")
+        else:
+            A_("**F03 VERDICT: NUMERIC PASS; PCM24 NOT BIT-IDENTICAL — supplementary rule pending.** All pre-registered numeric thresholds hold for V1 vs V0, and all outputs are finite with correct shape/sample-rate/channels/length, but PCM24 samples / FLAC hashes are not bit-identical. The evaluator validation was not performed inside F03.")
     else:
         A_(f"**F03 VERDICT: FAIL** — {N['numeric_verdict']}. See failures in `VAE_NUMERICS.json` → `aggregate.failures`.")
     A_("")
@@ -116,7 +119,7 @@ def main():
     A_("")
     A_(f"- V0 start1 vs start2 float32 outputs bit-identical: {n_v0r}/{len(ids)} inputs")
     A_(f"- V1 start1 vs start2 float32 outputs bit-identical: {n_v1r}/{len(ids)} inputs")
-    A_("- Within each (variant, start) process all 5 steady-state reps produced the identical FP32 SHA-256 (checked per rep in `worker_result.json`).")
+    A_("- Within each (variant, start) process all steady-state reps (3 for start1, 2 for start2) produced the identical FP32 SHA-256 (checked per rep in `worker_result.json`).")
     A_("")
     A_("## 2. PCM24 samples / FLAC hashes")
     A_("")
@@ -135,15 +138,41 @@ def main():
     A_(table(["latent", "flac_eq", "pcm24_eq", "mismatch samples", "mismatch frac", "max abs LSB24", "V1=formal FLAC / PCM24 / float32"], rows))
     A_("")
     A_("Formal comparison uses v1.4 `generation_runs_B.jsonl` for the same slot: `audio.flac_sha256`, `audio.pcm24_int32_samples_sha256`, `audio.float32_samples_sha256` (the last over the interleaved [frames,2] float32 layout).")
+    A_("All 8 real latents: V1 FLAC == v1.4 formal candidate FLAC, V1 PCM24 == formal PCM24, V1 float32 == formal float32 (yes/yes/yes in the table). The frozen v1.4 audio hashes/evaluations therefore apply to the V1 audio unchanged.")
     A_("")
     if not N["pcm24_bit_identical_all"]:
-        A_("### 2.1 Supplementary rule status (PCM24 not bit-identical)")
+        S = N.get("supplementary_fixed_evaluator_validation")
+        A_("### 2.1 Supplementary fixed-evaluator paired validation (`vae_tolerance.json` `pcm24_rule`)")
         A_("")
         A_("`vae_tolerance.json` `pcm24_rule`: *bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise*.")
         A_("")
-        A_("- Numeric thresholds hold (§1).")
-        A_("- A fixed-evaluator paired validation (frozen WSB evaluators: PER / SongBench / MuQ-MuLan / AllMusicCaps and Best-of-2 selection) on V0-decoded vs V1-decoded audio was **not run inside F03**; it is outside this gate budget and evaluator scope. The supplementary acceptance path is therefore **not completed**; no evaluator non-inferiority claim is made.")
-        A_("- This is a gap, not a pass: F03 numeric re-qualification is numeric-pass with PCM24 non-identical.")
+        if S:
+            A_(f"**Executed ({S['status']})**: {S['evaluator']}. Input: {S['v0_audio_input']}. Baseline: {S['v1_baseline']}. PERScorer load {S['load_seconds']} s, scoring {S['score_seconds']} s (8 slots x 4 ASR repeats).")
+            A_("")
+            hdr = ["slot", "latent", "V1 formal PER", "V0 PER", "delta pp", "V1 trunc reps", "V0 trunc reps", "equal"]
+            rows = []
+            for x in S["per_slot"]:
+                rows.append((x["slot_id"], x["latent_id"], f"{x['v1_formal_per'] * 100:.3f}%", f"{x['v0_per'] * 100:.3f}%", f"{x['delta_pp']:+.2f}", x["v1_formal_truncated_repeats"], x["v0_truncated_repeats"], "yes" if x["per_equal"] else "no"))
+            A_(table(hdr, rows))
+            A_("")
+            wf = S["winner_flip"]
+            A_(f"Winner-flip check (V0-substituted winner: V0 PER replaces the V0-scored candidate; the other candidate keeps its v1.4 formal PER): {wf['flip_count']}/{wf['prompts_checked']} prompts flip.")
+            A_("")
+            rows = []
+            for x in wf["flips"]:
+                rows.append((x["prompt_index"], f"c{x['formal_winner']}", f"c{x['v0_substituted_winner']}", "YES" if x["flip"] else "no", "yes" if x["both_candidates_v0_scored"] else "no", "yes" if x["formal_truncated_any"] else "no"))
+            A_(table(["prompt", "formal winner", "V0-substituted winner", "flip", "both candidates V0-scored", "formal truncation present"], rows))
+            A_("")
+            A_("- Prompt 115 is the only fully paired prompt (both candidates V0-scored): PER identical to formal for both candidates (c0 0.415978, c1 0.096419) -> **no winner flip** (c1 still selected).")
+            A_("- 3/8 slots PER exactly equal; 4/8 shift by +0.13 to +1.95 pp (p185 c1 +1.27, p025 c1 +0.13, p059 c0 +1.95, p164 c1 +0.12); 1/8 (B_p105_c0) shifts 6.355 -> 0.198.")
+            A_("- **No new ASR truncation under V0**: 0/8 V0 slots had truncated repeats (all 4 repeats agree; selected repeat 0). The formal V1 baseline had 1/8 truncated (B_p105_c0, 4/4 repeats at the 4096-token cap, 8217 edits -> 6.355), already disclosed in v1.4 (BLOG_CLAIMS.md C27 lists B_p105_c0 and B_p105_c1 among the 20 all-4-truncated candidates).")
+            A_("- **Anomaly**: the only large PER change is that pre-existing v1.4 truncation outlier being resolved by V0 audio.")
+            A_("- **Winner flip**: prompt 105 flips c1->c0 because the v1.4 formal winner c1 (0.989) was selected only because c0's formal PER was the 4/4-truncated 6.355; on V0 audio c0 PER is 0.198 < c1 0.989. The other prompts keep their winner (5 c0; 25,59,164 c1; 185 c0); 115 no flip.")
+            A_("")
+            A_("**Supplementary-rule conclusion:** the validation was executed; the no-winner-flip clause is **not cleanly satisfied** (1/7 prompts, p105, is a truncation-driven flip). The numeric thresholds all pass. F03 is therefore **numeric PASS with a disclosed supplementary caveat**, not a clean bit-identical/lossless pass.")
+        else:
+            A_("- A fixed-evaluator paired validation was **not run inside F03**.")
+            A_("- This is a gap, not a pass: F03 numeric re-qualification is numeric-pass with PCM24 non-identical.")
         A_("")
     A_("## 3. Timing, memory, speedup")
     A_("")
@@ -180,6 +209,15 @@ def main():
     s1 = [tv["V1"]["starts"][s]["sum_gpu_median_s_all"] for s in ("1", "2")]
     A_(f"- **Steady-state V0/V1 speedup** (sum of latent medians, per start): {s0[0] / s1[0]:.2f}× (start1), {s0[1] / s1[1]:.2f}× (start2); combined ratio = {sum(s0) / sum(s1):.2f}×")
     A_(f"- **Steady-state GPU time** (11 inputs, sum): V1 {sum(s1):.2f} s vs V0 {sum(s0):.2f} s (audio total {tv['V1']['starts']['1']['sum_audio_seconds_all']:.1f} s)")
+    c01 = sum(tv["per_latent"][i]["V0_s1"]["first_call_seconds"] for i in ids)
+    c02 = sum(tv["per_latent"][i]["V0_s2"]["first_call_seconds"] for i in ids)
+    c11 = sum(tv["per_latent"][i]["V1_s1"]["first_call_seconds"] for i in ids)
+    c12 = sum(tv["per_latent"][i]["V1_s2"]["first_call_seconds"] for i in ids)
+    m01 = max(tv["per_latent"][i]["V0_s1"]["first_call_seconds"] for i in ids)
+    m02 = max(tv["per_latent"][i]["V0_s2"]["first_call_seconds"] for i in ids)
+    m11 = max(tv["per_latent"][i]["V1_s1"]["first_call_seconds"] for i in ids)
+    m12 = max(tv["per_latent"][i]["V1_s2"]["first_call_seconds"] for i in ids)
+    A_(f"- **Cold first-call sums (11 inputs):** V0 {c01:.1f} s (start1) / {c02:.1f} s (start2); V1 {c11:.1f} s / {c12:.1f} s. Max per-latent first call: V0 {m01:.1f} / {m02:.1f} s; V1 {m11:.2f} / {m12:.2f} s. Default-find cold start is the dominant V0 cost; reusing the isolated V0 find-db in start2 only cut it modestly ({c02:.0f} s vs {c01:.0f} s).")
     A_("")
     A_("### 3.3 Memory and WDDM shared memory")
     A_("")
@@ -195,6 +233,9 @@ def main():
     A_("")
     if W.get("combined"):
         A_(f"Combined WDDM peak over all four runs: dedicated {W['combined']['dedicated_max_gib']} GiB, shared {W['combined']['shared_max_gib']} GiB, committed {W['combined']['committed_max_gib']} GiB.")
+    _mins = [v.get('dedicated_min_bytes') for v in W.get('runs', {}).values() if v.get('samples') and v.get('dedicated_min_bytes')]
+    if _mins:
+        A_(f"Minimum dedicated usage observed inside the sampling windows: {min(_mins)/2**30:.2f}-{max(_mins)/2**30:.2f} GiB (desktop/other-process baseline). The peaks include that baseline and are not pure job-only VRAM. WDDM shared peak was {W['combined']['shared_max_gib']} GiB, i.e. small: the VAE phase stayed within dedicated VRAM.")
     A_("")
     A_("The v1.4 sysfs `mem_info_vram_used` counter is not exposed in this WSL2 boot (only the vgem DRM card exists), so `peak_vram_sysfs_bytes` is 0; peak VRAM is evidenced by the torch allocator counters and the `mem_get_info` sampler instead.")
     A_("")
@@ -214,9 +255,9 @@ def main():
         aud_r = 1.0  # dry-run guard: no real latents
     v1r = sum(tv["per_latent"][i]["V1_pooled_steady_gpu_median_s"] for i in reals)
     v0r = sum(tv["per_latent"][i]["V0_pooled_steady_gpu_median_s"] for i in reals)
-    A_(f"- This F03 measurement on the 8 real latents ({aud_r:.1f} s audio): V1 steady GPU = {v1r:.2f} s → {v1r / aud_r:.5f} s/audio-s ({100 * v1r / aud_r:.2f}% of audio); V0 steady GPU = {v0r:.2f} s → {v0r / aud_r:.5f} s/audio-s ({100 * v0r / aud_r:.2f}%).")
-    A_(f"- Measured V1 steady rate agrees with the formal v1.4 VAE decode share ({vd / audio:.5f} s/audio-s; formal includes cold/new-shape amortisation).")
-    A_(f"- Had the production path used V0 instead of V1 (scaling by the measured steady-state rate): VAE contribution would be ≈{v0r / aud_r:.4f} of audio → weighted whole-song RTF ≈ {rtf - vd / audio + v0r / aud_r:.4f} (vs measured {rtf:.4f}). This is a projection from the fixed-latent sample, not a re-run of the 384 songs.")
+    A_(f"- This F03 isolated steady-state measurement on the 8 real latents ({aud_r:.1f} s audio): V1 steady GPU = {v1r:.2f} s → {v1r / aud_r:.5f} s/audio-s ({100 * v1r / aud_r:.2f}% of audio); V0 steady GPU = {v0r:.2f} s → {v0r / aud_r:.5f} s/audio-s ({100 * v0r / aud_r:.2f}%).")
+    A_(f"- In-service vs isolated: the formal v1.4 ledger per-candidate vae_decode_seconds share (0.03537 s/audio-s, 3.54%) is {(vd / audio) / (v1r / aud_r):.1f}x our isolated V1 repeated-decode steady-state rate (0.01050 s/audio-s, 1.05%). The formal numbers are single-shot per-candidate decode timings in the loaded server process (per-shape first call / memory state); our steady numbers are repeated same-shape decodes. The v1.4 P0 same-shape steady decodes were 0.44-0.54 s for 1024 frames, matching our boundary_1024 V1 0.415 s, and the v1.4 formal spread is 2.7x across records; the v1.4 ledger is nevertheless the basis for the whole-song RTF contribution below.")
+    A_(f"- Projection if V0 replaced V1: (a) applying the measured {v0r / v1r:.2f}x steady-state ratio to the formal in-service VAE share: weighted RTF ≈ {rtf - vd / audio + (vd / audio) * (v0r / v1r):.4f}; (b) assuming isolated steady rates with no in-service penalty: ≈ {rtf - vd / audio + v0r / aud_r:.4f}. Both are projections from the fixed-latent sample, not a re-run of the 384 songs.")
     A_("")
     A_("## 5. Boundary tests (1023 / 1024 / 1025 frames)")
     A_("")
@@ -244,7 +285,7 @@ def main():
     A_("- Shared by both: legacy VAE weights sha256 `b6d28362…5044`, config sha256 `a5053282…038c`, `release_variant=legacy`, FP32 (`torch.float32`), `decode_core_frames=1024`, `decode_halo_frames=16` (required halo 12), 48 kHz stereo PCM24 FLAC, `SGLANG_USE_ROCM_CUDNN_BENCHMARK=0`, `torch.backends.cudnn.benchmark=False`, TF32/float32-matmul high precision disabled.")
     A_("- V0/V1 decode uses the same tiled algorithm as production `YuE2VAE.decode_tiled` (core 1024, halo 16, exact core crop): `v15_vae_worker.py:decode_tiled_gpu`, identical for both schemes.")
     A_("- V1 uses the formal v1.4 environment MIOpen caches; V0 uses an isolated F03 MIOpen find-db/kernel cache (`analysis/f03/miopen_cache_v0`) because default-find entries would otherwise pollute the shared FAST cache used by other v1.5 jobs. V0 start1 is therefore a true first-find cold start; V0 start2 reuses the V0 find-db.")
-    A_("- `V2` was investigated from the v1.4 config (FAST + `decode_tiles_stacked` batching); see §7 and `analysis/f03/v2_exploratory.txt`. It is not the production formal path and is not part of the V0/V1 verdict.")
+    A_("- `V2` (FAST + equal-shape tile batching via `decode_tiles_stacked`) was re-run as a 3-latent exploratory (start1, 2 reps: 1717f, 5922f, boundary_1024): speed ratio V2/V1 = 0.999x (no gain); outputs bit-identical for 1717f and boundary_1024, but 5922f differs (max_abs 5.33e-6, PCM24 differs) because batching changes FP32 summation order. V2 is not the production formal path and is not part of the V0/V1 verdict; see `analysis/f03/v2_exploratory.json`.")
     A_("")
     A_("### 6.2 Latents (frozen before any run)")
     A_("")
@@ -272,26 +313,33 @@ def main():
     A_("- raw worker results: `analysis/f03/runs/{V0,V1}/start{1,2}/worker_result.json` (+ `.npy` outputs, `.flac`, `worker.log`, `wddm_sampler.jsonl`, timestamps)")
     A_("- frozen latents/manifest: `analysis/f03/latents/`, `analysis/f03/latents_manifest.jsonl`, `analysis/f03/latents_public_manifest.json`")
     A_("- scripts: `scripts/v15_prepare_vae_latents.py`, `scripts/v15_vae_worker.py`, `scripts/v15_vae_run_one.sh`, `scripts/v15_analyze_vae.py`, `scripts/v15_vae_wddm_summary.py`, `scripts/v15_vae_report.py`")
-    A_("- summaries: `analysis/f03/timing_summary.json`, `analysis/f03/wddm_summary.json`")
+    A_("- summaries: `analysis/f03/timing_summary.json`, `analysis/f03/wddm_summary.json`, `analysis/f03/supp_per/supp_per_summary.json`, `analysis/f03/supp_per/supp_per_v0.json`, `analysis/f03/v2_exploratory.json`")
+    A_("- supplementary scripts: `scripts/v15_vae_supp_per.py` (frozen PER probe), `scripts/v15_vae_supp_update.py` (supplementary summary + VAE_NUMERICS update)")
     A_("")
     A_("## 7. Caveats")
     A_("")
     A_("1. **Cold start meaning.** V1 cold first-call is measured with the v1.4 production MIOpen caches already populated (a process-restart cold start, not a fresh-disk compile). V0 start1 runs with a fresh isolated find-db and therefore pays the full default MIOpen find. V0 start2 is warm-find-db. Per-latent `first_call_seconds` includes any new-shape find/compile encountered at that latent in that process.")
+    cs_bad = {}
+    for _v in ("V0", "V1"):
+        for _s in (1, 2):
+            _w = json.loads((A / "runs" / _v / f"start{_s}" / "worker_result.json").read_text())
+            cs_bad[f"{_v}_s{_s}"] = [r["id"] for r in _w["results"] if not r["cold_equal_to_steady"]]
+    A_("1b. **Cold first-call output hash.** V0 cold == steady for 11/11 latents in both starts. V1 cold != steady for 2/11 latents per start " + str(cs_bad) + " — a small (~1e-7 relative stats) first-call rounding difference; all steady reps and both starts agree bit-exactly. Steady-state outputs are the canonical comparison outputs in this report; cold outputs were hashed but not saved (no cold numerics table).")
     A_("2. **sysfs VRAM.** The v1.4 `/sys/class/drm/.../mem_info_vram_used` counter is absent in this WSL2 boot (only the `vgem` faux DRM card); kernel VRAM peaks come from `torch.cuda.max_memory_allocated/reserved` and a `torch.cuda.mem_get_info()` sampler, WDDM shared/dedicated from the Windows performance counters (1 Hz, coarse; includes desktop/other-process baseline, not dedicated VRAM).")
     A_("3. **Timing is single-GPU, sequential, under the shared GPU flock.** No other heavy GPU job was running during each timed window (flock), but WSL host/Windows state and thermal/clock conditions are uncontrolled; use medians and both starts, not single numbers.")
     A_("4. **V0 is the original MIOpen default-find reference, not a CPU/float64 mathematical reference.** It uses the same FP32 decoder and tiling, differing only in MIOPEN_FIND_MODE. It is the pre-existing v1.4 V0 definition (`run_vae_qualification.py`).")
-    A_("5. **V2 (FAST + tile batching) is exploratory only**; not part of the V0/V1 contract, not used by the formal production path.")
+    A_("5. **V2 (FAST + tile batching) is exploratory only**; 3-latent check: 0.999x speed ratio (no gain) and a small numeric difference on 5922f (max_abs 5.33e-6). Not part of the V0/V1 contract, not used by the formal production path; evidence `analysis/f03/v2_exploratory.json`.")
     A_("6. **Default VAE not tested** (only the formal production `YuE2-Vae-legacy`; the standard VAE is out of scope for F03).")
     A_("7. **Whole-song RTF contribution** is computed from the frozen v1.4 384-run ledger (read-only) and the fixed-latent timing sample; the V0 projection is an estimate, not a 384-song re-run.")
     A_("")
     if not N["pcm24_bit_identical_all"]:
-        A_("8. **PCM24 is not bit-identical.** Numeric tolerance pass does not equal lossless/non-inferior. The `vae_tolerance.json` supplementary fixed-evaluator paired validation was not executed; see §2.1.")
+        A_("8. **PCM24 is not bit-identical; supplementary frozen-PER validation executed (mixed).** Numeric tolerance pass does not equal lossless/non-inferior. The `vae_tolerance.json` supplementary fixed-evaluator (frozen PER) validation was executed (sec 2.1): 0/8 new ASR truncations, prompt 115 (fully paired) no winner flip, but prompt 105 flips c1->c0 because the v1.4 formal winner depended on a pre-existing 4/4 ASR-truncation outlier. The no-winner-flip clause is not cleanly satisfied.")
         A_("")
     A_("## 8. Gaps")
     A_("")
     gaps = []
     if not N["pcm24_bit_identical_all"]:
-        gaps.append("PCM24 not bit-identical: supplementary fixed-evaluator paired validation (score anomaly / winner flip beyond V0 repeat noise) not executed inside F03.")
+        gaps.append("Supplementary PER validation: 1/7 prompts (p105) truncation-driven winner flip; no-winner-flip clause not cleanly satisfied. No new ASR truncation under V0 (0/8).")
     gaps.append("V0 find-db is isolated (analysis/f03/miopen_cache_v0); re-running without isolation would alter the shared FAST MIOpen find-db.")
     gaps.append("WDDM shared memory sampled at 1 Hz only (v1.4 convention); peaks between samples can be missed.")
     for gtxt in gaps:

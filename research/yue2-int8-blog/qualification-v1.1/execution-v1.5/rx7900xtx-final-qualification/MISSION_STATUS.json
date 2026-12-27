@@ -1,7 +1,7 @@
 {
   "schema": "yue2-qualification-v1.5-status/1",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
-  "updated_utc": "2026-12-26T23:35:00Z",
+  "updated_utc": "2026-12-27T03:00:00Z",
   "phase": "PHASE1_EXECUTION_IN_PROGRESS",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "anchor_commit": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
@@ -10,17 +10,17 @@
     "DATA_INTEGRITY_PASS": "PASS",
     "HIP_GRAPH_PASS": "PASS",
     "DEEPSELECT_PASS": "PASS",
-    "VAE_NUMERICS_PASS": "PENDING",
-    "VAE_PERFORMANCE_MEASURED": "PENDING",
+    "VAE_NUMERICS_PASS": "FAIL",
+    "VAE_PERFORMANCE_MEASURED": "PASS",
     "INT8_HARDWARE_PASS": "PASS",
     "INT8_NUMERICS_PASS": "FAIL",
     "FORCED_REPLAY_PASS": "FAIL",
-    "NATIVE_PER_PASS": "PENDING",
+    "NATIVE_PER_PASS": "PASS",
     "ASR_REPRODUCIBILITY_RESOLVED": "PASS_WITH_SCOPE",
-    "Q3O_FULL_PASS": "BLOCKED",
+    "Q3O_FULL_PASS": "CANCELLED_BY_USER",
     "WSB_1920_PASS": "FAIL",
     "SELECTED_960_PASS": "FAIL",
-    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PENDING",
+    "PERFORMANCE_ATTRIBUTION_COMPLETE": "PASS",
     "BLOG_CLAIMS_AUDITED": "PASS",
     "GITHUB_PUBLISHED": "PASS",
     "REMOTE_VERIFIED": "PASS"
@@ -28,14 +28,14 @@
   "items": {
     "F01": "PASS",
     "F02": "PASS",
-    "F03": "RUNNING",
+    "F03": "FAIL",
     "F04": "FAIL",
-    "F05": "BLOCKED",
+    "F05": "PASS",
     "F06": "PASS_WITH_SCOPE",
-    "F07": "BLOCKED",
+    "F07": "CANCELLED_BY_USER",
     "F08": "FAIL",
     "F09": "FAIL",
-    "F10": "RUNNING",
+    "F10": "PASS",
     "F11": "PASS",
     "F12": "PENDING"
   },
@@ -44,7 +44,7 @@
     "generation_target": 384,
     "asr_repeats": 1536,
     "asr_target": 1536,
-    "asr_backend": "transformers-rocm-fallback",
+    "asr_backend": "native-vllm-rocm101-0.36.0",
     "candidate_metric_values": 1536,
     "candidate_metric_target": 1920,
     "selected_prompts": 192,
@@ -58,29 +58,43 @@
       "semantic_eos": 378,
       "semantic_cap": 6,
       "any_cap_candidates": 10,
-      "selected_capped": 3
+      "selected_capped": 2
     }
   },
-  "notes": "v1.5 snapshot 23:31Z: F11 deliverable set written (BLOG_*, AUTHOR_REVIEW, EVIDENCE_INDEX, TECHNICAL_BRIEF_EN, FINAL_REPORT_ZH, LIMITATIONS, REPRODUCE, WSB_FULL_RESULTS, FINAL_ACCEPTANCE). F02/F03/F10 still in flight; F12 lead-owned pending. Corrected audit finding: 376/384 ABC EOS, 378/384 semantic EOS, 10 generation-capped candidates (3 selected) - all 384 EOS/EOS is false. F02 PASS at 23:25Z (HIP graph + DeepSelect hook-level): 19 requests, 43701 AR replays observed==expected, 1216 NAR replays, 15/15 hook sites, 0 eager fallback; no kernel-level topk count. F05 update 23:22Z: single-audio native vLLM transcription proven after kv cap; NATIVE_PER_PASS= PENDING (was BLOCKED); gate counts 6 PASS / 4 FAIL / 1 BLOCKED / 6 PENDING / 1 PASS_WITH_SCOPE. F12 interim PASS: remote-verified commit 072621e1... (401 manifest entries, 0 mismatch, recompute equal); GITHUB_PUBLISHED/REMOTE_VERIFIED=PASS; interim snapshot to be superseded after F05/VAE/F10 updates. Gate counts 8 PASS / 4 FAIL / 1 BLOCKED / 4 PENDING / 1 PASS_WITH_SCOPE. F10 partial 23:32Z: 1024-budget group 10 pairs ratio 1.186345 (CI [1.184537,1.188321]); 2048/natural missing; gate PENDING.",
+  "notes": "v1.5 snapshot 2026-12-27T03:00Z. Gate counts 11 PASS / 1 PASS_WITH_SCOPE / 5 FAIL / 1 CANCELLED_BY_USER / 0 PENDING (18). F05 NATIVE_PER_PASS=PASS; F10 PERFORMANCE_ATTRIBUTION_COMPLETE=PASS with caveats; F03 VAE numeric thresholds PASS but VAE_NUMERICS_PASS=FAIL (strict) because the supplementary fixed-evaluator paired validation was EXECUTED and the frozen no-winner-flip clause is not cleanly satisfied (1/7 prompts: p105 c1→c0, pre-existing 4/4-truncation outlier B_p105_c0 formal PER 6.355→0.198 on V0 audio; 3/8 PER equal; 4/8 shift +0.13..+1.95 pp; 0/8 new ASR truncation); VAE_PERFORMANCE_MEASURED=PASS (14.83× steady-state; V1 0.01050 s/audio-s; VAE contribution 0.0360 RTF). Q3O_FULL_PASS=CANCELLED_BY_USER; WSB_1920_PASS/SELECTED_960_PASS remain FAIL. Last remote verification 072621e1 is pre-native/pre-F10/pre-VAE and superseded; lead must re-commit/re-manifest/re-verify.",
   "gate_counts": {
-    "PASS": 8,
-    "FAIL": 4,
-    "BLOCKED": 1,
-    "PENDING": 4,
+    "PASS": 11,
     "PASS_WITH_SCOPE": 1,
+    "FAIL": 5,
+    "CANCELLED_BY_USER": 1,
     "total": 18
   },
-  "snapshot_utc": "2026-12-26T23:35:00Z",
+  "snapshot_utc": "2026-12-27T03:00:00Z",
   "headline": {
     "offline_weighted_rtf": 0.93815195,
     "rtf_p50": 0.910882,
     "rtf_p95": 1.106166,
     "rtf_lt1": 308,
-    "all384_micro_per_pct": 37.616932,
-    "selected192_micro_per_pct": 17.406889,
-    "selected192_songbench": 6.716364,
-    "selected192_muq_mulan": 0.504464,
-    "selected192_allmusiccaps": 0.410076
+    "all384_micro_per_pct": 17.755349394949423,
+    "all384_songbench": 6.709829833003737,
+    "all384_muq_mulan": 0.5011635964813953,
+    "all384_allmusiccaps": 0.40575450029064086,
+    "selected192_micro_per_pct": 8.410751010566626,
+    "selected192_songbench": 6.720979255224978,
+    "selected192_muq_mulan": 0.5037604446988553,
+    "selected192_allmusiccaps": 0.4098971752464422,
+    "fallback_reference": {
+      "all384_micro_per_pct": 37.616932390352716,
+      "selected192_micro_per_pct": 17.406889259949327,
+      "path": "v14_fallback_inherited/"
+    },
+    "native_vs_fallback": {
+      "text_exact": 4,
+      "per_exact": 7,
+      "native_better": 360,
+      "native_worse": 17,
+      "equal": 7
+    }
   },
   "judgements": {
     "ENGINEERING_BLOG_READY": "YES_WITH_SCOPE",
@@ -90,17 +104,146 @@
   "flags": {
     "int8_numeric_gate": "FAIL",
     "forced_replay": "FAIL",
-    "native_per": "PENDING: single-audio native transcription proven after kv_cache_memory_bytes=2.5e9 fix (B_p108_c1, 215 tokens, native PER 0.02075 vs fallback 0.06415, not transcript-identical); formal 1536 native PER pending (0/1536); all ledger ASR = transformers-rocm-fallback",
-    "q3o": "BLOCKED",
+    "native_per": "PASS: 1536/1536 native rows, 0 errors, all-4-identical 384/384 (vLLM 0.36.0+rocm101; sequential max_num_seqs=1; kv cap 2.5e9; sdk prompt); 23:35:27Z->00:54:35Z (4748 s; mean 2.97 s/call); all-384 micro PER 17.755349%, selected-192 8.410751%; native NOT transcript-identical to fallback (new independent PER protocol).",
+    "q3o": "CANCELLED_BY_USER: user decision 2026-12-27T02:38:51Z due to insufficient VRAM; Q3O 0/384; evidence archived; no zero-fill; no further Q3O work. WSB_1920_PASS and SELECTED_960_PASS remain FAIL.",
     "wsb_1920": "FAIL",
     "selected_960": "FAIL",
-    "vllm_status": "vLLM 0.36.0+rocm101 built; Qwen3-ASR loaded 83.17 s; first-audio conv2d hipErrorInvalidValue (20/20) fixed via kv_cache_memory_bytes=2.5e9; single native transcript B_p108_c1 proven; formal 1536 pending",
+    "vllm_status": "native PER PASS (vLLM 0.36.0+rocm101, not 0.19.1); 1536/1536 native ASR repeats; sequential; kv cap 2.5e9; sdk prompt; run 23:35:27Z-00:54:35Z; native better 360/worse 17/equal 7; fallback reference retained at v14_fallback_inherited/.",
     "asr_reproducibility": "attributed to evaluator patch 0011 batch 8->1 + near-tie; full-env D1/D2 reproduce v1.4 8/8; not remediated",
     "f02_progress": "PASS at 23:25Z: 19/19 instrumented requests reconciled; AR 43701/43701; NAR 1216/1216; 51/51 topk calls; 8 AR captures 8/8; 0 eager fallback; instrumentation output bit-identical (short, zh_full); hook digest c090b684...",
-    "f03_progress": "V1 start1 completed 23:35:27Z (rc=0); V1 start2 / V0 runs / analysis pending; smoke boundary1024 cold 4.136 s / steady 0.412 s / write 0.063 s.",
-    "f10_progress": "PARTIAL: 1024-budget group completed 23:32:45Z (10 pairs, ratio-of-sums 1.186345, CI [1.184537,1.188321], 10/10>1); 2048 (0/5) and natural (0/8) missing; forced replay null; semantic tokens differ 10/10; gate PENDING. Next lock f05_batch_validation (23:32:13Z).",
-    "f05_native": "f05_native_per_seq1536 acquired lock 23:35:27Z (sequential mode after batch4 validation rejected: batch4_eq_seq has one mismatch); formal 1536 in progress; single-audio proof already recorded."
+    "f03_progress": "SUPPLEMENTARY EXECUTED 02:57Z: frozen WSB PER paired validation 3/8 slots equal, 4/8 shift +0.13..+1.95 pp, 0/8 new ASR truncation, 1/7 prompts winner FLIP (p105 c1→c0; pre-existing v1.4 4/4-truncation outlier B_p105_c0 6.355→0.198 on V0 audio); no-winner-flip clause NOT cleanly satisfied → VAE_NUMERICS_PASS=FAIL (strict; numeric thresholds PASS). VAE_PERFORMANCE_MEASURED=PASS (14.83× steady-state; V0 473.47 s→V1 31.92 s; V1 0.01050 s/audio-s; VAE contribution 0.0360 RTF).",
+    "f10_progress": "PASS (01:58Z): 23 pairs / 46 members / 15 sessions / 0 failed; 46/46 dispatch proof. 1024 1.1863x [1.1845,1.1883] clear; 2048 1.1491x [0.9995,1.2861] includes 1.0 -> no clear speedup; natural 1.0955x [1.0152,1.1879] length-confounded (B +3.6% tokens, +4.0% audio); overall stratified 1.1134x [1.0497,1.1858]; forced replay R_legacy/B 1.1912x, R_exact/B 1.4111x; R_exact arm NOT measured.",
+    "f05_native": "native run complete: 1536/1536 rows, 0 errors; all-4-identical 384/384; batch4 validation rejected -> sequential max_num_seqs=1; mean 2.97 s/call; 640,396 tokens."
   },
   "remote_verified_commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
-  "remote_verified_utc": "2026-12-26T23:27:12Z"
+  "remote_verified_utc": "2026-12-26T23:27:12Z",
+  "remote_verify_scope": "PRE-NATIVE (072621e1; 401 entries); superseded by native switch; re-verify final.",
+  "f10": {
+    "status": "PASS",
+    "gate": "PERFORMANCE_ATTRIBUTION_COMPLETE",
+    "pairs": 23,
+    "members": 46,
+    "sessions": 15,
+    "failed_attempts": 0,
+    "dispatch_proof_ok_rows": 46,
+    "groups": {
+      "1024": {
+        "n": 10,
+        "speedup": 1.186345,
+        "ci95": [
+          1.184537,
+          1.188321
+        ],
+        "clear": true
+      },
+      "2048": {
+        "n": 5,
+        "speedup": 1.149103,
+        "ci95": [
+          0.999499,
+          1.286072
+        ],
+        "clear": false
+      },
+      "natural": {
+        "n": 8,
+        "speedup": 1.095524,
+        "ci95": [
+          1.015176,
+          1.187881
+        ],
+        "length_confounded": true
+      },
+      "overall_stratified": {
+        "n": 23,
+        "speedup": 1.113391,
+        "ci95": [
+          1.049659,
+          1.185843
+        ]
+      }
+    },
+    "forced_replay": {
+      "steps": 9435,
+      "R_legacy_over_B": 1.191236,
+      "R_exact_over_B": 1.411092
+    }
+  },
+  "gate_status_note": "FINAL_ACCEPTANCE.gate_status records the same Q3O decision as CANCELLED with user_cancellation; this status file writes CANCELLED_BY_USER per the user instruction.",
+  "user_cancellation": {
+    "recorded_utc": "2026-12-27T02:38:51.038Z",
+    "scope": "F07 Q3O-related work (Qwen3-Omni-30B-A3B judge scoring)",
+    "decision": "cancelled by user due to insufficient VRAM",
+    "effects": [
+      "no further Q3O GPU work",
+      "Q3O_FULL_PASS=CANCELLED_BY_USER (FINAL_ACCEPTANCE gate_status: CANCELLED; not PASS)",
+      "WSB_1920_PASS and SELECTED_960_PASS remain FAIL because Q3O 0/384",
+      "Q3O artifacts retained as archive, zero_filled=false"
+    ]
+  },
+  "vae": {
+    "status": "COMPLETE",
+    "completed_utc": "2026-12-27T02:48:25Z",
+    "VAE_NUMERICS_PASS": "FAIL",
+    "VAE_PERFORMANCE_MEASURED": "PASS",
+    "start_pairs": 44,
+    "inputs": 11,
+    "v1_equals_v14_formal_hashes": 8,
+    "pcm24_bit_identical": false,
+    "flac_bit_identical": false,
+    "supplementary_fixed_evaluator_paired_validation": "EXECUTED: 3/8 slots PER equal; 4/8 shift +0.13..+1.95 pp; 0/8 new ASR truncation; 1/7 prompts winner FLIP p105 c1→c0 (B_p105_c0 formal PER 6.355 → 0.198 on V0 audio); fully paired p115 no flip",
+    "worst": {
+      "max_abs": 0.000024244,
+      "nrmse": 0.0000020729,
+      "snr_db": 113.67,
+      "multires_logmag_nrmse": 0.0000014946,
+      "peak_rel": 9.5439e-7,
+      "rms_rel": 6.1642e-9,
+      "silence": 5.3778e-7,
+      "clip": 0
+    },
+    "speedup": {
+      "steady_combined": 14.83,
+      "start1": 14.78,
+      "start2": 14.89,
+      "V0_s": 473.47,
+      "V1_s": 31.92,
+      "audio_s": 1524.9,
+      "V1_s_per_audio_s": 0.0105,
+      "V0_s_per_audio_s": 0.15551,
+      "cold_first_latent_V0_s": 133.64,
+      "cold_first_latent_V1_s": 4.55,
+      "peak_torch_reserved_gib": 11.87,
+      "wddm_dedicated_peak_gib": 12.773,
+      "wddm_shared_peak_gib": 0.403
+    },
+    "whole_song": {
+      "weighted_rtf": 0.9382,
+      "vae_decode_s": 3067.98,
+      "vae_decode_pct_audio": 3.54,
+      "rtf_excl_vae": 0.9021,
+      "vae_contribution": 0.036
+    },
+    "files": [
+      "VAE_NUMERICS.json",
+      "VAE_QUALIFICATION.md",
+      "VAE_TIMING_RAW.csv",
+      "VAE_PCM24_COMPARISON.csv",
+      "VAE_BOUNDARY_TESTS.json"
+    ],
+    "VAE_NUMERICS_VERDICT": "numeric thresholds PASS; gate FAIL (strict) because supplementary no-winner-flip clause not cleanly satisfied",
+    "supplementary_files": [
+      "analysis/f03/supp_per/supp_per_summary.json",
+      "analysis/f03/supp_per/supp_per_v0.json",
+      "analysis/f03/supp_per/supp_per_v0.json"
+    ],
+    "supplementary_status": "EXECUTED_MIXED_P105_TRUNCATION_FLIP",
+    "supplementary_winner_flip": {
+      "prompt": 105,
+      "from": "c1",
+      "to": "c0",
+      "driver": "pre-existing v1.4 4/4-truncation outlier B_p105_c0: formal PER 6.355 -> 0.198 on V0 audio",
+      "count": "1/7 prompts"
+    }
+  }
 }

@@ -32,8 +32,7 @@
    "B_p164_c1"
   ],
   "selected_any_cap": [
-   "B_p113_c0",
-   "B_p118_c0",
+   "B_p113_c1",
    "B_p164_c1"
   ],
   "peak_memory_mb": {
@@ -48,58 +47,44 @@
  "asr": {
   "rows": 1536,
   "backends": [
-   "transformers-rocm-fallback"
+   "native-vllm-rocm101-0.36.0"
   ],
   "finish_reason": {
-   "length": 80,
-   "stop": 1456
+   "length": 32,
+   "stop": 1504
   },
-  "truncated_repeats": 80,
-  "truncated_slots": 20,
+  "truncated_repeats": 32,
+  "truncated_slots": 8,
   "truncated_slots_list": [
    "B_p012_c0",
-   "B_p012_c1",
-   "B_p021_c1",
-   "B_p042_c0",
-   "B_p045_c0",
    "B_p053_c0",
-   "B_p056_c1",
-   "B_p066_c0",
-   "B_p088_c1",
    "B_p090_c0",
-   "B_p090_c1",
-   "B_p101_c1",
-   "B_p103_c1",
-   "B_p105_c0",
-   "B_p105_c1",
-   "B_p124_c0",
-   "B_p151_c1",
-   "B_p164_c0",
-   "B_p173_c0",
-   "B_p187_c1"
-  ],
-  "empty_repeats": 36,
-  "empty_slots": 9,
-  "empty_slots_list": [
-   "B_p085_c1",
+   "B_p101_c0",
    "B_p103_c0",
-   "B_p118_c0",
-   "B_p118_c1",
+   "B_p105_c1",
+   "B_p135_c0",
+   "B_p139_c1"
+  ],
+  "empty_repeats": 16,
+  "empty_slots": 4,
+  "empty_slots_list": [
    "B_p120_c0",
    "B_p120_c1",
    "B_p125_c1",
-   "B_p133_c1",
    "B_p188_c1"
   ],
   "selected_all4_truncated": [
-   "B_p012_c0",
-   "B_p090_c1",
-   "B_p103_c1",
-   "B_p105_c1",
-   "B_p173_c0"
+   "B_p103_c0",
+   "B_p139_c1"
   ]
  },
  "winner_changes": {
+  "schema": "native",
+  "total": 192,
+  "flip_fallback_to_native": 55,
+  "flip_v13_to_native": 79
+ },
+ "winner_changes_fallback_old": {
   "total": 56,
   "both_audio_identical": 2,
   "same_audio_flips": [

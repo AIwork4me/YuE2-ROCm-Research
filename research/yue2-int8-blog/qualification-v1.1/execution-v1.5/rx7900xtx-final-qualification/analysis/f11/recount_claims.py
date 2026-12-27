@@ -19,7 +19,14 @@ def main():
     em = [r for r in asr if r["empty"]]
     trslots = sorted({r["slot_id"] for r in tr}); emslots = sorted({r["slot_id"] for r in em})
     wc = list(csv.DictReader(open(E/"winner_changes.csv")))
-    both = [r for r in wc if r["both_candidates_audio_identical"] == "True"]
+    wc_fb = list(csv.DictReader(open(E/"v14_fallback_inherited"/"winner_changes.csv")))
+    if wc and "flip_fallback_to_native" in wc[0]:
+        wc_summary = {"schema":"native","total":len(wc),
+            "flip_fallback_to_native":sum(1 for r in wc if r["flip_fallback_to_native"].strip()=="True"),
+            "flip_v13_to_native":sum(1 for r in wc if r["flip_v13_to_native"].strip()=="True")}
+    else:
+        wc_summary = {"schema":"fallback_old","total":len(wc)}
+    both_fb = [r for r in wc_fb if r["both_candidates_audio_identical"] == "True"]
     out = {
       "generation": {"rows": len(gen), "unique_slots": len({r["slot_id"] for r in gen}),
         "status_counts": {s: sum(1 for r in gen if r["status"] == s) for s in sorted({r["status"] for r in gen})},
@@ -36,8 +43,9 @@ def main():
         "truncated_repeats": len(tr), "truncated_slots": len(trslots), "truncated_slots_list": trslots,
         "empty_repeats": len(em), "empty_slots": len(emslots), "empty_slots_list": emslots,
         "selected_all4_truncated": sorted(set(trslots) & sel_ids)},
-      "winner_changes": {"total": len(wc), "both_audio_identical": len(both),
-        "same_audio_flips": [{"prompt_index": r["prompt_index"], "flip_to": r["flip_to"]} for r in both]}}
+      "winner_changes": wc_summary,
+      "winner_changes_fallback_old": {"total": len(wc_fb), "both_audio_identical": len(both_fb),
+        "same_audio_flips": [{"prompt_index": r["prompt_index"], "flip_to": r["flip_to"]} for r in both_fb]}}
     print(json.dumps(out, indent=1))
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # REPRODUCE — v1.5 evidence: paths, commands, data availability, costs
 
-**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-26T23:25Z (F02 addendum).
+**Campaign:** `YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION` · **Snapshot:** 2026-12-27T03:00Z (F03 VAE supplementary executed: VAE_NUMERICS_PASS=FAIL; Q3O cancelled by user; F10 complete; native-PER switch; F02/F05/F12 retained).
 
 This is a reviewer-facing reproduction guide. All commands are for WSL2 Ubuntu 24.04 on the RX 7900 XTX host. Paths use:
 
@@ -31,11 +31,16 @@ cd /home/rocm/yue2-int8-blog-1.4/repo
 sha256sum -c "$E/MANIFEST_SHA256.txt" | tail -3
 cd $E
 
-# 2) independent CPU recompute from raw v1.4 ledgers (all counts, selection, aggregates, bootstrap)
-python3 scripts/v15_independent_recompute.py \
-  --root "$D" --outdir "$E" --boot 20000 --seed 74074 --tag v15 --allow-partial
-  # -> INDEPENDENT_RECOMPUTE.json, WSB_STATISTICS.json, WSB_BOOTSTRAP_CI.csv, bootstrap_rows.json
-  # expected verdict: PASS_4_OF_5_NO_Q3O; n_errors: 0
+# 2) independent CPU recompute from the FINAL NATIVE-vLLM ledgers at E root
+#    (needs numpy; use runtime-rocm101 venv python if system python lacks numpy)
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3 scripts/v15_independent_recompute.py \
+  --root "$E" --outdir "$E/analysis/f11/recompute_check" \
+  --languages "$D/protocol/targets_languages.json" --slots "$D/protocol/wsb_slots_B_384.csv" \
+  --boot 20000 --seed 74074 --tag v15 --allow-partial
+  # -> check the copy, compare with root INDEPENDENT_RECOMPUTE.json / WSB_STATISTICS.json / WSB_BOOTSTRAP_CI.csv
+  # expected: verdict PASS_4_OF_5_NO_Q3O, n_errors 0, metric_rows 1536, PER rows 384,
+  #           asr_backends ["native-vllm-rocm101-0.36.0"]
+# fallback reference only: use --root "$E/v14_fallback_inherited" (same expected verdict; PER 384)
 
 # 3) RTF recompute from raw generation rows
 python3 scripts/v15_rtf_recompute.py --d-dir "$D" \
@@ -43,7 +48,7 @@ python3 scripts/v15_rtf_recompute.py --d-dir "$D" \
 # expected: weighted RTF 0.93815195; P50 0.910882; P95 1.106166; RTF<1 308/384
 ```
 
-If `--outdir "$E"` is used, the four recompute outputs are overwritten with newly computed copies; compare their sha256 with `MANIFEST_SHA256.txt` before/after. The captured run used those names and values.
+The root `INDEPENDENT_RECOMPUTE.json` was produced by the lead on the fixed native dataset at 00:57:46Z: verdict PASS_4_OF_5_NO_Q3O, n_errors 0, counts 384 / 1536 / 1536 / 192 / 0, `asr_backends` = `native-vllm-rocm101-0.36.0`. An intermediate root `metric_results_B.jsonl` briefly had 4 copies of each PER row (2688 rows; recompute FAIL, 1153 duplicate errors); it was fixed to 1536 rows (384 PER), sha256 `f466504b…` == `native_v15/metric_results_B.jsonl`. If your recompute shows metric_rows=2688, you have a pre-fix copy. My clean rerun is `analysis/f11/native_recompute_clean/`; its WSB_STATISTICS.json and WSB_BOOTSTRAP_CI.csv are byte-identical to root.
 
 ## 2. Environment: activate and re-verify (GPU)
 
@@ -65,12 +70,12 @@ scripts/v15_gpu_run.sh envverify \
 | family | entry point | inputs | outputs |
 |---|---|---|---|
 | F02 HIP graph replay hooks | `analysis/f02/f02_graph_runner.py`, then `analysis/f02/f02_analyze.py`; launcher `v15ops/graph_f02_matrix.sh` | instrumented server, 6-shape matrix + ≥8 consecutive | `analysis/f02/raw/graph_replay_events_instrumented.jsonl`; `HIP_GRAPH_VERIFICATION.json/.md`; `GRAPH_REPLAY_EVENTS.jsonl`; `GRAPH_REQUEST_RECONCILIATION.csv`; `DEEPSELECT_VERIFICATION.md` |
-| F03 VAE V0/V1 | `scripts/v15_vae_worker.py`, `scripts/v15_vae_run_one.sh`, `scripts/v15_analyze_vae.py` | 10 latents in `analysis/f03/latents/` (boundary 1023/1024/1025 + 7 real) | `VAE_NUMERICS.json`, `VAE_QUALIFICATION.md`, `VAE_TIMING_RAW.csv`, `VAE_PCM24_COMPARISON.csv`, `VAE_BOUNDARY_TESTS.json` |
+| F03 VAE V0/V1 | `scripts/v15_vae_worker.py`, `scripts/v15_vae_run_one.sh`, `scripts/v15_analyze_vae.py` | 11 latents in `analysis/f03/latents/` (boundary 1023/1024/1025 + 8 real) | `VAE_NUMERICS.json`, `VAE_QUALIFICATION.md`, `VAE_TIMING_RAW.csv`, `VAE_PCM24_COMPARISON.csv`, `VAE_BOUNDARY_TESTS.json` |
 | F04 INT8 numerics | `analysis/f04/f04_isolated_corrected_verify.py`, `f04_extended_verify.py`, `f04_replay_compare.py`, `f04_build_before_after.py` | captured activations (`analysis/f04/captured_x_u16.npy`, block_level.npz), forced replay state | `NUMERICAL_QUALIFICATION.md`, `INT8_NUMERICS_BEFORE_AFTER.json`, `INT8_LAYER_ERROR.csv`, `INT8_FIRST_DIVERGENCE.json`, `FORCED_REPLAY_R_B.json`, `INT8_ISA_VERIFICATION.json` |
-| F05 native vLLM | `analysis/f05/f05_runtime_verify.py`, `f05_engine_probe.py`, `scripts/run_native_per_v15.py` | `runtime-vllm101`, frozen Qwen3-ASR snapshot, `analysis/f05/probe_wavs/*.npy` | `VLLM_RUNTIME_VERIFICATION.json`, `VLLM_ROCM_BUILD.md`, `analysis/f05/probe_raw.jsonl`, `probe_run.log` |
+| F05 native vLLM | `analysis/f05/f05_runtime_verify.py`, `f05_engine_probe.py`, `scripts/run_native_per_v15.py`, `analysis/f05/f05_native_per_report.py` | `runtime-vllm101`, frozen Qwen3-ASR snapshot, `analysis/f05/native_wavs_manifest.json`, `analysis/f05/native_tasks.jsonl` | `NATIVE_PER_QUALIFICATION.json` (PASS), `NATIVE_PER_RUN_LOG.md`, `asr_repeats_native_B.jsonl`, `asr_native_per_candidates.csv`, `analysis/f05/native_*`, `BATCH_VALIDATION_RESULT.md` |
 | F06 ASR audit/reproducibility | `analysis/f06/f06_asr_probe.py`, `f06_build_tables.py`, `f06_compare_experiments.py` | D/H ledgers; D per-candidate MP3s; frozen evaluator | `ASR_CROSS_PLATFORM_AUDIT.csv`, `ASR_TRUNCATION_ANALYSIS.csv`, `ASR_DIFFERENCE_RCA.md`, `PER_REPRODUCIBILITY.md`, `analysis/f06/experiments/*.json` |
 | F07 Q3O | `scripts/q3o_single_v15.py`, `scripts/q3o_rocm_engine_v15.py`, `scripts/q3o_after_probe.py` | Qwen3-Omni-30B-A3B-Instruct; B_p020_c1 audio; frozen scorer | `Q3O_CAPACITY_RCA.md`, `Q3O_PLACEMENT_VERIFICATION.json`, `Q3O_COVERAGE.json` |
-| F08/F09 WSB | `scripts/v15_independent_recompute.py` | whole v1.4 ledgers | `INDEPENDENT_RECOMPUTE.json`, `WSB_STATISTICS.json`, `WSB_BOOTSTRAP_CI.csv` |
+| F08/F09 WSB | `scripts/v15_independent_recompute.py` | native-vLLM ledgers at E root (`asr_repeats_B.jsonl` etc); fallback reference `v14_fallback_inherited/` | `INDEPENDENT_RECOMPUTE.json`, `WSB_STATISTICS.json`, `WSB_BOOTSTRAP_CI.csv`, `WSB_FULL_RESULTS.md` |
 | F10 RTF / R-B | `scripts/v15_rtf_recompute.py`; `scripts/f10_ablation_driver.py`, `scripts/f10_analysis.py` | `generation_runs_B.jsonl`; ablation run | `RTF_FULL_384.csv`, `PERFORMANCE_BREAKDOWN.md`; `PERFORMANCE_ABLATION_R_B.md`, `PERFORMANCE_PAIRS.csv`, `PERFORMANCE_RAW.jsonl`, `PERFORMANCE_CI.json` |
 | F11 docs / claims | this deliverable set | all evidence | `BLOG_CLAIMS.md`, `FINAL_ACCEPTANCE.json`, `EVIDENCE_INDEX.md`, ... |
 | F12 publish | lead: `scripts/v15_build_publication_manifest.py`, `scripts/v15_secret_scan.py` | E | `MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`, `REMOTE_VERIFICATION.json` |
@@ -118,24 +123,28 @@ Retry after the initial first-audio `F.conv2d` `hipErrorInvalidValue` (20/20 pro
 $R/venv/bin/python $E/analysis/f05/f05_engine_probe.py --out $E/analysis/f05/probe_retry.jsonl --slot B_p108_c1 --variants sdk --kv-cache-memory-bytes 2500000000
 ```
 
-Result: single-audio native transcription succeeds — B_p108_c1 (132.24 s, EN), 215 tokens, finish=stop, 5.037 s, native PER 0.02075 (11/530) vs fallback 0.06415; not transcript-identical. `NATIVE_PER_QUALIFICATION.json` verdict = `PENDING_FULL_1536`; formal 1536 native PER has not been run (0/1536). `scripts/run_native_per_v15.py` already includes the kv cap and is the resumable runner for the 1536 rows (`--phase all`). Rebuild of the vLLM env (if needed): `uv python install 3.14 --no-bin`; `uv venv --python 3.14 --seed --managed-python runtime-vllm101/venv`; `uv pip install --python runtime-vllm101/venv/bin/python vllm --extra-index-url https://wheels.vllm.ai/rocm/ --upgrade`. Reference: `VLLM_ROCM_BUILD.md` §2–4; 254 packages / 22 GB; wheel `vllm-0.36.0+rocm101-cp314…whl` sha `efe645db…`, source commit `770a0d5e…`. Do not install ROCm 7.x; do not call 0.36.0 "0.19.1".
+Result after the kv-cap fix: single-audio native transcription succeeds — B_p108_c1 (132.24 s, EN), 215 tokens, finish=stop, 5.037 s, native PER 0.02075 (11/530) vs fallback 0.06415; not transcript-identical. Batch4 validation was rejected (batch4_eq_seq [T,T,F,T]); the formal run used sequential max_num_seqs=1. `f05_native_per_seq1536` ran 23:35:27Z→00:54:35Z: **1536/1536 native rows, 0 errors, all-4-identical 384/384**, mean 2.97 s/call, 640,396 tokens → `NATIVE_PER_QUALIFICATION.json` verdict `PASS` (`gate_met` true), `NATIVE_PER_RUN_LOG.md`, `asr_repeats_native_B.jsonl`, `asr_native_per_candidates.csv`. `scripts/run_native_per_v15.py` is the resumable runner (`--phase all`) and already includes the kv cap. Rebuild of the vLLM env (if needed):
 
-### F07 Q3O capacity path (GPU; not completed at snapshot)
+### F07 Q3O capacity path — CANCELLED_BY_USER (archived capacity evidence only)
+
+**2026-12-27T02:38:51Z:** the user cancelled all Q3O-related work due to insufficient VRAM. Do not re-queue these commands; Q3O stays 0/384 (no zero-fill), evidence is archived, and `Q3O_FULL_PASS`=CANCELLED_BY_USER (FINAL_ACCEPTANCE gate_status: `CANCELLED`). `WSB_1920_PASS` / `SELECTED_960_PASS` remain FAIL.
+
+The commands below are retained for archive only (not to be run):
 
 ```bash
-# 13/35 layered load test (passed): see logs/q3o/q3o_load_test.log
-# single-audio disk-hybrid probe for B_p020_c1 (pending at snapshot):
+# 13/35 layered load test (passed; archive): see logs/q3o/q3o_load_test.log
+# single-audio disk-hybrid probe (never completed; Q3O work cancelled):
 scripts/v15_gpu_run.sh q3o-single-probe scripts/q3o_run_single.sh
-python3 scripts/q3o_after_probe.py    # records probe output/coverage
+python3 scripts/q3o_after_probe.py    # would record probe output/coverage
 ```
 
 Frozen constraints: Qwen3-Omni-30B-A3B-Instruct @26291f79…, bf16, sdpa, full audio, deterministic top-k, greedy max_tokens 1024, eos 151645; only placement may change. Planner: `13 resident / 35 streamed` at free 23.48 GiB. See `Q3O_CAPACITY_RCA.md`, `Q3O_EXECUTION_PLAN.json`, `Q3O_PLACEMENT_VERIFICATION.json`.
 
-### F02 (PASS) / F10 1024 partial (gate PENDING) / F03 (in-flight)
+### F02 (PASS) / F10 (PASS, with caveats) / F03 VAE (numeric thresholds PASS; gate FAIL; performance PASS)
 
 - F02 (PASS, hook-level): `analysis/f02/f02_graph_runner.py` runs the instrumented server; `analysis/f02/f02_analyze.py` builds `HIP_GRAPH_VERIFICATION.json/.md` and `DEEPSELECT_VERIFICATION.md` from `analysis/f02/raw/graph_replay_events_instrumented.jsonl`. Result: 19/19 requests reconciled; AR 43,701/43,701; NAR 1,216/1,216; topk 51/51; 15/15 hook sites; 8 AR captures 8/8; 0 eager fallback; hook digest `c090b684…`. The runner also runs a 5-request uninstrumented comparison (23:10–23:15Z) and reproduces: tokens/latent/audio sample data bit-identical. Do not derive replay counts from token counts; response labels are not evidence. No kernel-level topk count (torch.profiler CPU-only trace).
-- F03: `scripts/v15_vae_run_one.sh` runs one scheme/process (`V0` reference vs `V1` production); `scripts/v15_analyze_vae.py` builds the numeric/boundary/timing tables from `analysis/f03/runs/*/worker_result.json`; tolerances `$D/environment/vae_tolerance.json` (sha 87a29db3…). Latents: `analysis/f03/latents/` (10).
-- F10: `scripts/f10_ablation_driver.py` + `scripts/f10_analysis.py`; prereg `analysis/f10/ABLATION_PREREGISTRATION.json`; plan `slot_plan.json` (10 pairs at 1024, 5 at 2048, 8 natural pairs). R = original Python quantization (legacy); B = fused B0. Interleaved pairs, same everything else; speedup = ΣT_R/ΣT_B; paired median + bootstrap CI.
+- F03 VAE (numeric thresholds PASS; VAE_NUMERICS_PASS=FAIL strict; performance PASS): `scripts/v15_vae_run_one.sh` runs one scheme/process (`V0` reference vs `V1` production); `scripts/v15_analyze_vae.py` builds `VAE_NUMERICS.json`, `VAE_QUALIFICATION.md`, `VAE_TIMING_RAW.csv`, `VAE_PCM24_COMPARISON.csv`, `VAE_BOUNDARY_TESTS.json` from `analysis/f03/runs/*/worker_result.json`; tolerances `$D/environment/vae_tolerance.json` (sha 87a29db3…). Latents: `analysis/f03/latents/` (11 = 8 real + boundary 1023/1024/1025). Result: 44 V1×V0 start pairs; all 8 numeric thresholds PASS (worst max_abs 2.4244e-5, NRMSE 2.0729e-6, SNR 113.67 dB); repeatability 11/11; V1==v1.4 formal hashes for 8 real latents; V0↔V1 PCM24 NOT bit-identical (0/11; FLAC 0/11) → the supplementary fixed-evaluator paired validation was EXECUTED: 3/8 PER equal, 4/8 shift +0.13..+1.95 pp, 0/8 new ASR truncation, 1/7 prompts winner flip (p105 c1→c0; pre-existing v1.4 4/4-truncation outlier B_p105_c0 6.355→0.198 on V0 audio); no-winner-flip clause NOT cleanly satisfied → VAE_NUMERICS_PASS=FAIL (strict; numeric thresholds PASS); files `analysis/f03/supp_per/supp_per_summary.json`, `supp_per_v0.json`; performance 14.83× steady-state (V0 473.47 s→V1 31.92 s over 11 inputs; V1 0.01050 s/audio-s), VAE_PERFORMANCE_MEASURED=PASS.
+- F10 (PASS, with caveats): `scripts/f10_ablation_driver.py` + `scripts/f10_analysis.py` + `scripts/f10_report.py`; prereg `analysis/f10/ABLATION_PREREGISTRATION.json`; plan `slot_plan.json` (10 pairs at 1024, 5 at 2048, 8 natural pairs); results `PERFORMANCE_ABLATION_R_B.md`, `PERFORMANCE_CI.json`, `PERFORMANCE_PAIRS.csv`, `PERFORMANCE_RAW.jsonl`, `analysis/f10/F10_SUMMARY.json`. R = original Python quantization (legacy); B = fused B0. Interleaved pairs, same everything else; speedup = ΣT_R/ΣT_B; paired median + bootstrap CI (20000, seed 74074). Final result: 23 pairs / 46 members / 15 sessions / 0 failed; 1024 1.1863× [1.1845,1.1883] clear; 2048 1.1491× [0.9995,1.2861] **includes 1.0 → no clear speedup**; natural 1.0955× [1.0152,1.1879] but **length-confounded** (B +3.6% tokens, +4.0% audio); overall stratified 1.1134× [1.0497,1.1858], paired median 1.1846. Token counts equal only at 1024. Forced replay 9435 steps: R_legacy/B 1.1912×; R_exact/B 1.4111× (supporting only). R_exact extra arm NOT measured. Run: `bash scripts/v15_gpu_run.sh f10_run ...` then the pure-CPU `f10_analysis.py` + `f10_report.py`; see `PERFORMANCE_ABLATION_R_B.md` §11.
 
 ## 5. The 5.7 h single-config PER rerun (NOT done; costed, not performed)
 
@@ -156,7 +165,9 @@ What this would not establish: equality with H (W7900D absent); it would only gi
 | v1.5 recompute-only (CPU) | < a few minutes (independent recompute + RTF + manifest) |
 | environment re-verify (GPU) | ~2–5 min including fresh HIP compile + Triton + MIOpen |
 | full 384 generation | v1.4: 81,364.5 s successful client wall (22.60 h); 35.92 h active supervision, 43.68 h window; 248 batches; 35 supervisor starts |
-| single-config 384×4 PER rerun | **≈5.72 h** (20,577 s) serial |
+| single-config 384×4 fallback PER rerun (not done) | **≈5.72 h** (20,577 s) serial |
+| native vLLM 1536/1536 run | **4748 s (79 min 08 s)** on RX 7900 XTX; 1536 calls, mean 2.97 s/call, 640,396 generated tokens; 0 errors |
+| F10 R/B ablation | 23 pairs/46 members; sum client_wall 3,636.55 s; session wall 4,591.54 s; warmups 429.28 s; 15 sessions; 0 failed |
 | Q3O full 384 on 24 GB | not feasible with frozen engine; estimated 15–50 h even if disk path worked; needs ≥48 GB VRAM node (~6.33 h measured v1.3) or ≥~45–50 GiB host RAM |
 | vLLM 0.36 env | 254 packages, 22 GB venv + 22 GB uv cache; Python 3.14.0rc3 |
 | runtime-rocm101 | 13 GB |
@@ -177,9 +188,9 @@ What this would not establish: equality with H (W7900D absent); it would only gi
 - `torch.cuda` is a ROCm compatibility API here — never call it NVIDIA.
 - `wsb_eval` takes an exclusive lock; run one PER job at a time; the same single-GPU lock `$STATE/gpu.lock` serialises all heavy jobs.
 - Every GPU job must be run through `scripts/v15_gpu_run.sh`; the lock log is `state-v15/gpu_jobs.jsonl`.
-- Keep the full worker env for ASR reproduction: `OMP_NUM_THREADS=8`, `FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE`, wsb_eval cache/HF paths; without it, numbers differ deterministically (E1).
+- The full-worker-env condition (`OMP_NUM_THREADS=8`, `FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE`, wsb_eval cache/HF paths) applies to the **inherited v1.4 fallback ledger** only; without it, fallback numbers differ deterministically (E1). The final v1.5 PER is native vLLM (vLLM 0.36.0+rocm101, sequential, kv cap 2.5e9, sdk prompt).
 - v1.4/v1.3 are read-only; never overwrite their manifests. Rebuild a fresh manifest whenever a snapshot file changes.
-- Interim remote-verified commit: `072621e1bbd0e9052c74d68fc9cdf415906d9da2` (`REMOTE_VERIFICATION.json`, 23:27:12Z; 401 manifest entries, 0 mismatch, recompute equal, doc links 0 broken). After F05/VAE/F10 updates the lead must re-commit, re-manifest and re-verify; do not cite a stale commit.
+- Last remote-verified commit: `072621e1bbd0e9052c74d68fc9cdf415906d9da2` (`REMOTE_VERIFICATION.json`, 23:27:12Z; 401 entries, 0 mismatch, recompute equal, doc links 0 broken) — **pre-native/pre-F10**; the native-PER switch (00:57Z) and F10 completion (01:58Z) are not covered. Lead must re-commit, re-manifest and re-verify; do not cite a stale commit.
 
 ## 9. Minimum checks before publication review
 
@@ -187,7 +198,7 @@ What this would not establish: equality with H (W7900D absent); it would only gi
 2. `INDEPENDENT_RECOMPUTE.json` verdict `PASS_4_OF_5_NO_Q3O`, errors 0.
 3. `WSB_STATISTICS.json` counts: 384 / 1536 / 1536 / 192 / 0; selected 768/960; Q3O 0.
 4. `FINAL_ACCEPTANCE.json` gate verdicts consistent with this snapshot; no PASS where gate violates raw data.
-5. `BLOG_CLAIMS.md` §2 blocklist: grep the blog drafts for forbidden phrases ("lossless", "native vLLM", "1920", "960", "Q3O" as result, "all 384 EOS", "pure 24 GB", "endorsed").
+5. `BLOG_CLAIMS.md` §2 blocklist: grep the blog drafts for forbidden phrases ("lossless", "vLLM 0.19.1", "evaluator equivalence", "quality gain", "1920", "960", "Q3O" as result, "all 384 EOS", "pure 24 GB", "endorsed", "whole-song universally faster", "2048 clear speedup", "natural length-matched").
 6. `AUTHOR_REVIEW.md` §2 contribution boundary and §3 licenses.
 
-*Snapshot documents describe the state at 2026-12-26T23:25Z (F02 addendum; draft cut 23:00Z). If F03/F10/lead publication lands later, use the later evidence files and the updated FINAL_ACCEPTANCE.json + manifest.*
+*Snapshot documents describe the state at 2026-12-27T03:00Z (F03 VAE supplementary executed: VAE_NUMERICS_PASS=FAIL; Q3O cancelled by user; F10 complete; native-PER switch; F02/F05/F12 retained). If lead publication lands later, use the later evidence files and the updated FINAL_ACCEPTANCE.json + manifest.*

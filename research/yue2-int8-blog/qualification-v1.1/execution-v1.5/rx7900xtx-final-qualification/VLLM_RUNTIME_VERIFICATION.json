@@ -191,10 +191,19 @@
   "file": "analysis/f05/runtime_fingerprint.json"
  },
  "evidence_files": [
+  "NATIVE_PER_RUN_LOG.md",
   "VLLM_ROCM_BUILD.md",
+  "analysis/f05/BATCH_VALIDATION_RESULT.md",
+  "analysis/f05/NATIVE_VLLM_BATCH_PREREG.md",
   "analysis/f05/NATIVE_VLLM_PREREG.md",
+  "analysis/f05/batch_validation.json",
   "analysis/f05/f05_debug_conv.log",
   "analysis/f05/f05_debug_outcome.json",
+  "analysis/f05/native_engine_info.json",
+  "analysis/f05/native_formal_generate.log",
+  "analysis/f05/native_formal_score.log",
+  "analysis/f05/native_per_report.json",
+  "analysis/f05/native_raw_gen.jsonl",
   "analysis/f05/probe_compare.json",
   "analysis/f05/probe_manifest.json",
   "analysis/f05/probe_raw.jsonl",
@@ -206,10 +215,12 @@
   "analysis/f05/probe_run.log",
   "analysis/f05/runtime_verify.json",
   "analysis/f05/runtime_verify.log",
+  "asr_native_per_candidates.csv",
+  "asr_repeats_native_B.jsonl",
   "patches/f05_conv_contiguous.patch"
  ],
- "updated_utc": "2026-12-26T23:22:42Z",
- "verdict": "NATIVE_SINGLE_AUDIO_PROVEN_FULL_1536_PENDING",
+ "updated_utc": "2026-12-27T00:56:44Z",
+ "verdict": "PASS_NATIVE_PER_1536_OF_1536",
  "root_cause_and_fix": {
   "symptom": "torch.AcceleratorError: CUDA error: invalid argument (hipErrorInvalidValue) at qwen3_omni_moe_thinker.py:569 embed_audio_features F.conv2d(conv2d1) on padded_feature (225,1,128,100) bf16",
   "standalone_repro": "all conv2d shapes incl non-contiguous bf16, batch 8..224, fp32 PASS (analysis/f05/f05_debug_conv.log) -> not layout/dtype/shape",
@@ -246,5 +257,37 @@
    "per_exact": false,
    "note": "NOT transcript-identical on this 1 sample; native PER lower (0.02075 vs 0.06415)"
   }
+ },
+ "native_per_run": {
+  "verdict": "PASS",
+  "rows": "1536/1536",
+  "slots": "384/384",
+  "errors": 0,
+  "mode": "sequential max_num_seqs=1 (batch4 rejected after validation)",
+  "lock_acquired_utc": "2026-12-26T23:35:27Z",
+  "finished_utc": "2026-12-27T00:54:35Z",
+  "wall_s": 4748,
+  "engine_load_s": 18.05,
+  "generate_sum_elapsed_s": 4568.9,
+  "mean_s_per_call": 2.97,
+  "generated_tokens_total": 640396,
+  "audio_seconds_total": 346914.1,
+  "native_micro_per": 0.17755349394949424,
+  "fallback_micro_per": 0.37616932390352714,
+  "native_macro_mean_per": 0.18909304565465573,
+  "fallback_macro_mean_per": 0.38068457031493375,
+  "agreement": {
+   "text_exact": 4,
+   "hyp_phonemes_equal": 27,
+   "per_exact": 7,
+   "native_better": 360,
+   "native_worse": 17,
+   "equal": 7
+  },
+  "truncated_repeats_native": 32,
+  "truncated_repeats_fallback": 80,
+  "rows_file": "asr_repeats_native_B.jsonl",
+  "per_table": "asr_native_per_candidates.csv",
+  "run_log": "NATIVE_PER_RUN_LOG.md"
  }
 }
