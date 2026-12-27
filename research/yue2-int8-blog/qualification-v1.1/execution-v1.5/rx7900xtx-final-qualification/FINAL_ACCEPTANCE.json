@@ -7,10 +7,11 @@
     "v1_4": "2e3b34817af7a717ad1c84b81440eb70cf425c8a",
     "v1_3": "d09fc2a2fa4bee129b5c9b1243ccd59e6dd6204f",
     "v1_5_scaffold": "a60e2d233f239a6a568c12a30ee66bf6c7f296b0",
-    "v1_5_final_commit": "8f46265ab9bf1165f4e7742d127e98cab13a7a9e",
+    "v1_5_final_commit": "eac56d12d30222bc117a33845620f1bf304468bb",
     "pr55": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/55",
     "pr56": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/56",
-    "pr57": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57"
+    "pr57": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/57",
+    "v1_5_content_commit": "8f46265ab9bf1165f4e7742d127e98cab13a7a9e"
   },
   "status_legend": {
     "PASS": "evidence satisfies the gate; affirmative claim allowed with stated scope",
@@ -248,7 +249,7 @@
         "PUBLICATION_MANIFEST.json",
         "MANIFEST_SHA256.txt"
       ],
-      "detail": "INTERIM SNAPSHOT PASS (PRE-NATIVE): branch pushed; remote-verified commit 072621e1bbd0e9052c74d68fc9cdf415906d9da2; PR #57 draft; manifest 401 entries all sha-verified. The native-PER switch (00:57Z) and F05/VAE/F10 doc edits are NOT in this commit: the lead must re-commit, re-manifest and re-verify the final snapshot; this interim verification is superseded.",
+      "detail": "FINAL SNAPSHOT: branch validation/yue2-int8-v15-final-qualification pushed to GitHub; PR #57 draft (base = PR#56 branch); verified commit eac56d12d30222bc117a33845620f1bf304468bb (content commit 8f46265); manifest 467 entries all sha-verified; + final verification report commit. No merge, no force push.",
       "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2"
     },
     "REMOTE_VERIFIED": {
@@ -257,7 +258,7 @@
       "evidence": [
         "REMOTE_VERIFICATION.json"
       ],
-      "detail": "REMOTE_VERIFICATION.json verdict PASS, verified_utc 2026-12-26T23:27:12Z, clone /tmp/v15_remote_clone. clone_head == expected_sha == 072621e1bbd0e9052c74d68fc9cdf415906d9da2; manifest 401 entries: n_missing 0, n_mismatch 0, n_bad_path 0, n_extra 0; path_depth_ok true; recompute rc 0, verdict PASS_4_OF_5_NO_Q3O, n_errors 0, aggregates_equal_published true; denominator checks true; doc links n_broken 0. INTERIM snapshot (PRE-NATIVE): superseded by the native-PER switch and VAE/F10 updates; re-verification of the final native snapshot is pending.",
+      "detail": "REMOTE_VERIFICATION.json verdict PASS at eac56d12d30222bc117a33845620f1bf304468bb (clean clone /tmp/v15_remote_clone2): clone_head==expected_sha; manifest 467 entries, n_missing 0, n_mismatch 0, n_bad_path 0, n_extra 0; independent recompute PASS_4_OF_5_NO_Q3O n_errors 0 (aggregates equal published); denominators 384/1536/1536/192; doc links 0 broken; gates match all-18 statuses. Snapshot 2026-12-27T03:02:52Z.",
       "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
       "verified_utc": "2026-12-26T23:27:12Z"
     }
@@ -558,11 +559,11 @@
     }
   },
   "remote_verification": {
-    "commit": "072621e1bbd0e9052c74d68fc9cdf415906d9da2",
-    "verified_utc": "2026-12-26T23:27:12Z",
+    "commit": "eac56d12d30222bc117a33845620f1bf304468bb",
+    "verified_utc": "2026-12-27T03:02:52Z",
     "source": "REMOTE_VERIFICATION.json",
     "verdict": "PASS",
-    "manifest_entries": 401,
+    "manifest_entries": 467,
     "n_missing": 0,
     "n_mismatch": 0,
     "n_bad_path": 0,
@@ -570,8 +571,8 @@
     "recompute_verdict": "PASS_4_OF_5_NO_Q3O",
     "recompute_errors": 0,
     "doc_links_broken": 0,
-    "status": "PASS_INTERIM",
-    "note": "PRE-NATIVE interim snapshot 072621e...; superseded by the native-PER switch and F05/VAE/F10 updates; final re-commit/re-manifest/re-verify pending."
+    "status": "PASS_FINAL",
+    "clone": "/tmp/v15_remote_clone2"
   },
   "native_per_dataset": {
     "backend": "native-vllm-rocm101-0.36.0",
