@@ -1,0 +1,83 @@
+=== F10 remaining launch f10_natural_2048 at 2026-12-27T00:54:35Z ===
+activate_rocm101: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101 (/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3)
+env_v14 loaded: YUE2-INT8-1.4-RX7900XTX-WSL2-B (execution-v1.4/rx7900xtx-wsl2-int8-only), state=/home/rocm/yue2-int8-blog-1.4/state-v14
+F10 remaining wrapper: natural then 2048 2026-12-27T00:56:02Z
+[08:56:03] driver invocation 20261227T005603Z groups=['natural']
+[08:56:03] resume: 20 valid members already in ledger
+[08:56:03] SESSION S11_natural_R_legacy arm=R_legacy todo=['NAT-01', 'NAT-02']
+[08:56:43]   identity OK mode=reference fused=False quant_ref=legacy startup=40.3s
+[08:57:14]   warmup success 31.2s dispatch_ok=True
+[08:59:56]   ok NAT-01 R_legacy wall=161.70s srv=161.69s audio=171.2s tokens=1630+4281 rtf=0.9443
+[09:02:36]   ok NAT-02 R_legacy wall=159.94s srv=159.92s audio=163.6s tokens=1798+4090 rtf=0.9776
+[09:02:36] SESSION DONE S11_natural_R_legacy wall=393.3s
+[09:02:36]   server stopped (rc=-15)
+[09:02:36] SESSION S12_natural_B arm=B todo=['NAT-01', 'NAT-02', 'NAT-03', 'NAT-04']
+[09:03:12]   identity OK mode=fused fused=True quant_ref=exact startup=36.0s
+[09:03:38]   warmup success 26.1s dispatch_ok=True
+[09:05:36]   ok NAT-01 B wall=118.03s srv=118.01s audio=150.8s tokens=1353+3770 rtf=0.7827
+[09:07:50]   ok NAT-02 B wall=133.16s srv=133.15s audio=161.2s tokens=1663+4031 rtf=0.8259
+[09:10:12]   ok NAT-03 B wall=142.66s srv=142.64s audio=167.4s tokens=1818+4184 rtf=0.8524
+[09:12:46]   ok NAT-04 B wall=153.80s srv=153.78s audio=177.5s tokens=1937+4438 rtf=0.8664
+[09:12:46] SESSION DONE S12_natural_B wall=610.0s
+[09:12:47]   server stopped (rc=-15)
+[09:12:47] SESSION S13_natural_R_legacy arm=R_legacy todo=['NAT-03', 'NAT-04', 'NAT-05', 'NAT-06']
+[09:13:20]   identity OK mode=reference fused=False quant_ref=legacy startup=33.2s
+[09:13:50]   warmup success 30.5s dispatch_ok=True
+[09:16:20]   ok NAT-03 R_legacy wall=150.05s srv=150.03s audio=159.8s tokens=1523+3994 rtf=0.9392
+[09:19:23]   ok NAT-04 R_legacy wall=182.47s srv=182.45s audio=182.0s tokens=1969+4551 rtf=1.0023
+[09:21:50]   ok NAT-05 R_legacy wall=147.37s srv=147.35s audio=153.0s tokens=1715+3826 rtf=0.9629
+[09:25:17]   ok NAT-06 R_legacy wall=206.49s srv=206.47s audio=205.0s tokens=2036+5124 rtf=1.0074
+[09:25:17] SESSION DONE S13_natural_R_legacy wall=750.3s
+[09:25:17]   server stopped (rc=-15)
+[09:25:17] SESSION S14_natural_B arm=B todo=['NAT-05', 'NAT-06', 'NAT-07', 'NAT-08']
+[09:25:51]   identity OK mode=fused fused=True quant_ref=exact startup=33.7s
+[09:26:17]   warmup success 26.0s dispatch_ok=True
+[09:29:00]   ok NAT-05 B wall=163.11s srv=163.09s audio=191.2s tokens=1835+4780 rtf=0.8531
+[09:32:25]   ok NAT-06 B wall=204.80s srv=204.78s audio=222.5s tokens=2399+5562 rtf=0.9205
+[09:35:39]   ok NAT-07 B wall=193.81s srv=193.80s audio=214.5s tokens=2203+5363 rtf=0.9035
+[09:38:48]   ok NAT-08 B wall=189.19s srv=189.18s audio=210.7s tokens=2153+5268 rtf=0.8978
+[09:38:48] SESSION DONE S14_natural_B wall=810.9s
+[09:38:48]   server stopped (rc=-15)
+[09:38:48] SESSION S15_natural_R_legacy arm=R_legacy todo=['NAT-07', 'NAT-08']
+[09:39:20]   identity OK mode=reference fused=False quant_ref=legacy startup=31.6s
+[09:39:50]   warmup success 30.1s dispatch_ok=True
+[09:43:34]   ok NAT-07 R_legacy wall=223.95s srv=223.93s audio=217.2s tokens=2193+5430 rtf=1.0311
+[09:46:45]   ok NAT-08 R_legacy wall=190.65s srv=190.63s audio=186.4s tokens=2111+4661 rtf=1.0226
+[09:46:45] SESSION DONE S15_natural_R_legacy wall=476.4s
+[09:46:45]   server stopped (rc=-15)
+[09:46:45] driver done inv=20261227T005603Z sessions=5 valid_members=36
+natural group rc=0 2026-12-27T01:46:45Z
+[09:46:45] driver invocation 20261227T014645Z groups=['2048']
+[09:46:45] resume: 36 valid members already in ledger
+[09:46:45] SESSION S07_2048_R_legacy arm=R_legacy todo=['2048-01', '2048-02']
+[09:47:17]   identity OK mode=reference fused=False quant_ref=legacy startup=31.4s
+[09:47:47]   warmup success 30.4s dispatch_ok=True
+[09:48:43]   ok 2048-01 R_legacy wall=56.17s srv=56.15s audio=81.9s tokens=128+2048 rtf=0.6856
+[09:49:26]   ok 2048-02 R_legacy wall=42.46s srv=42.45s audio=65.0s tokens=128+1624 rtf=0.6536
+[09:49:26] SESSION DONE S07_2048_R_legacy wall=160.5s
+[09:49:26]   server stopped (rc=-15)
+[09:49:26] SESSION S08_2048_B arm=B todo=['2048-01', '2048-02', '2048-03', '2048-04']
+[09:49:57]   identity OK mode=fused fused=True quant_ref=exact startup=31.0s
+[09:50:23]   warmup success 25.9s dispatch_ok=True
+[09:51:11]   ok 2048-01 B wall=47.57s srv=47.55s audio=79.8s tokens=128+1994 rtf=0.5964
+[09:51:58]   ok 2048-02 B wall=46.82s srv=46.80s audio=81.9s tokens=128+2048 rtf=0.5715
+[09:52:39]   ok 2048-03 B wall=41.03s srv=41.02s audio=71.8s tokens=128+1794 rtf=0.5718
+[09:53:11]   ok 2048-04 B wall=32.53s srv=32.52s audio=58.0s tokens=128+1450 rtf=0.5608
+[09:53:11] SESSION DONE S08_2048_B wall=225.1s
+[09:53:12]   server stopped (rc=-15)
+[09:53:12] SESSION S09_2048_R_legacy arm=R_legacy todo=['2048-03', '2048-04', '2048-05']
+[09:53:43]   identity OK mode=reference fused=False quant_ref=legacy startup=31.0s
+[09:54:13]   warmup success 30.0s dispatch_ok=True
+[09:55:09]   ok 2048-03 R_legacy wall=56.42s srv=56.40s audio=81.9s tokens=128+2048 rtf=0.6887
+[09:55:48]   ok 2048-04 R_legacy wall=38.95s srv=38.94s audio=58.8s tokens=128+1469 rtf=0.6628
+[09:56:28]   ok 2048-05 R_legacy wall=40.41s srv=40.39s audio=61.2s tokens=128+1531 rtf=0.6598
+[09:56:28] SESSION DONE S09_2048_R_legacy wall=196.8s
+[09:56:29]   server stopped (rc=-15)
+[09:56:29] SESSION S10_2048_B arm=B todo=['2048-05']
+[09:57:00]   identity OK mode=fused fused=True quant_ref=exact startup=31.0s
+[09:57:26]   warmup success 25.8s dispatch_ok=True
+[09:58:02]   ok 2048-05 B wall=36.04s srv=36.03s audio=61.4s tokens=128+1536 rtf=0.5866
+[09:58:02] SESSION DONE S10_2048_B wall=92.9s
+[09:58:02]   server stopped (rc=-15)
+[09:58:02] driver done inv=20261227T014645Z sessions=4 valid_members=46
+natural_rc=0 2048_rc=0 2026-12-27T01:58:02Z

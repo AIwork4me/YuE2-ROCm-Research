@@ -1,0 +1,10 @@
+fact,value,unit,source
+candidate generations,384,candidates,F/generation_runs_B.jsonl
+prompts,192,prompts,F/generation_runs_B.jsonl
+sum client_wall_s,81364.53792,s,F/generation_runs_B.jsonl
+abc share,14.521184308357853,% of client wall,yue2_timing.abc.seconds
+semantic share,52.668434712607464,% of client wall,yue2_timing.semantic.seconds
+nar share,28.87599680854925,% of client wall,yue2_stage_seconds.yue2_nar_seconds
+vae decode share,3.7706628570637584,% of client wall,yue2_stage_seconds.yue2_vae_decode_seconds
+attention=flash abc,384/384,rows,yue2_timing.abc.attention
+execution=cuda_graph abc,384/384,rows,yue2_timing.abc.execution

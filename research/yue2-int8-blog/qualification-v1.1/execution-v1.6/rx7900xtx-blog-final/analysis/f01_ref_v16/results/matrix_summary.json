@@ -1,0 +1,113 @@
+{
+  "schema": "yue2-v16-f01-reference-matrix/1",
+  "generated_utc": "2026-12-27T04:10:29.911385+00:00",
+  "comparison": "reference=R_oracle (true single-RNE exact); test=R_exact v1.5 as implemented (torch fp64->bf16 via float32)",
+  "thresholds_source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json",
+  "thresholds_sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+  "thresholds": {
+    "scale_relative_diff_max": 1e-06,
+    "quant_code_exact_agreement_min": 0.999,
+    "quant_code_max_abs_diff": 1,
+    "dequant_relative_l2_max": 0.0001,
+    "gemv_bf16_output_exact_agreement_min": 0.99,
+    "gemv_relative_l2_max": 0.001,
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "n_cases": 126,
+  "total_codes": 403968,
+  "total_blocks": 3156,
+  "aggregate": {
+    "cases": 126,
+    "codes": 403968,
+    "code_mismatch": 2,
+    "code_exact_agreement": 0.999995049112801,
+    "code_max_abs_diff": 1,
+    "scale_max_rel_diff": 0.0,
+    "dequant_relative_l2_max": 0.0005804495234080967
+  },
+  "by_category": {
+    "extremes": {
+      "cases": 16,
+      "codes": 57344,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0
+    },
+    "quant_boundary": {
+      "cases": 10,
+      "codes": 20992,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0
+    },
+    "random_stress": {
+      "cases": 50,
+      "codes": 196608,
+      "code_mismatch": 2,
+      "code_exact_agreement": 0.9999898274739584,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0005804495234080967
+    },
+    "rounding_tie": {
+      "cases": 16,
+      "codes": 2048,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0
+    },
+    "structural": {
+      "cases": 18,
+      "codes": 69632,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0
+    },
+    "tiny_clamp": {
+      "cases": 16,
+      "codes": 57344,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0
+    }
+  },
+  "threshold_check": {
+    "scale_relative_diff_ok": true,
+    "quant_code_exact_agreement_ok": true,
+    "quant_code_max_abs_diff_ok": true,
+    "dequant_relative_l2_ok": false,
+    "gemv_bf16_output_exact_agreement_ok": "UNMEASURED (no kernel output in this CPU matrix; needs B1/B0 capture)",
+    "gemv_relative_l2_ok": "UNMEASURED (no kernel output in this CPU matrix; needs B1/B0 capture)"
+  },
+  "tie_validation": {
+    "exact_float32_half_ties": 638,
+    "round_half_even_violations": 0,
+    "tied_round_up": 312,
+    "tied_round_down": 326
+  },
+  "cases_passing_all_measured_thresholds": 124,
+  "cases_failing_any_measured_threshold": 2,
+  "legacy_scale_counterfactual_mismatch_total": 29,
+  "files": {
+    "matrix_cases_jsonl": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_ref_v16/results/matrix_cases.jsonl",
+    "matrix_cases_csv": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_ref_v16/results/matrix_cases.csv",
+    "matrix_reference_outputs_npz": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_ref_v16/results/matrix_reference_outputs.npz"
+  },
+  "unmeasured": [
+    "GEMV metrics (needs same-quant-input kernel outputs)",
+    "forced-replay R/B metrics (E v1.5 record only: top1 0.9617382 FAIL, relL2 0.0597326 FAIL)",
+    "extension 4 requests captured inputs (never saved; only aggregate counts recorded)"
+  ],
+  "elapsed_s": 0.2
+}

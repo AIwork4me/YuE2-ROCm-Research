@@ -1,0 +1,62 @@
+{
+  "schema": "yue2-v16-f02-preregistration/1",
+  "frozen_utc": "2026-12-27T04:12:19.471Z",
+  "status": "FROZEN_BEFORE_FULL_B1_REPLAY_COMPARISON",
+  "inherited_from": "F/PREREGISTRATION_V16.json f02",
+  "primary_trajectory": {
+    "slot": "B_p187_c0",
+    "steps": 9435,
+    "abc": 2435,
+    "transition": 2,
+    "semantic": 6998,
+    "sequence_sha256": "d2df21dbecb3d6c7f2c370b5a45e86974f9600bd25bb260bb6f1a75e4672c71f",
+    "prefix_sha256": "a8c732be56f14030a746f90c045c6629e3e1464a9ced66e7240ee3c03a37d74b"
+  },
+  "independent_validation": [
+    {
+      "slot": "B_p185_c1",
+      "lang": "zh",
+      "label": "Chinese short",
+      "steps_expected": 3564
+    },
+    {
+      "slot": "B_p042_c0",
+      "lang": "zh",
+      "label": "Chinese long",
+      "steps_expected": 12583
+    },
+    {
+      "slot": "B_p090_c0",
+      "lang": "en",
+      "label": "English longest",
+      "steps_expected": 13098
+    }
+  ],
+  "choice_rule": "Official languages map targets_languages.json; select official-zh shortest, official-zh longest, official-en longest candidate trajectories excluding B_p187_c0; all identified from token files before new B1 logits.",
+  "repeatability_arms": [
+    "R_exact vs R_exact",
+    "B0 vs B0",
+    "B1 vs B1"
+  ],
+  "metrics": {
+    "top1_agreement": "count(argmax logits equal)/N",
+    "top5_overlap": "mean |set(ref top5) intersect set(cand top5)|/5; top5 from worker top_rows",
+    "relative_l2": "||cand-ref||_2 / max(||ref||_2,1e-30) per step, float32 reads",
+    "max_abs_diff": "max_vocab |cand-ref|",
+    "first_nonzero_logit_diff": "first index where max_abs_diff>0",
+    "first_top1_divergence": "first index where top1 differs",
+    "top1_margin": "ref top1 logit - ref top2 logit from top5_logits",
+    "near_tie_bins": "margin < 0.01, 0.1, 0.5, 1.0 and all; count n and top1 agreement per bin",
+    "context_bins": "phase (abc,transition,semantic) and 1024-token index windows; top1, relL2 median/P95/max, max_abs; report every window",
+    "relative_l2_summary": "mean, median, P95 (linear interpolation), max; max_abs max",
+    "threshold": "unchanged: top1_agreement >=0.99 and relative_l2_max <=0.01; no dropping/shortening"
+  },
+  "comparisons": [
+    "R_exact vs B0 (reproduce v1.5)",
+    "R_exact vs B1 (candidate primary)",
+    "B0 vs B1 (isolates butterfly change)",
+    "R_legacy vs B0 (legacy reference retained)",
+    "R_legacy vs B1 (informational)"
+  ],
+  "first_divergence_method": "Compare full logits per step from step 0; do not skip to top1. If B1 removes all differences, F02 root-cause support is that replacing only activation-quantization butterfly precision in B1 restores R_exact bit-equality; then use captured step-27 pre-logits diagnostics to name the exact first differing quantization event. If residual remains, report first nonzero step and per-layer localization required."
+}

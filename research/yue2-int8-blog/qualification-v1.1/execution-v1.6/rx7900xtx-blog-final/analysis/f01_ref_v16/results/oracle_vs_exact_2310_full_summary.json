@@ -1,0 +1,59 @@
+{
+  "schema": "yue2-v16-f01-oracle-vs-exact-2310-full/1",
+  "note": "reference=R_oracle true-single-RNE; candidate=R_exact v1.5 as implemented (torch fp64->bf16 via float32)",
+  "calls": 2310,
+  "codes": 6164480,
+  "code_mismatch": 25,
+  "code_agreement": 0.9999959445078903,
+  "code_max_abs_diff": 1,
+  "scale_max_rel_diff": 0.005347590893507004,
+  "dequant_relative_l2_max": 0.0007685081502213715,
+  "affected_calls": [
+    512,
+    620,
+    983,
+    1043,
+    1084,
+    1523,
+    1644,
+    1645,
+    1903,
+    2138
+  ],
+  "affected_blocks": [
+    10676,
+    12907,
+    20509,
+    21770,
+    22635,
+    31765,
+    34281,
+    34297,
+    39697,
+    44565
+  ],
+  "worst_call": {
+    "seq": 1523,
+    "key": "6.o",
+    "layer": 6,
+    "alias": "o",
+    "phase": "transition",
+    "K": 2048,
+    "codes": 2048,
+    "code_mismatch": 16,
+    "code_max_abs_diff": 1,
+    "scale_max_rel_diff": 0.005347590893507004,
+    "dequant_relative_l2": 0.0007685081502213715
+  },
+  "diff_elements": 25,
+  "rot_u16_diff_elements": 64,
+  "scale_diff_blocks": 1,
+  "threshold_check": {
+    "scale_relative_diff_ok": false,
+    "quant_code_exact_agreement_ok": true,
+    "quant_code_max_abs_diff_ok": true,
+    "dequant_relative_l2_ok": false,
+    "gemv_bf16_output_exact_agreement_ok": "UNMEASURED (needs kernel outputs)",
+    "gemv_relative_l2_ok": "UNMEASURED (needs kernel outputs)"
+  }
+}

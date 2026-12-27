@@ -1,0 +1,62 @@
+{
+  "schema": "yue2-v16-f01-extended-residual-propagation/1",
+  "residual_element": {
+    "slot": "B_p031_c0",
+    "phase": "abc",
+    "step": 3,
+    "key": "13.down",
+    "layer": 13,
+    "alias": "down",
+    "block_in_call": 8,
+    "channel_in_block": 126,
+    "ref_code_R_exact": 70,
+    "actual_code_B0": 71,
+    "code_B1": 70,
+    "oracle_code": 70
+  },
+  "module": "model.layers.13.mlp.down_proj",
+  "N": 2048,
+  "K": 6144,
+  "R_exact vs B0": {
+    "kernel_emu": {
+      "bf16_outputs_differ": 199,
+      "N": 2048,
+      "max_abs_diff_f32": 0.00030422210693359375,
+      "rel_l2": 0.00016848043061104746
+    },
+    "blockwise_f64": {
+      "bf16_outputs_differ": 199,
+      "N": 2048,
+      "max_abs_diff_f32": 0.00030459349424161175,
+      "rel_l2": 0.00016848247244769023
+    }
+  },
+  "R_exact vs B1": {
+    "kernel_emu": {
+      "bf16_outputs_differ": 0,
+      "N": 2048,
+      "max_abs_diff_f32": 0.0,
+      "rel_l2": 0.0
+    },
+    "blockwise_f64": {
+      "bf16_outputs_differ": 0,
+      "N": 2048,
+      "max_abs_diff_f32": 0.0,
+      "rel_l2": 0.0
+    }
+  },
+  "B0 vs B1": {
+    "kernel_emu": {
+      "bf16_outputs_differ": 199,
+      "N": 2048,
+      "max_abs_diff_f32": 0.00030422210693359375,
+      "rel_l2": 0.00016847940902396094
+    },
+    "blockwise_f64": {
+      "bf16_outputs_differ": 199,
+      "N": 2048,
+      "max_abs_diff_f32": 0.00030459349424161175,
+      "rel_l2": 0.0001684814496944628
+    }
+  }
+}

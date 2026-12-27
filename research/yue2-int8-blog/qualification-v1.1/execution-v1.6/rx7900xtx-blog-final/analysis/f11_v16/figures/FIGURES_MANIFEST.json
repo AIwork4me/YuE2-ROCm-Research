@@ -1,0 +1,873 @@
+{
+  "schema": "yue2-v16-f11-foundational-figures-manifest/1",
+  "created_utc": "2026-12-27T04:28:59Z",
+  "campaign": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+  "scope": "F11 v1.6 data figures: foundational 2, 3, 4, 12 (round 1) + mechanistic/accounting 1, 5, 6, 7, 8 (round 2); four-metric WSB scope only; Q3O CANCELLED_BY_USER; no new measurement; no threshold changed.",
+  "owner": "F11 data-figures (f10-metrics extension)",
+  "root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
+  "figures_dir": "analysis/f11_v16/figures",
+  "chart_data_dir": "analysis/f11_v16/chart_data",
+  "script": "analysis/f11_v16/figures/plot_f11_foundational.py",
+  "run_command": "source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh && cd /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final && python3 analysis/f11_v16/figures/plot_f11_foundational.py && python3 analysis/f11_v16/figures/plot_f11_mechanistic.py",
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "backend": "Agg",
+    "png_dpi": 300
+  },
+  "input_hashes": {
+    "RTF_FULL_384.csv": "66f6e38689416403adb318f26c70a593d3b499985628c3b2dcad2e410a824ffe",
+    "generation_runs_B.jsonl": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9",
+    "candidate_scores_B.csv": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
+    "selected_192_B.csv": "4a45a0293db63285538235efcc3a5fa473b37507197a3b3fd70ff8cb58235cde",
+    "WSB_BOOTSTRAP_CI.csv": "96b430af789241afdacbb98ab762fd94b2076a0c4fc7d0d30909eaad62ef8a88",
+    "native_v15/WSB_STATISTICS.json": "55cfa468ec08933bf37196dc95fb5af885eded3593c288b31030114962684ae8",
+    "asr_repeats_native_B.jsonl": "51c00f91c285b3704e799590d06231b11a0408bc7058797de8c7afd1199c8733",
+    "metric_results_B.jsonl": "f466504b32e3591f10cbdcae614052fcc0d42b255991b732679e99c47bb9ae85",
+    "analysis/f01_v16/F01_B1_SUMMARY.json": "e2b5f200ab7a0929203266bf1cbbafeb328bb1f9fdf7bd3879595be73d22ca2a",
+    "analysis/f01_v16/B1_QUANT_VERIFY.json": "7b75f5af2996362152650512f6a22f833df859b5d1e09bb2b9194e360694c92d",
+    "analysis/f01_v16/B1_GEMV_VERIFY.json": "485d578c4721f7b16554ec4d5f6dd6c5c275f16b291489e096d5f3e53a540b7c",
+    "analysis/f01_v16/B1_SYNTHETIC_MATRIX_VERIFY.json": "a756e00725acee7d893a8f1a3dcb4e03c1ce7ba0cf9d130daffeb404fb5c3048",
+    "analysis/f01_v16/B1_ISA_VERIFICATION.json": "3321e6b91325e83d8f70dd2a9f8e77e950cab77a65ee8aa50259d760f09da686",
+    "analysis/f03_v16/B2_QUANT_VERIFY.json": "7e4365c379f248f014236dbc837275f0617f55267c4e70fd83babe70c9dbb333",
+    "analysis/f03_v16/B2_REPLAY_VS_REXACT.json": "1e185ca5d49ad1e8242d60bb986d7c9680b4362d4f1737b03b26fc2f218cf23e",
+    "analysis/f03_v16/B2_SYNTHETIC_MATRIX_VERIFY.json": "872930d1ffd5e8ca495eb9701effbc96ebcb76e57e83af2d34287d13bae0aaf3",
+    "analysis/f03_v16/B2_MICROBENCH_INTERLEAVED.json": "2805c0be30dae25dd8e67c304fccb00cf7d5cb0f1d179df1e1a7d228fe8ce055",
+    "analysis/f03_v16/B2_DECISION_INPUT.json": "cbb2133bca3c3e98be7cb658fe0f6caa311b0fd2b0e2b043e6f884e492fbeba8",
+    "analysis/f08_v16/GRAPH_RECOMPUTE_V16.json": "5718224ae6f03973fc9b29b1238f2f04aac370dbdf5822d464b84ac8423a640a",
+    "analysis/f02_v16/compare_R_B0.csv": "ec03405168b26ed9d845d8e5cf34c754c2cf0fab6b371f58a5f2ef109ee9ddf2",
+    "analysis/f02_v16/compare_B0_B1.csv": "a4739253b0bae224b088863bcb941c46b37ae0f784bbd5666fa929c4ce009f7f",
+    "analysis/f02_v16/compare_R_B1.csv": "40ae7967f6c935484dae0401e8e1f8764910c0a6473fd055cd2bde13ac6cc374",
+    "analysis/f02_v16/compare_R_B0.json": "b722b248bfa71f3803576aa15e084f709dd839bcb2328ad1ba2b22edac6af395",
+    "analysis/f02_v16/compare_B0_B1.json": "a5f75d752f8f2aef367d8394b01f9b85273123076db7761582ea3d5ad5daa65a",
+    "analysis/f02_v16/compare_R_B1.json": "f63ec302e72223fac45d195e19a36a25b016deffd8a498ff1117439e37409414",
+    "analysis/f02_v16/top1_tie_audit.json": "a7bb8d03597d218f2373ab26a32060ac0297ba6dfff8394206de9735b930aef2",
+    "GRAPH_REPLAY_EVENTS.jsonl": "fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831"
+  },
+  "figures": [
+    {
+      "figure_number": 1,
+      "id": "fig01_inference_chain_optimization_map",
+      "title": "Figure 1 \u2014 YuE2 ROCm inference chain and optimisation positions",
+      "question": "What is the YoUE2 ROCm inference chain and where are the optimisation positions?",
+      "png": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.png",
+      "svg": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        4864,
+        3248
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig01_inference_chain_nodes.csv",
+        "analysis/f11_v16/chart_data/fig01_optimization_positions.csv",
+        "analysis/f11_v16/chart_data/fig01_chain_evidence_facts.csv"
+      ],
+      "n": {
+        "candidates": 384,
+        "prompts": 192,
+        "stages": 7,
+        "optimisation_positions": 7
+      },
+      "units": "schematic; time share = % of client wall; seconds",
+      "error_bars": "not applicable \u2014 schematic diagram; time shares are exact ledger sums; no interval",
+      "evaluator_identity": "n/a \u2014 schematic built from F/generation_runs_B.jsonl and F01/F08 v1.6 evidence; no new measurement",
+      "sources": [
+        "F/generation_runs_B.jsonl",
+        "F/analysis/f08_v16/GRAPH_RECOMPUTE_V16.json",
+        "F/analysis/f01_v16/F01_B1_SUMMARY.json",
+        "F/analysis/f01_v16/B1_QUANT_VERIFY.json"
+      ],
+      "notes": [
+        "time shares from 384 candidates: ABC 14.52%, Semantic 52.67%, NAR 28.88%, VAE decode 3.77%, VAE write 0.07%, other 0.09%",
+        "optimisation positions are labels, not isolated speedup measurements; F10 R/B attribution is separate",
+        "attention=flash 384/384 abc+semantic rows; execution=cuda_graph 384/384; sampler=deepselect_step_graph 384/384"
+      ],
+      "caption": "Figure 1. YuE2 ROCm inference chain (text/lyrics -> ABC -> semantic -> NAR -> VAE -> WAV/FLAC) with seven optimisation positions. Time shares: n=384 candidates (192 prompts): ABC 14.52%, semantic 52.67%, NAR 28.88%, VAE decode 3.77%, VAE write 0.07%, other 0.09% of 81,364.54 s client wall. Schematic; no isolated speedup claim.",
+      "caveat": "Schematic; optimisation positions are labels, not isolated speedups; time shares exact ledger sums; n=384; no new measurement."
+    },
+    {
+      "figure_number": 2,
+      "id": "fig02_rtf_distribution_384",
+      "title": "Figure 2 \u2014 All 384 candidate songs: real-time factor (RTF) distribution",
+      "question": "How is RTF distributed across all 384 candidate generations?",
+      "png": "analysis/f11_v16/figures/fig02_rtf_distribution_384.png",
+      "svg": "analysis/f11_v16/figures/fig02_rtf_distribution_384.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        3896,
+        2280
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig02_rtf_distribution_data.csv",
+        "analysis/f11_v16/chart_data/fig02_rtf_distribution_histogram.csv",
+        "analysis/f11_v16/chart_data/fig02_rtf_distribution_summary.csv"
+      ],
+      "n": {
+        "candidates": 384,
+        "prompts": 192
+      },
+      "units": "RTF = client_wall_s / audio_seconds (dimensionless; lower is faster)",
+      "error_bars": "95% prompt-clustered, language-stratified bootstrap CI for mean and weighted RTF (F11-derived; 20,000 resamples; seed 74,074); histogram has no per-bin interval",
+      "sources": [
+        "F/RTF_FULL_384.csv",
+        "F/generation_runs_B.jsonl"
+      ],
+      "notes": [
+        "30 histogram bins on [0.70,1.25); all 384 candidates (not only selected winners)",
+        "RTF<1: 308/384 (80.2%); weighted RTF 0.93815195; median 0.91088210; P95 1.10616593",
+        "RTF = client_wall_s / (audio.frames/48000); offline generation, client_wall_s includes request round trip"
+      ]
+    },
+    {
+      "figure_number": 3,
+      "id": "fig03_rtf_by_language",
+      "title": "Figure 3 \u2014 Chinese vs English RTF distribution (all 384 candidates)",
+      "question": "How does the RTF distribution differ between Chinese and English candidate songs?",
+      "png": "analysis/f11_v16/figures/fig03_rtf_by_language.png",
+      "svg": "analysis/f11_v16/figures/fig03_rtf_by_language.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        3905,
+        2368
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig03_rtf_by_language_data.csv",
+        "analysis/f11_v16/chart_data/fig03_rtf_by_language_histogram.csv",
+        "analysis/f11_v16/chart_data/fig03_rtf_by_language_summary.csv",
+        "analysis/f11_v16/chart_data/fig03_rtf_by_language_contrasts.csv"
+      ],
+      "n": {
+        "candidates": 384,
+        "prompts": 192,
+        "en": {
+          "candidates": 196,
+          "prompts": 98
+        },
+        "zh": {
+          "candidates": 188,
+          "prompts": 94
+        }
+      },
+      "units": "RTF = client_wall_s / audio_seconds (dimensionless; lower is faster)",
+      "error_bars": "95% prompt-clustered within-language bootstrap CI for mean and weighted RTF; en-minus-zh contrast CI from independent per-language bootstrap samples (F11-derived; 20,000 resamples; seed 74,074)",
+      "sources": [
+        "F/RTF_FULL_384.csv",
+        "F/generation_runs_B.jsonl"
+      ],
+      "notes": [
+        "overlaid 30-bin histograms (same edges as figure 2); dashed line = RTF 1.0",
+        "English n=196 / 98 prompts; Chinese n=188 / 94 prompts",
+        "median/share contrasts are descriptive; no interval computed for them"
+      ]
+    },
+    {
+      "figure_number": 4,
+      "id": "fig04_stage_time_composition",
+      "title": "Figure 4 \u2014 Time composition across 384 songs: ABC, Semantic, NAR, VAE and other",
+      "question": "How is the 384-song client wall time composed across ABC, Semantic, NAR and VAE stages?",
+      "png": "analysis/f11_v16/figures/fig04_stage_time_composition.png",
+      "svg": "analysis/f11_v16/figures/fig04_stage_time_composition.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        4015,
+        2193
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig04_stage_composition_data.csv",
+        "analysis/f11_v16/chart_data/fig04_stage_composition_by_language.csv",
+        "analysis/f11_v16/chart_data/fig04_stage_composition_per_song.csv",
+        "analysis/f11_v16/chart_data/fig04_stage_composition_summary.csv"
+      ],
+      "n": {
+        "candidates": 384,
+        "prompts": 192
+      },
+      "units": "seconds and share of total client wall time (%)",
+      "error_bars": "not applicable: exact census sums over all 384 ledger rows; no sampling interval",
+      "sources": [
+        "F/generation_runs_B.jsonl",
+        "F/RTF_FULL_384.csv (language)"
+      ],
+      "notes": [
+        "ABC 14.52%, Semantic 52.67%, NAR 28.88%, VAE decode 3.77%, VAE write 0.07%, other 0.09% of client wall",
+        "share denominator = sum(client_wall_s) = 81364.53792 s; accounted stages 81287.952899 s (99.906%); other 76.585021 s (0.094%)",
+        "decode+write share of client wall 3.84% (of audio 3.60%); do not mix denominators"
+      ]
+    },
+    {
+      "figure_number": 5,
+      "id": "fig05_graph_capture_replay_accounting",
+      "title": "Figure 5 \u2014 HIP Graph capture / replay accounting: warmup-excluded headline",
+      "question": "How do the 19 graph-audited requests break down into AR/NAR replays, captures and cache events after excluding the warmup?",
+      "png": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.png",
+      "svg": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        4890,
+        2679
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig05_graph_replay_accounting.csv",
+        "analysis/f11_v16/chart_data/fig05_graph_capture_events.csv",
+        "analysis/f11_v16/chart_data/fig05_graph_accounting_summary.csv"
+      ],
+      "n": {
+        "requests_all": 19,
+        "requests_excl_warmup": 18,
+        "warmup_requests": 1,
+        "ar_replays_all": 43701,
+        "ar_replays_excl_warmup": 42547,
+        "nar_replays_all": 1216,
+        "nar_replays_excl_warmup": 1152,
+        "event_count": 45284
+      },
+      "units": "counts; percentage not used; warmup-inclusive and warmup-excluded labelled",
+      "error_bars": "not applicable \u2014 exact counts from 45,284 hook events; no sampling interval",
+      "evaluator_identity": "source-level in-worker graph_audit hook (digest c090b684..., worker pid 567494); recomputed from GRAPH_REPLAY_EVENTS.jsonl (sha256 fd94fa63...); not hardware counters/rocprof",
+      "sources": [
+        "F/analysis/f08_v16/GRAPH_RECOMPUTE_V16.json",
+        "F/GRAPH_REPLAY_EVENTS.jsonl"
+      ],
+      "notes": [
+        "primary = warmup-excluded: 18 requests, 42,547 AR replays (9,687 abc + 50 transition + 32,810 semantic), 1,152 NAR velocity replays",
+        "warmup-inclusive totals: 19 requests, 43,701 AR, 1,216 NAR; 1 warmup request f02_warmup.wav",
+        "captures: AR 8, NAR velocity-graph 9, recaptures 0, evictions 15; topk 51/51 fused_small_k; cache acquire 8 miss + 9 capture + 21 hit = 38",
+        "19/19 AR accounting rows reconciled, per-request end-vs-raw mismatches 0"
+      ],
+      "caption": "Figure 5. HIP Graph capture/replay accounting from 45,284 hook events (19 instrumented requests = 18 non-warmup + 1 warmup). Warmup-excluded headline: 18 requests, 42,547 AR replays (ABC 9,687 + transition 50 + semantic 32,810), 1,152 NAR velocity replays; 19/19 accounting rows reconciled; topk 51/51 fused_small_k. Warmup-inclusive: 19 / 43,701 / 1,216. Hook-level evidence (digest c090b684..., worker pid 567494), not hardware counters.",
+      "caveat": "Hook-level replay counts (not device counters); warmup excluded from primary and labelled separately; captures/evictions are events, not requests; v1.5 evidence recomputed in v1.6."
+    },
+    {
+      "figure_number": 6,
+      "id": "fig06_int8_h128_quantization_flow",
+      "title": "Figure 6 \u2014 INT8 H128 fused activation-quantization flow: B0 / B1 / B2 round-path differences",
+      "question": "What does the fused INT8 H128 activation-quantization flow look like, and where exactly do the B0/B1/B2 paths round to BF16?",
+      "png": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.png",
+      "svg": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        6856,
+        3456
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig06_h128_flow_steps.csv",
+        "analysis/f11_v16/chart_data/fig06_h128_round_paths.csv",
+        "analysis/f11_v16/chart_data/fig06_h128_dispatch_and_checks.csv"
+      ],
+      "n": {
+        "capture_calls": 2310,
+        "capture_codes": 6164480,
+        "capture_blocks": 48160,
+        "synthetic_cases": 126,
+        "modules": 165,
+        "replay_steps": 9435
+      },
+      "units": "diagram + counts; code mismatch (codes); relative L2 (dimensionless)",
+      "error_bars": "not applicable \u2014 diagram; quoted min/max from JSON; dynamic per-instruction v_dot4 count NOT MEASURED",
+      "evaluator_identity": "GPU kernel verification on AMD Radeon RX 7900 XTX (gfx1100), ROCm 10.1.0, torch 2.14.0+rocm10.1.0; independent CPU R_oracle; no LLM/ASR evaluator",
+      "sources": [
+        "F/analysis/f01_v16/F01_B1_SUMMARY.json",
+        "F/analysis/f01_v16/B1_QUANT_VERIFY.json",
+        "F/analysis/f01_v16/B1_GEMV_VERIFY.json",
+        "F/analysis/f01_v16/B1_ISA_VERIFICATION.json",
+        "F/analysis/f03_v16/B2_QUANT_VERIFY.json",
+        "F/analysis/f03_v16/B2_SYNTHETIC_MATRIX_VERIFY.json"
+      ],
+      "notes": [
+        "B0: fp32 butterfly -> bf16. B1: fp64 butterfly -> float32 -> bf16 (double round, equals R_exact). B2: fp64 butterfly -> true single RNE from f64 (equals R_oracle).",
+        "capture 2,310 calls = 6,164,480 int8 codes = 48,160 blocks; 165 GEMV modules; 16 static v_dot4_i32_i8; not WMMA; dynamic per-instruction count NOT MEASURED",
+        "B1 replay 1,028,306 quant launches / 24,000,096 blocks and 1,556,610 GEMV launches / 317,586,176 blocks over 9,434 graph steps; B2 counters identical"
+      ],
+      "caption": "Figure 6. INT8 H128 fused activation-quantization flow: BF16 x[128] -> H128 rotation -> BF16 rounding (B0 fp32 butterfly; B1 fp64 -> f32 -> bf16; B2 fp64 -> single RNE) -> amax -> fp32 scale=max(amax,1e-8)/127 -> RNE int8 -> int32 dp4a block GEMV -> BF16. n=2,310 calls / 6,164,480 codes / 48,160 blocks; 165 GEMV modules; 16 static v_dot4_i32_i8.",
+      "caveat": "Diagram; dynamic per-instruction DOT4 count NOT MEASURED; GEMV not WMMA; B0 remains production; B1/B2 NOT ADOPTED; no candidate passes both reference semantics."
+    },
+    {
+      "figure_number": 7,
+      "id": "fig07_numeric_performance_comparison",
+      "title": "Figure 7 \u2014 R_legacy / R_exact / R_oracle / B0 / B1 / B2: numeric qualification and performance comparison",
+      "question": "Which comparisons pass the frozen numeric gates, and are B1/B2 performance regressions?",
+      "png": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.png",
+      "svg": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        6670,
+        4410
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig07_numeric_comparison.csv",
+        "analysis/f11_v16/chart_data/fig07_dataset_summary.csv",
+        "analysis/f11_v16/chart_data/fig07_forced_replay_comparison.csv",
+        "analysis/f11_v16/chart_data/fig07_gemv_comparison.csv",
+        "analysis/f11_v16/chart_data/fig07_performance_interleaved.csv",
+        "analysis/f11_v16/chart_data/fig07_ar_step_performance.csv",
+        "analysis/f11_v16/chart_data/fig07_thresholds.csv",
+        "analysis/f11_v16/chart_data/fig07_unmeasured.csv"
+      ],
+      "n": {
+        "activation_capture_calls": 2310,
+        "activation_capture_codes": 6164480,
+        "extended_codes": 24657920,
+        "synthetic_cases": 126,
+        "synthetic_codes": 403968,
+        "replay_steps": 9435,
+        "gemv_modules": 165,
+        "interleaved_rounds": 45
+      },
+      "units": "gates: probability/dimensionless; latency: us per quantize_act_h128 launch and ms per AR step",
+      "error_bars": "interleaved microbench: median with p10\u2013p90 error bars over 45 rounds; numeric gates are deterministic (no CI)",
+      "evaluator_identity": "kernel verification harness on AMD Radeon RX 7900 XTX (gfx1100), ROCm 10.1.0, torch 2.14.0+rocm10.1.0 + independent CPU R_oracle; no LLM/ASR evaluator",
+      "sources": [
+        "F/analysis/f01_v16/F01_B1_SUMMARY.json",
+        "F/analysis/f01_v16/B1_QUANT_VERIFY.json",
+        "F/analysis/f01_v16/B1_GEMV_VERIFY.json",
+        "F/analysis/f01_v16/B1_SYNTHETIC_MATRIX_VERIFY.json",
+        "F/analysis/f03_v16/B2_QUANT_VERIFY.json",
+        "F/analysis/f03_v16/B2_REPLAY_VS_REXACT.json",
+        "F/analysis/f03_v16/B2_SYNTHETIC_MATRIX_VERIFY.json",
+        "F/analysis/f03_v16/B2_MICROBENCH_INTERLEAVED.json",
+        "F/analysis/f03_v16/B2_DECISION_INPUT.json",
+        "F/analysis/f02_v16/compare_B0_B1.json"
+      ],
+      "notes": [
+        "12 comparisons on the 2,310-call capture; 4/4 gates PASS for R_exact vs B0, R_exact vs B1, B0 vs B1, R_oracle vs B2 only",
+        "No candidate passes both reference semantics: B0/B1 = R_exact (fail R_oracle scale/dequant); B2 = R_oracle (fails R_exact and forced replay)",
+        "forced replay 9,435 steps: R_exact vs B1 PASS (1.0 / 0.0); vs B0 FAIL (top1 0.977424, rel L2 max 0.059733); vs B2 FAIL (0.973079 / 0.061319)",
+        "GEMV: 165 modules exact agreement 1.0 for B1/B0 vs blockwise ref and B1 vs B0; performance: B2/B1 quant-kernel median ratio 0.985 (K=2048) / 0.939 (K=6144); all ~19.2 ms AR step",
+        "NOT MEASURED items (10) in fig07_unmeasured.csv: B2 extended capture/trajectories/GEMV, R_oracle replay, R_legacy replay, dynamic DOT4 count, B1/B2 384-song run, etc."
+      ],
+      "caption": "Figure 7. Numeric qualification and performance for R_legacy / R_exact / R_oracle / B0 / B1 / B2. 2,310-call capture: 4/4 gates pass only R_exact-B0, R_exact-B1, B0-B1, R_oracle-B2. Forced replay (9,435): B1 PASS (1.0 / 0.0), B0 FAIL (0.977424 / 0.059733), B2 FAIL (0.973079 / 0.061319). GEMV 165 modules exact 1.0. Interleaved quant-kernel B2/B1 median ratio 0.985 (K2048) / 0.939 (K6144); AR step ~19.2 ms. Unmeasured: fig07_unmeasured.csv.",
+      "caveat": "Frozen thresholds unchanged; numeric gates deterministic; microbench p10-p90 error bars; 10 unmeasured items listed; no candidate passes both R_exact and R_oracle; production B0."
+    },
+    {
+      "figure_number": 8,
+      "id": "fig08_forced_replay_error_vs_position",
+      "title": "Figure 8 \u2014 Forced replay error vs token position: R_exact vs B0 on the frozen 9,435-step sequence",
+      "question": "How does the forced-replay logit error grow with token position, and where are the first nonzero logit diff and first strict top1 mismatch?",
+      "png": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.png",
+      "svg": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        8761,
+        3690
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig08_forced_replay_per_step.csv",
+        "analysis/f11_v16/chart_data/fig08_forced_replay_window1024.csv",
+        "analysis/f11_v16/chart_data/fig08_forced_replay_events.csv",
+        "analysis/f11_v16/chart_data/fig08_forced_replay_summary.csv",
+        "analysis/f11_v16/chart_data/fig08_forced_replay_summary.json"
+      ],
+      "n": {
+        "steps": 9435,
+        "vocab": 184704,
+        "top1_mismatches": 213,
+        "top1_max_equal_ties": 105,
+        "windows_1024": 10
+      },
+      "units": "relative L2 (dimensionless); strict top1 agreement (%)",
+      "error_bars": "no sampling CI \u2014 deterministic census over 9,435 steps; 1024-step window summaries and frozen threshold lines",
+      "evaluator_identity": "deterministic logits comparison (strict canonical np.argmax on full 184,704-vocab float32 row); reference R_exact; no LLM/ASR evaluator",
+      "sources": [
+        "F/analysis/f02_v16/compare_R_B0.csv",
+        "F/analysis/f02_v16/compare_B0_B1.csv",
+        "F/analysis/f02_v16/compare_R_B1.csv",
+        "F/analysis/f02_v16/top1_tie_audit.json"
+      ],
+      "notes": [
+        "n=9,435 steps; strict top1 agreement 0.977424 (213 mismatches), first strict mismatch step 728; first nonzero logit diff step 27",
+        "210 is a legacy top_rows/argpartition tie-order artifact with agreement 0.961738 (361 mismatches), NOT a strict top1 divergence",
+        "relative L2 mean 0.008169, median 0.006754, P95 0.017641, max 0.059733 at step 1,351; max |\u0394logit| 0.796875",
+        "tie audit: max-value equal 5,601/9,435; 105 strict mismatches equal-max; tie-aware 0.988553 still <0.99; R_exact vs B1 = 0/1.0 all steps"
+      ],
+      "caption": "Figure 8. Forced replay error vs token position (R_exact vs B0, n=9,435 steps): strict top1 0.977424 (213 mismatches), relative L2 mean 0.008169, P95 0.017641, max 0.059733; first nonzero logit diff step 27, first strict top1 mismatch step 728; step 210 is a legacy top_rows tie artifact (0.961738 / 361, NOT strict).",
+      "caveat": "Strict canonical np.argmax; 105 equal-max ties; tie-aware 0.988553 still <0.99; no sampling CI; 1024-step context windows; step 210 is a top_rows/argpartition artifact, not strict top1."
+    },
+    {
+      "figure_number": 12,
+      "id": "fig12_wsb_four_metric_aggregates",
+      "title": "Figure 12 \u2014 WildSongBench four-metric aggregates with 95% confidence intervals (v1.5 native-PER dataset)",
+      "question": "What are the four formal metric aggregates (all 384 candidates and selected 192) and their 95% confidence intervals?",
+      "png": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.png",
+      "svg": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        5202,
+        2278
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig12_four_metric_aggregates_data.csv",
+        "analysis/f11_v16/chart_data/fig12_four_metric_per_candidate_values.csv",
+        "analysis/f11_v16/chart_data/fig12_bootstrap_recompute_check.json"
+      ],
+      "n": {
+        "all_384": {
+          "candidates": 384,
+          "prompts": 192
+        },
+        "selected_192": {
+          "candidates": 192,
+          "prompts": 192
+        },
+        "native_asr_repeats": 1536,
+        "metric_rows": 1536
+      },
+      "units": "PER = micro-averaged %; SongBench = mean score (0-10); MuQ-MuLan and AllMusicCaps = mean cosine similarity",
+      "error_bars": "95% percentile bootstrap CI, prompt-clustered language-stratified, n_boot=20,000, seed=74,074, unit=prompt; taken from F/WSB_BOOTSTRAP_CI.csv and exactly re-bootstrapped from raw (max abs delta = 0)",
+      "sources": [
+        "F/WSB_BOOTSTRAP_CI.csv",
+        "F/native_v15/WSB_STATISTICS.json",
+        "F/candidate_scores_B.csv",
+        "F/asr_repeats_native_B.jsonl",
+        "F/metric_results_B.jsonl"
+      ],
+      "evaluator_identity": {
+        "PER": "native-vllm-0.36.0+rocm101__wsb_metrics-2026.09.09.2-rocm101-patched-v14 / qualification-v1.5-native-per / asr_backend native-vllm-rocm101-0.36.0",
+        "SongBench": "wsb_metrics-2026.09.09.2-rocm101-patched-v14 / qualification-v1.4",
+        "MuQ-MuLan": "wsb_metrics-2026.09.09.2-rocm101-patched-v14 / qualification-v1.4",
+        "AllMusicCaps": "wsb_metrics-2026.09.09.2-rocm101-patched-v14 / qualification-v1.4"
+      },
+      "notes": [
+        "four-metric scope only; Q3O CANCELLED_BY_USER (0 rows), not a five-metric WildSongBench",
+        "selected_192 = per-prompt winner by (PER, asr_edits, |hyp-ref|, candidate_index) on native PER",
+        "x-axes are zoomed to the CI range; estimates ground-truthed from raw records; no missing number claimed"
+      ]
+    }
+  ],
+  "chart_data_files": [
+    "analysis/f11_v16/chart_data/README_DATA_SOURCES.md",
+    "analysis/f11_v16/chart_data/README_MECHANISTIC_DATA.md",
+    "analysis/f11_v16/chart_data/fig01_chain_evidence_facts.csv",
+    "analysis/f11_v16/chart_data/fig01_inference_chain_nodes.csv",
+    "analysis/f11_v16/chart_data/fig01_optimization_positions.csv",
+    "analysis/f11_v16/chart_data/fig02_rtf_distribution_data.csv",
+    "analysis/f11_v16/chart_data/fig02_rtf_distribution_histogram.csv",
+    "analysis/f11_v16/chart_data/fig02_rtf_distribution_summary.csv",
+    "analysis/f11_v16/chart_data/fig03_rtf_by_language_contrasts.csv",
+    "analysis/f11_v16/chart_data/fig03_rtf_by_language_data.csv",
+    "analysis/f11_v16/chart_data/fig03_rtf_by_language_histogram.csv",
+    "analysis/f11_v16/chart_data/fig03_rtf_by_language_summary.csv",
+    "analysis/f11_v16/chart_data/fig04_stage_composition_by_language.csv",
+    "analysis/f11_v16/chart_data/fig04_stage_composition_data.csv",
+    "analysis/f11_v16/chart_data/fig04_stage_composition_per_song.csv",
+    "analysis/f11_v16/chart_data/fig04_stage_composition_summary.csv",
+    "analysis/f11_v16/chart_data/fig05_graph_accounting_summary.csv",
+    "analysis/f11_v16/chart_data/fig05_graph_capture_events.csv",
+    "analysis/f11_v16/chart_data/fig05_graph_replay_accounting.csv",
+    "analysis/f11_v16/chart_data/fig06_h128_dispatch_and_checks.csv",
+    "analysis/f11_v16/chart_data/fig06_h128_flow_steps.csv",
+    "analysis/f11_v16/chart_data/fig06_h128_round_paths.csv",
+    "analysis/f11_v16/chart_data/fig07_ar_step_performance.csv",
+    "analysis/f11_v16/chart_data/fig07_dataset_summary.csv",
+    "analysis/f11_v16/chart_data/fig07_forced_replay_comparison.csv",
+    "analysis/f11_v16/chart_data/fig07_gemv_comparison.csv",
+    "analysis/f11_v16/chart_data/fig07_numeric_comparison.csv",
+    "analysis/f11_v16/chart_data/fig07_performance_interleaved.csv",
+    "analysis/f11_v16/chart_data/fig07_thresholds.csv",
+    "analysis/f11_v16/chart_data/fig07_unmeasured.csv",
+    "analysis/f11_v16/chart_data/fig08_forced_replay_events.csv",
+    "analysis/f11_v16/chart_data/fig08_forced_replay_per_step.csv",
+    "analysis/f11_v16/chart_data/fig08_forced_replay_summary.csv",
+    "analysis/f11_v16/chart_data/fig08_forced_replay_summary.json",
+    "analysis/f11_v16/chart_data/fig08_forced_replay_window1024.csv",
+    "analysis/f11_v16/chart_data/fig12_bootstrap_recompute_check.json",
+    "analysis/f11_v16/chart_data/fig12_four_metric_aggregates_data.csv",
+    "analysis/f11_v16/chart_data/fig12_four_metric_per_candidate_values.csv"
+  ],
+  "files": [
+    {
+      "path": "analysis/f11_v16/DEDUP_HARDLINKS.json",
+      "bytes": 8420,
+      "sha256": "24ec9d08ea21a1da26cef4cf00b79f5b9c0c5ffa5eed8c84e6db4defd6b29c2b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/README_DATA_SOURCES.md",
+      "bytes": 5568,
+      "sha256": "bb9cd36de895b78ea90d8848509839dc885c9ba055379c130e5d5dc394a1f35a"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/README_MECHANISTIC_DATA.md",
+      "bytes": 8006,
+      "sha256": "044016c91b4c576f4555db737b17a89bb0a495183dcafb5a96d9e2c03db3c0ec"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig01_chain_evidence_facts.csv",
+      "bytes": 650,
+      "sha256": "282cd1e075575b99d05f7bfea6f18d291c996b5ca3cb040bea54e16d371c9e26"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig01_inference_chain_nodes.csv",
+      "bytes": 1270,
+      "sha256": "9dbb91de7330d1ec537fd7cf0668c2a04ac97dbb87136a98f3fab2661f3f6ab4"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig01_optimization_positions.csv",
+      "bytes": 2812,
+      "sha256": "c9c0e16c88764e812fcf48d909468da6ac59c5011b0ea7fe3fdc3ea7e7c69448"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig02_rtf_distribution_data.csv",
+      "bytes": 31256,
+      "sha256": "1fc05c993eaa70342b103e5845101549d629d19d46c763e5a5ae1177a9cead07"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig02_rtf_distribution_histogram.csv",
+      "bytes": 2685,
+      "sha256": "af8d1f9c77d3329c9dd1b588ea0ac493c05fde2c6e464a0be0a75b617e3e70de"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig02_rtf_distribution_summary.csv",
+      "bytes": 732,
+      "sha256": "cef607d3751d7a0ab1b12e38b172d034908559e18a914ce49843b9609cd0ffd0"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig03_rtf_by_language_contrasts.csv",
+      "bytes": 905,
+      "sha256": "555dca73b75befafc7b6411fa3a6a610a085318f5a2c50bd8c86a3197bcb61c5"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig03_rtf_by_language_data.csv",
+      "bytes": 31256,
+      "sha256": "1fc05c993eaa70342b103e5845101549d629d19d46c763e5a5ae1177a9cead07"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig03_rtf_by_language_histogram.csv",
+      "bytes": 2710,
+      "sha256": "3bde9464d566d0c9eda733c27c916ad9a7e13471c86fe36cb7829432d570969f"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig03_rtf_by_language_summary.csv",
+      "bytes": 1203,
+      "sha256": "5655b0398e16eb6499392fdae96b39753b8c321a12e0127432f47042d1cb7093"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig04_stage_composition_by_language.csv",
+      "bytes": 1129,
+      "sha256": "98233448cecf1a03c8f2c82f54efd205ab8d6bde3dd953733ad539b07966e500"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig04_stage_composition_data.csv",
+      "bytes": 536,
+      "sha256": "aaed79b09e97636003b91e775d9fa41d02d2891afb73b5175c30e347cf566830"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig04_stage_composition_per_song.csv",
+      "bytes": 55029,
+      "sha256": "55d3fdc8fa7d0aad7b3dd25caad39ca768c13957e936b171f01dbfddaf1784cc"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig04_stage_composition_summary.csv",
+      "bytes": 494,
+      "sha256": "eb08f75fcc98b3383fda11cf908a04299136ba4d59f4f3dcd749aad749dc3f13"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig05_graph_accounting_summary.csv",
+      "bytes": 680,
+      "sha256": "b36dcdb0031eee09f95472b217ce4599206a026f0a3218d51e7172980ccb316a"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig05_graph_capture_events.csv",
+      "bytes": 446,
+      "sha256": "98731566467e4cf1d33617f07b7ef97a61c359b78ff35ae5c099e0e287264432"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig05_graph_replay_accounting.csv",
+      "bytes": 321,
+      "sha256": "03e8b85c8a5324ae3f47032a28ba8f0beacbde04e89409ad57ed594e48a7f161"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig06_h128_dispatch_and_checks.csv",
+      "bytes": 1615,
+      "sha256": "7d8a33f0417039c72eb4929b3cd30b7820091aa110bbc11ade8eb7ca4ef446da"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig06_h128_flow_steps.csv",
+      "bytes": 1951,
+      "sha256": "847e6c1c91d3f296803f12aca503bddae8ab115fe616432b4d675bc5007f9748"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig06_h128_round_paths.csv",
+      "bytes": 1703,
+      "sha256": "2b3ffd03a8a16d7d8cc996561f1fcfbafe5df59687d6723fbf60f18efebda5c6"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_ar_step_performance.csv",
+      "bytes": 530,
+      "sha256": "9178237f1e879bd946025d769016605ec88491d055306c14ef387b81a358d1a7"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_dataset_summary.csv",
+      "bytes": 271,
+      "sha256": "a22577a35f4537105f0982164677077ccdf9f0b9aab46f757e4fa73fa0f06799"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_forced_replay_comparison.csv",
+      "bytes": 944,
+      "sha256": "86b2c9befd7f50da00f2e6f8a27b495f13ed8b4dcc7db98f0a70d5cda24b4873"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_gemv_comparison.csv",
+      "bytes": 327,
+      "sha256": "c7c646ae41be58fcd8075f7bd73b47a4918ec7a878b3e4257937955822d7439b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_numeric_comparison.csv",
+      "bytes": 4922,
+      "sha256": "45d2c71a8fb54ce9da1cc1b0c81ea5150c9f024cedea6232a0b26320dcfcbb72"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_performance_interleaved.csv",
+      "bytes": 1011,
+      "sha256": "06a51e3865fc335aada9d8c9c624d58e6fc6c3ee08123934d2ce042075871ba2"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_thresholds.csv",
+      "bytes": 978,
+      "sha256": "5303a2809fce41ac066a93e82fe650f6d7672b92ee6d7d2f384615baf729301f"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig07_unmeasured.csv",
+      "bytes": 1714,
+      "sha256": "bf27834d658b156450d54265285cfdf702e15910f6eecb168a4dc9c256eecdc0"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig08_forced_replay_events.csv",
+      "bytes": 840,
+      "sha256": "5c4ac2dc3e42ac78ba09c2646395c87f05a98fbc118ff1087ad5eff90fa87050"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig08_forced_replay_per_step.csv",
+      "bytes": 1212364,
+      "sha256": "ff3769ea5518a628cdf701a53e8a92bef1b725952937b257a5f84b3f1fdc3579"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig08_forced_replay_summary.csv",
+      "bytes": 2083,
+      "sha256": "d36d92b99b05f1b8c124a674bf9fbcf3132d1d838779b1b450f32819fb3feb99"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig08_forced_replay_summary.json",
+      "bytes": 1357,
+      "sha256": "7fac6a33f8579ea02f8ca53733c8a71f00bce7ae005b5a1e6829a1443ef8e323"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig08_forced_replay_window1024.csv",
+      "bytes": 2451,
+      "sha256": "567f348b8536decb394aa51648d7cbc8adc05efe2cb05ec9793cf43ea4110a4a"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig12_bootstrap_recompute_check.json",
+      "bytes": 4812,
+      "sha256": "1d9b937eec9d196c2c3f90b0b8bd2c0777cd510b66e2c7c5823ba6cee5684723"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig12_four_metric_aggregates_data.csv",
+      "bytes": 3603,
+      "sha256": "a10ab2de630db4d58bbdf4d1a00a09e32807d938dfceb59d9218ebfad64f2c2a"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig12_four_metric_per_candidate_values.csv",
+      "bytes": 48733,
+      "sha256": "f43509fbba121dd82fd41122fc310ad4e288c83753879eb2e5ae80e1add866de"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.png",
+      "bytes": 699982,
+      "sha256": "64393c0b5ed80dadb3e6d5612158eec50eca6df46260c966941e29c79f064048"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.svg",
+      "bytes": 16632,
+      "sha256": "c30985280353cf893dc2fd40e4e868c8f37e278a164b2051486937ced5d8cd84"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig02_rtf_distribution_384.png",
+      "bytes": 372474,
+      "sha256": "76b25420ddc4d3732f591684cbb541c9da7a58ff0330cf2693a8efec479735c6"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig02_rtf_distribution_384.svg",
+      "bytes": 31405,
+      "sha256": "4d6561d4223ff40a26fc4ce8c2c46fb370d717ecd99186d01c3926d9e70fd271"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig03_rtf_by_language.png",
+      "bytes": 402382,
+      "sha256": "d1b13242ab336761f88464a195a4e3978de8765667a2d2f0c998105c96ec5074"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig03_rtf_by_language.svg",
+      "bytes": 31252,
+      "sha256": "cd898971b5128fdaa8ada05784839e60f3679467b859570f7eaf05e34e571a47"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig04_stage_time_composition.png",
+      "bytes": 410948,
+      "sha256": "68876537ddd72ad2c8ddce13cf08f1778cb94bfa3d31363ea1fa6f1d716cbe4d"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig04_stage_time_composition.svg",
+      "bytes": 22314,
+      "sha256": "0063896f5712412249739e301fe5f6822e4df6c12beca27c098aa9dcfd02b046"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.png",
+      "bytes": 781774,
+      "sha256": "b6e220a281cb842bdf710f9e180c5dad6286733493cecddf9cc6662a6c6a93e8"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.svg",
+      "bytes": 39822,
+      "sha256": "f9551173a46f686b67f9cc06ef60d3ede269082d374e612fc3367dcf7b09a2fa"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.png",
+      "bytes": 1122082,
+      "sha256": "03cec90359128ecd8c047f2afc94e6957cdb29e22dc4c0746db50ae2d215072c"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.svg",
+      "bytes": 28982,
+      "sha256": "4583242bff5ced0e0dc2aacad10a5f20163f121d4a199959a876ce7bb28f1e70"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.png",
+      "bytes": 1437288,
+      "sha256": "c7fc13f038c9b56f12306b3689cb2e25a4485f6c0c2784b9cf3909bb32176be9"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.svg",
+      "bytes": 79148,
+      "sha256": "737f98d25c13da309d18d74ea39c28390ad8737427f5a6685421a685f73812d4"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.png",
+      "bytes": 1393679,
+      "sha256": "dfdd2152e4d54164b8b5035560dce59acf2914cd1dafb568309475b5d9b3e22e"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.svg",
+      "bytes": 247225,
+      "sha256": "687e2e065b55f0d69298c4df197d1da5837309ed9d758ca6ec3ebeb36c615e2a"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.png",
+      "bytes": 576783,
+      "sha256": "8a8b3219d593fdbd17e39359dee6c39d2043796a6ca2d58a735176b4dfeeb30a"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.svg",
+      "bytes": 35045,
+      "sha256": "89eed2858dbd637bc6bf5d0b69f61167a26d7d38545ef5998134af290bbf7a2a"
+    },
+    {
+      "path": "analysis/f11_v16/figures/plot_f11_foundational.py",
+      "bytes": 71339,
+      "sha256": "281f80b7785bbf7877ad0cd0bbbb025c19f4a4f47c168d034c2ca99017c23af2"
+    },
+    {
+      "path": "analysis/f11_v16/figures/plot_f11_mechanistic.py",
+      "bytes": 129225,
+      "sha256": "773613c82fda8b19d63d3532d5d26d51a3cdbfb9496c71081511b41a9e725273"
+    }
+  ],
+  "verification": {
+    "candidate_rows": 384,
+    "prompt_count": 192,
+    "native_asr_repeats": 1536,
+    "metric_rows": 1536,
+    "selected_rows": 192,
+    "rtf_rows": 384,
+    "wsb_ci_bootstrap_rows": 8,
+    "wsb_ci_bootstrap_max_abs_delta": 0.0,
+    "wsb_ci_bootstrap_all_match": true,
+    "wsb_aggregate_max_abs_delta": 0.0,
+    "wsb_aggregate_all_match": true,
+    "candidate_scores_vs_raw_max_abs_delta_per": 0.0,
+    "rtf_full_vs_raw_max_abs_delta": 4.9973125637592375e-09,
+    "selection_recomputed_equals_selected_192": true,
+    "rtf_summary_matches_f10_RTF_COHORTS": true
+  },
+  "caveats": [
+    "Figure 5 uses the warmup-excluded headline (18 requests, 42,547 AR, 1,152 NAR); warmup-inclusive totals are labelled separately.",
+    "Figure 7 quotes only measured JSON values; unmeasured combinations are listed in fig07_unmeasured.csv and marked NOT MEASURED.",
+    "Figure 8 uses strict canonical np.argmax; first strict top1 mismatch is step 728; step 210 is a legacy top_rows tie artifact.",
+    "Four-metric scope only: Q3O CANCELLED_BY_USER; no five-metric WildSongBench claim.",
+    "No new GPU measurement; all RTF/stage values come from the frozen v1.4/v1.5 generation ledger (one row per slot).",
+    "PER uses the native vLLM 0.36.0+rocm101 evaluator; SongBench/MuQ-MuLan/AllMusicCaps use the v1.4 wsb_metrics evaluator. They are separate evaluator identities.",
+    "RTF bootstrap CIs are F11-derived descriptive intervals and are not preregistered WSB CIs.",
+    "Round 2 figures 1/5/6/7/8 are schematic/accounting figures from frozen F01/F02/F03/F08 evidence; no new GPU measurement.",
+    "Selected_192 equals selected_v15_native (v16 final); no accepted v1.6 production change exists at this snapshot."
+  ],
+  "chart_data_readme": "analysis/f11_v16/chart_data/README_DATA_SOURCES.md",
+  "elapsed_seconds": 11.1,
+  "updated_utc": "2026-12-27T06:25:24Z",
+  "scripts": [
+    "analysis/f11_v16/figures/plot_f11_foundational.py",
+    "analysis/f11_v16/figures/plot_f11_mechanistic.py"
+  ],
+  "run_sequence": [
+    "python3 analysis/f11_v16/figures/plot_f11_foundational.py",
+    "python3 analysis/f11_v16/figures/plot_f11_mechanistic.py"
+  ],
+  "round2": {
+    "updated_utc": "2026-12-27T06:25:24Z",
+    "figures_added": [
+      1,
+      5,
+      6,
+      7,
+      8
+    ],
+    "script": "analysis/f11_v16/figures/plot_f11_mechanistic.py",
+    "chart_data_readme": "analysis/f11_v16/chart_data/README_MECHANISTIC_DATA.md",
+    "input_hashes": {
+      "analysis/f01_v16/F01_B1_SUMMARY.json": "e2b5f200ab7a0929203266bf1cbbafeb328bb1f9fdf7bd3879595be73d22ca2a",
+      "analysis/f01_v16/B1_QUANT_VERIFY.json": "7b75f5af2996362152650512f6a22f833df859b5d1e09bb2b9194e360694c92d",
+      "analysis/f01_v16/B1_GEMV_VERIFY.json": "485d578c4721f7b16554ec4d5f6dd6c5c275f16b291489e096d5f3e53a540b7c",
+      "analysis/f01_v16/B1_SYNTHETIC_MATRIX_VERIFY.json": "a756e00725acee7d893a8f1a3dcb4e03c1ce7ba0cf9d130daffeb404fb5c3048",
+      "analysis/f01_v16/B1_ISA_VERIFICATION.json": "3321e6b91325e83d8f70dd2a9f8e77e950cab77a65ee8aa50259d760f09da686",
+      "analysis/f03_v16/B2_QUANT_VERIFY.json": "7e4365c379f248f014236dbc837275f0617f55267c4e70fd83babe70c9dbb333",
+      "analysis/f03_v16/B2_REPLAY_VS_REXACT.json": "1e185ca5d49ad1e8242d60bb986d7c9680b4362d4f1737b03b26fc2f218cf23e",
+      "analysis/f03_v16/B2_SYNTHETIC_MATRIX_VERIFY.json": "872930d1ffd5e8ca495eb9701effbc96ebcb76e57e83af2d34287d13bae0aaf3",
+      "analysis/f03_v16/B2_MICROBENCH_INTERLEAVED.json": "2805c0be30dae25dd8e67c304fccb00cf7d5cb0f1d179df1e1a7d228fe8ce055",
+      "analysis/f03_v16/B2_DECISION_INPUT.json": "cbb2133bca3c3e98be7cb658fe0f6caa311b0fd2b0e2b043e6f884e492fbeba8",
+      "analysis/f08_v16/GRAPH_RECOMPUTE_V16.json": "5718224ae6f03973fc9b29b1238f2f04aac370dbdf5822d464b84ac8423a640a",
+      "analysis/f02_v16/compare_R_B0.csv": "ec03405168b26ed9d845d8e5cf34c754c2cf0fab6b371f58a5f2ef109ee9ddf2",
+      "analysis/f02_v16/compare_B0_B1.csv": "a4739253b0bae224b088863bcb941c46b37ae0f784bbd5666fa929c4ce009f7f",
+      "analysis/f02_v16/compare_R_B1.csv": "40ae7967f6c935484dae0401e8e1f8764910c0a6473fd055cd2bde13ac6cc374",
+      "analysis/f02_v16/compare_R_B0.json": "b722b248bfa71f3803576aa15e084f709dd839bcb2328ad1ba2b22edac6af395",
+      "analysis/f02_v16/compare_B0_B1.json": "a5f75d752f8f2aef367d8394b01f9b85273123076db7761582ea3d5ad5daa65a",
+      "analysis/f02_v16/compare_R_B1.json": "f63ec302e72223fac45d195e19a36a25b016deffd8a498ff1117439e37409414",
+      "analysis/f02_v16/top1_tie_audit.json": "a7bb8d03597d218f2373ab26a32060ac0297ba6dfff8394206de9735b930aef2",
+      "GRAPH_REPLAY_EVENTS.jsonl": "fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831"
+    },
+    "verification": {
+      "round2_inputs_hashed": 19,
+      "numeric_rows": 29,
+      "numeric_datasets": [
+        "activation_2310",
+        "extended_4req",
+        "synthetic_126"
+      ],
+      "unmeasured_rows": 10,
+      "graph_event_count": 45284,
+      "graph_ar_all": 43701,
+      "graph_ar_excl_warmup": 42547,
+      "graph_nar_all": 1216,
+      "graph_nar_excl_warmup": 1152,
+      "graph_ar_accounting_reconciled": 19,
+      "graph_per_request_end_vs_raw_mismatches": 0,
+      "compare_rows": 9435,
+      "compare_top1_mismatch_count": 213,
+      "first_nonzero_logit_diff": 27,
+      "first_strict_top1_mismatch": 728,
+      "tie_audit_schema": "yue2-v16-f02-top1-tie-audit/2",
+      "tie_audit_sha256": "a7bb8d03597d218f2373ab26a32060ac0297ba6dfff8394206de9735b930aef2",
+      "wsb_ci_recompute_preserved": true
+    },
+    "unmeasured_file": "analysis/f11_v16/chart_data/fig07_unmeasured.csv"
+  },
+  "figure_count": 9,
+  "n_files": 59
+}

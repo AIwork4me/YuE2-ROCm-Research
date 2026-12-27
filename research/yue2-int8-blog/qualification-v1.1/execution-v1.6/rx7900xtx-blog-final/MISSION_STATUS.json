@@ -1,0 +1,74 @@
+{
+  "schema": "yue2-v16-mission-status/2",
+  "as_of_utc": "2026-12-27T05:41:36Z",
+  "provisional": true,
+  "branch": "validation/yue2-int8-v16-blog-final",
+  "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+  "headline": "F00-F02/F03/F08/F10 done; F04 VAE in progress (first GPU job f04_vae_v1_pair started 05:41Z); F05/F06/F07 pending after F04; final F11/F12 not yet.",
+  "gates": {
+    "BASELINE_INTEGRITY": "PASS",
+    "ENVIRONMENT_IDENTITY": "PASS",
+    "B1_GPU_EXECUTED": "PASS",
+    "INT8_REFERENCE_VALIDATED": "PASS",
+    "INT8_FIRST_DIVERGENCE_IDENTIFIED": "PASS",
+    "INT8_ACTIVATION_NUMERICS": "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY",
+    "INT8_FORCED_REPLAY": "PASS_WITH_SCOPE",
+    "INT8_PRODUCTION_PERFORMANCE": "IN_PROGRESS",
+    "VAE_COMPLETE_PAIRING": "IN_PROGRESS",
+    "VAE_NUMERICS": "IN_PROGRESS",
+    "VAE_REPEATABILITY": "IN_PROGRESS",
+    "VAE_WINNER_STABILITY": "IN_PROGRESS",
+    "ASR_BATCH_CAUSAL_EXPERIMENT": "PENDING",
+    "ASR_ENVIRONMENT_ISOLATION": "PENDING",
+    "NATIVE_PER_ANOMALY_AUDIT": "IN_PROGRESS",
+    "R_B_PERFORMANCE_ABLATION": "PENDING",
+    "HIP_GRAPH_REGRESSION": "PASS",
+    "FOUR_METRIC_COVERAGE": "PASS",
+    "WINNER_SELECTION_CORRECTNESS": "PASS",
+    "RTF_COHORT_CORRECTNESS": "PASS",
+    "BLOG_CLAIMS_AUDITED": "PENDING",
+    "GITHUB_PUBLISHED": "PENDING",
+    "REMOTE_VERIFIED": "PENDING"
+  },
+  "q3o": {
+    "status": "CANCELLED_BY_USER",
+    "in_scope": false
+  },
+  "judgements": {
+    "ENGINEERING_BLOG_READY": "PENDING",
+    "FOUR_METRIC_SCIENTIFIC_VALIDATION": "PASS_WITH_SCOPE",
+    "INT8_NUMERICAL_QUALIFICATION": "NO_GO",
+    "VAE_NUMERICAL_QUALIFICATION": "IN_PROGRESS",
+    "AMD_EDITORIAL_REVIEW_READY": "PENDING",
+    "FULL_FIVE_METRIC_WSB": "NOT_COMPLETED"
+  },
+  "key_results": {
+    "b1_forced_replay_vs_R_exact": {
+      "top1_agreement": 1.0,
+      "relative_l2_max": 0.0,
+      "steps": 9435,
+      "bit_identical": true
+    },
+    "b1_vs_R_oracle": {
+      "code_mismatch": 25,
+      "codes": 6164480,
+      "scale_max_rel_diff": 0.005347590985230409,
+      "dequant_relative_l2_max": 0.0007685080576960181
+    },
+    "b0_strict_top1_vs_R_exact": 0.9774244833068363,
+    "b0_relative_l2_max_vs_R_exact": 0.0597325918499683,
+    "v1_5_legacy_toprows_top1": 0.9617382087970323,
+    "first_strict_top1_divergence": 728,
+    "first_logit_diff_step": 27,
+    "step27_cause": "R_exact f64->f32->bf16 double-rounding at layer26.down block24 ch11; oracle agrees with B0; not fp32 butterfly",
+    "b2_vs_R_oracle": "exact 0/6164480",
+    "b2_vs_R_exact_replay": {
+      "top1": 0.9730789613142554,
+      "rel_l2_max": 0.06131889699887462,
+      "first_nonzero": 4
+    },
+    "indep_R_vs_B1": "3 trajectories 29,245 steps bit-identical, all PASS",
+    "repeatability": "R/B0/B1 all exact sha256 equal across independent processes"
+  },
+  "notes": "No production change adopted: B0 remains production. INT8_ACTIVATION_NUMERICS provisional FAIL because B0/B1 fail R_oracle scale/dequant while B2 fails R_exact; no candidate passes both reference semantics. F10 data repairs verified 100 checks / 27 tests."
+}

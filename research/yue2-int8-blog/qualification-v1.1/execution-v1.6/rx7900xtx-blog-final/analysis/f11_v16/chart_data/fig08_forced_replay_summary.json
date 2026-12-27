@@ -1,0 +1,33 @@
+{
+  "n_steps": 9435,
+  "vocab": 184704,
+  "phases": {
+    "abc": 2435,
+    "transition": 2,
+    "semantic": 6998
+  },
+  "top1_agreement_R_B0": 0.9774244833068363,
+  "top1_mismatch_count_R_B0": 213,
+  "top1_agreement_R_B1": 1.0,
+  "relative_l2_mean_R_B0": 0.00816860255457787,
+  "relative_l2_median_R_B0": 0.0067540456459446625,
+  "relative_l2_p95_R_B0": 0.017641383557422022,
+  "relative_l2_max_R_B0": 0.0597325918499683,
+  "max_abs_diff_max_R_B0": 0.796875,
+  "first_nonzero_logit_diff": 27,
+  "first_strict_top1_mismatch": 728,
+  "legacy_top_rows_top1_agreement": 0.9617382087970323,
+  "legacy_first_toprows_mismatch": 210,
+  "top1_max_value_equal_count": 5601,
+  "strict_mismatch_with_equal_max_value": 105,
+  "tie_aware_top1_agreement": 0.9885532591414944,
+  "verdict_R_B0": "FAIL",
+  "verdict_R_B1": "PASS",
+  "note_210": "210 is a legacy top_rows/argpartition tie-order artifact, not a strict top1 divergence (canonical np.argmax agrees at step 210)",
+  "sources_sha256": {
+    "compare_R_B0.csv": "ec03405168b26ed9d845d8e5cf34c754c2cf0fab6b371f58a5f2ef109ee9ddf2",
+    "compare_B0_B1.csv": "a4739253b0bae224b088863bcb941c46b37ae0f784bbd5666fa929c4ce009f7f",
+    "compare_R_B1.csv": "40ae7967f6c935484dae0401e8e1f8764910c0a6473fd055cd2bde13ac6cc374",
+    "top1_tie_audit.json": "a7bb8d03597d218f2373ab26a32060ac0297ba6dfff8394206de9735b930aef2"
+  }
+}

@@ -1,0 +1,885 @@
+{
+ "schema": "yue2-v16-f04-vae-preregistration/1",
+ "prereg_id": "yue2-int8-v16-f04-vae-complete-pairing",
+ "title": "F04 v1.6 complete VAE V0/V1 pairing, numerics, repeatability and quality",
+ "status": "FROZEN_BEFORE_NEW_V16_F04_VAE_MEASUREMENT",
+ "frozen_utc": "2026-12-27T04:10:01Z",
+ "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+ "owner": "f04-vae (shared task task-2)",
+ "parent_protocol": "F/PREREGISTRATION_V16.json#f04",
+ "inherited_thresholds": {
+  "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/vae_tolerance.json",
+  "sha256": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+  "content": {
+   "schema": "yue2-qual-vae-tolerance/1",
+   "registered_before_vae_selection": true,
+   "rationale": "Pre-registered engineering tolerance anchored by V0 repeatability and FP32 convolution reorder floor; no score favorability used.",
+   "thresholds_vs_V0": {
+    "max_abs_error": 0.0005,
+    "nrmse": 1e-05,
+    "snr_db_min": 80.0,
+    "multires_logmag_nrmse_max": 0.0001,
+    "peak_relative_diff_max": 0.0001,
+    "rms_relative_diff_max": 0.0001,
+    "silence_fraction_abs_diff_max": 0.0001,
+    "clip_fraction_abs_diff_max": 0.0001,
+    "finite_required": true,
+    "shape_required": true
+   },
+   "pcm24_rule": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+   "selection_rule": "among candidates passing tolerance, choose minimum audio-duration-weighted steady-state decode time across real latents (same input bytes, core 1024, halo 16); cold-start separately reported"
+  },
+  "rule": "inherited verbatim; no threshold edits; the same thresholds_q apply to the 48-latent extension and the 1023/1024/1025 boundary latents"
+ },
+ "frozen_definition": {
+  "V0": "Legacy VAE FP32, same weights/config, MIOPEN_FIND_MODE unset (original MIOpen default find), isolated V0 MIOpen cache F/analysis/f04_vae_v16/miopen_cache_v0; batch_tiles=false",
+  "V1": "Legacy VAE FP32, same weights/config, MIOPEN_FIND_MODE=FAST, formal v1.4 production MIOpen cache; batch_tiles=false",
+  "vae_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044",
+  "config_sha256": "a5053282e619d241155769b9b26751a5badd1f5644707ea3ebb0c6ed849a038c",
+  "core_frames": 1024,
+  "halo_frames": 16,
+  "benchmark": 0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "pcm_subtype": "PCM_24",
+  "container": "FLAC",
+  "decode_algorithm": "the same v1.5/v1.4 tiled decode: vae.decode on tile [start-halo, end+halo]; exact core crop; natural_output_length; identical code path for V0 and V1"
+ },
+ "selection": {
+  "frozen_before_scoring": true,
+  "selected_using_only_pre_v16_evidence": [
+   "v1.4 fallback candidate_scores_B.csv (v14_fallback_inherited)",
+   "v1.5 native candidate_scores_B.csv (qualification-v1.5-native-per)",
+   "v1.4/v1.5 ASR repeats (truncation/empty)",
+   "F06 ASR_CROSS_PLATFORM_AUDIT.csv flags",
+   "evaluation_targets.jsonl metadata (lang, dataset_genre, style, title)"
+  ],
+  "n_prompts": 24,
+  "n_real_latents": 48,
+  "n_boundary_latents": 3,
+  "n_total_latent_inputs": 51,
+  "required_original7": [
+   5,
+   25,
+   59,
+   105,
+   115,
+   164,
+   185
+  ],
+  "groups": {
+   "original7": [
+    5,
+    25,
+    59,
+    105,
+    115,
+    164,
+    185
+   ],
+   "anomaly_extra": [
+    12,
+    53,
+    75,
+    90,
+    103,
+    114,
+    120,
+    125,
+    135,
+    171
+   ],
+   "representative_extra": [
+    16,
+    29,
+    71,
+    74,
+    92,
+    106,
+    149
+   ]
+  },
+  "reporting_groups": {
+   "history_anomaly": [
+    5,
+    105,
+    164,
+    12,
+    53,
+    75,
+    90,
+    103,
+    114,
+    120,
+    125,
+    135,
+    171
+   ],
+   "representative": [
+    25,
+    59,
+    115,
+    185,
+    16,
+    29,
+    71,
+    74,
+    92,
+    106,
+    149
+   ]
+  },
+  "history_anomaly_criteria": [
+   "H1 any of 4 candidate arms (v1.4 fallback c0/c1, v1.5 native c0/c1) has >=1 truncated ASR repeat",
+   "H2 any arm has empty ASR output",
+   "H3 any candidate has native or fallback PER >= 100%",
+   "H4 v1.4 audio-identical cross-platform PER difference (F06 flag_audio_identical_per_diff)",
+   "H5 v1.4 audio-identical cross-platform winner flip (F06: 75,114)"
+  ],
+  "representative_criteria": "representative reporting group = the 24 minus history_anomaly; the 7 representative_extra prompts were chosen to cover genres absent from original7+anomaly_extra (country, hiphop, folk_traditional) plus low/high PER and language/length balance",
+  "coverage": {
+   "lang": {
+    "zh": 12,
+    "en": 12
+   },
+   "genre_counts": {
+    "ballad": 1,
+    "blues": 1,
+    "cinematic_soundtrack": 1,
+    "classical": 3,
+    "country": 2,
+    "disco": 3,
+    "electronic_dance": 1,
+    "folk_traditional": 2,
+    "hiphop": 2,
+    "jazz": 2,
+    "latin_world": 2,
+    "metal": 1,
+    "pop": 1,
+    "reggae": 1,
+    "rock": 1
+   },
+   "genres_covered": [
+    "ballad",
+    "blues",
+    "cinematic_soundtrack",
+    "classical",
+    "country",
+    "disco",
+    "electronic_dance",
+    "folk_traditional",
+    "hiphop",
+    "jazz",
+    "latin_world",
+    "metal",
+    "pop",
+    "reggae",
+    "rock"
+   ],
+   "n_genres": 15,
+   "bucket_c0": {
+    "short": 8,
+    "medium": 8,
+    "long": 8
+   },
+   "report_groups": {
+    "history_anomaly": [
+     5,
+     105,
+     164,
+     12,
+     53,
+     75,
+     90,
+     103,
+     114,
+     120,
+     125,
+     135,
+     171
+    ],
+    "representative": [
+     25,
+     59,
+     115,
+     185,
+     16,
+     29,
+     71,
+     74,
+     92,
+     106,
+     149
+    ]
+   },
+   "per_bands_better_candidate_pct": {
+    "low_lt3": 4,
+    "mid_3to15": 11,
+    "high_ge15": 9
+   }
+  },
+  "prompts": [
+   {
+    "prompt_index": 5,
+    "lang": "zh",
+    "genre": "blues",
+    "title": "广场的背影",
+    "dur_c0_s": 216.2,
+    "dur_c1_s": 219.6,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.04291287386215865,
+    "v15_native_per_c1": 0.05981794538361508,
+    "v14_fallback_per_c0": 0.08322496749024708,
+    "v14_fallback_per_c1": 0.14174252275682706,
+    "selection_group": "original7",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "xplat_per_diff[1]"
+    ]
+   },
+   {
+    "prompt_index": 25,
+    "lang": "zh",
+    "genre": "disco",
+    "title": "天蓬元帅",
+    "dur_c0_s": 127.1,
+    "dur_c1_s": 170.0,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.07692307692307693,
+    "v15_native_per_c1": 0.0782051282051282,
+    "v14_fallback_per_c0": 0.11666666666666667,
+    "v14_fallback_per_c1": 0.09230769230769231,
+    "selection_group": "original7",
+    "report_group": "representative",
+    "history_anomaly_flags": [
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 59,
+    "lang": "zh",
+    "genre": "ballad",
+    "title": "水瓶座最新",
+    "dur_c0_s": 236.9,
+    "dur_c1_s": 239.5,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.017297297297297298,
+    "v15_native_per_c1": 0.00972972972972973,
+    "v14_fallback_per_c0": 0.09297297297297297,
+    "v14_fallback_per_c1": 0.05837837837837838,
+    "selection_group": "original7",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 105,
+    "lang": "en",
+    "genre": "disco",
+    "title": "7e4a6de1-9fe8-45ef-8ef0-6859dab67149",
+    "dur_c0_s": 154.5,
+    "dur_c1_s": 148.7,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.2877030162412993,
+    "v15_native_per_c1": 0.9876256767208044,
+    "v14_fallback_per_c0": 6.354988399071925,
+    "v14_fallback_per_c1": 0.9891724671307038,
+    "selection_group": "original7",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "fb_trunc4_c0",
+     "nat_trunc4_c1",
+     "fb_trunc4_c1",
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 115,
+    "lang": "en",
+    "genre": "jazz",
+    "title": "动物朋友拍拍手",
+    "dur_c0_s": 77.5,
+    "dur_c1_s": 68.7,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.3939393939393939,
+    "v15_native_per_c1": 0.0881542699724518,
+    "v14_fallback_per_c0": 0.41597796143250687,
+    "v14_fallback_per_c1": 0.09641873278236915,
+    "selection_group": "original7",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 164,
+    "lang": "en",
+    "genre": "electronic_dance",
+    "title": "06-Pull",
+    "dur_c0_s": 252.5,
+    "dur_c1_s": 360.0,
+    "bucket_c0": "medium",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 0.30383663366336633,
+    "v15_native_per_c1": 0.11324257425742575,
+    "v14_fallback_per_c0": 0.6311881188118812,
+    "v14_fallback_per_c1": 0.24504950495049505,
+    "selection_group": "original7",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "fb_trunc4_c0"
+    ]
+   },
+   {
+    "prompt_index": 185,
+    "lang": "zh",
+    "genre": "classical",
+    "title": "偷人心的镜子",
+    "dur_c0_s": 163.1,
+    "dur_c1_s": 115.0,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.007233273056057866,
+    "v15_native_per_c1": 0.0325497287522604,
+    "v14_fallback_per_c0": 0.05244122965641953,
+    "v14_fallback_per_c1": 0.054249547920433995,
+    "selection_group": "original7",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 12,
+    "lang": "zh",
+    "genre": "classical",
+    "title": "回响\n作词郭丰",
+    "dur_c0_s": 222.7,
+    "dur_c1_s": 266.9,
+    "bucket_c0": "medium",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 0.3134851138353765,
+    "v15_native_per_c1": 0.29071803852889666,
+    "v14_fallback_per_c0": 0.36777583187390545,
+    "v14_fallback_per_c1": 0.4343257443082312,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_trunc4_c0",
+     "fb_trunc4_c0",
+     "fb_trunc4_c1",
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 53,
+    "lang": "zh",
+    "genre": "reggae",
+    "title": "算盘一响天地亮",
+    "dur_c0_s": 169.8,
+    "dur_c1_s": 170.0,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.137291280148423,
+    "v15_native_per_c1": 0.12987012987012986,
+    "v14_fallback_per_c0": 0.9833024118738405,
+    "v14_fallback_per_c1": 0.20408163265306123,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_trunc4_c0",
+     "fb_trunc4_c0"
+    ]
+   },
+   {
+    "prompt_index": 75,
+    "lang": "zh",
+    "genre": "latin_world",
+    "title": "岁华纪 01",
+    "dur_c0_s": 224.5,
+    "dur_c1_s": 231.5,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.22411533420707733,
+    "v15_native_per_c1": 0.1913499344692005,
+    "v14_fallback_per_c0": 0.35910878112712974,
+    "v14_fallback_per_c1": 0.3040629095674967,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "xplat_per_diff[1]",
+     "v14_xplat_winner_flip"
+    ]
+   },
+   {
+    "prompt_index": 90,
+    "lang": "en",
+    "genre": "classical",
+    "title": "Groove",
+    "dur_c0_s": 360.0,
+    "dur_c1_s": 189.3,
+    "bucket_c0": "long",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 10.691729323308271,
+    "v15_native_per_c1": 0.41568206229860366,
+    "v14_fallback_per_c0": 7.424274973147154,
+    "v14_fallback_per_c1": 0.9957035445757251,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_trunc4_c0",
+     "fb_trunc4_c0",
+     "fb_trunc4_c1"
+    ]
+   },
+   {
+    "prompt_index": 103,
+    "lang": "en",
+    "genre": "disco",
+    "title": "Kitty Groove Time",
+    "dur_c0_s": 149.8,
+    "dur_c1_s": 154.4,
+    "bucket_c0": "short",
+    "bucket_c1": "short",
+    "v15_native_per_c0": 0.19842312746386334,
+    "v15_native_per_c1": 0.4559789750328515,
+    "v14_fallback_per_c0": 1.0,
+    "v14_fallback_per_c1": 0.835742444152431,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_trunc4_c0",
+     "fb_empty_c0",
+     "fb_trunc4_c1",
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 114,
+    "lang": "en",
+    "genre": "jazz",
+    "title": "618_Between Sips",
+    "dur_c0_s": 265.6,
+    "dur_c1_s": 324.8,
+    "bucket_c0": "long",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 0.15013774104683195,
+    "v15_native_per_c1": 0.05647382920110193,
+    "v14_fallback_per_c0": 0.11776859504132231,
+    "v14_fallback_per_c1": 0.19559228650137742,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "xplat_per_diff[0]",
+     "v14_xplat_winner_flip",
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 120,
+    "lang": "en",
+    "genre": "metal",
+    "title": "Infernal Majesty",
+    "dur_c0_s": 275.0,
+    "dur_c1_s": 264.1,
+    "bucket_c0": "long",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 1.0,
+    "v15_native_per_c1": 1.0,
+    "v14_fallback_per_c0": 1.0,
+    "v14_fallback_per_c1": 1.0,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_empty_c0",
+     "fb_empty_c0",
+     "nat_empty_c1",
+     "fb_empty_c1"
+    ]
+   },
+   {
+    "prompt_index": 125,
+    "lang": "en",
+    "genre": "pop",
+    "title": "Eat it, love it, toss me out quick",
+    "dur_c0_s": 300.2,
+    "dur_c1_s": 281.2,
+    "bucket_c0": "long",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 0.2238648363252376,
+    "v15_native_per_c1": 1.0,
+    "v14_fallback_per_c0": 0.395987328405491,
+    "v14_fallback_per_c1": 1.0,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_empty_c1",
+     "fb_empty_c1"
+    ]
+   },
+   {
+    "prompt_index": 135,
+    "lang": "en",
+    "genre": "rock",
+    "title": "Weak",
+    "dur_c0_s": 323.7,
+    "dur_c1_s": 218.4,
+    "bucket_c0": "long",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 13.395652173913044,
+    "v15_native_per_c1": 0.034782608695652174,
+    "v14_fallback_per_c0": 0.034782608695652174,
+    "v14_fallback_per_c1": 0.021739130434782608,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": [
+     "nat_trunc4_c0"
+    ]
+   },
+   {
+    "prompt_index": 171,
+    "lang": "zh",
+    "genre": "cinematic_soundtrack",
+    "title": "雨夜推理",
+    "dur_c0_s": 360.0,
+    "dur_c1_s": 253.2,
+    "bucket_c0": "long",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 1.4890282131661443,
+    "v15_native_per_c1": 0.2727272727272727,
+    "v14_fallback_per_c0": 1.542319749216301,
+    "v14_fallback_per_c1": 0.3056426332288401,
+    "selection_group": "anomaly_extra",
+    "report_group": "history_anomaly",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 16,
+    "lang": "zh",
+    "genre": "country",
+    "title": "庆典在风中醒来",
+    "dur_c0_s": 210.0,
+    "dur_c1_s": 221.4,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.03611111111111111,
+    "v15_native_per_c1": 0.058333333333333334,
+    "v14_fallback_per_c0": 0.11388888888888889,
+    "v14_fallback_per_c1": 0.1625,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 29,
+    "lang": "zh",
+    "genre": "hiphop",
+    "title": "学习机",
+    "dur_c0_s": 179.7,
+    "dur_c1_s": 186.0,
+    "bucket_c0": "short",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.12627737226277372,
+    "v15_native_per_c1": 0.11313868613138686,
+    "v14_fallback_per_c0": 0.28686131386861313,
+    "v14_fallback_per_c1": 0.2343065693430657,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 71,
+    "lang": "zh",
+    "genre": "folk_traditional",
+    "title": "《桃觞》",
+    "dur_c0_s": 209.4,
+    "dur_c1_s": 229.8,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.45990566037735847,
+    "v15_native_per_c1": 0.38443396226415094,
+    "v14_fallback_per_c0": 0.5212264150943396,
+    "v14_fallback_per_c1": 0.5047169811320755,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 74,
+    "lang": "zh",
+    "genre": "latin_world",
+    "title": "《天上人间》",
+    "dur_c0_s": 210.8,
+    "dur_c1_s": 209.0,
+    "bucket_c0": "medium",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.002173913043478261,
+    "v15_native_per_c1": 0.002173913043478261,
+    "v14_fallback_per_c0": 0.06086956521739131,
+    "v14_fallback_per_c1": 0.01956521739130435,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": [
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 92,
+    "lang": "en",
+    "genre": "country",
+    "title": "Glowing Frames",
+    "dur_c0_s": 295.9,
+    "dur_c1_s": 192.8,
+    "bucket_c0": "long",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.015985790408525755,
+    "v15_native_per_c1": 0.017761989342806393,
+    "v14_fallback_per_c0": 0.08170515097690942,
+    "v14_fallback_per_c1": 0.06394316163410302,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": [
+     "winner_flip_fb_to_nat"
+    ]
+   },
+   {
+    "prompt_index": 106,
+    "lang": "en",
+    "genre": "hiphop",
+    "title": "I HATE YOU",
+    "dur_c0_s": 170.4,
+    "dur_c1_s": 195.6,
+    "bucket_c0": "short",
+    "bucket_c1": "medium",
+    "v15_native_per_c0": 0.17124600638977636,
+    "v15_native_per_c1": 0.06325878594249201,
+    "v14_fallback_per_c0": 0.2977635782747604,
+    "v14_fallback_per_c1": 0.14376996805111822,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": []
+   },
+   {
+    "prompt_index": 149,
+    "lang": "en",
+    "genre": "folk_traditional",
+    "title": "Amarillo by Noon",
+    "dur_c0_s": 308.6,
+    "dur_c1_s": 314.9,
+    "bucket_c0": "long",
+    "bucket_c1": "long",
+    "v15_native_per_c0": 0.1300174520069808,
+    "v15_native_per_c1": 0.11343804537521815,
+    "v14_fallback_per_c0": 0.15794066317626526,
+    "v14_fallback_per_c1": 0.16841186736474695,
+    "selection_group": "representative_extra",
+    "report_group": "representative",
+    "history_anomaly_flags": [
+     "winner_flip_fb_to_nat"
+    ]
+   }
+  ],
+  "selection_rule": "original7 fixed by task; 10 anomaly_extra chosen to span the anomaly classes (4/4 truncation, empty output, PER>=100%, xplat PER diff, xplat winner flip) with language/length balance; 7 representative_extra chosen greedy for missing-genre coverage. No v1.6 outcome data was consulted."
+ },
+ "inputs": {
+  "latent_source": "state-v14/wsb/candidates/B/B_pNNN_cC/latent.npy (frozen v1.4 latents, same bytes)",
+  "latents_dir": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents",
+  "manifest_all": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents_manifest.jsonl",
+  "manifest_sha256": "731a99ab07bcef62a5916faf9159564deb920e321f15e319977e5be3cef659fa",
+  "manifest_48": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents_manifest_48.jsonl",
+  "manifest_48_sha256": "56495a029bdde330d70b34b478d777314406a77349baacc26454c6165dc1b3cc",
+  "manifest_v0_new40": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents_manifest_v0_new40.jsonl",
+  "manifest_v0_new40_sha256": "ecc31673018bd3fc3e5b40f3bc3b5f324299ca31d8792a2224b48eb66cce9c0c",
+  "manifest_v0_repeat": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents_manifest_v0_repeat.jsonl",
+  "manifest_v0_repeat_sha256": "c3e249bdc704ccb8ba720ac52adc25c491ca312e79703eee20880e97bef891fe",
+  "manifest_boundary": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/latents_manifest_boundary.jsonl",
+  "manifest_boundary_sha256": "3ae0e271900f79e6f01bde48110718c81a33c513bf201705ef19977f755100b2",
+  "inherited_v15_anchor_latents": [
+   "B_p005_c1",
+   "B_p025_c1",
+   "B_p059_c0",
+   "B_p105_c0",
+   "B_p115_c0",
+   "B_p115_c1",
+   "B_p164_c1",
+   "B_p185_c1"
+  ],
+  "v0_repeat_subset": [
+   "boundary_1023",
+   "boundary_1024",
+   "boundary_1025",
+   "B_p053_c0",
+   "B_p012_c0",
+   "B_p171_c0",
+   "B_p106_c0",
+   "B_p114_c0",
+   "B_p090_c0"
+  ],
+  "boundary_validation": {
+   "frames": [
+    1023,
+    1024,
+    1025
+   ],
+   "derivation": "prefix crops [0:T] of the frozen v1.5 real latent real_en_short_1717f (B_p115_c1); same bytes as v1.5 boundary latents",
+   "source": "E/analysis/f03/latents/boundary_*.npy"
+  }
+ },
+ "measurement_design": {
+  "jobs": [
+   {
+    "id": "f04_vae_v1_pair",
+    "variant": "V1",
+    "processes": [
+     "start1",
+     "start2"
+    ],
+    "manifest": "manifest_48 + boundary3",
+    "reps": {
+     "start1": 3,
+     "start2": 2
+    },
+    "steady_timings_per_input": 5
+   },
+   {
+    "id": "f04_vae_v0_s1",
+    "variant": "V0",
+    "processes": [
+     "start1"
+    ],
+    "manifest": "manifest_v0_new40 + boundary3",
+    "reps": {
+     "start1": 1
+    },
+    "notes": "cold first call + one steady call per new input (steady=canonical output; cold is timed/hashed)"
+   },
+   {
+    "id": "f04_vae_v0_s2",
+    "variant": "V0",
+    "processes": [
+     "start2"
+    ],
+    "manifest": "manifest_v0_repeat (6 new latents + boundary3)",
+    "reps": {
+     "start2": 1
+    },
+    "notes": "second independent V0 process for cross-process repeatability on the repeat subset"
+   }
+  ],
+  "inherited_anchors": {
+   "latents": "8 v1.5 real latents + boundary3",
+   "file": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/VAE_NUMERICS.json",
+   "design": "v1.5 F03: 2 independent processes per variant, 5 steady decodes per input per variant (start1 3 + start2 2), 11/11 bit-identical across processes and reps",
+   "reuse_rule": "reused only after confirming latent sha256 equality with the v1.6 manifest and FP32/PCM24 hashes as recorded in E"
+  },
+  "every_decode": [
+   "timed cold (first call per input in the process) and steady (following calls) with torch.cuda.synchronize()",
+   "FP32 sha256 before D2H; finite/shape checks; output shape [1,2,1920*T-64]",
+   "PCM24 FLAC write via the frozen write path; FLAC read-back; pcm24 sha256; flac sha256; sample-rate/channels/subtype checks"
+  ],
+  "solver_kernel_cache_state": {
+   "record": [
+    "MIOPEN_FIND_MODE effective value (unset vs FAST)",
+    "MIOPEN_USER_DB_PATH and MIOPEN_CUSTOM_CACHE_DIR values",
+    "sha256+size of user_db files and custom cache files before/after each process",
+    "MIOpen user_db record count and solver strings summary (parsed from *.ufdb.txt)",
+    "PID, hostname, start/end UTC, torch/torch_hip versions",
+    "cold first-call time per input (direct observable of find cost)"
+   ],
+   "note": "the v1.5 V0 cache copy was probed once before freeze on boundary_1024/1023/1025 (design probe): first calls 64.2/60.2/61.0 s and a repeat 6.16 s -> cross-process default-find cache does NOT make first calls cheap; this informed the timing design and is not a new selection outcome"
+  },
+  "timing_metrics": [
+   "cold first call seconds",
+   "steady GPU seconds (median of reps present)",
+   "d2h",
+   "write",
+   "aggregate per-variant sum of medians over 48 real latents and 3 boundary latents",
+   "V0/V1 speedup ratio (ratio of sums and paired median ratio) reported descriptively; V1 remains the production path (selection_rule unchanged)"
+  ],
+  "repeatability_checks": [
+   "V1: 2 processes x (3,2) steady reps; all FP32 sha256 equal within and across processes for all 51 inputs",
+   "V0 inherited anchors: v1.5 2 processes x 5 steady = equal",
+   "V0 new repeat subset (6 new + boundary3): compare start1 and start2 steady FP32 sha256; must be identical",
+   "V0 start1 new 40: single steady per input (no within-process repeat); cold-vs-steady hashes reported",
+   "boundary 1023/1024/1025: included in V1 both starts and in V0 start1/start2; numeric thresholds checked again"
+  ]
+ },
+ "quality_design": {
+  "arms": "four arms per prompt: V0-c0, V0-c1, V1-c0, V1-c1; arm audio = canonical steady FP32->PCM24 FLAC of that variant",
+  "V1_arm_provenance": "V1 decode on the frozen latent must reproduce the v1.4 formal audio hashes (flac, pcm24, float32). If proven byte-identical, the frozen v1.4 fallback PER, v1.5 native PER and v1.4 4-metric results ARE the V1 arm results (identity-proven reuse; no new ASR needed for V1 arms)",
+  "V0_arm_evaluation": "new evaluation of all 48 V0 audios (except: 8 inherited V0 arms use the v1.5 supplementary fallback PER where the v1.5 V0 audio sha matches; all 48 V0 arms need new native PER and new SongBench/MuQ-MuLan/AllMusicCaps)",
+  "backend_A_historical_transformers_fallback": {
+   "evaluator": "frozen wsb_eval_rocm mot_infer.eval_worker.PERScorer (metrics venv); config asr_repeats=4, max_new_tokens=4096, temperature=0.0; WSB_ROCM_TORCH_OVERRIDE=1, WSB_ROCM_ASR_BATCH=1",
+   "preprocessing": "V0 FLAC -> frozen wsb_eval ffmpeg libmp3lame -b:a 192k -> PERScorer (same as v1.5 v15_vae_supp_per.py)",
+   "repeats": "4 real ASR repeats per audio"
+  },
+  "backend_B_formal_native_rocm_vllm": {
+   "evaluator": "native ROCm vLLM 0.36.0+rocm101 Qwen3-ASR-1.7B, sdk prompt, max_num_seqs=1 sequential, greedy max_tokens=4096, 4 repeats; same as v1.5 run_native_per_v15.py / f05_vllm_worker.py",
+   "preprocessing": "qwen_asr normalize_audios -> 16k mono npy (same as v1.5 native path)",
+   "repeats": "4 real ASR repeats per audio"
+  },
+  "other_metrics": {
+   "names": [
+    "SongBench",
+    "MuQ-MuLan",
+    "AllMusicCaps"
+   ],
+   "evaluator": "frozen wsb_eval_rocm extended_eval / same configs, same audio files, same scoring order; 1 score per arm",
+   "scope": "required for all 24 prompts x 4 arms (V1 arms from frozen v1.4 four-metric ledger if audio identity holds; V0 arms newly scored)"
+  },
+  "scoring_order": "frozen per-candidate selection: min(PER, edits, abs(hyp-ref), repeat_index); per-prompt winner: min(PER, edits, abs(hyp-ref), candidate_index); 4-metric winner carries all four metrics (no per-metric cherry-pick)",
+  "comparisons": [
+   "per-candidate PER delta (V0 minus V1) in pp, per backend",
+   "ASR text changes: selected text and per-repeat text equality between V0 and V1 for the same slot/backend",
+   "truncation and empty counts per arm; new truncation/empty flags",
+   "winner flips: V0-arm winner vs V1-arm winner, per backend; also vs official v1.5 native winner",
+   "winner margin: (loser PER - winner PER)*100 pp (absolute)",
+   "4-metric differences per arm and per prompt (V0 minus V1)",
+   "V0/V1 self-repeat noise: within-audio range across the 4 ASR repeats; FP32 decode repeat equality"
+  ]
+ },
+ "decision_rules": {
+  "VAE_NUMERICS": {
+   "pass": "all 51 inputs (48 real + boundary3) pass every inherited thresholds_vs_V0 check: max_abs_error<=0.0005, nrmse<=1e-5, snr_db>=80, multires_logmag_nrmse<=1e-4, peak_relative_diff<=1e-4, rms_relative_diff<=1e-4, silence_fraction_abs_diff<=1e-4, clip_fraction_abs_diff<=1e-4, finite_required, shape_required",
+   "note": "thresholds compare V1 steady FP32 output to V0 steady FP32 output on the exact same input latent bytes"
+  },
+  "VAE_REPEATABILITY": {
+   "pass": "V1: all 51 inputs identical across both processes and all 5 steady reps; V0: inherited 11 anchors identical (v1.5), repeat subset 6 new + boundary3 identical start1 vs start2; no unexplained within-process steady difference"
+  },
+  "VAE_COMPLETE_PAIRING": {
+   "pass": "24/24 prompts have all four arms (96 arms) with: decoded audio; both PER backends x 4-asr-repeat results; SongBench, MuQ-MuLan, AllMusicCaps; status complete; no missing cell"
+  },
+  "pcm24_rule": {
+   "text": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+   "evaluation": "if PCM24 is not bit-identical across V0/V1 (expected from v1.5), the full fixed-evaluator paired validation is the 4-arm evaluation of the 24 prompts above. A prompt is flagged winner_flip if the arm winner under V0 audio differs from the arm winner under V1 audio for the same evaluator (native primary; fallback secondary). A new anomaly = new truncation/empty on a V0 arm not present on the corresponding V1 arm. The no-additional-anomaly/no-winner-flip clause is reported as PASS only if zero new anomalies and zero winner flips beyond the measured self-repeat noise band; otherwise NOT_CLEAN with the exact list. Winner margins and self-repeat ranges are reported so borderline flips can be distinguished from noise."
+  },
+  "no_post_hoc_replacement": true,
+  "no_relaxation": true,
+  "program_success_is_not_scientific_verdict": true,
+  "verdict_words": [
+   "VAE_COMPLETE_PAIRING=PASS/FAIL",
+   "VAE_NUMERICS=PASS/FAIL",
+   "VAE_REPEATABILITY=PASS/FAIL",
+   "VAE_WINNER_STABILITY=CLEAN/NOT_CLEAN/INCOMPLETE",
+   "VAE_NUMERICAL_QUALIFICATION=PASS/NOT_CLEAN/FAIL/INCOMPLETE"
+  ]
+ },
+ "rca_plan": {
+  "B_p105_c0": [
+   "recompute the v1.4 fallback PER and the v1.5 native PER for V1-c0 and V1-c1 audio from the frozen ledgers, confirm 4/4 truncation for the v1.4 fallback c0 arm (635.499%) and native c0 28.8%",
+   "confirm the v1.5 supplemental fallback V0-c0 result 19.799% from the v1.5 supp_per artifact (same frozen PERScorer)",
+   "new v1.6: score V0-c0/c1 and V1-c0/c1 audio with both backends + all four metrics; compare audio hashes, audio stats, waveforms (max_abs/nrmse), prepared mp3 hashes, decode and ASR truncation counts, ASR texts, token counts",
+   "separate: (a) waveform change (V0-vs-V1 FP32 numeric diffs are tiny, PCM24 non-identical), (b) transcode path (prepared mp3 sha), (c) ASR truncation (4/4 at 4096 only on V1 fallback path), (d) ASR numeric sensitivity (same-backend repeat spread), (e) evaluator env (fallback vs native), (f) cross-version mixing (v1.4 fallback 635.499% vs v1.5 native 28.8% must not be compared as one backend)",
+   "do not claim causality beyond measured evidence"
+  ],
+  "V1_extra_anomaly": [
+   "if a V1 arm introduces a new anomaly (truncation/empty/huge PER) not present in the frozen v1.4/v1.5 ledgers on the same audio, locate the MIOpen solver/shape/cache state from recorded user_db solver records and per-input shape/frames; report, do not equate speed with quality"
+  ]
+ },
+ "evidence_paths": {
+  "analysis": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16",
+  "scripts": "F/scripts/v16_vae_*",
+  "report": "F/V16_F04_VAE_REPORT.md"
+ },
+ "deviations_policy": "any execution shortfall (e.g. fewer steady timings for V0 new inputs) is recorded in the report as a deviation, not silently dropped; all numeric thresholds and PCM24 rule stay unchanged"
+}

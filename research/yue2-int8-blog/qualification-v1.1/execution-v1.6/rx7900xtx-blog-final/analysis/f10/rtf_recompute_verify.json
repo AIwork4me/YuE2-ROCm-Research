@@ -1,0 +1,31 @@
+{
+ "schema": "yue2-v15-f10-rtf-independent-recompute-verify/1",
+ "recorded_utc": "2026-12-26T23:35:30Z",
+ "source": "execution-v1.4/rx7900xtx-wsl2-int8-only/generation_runs_B.jsonl (384 rows)",
+ "formula": "RTF = client_wall_s / audio_seconds; audio_seconds = audio.frames / 48000",
+ "recomputed": {
+  "n": 384,
+  "weighted_rtf": 0.9381519529537041,
+  "mean_rtf": 0.9212637189936196,
+  "p50_rtf": 0.9108821046629908,
+  "p95_rtf": 1.1061659318802115,
+  "min_rtf": 0.7265594793490994,
+  "max_rtf": 1.2235395621835634,
+  "n_rtf_lt_1": 308,
+  "sum_client_wall_s": 81364.53792,
+  "sum_audio_seconds": 86728.52799999999,
+  "sum_server_inference_s": 81356.28813917209,
+  "stage_sums_s": {
+   "yue2_nar_seconds": 23494.82,
+   "yue2_vae_decode_seconds": 3067.98,
+   "yue2_vae_write_seconds": 56.63
+  }
+ },
+ "matches_lead_rtf_stats": {
+  "weighted": true,
+  "p50": true,
+  "p95": true,
+  "n_rtf_lt_1": true
+ },
+ "note": "Independent recompute confirms E/analysis/f10/rtf_stats.json and PERFORMANCE_BREAKDOWN.md v1.4 B-384 numbers exactly. Offline generation RTF; not streaming/full-duplex."
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "yue2-v16-f01-immediate-gemv-effect-exactblock/1",
+  "method": "v1.5 same-quant reference: exact int block dot in float64 accumulate; *w_scale; bf16",
+  "calls": [
+    {
+      "seq": 512,
+      "key": "2.down",
+      "phase": "abc",
+      "N": 2048,
+      "bf16_differ": 182,
+      "max_abs": 0.0002595876770534744,
+      "rel_l2": 5.976541730467506e-05
+    },
+    {
+      "seq": 620,
+      "key": "21.o",
+      "phase": "abc",
+      "N": 2048,
+      "bf16_differ": 195,
+      "max_abs": 0.00043974148866254836,
+      "rel_l2": 0.00019448111734632852
+    },
+    {
+      "seq": 983,
+      "key": "26.down",
+      "phase": "abc",
+      "N": 2048,
+      "bf16_differ": 233,
+      "max_abs": 0.0040869224637041235,
+      "rel_l2": 0.0002516005759998029
+    },
+    {
+      "seq": 1043,
+      "key": "8.down",
+      "phase": "abc",
+      "N": 2048,
+      "bf16_differ": 181,
+      "max_abs": 0.00029320356889428467,
+      "rel_l2": 0.0001665757573233631
+    },
+    {
+      "seq": 1084,
+      "key": "15.down",
+      "phase": "abc",
+      "N": 2048,
+      "bf16_differ": 199,
+      "max_abs": 0.0001865296847697387,
+      "rel_l2": 0.00016179022026963032
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "phase": "transition",
+      "N": 2048,
+      "bf16_differ": 467,
+      "max_abs": 0.00026014260102603937,
+      "rel_l2": 0.0005881058120599943
+    },
+    {
+      "seq": 1644,
+      "key": "27.q",
+      "phase": "transition",
+      "N": 2048,
+      "bf16_differ": 325,
+      "max_abs": 0.0015204745727882552,
+      "rel_l2": 0.0003763655096045606
+    },
+    {
+      "seq": 1645,
+      "key": "27.k",
+      "phase": "transition",
+      "N": 1024,
+      "bf16_differ": 143,
+      "max_abs": 0.0018955139632499396,
+      "rel_l2": 0.00029466591685548254
+    },
+    {
+      "seq": 1903,
+      "key": "14.down",
+      "phase": "semantic",
+      "N": 2048,
+      "bf16_differ": 215,
+      "max_abs": 0.00031250480165678773,
+      "rel_l2": 0.00016713566190359466
+    },
+    {
+      "seq": 2138,
+      "key": "26.down",
+      "phase": "semantic",
+      "N": 2048,
+      "bf16_differ": 297,
+      "max_abs": 0.0024360610040750075,
+      "rel_l2": 0.00027908290517532217
+    }
+  ]
+}

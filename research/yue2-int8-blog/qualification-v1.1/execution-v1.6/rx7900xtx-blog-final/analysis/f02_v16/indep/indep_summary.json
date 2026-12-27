@@ -1,0 +1,350 @@
+{
+  "schema": "yue2-v16-f02-independent-validation-summary/1",
+  "slots": {
+    "B_p185_c1": {
+      "steps_expected": 3564,
+      "seq_sha256_expected": "7eaa4b55ff0bbbc5e9e5b900e04263f00fc085fcfca262482e68b7662bc08f2a",
+      "prefix_sha256_expected": "d4783dd323bbccf41725ffb695c6ac658af70d61bde8730dff6c186322337243",
+      "arms": {
+        "R": {
+          "steps": 3564,
+          "sequence_sha256": "7eaa4b55ff0bbbc5e9e5b900e04263f00fc085fcfca262482e68b7662bc08f2a",
+          "prefix_sha256": "d4783dd323bbccf41725ffb695c6ac658af70d61bde8730dff6c186322337243",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.022948,
+          "load_seconds": 12.3294
+        },
+        "B1": {
+          "steps": 3564,
+          "sequence_sha256": "7eaa4b55ff0bbbc5e9e5b900e04263f00fc085fcfca262482e68b7662bc08f2a",
+          "prefix_sha256": "d4783dd323bbccf41725ffb695c6ac658af70d61bde8730dff6c186322337243",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.015221,
+          "load_seconds": 11.1161
+        }
+      },
+      "R_vs_B1": {
+        "n": 3564,
+        "top1_agreement": 1.0,
+        "top1_mismatch_count": 0,
+        "top1_agreement_toprows_legacy": 1.0,
+        "top1_max_value_equal_count": 3564,
+        "tie_mismatch_count": 0,
+        "tie_aware_top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_mean": 0.0,
+        "relative_l2_median": 0.0,
+        "relative_l2_p95": 0.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_nonzero_logit_diff": null,
+        "first_top1_divergence": null,
+        "first_top1_divergence_toprows_legacy": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        },
+        "ref_margin_stats": {
+          "mean": 1.8038194444444444,
+          "median": 0.625,
+          "min": 0.0,
+          "zero_count": 210
+        },
+        "cand_margin_stats": {
+          "mean": 1.8038194444444444,
+          "median": 0.625,
+          "min": 0.0,
+          "zero_count": 210
+        },
+        "sequence_sha256_equal": true,
+        "prefix_sha256_equal": true,
+        "phases": {
+          "abc": {
+            "n": 688,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "transition": {
+            "n": 2,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "semantic": {
+            "n": 2874,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          }
+        }
+      },
+      "logits_sha256": {
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p185_c1/B1/logits.npy": {
+          "array_sha256": "62a3211cc9879b725512f654832edb6ecfe4afe3dd642bba4c32130a23642a1b",
+          "shape": [
+            3564,
+            184704
+          ],
+          "dtype": "float32"
+        },
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p185_c1/R/logits.npy": {
+          "array_sha256": "62a3211cc9879b725512f654832edb6ecfe4afe3dd642bba4c32130a23642a1b",
+          "shape": [
+            3564,
+            184704
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "B_p042_c0": {
+      "steps_expected": 12583,
+      "seq_sha256_expected": "04324bd8f55fc6cc3c7d3690fe697e1b3f0b1499a78468e5c903e366c0849a4e",
+      "prefix_sha256_expected": "91fb4498f167f718e02fa293c2dab8729b4c656b316f96da526befe9e9281175",
+      "arms": {
+        "R": {
+          "steps": 12583,
+          "sequence_sha256": "04324bd8f55fc6cc3c7d3690fe697e1b3f0b1499a78468e5c903e366c0849a4e",
+          "prefix_sha256": "91fb4498f167f718e02fa293c2dab8729b4c656b316f96da526befe9e9281175",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.029043,
+          "load_seconds": 10.858
+        },
+        "B1": {
+          "steps": 12583,
+          "sequence_sha256": "04324bd8f55fc6cc3c7d3690fe697e1b3f0b1499a78468e5c903e366c0849a4e",
+          "prefix_sha256": "91fb4498f167f718e02fa293c2dab8729b4c656b316f96da526befe9e9281175",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.021028,
+          "load_seconds": 17.5964
+        }
+      },
+      "R_vs_B1": {
+        "n": 12583,
+        "top1_agreement": 1.0,
+        "top1_mismatch_count": 0,
+        "top1_agreement_toprows_legacy": 1.0,
+        "top1_max_value_equal_count": 12583,
+        "tie_mismatch_count": 0,
+        "tie_aware_top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_mean": 0.0,
+        "relative_l2_median": 0.0,
+        "relative_l2_p95": 0.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_nonzero_logit_diff": null,
+        "first_top1_divergence": null,
+        "first_top1_divergence_toprows_legacy": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        },
+        "ref_margin_stats": {
+          "mean": 2.4396780378288168,
+          "median": 0.75,
+          "min": 0.0,
+          "zero_count": 652
+        },
+        "cand_margin_stats": {
+          "mean": 2.4396780378288168,
+          "median": 0.75,
+          "min": 0.0,
+          "zero_count": 652
+        },
+        "sequence_sha256_equal": true,
+        "prefix_sha256_equal": true,
+        "phases": {
+          "abc": {
+            "n": 3648,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "transition": {
+            "n": 2,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "semantic": {
+            "n": 8933,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          }
+        }
+      },
+      "logits_sha256": {
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p042_c0/B1/logits.npy": {
+          "array_sha256": "bb1b9c8641de0d3a276cfd1c4b365a6ef436c8003a03dfa0514b702016d4f812",
+          "shape": [
+            12583,
+            184704
+          ],
+          "dtype": "float32"
+        },
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p042_c0/R/logits.npy": {
+          "array_sha256": "bb1b9c8641de0d3a276cfd1c4b365a6ef436c8003a03dfa0514b702016d4f812",
+          "shape": [
+            12583,
+            184704
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    "B_p090_c0": {
+      "steps_expected": 13098,
+      "seq_sha256_expected": "147f2dc37396b4c67bf1d46f73fda16bc3126b32aa953dfcec22aef285d7b354",
+      "prefix_sha256_expected": "2daa95bef5eb4f3334ae8053e3662687e71e100ab78b45146be997b9e52d5f27",
+      "arms": {
+        "R": {
+          "steps": 13098,
+          "sequence_sha256": "147f2dc37396b4c67bf1d46f73fda16bc3126b32aa953dfcec22aef285d7b354",
+          "prefix_sha256": "2daa95bef5eb4f3334ae8053e3662687e71e100ab78b45146be997b9e52d5f27",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.029424,
+          "load_seconds": 10.8223
+        },
+        "B1": {
+          "steps": 13098,
+          "sequence_sha256": "147f2dc37396b4c67bf1d46f73fda16bc3126b32aa953dfcec22aef285d7b354",
+          "prefix_sha256": "2daa95bef5eb4f3334ae8053e3662687e71e100ab78b45146be997b9e52d5f27",
+          "seq_sha_ok": true,
+          "prefix_ok": true,
+          "step_time_median_s": 0.021657,
+          "load_seconds": 19.4373
+        }
+      },
+      "R_vs_B1": {
+        "n": 13098,
+        "top1_agreement": 1.0,
+        "top1_mismatch_count": 0,
+        "top1_agreement_toprows_legacy": 1.0,
+        "top1_max_value_equal_count": 13098,
+        "tie_mismatch_count": 0,
+        "tie_aware_top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_mean": 0.0,
+        "relative_l2_median": 0.0,
+        "relative_l2_p95": 0.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_nonzero_logit_diff": null,
+        "first_top1_divergence": null,
+        "first_top1_divergence_toprows_legacy": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        },
+        "ref_margin_stats": {
+          "mean": 2.585048766987326,
+          "median": 1.0,
+          "min": 0.0,
+          "zero_count": 572
+        },
+        "cand_margin_stats": {
+          "mean": 2.585048766987326,
+          "median": 1.0,
+          "min": 0.0,
+          "zero_count": 572
+        },
+        "sequence_sha256_equal": true,
+        "prefix_sha256_equal": true,
+        "phases": {
+          "abc": {
+            "n": 4096,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "transition": {
+            "n": 2,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          },
+          "semantic": {
+            "n": 9000,
+            "top1_agreement": 1.0,
+            "top1_agreement_toprows_legacy": 1.0,
+            "top5_overlap_mean": 1.0,
+            "relative_l2_mean": 0.0,
+            "relative_l2_median": 0.0,
+            "relative_l2_p95": 0.0,
+            "relative_l2_max": 0.0,
+            "max_abs_diff_max": 0.0
+          }
+        }
+      },
+      "logits_sha256": {
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p090_c0/B1/logits.npy": {
+          "array_sha256": "653a1ff649427ac392619309a3960dbb1e7ad78398fb1cf1d5874ec00f5dd3ed",
+          "shape": [
+            13098,
+            184704
+          ],
+          "dtype": "float32"
+        },
+        "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p090_c0/R/logits.npy": {
+          "array_sha256": "653a1ff649427ac392619309a3960dbb1e7ad78398fb1cf1d5874ec00f5dd3ed",
+          "shape": [
+            13098,
+            184704
+          ],
+          "dtype": "float32"
+        }
+      }
+    }
+  }
+}

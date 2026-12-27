@@ -1,0 +1,60 @@
+{
+  "schema": "yue2-v16-f02-top1-tie-audit/2",
+  "correction_note": "The first version double-counted strict mismatches with equal max in field top1_max_equal_but_argmax_index_diff (210=2*105) and mislabeled top1_max_value_equal_count as tie. Correct: 105 strict mismatches have equal ref/cand max values; ref and cand top1 max values are numerically equal in 5601/9435 steps.",
+  "results": {
+    "B0": {
+      "strict_argmax_top1_agree": 0.9774244833068363,
+      "strict_argmax_mismatch_count": 213,
+      "first_strict_mismatch": 728,
+      "top1_max_value_equal_count": 5601,
+      "top1_max_value_equal_rate": 0.5936406995230524,
+      "strict_mismatch_with_equal_max_value": 105,
+      "old_toprows_top1_agree": 0.9617382087970323,
+      "old_toprows_mismatch_count": 361,
+      "first_old_toprows_mismatch": 210,
+      "old_mismatch_with_equal_selected_value": 203,
+      "old_toprows_top1_ne_strict_argmax_R": 287,
+      "old_toprows_top1_ne_strict_argmax_C": 295,
+      "first10_strict_mismatch": [
+        728,
+        731,
+        837,
+        977,
+        1224,
+        2444,
+        2476,
+        2503,
+        2522,
+        2527
+      ],
+      "first10_old_toprows_mismatch": [
+        210,
+        340,
+        351,
+        484,
+        728,
+        731,
+        738,
+        837,
+        977,
+        1083
+      ]
+    },
+    "B1": {
+      "strict_argmax_top1_agree": 1.0,
+      "strict_argmax_mismatch_count": 0,
+      "first_strict_mismatch": null,
+      "top1_max_value_equal_count": 9435,
+      "top1_max_value_equal_rate": 1.0,
+      "strict_mismatch_with_equal_max_value": 0,
+      "old_toprows_top1_agree": 1.0,
+      "old_toprows_mismatch_count": 0,
+      "first_old_toprows_mismatch": null,
+      "old_mismatch_with_equal_selected_value": 0,
+      "old_toprows_top1_ne_strict_argmax_R": 287,
+      "old_toprows_top1_ne_strict_argmax_C": 287,
+      "first10_strict_mismatch": [],
+      "first10_old_toprows_mismatch": []
+    }
+  }
+}

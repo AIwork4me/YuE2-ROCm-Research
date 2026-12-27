@@ -1,0 +1,78 @@
+# AUTHOR_REVIEW — v1.6 草稿（F04–F07 前）：贡献边界、许可/引用与待作者、AMD 确认的问题
+
+**Status: DRAFT — F04–F07 交付前。** 本文面向 YuE2 作者与 AMD 审阅者，不是 AMD 或作者的名义发布；没有上游合并、没有 AMD 认证、没有作者签字。**本文件不是发布稿。**
+
+Sources: `v16_blog_claims_draft.md`（claim ledger）、`v16_pending_inputs.md`（pending 与不一致）。Baseline-style predecessor: v1.5 `AUTHOR_REVIEW.md`（F 根，仍为 v1.5 快照）。
+
+- **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5`（PR #57 head）
+- **Draft cutoff:** 2026-12-27 ~06:30Z (14:30 CST). **Provisional gate source:** `MISSION_STATUS.json` as_of 2026-12-27T05:41:36Z. No v1.6 FINAL_ACCEPTANCE.
+
+## 1. 一句话边界
+
+**YuE2 的模型架构、权重、VAE、训练与 H128 INT8 delta 的量化设计来自公开的 YuE2 项目与 `yiakwy-xpu-team` 模型发布；作者 fork 与 Flash Float 提供 SGLang/YuE2 运行时、图捕获/采样与 kernel 基础；本资格验证线（v1.3 → v1.4 → v1.5 → v1.6）负责 ROCm 10.1 / WSL2 适配、gfx1100 兼容与融合激活量化补丁、24 GB 池控制、评测器补丁，以及独立的性能/质量/数值验证。上述均未获作者或 AMD 的事先认可。**
+
+v1.6 的新增工作仍是**资格验证线**：B1/B2 候选构建与测量、独立 R_oracle、F02 诊断/重复性、F08 复算、F10 数据修复、F11 图表与文档。**不是新模型训练、不是新模型权重、不是新算法（Hadamard/Sylvester、dp4a、step graph 都是既有设计）。** 未改模型权重、tokenizer、评测集、阈值；未做新的 BF16 全量生成；未做人工听评；未合并上游。
+
+## 2. 贡献边界（继承 v1.5 的 pin，v1.6 未改）
+
+| # | 组件 | 来源 / 固定引用 | 归属（我们理解） | v1.6 做了什么 |
+|---|---|---|---|---|
+| 1 | YuE2-3B 基础模型与架构 | `m-a-p/YuE2-3B` @ `8f24312f…`；本地模型卡 `cc-by-nc-4.0` | YuE2 作者（m-a-p）；权重 CC BY-NC 4.0 | 无改动；继续按每槽 `B_p…_c…` 复算，无新生成 |
+| 2 | legacy VAE（48 kHz stereo FP32） | `m-a-p/YuE2-Vae-legacy` @ `b54118f0…`；权重 sha `b6d28362…` | YuE2 作者；CC BY-NC 4.0 | F04 VAE 完整配对待交（PENDING）；v1.5 的 VAE 数据仅作基线 |
+| 3 | INT8 H128 AR delta（165 decode linear；165 weight_int8 + 165 weight_scale） | `yiakwy-xpu-team/YuE2-3B-INT8-H128` @ `039ec60a…`；`ar_int8.safetensors` sha `20a95c25…` | HF 发布方 yiakwy-xpu-team；delta 是 YuE2-3B 的 quantized derivative，模型卡写明沿用非商用权重许可 | 复算 165 个 weight_int8 + 165 个 scale；未改量化语义/权重 |
+| 4 | Hadamard-128、per-row weight scale、per-token per-128 activation scale、`max(amax,1e-8)/127` | delta 的 `quant_config.json` / README、`int8_h128.py` | **设计归属需确认**（模型卡未写明 Hadamard/calibration 的具体作者）；不自行归给 YuE2 论文作者 | v1.6 用 independent R_oracle 验证该规格；指出 R_exact 的实现 double rounding 缺陷；未改规格、未改阈值 |
+| 5 | SGLang 运行时 fork | `yiakwy-xpu-ml-framework-team/AMD-sglang-benchmark-fork` @ `5a105f03…`；source tree commit `169e03cc…`；Apache-2.0 | fork 维护方；未核实其是否等于 YuE2 论文作者 | v1.6 只读运行，无生产 source 改动；未更改 B0 路径 |
+| 6 | Flash Float | `yiakwy-xpu-ml-framework-team/flash-float-jit-kernels` @ `ce4bdb51…`；Apache-2.0 | fork 维护方 | 只读；F08 继承 hook 复算 |
+| 7 | gfx1100 兼容、融合 H128 激活量化 `quantize_act_h128` / `gemv_int8_block_kernel`、server identity | v1.3 补丁 0001；`block_int8_gemv.cu`；device code `62b4d39c…`、extension `12c4e7fc6b19df56` | **本资格验证线（Q）编写的研究补丁**；不是已发布 YuE2 上游代码 | B1/B2 是 v1.6 的**候选**（未采用）；B0 生产不变；B1 有独立 extension/构建/设备计数 |
+| 8 | 24 GB 容量控制 | v1.4 D 补丁 0003；v1.4 `VRAM_24GB.md` | 本资格验证线；未获作者/AMD 审阅 | 未改；v1.6 无新内存声明；WDDM shared 不算 dedicated |
+| 9 | WSL2 / ROCm 10.1 runtime | v1.4 `runtime-rocm101`；`ENVIRONMENT_LOCK.json` | 本资格验证线 | v1.6 以 lock/hardware snapshot 记录；没有 fresh v1.6 8/8 recheck（继承 v1.5） |
+| 10 | HIP Graph / DeepSelect step graph / 快速 NAR 等 runtime 优化 | fork `5a105f03` 的 `cuda_graph.py`、`song.py`、`fastpath.py` | fork 维护方既有实现；不是本验证线发明 | F08 独立复算 warmup-excluded counts；hook 级，不是硬件计数 |
+| 11 | 评测器补丁 0006/0007/0009/0010/0011 | D `patches/evaluator/`；evaluator bundle 2026.09.09.2 | 本资格验证线（v1.4）；0011 引起 v1.3→v1.4 的 31 个 PER 差异 | F05/F06 待交（PENDING）；v1.5 的归因是历史；不提前下结论 |
+| 12 | WildSongBench 数据、五个指标、ASR 模型与 Q3O judge | WildSongBench；evaluator release 2026.09.09.2；Qwen3-ASR-1.7B @ `7278e1e7…`；Qwen3-Omni-30B-A3B-Instruct @ `26291f79…` | 各自作者/许可 | v1.6 只做四指标复算；Q3O 0/384 CANCELLED_BY_USER；无五指标结论 |
+| 13 | 官方试听 demo | https://yiakwy-xpu-ml-framework-team.github.io/AMD-sglang-yue2/ | 作者/项目官方材料 | 不是本机测量/本机输出；不引用为本 campaign 输出 |
+| 14 | v1.6 验证、RCA、报告 | F 的 `V16_F01_*`、`V16_F02_*`、`V16_F03_*`、`V16_F08_*`、`V16_F10_*`、`analysis/f11_v16/**`（及待交 F04–F07） | **本资格验证线（v1.6）** | 见 `v16_blog_claims_draft.md` 的 V16-* claim ledger |
+
+**没有做的事：** 没有训练/微调模型；没有修改 bf16 权重、INT8 delta、VAE、NAR、tokenizer；没有新的 BF16 全量生成或 BF16 质量评分；没有新的 listening study；没有上游合并；没有 AMD 认证；没有“作者/AMD 已批准”的暗示。
+
+## 3. v1.6 的新证据改变了哪些审阅问题（需作者/AMD 确认）
+
+1. **参考语义 —— 最重要。** 我们构造了 independent R_oracle（exact integer Sylvester–Hadamard，hcoeff 181/2048，true single RNE，correctly rounded fp32 scale）。它显示 v1.5 “corrected” R_exact 的 torch `float64→float32→bfloat16` 是 double rounding：2310 capture 上 64 rotated values / 25 code 差（10 calls），scale 5.3476e-3、dequant 7.6851e-4 FAIL；extended 143 code 差。**这是参考实现的语义问题，不是权重/模型问题。** 请确认：H128 规格的 “one bf16 round” 是否就是 R_oracle 的 single-RNE 定义？是否接受该发现公开披露？
+2. **B1/B2 的归属与采用问题。** B1 = fp64 butterfly → float32 → bf16，和 R_exact 逐位一致；B2 = fp64 butterfly → true single RNE，和 R_oracle 精确一致；二者都未采用（B0 生产保留）。请确认：这两个候选（以及 R_oracle/F02 诊断）在联合稿中的归属是否只作为本资格验证线的验证/研究工件？是否愿意讨论将 single-RNE 修正上游化的路径（非本次发布内容）？
+3. **B4-Safe rows=1 更正（继承 v1.5，仍需确认）。** B4-Safe 是另一 runtime 的 BF16-only rows=1/fused 投影实验；锁定 INT8 `block_int8_gemv.cu` 的 `kRowsPerWarp=4`；没有 rows1 符号/env；我们不写 rows1 claim。请确认措辞。
+4. **24 GB / WDDM shared。** v1.4 B_p187 c1 达 25,790 MiB torch reserved、Windows shared 5.88 GiB、28.66 GiB committed；157/384 `peak_memory_mb`>24,576 MiB。这不是“纯 24 GB 驻留”。请确认以 WDDM shared 披露为可接受部署故事。
+5. **评测器身份（继承 v1.5，F05/F06 尚未交）。** 最终 v1.5 1536 条 ASR repeat 是 native vLLM 0.36.0+rocm101（不是 0.19.1），sequential max_num_seqs=1，kv cap 2.5e9，sdk prompt，greedy 4096；native 与 fallback 非 transcript-equivalent（text exact 4/384；native better 360 / worse 17 / equal 7）→ 新独立 PER 协议。F05/F06 的 batch/env 与 anomaly 结果仍待交（PENDING），本稿不预判。请确认联合稿的 “native vLLM PER PASS (vLLM 0.36.0+rocm101; not 0.19.1; new independent PER protocol)” 表述。
+6. **ASR 配置差异（v1.5 历史）。** v1.3→v1.4 只有 evaluator patch 0011（inner ASR batch 8→1）算与打分相关；31 个音频相同槽位 PER 不同、2 个 winner flip 的归因属配置差异 + greedy near-tie。是否同意公开披露并声明两个 ledger 不可混用？v1.6 F05 将尝试 causal / env 隔离，但现在尚未有结果。
+7. **Q3O 取消。** 用户因显存不足取消全部 Q3O 工作（CANCELLED_BY_USER；0/384；证据归档；不补零；不再进行）。是否接受联合稿按四指标结果公开披露该取消与容量证据（39.38 GiB streamed experts vs 23.47 GiB RAM）？
+8. **标题与 “near-real-time”。** v1.5 以离线加权 RTF 0.93815195（1.066× 实时）支持 “near-real-time”；v1.6 F10 重建的加权 RTF 相同 0.938151952953704；正文写明不是 streaming / TTFA / 全双工。请确认 “Bringing Near-Real-Time Music Generation to AMD Radeon…” 与 “not an AMD-endorsed publication” 的 draft 状态是否接受。
+9. **官方 demo 标签。** 链接到 https://yiakwy-xpu-ml-framework-team.github.io/AMD-sglang-yue2/ 时标注 “YuE2 authors official demo (not an RX 7900 XTX measurement from this run)” 是否准确？请提供 demo 的模型/版本/硬件说明。
+10. **许可与引用。** YuE2-3B、YuE2-Vae-legacy、INT8 H128 delta 按本地模型卡为 CC BY-NC 4.0（非商用）；SGLang 与 Flash Float 是 Apache-2.0；本仓库代码 MIT；Qwen3-ASR-1.7B apache-2.0；Qwen3-Omni-30B-A3B-Instruct card 为 other/apache-2.0，以各自 model card 为准。请确认署名/引用/许可 wording 需如何放；引用 YuE2 论文 arXiv:2609.33757、模型仓库与 WildSongBench/evaluator。
+11. **v1.6 新增发现的公开披露。** 是否接受把 “R_exact 的 double-rounding 缺陷、B1 oracle FAIL、B2 未采用、B0 保留、无 blanket numerical PASS、tie correction、F10 189/110/55 修复” 全部作为工程评审的负面/机制结果公开？
+
+## 4. 仍未完成 / 需标注的未决项（至草稿截止，回答 “是否已解决”）
+
+- **F04 VAE：** `VAE_COMPLETE_PAIRING`, `VAE_NUMERICS`, `VAE_REPEATABILITY`, `VAE_WINNER_STABILITY` = IN_PROGRESS；无 v1.6 报告；任务范围：原 7 prompts 全四臂 + ≥24 prompts/48 latents；V0/V1 数值/重复性/quality/p105 RCA 待交。**不得写已通过 VAE 门。**
+- **F05 ASR：** ASR batch 1/2/4/8、env 隔离、D1/D2/E1 复现等 = PENDING；无 v1.6 报告。
+- **F06 native anomaly：** IN_PROGRESS；无 v1.6 报告；是否要 evaluator 重跑待定。
+- **F07 R/B ablation：** PENDING；扩展组（>=20×1024、>=20×2048、>=12×4096、>=24 natural、>=8 trajectories）未交。
+- **F09 / F11 / F12：** v1.6 `FINAL_ACCEPTANCE`（23 门）不存在；12 图中 9 张（fig01–08,12）已出、fig09–11 未出；`BLOG_CLAIMS_AUDITED`/`GITHUB_PUBLISHED`/`REMOTE_VERIFIED` 均 PENDING；无最终 commit SHA。
+- **环境：** `ENVIRONMENT_IDENTITY=PASS` 为 provisional、依据继承 v1.5 8/8；`ENVIRONMENT_LOCK.json` 未做 v1.6 fresh 8/8。
+- **状态文字 stale：** MISSION_STATUS/RECOVERY_CHECKPOINT 仍写 “F11 figures2/3/4/12”；F06 部分 intermediate 文件存在但无报告。
+
+## 5. 现在可以写 / 不能写的边界（供作者与 AMD 审阅）
+
+- **可写（带 V16 claim + scope）：** B0 生产、无新生成；B1 executed + 与 R_exact 逐位一致；R_oracle 的独立验证与 double-rounding 发现；B2 oracle-exact 但不采用；step-27 机制、tie correction、repeatability、3 条独立轨迹 R-vs-B1；F08 warmup-excluded counts；F10 修复与 RTF；四指标基线（明确 “inherited v1.5 native-PER dataset, re-verified in v1.6”）；Q3O 取消。
+- **不能写：** 任何 blanket “numerics PASS/lossless/non-inferior”；B1/B2 已采用/已生产；B1 通过 oracle；B0 通过 forced replay；把 step-27 归因 fp32 butterfly；0.961738/step210 当 strict；19/43,701 当 formal graph；3.84% 当 audio 分率；14.83× 当 independent decoder；cohort 变化当加速；native=fallback；vLLM 0.19.1；五指标/1920/960/Q3O 数字；all 384 EOS/EOS；纯 24GB；WMMA；AMD/作者背书；任何 F04–F07 未交数字。
+
+## 6. 开放问题（可直接回到本文件）
+
+- Q1：在 H128 的发布版规格中，activation quantization 的 bf16 rounding 是否明确是 “one RNE bf16 round” 而不是 float64→float32→bfloat16 的 double round？如果是，R_exact 是验证线实现 bug；如果不是，是否应把 R_oracle 的 single-RNE 作为我们的合同或改写？
+- Q2：`yiakwy-xpu-team` 模型发布与 `yiakwy-xpu-ml-framework-team` fork 是否同一团队？联合稿署名（个人/团队/组织）希望如何？
+- Q3：作者是否有官方 RTF / quality baseline 可引用（标明 not our measurement），而不用我们编造对照？
+- Q4：是否允许引用 W7900D v1.3 的旧结果只作 “前一轮交叉平台 context”？
+- Q5：官方 demo 的生成硬件/模型版本/采样设置是否有公开说明，是否可作 prior author demo 并明确不是本机测量？
+- Q6：是否建议把 single-RNE 修正、融合量化路径、24GB 池控制或 WSL2 适配整理为上游 patch；由谁提交？
+- Q7：作者是否愿意公开 review 本文件与 `v16_blog_claims_draft.md` 的 claim 表（含失败/未决条目）后再决定联合稿发布层级？
+
+## 7. 反映与联系
+
+请在具体 evidence 文件/claim ID 上留审阅意见。任何修改都会生成新快照并重算哈希；不静默改数字。**本文件不是发布稿，不构成 AMD 或作者的认可；F04–F07 与最终验收尚未交付。**

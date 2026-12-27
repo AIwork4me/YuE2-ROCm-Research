@@ -1,0 +1,54 @@
+{
+  "schema": "yue2-v16-f01-semantics-audit/1",
+  "hadamard": {
+    "unique_entries": [
+      -0.08837890625,
+      0.08837890625
+    ],
+    "n_unique": 2,
+    "coeff_is_181_over_2048": true,
+    "sylvester_sign_matches_popcount": true,
+    "H_Ht_equals_128I": true,
+    "h128_coeff_repr": "181/2048 = 0.08837890625 = bf16(1/sqrt(128))",
+    "sqrt128_1_over_actual": 0.08838834764831843
+  },
+  "fwht_matches_sylvester_matrix": true,
+  "bf16_decode": {
+    "ne_vs_torch": 0,
+    "n": 6164480
+  },
+  "fp64_sum_exact": {
+    "ldexp_exact_f64": "bit-identical to exact rational for all 6,164,480 (checked in analyze_oracle_findings.py)"
+  },
+  "quotient_rounding_sample": {
+    "n_sampled": 20000,
+    "exact_f32_mismatch": 0
+  },
+  "rne_ties": {
+    "exact_float32_half_ties": 18210,
+    "violations": 0,
+    "tied_round_up": 9195,
+    "tied_round_down": 9015,
+    "min_nonzero_half_distance": 3.814697265625e-06
+  },
+  "clamp": {
+    "preclamp_gt127": 0,
+    "preclamp_max": 127.0,
+    "preclamp_min": -127.0,
+    "code_max": 127,
+    "code_min": -127,
+    "clamp_is_active_in_capture": false
+  },
+  "amax_clamp": {
+    "blocks_amax_below_1e8": 0,
+    "blocks_clamped_to_1e8": 0,
+    "min_amax": 0.0048828125,
+    "max_amax": 17.5,
+    "scale_min": 3.844734237645753e-05,
+    "scale_max": 0.13779526948928833
+  },
+  "legacy_reciprocal_scale": {
+    "blocks_differ_from_correct_division": 2319,
+    "blocks_total": 48160
+  }
+}

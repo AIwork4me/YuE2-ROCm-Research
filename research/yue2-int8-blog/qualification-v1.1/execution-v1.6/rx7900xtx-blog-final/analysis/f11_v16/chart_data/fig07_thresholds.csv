@@ -1,0 +1,9 @@
+gate,threshold,operator,scope,source
+scale_relative_diff_max,1e-06,<=,activation quantization,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+quant_code_exact_agreement_min,0.999,>=,activation quantization,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+quant_code_max_abs_diff,1,<=,activation quantization,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+dequant_relative_l2_max,0.0001,<=,activation quantization,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+gemv_bf16_output_exact_agreement_min,0.99,>=,GEMV 165 modules,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+gemv_relative_l2_max,0.001,<=,GEMV 165 modules,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+forced_replay_rb_top1_agreement_min,0.99,>=,forced replay 9435 steps,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json
+forced_replay_rb_relative_l2_max,0.01,<=,forced replay 9435 steps,F/PREREGISTRATION_V16.json f01 / D kernel_tolerance.json

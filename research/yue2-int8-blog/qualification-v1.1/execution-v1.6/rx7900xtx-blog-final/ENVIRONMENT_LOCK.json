@@ -1,0 +1,84 @@
+{
+  "schema": "yue2-v16-environment-lock/1",
+  "frozen_utc": "2026-12-27T03:59:05Z",
+  "python": "3.12.3 (runtime-rocm101 venv)",
+  "torch": "2.14.0+rocm10.1.0",
+  "hip_runtime": "7.16.26385",
+  "rocm": "10.1.0",
+  "triton": "3.8.0+git669b31ac.rocm10.1.0",
+  "torchvision": "0.29.0a0+rocm10.1.0",
+  "torchaudio": "2.11.0.3+rocm10.1.0",
+  "runtime_root": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101",
+  "venv_python": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3",
+  "activation_script": {
+    "path": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh",
+    "sha256": "3704bfdb2ba2f654ec1ad8916fe92da8b719a5e371dac294df3d8f349a64e609"
+  },
+  "sglang_source": {
+    "path": "/home/rocm/yue2-int8-blog-1.4/src/sglang",
+    "commit": "169e03ccba5af964ba833bb466d4ecab1c3f17c6"
+  },
+  "flash_float_source": {
+    "path": "/home/rocm/yue2-int8-blog-1.4/src/flash-float",
+    "commit": "70a28e2439005d0a5b0458af8c2d2680ec90993e"
+  },
+  "vllm_native": {
+    "env_root": "/home/rocm/yue2-int8-blog-1.4/runtime-vllm101",
+    "version": "0.36.0+rocm101",
+    "python": "3.14.0",
+    "lock_sha256": "078e1e3cebc318db456fc17da14e049908875b751dc8ccfb78738e1424894b33"
+  },
+  "isolated_environments": {
+    "generation": "runtime-rocm101",
+    "native_vllm": "runtime-vllm101",
+    "historical_transformers_fallback": "v1.4 eval_env; never merged with native vllm ledger"
+  },
+  "prohibited_rocm": "7.2.4 not used by this mission; runtime-rocm101 is based on the ROCm 10.1.0 wheel",
+  "rocm_7_2_4_seen_in_ambient_opt": "/opt/rocm-7.2.4 exists ambiently and is never used after activation (activate_rocm101.sh resets PATH/LD_LIBRARY_PATH; v1.5 env check had 0 old-env libs)",
+  "thresholds": {
+    "kernel_tolerance": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json",
+      "sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+      "content": {
+        "schema": "yue2-qual-kernel-tolerance/1",
+        "registered_before_numerical_runs": true,
+        "scale_contract": "max(amax, 1e-8) / 127",
+        "thresholds": {
+          "scale_relative_diff_max": 1e-06,
+          "quant_code_exact_agreement_min": 0.999,
+          "quant_code_max_abs_diff": 1,
+          "dequant_relative_l2_max": 0.0001,
+          "gemv_bf16_output_exact_agreement_min": 0.99,
+          "gemv_relative_l2_max": 0.001,
+          "forced_replay_rb_top1_agreement_min": 0.99,
+          "forced_replay_rb_relative_l2_max": 0.01
+        },
+        "notes": "Thresholds reflect FP32 scale precision (one ulp ~1.2e-7), BF16 output rounding, and same-quant-input kernel arithmetic expectations. INT8 vs BF16 overall error is reported descriptively, not expected to be bit-identical."
+      }
+    },
+    "vae_tolerance": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/vae_tolerance.json",
+      "sha256": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+      "content": {
+        "schema": "yue2-qual-vae-tolerance/1",
+        "registered_before_vae_selection": true,
+        "rationale": "Pre-registered engineering tolerance anchored by V0 repeatability and FP32 convolution reorder floor; no score favorability used.",
+        "thresholds_vs_V0": {
+          "max_abs_error": 0.0005,
+          "nrmse": 1e-05,
+          "snr_db_min": 80.0,
+          "multires_logmag_nrmse_max": 0.0001,
+          "peak_relative_diff_max": 0.0001,
+          "rms_relative_diff_max": 0.0001,
+          "silence_fraction_abs_diff_max": 0.0001,
+          "clip_fraction_abs_diff_max": 0.0001,
+          "finite_required": true,
+          "shape_required": true
+        },
+        "pcm24_rule": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+        "selection_rule": "among candidates passing tolerance, choose minimum audio-duration-weighted steady-state decode time across real latents (same input bytes, core 1024, halo 16); cold-start separately reported"
+      }
+    }
+  },
+  "notes": "All v1.6 GPU jobs source activate_rocm101.sh; native vLLM jobs source the vllm env separately. This lock is an identity record, not yet a fresh 8/8 environment recheck in v1.6."
+}

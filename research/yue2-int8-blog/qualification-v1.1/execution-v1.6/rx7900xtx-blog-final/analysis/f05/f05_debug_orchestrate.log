@@ -1,0 +1,28 @@
+torch 2.14.0+rocm10.1.0 hip 7.16.26385 cuda_avail True
+dev AMD Radeon RX 7900 XTX
+OK contig_bf16_full224 (224, 1, 128, 100) contig True -> (224, 480, 64, 50) 3.19 s
+OK noncontig_bf16_full224 (224, 1, 100, 128) contig False -> (224, 480, 50, 64) 0.42 s
+OK contig_after_transpose_bf16_full224 (224, 1, 100, 128) contig True -> (224, 480, 50, 64) 0.04 s
+OK contig_bf16_n8 (8, 1, 128, 100) contig True -> (8, 480, 64, 50) 0.02 s
+OK contig_bf16_n32 (32, 1, 128, 100) contig True -> (32, 480, 64, 50) 0.07 s
+OK contig_bf16_n112 (112, 1, 128, 100) contig True -> (112, 480, 64, 50) 0.2 s
+OK contig_fp32_full224 (224, 1, 128, 100) contig True -> (224, 480, 64, 50) 3.87 s
+mem [21.96, 23.96]
+
+=== ENGINE RETRY TAIL ===
+uteError(\"'LLM' object has no attribute 'vllm_config'\")", "vllm_config_ws_err": "AttributeError(\"'LLM' object has no attribute 'vllm_config'\")", "device_name": "AMD Radeon RX 7900 XTX", "gcnArchName": "gfx1100", "llm_attrs_engine": ["_run_engine", "_run_tiling_engine", "engine_class", "from_engine_args", "init_weight_transfer_engine", "llm_engine", "shutdown_weight_transfer_engine"]}
+prompt_tokens sdk 16
+prompt_tokens vllm 11
+prompt_tokens vllm_nl 12
+sampling_params SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=None, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=4096, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)
+(EngineCore pid=573760) WARNING 12-27 07:17:30 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+GEN sdk B_p108_c1 tokens 215 stop s 5.04 text 'language English<asr_text>I walked the shore with empty hand'
+DONE
+(MainProcess pid=573579) INFO 12-27 07:17:32 [utils.py:753] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=573760) INFO 12-27 07:17:32 [core.py:1752] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=573760) INFO 12-27 07:17:32 [core.py:1982] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=573760) INFO 12-27 07:17:32 [core.py:2015] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=573760) INFO 12-27 07:17:32 [core.py:1800] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=573579) WARNING 12-27 07:17:34 [core_client.py:886] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+
+OUTCOME {"schema": "yue2-v15-f05-conv-debug-outcome/1", "steps": [{"step": "conv_debug"}, {"step": "retry_kv_cache_cap_2.5GB"}, {"step": "engine_retry", "rc": 0}], "conv_debug_rc": 0, "noncontig_fail": false, "contig_full_ok": true, "contig_after_transpose_ok": true, "small_ok": true, "fp32_ok": true, "patch_applied": false, "engine_retry_rc": 0, "retry_rows": 1, "retry_ok": 1, "first": {"slot_id": "B_p108_c1", "variant": "sdk", "generated_tokens": 215, "finish_reason": "stop", "elapsed_s": 5.037, "prompt_tokens": 1734}, "first_text": "language English<asr_text>I walked the shore with empty hands, picked up dreams like broken bends. The ocean laughed at every step, a secret kept, a secret kept. The waves they tease, they pull me near, but I held tight to souvenirs. A pocket full of sand slipping through my hands. I tried to hold the world, but it won't understand. A pocket full of sand running like the time. I grab a grain and lose the rhyme. Sun went down, it burned the sky. A tangerine goodbye, goodbye. I drew a map, but it "}

@@ -1,0 +1,75 @@
+{
+  "schema": "yue2-v15-rtf-recompute/1",
+  "created_utc": "2026-12-26T22:07:30Z",
+  "n": 384,
+  "weighted_rtf": 0.9381519529537033,
+  "mean_rtf": 0.9212637189936198,
+  "p50_rtf": 0.9108821046629908,
+  "p95_rtf": 1.1061659318802117,
+  "min_rtf": 0.7265594793490994,
+  "max_rtf": 1.2235395621835634,
+  "n_rtf_lt_1": 308,
+  "sum_client_wall_s": 81364.53791999994,
+  "sum_audio_seconds": 86728.528,
+  "stage_sums_s": {
+    "abc": 11815.094513006916,
+    "semantic": 42853.42853360995,
+    "yue2_nar_seconds": 23494.821373070045,
+    "yue2_vae_decode_seconds": 3067.982410170997,
+    "yue2_vae_write_seconds": 56.626069467917205,
+    "yue2_vae_seconds": 3125.051534209953,
+    "server_inference_s": 81356.28813917209
+  },
+  "by_language": {
+    "en": {
+      "n": 196,
+      "weighted_rtf": 0.9652931666741992,
+      "mean_rtf": 0.9437997847959183,
+      "p50_rtf": 0.935538945,
+      "p95_rtf": 1.1504943875,
+      "min_rtf": 0.73740012,
+      "max_rtf": 1.22353956,
+      "n_rtf_lt_1": 142,
+      "sum_client_wall_s": 43793.515691,
+      "sum_audio_seconds": 45368.098732
+    },
+    "zh": {
+      "n": 188,
+      "weighted_rtf": 0.9083808552682368,
+      "mean_rtf": 0.8977686714893618,
+      "p50_rtf": 0.8864216549999999,
+      "p95_rtf": 1.0429811605,
+      "min_rtf": 0.72655948,
+      "max_rtf": 1.15003498,
+      "n_rtf_lt_1": 166,
+      "sum_client_wall_s": 37571.022229,
+      "sum_audio_seconds": 41360.429396
+    }
+  },
+  "selected_192": {
+    "n": 192,
+    "weighted_rtf": 0.9312214181668476,
+    "mean_rtf": 0.9161798909895834,
+    "p50_rtf": 0.906276205,
+    "p95_rtf": 1.097198488,
+    "min_rtf": 0.73740012,
+    "max_rtf": 1.22353956,
+    "n_rtf_lt_1": 160,
+    "sum_client_wall_s": 40139.800155,
+    "sum_audio_seconds": 43104.464064
+  },
+  "all_384": {
+    "n": 384,
+    "weighted_rtf": 0.938151951569114,
+    "mean_rtf": 0.9212637189062499,
+    "p50_rtf": 0.910882105,
+    "p95_rtf": 1.1061659305000002,
+    "min_rtf": 0.72655948,
+    "max_rtf": 1.22353956,
+    "n_rtf_lt_1": 308,
+    "sum_client_wall_s": 81364.53792,
+    "sum_audio_seconds": 86728.528128
+  },
+  "selected_192_rtf_lt_1": 160,
+  "note": "offline generation; client_wall_s includes request round trip; not streaming/full-duplex"
+}

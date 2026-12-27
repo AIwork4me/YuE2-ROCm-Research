@@ -1,0 +1,37 @@
+{
+  "schema": "yue2-v16-gpu-job-queue/1",
+  "as_of_utc": "2026-12-27T03:59:05Z",
+  "state_dir": "/home/rocm/yue2-int8-blog-1.4/state-v16",
+  "single_gpu": true,
+  "worker": "ops/gpu_queue.py daemon",
+  "lock_file": "/home/rocm/yue2-int8-blog-1.4/state-v16/gpu.lock",
+  "ledger": "/home/rocm/yue2-int8-blog-1.4/state-v16/gpu_jobs.jsonl",
+  "max_concurrent_jobs": 1,
+  "priority_policy": "higher priority number first, earlier submit tiebreak",
+  "jobs_so_far": [
+    {
+      "event": "submit",
+      "job_id": "smoke_001",
+      "name": "gpu_rocm101_smoke",
+      "priority": 900,
+      "ts": "2026-12-27T03:56:34.441Z"
+    },
+    {
+      "event": "acquire",
+      "job_id": "smoke_001",
+      "name": "gpu_rocm101_smoke",
+      "ts": "2026-12-27T03:56:35.544Z",
+      "pid": 1771947
+    },
+    {
+      "event": "finish",
+      "job_id": "smoke_001",
+      "name": "gpu_rocm101_smoke",
+      "ts": "2026-12-27T03:56:37.122Z",
+      "exit_code": 0,
+      "wall_s": 1.577,
+      "scientific_verdict": "NOT_EVALUATED",
+      "output_log_sha256": "ef2a80b83d66724d8c2dce6f09794b38eac98747ff6659e2b4aeb2b2c89c4416"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+ "schema": "yue2-v16-f07-rb-ablation-preregistration/1",
+ "protocol_id": "yue2-int8-blog-qualification-v1.6-f07",
+ "campaign_id": "YUE2-INT8-1.6-F07-PERF-RB",
+ "status": "FROZEN_BEFORE_NEW_V16_F07_TIMING",
+ "recorded_utc": "2026-12-27T04:30:00Z",
+ "author": "F07 (perf)",
+ "mission_ref": "MISSION.md F07; PREREGISTRATION_V16.json f07; task-5",
+ "paths": {
+  "F": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
+  "E_readonly": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification",
+  "D_readonly": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only",
+  "state": "/home/rocm/yue2-int8-blog-1.4/state-v16/f07",
+  "plan": "analysis/f07_v16/slot_plan.json",
+  "trajectories": "analysis/f07_v16/trajectories.json"
+ },
+ "scope": "Expanded R/B activation-quantization performance ablation only (v1.6). B-only quality is unchanged; no quality claim is drawn from these timings. R_exact is NOT part of the v1.6 F07 timing design and is never mixed into the performance baseline; the corrected numeric reference is owned by F01/F02.",
+ "prior_evidence_used_as_design_input_only": [
+  "v1.4 WSB 192-prompt library (style/lyrics in state-v14 candidate request.json) + official seed pairs (c0/c1) + v1.4 audio durations used only to stratify/sample prompts",
+  "v1.4/v1.5 protocol/env flags and source pins",
+  "v1.5 F10 design (block-interleaved pairs, warmup, bootstrap family, stage endpoints)",
+  "No v1.6 F07 timing was seen when this file was written."
+ ],
+ "arms": {
+  "R_legacy": {
+   "label": "R_legacy (author original Python activation quantization)",
+   "role": "PRIMARY baseline",
+   "env": {
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "0",
+    "SGLANG_YUE2_INT8_QUANT_REF": "legacy"
+   },
+   "expected_quant_dispatch": {
+    "mode": "reference",
+    "fused": false,
+    "quant_ref": "legacy",
+    "symbol": null
+   },
+   "description": "pre-F04 author path: bf16 matmul Hadamard rotation + torch scalar amax/127 division, round, clamp, to int8"
+  },
+  "B": {
+   "label": "B (HIP fused activation quantization)",
+   "role": "primary comparison arm",
+   "env": {
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1"
+   },
+   "expected_quant_dispatch": {
+    "mode": "fused",
+    "fused": true,
+    "quant_ref": "exact",
+    "symbol": "quantize_act_h128"
+   },
+   "description": "HIP fused quantize_act_h128 (B0 production kernel block_int8_gemv.cu sha 07270eb5...; same kernel as v1.5 B; B1 candidate is out of scope for F07)"
+  },
+  "R_exact": {
+   "role": "excluded from v1.6 F07 timing design (numeric reference only; F01/F02)",
+   "note": "corrected exact Python reference: never mixed into performance baseline; not timed in this design"
+  }
+ },
+ "held_constant": [
+  "GPU AMD Radeon RX 7900 XTX 24GB gfx1100, WSL2, ROCm 10.1.0, torch 2.14.0+rocm10.1.0, HIP 7.16.x",
+  "same base model/delta/VAE weights (hashes verified from server identity); legacy VAE; INT8 H128 scope all",
+  "v1.4 frozen flags: SGLANG_YUE2_INT8=1, SCOPE=all, LM_HEAD=0, KEEP_BF16=*.v,17.down,9.down,16.down, JIT_GEMV=1, FAST_SAMPLER=1, STEP_GRAPH=1, EAGER_DECODE=auto, FAST_NAR=1, SESSION=1, NAR_QUERY_CHUNK=auto, VELOCITY_GRAPH=1, VELOCITY_GRAPH_SHAPES=1, CAPACITY_24GB=1, CAPACITY_FREE_NAR_FUSED=0, GRAPH_IDLE_SESSIONS=1, MEMORY_LOG=1, MIOPEN_FIND_MODE=FAST, SGLANG_USE_ROCM_CUDNN_BENCHMARK=0",
+  "request: cot=full, cfg_scale=1.0, abc=null, ode_steps=32, vae_core_frames=1024, vae_halo_frames=16; same prompt/seed per pair for both arms",
+  "one fresh server process per session; dedicated server state dir; one warmup before formal requests (excluded)"
+ ],
+ "design": {
+  "pair_counts": {
+   "fixed_1024": 20,
+   "fixed_2048": 20,
+   "fixed_4096": 12,
+   "natural": 24
+  },
+  "distinct_prompts_per_group": {
+   "fixed_1024": 10,
+   "fixed_2048": 10,
+   "fixed_4096": 10,
+   "natural": 12
+  },
+  "languages_per_group": {
+   "zh": ">=4 prompts / >=8 fixed pairs, natural 6 prompts / 12 pairs",
+   "en": "mirror"
+  },
+  "seed_roles": "official v1.4 c0/c1 seeds of each prompt: fixed_1024 & fixed_2048 use both seeds for all 10 prompts; fixed_4096 uses c0 for all 10 + c1 for one zh (p184) and one en (p117) prompt (12 pairs, 12 distinct seeds); natural uses both seeds for all 12 prompts",
+  "panel_selection": {
+   "rng": "python random.Random(16072026), deterministic",
+   "fixed_budget_panel": "10 prompts: 5 zh / 5 en stratified by lyric-char terciles (short/medium/long): zh 2/2/1, en 1/2/2",
+   "natural_panel": "12 prompts: 2 zh + 2 en in each prior-v1.4-audio-duration class: short <150s, medium 150-240s, long >=240s",
+   "trajectory_panel": "8 of the 12 natural-panel prompts: per language one per duration class + one seeded random extra; c0 candidate trajectory used",
+   "disclosure": "sampling used prior v1.4 audio durations/lyric lengths only (design input); no new v1.6 timing used"
+  },
+  "groups": {
+   "fixed_1024": {
+    "semantic_max_tokens": 1024,
+    "abc_max_tokens": 128,
+    "ode_steps": 32,
+    "n_pairs": 20,
+    "n_blocks": 4,
+    "block_size": 5,
+    "n_prompts": 10,
+    "n_seeds": 2
+   },
+   "fixed_2048": {
+    "semantic_max_tokens": 2048,
+    "abc_max_tokens": 128,
+    "ode_steps": 32,
+    "n_pairs": 20,
+    "n_blocks": 4,
+    "block_size": 5,
+    "n_prompts": 10,
+    "n_seeds": 2
+   },
+   "fixed_4096": {
+    "semantic_max_tokens": 4096,
+    "abc_max_tokens": 128,
+    "ode_steps": 32,
+    "n_pairs": 12,
+    "n_blocks": 3,
+    "block_size": 4,
+    "n_prompts": 10,
+    "n_seeds": 2
+   },
+   "natural": {
+    "semantic_max_tokens": 9000,
+    "abc_max_tokens": 4096,
+    "ode_steps": 32,
+    "n_pairs": 24,
+    "n_blocks": 8,
+    "block_size": 3,
+    "n_prompts": 12,
+    "n_seeds": 2
+   }
+  },
+  "fixed_budget_levels": {
+   "fixed_1024": {
+    "semantic_max_tokens": 1024,
+    "abc_max_tokens": 128
+   },
+   "fixed_2048": {
+    "semantic_max_tokens": 2048,
+    "abc_max_tokens": 128
+   },
+   "fixed_4096": {
+    "semantic_max_tokens": 4096,
+    "abc_max_tokens": 128
+   }
+  },
+  "natural": {
+   "semantic_max_tokens": 9000,
+   "abc_max_tokens": 4096,
+   "ode_steps": 32,
+   "note": "natural-length (EOS or 9000 cap); same config and seed for both arms; zh/en short/medium/long prior-duration classes"
+  },
+  "block_design": "pairs grouped into blocks (1024: 4x5, 2048: 4x5, 4096: 3x4, natural: 8x3); within a block all pairs use the same arm order (AB=R_legacy then B, or BA=B then R_legacy); block arm order is a seeded balanced random assignment; block membership/order is seeded random. Each (block, arm) is one fresh server session (fresh process, one warmup, then members in block order). No cross-block server reuse.",
+  "session_count": 38,
+  "warmup_exclusion": "Before formal members of EVERY session: exactly one warmup request with the fixed upstream_song prompt (state-v14/inputs/upstream_song.json, sha256 6b590fc4...), seed 999001, cot full, ode_steps 32, abc_max_tokens 128, semantic_max_tokens 1024, vae_core_frames 1024, vae_halo_frames 16. Warmup is excluded from all analyses. Warmup response must pass dispatch proof; a failed warmup fails the session.",
+  "warmup_note": "fixed 1024-shape warmup for all groups (v1.4/v1.5 parity); it is NOT group-shaped. Graph-cache capacity buckets depend on prompt prefix+generation budget; per-row cache state is recorded from the server memory log and reported; cache state is not forced.",
+  "no_optional_stopping": "n fixed by this prereg; all valid pairs are analysed; no interim additions/replacements; no p-hacking or post-hoc endpoint switching; no pair is added to chase significance.",
+  "failure_handling": "row valid only if HTTP 200 + response gates + identity gates + artifacts exist. Request attempts max 3 (1+2 retries). Permanently failed member makes its pair incomplete and it is excluded from paired analyses without replacement; reports must state missing counts. Session start/identity/warmup failure may be retried by re-invoking the same chunk (resume; valid ledger rows skipped) at most 2 extra invocations. No deletion of valid rows.",
+  "server_cache_state": "Driver records, from the server YuE2_MEM24GB memory-log events between request start/end: ar_session_acquired (capacity, prefix_tokens, branch_count), after_abc/after_semantic path (step_graph/eager), nar_velocity_pool fields (captures, capture_seconds, hits, evictions, evicted_replays, fallbacks, shapes, shape_count). Per session: warmup cache state + ordered capacity sequence; inferred AR graph-session cache hit = current capacity == previous request capacity within the same server session (pool idle limit=1; capacity bucket rule). Cache state is recorded, not forced. Legacy torch-ext/MIOPEN/TRITON caches are frozen shared runtime caches; extension file path/sha recorded in identity.",
+  "server_state_isolation": "state-v16/f07/{ledger,server,members,warmups}; new campaign id YUE2-INT8-1.6-F07-PERF-RB; port 39200; each session gets a new server state dir.",
+  "source_pins": {
+   "int8_h128_py_sha256": "27b2da842329cc33b8e18e499c9b922e3913e54b04d5730db68938015fb764e5",
+   "block_int8_gemv_cu_sha256": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+   "extension_version": "12c4e7fc6b19df56",
+   "note": "driver fails closed if these source hashes change before/during the campaign"
+  }
+ },
+ "endpoints": {
+  "primary": "client_wall_s: time.perf_counter() around POST /v1/audio/generations (includes HTTP transport; excludes server start, warmup, load)",
+  "secondary": [
+   "server_inference_s (response inference_time_s)",
+   "abc_seconds and semantic_seconds (yue2_timing phases); ar_seconds=abc+semantic",
+   "transition_seconds",
+   "nar_seconds",
+   "vae_decode_seconds",
+   "vae_write_seconds",
+   "vae_seconds",
+   "audio_seconds",
+   "rtf=client_wall_s/audio_seconds",
+   "peak_memory_mb (server torch peak)",
+   "windows_gpu_dedicated_peak_bytes",
+   "windows_gpu_shared_peak_bytes",
+   "token counts/stops/token equality",
+   "quant_dispatch proof per row",
+   "server cache state per row"
+  ],
+  "prefill_seconds": "reported 0.0 by the serving interface for both arms (not separately instrumented; included in phase seconds) - unchanged from v1.5",
+  "separate_comparability": [
+   "fixed semantic budget groups (1024/2048/4096): primary fixed-budget tables; token/length divergence disclosed",
+   "equal actual tokens: subset of pairs with R_total_tokens==B_total_tokens (descriptive only; pre-specified screen)",
+   "equal actual token sequence: pairs with identical abc+semantic ids (if any; descriptive only)",
+   "natural-length songs: separate group (EOS/9000 cap), report lengths/durations + RTF",
+   "fixed-trajectory replay: separate length-controlled experiment (same forced token sequence R and B), NOT pooled with fixed-budget primary"
+  ]
+ },
+ "statistics": {
+  "estimands": {
+   "speedup_ratio_of_sums": "sum(T_R)/sum(T_B) over valid pairs (per group, overall stratified)",
+   "time_reduction": "1 - sum(T_B)/sum(T_R)",
+   "saved_seconds": "sum(T_R) - sum(T_B)",
+   "paired_median_ratio": "median over pairs of T_R,i/T_B,i",
+   "paired_median_saved_s": "median over pairs of T_R,i - T_B,i"
+  },
+  "bootstrap": {
+   "resamples": 20000,
+   "seed": 160726,
+   "rng": "numpy.random.SeedSequence(160726).spawn per stream; numpy default_rng",
+   "primary_interval": "prompt-clustered bootstrap: resample prompt clusters with replacement (cluster = prompt_index; carries all its pairs/seeds within that group); 95% two-sided percentile CI [2.5,97.5]",
+   "pair_level_sensitivity": "resample pairs with replacement within group (same 20000, separate stream) - secondary sensitivity only",
+   "overall": "stratified by group: per-group prompt-clustered (primary) / pair-level (sensitivity) resampling, combine sums across group; overall median from concatenated resampled pair ratios",
+   "statistics_bootstrapped": [
+    "ratio_of_sums",
+    "time_reduction",
+    "saved_seconds",
+    "paired_median_ratio",
+    "paired_median_saved_s"
+   ],
+   "reported_extra": [
+    "frac bootstrap ratio<=1",
+    "n pairs ratio>1",
+    "min/max per-pair ratio",
+    "bootstrap sd"
+   ]
+  },
+  "decision_rule": "If a group's primary (prompt-clustered) 95% CI for ratio-of-sums excludes 1.0, report a clear speedup for that group; if it includes 1.0, state that no clear speedup was demonstrated (do not claim speedup). Negative/near-zero results reported verbatim. A point estimate alone is not a claim.",
+  "multiple_groups": "4 primary groups are reported without multiplicity adjustment; each is a pre-registered endpoint. No subgroup will be promoted to primary after seeing data.",
+  "stage_ratio": "ratio of sums for each secondary stage endpoint per group (point estimates; no CI claims beyond descriptive bootstrap where shown given as sensitivity only)",
+  "no_optional_stopping": true
+ },
+ "fixed_trajectory_replay": {
+  "trajectories": 8,
+  "trajectory_source": "v1.4 WSB B candidate c0 token sequences (real generated trajectories) of 8 distinct natural-panel prompts: T01:p020,T02:p032,T03:p054,T04:p058,T05:p079,T06:p115,T07:p163,T08:p176",
+  "trajectory_steps": {
+   "T01": 5252,
+   "T02": 6378,
+   "T03": 3887,
+   "T04": 9244,
+   "T05": 4779,
+   "T06": 2921,
+   "T07": 7297,
+   "T08": 9266
+  },
+  "arms": [
+   "R_legacy",
+   "B"
+  ],
+  "same_sequence": "For every trajectory, both arms force the exact same input token sequence: abc_ids + [ABC_END(151848), MUSIC_START(151851)] + [CODEC_OFFSET(151853)+semantic_id]. Prefix = token_prefixes(SongRequest style/lyrics, cot=full, abc=None) [no seed influence]. Sequence hash = sha256(json.dumps(seq)); prefix hash = sha256(json.dumps(prefix)). Step counts verified equal and match plan.",
+  "worker_protocol": "GraphAR(rt.model, [prefix], max_tokens=len(seq)+2, capture=True) on the same production INT8 path (SGLANG_YUE2_INT8=1, FUSED_QUANT=1/0, QUANT_REF=legacy for R); prefill; forced decode g.step(seq[i]); no sampling (greedy top1 recorded from logits only as secondary numeric diagnostic).",
+  "timed_pass": {
+   "runs": "un-instrumented pass per (trajectory, arm) with torch.cuda.synchronize() + time.perf_counter() around every g.step(token)",
+   "warmup_exclusion": "prefill excluded from step times; first 16 decode steps of each (trajectory, arm) excluded from latency statistics and total replay time; they are a warmup; all remaining steps = timed steps",
+   "metrics": [
+    "step_time P50/P95 (ms) per arm and per trajectory (timed steps)",
+    "ratio of sums: sum(step_time_R)/sum(step_time_B) per trajectory and pooled over all trajectories",
+    "total replay time = sum of timed step times (s) per trajectory and pooled",
+    "full-sum (including 16 excluded warmup steps) reported as sensitivity only"
+   ],
+   "primary_ratio": "pooled ratio of sums over all timed steps of all 8 trajectories (same forced sequences for both arms)"
+  },
+  "instrumented_pass": {
+   "separate": "a second, separate pass; never used for the timed step-latency/total-replay metrics",
+   "design": "CUDA event pairs around (a) the activation-quantization call region (SGLANG_YUE2 quantize path) and (b) the int8 linear GEMV call (extension linear) for timed steps [16, 16+32) of each trajectory; counts of calls recorded. Device elapsed = cuda.Event.elapsed_time; events recorded in stream order; after each step synchronize and accumulate. No other instrumentation inside the timed pass.",
+   "metrics": [
+    "quantization_latency_ms_per_step (mean/median of per-step sums)",
+    "int8_gemv_latency_ms_per_step",
+    "per-call quantization latency and INT8 GEMV kernel latency (median/P95)",
+    "calls per step",
+    "residual=step_median - quant - gemv (descriptive)"
+   ]
+  },
+  "validation": [
+   "sequence_sha256 equal between arms and to plan",
+   "prefix_sha256 equal between arms and to recorded value",
+   "step counts equal and to plan",
+   "per-step greedy top1 agreement recorded (diagnostic only)"
+  ],
+  "not_mixed": "fixed-trajectory replay is NOT pooled into the fixed-budget/natural paired CI."
+ },
+ "memory_telemetry": {
+  "server_peak_memory_mb": "per-response peak_memory_mb (torch peak allocated), all rows",
+  "windows_gpu_counters": "external PowerShell sampler every 1 s: Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory -> per-adapter dedicated/shared/committed; per-request max over samples in [started_utc, finished_utc]; main adapter = adapter with largest dedicated usage; dedicated and shared reported separately",
+  "rule": "WDDM shared memory is never counted as dedicated VRAM; WSL sysfs VRAM unavailable -> null, not zero",
+  "sampler": "v16ops/f07/windows_gpu_mem_sampler.ps1 -> state file copied to analysis/f07_v16/windows_gpu_mem.jsonl"
+ },
+ "temperature_frequency": "not available in WSL2 (no hwmon/rocm-smi; GPU perf counters expose no temperature/clock counters) -> null, never fabricated (re-probed in v1.6)",
+ "gates": {
+  "F07_PASS_DEFINITION": "planned primary design executed with valid per-row dispatch proof and cached-state records: fixed_1024>=20 pairs, fixed_2048>=20, fixed_4096>=12, natural>=24 pairs at >=12 prompts, fixed-trajectory replay>=8 trajectories; all deliverables exist and statistics recomputed. The sign/magnitude of speedup is a result, not a pass criterion.",
+  "row_validity": "HTTP 200; response gates identical to v1.5 F10 (effective cot/seed/cfg, quant_dispatch response==worker, attention flash, execution cuda_graph, sampler deepselect_step_graph, nar_fast true, wav FLOAT, timing/stage present, audio+artifacts exist); server identity gates (device/total mem/torch/HIP/env fixed flags/model/delta/VAE sha256/patched_modules 165/symlink); dispatch proof per row equals arm expectation",
+  "per_row_dispatch_proof": "record response yue2_runtime_identity.quant_dispatch and worker identity quant_dispatch; require equal and arm-expected (B: fused/true/quantize_act_h128; R: reference/false/legacy/null)",
+  "replay_validity": "both arms ran; sequence/prefix hashes equal; step counts equal; >=1 step recorded; worker did not error"
+ },
+ "deliverables": [
+  "V16_F07_ABLATION_REPORT.md",
+  "analysis/f07_v16/PREREGISTRATION_V16_F07.json",
+  "analysis/f07_v16/slot_plan.json",
+  "analysis/f07_v16/V16_F07_PAIRS.csv",
+  "analysis/f07_v16/V16_F07_RAW.jsonl",
+  "analysis/f07_v16/V16_F07_CI.json",
+  "analysis/f07_v16/V16_F07_REPLAY.json",
+  "analysis/f07_v16/**"
+ ],
+ "files": {
+  "slots": "analysis/f07_v16/slot_plan.json",
+  "ledger": "state-v16/f07/ledger/*.jsonl (local)",
+  "detached": "state-v16/f07/{server,members,warmups}, state-v16/queue/logs/f07_*.log",
+  "scripts": "scripts/v16_f07_*"
+ },
+ "known_limitations": [
+  "single GPU, single host; interleaved paired block design; association not causal beyond identical-settings comparison",
+  "fixed-budget pairs can diverge in generated tokens and (for 2048/4096/natural) lengths; disclosed per pair; equal-token/equal-sequence subsets are descriptive; fixed-trajectory replay is the length-controlled experiment",
+  "prefill_seconds reported 0.0 by interface; included in phase seconds",
+  "no GPU temperature/clock counters in WSL2 -> null",
+  "Windows GPU memory counters are 1s-sampled (coarse); server peak is torch peak only",
+  "graph-cache capacity buckets vary by prompt prefix; per-row cache state recorded but not forced/equalised",
+  "R_exact timing not measured in v1.6 F07; only R_legacy vs B are in the performance design",
+  "warmup is 1024-shape for all sessions (v1.4 parity), not group-shaped",
+  "v1.5 F10 23-pair data not pooled into v1.6 primary tables; v1.6 tables are new data only"
+ ],
+ "frozen_files_sha256": {
+  "slot_plan.json": "be1477949fdb22b092a36c89cdd34458e0cdabed15454f125fc697decc77a3f9",
+  "trajectories.json": "e1fbefc17730cecb42edbb40a30533c2ebc7bf2ed81a3edf309e97ba36d16a66",
+  "prompt_catalog.json": "884c8f519140d5f99ee6603507fcf8de07fed8a7f980332fb230c79f299362aa"
+ }
+}

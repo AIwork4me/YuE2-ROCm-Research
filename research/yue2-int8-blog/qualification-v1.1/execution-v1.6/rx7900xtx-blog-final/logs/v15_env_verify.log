@@ -1,0 +1,25 @@
+PASS identity_and_gfx1100: {'python': '3.12.3', 'executable': '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3', 'torch': '2.14.0+rocm10.1.0', 'hip': '7.16.26385', 'roc': '10.1.0', 'torchvision': '0.29.0a0+rocm10.1.0', 'torchaudio': '2.11.0.3+rocm10.1.0', 'triton': '3.8.0+git669b31ac.rocm10.1.0', 'gpu': 'AMD Radeon RX 7900 XTX', 'gcnArchName': 'gfx1100', 'memory_bytes': 25728102400, 'wsl_kernel': '6.18.58.1-microsoft-standard-WSL2', 'dev_dxg': True, 'dev_kfd': False}
+PASS dynamic_library_provenance: {'unique_loaded_so': 135, 'old_env_libs': [], 'key_libs': {'libamdhip64': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7'], 'libhsa-runtime64': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1'], 'librocblas': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/librocblas.so.5'], 'libhipblaslt': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libhipblaslt.so.1'], 'libMIOpen': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_libraries/lib/libMIOpen.so.1'], 'libtorch_hip': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so'], 'libaotriton': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/lib/libaotriton_v2.so.0.14.50']}, 'new_env_lib_count': 102}
+PASS gpu_allocation_and_matmul: {'fp32': {'max_abs_err_64': 0.00013}, 'bf16': {'max_abs_err_64': 0.248657}, 'fp16': {'max_abs_err_64': 0.031082}}
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:03:54.993000 551022 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:03:54.993000 551022 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+PASS fresh_hip_compilation: {'extension': '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_verify_hip_add_v1_88756f10/yue2_verify_hip_add_v1_88756f10.so', 'rocm_home': '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel', 'hip_compiler': '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/bin/hipcc', 'ldd_old_env_hits': [], 'process_maps_old_env_hits': [], 'extension_symbol': 'hip_add'}
+PASS hip_graph_capture_replay: {'replays': 3, 'capture_ok': True, 'replay_values_changed': True, 'replay_counter': 3}
+PASS triton_compile_execute: {'n': 4096, 'verified': True, 'compile_cache_dir': '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache', 'compiled_artifacts_sample': ['/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache/VASN5ALMG4IAZ64I25QGR367FEE4ZWY2LTAM4FP652KKXJBJHQJA/add_kernel.hsaco', '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache/HCF2RNSY5VOWZKO3GRO4ECBLXWCSJXPMV2ZO6Y4JXLXJZW3H6ZGA/add_kernel.hsaco', '/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/triton_cache/TVKARIPI67FC3QY566GTP7N6RGOJNKJBTKAVDAU5P7WFHQKSNT2A/_qk_norm_rope_token_kernel.hsaco']}
+PASS miopen_convolution: {'fp32_max_abs_err': 1.526e-05, 'fp16_finite': True, 'backend': 'MIOpen via ATen conv2d'}
+PASS native_flash_attention_seqused_k: {'schema_has_seqused_k': True, 'seqused_k_non_null': True, 'max_abs_diff_vs_reference': 0.004307, 'mean_abs_diff_vs_reference': 0.000723, 'tail_poison_leak_max_diff': 0.0, 'attention_backend': 'native ATen _flash_attention_forward (AOTriton)'}
+{
+  "result": "PASS",
+  "checks": {
+    "identity_and_gfx1100": "PASS",
+    "dynamic_library_provenance": "PASS",
+    "gpu_allocation_and_matmul": "PASS",
+    "fresh_hip_compilation": "PASS",
+    "hip_graph_capture_replay": "PASS",
+    "triton_compile_execute": "PASS",
+    "miopen_convolution": "PASS",
+    "native_flash_attention_seqused_k": "PASS"
+  }
+}
+RC=0

@@ -1,0 +1,201 @@
+{
+  "schema": "yue2-v16-f01-pair-matrix/1",
+  "generated_utc": "2026-12-27T04:13:33.459362+00:00",
+  "note": "Pair metrics use the v1.5 per-activation convention, reference in denominator. Thresholds unchanged from v1.4 kernel_tolerance.json (sha256 c5624b49...).",
+  "thresholds": {
+    "scale_relative_diff_max": 1e-06,
+    "quant_code_exact_agreement_min": 0.999,
+    "quant_code_max_abs_diff": 1,
+    "dequant_relative_l2_max": 0.0001,
+    "gemv_bf16_output_exact_agreement_min": 0.99,
+    "gemv_relative_l2_max": 0.001,
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "pairs": {
+    "R_legacy vs B0": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 668,
+        "code_exact_agreement": 0.9998916372508305,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0015184577787294984
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      },
+      "source": "E/analysis/f04/baseline_repro.json (v1.5 reproduction of v1.4 author reference, GPU)",
+      "status": "RECORDED"
+    },
+    "R_exact vs B0": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      },
+      "source": "E/analysis/f04/corrected_reference_verify.json (v1.5, torch as implemented)",
+      "status": "RECORDED",
+      "note": "PASS on 4 activation-level items under torch R_exact; forced-replay still FAIL (v1.5)"
+    },
+    "R_exact vs B1": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      },
+      "source": "lead F/analysis/f01_v16/B1_QUANT_VERIFY.json",
+      "status": "RECORDED (v1.6 B1, 2310 calls)"
+    },
+    "R_legacy vs B1": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 668,
+        "code_exact_agreement": 0.9998916372508305,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0015184577787294984
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      },
+      "source": "lead F/analysis/f01_v16/B1_QUANT_VERIFY.json",
+      "status": "RECORDED (v1.6 B1, 2310 calls)"
+    },
+    "B0 vs B1": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      },
+      "source": "lead F/analysis/f01_v16/B1_QUANT_VERIFY.json",
+      "status": "RECORDED (v1.6 B1, 2310 calls)"
+    },
+    "R_oracle vs B0": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590985230409,
+        "dequant_relative_l2_max": 0.0007685080576960181
+      },
+      "checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      },
+      "source": "our direct v16q capture results/oracle_vs_b0_b1.json (b0_b1_quant_2310.npz)",
+      "status": "MEASURED"
+    },
+    "R_oracle vs B1": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590985230409,
+        "dequant_relative_l2_max": 0.0007685080576960181
+      },
+      "checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      },
+      "source": "our direct v16q capture results/oracle_vs_b0_b1.json (b0_b1_quant_2310.npz)",
+      "status": "MEASURED"
+    },
+    "B0 vs B1 (direct)": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      },
+      "source": "our direct v16q capture results/oracle_vs_b0_b1.json",
+      "status": "MEASURED"
+    },
+    "R_oracle vs R_exact": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590893507004,
+        "dequant_relative_l2_max": 0.0007685081502213715
+      },
+      "checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      },
+      "source": "results/oracle_vs_exact_2310_full_summary.json",
+      "status": "MEASURED",
+      "note": "same numbers as R_oracle vs B0/B1 because B0/B1==R_exact on 6,164,480 codes"
+    },
+    "R_oracle vs R_exact_contract": {
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "checks": {
+        "all_pass": true
+      },
+      "source": "reference_impls.compare_blocks",
+      "status": "MEASURED (contract formula implemented in numpy == oracle)"
+    }
+  },
+  "unmeasured": [
+    "GEMV same-quant metrics for B1 (v1.5 B0 record: 165/165 bit-exact 1.0, relL2 0.0)",
+    "forced-replay R/B for B1 and R_oracle (v1.5 records only: R_exact vs B0 top1 0.9617382 FAIL, relL2 0.0597326 FAIL)",
+    "extension 4-request oracle check (captured inputs absent)"
+  ]
+}

@@ -1,0 +1,9 @@
+step,step_id,title,detail,evidence
+0,input,BF16 activation block x (128 channels),"one 128-channel block from an AR-decode linear input; 2,310 captured calls = 6,164,480 code elements = 48,160 blocks","B1_QUANT_VERIFY.json: rows 2310, codes 6164480, expected blocks 48160"
+1,h128_rotate,Normalized Hadamard-128 rotation,7-stage Sylvester-Hadamard butterfly; hcoeff = bf16(1/sqrt(128)) = 181/2048 = 0.08837890625,F01 reference report semantics; B1_QUANT_VERIFY source scope=all
+2,bf16_round,BF16 rounding boundary — the B0 / B1 / B2 difference,rot_bf16 = round_bf16(rotated value). B0: fp32 butterfly -> bf16. B1: fp64 butterfly -> float32 -> bf16 (double rounding). B2: fp64 butterfly -> true single RNE from binary64 to bf16. See fig06_h128_round_paths.csv.,V16_F01_B1_RESULTS.md; V16_F03_B2_REPORT.md; F01/F03 quant verify JSONs
+3,amax,Block amax,amax = max |rot_bf16| over the 128 channels; one scale per token per 128-channel block,F01 reference semantics; B1/B2 quant verify
+4,scale,FP32 scale,"scale = max(amax, 1e-8) / 127 in fp32; 48,160 block scales in the 2310-call capture",F01 reference semantics; B1/B2 quant verify
+5,quantize,RNE -> int8 activation codes,"q = RNE(rot_bf16 / scale), clamp [-127,127] -> int8 q; per-token per-128-channel activation scale","F01 reference semantics; 6,164,480 codes per build"
+6,gemv,Block INT8 GEMV (int32 dp4a) -> BF16,"int32 dot(q, weight_int8) x activation_scale x per-output-row weight_scale -> BF16 output; 165 modules; 16 static v_dot4_i32_i8 per kernel; not WMMA; dynamic per-instruction count NOT MEASURED; GEMV is byte-identical across B1/B2.","B1_GEMV_VERIFY.json: 165 modules, exact agreement 1.0, max abs 0; B1 ISA 16 v_dot4_i32_i8"
+7,output,BF16 output -> next AR-decode layer,"all 165 AR-decode linear layers use this flow; prefill, lm_head, V projections, layers 9/16/17 down projections, NAR and VAE stay BF16/FP32",v1.5 scope BLOG_CLAIMS V15-CREDIT-01; D/ACCELERATION_AUDIT.md

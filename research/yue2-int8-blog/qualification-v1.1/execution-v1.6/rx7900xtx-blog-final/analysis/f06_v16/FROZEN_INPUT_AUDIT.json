@@ -1,0 +1,847 @@
+{
+ "schema": "yue2-v16-f06-frozen-audit/1",
+ "generated_utc": "2026-12-27T04:12:55Z",
+ "enumeration": {
+  "schema": "yue2-v16-f06-anomaly-enumeration/1",
+  "generated_utc": "2026-12-27T04:12:04Z",
+  "source_ledger": "F/asr_repeats_native_B.jsonl (sha256 51c00f91...)",
+  "n_rows": 1536,
+  "n_slots": 384,
+  "repeats_per_slot": 4,
+  "finish_reason_counts": {
+   "stop": 1504,
+   "length": 32
+  },
+  "eos_counts": {
+   "True": 1504,
+   "False": 32
+  },
+  "all4_identical_text": 384,
+  "all4_identical_token_ids": 384,
+  "all4_identical_per": 384,
+  "truncated_repeats": 32,
+  "truncated_slots_4of4": [
+   "B_p012_c0",
+   "B_p053_c0",
+   "B_p090_c0",
+   "B_p101_c0",
+   "B_p103_c0",
+   "B_p105_c1",
+   "B_p135_c0",
+   "B_p139_c1"
+  ],
+  "n_truncated_slots_4of4": 8,
+  "any_truncated_slots": [
+   "B_p012_c0",
+   "B_p053_c0",
+   "B_p090_c0",
+   "B_p101_c0",
+   "B_p103_c0",
+   "B_p105_c1",
+   "B_p135_c0",
+   "B_p139_c1"
+  ],
+  "partial_truncated_slots": [],
+  "empty_repeats": 16,
+  "empty_slots": [
+   "B_p120_c0",
+   "B_p120_c1",
+   "B_p125_c1",
+   "B_p188_c1"
+  ],
+  "n_empty_slots": 4,
+  "zero_hyp_phoneme_slots": [
+   "B_p120_c0",
+   "B_p120_c1",
+   "B_p125_c1",
+   "B_p188_c1"
+  ],
+  "empty_rows_generated_tokens": [
+   4
+  ],
+  "empty_rows_finish_reason": [
+   "stop"
+  ],
+  "selected_cohort": {
+   "n_selected": 192,
+   "selected_equals_selected_192_csv": true,
+   "selected_truncated_4of4": [
+    "B_p103_c0",
+    "B_p139_c1"
+   ],
+   "selected_empty": [
+    "B_p120_c0"
+   ]
+  },
+  "crosscheck_asr_native_per_candidates": {
+   "truncated_true_slots": [
+    "B_p012_c0",
+    "B_p053_c0",
+    "B_p090_c0",
+    "B_p101_c0",
+    "B_p103_c0",
+    "B_p105_c1",
+    "B_p135_c0",
+    "B_p139_c1"
+   ],
+   "empty_true_slots": [
+    "B_p120_c0",
+    "B_p120_c1",
+    "B_p125_c1",
+    "B_p188_c1"
+   ],
+   "all4_identical_true": 384,
+   "matches_ledger": true
+  }
+ },
+ "integrity": {
+  "schema": "yue2-v16-f06-frozen-input-audit/1",
+  "generated_utc": "2026-12-27T04:12:49Z",
+  "audio": {
+   "n_slots": 384,
+   "flac_sha_equal_ledger": 384,
+   "flac_bad": [],
+   "npy_sha_equal_manifest": 384,
+   "npy_bad": [],
+   "wav_sha_equal_manifest": 384,
+   "wavsha_bad": [],
+   "manifest_audio_sha_equal_ledger": 384,
+   "peak_bad": [],
+   "n_samples_total": 1387656576,
+   "seconds_total": 86728.7,
+   "chunks_hist": {
+    "1": 384
+   },
+   "max_seconds": 359.999,
+   "min_seconds": 68.679,
+   "any_over_1200s": false
+  },
+  "language_vs_dataset_lang": {
+   "counts": {
+    "('en', 'English')": 191,
+    "('zh', 'Chinese')": 184,
+    "('zh', 'English')": 4,
+    "('en', 'Chinese')": 1,
+    "empty_language": 4,
+    "('en', '')": 4
+   },
+   "mismatches": [
+    [
+     "B_p030_c0",
+     "zh",
+     "English"
+    ],
+    [
+     "B_p002_c1",
+     "en",
+     "Chinese"
+    ],
+    [
+     "B_p054_c0",
+     "zh",
+     "English"
+    ],
+    [
+     "B_p041_c0",
+     "zh",
+     "English"
+    ],
+    [
+     "B_p007_c0",
+     "zh",
+     "English"
+    ]
+   ]
+  },
+  "context": {
+   "max_prompt_plus_generated": 8791,
+   "n_over_16384": 0,
+   "max_prompt_tokens": 4695,
+   "max_generated_tokens_nontruncated": 794
+  },
+  "audio_integrity_pass": true,
+  "context_ok": true,
+  "language_mismatch_is_observation_only": true,
+  "all_checks_pass": true
+ },
+ "anomaly_details": [
+  {
+   "slot_id": "B_p012_c0",
+   "prompt_index": 12,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 0.3134851138353765,
+   "edits": 179,
+   "reference_phonemes": 571,
+   "hyp_phonemes": 412,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "Chinese",
+   "dataset_lang": "zh",
+   "audio_seconds": 222.719,
+   "prompt_tokens": 2910,
+   "context_used": 7006,
+   "text_chars": 231,
+   "raw_text_chars": 4146,
+   "detect_fix_collapsed_chars": 3915,
+   "reference_lyrics_chars": 354,
+   "reference_tokens_len": 571,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "Chinese",
+    "text_equal": true,
+    "n_tokens": 412,
+    "hyp_phonemes_equal": true,
+    "edits": 179,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": false
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 207,
+    "period_tokens": 1,
+    "repeat_count": 3889,
+    "onset_fraction": 0.0505
+   },
+   "loop_block_tokens": [
+    103924
+   ],
+   "prefix_text_chars": 231,
+   "prefix_phonemes": 412,
+   "prefix_edits": 179,
+   "prefix_per": 0.3134851138353765,
+   "loop_block_text": "啊",
+   "loop_block_in_reference": true
+  },
+  {
+   "slot_id": "B_p053_c0",
+   "prompt_index": 53,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 0.137291280148423,
+   "edits": 74,
+   "reference_phonemes": 539,
+   "hyp_phonemes": 520,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "Chinese",
+   "dataset_lang": "zh",
+   "audio_seconds": 169.839,
+   "prompt_tokens": 2223,
+   "context_used": 6319,
+   "text_chars": 295,
+   "raw_text_chars": 4156,
+   "detect_fix_collapsed_chars": 3861,
+   "reference_lyrics_chars": 338,
+   "reference_tokens_len": 539,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "Chinese",
+    "text_equal": true,
+    "n_tokens": 520,
+    "hyp_phonemes_equal": true,
+    "edits": 74,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": false
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 261,
+    "period_tokens": 1,
+    "repeat_count": 3835,
+    "onset_fraction": 0.0637
+   },
+   "loop_block_tokens": [
+    103484
+   ],
+   "prefix_text_chars": 295,
+   "prefix_phonemes": 520,
+   "prefix_edits": 74,
+   "prefix_per": 0.137291280148423,
+   "loop_block_text": "叮",
+   "loop_block_in_reference": true
+  },
+  {
+   "slot_id": "B_p090_c0",
+   "prompt_index": 90,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 10.691729323308271,
+   "edits": 9954,
+   "reference_phonemes": 931,
+   "hyp_phonemes": 10651,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 359.999,
+   "prompt_tokens": 4695,
+   "context_used": 8791,
+   "text_chars": 17107,
+   "raw_text_chars": 17133,
+   "detect_fix_collapsed_chars": 26,
+   "reference_lyrics_chars": 1504,
+   "reference_tokens_len": 931,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 10651,
+    "hyp_phonemes_equal": true,
+    "edits": 9954,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": true,
+    "semantic": true
+   },
+   "loop": {
+    "onset_token": 696,
+    "period_tokens": 17,
+    "repeat_count": 200,
+    "onset_fraction": 0.1699
+   },
+   "loop_block_tokens": [
+    5943,
+    11,
+    2948,
+    13,
+    10689,
+    23196,
+    11,
+    6301,
+    1936,
+    429,
+    10951,
+    5943,
+    13,
+    81464,
+    5943,
+    13,
+    35953
+   ],
+   "prefix_text_chars": 2707,
+   "prefix_phonemes": 1651,
+   "prefix_edits": 966,
+   "prefix_per": 1.037593984962406,
+   "loop_block_text": " drop, love. Love drum, slow build that massive drop. Massive drop. Bass",
+   "loop_block_in_reference": false
+  },
+  {
+   "slot_id": "B_p101_c0",
+   "prompt_index": 101,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 0.6313236313236313,
+   "edits": 911,
+   "reference_phonemes": 1443,
+   "hyp_phonemes": 563,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 271.679,
+   "prompt_tokens": 3547,
+   "context_used": 7643,
+   "text_chars": 1045,
+   "raw_text_chars": 11388,
+   "detect_fix_collapsed_chars": 10343,
+   "reference_lyrics_chars": 2783,
+   "reference_tokens_len": 1443,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 563,
+    "hyp_phonemes_equal": true,
+    "edits": 911,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 295,
+    "period_tokens": 7,
+    "repeat_count": 543,
+    "onset_fraction": 0.072
+   },
+   "loop_block_tokens": [
+    21639,
+    13,
+    8670,
+    11,
+    14019,
+    21639,
+    11
+   ],
+   "prefix_text_chars": 1045,
+   "prefix_phonemes": 563,
+   "prefix_edits": 911,
+   "prefix_per": 0.6313236313236313,
+   "loop_block_text": " yeah. Oh, oh yeah,",
+   "loop_block_in_reference": false
+  },
+  {
+   "slot_id": "B_p103_c0",
+   "prompt_index": 103,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": true,
+   "per": 0.19842312746386334,
+   "edits": 151,
+   "reference_phonemes": 761,
+   "hyp_phonemes": 764,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 149.839,
+   "prompt_tokens": 1963,
+   "context_used": 6059,
+   "text_chars": 1225,
+   "raw_text_chars": 10526,
+   "detect_fix_collapsed_chars": 9301,
+   "reference_lyrics_chars": 1283,
+   "reference_tokens_len": 761,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 764,
+    "hyp_phonemes_equal": true,
+    "edits": 151,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 386,
+    "period_tokens": 2,
+    "repeat_count": 1855,
+    "onset_fraction": 0.0942
+   },
+   "loop_block_tokens": [
+    752,
+    363
+   ],
+   "prefix_text_chars": 1225,
+   "prefix_phonemes": 764,
+   "prefix_edits": 151,
+   "prefix_per": 0.19842312746386334,
+   "loop_block_text": " meow",
+   "loop_block_in_reference": true
+  },
+  {
+   "slot_id": "B_p105_c1",
+   "prompt_index": 105,
+   "candidate_index": 1,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 0.9876256767208044,
+   "edits": 1277,
+   "reference_phonemes": 1293,
+   "hyp_phonemes": 16,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 148.719,
+   "prompt_tokens": 1948,
+   "context_used": 6044,
+   "text_chars": 32,
+   "raw_text_chars": 10938,
+   "detect_fix_collapsed_chars": 10906,
+   "reference_lyrics_chars": 2034,
+   "reference_tokens_len": 1293,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 16,
+    "hyp_phonemes_equal": true,
+    "edits": 1277,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 16,
+    "period_tokens": 3,
+    "repeat_count": 1360,
+    "onset_fraction": 0.0039
+   },
+   "loop_block_tokens": [
+    94064,
+    3408,
+    11
+   ],
+   "prefix_text_chars": 32,
+   "prefix_phonemes": 16,
+   "prefix_edits": 1277,
+   "prefix_per": 0.9876256767208044,
+   "loop_block_text": " jiggle,",
+   "loop_block_in_reference": true
+  },
+  {
+   "slot_id": "B_p135_c0",
+   "prompt_index": 135,
+   "candidate_index": 0,
+   "kind": "truncated_4of4",
+   "selected": false,
+   "per": 13.395652173913044,
+   "edits": 6162,
+   "reference_phonemes": 460,
+   "hyp_phonemes": 6606,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 323.719,
+   "prompt_tokens": 4223,
+   "context_used": 8319,
+   "text_chars": 12502,
+   "raw_text_chars": 12528,
+   "detect_fix_collapsed_chars": 26,
+   "reference_lyrics_chars": 743,
+   "reference_tokens_len": 460,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 6606,
+    "hyp_phonemes_equal": true,
+    "edits": 6162,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 190,
+    "period_tokens": 7,
+    "repeat_count": 558,
+    "onset_fraction": 0.0464
+   },
+   "loop_block_tokens": [
+    847,
+    2948,
+    11,
+    847,
+    2948,
+    11,
+    14019
+   ],
+   "prefix_text_chars": 784,
+   "prefix_phonemes": 468,
+   "prefix_edits": 24,
+   "prefix_per": 0.05217391304347826,
+   "loop_block_text": " my love, my love, oh",
+   "loop_block_in_reference": false
+  },
+  {
+   "slot_id": "B_p139_c1",
+   "prompt_index": 139,
+   "candidate_index": 1,
+   "kind": "truncated_4of4",
+   "selected": true,
+   "per": 0.04021655065738593,
+   "edits": 52,
+   "reference_phonemes": 1293,
+   "hyp_phonemes": 1266,
+   "generated_tokens": 4096,
+   "finish_reason": "length",
+   "eos": false,
+   "language": "English",
+   "dataset_lang": "en",
+   "audio_seconds": 336.719,
+   "prompt_tokens": 4392,
+   "context_used": 8488,
+   "text_chars": 1993,
+   "raw_text_chars": 12963,
+   "detect_fix_collapsed_chars": 10970,
+   "reference_lyrics_chars": 2064,
+   "reference_tokens_len": 1293,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "English",
+    "text_equal": true,
+    "n_tokens": 1266,
+    "hyp_phonemes_equal": true,
+    "edits": 52,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": {
+    "onset_token": 448,
+    "period_tokens": 2,
+    "repeat_count": 1824,
+    "onset_fraction": 0.1094
+   },
+   "loop_block_tokens": [
+    21607,
+    0
+   ],
+   "prefix_text_chars": 1993,
+   "prefix_phonemes": 1266,
+   "prefix_edits": 52,
+   "prefix_per": 0.04021655065738593,
+   "loop_block_text": " Yeah!",
+   "loop_block_in_reference": true
+  },
+  {
+   "slot_id": "B_p120_c0",
+   "prompt_index": 120,
+   "candidate_index": 0,
+   "kind": "empty",
+   "selected": true,
+   "per": 1.0,
+   "edits": 462,
+   "reference_phonemes": 462,
+   "hyp_phonemes": 0,
+   "generated_tokens": 4,
+   "finish_reason": "stop",
+   "eos": true,
+   "language": "",
+   "dataset_lang": "en",
+   "audio_seconds": 274.959,
+   "prompt_tokens": 3589,
+   "context_used": 3593,
+   "text_chars": 0,
+   "raw_text_chars": 23,
+   "detect_fix_collapsed_chars": 23,
+   "reference_lyrics_chars": 694,
+   "reference_tokens_len": 462,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "",
+    "text_equal": true,
+    "n_tokens": 0,
+    "hyp_phonemes_equal": true,
+    "edits": 462,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": null,
+   "loop_block_tokens": null
+  },
+  {
+   "slot_id": "B_p120_c1",
+   "prompt_index": 120,
+   "candidate_index": 1,
+   "kind": "empty",
+   "selected": false,
+   "per": 1.0,
+   "edits": 462,
+   "reference_phonemes": 462,
+   "hyp_phonemes": 0,
+   "generated_tokens": 4,
+   "finish_reason": "stop",
+   "eos": true,
+   "language": "",
+   "dataset_lang": "en",
+   "audio_seconds": 264.119,
+   "prompt_tokens": 3449,
+   "context_used": 3453,
+   "text_chars": 0,
+   "raw_text_chars": 23,
+   "detect_fix_collapsed_chars": 23,
+   "reference_lyrics_chars": 694,
+   "reference_tokens_len": 462,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "",
+    "text_equal": true,
+    "n_tokens": 0,
+    "hyp_phonemes_equal": true,
+    "edits": 462,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": null,
+   "loop_block_tokens": null
+  },
+  {
+   "slot_id": "B_p125_c1",
+   "prompt_index": 125,
+   "candidate_index": 1,
+   "kind": "empty",
+   "selected": false,
+   "per": 1.0,
+   "edits": 947,
+   "reference_phonemes": 947,
+   "hyp_phonemes": 0,
+   "generated_tokens": 4,
+   "finish_reason": "stop",
+   "eos": true,
+   "language": "",
+   "dataset_lang": "en",
+   "audio_seconds": 281.239,
+   "prompt_tokens": 3671,
+   "context_used": 3675,
+   "text_chars": 0,
+   "raw_text_chars": 23,
+   "detect_fix_collapsed_chars": 23,
+   "reference_lyrics_chars": 1505,
+   "reference_tokens_len": 947,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "",
+    "text_equal": true,
+    "n_tokens": 0,
+    "hyp_phonemes_equal": true,
+    "edits": 947,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": null,
+   "loop_block_tokens": null
+  },
+  {
+   "slot_id": "B_p188_c1",
+   "prompt_index": 188,
+   "candidate_index": 1,
+   "kind": "empty",
+   "selected": false,
+   "per": 1.0,
+   "edits": 570,
+   "reference_phonemes": 570,
+   "hyp_phonemes": 0,
+   "generated_tokens": 4,
+   "finish_reason": "stop",
+   "eos": true,
+   "language": "",
+   "dataset_lang": "en",
+   "audio_seconds": 269.359,
+   "prompt_tokens": 3517,
+   "context_used": 3521,
+   "text_chars": 0,
+   "raw_text_chars": 23,
+   "detect_fix_collapsed_chars": 23,
+   "reference_lyrics_chars": 865,
+   "reference_tokens_len": 570,
+   "reference_phonemes_equal_receipt": true,
+   "recomputed_parse_phoneme": {
+    "lang": "",
+    "text_equal": true,
+    "n_tokens": 0,
+    "hyp_phonemes_equal": true,
+    "edits": 570,
+    "edits_equal": true
+   },
+   "unusual_chars": {
+    "replacement_char": 0,
+    "control_chars_text": 0,
+    "nfc_equals": true,
+    "nfkc_equals": true
+   },
+   "generation_truncated": {
+    "abc": false,
+    "semantic": false
+   },
+   "loop": null,
+   "loop_block_tokens": null
+  }
+ ],
+ "reference_token_recompute_fail_slots": [],
+ "elapsed_s": 51.7
+}

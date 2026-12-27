@@ -1,0 +1,308 @@
+{
+ "schema": "yue2-v16-f05-manifest/1",
+ "stage": "E",
+ "created_utc": "2026-12-27T04:20:00Z",
+ "conditions": [
+  {
+   "id": "E0_probe_p065",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe_e1 baseline single-candidate (expected E1 p065_c1 59.0211%)"
+  },
+  {
+   "id": "E_OMP8",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + OMP_NUM_THREADS=8 only",
+   "env_set": {
+    "OMP_NUM_THREADS": "8"
+   }
+  },
+  {
+   "id": "E_FLASH",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE only",
+   "env_set": {
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE": "TRUE"
+   }
+  },
+  {
+   "id": "E_OMP8_FLASH",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + both",
+   "env_set": {
+    "OMP_NUM_THREADS": "8",
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE": "TRUE"
+   }
+  },
+  {
+   "id": "E_HF",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + worker HF_HOME only",
+   "env_set": {
+    "HF_HOME": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/huggingface"
+   }
+  },
+  {
+   "id": "E_TRITON",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + worker TRITON_CACHE_DIR only",
+   "env_set": {
+    "TRITON_CACHE_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/triton"
+   }
+  },
+  {
+   "id": "E_INDUCTOR",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + worker TORCHINDUCTOR_CACHE_DIR only",
+   "env_set": {
+    "TORCHINDUCTOR_CACHE_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/inductor"
+   }
+  },
+  {
+   "id": "E_MIOPEN_FRESH",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + fresh MIOPEN_USER_DB_PATH",
+   "env_set": {
+    "MIOPEN_USER_DB_PATH": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/e_variants/miopen_user_db"
+   }
+  },
+  {
+   "id": "E_CACHEGROUP",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + all worker cache paths only (no OMP, no FLASH)",
+   "env_set": {
+    "HF_HOME": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/huggingface",
+    "XDG_CACHE_HOME": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/xdg",
+    "NUMBA_CACHE_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/numba",
+    "TORCHINDUCTOR_CACHE_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/inductor",
+    "TRITON_CACHE_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/triton",
+    "TORCH_EXTENSIONS_DIR": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/extensions",
+    "VLLM_CACHE_ROOT": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/vllm",
+    "CUDA_CACHE_PATH": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/cuda",
+    "YUE2_EVAL_CACHE": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/env/full_worker/eval"
+   }
+  },
+  {
+   "id": "E_WORKERVARS",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + remaining full-env non-OMP/non-FLASH/non-cache vars",
+   "env_set": {
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "DO_NOT_TRACK": "1",
+    "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
+    "MOT_BUNDLE": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm",
+    "VLLM_HOST_IP": "127.0.0.1",
+    "GLOO_SOCKET_IFNAME": "lo",
+    "NCCL_SOCKET_IFNAME": "lo",
+    "PATH": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   }
+  },
+  {
+   "id": "FULL_NO_OMP",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "full minus OMP (unset)",
+   "env_unset": [
+    "OMP_NUM_THREADS"
+   ]
+  },
+  {
+   "id": "FULL_NO_FLASH",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "full minus FLASH flag (unset)",
+   "env_unset": [
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE"
+   ]
+  },
+  {
+   "id": "FULL_NO_OMP_NO_FLASH",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "full caches/other, neither OMP nor FLASH",
+   "env_unset": [
+    "OMP_NUM_THREADS",
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE"
+   ]
+  },
+  {
+   "id": "FULL_DET",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "full + torch deterministic",
+   "deterministic": true
+  },
+  {
+   "id": "PROBE_DET",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + torch deterministic",
+   "deterministic": true
+  },
+  {
+   "id": "E_OMP8_FLASH_DET",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "p065_c1_screen",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "probe + OMP8 + FLASH + torch deterministic",
+   "env_set": {
+    "OMP_NUM_THREADS": "8",
+    "FLASH_ATTENTION_TRITON_AMD_ENABLE": "TRUE"
+   },
+   "deterministic": true
+  }
+ ]
+}

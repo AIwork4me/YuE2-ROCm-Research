@@ -1,0 +1,28 @@
+{
+ "schema": "yue2-v16-f04-vae-prereg-addendum/1",
+ "addendum_id": "F04_ADDENDUM_1_V0_STEADY_REPS",
+ "created_utc": "2026-12-27T04:25:38Z",
+ "status": "FROZEN_BEFORE_V0_V1_DECODE_STARTED",
+ "trigger": "Lead review 2026-12-27T04:24Z flagged literal-mission gap: F04.2 requires at least two independent processes and >=5 steady timings per input plus V0-vs-V0 repeatability; original F04 design gave V0 start1 only 1 steady call for 40 new inputs.",
+ "parent_prereg": "PREREGISTRATION_V16_F04.json",
+ "parent_prereg_sha256": "73fd9446b22abe652e242474364f501c4364f7b35a9156de717b9ae1036462e5",
+ "state_at_freeze": "no V1 or V0 v1.6 decode result existed yet; queued jobs f04_vae_v1_pair and f04_vae_v0_s1 had not started (only pre-prereg timing probe on v1.5 boundary latent had run).",
+ "change": {
+  "v0_start1": {
+   "before": "40 new latents + boundary3, reps=1 (1 cold + 1 steady per input)",
+   "after": "40 new latents + boundary3, reps=5 (1 cold + 5 steady per input)"
+  },
+  "v0_start2": "unchanged: repeat subset = 6 new latents + boundary3, reps=1 in a second independent V0 process",
+  "v1_pair": "unchanged: start1 reps=3 + start2 reps=2 = 5 steady timings per input, 2 independent processes, all 48 real + boundary3",
+  "thresholds_selection_quality": "unchanged: no selection, threshold, quality, metric or decision-rule change"
+ },
+ "cost": "V0 start1 estimated +94 min steady time (0.0061 s/frame x 232,170 frames = 1416s per extra pass x 4); total V0 start1 ETA ~168 min; pending job timeout raised 9000 -> 16200 s.",
+ "expected_after_change": {
+  "every_input_ge5_steady_V0": "YES: 40 new + boundary3 via v0_start1 reps=5; 8 inherited v1.5 anchors from v1.5 (2 processes x (3+2)=5 steady)",
+  "every_input_ge5_steady_V1": "YES: 48 real + boundary3 via v1.6 V1 start1(3)+start2(2)",
+  "two_independent_processes_V1": "YES: all 51 inputs in both start1 and start2",
+  "two_independent_processes_V0": "PARTIAL: 17/51 inputs have v1.6/v1.5 2-process V0 evidence (8 inherited v1.5 anchors + boundary3 + 6 new repeat-subset latents); the other 34 new inputs are decoded in one V0 process only. A full-set second independent V0 process is NOT feasible in the remaining GPU budget: a new process repeats the default-MIOpen find (probe: boundary_1024 64.2 s with inherited cache vs 6.16 s in-process repeat), so it would add ~75-90 min."
+ },
+ "deviation_declaration": "F04.2 two-independent-process condition is NOT claimed as fully satisfied for V0 on all 48 real latents. It is satisfied for V1 on all inputs and for V0 on 17/51 inputs (incl. all 11 v1.5 anchors). The remaining 34 new V0 inputs have 5 steady timings in ONE process (after this addendum) and no second-process V0 replicate. This deviation will be reported verbatim in V16_F04_VAE_REPORT.md; no claim of full F04.2 compliance will be made.",
+ "if_time_remains": "after the quality chain, if GPU budget remains, a second independent V0 process on the remaining 34 new latents may be attempted and logged as addendum-2; otherwise the deviation stands."
+}

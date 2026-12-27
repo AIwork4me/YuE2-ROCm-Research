@@ -1,0 +1,38 @@
+{
+  "schema": "yue2-v16-hardware-snapshot/1",
+  "snapshot_utc": "2026-12-27T03:59:05Z",
+  "gpu": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "gfx_arch": "gfx1100",
+    "total_memory_bytes": 25728102400,
+    "total_memory_gib": 23.96,
+    "pci_bus": "0000:03:00.0",
+    "multi_processor_count": 48,
+    "l2_cache_size_bytes": 6291456,
+    "uuid": "30363734-3635-3137-6636-366639313565"
+  },
+  "host": {
+    "hostname": "DESKTOP-S6VG7J7",
+    "os": "Windows 11 Pro 10.0.26300 (Chinese) + WSL2 Ubuntu 24.04.3",
+    "cpu": "13th Gen Intel Core i7-13700K",
+    "cores": 16,
+    "logical_processors": 24,
+    "windows_visible_memory_bytes": 34115710976,
+    "wsl_memory_gib": 23.0,
+    "wsl_swap_gib": 16.0,
+    "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "amd_gpu_driver": "32.0.32029.2010",
+    "windows_video_controller_pnp": "PCI\\VEN_1002&DEV_744C&SUBSYS_0E3B1002&REV_C8\\6&13FD3BF3&0&00000008"
+  },
+  "device_access": {
+    "dev_dxg": true,
+    "dev_kfd": false,
+    "note": "WSL2 exposes /dev/dxg; ROCm 10.1 userspace from runtime-rocm101; torch.cuda reports the RX 7900 XTX. WDDM shared memory is never counted as dedicated VRAM."
+  },
+  "storage": {
+    "root_filesystem_free_gib_at_f00": 581,
+    "qualification_v15_tree_gib": 24,
+    "qualification_v16_tree_gib": 24
+  },
+  "measurement_authority": "torch 2.14.0+rocm10.1.0 get_device_properties(0), rocm 10.1.0; Windows CIM for host/driver"
+}

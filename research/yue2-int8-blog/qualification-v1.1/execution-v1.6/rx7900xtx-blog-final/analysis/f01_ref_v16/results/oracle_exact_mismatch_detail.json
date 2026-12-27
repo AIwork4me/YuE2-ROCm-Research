@@ -1,0 +1,33 @@
+{
+  "fp64_matmul_exact_ne": 0,
+  "torch_f64bf16_equals_f32route": true,
+  "oracle_rot_vs_torch_rot_ne": 64,
+  "oracle_code_vs_exact_code_ne": 25,
+  "affected_blocks": [
+    10676,
+    12907,
+    20509,
+    21770,
+    22635,
+    31765,
+    34281,
+    34297,
+    39697,
+    44565
+  ],
+  "affected_calls": [
+    512,
+    620,
+    983,
+    1043,
+    1084,
+    1523,
+    1644,
+    1645,
+    1903,
+    2138
+  ],
+  "legacy_scale_counterfactual_mismatch": 651,
+  "legacy_scale_blocks_ne": 2319,
+  "min_half_distance": 0.0
+}

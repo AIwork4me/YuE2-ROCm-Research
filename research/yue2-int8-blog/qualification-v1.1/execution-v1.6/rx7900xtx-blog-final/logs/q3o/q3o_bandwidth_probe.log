@@ -1,0 +1,33 @@
+[q3o-bandwidth] start 2026-12-26T22:06:56Z
+torch 2.14.0+rocm10.1.0 cuda True
+device AMD Radeon RX 7900 XTX
+mem_get_info free_GiB 23.477 total_GiB 23.961
+--- limits ---
+Limit                     Soft Limit           Hard Limit           Units     
+Max cpu time              unlimited            unlimited            seconds   
+Max file size             unlimited            unlimited            bytes     
+Max data size             unlimited            unlimited            bytes     
+Max stack size            8388608              unlimited            bytes     
+Max core file size        0                    0                    bytes     
+Max resident set          unlimited            unlimited            bytes     
+Max processes             96086                96086                processes 
+Max open files            1024                 1048576              files     
+Max locked memory         unlimited            unlimited            bytes     
+Max address space         unlimited            unlimited            bytes     
+Max file locks            unlimited            unlimited            locks     
+Max pending signals       96086                96086                signals   
+Max msgqueue size         819200               819200               bytes     
+Max nice priority         0                    0                    
+Max realtime priority     0                    0                    
+Max realtime timeout      unlimited            unlimited            us        
+
+pin_checks {'16': 'OK', '32': 'OK', '48': 'OK', '64': 'OK', '96': 'OK', '128': 'OK', '256': 'OK', '512': 'OK', '1024': 'OK', '2048': 'OK'}
+pageable_9.44MB_sync_each {'bytes': 9437184, 'reps': 60, 'seconds': 0.09, 'GBps': 6.29, 'ms_per_copy': 1.501}
+pageable_9.44MB_async_queue60 {'bytes': 9437184, 'reps': 60, 'seconds': 0.086, 'GBps': 6.56, 'ms_per_copy': 1.438}
+pageable_128MB_single {'bytes': 134217728, 'seconds': 0.0139, 'GBps': 9.67}
+pinned_9.44MB_sync_each {'bytes': 9437184, 'reps': 60, 'seconds': 0.028, 'GBps': 20.51, 'ms_per_copy': 0.46}
+pinned_9.44MB_async_queue60 {'bytes': 9437184, 'reps': 60, 'seconds': 0.025, 'GBps': 22.29, 'ms_per_copy': 0.423}
+disk {'safetensors_get_tensor_24_random': {'bytes': 42467328, 'seconds': 0.926, 'GBps': 0.05, 'ms_each': 38.6}}
+disk repeat {'bytes': 42467328, 'seconds': 0.0, 'GBps': 97.89, 'ms_each': 0.0}
+{"torch": "2.14.0+rocm10.1.0", "device": "AMD Radeon RX 7900 XTX", "free": 25208197120, "total": 25728102400, "pin_checks": {"16": "OK", "32": "OK", "48": "OK", "64": "OK", "96": "OK", "128": "OK", "256": "OK", "512": "OK", "1024": "OK", "2048": "OK"}, "h2d": {"pageable_9.44MB_sync_each": {"bytes": 9437184, "reps": 60, "seconds": 0.09, "GBps": 6.29, "ms_per_copy": 1.501}, "pageable_9.44MB_async_queue60": {"bytes": 9437184, "reps": 60, "seconds": 0.086, "GBps": 6.56, "ms_per_copy": 1.438}, "pageable_128MB_single": {"bytes": 134217728, "seconds": 0.0139, "GBps": 9.67}, "pinned_9.44MB_sync_each": {"bytes": 9437184, "reps": 60, "seconds": 0.028, "GBps": 20.51, "ms_per_copy": 0.46}, "pinned_9.44MB_async_queue60": {"bytes": 9437184, "reps": 60, "seconds": 0.025, "GBps": 22.29, "ms_per_copy": 0.423}}, "disk": {"safetensors_get_tensor_24_random": {"bytes": 42467328, "seconds": 0.926, "GBps": 0.05, "ms_each": 38.6}, "safetensors_get_tensor_24_repeat": {"bytes": 42467328, "seconds": 0.0, "GBps": 97.89, "ms_each": 0.0}}, "ru_maxrss_kB": 5210780}
+[q3o-bandwidth] rc=0 end 2026-12-26T22:07:03Z

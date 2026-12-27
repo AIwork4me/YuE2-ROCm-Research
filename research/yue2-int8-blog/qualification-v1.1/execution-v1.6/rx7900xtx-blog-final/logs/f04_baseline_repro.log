@@ -1,0 +1,190 @@
+start 2026-12-26T22:06:32Z
+Loading weights:   0%|          | 0/628 [00:00<?, ?it/s]Loading weights:   2%|▏         | 12/628 [00:00<00:05, 119.56it/s]Loading weights:   4%|▍         | 24/628 [00:00<00:06, 89.11it/s] Loading weights:   5%|▌         | 34/628 [00:00<00:06, 86.85it/s]Loading weights:   8%|▊         | 53/628 [00:00<00:04, 120.73it/s]Loading weights:  11%|█         | 66/628 [00:00<00:04, 120.92it/s]Loading weights:  13%|█▎        | 80/628 [00:00<00:04, 126.08it/s]Loading weights:  15%|█▍        | 93/628 [00:00<00:04, 126.08it/s]Loading weights:  17%|█▋        | 106/628 [00:00<00:04, 118.64it/s]Loading weights:  19%|█▉        | 120/628 [00:01<00:04, 123.78it/s]Loading weights:  21%|██        | 133/628 [00:01<00:04, 108.32it/s]Loading weights:  23%|██▎       | 145/628 [00:01<00:04, 108.18it/s]Loading weights:  25%|██▌       | 157/628 [00:01<00:04, 100.61it/s]Loading weights:  27%|██▋       | 170/628 [00:01<00:04, 104.81it/s]Loading weights:  30%|██▉       | 187/628 [00:01<00:03, 120.68it/s]Loading weights:  32%|███▏      | 204/628 [00:01<00:03, 127.51it/s]Loading weights:  35%|███▍      | 217/628 [00:01<00:03, 122.24it/s]Loading weights:  38%|███▊      | 238/628 [00:01<00:02, 143.75it/s]Loading weights:  42%|████▏     | 262/628 [00:02<00:02, 160.30it/s]Loading weights:  45%|████▍     | 280/628 [00:02<00:02, 161.27it/s]Loading weights:  47%|████▋     | 297/628 [00:02<00:02, 142.38it/s]Loading weights:  50%|█████     | 314/628 [00:02<00:02, 148.60it/s]Loading weights:  54%|█████▎    | 337/628 [00:02<00:01, 168.45it/s]Loading weights:  57%|█████▋    | 355/628 [00:02<00:01, 152.49it/s]Loading weights:  59%|█████▉    | 371/628 [00:02<00:01, 147.86it/s]Loading weights:  62%|██████▏   | 388/628 [00:02<00:01, 150.76it/s]Loading weights:  64%|██████▍   | 404/628 [00:03<00:01, 151.62it/s]Loading weights: 100%|██████████| 628/628 [00:03<00:00, 199.24it/s]
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:06:48.875000 552620 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:06:48.875000 552620 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+[92mSuccessfully preprocessed all matching files.[0m
+W1227 06:06:48.888000 552620 torch/utils/cpp_extension.py:2820] The environment variable `PYTORCH_ROCM_ARCH` is not set, all archs for visible cards are included for compilation (gfx1100).
+W1227 06:06:48.888000 552620 torch/utils/cpp_extension.py:2820] If this is not desired, please set the environment variable `PYTORCH_ROCM_ARCH` to specific architectures.
+/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+{
+  "out": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/baseline_repro.json",
+  "captured": 2310,
+  "real": {
+    "total_codes": 6164480,
+    "total_code_mismatches": 668,
+    "code_exact_agreement": 0.9998916372508305,
+    "scale_max_rel_diff": 1.0587119447791338e-07,
+    "dequant_relative_l2_max": 0.0015184577787294984,
+    "code_max_abs_diff": 1,
+    "by_K": {
+      "2048": {
+        "modules": 140,
+        "codes": 4014080,
+        "mismatches": 394,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0015184577787294984
+      },
+      "6144": {
+        "modules": 25,
+        "codes": 2150400,
+        "mismatches": 274,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0008316886960528791
+      }
+    },
+    "worst_modules": [
+      {
+        "key": "0.down",
+        "layer": 0,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.9991861979166666,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.00011231976532144472
+      },
+      {
+        "key": "14.down",
+        "layer": 14,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0513597459294033e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.9991861979166666,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0005948890466243029
+      },
+      {
+        "key": "6.down",
+        "layer": 6,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 8.651188920794084e-08,
+        "code_mismatch": 5,
+        "code_agreement": 0.9991861979166666,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0005074201617389917
+      },
+      {
+        "key": "18.down",
+        "layer": 18,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0513597459294033e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.9991861979166666,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0006657431949861348
+      },
+      {
+        "key": "2.down",
+        "layer": 2,
+        "alias": "down",
+        "phase": "semantic",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.9991861979166666,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0006876956322230399
+      },
+      {
+        "key": "26.gate",
+        "layer": 26,
+        "alias": "gate",
+        "phase": "semantic",
+        "K": 2048,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.99755859375,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0010639099637046456
+      },
+      {
+        "key": "26.up",
+        "layer": 26,
+        "alias": "up",
+        "phase": "semantic",
+        "K": 2048,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 5,
+        "code_agreement": 0.99755859375,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0010639099637046456
+      },
+      {
+        "key": "5.down",
+        "layer": 5,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 4,
+        "code_agreement": 0.9993489583333334,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0004148170119151473
+      },
+      {
+        "key": "10.down",
+        "layer": 10,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 4,
+        "code_agreement": 0.9993489583333334,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.000516455271281302
+      },
+      {
+        "key": "21.down",
+        "layer": 21,
+        "alias": "down",
+        "phase": "abc",
+        "K": 6144,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "code_mismatch": 4,
+        "code_agreement": 0.9993489583333334,
+        "code_max_abs_diff": 1,
+        "dequant_relative_l2": 0.0005608024075627327
+      }
+    ]
+  },
+  "gemv": {
+    "modules_checked": 165,
+    "exact_agreement_min": 1.0,
+    "exact_agreement_mean": 1.0,
+    "max_abs_diff_max": 0.0,
+    "relative_l2_max": 0.0,
+    "by_K": {
+      "2048": {
+        "modules": 140,
+        "exact_agreement_min": 1.0,
+        "relative_l2_max": 0.0
+      },
+      "6144": {
+        "modules": 25,
+        "exact_agreement_min": 1.0,
+        "relative_l2_max": 0.0
+      }
+    }
+  },
+  "tol": {
+    "scale_rel_diff_ok": true,
+    "edge_scale_rel_diff_ok": true,
+    "code_agreement_ok": true,
+    "code_max_diff_ok": true,
+    "dequant_rel_l2_ok": false,
+    "gemv_exact_ok": true,
+    "gemv_rel_l2_ok": true
+  }
+}
+done rc=0 2026-12-26T22:06:56Z

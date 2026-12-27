@@ -1,0 +1,109 @@
+{
+  "id": "c50d0ba4-08a0-4faf-973a-56be53bc5b6f",
+  "object": "audio.generation",
+  "audio": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/state_uninstrumented/uninstrumented/requests/f02_uninstr_short_01/f02_uninstr_short_01.wav",
+  "sample_rate": 48000,
+  "inference_time_s": 21.939330135995988,
+  "peak_memory_mb": 18164.0,
+  "yue2_timing": {
+    "abc": {
+      "seconds": 1.6577433820057195,
+      "prefill_seconds": 0.0,
+      "output_tokens": 128,
+      "content_tokens": 128,
+      "truncated": true,
+      "execution": "cuda_graph",
+      "attention": "flash",
+      "prefix_tokens": 128,
+      "cfg_branches": 1,
+      "sampler": "deepselect_step_graph"
+    },
+    "semantic": {
+      "seconds": 13.804182013001991,
+      "prefill_seconds": 0.0,
+      "output_tokens": 1024,
+      "content_tokens": 1024,
+      "transition_seconds": 0.027732880000257865,
+      "truncated": true,
+      "execution": "cuda_graph",
+      "attention": "flash",
+      "prefix_tokens": 258,
+      "cfg_branches": 1,
+      "sampler": "deepselect_step_graph"
+    },
+    "total_seconds": 15.495315931999357
+  },
+  "yue2_stage_seconds": {
+    "yue2_nar_seconds": 5.769532327976776,
+    "yue2_vae_seconds": 0.6695260929991491,
+    "yue2_vae_decode_seconds": 0.5756979119905736,
+    "yue2_vae_write_seconds": 0.09285456899669953,
+    "yue2_audio_seconds": 40.958666666666666
+  },
+  "yue2_nar_fast": true,
+  "yue2_wav_subtype": "FLOAT",
+  "yue2_vae_decode_seconds": 0.5756979119905736,
+  "yue2_vae_write_seconds": 0.09285456899669953,
+  "yue2_request_id": "f02_uninstr_short_01.wav",
+  "yue2_runtime_identity": {
+    "int8_enabled": true,
+    "quant_dispatch": {
+      "mode": "fused",
+      "quant_ref": "exact",
+      "fused": true,
+      "requested": "1",
+      "symbol": "quantize_act_h128",
+      "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+      "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+      "extension_version": "12c4e7fc6b19df56"
+    },
+    "patch_info": {
+      "source": "delta",
+      "delta_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b/ar_int8.safetensors",
+      "patched_modules": 165,
+      "delta_weight_tensors": 165,
+      "listed_modules": 165,
+      "keep_bf16_manifest": [
+        "*.v",
+        "16.down",
+        "17.down",
+        "9.down"
+      ],
+      "lm_head": "bf16",
+      "dispatch": {
+        "mode": "fused",
+        "quant_ref": "exact",
+        "fused": true,
+        "requested": "1",
+        "symbol": "quantize_act_h128",
+        "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+        "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+        "extension_version": "12c4e7fc6b19df56"
+      }
+    },
+    "patch_quant_config_keep": [
+      "*.v",
+      "16.down",
+      "17.down",
+      "9.down"
+    ],
+    "patch_quant_config_scope": "ar_linears_only",
+    "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+    "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+    "extension_symbols": {
+      "linear": true,
+      "quantize_act_h128": true
+    }
+  },
+  "yue2_graph_audit": null,
+  "graph_audit_hook": null,
+  "graph_audit_digest": null,
+  "yue2_effective_request": {
+    "cot": "full",
+    "seed": 831001,
+    "cfg_scale": 1.0,
+    "external_abc": false,
+    "request_id": "f02_uninstr_short_01.wav"
+  },
+  "yue2_trace": null
+}

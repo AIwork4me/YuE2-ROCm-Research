@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh
+F=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final
+mkdir -p $F/analysis/f01_v16
+cp /mnt/c/Users/Rocm/Desktop/YuE2/v16ops/f01/build_b1.py $F/analysis/f01_v16/build_b1.py
+python3 $F/analysis/f01_v16/build_b1.py

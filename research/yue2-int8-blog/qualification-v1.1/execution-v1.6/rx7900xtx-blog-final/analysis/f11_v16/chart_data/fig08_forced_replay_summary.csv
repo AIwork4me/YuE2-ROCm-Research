@@ -1,0 +1,28 @@
+quantity,value,unit,note
+n_steps,9435,steps,one full fixed sequence B_p187_c0: abc 2435 + transition 2 + semantic 6998
+vocab,184704,vocab,full logits row width
+top1_agreement_R_B0,0.9774244833068363,fraction,strict canonical np.argmax; 9435 steps
+top1_mismatch_count_R_B0,213,steps,9435*(1-0.9774244833)
+top5_overlap_mean_R_B0,0.9703232644409115,fraction,top_rows based; same as prior compare
+relative_l2_mean_R_B0,0.00816860255457787,relative L2,per-step float32 row relative L2
+relative_l2_median_R_B0,0.0067540456459446625,relative L2,linear interpolation
+relative_l2_p95_R_B0,0.017641383557422022,relative L2,linear interpolation
+relative_l2_max_R_B0,0.0597325918499683,relative L2,max at step 1351
+max_abs_diff_max_R_B0,0.796875,logit,max |cand-ref| over full vocab
+first_nonzero_logit_diff,27,step,first step with relative_l2 > 0
+first_strict_top1_mismatch,728,step,strict np.argmax; top1 value tied at 20.875
+legacy_top_rows_top1_agreement,0.9617382087970323,fraction,OLD top_rows/argpartition; NOT used for verdict
+legacy_top_rows_mismatch_count,361,steps,OLD metric; tie-order artifact
+legacy_first_toprows_mismatch,210,step,"210 is tie artifact, not strict top1"
+top1_max_value_equal_count,5601,steps,ref/cand top1 max values numerically equal
+strict_mismatch_with_equal_max_value,105,steps,of 213 strict mismatches
+tie_aware_top1_agreement,0.9885532591414944,fraction,1 - 108/9435 = 0.9885533; still < 0.99
+top1_agreement_threshold,0.99,fraction,frozen forced_replay top1 gate
+relative_l2_max_threshold,0.01,relative L2,frozen forced_replay relative_l2 gate
+top1_agreement_R_B1,1.0,fraction,R_exact vs B1 is bit-identical; 0 mismatches
+relative_l2_max_R_B1,0.0,relative L2,R_exact vs B1 is 0 at all 9435 steps
+top1_agreement_B0_B1,0.9774244833068363,fraction,B0 vs B1 reproduces R_exact vs B0
+relative_l2_max_B0_B1,0.06009205935272757,relative L2,B0 vs B1
+no_dropped_steps,true,bool,9435 rows for all comparisons
+verdict_R_B0,FAIL,verdict,top1 0.977424 < 0.99 and rel L2 max 0.059733 > 0.01
+verdict_R_B1,PASS,verdict,"top1 1.0, rel L2 max 0.0"

@@ -1,0 +1,170 @@
+{
+  "schema": "yue2-v16-f01-b1-quant-verify/1",
+  "created_utc": "2026-12-27T04:03:34.422909+00:00",
+  "torch": "2.14.0+rocm10.1.0",
+  "device": "AMD Radeon RX 7900 XTX",
+  "arch": "gfx1100",
+  "source_sha256": "f4036ff93eb2f8d8ef3f34c1ac0f5acdf41148dd4cdff7eba89187a4d14531a3",
+  "audit_source_sha256": "72145cf472a36d4368d61b5217beecaee1d2e83e7c26889860f134a7a14c114b",
+  "extension": {
+    "clean_name": "yue2_int8_block_gemv_b1_clean_f4036ff9",
+    "clean_so": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9/yue2_int8_block_gemv_b1_clean_f4036ff9.so",
+    "clean_so_sha256": "6f0f6a47d8b65ba480c37ce2e2d8101f1bc4515ca7df6b1c4ae9410c345b2d9d",
+    "audit_name": "yue2_int8_block_gemv_b1_audit_72145cf4",
+    "audit_so": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4/yue2_int8_block_gemv_b1_audit_72145cf4.so",
+    "audit_so_sha256": "a0eb519f50f57bf10c0bdd5bb25b497f75f7c69383905112a25af99ff1b83226",
+    "b0_so": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+    "b0_so_sha256": "37dacb4bc4c345754d175af375fcc2f125370a7f6dbaed28563a42d75b90452a"
+  },
+  "rows": 2310,
+  "codes": 6164480,
+  "pairs": {
+    "R_legacy vs B0": {
+      "codes": 6164480,
+      "mismatch": 668,
+      "code_agreement": 0.9998916372508305,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 1.0587119447791338e-07,
+      "dequant_relative_l2": 0.0015184577787294984
+    },
+    "R_exact vs B0": {
+      "codes": 6164480,
+      "mismatch": 0,
+      "code_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2": 0.0
+    },
+    "R_exact vs B1": {
+      "codes": 6164480,
+      "mismatch": 0,
+      "code_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2": 0.0
+    },
+    "R_legacy vs B1": {
+      "codes": 6164480,
+      "mismatch": 668,
+      "code_agreement": 0.9998916372508305,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 1.0587119447791338e-07,
+      "dequant_relative_l2": 0.0015184577787294984
+    },
+    "B0 vs B1": {
+      "codes": 6164480,
+      "mismatch": 0,
+      "code_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2": 0.0
+    }
+  },
+  "mismatch_details_sample": {
+    "R_legacy vs B0": [],
+    "R_exact vs B0": [],
+    "R_exact vs B1": [],
+    "R_legacy vs B1": [],
+    "B0 vs B1": []
+  },
+  "by_phase": {
+    "abc": {
+      "R_exact vs B0": {
+        "codes": 3522560,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "R_exact vs B1": {
+        "codes": 3522560,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "B0 vs B1": {
+        "codes": 3522560,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      }
+    },
+    "transition": {
+      "R_exact vs B0": {
+        "codes": 880640,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "R_exact vs B1": {
+        "codes": 880640,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "B0 vs B1": {
+        "codes": 880640,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      }
+    },
+    "semantic": {
+      "R_exact vs B0": {
+        "codes": 1761280,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "R_exact vs B1": {
+        "codes": 1761280,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      },
+      "B0 vs B1": {
+        "codes": 1761280,
+        "mismatch": 0,
+        "code_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2": 0.0
+      }
+    }
+  },
+  "audit": {
+    "reset": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "end": [
+      48160,
+      2310,
+      0,
+      0
+    ],
+    "expected_quant_blocks": 48160,
+    "expected_quant_launches": 2310,
+    "exact_dispatch_match": true,
+    "audit_vs_clean_mismatch": 0,
+    "audit_vs_clean_max_abs_scale_diff": 0
+  },
+  "elapsed_s": 22.38
+}

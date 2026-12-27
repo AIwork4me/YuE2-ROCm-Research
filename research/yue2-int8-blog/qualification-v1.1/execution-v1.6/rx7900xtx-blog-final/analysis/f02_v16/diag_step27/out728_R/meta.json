@@ -1,0 +1,51 @@
+{
+  "schema": "yue2-v16-f02-diag-late-capture/1",
+  "arm": "R",
+  "created_utc": "2026-12-27T05:35:20.888952+00:00",
+  "graph_steps": 725,
+  "capture_steps": 5,
+  "logit_indices_captured": [
+    726,
+    727,
+    728,
+    729,
+    730
+  ],
+  "attention": {
+    "attention_backend": "flash",
+    "eager_decode": false,
+    "capture": true
+  },
+  "va_patched": true,
+  "prefix_len": 592,
+  "prefix_sha256": "a8c732be56f14030a746f90c045c6629e3e1464a9ced66e7240ee3c03a37d74b",
+  "sequence_len": 9435,
+  "sequence_sha256": "d2df21dbecb3d6c7f2c370b5a45e86974f9600bd25bb260bb6f1a75e4672c71f",
+  "load_seconds": 11.2365,
+  "prefill_seconds": 0.911021,
+  "graph_prefix_seconds": 16.759,
+  "eager_tail_step_times_s": [
+    0.113013,
+    0.105917,
+    0.1069,
+    0.099054,
+    0.104613
+  ],
+  "quant_call_counts": [
+    109,
+    109,
+    109,
+    109,
+    109
+  ],
+  "dispatch": {
+    "mode": "reference",
+    "quant_ref": "exact",
+    "fused": false,
+    "requested": "0",
+    "symbol": null,
+    "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+    "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+    "extension_version": "12c4e7fc6b19df56"
+  }
+}

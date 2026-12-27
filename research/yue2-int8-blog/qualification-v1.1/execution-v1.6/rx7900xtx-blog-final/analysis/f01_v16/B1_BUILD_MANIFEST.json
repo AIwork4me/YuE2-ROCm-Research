@@ -1,0 +1,62 @@
+{
+  "schema": "yue2-v16-f01-b1-build-manifest/1",
+  "built_utc": "2026-12-27T04:02:10.636921+00:00",
+  "torch": "2.14.0+rocm10.1.0",
+  "hip": "7.16.26385",
+  "device": "AMD Radeon RX 7900 XTX",
+  "arch": "gfx1100",
+  "hipcc": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/hipcc",
+  "compiler_version_text": "HIP version: 7.16.26385-0000000\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin\nConfiguration file: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin/clang++.cfg\n",
+  "builds": [
+    {
+      "kind": "clean",
+      "name": "yue2_int8_block_gemv_b1_clean_f4036ff9",
+      "source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/csrc/block_int8_gemv_b1.cu",
+      "source_sha256": "f4036ff93eb2f8d8ef3f34c1ac0f5acdf41148dd4cdff7eba89187a4d14531a3",
+      "build_directory": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9",
+      "shared_library": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9/yue2_int8_block_gemv_b1_clean_f4036ff9.so",
+      "shared_library_sha256": "6f0f6a47d8b65ba480c37ce2e2d8101f1bc4515ca7df6b1c4ae9410c345b2d9d",
+      "shared_library_bytes": 281176,
+      "objects": {
+        "block_int8_gemv_b1.cuda.o": {
+          "sha256": "3eef9e0f25ccfe8149d3000fdb8e42cb71434eca3f7bcb7f436719edb2a464da",
+          "bytes": 468664
+        }
+      },
+      "cuda_flags": [
+        "-O3",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "--offload-arch=gfx1100"
+      ],
+      "cflags": [
+        "-O2"
+      ],
+      "build_seconds": 24.7
+    },
+    {
+      "kind": "audit",
+      "name": "yue2_int8_block_gemv_b1_audit_72145cf4",
+      "source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/csrc/block_int8_gemv_b1_audit.cu",
+      "source_sha256": "72145cf472a36d4368d61b5217beecaee1d2e83e7c26889860f134a7a14c114b",
+      "build_directory": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4",
+      "shared_library": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4/yue2_int8_block_gemv_b1_audit_72145cf4.so",
+      "shared_library_sha256": "a0eb519f50f57bf10c0bdd5bb25b497f75f7c69383905112a25af99ff1b83226",
+      "shared_library_bytes": 292328,
+      "objects": {
+        "block_int8_gemv_b1_audit.cuda.o": {
+          "sha256": "ef7023f2dfb0694db7c4921eeed0bca2086b71eea364930ab7ddd5fcb0b27e4f",
+          "bytes": 487088
+        }
+      },
+      "cuda_flags": [
+        "-O3",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "--offload-arch=gfx1100"
+      ],
+      "cflags": [
+        "-O2"
+      ],
+      "build_seconds": 23.5
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "ref_arm": "R",
+  "cand_arm": "B",
+  "sequence_sha256_equal": true,
+  "prefix_sha256_equal": true,
+  "steps": 9435,
+  "first_top1_divergence": {
+    "index": 135,
+    "phase": "abc",
+    "ref_top1": 18,
+    "cand_top1": 16
+  },
+  "top1_match_rate": 0.9613142554319025,
+  "top5_overlap_mean": 0.9707472178060413,
+  "max_abs_diff": 0.5,
+  "relative_l2_max": 0.12534165539767772,
+  "relative_l2_median": 0.006813781973841405,
+  "phases": {
+    "abc": {
+      "n": 2435,
+      "max_abs_diff_max": 0.5,
+      "relative_l2_median": 0.007134002450894377,
+      "relative_l2_max": 0.12534165539767772,
+      "top1_match_rate": 0.9958932238193019,
+      "top5_overlap_mean": 0.9918685831622176,
+      "ref_time_median_s": 0.01833,
+      "cand_time_median_s": 0.014662
+    },
+    "transition": {
+      "n": 2,
+      "max_abs_diff_max": 0.15625,
+      "relative_l2_median": 0.008258768167786765,
+      "relative_l2_max": 0.012143328060233976,
+      "top1_match_rate": 1.0,
+      "top5_overlap_mean": 1.0,
+      "ref_time_median_s": 0.019794,
+      "cand_time_median_s": 0.016267499999999997
+    },
+    "semantic": {
+      "n": 6998,
+      "max_abs_diff_max": 0.4990234375,
+      "relative_l2_median": 0.00674383505012765,
+      "relative_l2_max": 0.045530574941985064,
+      "top1_match_rate": 0.9492712203486711,
+      "top5_overlap_mean": 0.9633895398685339,
+      "ref_time_median_s": 0.024251,
+      "cand_time_median_s": 0.020654
+    }
+  },
+  "ref_step_time_median_s": 0.0227675,
+  "cand_step_time_median_s": 0.019112499999999998,
+  "step_time_ratio_ref_over_cand": 1.191236102027469,
+  "greedy_sequence_equal": false
+}

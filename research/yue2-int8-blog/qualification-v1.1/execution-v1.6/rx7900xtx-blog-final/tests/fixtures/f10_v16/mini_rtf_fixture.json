@@ -1,0 +1,33 @@
+{
+  "note": "recompute fixture for lib.cohort_stats: rtf=[0.5,1,1.5,2] from wall=[1,2,3,2] and audio=[2,2,2,1]",
+  "rtf": [
+    0.5,
+    1,
+    1.5,
+    2
+  ],
+  "client_wall_s": [
+    1,
+    2,
+    3,
+    2
+  ],
+  "audio_seconds": [
+    2,
+    2,
+    2,
+    1
+  ],
+  "expected": {
+    "n": 4,
+    "weighted_rtf": 1.1428571428571428,
+    "mean_rtf": 1.25,
+    "p50_rtf": 1.25,
+    "p95_rtf": 1.925,
+    "min_rtf": 0.5,
+    "max_rtf": 2,
+    "n_rtf_lt_1": 1,
+    "sum_client_wall_s": 8,
+    "sum_audio_seconds": 7
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "trace": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/state/instrumented/profile_f02_trace_01.json",
+ "trace_bytes": 5777052,
+ "trace_events_total": 23071,
+ "cats": {
+  "None": 58,
+  "cpu_op": 23009,
+  "user_annotation": 3,
+  "Trace": 1
+ },
+ "kernel_events_total": 0,
+ "topk_kernel_events": 0,
+ "topk_kernel_names": {},
+ "ar_replays_expected": 26,
+ "topk_kernel_per_replay": 0.0,
+ "top_kernels": [],
+ "topk_event_sample": [],
+ "gpu_kernel_events_recorded": false,
+ "note": "torch.profiler CPU+CUDA trace recorded CPU ops only on this ROCm build (cats: ['None', 'Trace', 'cpu_op', 'user_annotation']); no HIP/CUPTI kernel events were captured, so kernel-level topk counting is NOT established by this trace. DeepSelect evidence relies on the topk_call audit hook in the real sampler path and capture-body accounting."
+}

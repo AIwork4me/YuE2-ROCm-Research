@@ -1,0 +1,320 @@
+{
+  "schema": "yue2-v16-preregistration/1",
+  "status": "FROZEN_BEFORE_NEW_V16_GPU_MEASUREMENTS",
+  "frozen_utc": "2026-12-27T03:59:05Z",
+  "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+  "branch": "validation/yue2-int8-v16-blog-final",
+  "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+  "qualification_path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
+  "inheritance": {
+    "v1.4_kernel_tolerance": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json",
+      "sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+      "content": {
+        "schema": "yue2-qual-kernel-tolerance/1",
+        "registered_before_numerical_runs": true,
+        "scale_contract": "max(amax, 1e-8) / 127",
+        "thresholds": {
+          "scale_relative_diff_max": 1e-06,
+          "quant_code_exact_agreement_min": 0.999,
+          "quant_code_max_abs_diff": 1,
+          "dequant_relative_l2_max": 0.0001,
+          "gemv_bf16_output_exact_agreement_min": 0.99,
+          "gemv_relative_l2_max": 0.001,
+          "forced_replay_rb_top1_agreement_min": 0.99,
+          "forced_replay_rb_relative_l2_max": 0.01
+        },
+        "notes": "Thresholds reflect FP32 scale precision (one ulp ~1.2e-7), BF16 output rounding, and same-quant-input kernel arithmetic expectations. INT8 vs BF16 overall error is reported descriptively, not expected to be bit-identical."
+      }
+    },
+    "v1.4_vae_tolerance": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/vae_tolerance.json",
+      "sha256": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7",
+      "content": {
+        "schema": "yue2-qual-vae-tolerance/1",
+        "registered_before_vae_selection": true,
+        "rationale": "Pre-registered engineering tolerance anchored by V0 repeatability and FP32 convolution reorder floor; no score favorability used.",
+        "thresholds_vs_V0": {
+          "max_abs_error": 0.0005,
+          "nrmse": 1e-05,
+          "snr_db_min": 80.0,
+          "multires_logmag_nrmse_max": 0.0001,
+          "peak_relative_diff_max": 0.0001,
+          "rms_relative_diff_max": 0.0001,
+          "silence_fraction_abs_diff_max": 0.0001,
+          "clip_fraction_abs_diff_max": 0.0001,
+          "finite_required": true,
+          "shape_required": true
+        },
+        "pcm24_rule": "bit-identical preferred; non-bit-identical PCM24 accepted only if all numeric thresholds hold and a fixed-evaluator paired validation shows no additional anomaly or winner flip beyond V0 repeat noise",
+        "selection_rule": "among candidates passing tolerance, choose minimum audio-duration-weighted steady-state decode time across real latents (same input bytes, core 1024, halo 16); cold-start separately reported"
+      }
+    },
+    "rule": "All numeric thresholds and denominators are inherited verbatim; none may be relaxed. Existing v1.5 FAILs remain in the record."
+  },
+  "scope": {
+    "formal_metrics": [
+      "PER",
+      "SongBench",
+      "MuQ-MuLan",
+      "AllMusicCaps"
+    ],
+    "candidate_denominator": 1536,
+    "selected_denominator": 768,
+    "prompts": 192,
+    "candidates": 384,
+    "chinese": 94,
+    "english": 98,
+    "q3o": {
+      "status": "CANCELLED_BY_USER",
+      "in_scope": false
+    },
+    "full_five_metric_wsb": "NOT_COMPLETED; four-metric validation is never labelled full five-metric WildSongBench"
+  },
+  "principle": {
+    "no_standard_relaxation": true,
+    "no_fabrication": true,
+    "no_deleting_unfavourable_samples": true,
+    "program_success_is_not_scientific_verdict": true,
+    "post_hoc_changes_forbidden": "Any change after seeing new data must be logged as exploratory, not confirmatory."
+  },
+  "reference_semantics": {
+    "R_legacy": "v1.4 author Python: bf16 matmul rotation, tensor amax/127 scalar division (torch reciprocal multiply), RNE, clamp. Report only; established arithmetically non-exact in v1.5.",
+    "R_exact": "v1.5 corrected reference: bf16 input -> fp64 normalized Sylvester-Hadamard using bf16-rounded coefficient -> one RNE bf16 round -> fp32 amax -> fp64 division then fp32 round -> RNE -> clamp. Primary accepted mathematical quantization contract.",
+    "R_oracle": "Independent F01 reference, must not call the HIP kernel: exact/high-precision independent Sylvester-Hadamard construction, exact bf16 rounding, correctly-rounded fp32 scale, RNE, clamp. Validates R_exact and B candidates.",
+    "note": "Original legacy-reference comparison is reported as inherited FAIL; reference correction is from v1.5 (REFERENCE_CORRECTION_PREREG.md), not a new threshold change."
+  },
+  "f01": {
+    "candidate": "B1 fp64-butterfly kernel (and B2 only if post-B1 profiling/accuracy warrants; B2 must have its own prereg before first result).",
+    "acceptance_thresholds": {
+      "scale_relative_diff_max": 1e-06,
+      "quant_code_exact_agreement_min": 0.999,
+      "quant_code_max_abs_diff": 1,
+      "dequant_relative_l2_max": 0.0001,
+      "gemv_bf16_output_exact_agreement_min": 0.99,
+      "gemv_relative_l2_max": 0.001,
+      "forced_replay_rb_top1_agreement_min": 0.99,
+      "forced_replay_rb_relative_l2_max": 0.01
+    },
+    "comparisons_required": [
+      "R_legacy vs B0",
+      "R_exact vs B0",
+      "R_oracle vs B0",
+      "R_exact vs B1",
+      "R_oracle vs B1",
+      "B0 vs B1"
+    ],
+    "matrix": [
+      "original 2310 calls",
+      "existing extension four requests",
+      "165 modules at K=2048 and K=6144",
+      "Chinese and English songs; ABC and Semantic phases",
+      "short/medium/long contexts",
+      "all-zero, near-min, positive/negative extremes, boundary, halfway rounding, fixed-seed stress"
+    ],
+    "candidate_numeric_pass": "All six kernel_tolerance items pass against R_exact and R_oracle; forced replay thresholds pass on the primary and 3 independent trajectories; no non-finite/non-shape outcome.",
+    "legacy_reference": "R_legacy-vs-candidate results reported verbatim; legacy FAIL is not erased and is not used to redefine corrected math.",
+    "b1_evidence": "Distinct extension name/build/cache, source/compiler/flags/binary/device-code SHA256, symbol table, loaded path, gfx1100 architecture, static ISA, and device-side execution counters proving kernel dispatch in actual runs."
+  },
+  "f02": {
+    "primary_trajectory": "B_p187_c0 full fixed sequence: abc 2435 + transition 2 + semantic 6998 = 9435 steps; sequence_sha256 d2df21dbecb3d6c7f2c370b5a45e86974f9600bd25bb260bb6f1a75e4672c71f",
+    "independent_validation_trajectories": [
+      "B_p185_c1 (Chinese short, 3564 steps)",
+      "B_p042_c0 (Chinese long, 12583 steps)",
+      "B_p090_c0 (English longest, 13098 steps)"
+    ],
+    "choice_rule": "Chosen before new B1 logits: one official-zh shortest, one official-zh longest, and the longest official-en trajectory from the 384 B candidate token files, excluding B_p187_c0.",
+    "repeatability_arms": [
+      "R_exact vs R_exact",
+      "B0 vs B0",
+      "B1 vs B1"
+    ],
+    "metrics": [
+      "top1 agreement",
+      "top5 overlap",
+      "relative L2 mean/median/P95/max",
+      "max absolute error",
+      "first divergence (logits and top1)",
+      "top1-top2 margin",
+      "near-tie distribution",
+      "error vs context position"
+    ],
+    "pass": "top1>=0.99 and relative_l2_max<=0.01; no dropped steps and no shortened sequence."
+  },
+  "f03": {
+    "production_decision": "If no candidate passes all correctness gates, keep B0 as production and report the Pareto trade-off. Among eligible candidates choose the one with best median AR step latency and no unexplained end-to-end regression; report B0/B1/B2 accuracy+latency+RTF+VRAM+WDDM shared. No fusion disablement to gain numeric pass."
+  },
+  "f04": {
+    "paired_prompts": "original 7 prompts p005,p025,p059,p105,p115,p164,p185 x c0,c1; extend to >=24 prompts / 48 real latents, stratified diverse and frozen before scoring in F04 sub-prereg",
+    "arms": "V0 (legacy FP32, original MIOpen find) vs V1 (legacy FP32, MIOPEN_FIND_MODE=FAST), same latent bytes, core=1024 halo=16 benchmark=0 48k stereo PCM24 FLAC",
+    "thresholds": "vae_tolerance_verbatim; plus PCM24 non-bit-identical rule: full paired evaluation with no additional anomaly or winner flip beyond V0 repeat noise",
+    "scoring": "each audio 4 real ASR repeats; all four metrics; both historical Transformers fallback and formal Native ROCm vLLM evaluation paths kept separate",
+    "statistics": "per-candidate PER, ASR text changes, truncation/empty, winner flips, winner margin, four metric differences, V0/V0 and V1/V1 repeat noise; no post hoc replacement."
+  },
+  "f05": {
+    "full_set": "all 31 PER-different cross-platform candidates including p075, p114, p085, p065, p105; plus same-PER transcript/phoneme-changed controls",
+    "batch_matrix": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "batch_diagnostics": "p065 8-candidate diagnostic set first, then formal anomaly set; outer vs inner batch separated; batch membership/padding/attention mask/decoding order recorded",
+    "env_matrix": [
+      "full v1.4 worker env",
+      "OMP_NUM_THREADS",
+      "FLASH_ATTENTION_TRITON_AMD_ENABLE",
+      "HF_HOME",
+      "TRITON_CACHE_DIR",
+      "TORCHINDUCTOR_CACHE_DIR",
+      "MIOPEN_USER_DB_PATH",
+      "attention backend",
+      "torch deterministic",
+      "versions"
+    ],
+    "causal_standard": "isolate and replicate D1/D2/E1; single-variable plus key interaction; a cross-platform causal claim is only allowed if directly shown, otherwise report single-machine mechanism and evidence limits."
+  },
+  "f06": {
+    "audit_set": "all 8 candidates with 4/4 truncation and 4 candidates with empty output, including selected 2 truncation +1 empty; first reproduce frozen protocol; then independent sensitivity only: larger decode token cap, correct audio segmentation, long-audio handling, adapted stopping; new runs never overwrite frozen records",
+    "evaluator_change_rule": "If an evaluator defect affects formal results, create a new evaluator identity and rerun the entire 384x4 Native PER; never replace only error samples."
+  },
+  "f07": {
+    "fixed_budget_min_pairs": {
+      "1024": 20,
+      "2048": 20,
+      "4096": 12
+    },
+    "natural_song_min_pairs": 24,
+    "natural_min_prompts": 12,
+    "fixed_trajectories_min": 8,
+    "design": "R_legacy as performance baseline, B as HIP fused; R_exact separate; AB/BA or randomized interleaving; freeze specs before timing; exclude warmup by rule; report ratio-of-sums, paired median ratio, time reduction, saved time; 20000 bootstrap resamples, 95% percentile CI, prompt-clustered/stratified bootstrap where multiple runs; no optional stopping.",
+    "separate_endpoints": [
+      "fixed semantic budget (may diverge tokens/length)",
+      "equal actual tokens",
+      "equal actual token sequence",
+      "fixed-trajectory replay"
+    ],
+    "budget_rule": "do not mix fixed-budget with equal-token or fixed-trajectory comparability"
+  },
+  "f08": {
+    "inherit_and_recompute": "v1.5 19 requests include 1 warmup; 43701 AR replay includes warmup; 1216 NAR replay includes warmup; excluding warmup = 18 requests, 42547 AR, 1152 NAR; independently re-verify; if INT8/VAE/execution path changes, rerun production regression",
+    "must_cover": [
+      "short",
+      "Chinese full",
+      "English full",
+      "long",
+      "8 consecutive",
+      "long-short switching"
+    ],
+    "verify": [
+      "graph capture",
+      "replay",
+      "cache",
+      "eviction",
+      "recapture",
+      "eager fallback",
+      "DeepSelect",
+      "FlashAttention",
+      "NAR velocity graph",
+      "HIP fused quant",
+      "INT8 DOT4 ISA",
+      "actual runtime dispatch",
+      "165 quantized modules",
+      "VAE FAST effective"
+    ],
+    "claim_boundary": "static ISA has 16 v_dot4_i32_i8; claim only dynamic counts if measured; never call it WMMA."
+  },
+  "f09": {
+    "decision_rule": "If B1/B2 or VAE changes generation output, run a new full B-only 384 generation and all four metrics; do not transfer old B0 scores to a different implementation. Otherwise preserve 384 B0 outputs and recompute with corrected protocols/evaluator identity as applicable.",
+    "required_counts": {
+      "candidate_metric_values": 1536,
+      "selected_metric_values": 768,
+      "native_asr_calls": 1536
+    },
+    "selection": "per candidate min(PER, edits, abs(hyp-ref), repeat_index); per prompt min(PER, edits, abs(hyp-ref), candidate_index); winner carries all four metrics (not per metric cherry-pick)"
+  },
+  "f10": {
+    "fixed": [
+      "all 384 fallback PER cells instead of copying winner PER into both c0/c1 (v1.5 had 189 prompts wrong)",
+      "all 384 native PER cells",
+      "55 v1.5 winner flips re-verified",
+      "RTF_FULL_384 with selected_v14_fallback, selected_v15_native, selected_v16_final",
+      "automated tests c0 win, c1 win, PER tie, tie-break"
+    ],
+    "reference_targets_v15": {
+      "all384_weighted_rtf": 0.93815195,
+      "v14_fallback_selected_weighted_rtf": 0.93122142,
+      "v15_native_selected_weighted_rtf": 0.92740219,
+      "v15_p50": 0.90475641,
+      "v15_p95": 1.06144674,
+      "v15_rtf_lt1": 164
+    },
+    "second_independent_validator": true
+  },
+  "f11": {
+    "required_figures": 12,
+    "formats": [
+      "svg",
+      "png",
+      "csv",
+      "plot_script"
+    ],
+    "claim_fields": [
+      "claim_id",
+      "text",
+      "gpu",
+      "implementation_version",
+      "experiment_id",
+      "n",
+      "raw_data",
+      "statistical_method",
+      "ci_or_scope",
+      "recompute_script",
+      "pinned_github_sha_link",
+      "limitations"
+    ],
+    "no_new_demo": true
+  },
+  "f12": {
+    "publish": "new PR stacked on branch containing PR57 (452b5c3), no force push, no merge; clean clone at fixed SHA; manifests, 4-metric recompute, winner/RTF/historical errors/VAE timing/graph replay/CI/blog links/tests; distinguish content SHA, manifest SHA, remote verification SHA, final PR HEAD."
+  },
+  "final_gate_names": [
+    "BASELINE_INTEGRITY",
+    "ENVIRONMENT_IDENTITY",
+    "B1_GPU_EXECUTED",
+    "INT8_REFERENCE_VALIDATED",
+    "INT8_FIRST_DIVERGENCE_IDENTIFIED",
+    "INT8_ACTIVATION_NUMERICS",
+    "INT8_FORCED_REPLAY",
+    "INT8_PRODUCTION_PERFORMANCE",
+    "VAE_COMPLETE_PAIRING",
+    "VAE_NUMERICS",
+    "VAE_REPEATABILITY",
+    "VAE_WINNER_STABILITY",
+    "ASR_BATCH_CAUSAL_EXPERIMENT",
+    "ASR_ENVIRONMENT_ISOLATION",
+    "NATIVE_PER_ANOMALY_AUDIT",
+    "R_B_PERFORMANCE_ABLATION",
+    "HIP_GRAPH_REGRESSION",
+    "FOUR_METRIC_COVERAGE",
+    "WINNER_SELECTION_CORRECTNESS",
+    "RTF_COHORT_CORRECTNESS",
+    "BLOG_CLAIMS_AUDITED",
+    "GITHUB_PUBLISHED",
+    "REMOTE_VERIFIED"
+  ],
+  "final_judgements": [
+    "ENGINEERING_BLOG_READY",
+    "FOUR_METRIC_SCIENTIFIC_VALIDATION",
+    "INT8_NUMERICAL_QUALIFICATION",
+    "VAE_NUMERICAL_QUALIFICATION",
+    "AMD_EDITORIAL_REVIEW_READY",
+    "FULL_FIVE_METRIC_WSB"
+  ],
+  "sub_preregistrations_required_before_measurement": [
+    "F/analysis/f04_vae_v16/PREREGISTRATION_V16_F04.json",
+    "F/analysis/f05_v16/PREREGISTRATION_V16_F05.json",
+    "F/analysis/f06_v16/PREREGISTRATION_V16_F06.json",
+    "F/analysis/f07_v16/PREREGISTRATION_V16_F07.json"
+  ]
+}

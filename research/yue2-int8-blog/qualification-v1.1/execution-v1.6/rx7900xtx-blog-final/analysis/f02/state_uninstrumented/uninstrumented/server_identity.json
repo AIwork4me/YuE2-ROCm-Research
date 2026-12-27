@@ -1,0 +1,1026 @@
+{
+  "schema": "yue2-audio-server-identity/1",
+  "captured_utc": "2026-12-26T23:11:28Z",
+  "server_started_utc": "2026-12-26T23:11:27Z",
+  "pid": 572821,
+  "python": "3.12.3",
+  "torch": "2.14.0+rocm10.1.0",
+  "torch_hip": "7.16.26385",
+  "device": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "total_memory_bytes": 25728102400,
+    "multi_processor_count": 48
+  },
+  "server_args": {
+    "model_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b",
+    "model_path_is_symlink": true,
+    "model_realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128",
+    "num_gpus": 1,
+    "tp_size": 1,
+    "version": null
+  },
+  "execution_environment": {
+    "GOMP_SPINCOUNT": "0",
+    "HIP_VISIBLE_DEVICES": null,
+    "KMP_BLOCKTIME": "0",
+    "MIOPEN_FIND_MODE": "FAST",
+    "OMP_WAIT_POLICY": "passive",
+    "ROCR_VISIBLE_DEVICES": null,
+    "SGLANG_USE_ROCM_CUDNN_BENCHMARK": "0",
+    "SGLANG_YUE2_BASE_MODEL": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B",
+    "SGLANG_YUE2_CAPACITY_24GB": "1",
+    "SGLANG_YUE2_CAPACITY_FREE_NAR_FUSED": "0",
+    "SGLANG_YUE2_EAGER_DECODE": "auto",
+    "SGLANG_YUE2_FAST_NAR": "1",
+    "SGLANG_YUE2_FAST_SAMPLER": "1",
+    "SGLANG_YUE2_GRAPH_IDLE_SESSIONS": "1",
+    "SGLANG_YUE2_INT8": "1",
+    "SGLANG_YUE2_INT8_FUSED_QUANT": "1",
+    "SGLANG_YUE2_INT8_KEEP_BF16": "*.v,17.down,9.down,16.down",
+    "SGLANG_YUE2_INT8_LM_HEAD": "0",
+    "SGLANG_YUE2_INT8_SCOPE": "all",
+    "SGLANG_YUE2_JIT_GEMV": "1",
+    "SGLANG_YUE2_MEMORY_LOG": "1",
+    "SGLANG_YUE2_NAR_QUERY_CHUNK": "auto",
+    "SGLANG_YUE2_SESSION": "1",
+    "SGLANG_YUE2_STEP_GRAPH": "1",
+    "SGLANG_YUE2_VAE_DIR": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy",
+    "SGLANG_YUE2_VELOCITY_GRAPH": "1",
+    "SGLANG_YUE2_VELOCITY_GRAPH_SHAPES": "1",
+    "SGLANG_YUE2_WORKER_IDENTITY_FILE": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f02/state_uninstrumented/uninstrumented/server/worker_identity_30115.json"
+  },
+  "base_model": {
+    "dir": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B",
+    "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B",
+    "files": {
+      "model.safetensors": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/model.safetensors",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/model.safetensors",
+        "bytes": 7261441640,
+        "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9"
+      },
+      "qwen.tiktoken": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/qwen.tiktoken",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/qwen.tiktoken",
+        "bytes": 2561218,
+        "sha256": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186"
+      },
+      "config.json": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/config.json",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/config.json",
+        "bytes": 959,
+        "sha256": "ad3477bbef890bf98ae196c1e4b44779494a6231c4ab66f32708eabadf265329"
+      },
+      "yue2_generation_config.json": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/yue2_generation_config.json",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/yue2_generation_config.json",
+        "bytes": 466,
+        "sha256": "203830cebde6e3644eb291925362990d198e66c3b6006cd11f1aaa21904bcc61"
+      },
+      "weights_manifest.json": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/weights_manifest.json",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B/weights_manifest.json",
+        "bytes": 179,
+        "sha256": "2296f82c29dcb11aeefde07e216403a32fc86c8f6da2ec15a70102abfd936a93"
+      }
+    }
+  },
+  "int8_delta": {
+    "dir": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128",
+    "quant_config": {
+      "format": "yue2-int8-h128-v1",
+      "base_model": "m-a-p/YuE2-3B",
+      "source_model": "m-a-p/YuE2-3B",
+      "quant_method": "int8_weight_activation",
+      "activation": "int8",
+      "weight_scale": "per_output_row",
+      "activation_scale": "per_token_per_128_channel_block",
+      "hadamard": {
+        "block_size": 128,
+        "layout": "sylvester_normalized"
+      },
+      "scope": "ar_linears_only",
+      "lm_head": "bf16",
+      "keep_bf16": [
+        "*.v",
+        "16.down",
+        "17.down",
+        "9.down"
+      ],
+      "prefill": "bf16",
+      "nar": "unchanged",
+      "vae": "unchanged_fp32",
+      "tensors": [
+        {
+          "tensor": "model.layers.0.self_attn.q_proj",
+          "module": "0.q"
+        },
+        {
+          "tensor": "model.layers.0.self_attn.k_proj",
+          "module": "0.k"
+        },
+        {
+          "tensor": "model.layers.0.self_attn.o_proj",
+          "module": "0.o"
+        },
+        {
+          "tensor": "model.layers.0.mlp.gate_proj",
+          "module": "0.gate"
+        },
+        {
+          "tensor": "model.layers.0.mlp.up_proj",
+          "module": "0.up"
+        },
+        {
+          "tensor": "model.layers.0.mlp.down_proj",
+          "module": "0.down"
+        },
+        {
+          "tensor": "model.layers.1.self_attn.q_proj",
+          "module": "1.q"
+        },
+        {
+          "tensor": "model.layers.1.self_attn.k_proj",
+          "module": "1.k"
+        },
+        {
+          "tensor": "model.layers.1.self_attn.o_proj",
+          "module": "1.o"
+        },
+        {
+          "tensor": "model.layers.1.mlp.gate_proj",
+          "module": "1.gate"
+        },
+        {
+          "tensor": "model.layers.1.mlp.up_proj",
+          "module": "1.up"
+        },
+        {
+          "tensor": "model.layers.1.mlp.down_proj",
+          "module": "1.down"
+        },
+        {
+          "tensor": "model.layers.2.self_attn.q_proj",
+          "module": "2.q"
+        },
+        {
+          "tensor": "model.layers.2.self_attn.k_proj",
+          "module": "2.k"
+        },
+        {
+          "tensor": "model.layers.2.self_attn.o_proj",
+          "module": "2.o"
+        },
+        {
+          "tensor": "model.layers.2.mlp.gate_proj",
+          "module": "2.gate"
+        },
+        {
+          "tensor": "model.layers.2.mlp.up_proj",
+          "module": "2.up"
+        },
+        {
+          "tensor": "model.layers.2.mlp.down_proj",
+          "module": "2.down"
+        },
+        {
+          "tensor": "model.layers.3.self_attn.q_proj",
+          "module": "3.q"
+        },
+        {
+          "tensor": "model.layers.3.self_attn.k_proj",
+          "module": "3.k"
+        },
+        {
+          "tensor": "model.layers.3.self_attn.o_proj",
+          "module": "3.o"
+        },
+        {
+          "tensor": "model.layers.3.mlp.gate_proj",
+          "module": "3.gate"
+        },
+        {
+          "tensor": "model.layers.3.mlp.up_proj",
+          "module": "3.up"
+        },
+        {
+          "tensor": "model.layers.3.mlp.down_proj",
+          "module": "3.down"
+        },
+        {
+          "tensor": "model.layers.4.self_attn.q_proj",
+          "module": "4.q"
+        },
+        {
+          "tensor": "model.layers.4.self_attn.k_proj",
+          "module": "4.k"
+        },
+        {
+          "tensor": "model.layers.4.self_attn.o_proj",
+          "module": "4.o"
+        },
+        {
+          "tensor": "model.layers.4.mlp.gate_proj",
+          "module": "4.gate"
+        },
+        {
+          "tensor": "model.layers.4.mlp.up_proj",
+          "module": "4.up"
+        },
+        {
+          "tensor": "model.layers.4.mlp.down_proj",
+          "module": "4.down"
+        },
+        {
+          "tensor": "model.layers.5.self_attn.q_proj",
+          "module": "5.q"
+        },
+        {
+          "tensor": "model.layers.5.self_attn.k_proj",
+          "module": "5.k"
+        },
+        {
+          "tensor": "model.layers.5.self_attn.o_proj",
+          "module": "5.o"
+        },
+        {
+          "tensor": "model.layers.5.mlp.gate_proj",
+          "module": "5.gate"
+        },
+        {
+          "tensor": "model.layers.5.mlp.up_proj",
+          "module": "5.up"
+        },
+        {
+          "tensor": "model.layers.5.mlp.down_proj",
+          "module": "5.down"
+        },
+        {
+          "tensor": "model.layers.6.self_attn.q_proj",
+          "module": "6.q"
+        },
+        {
+          "tensor": "model.layers.6.self_attn.k_proj",
+          "module": "6.k"
+        },
+        {
+          "tensor": "model.layers.6.self_attn.o_proj",
+          "module": "6.o"
+        },
+        {
+          "tensor": "model.layers.6.mlp.gate_proj",
+          "module": "6.gate"
+        },
+        {
+          "tensor": "model.layers.6.mlp.up_proj",
+          "module": "6.up"
+        },
+        {
+          "tensor": "model.layers.6.mlp.down_proj",
+          "module": "6.down"
+        },
+        {
+          "tensor": "model.layers.7.self_attn.q_proj",
+          "module": "7.q"
+        },
+        {
+          "tensor": "model.layers.7.self_attn.k_proj",
+          "module": "7.k"
+        },
+        {
+          "tensor": "model.layers.7.self_attn.o_proj",
+          "module": "7.o"
+        },
+        {
+          "tensor": "model.layers.7.mlp.gate_proj",
+          "module": "7.gate"
+        },
+        {
+          "tensor": "model.layers.7.mlp.up_proj",
+          "module": "7.up"
+        },
+        {
+          "tensor": "model.layers.7.mlp.down_proj",
+          "module": "7.down"
+        },
+        {
+          "tensor": "model.layers.8.self_attn.q_proj",
+          "module": "8.q"
+        },
+        {
+          "tensor": "model.layers.8.self_attn.k_proj",
+          "module": "8.k"
+        },
+        {
+          "tensor": "model.layers.8.self_attn.o_proj",
+          "module": "8.o"
+        },
+        {
+          "tensor": "model.layers.8.mlp.gate_proj",
+          "module": "8.gate"
+        },
+        {
+          "tensor": "model.layers.8.mlp.up_proj",
+          "module": "8.up"
+        },
+        {
+          "tensor": "model.layers.8.mlp.down_proj",
+          "module": "8.down"
+        },
+        {
+          "tensor": "model.layers.9.self_attn.q_proj",
+          "module": "9.q"
+        },
+        {
+          "tensor": "model.layers.9.self_attn.k_proj",
+          "module": "9.k"
+        },
+        {
+          "tensor": "model.layers.9.self_attn.o_proj",
+          "module": "9.o"
+        },
+        {
+          "tensor": "model.layers.9.mlp.gate_proj",
+          "module": "9.gate"
+        },
+        {
+          "tensor": "model.layers.9.mlp.up_proj",
+          "module": "9.up"
+        },
+        {
+          "tensor": "model.layers.10.self_attn.q_proj",
+          "module": "10.q"
+        },
+        {
+          "tensor": "model.layers.10.self_attn.k_proj",
+          "module": "10.k"
+        },
+        {
+          "tensor": "model.layers.10.self_attn.o_proj",
+          "module": "10.o"
+        },
+        {
+          "tensor": "model.layers.10.mlp.gate_proj",
+          "module": "10.gate"
+        },
+        {
+          "tensor": "model.layers.10.mlp.up_proj",
+          "module": "10.up"
+        },
+        {
+          "tensor": "model.layers.10.mlp.down_proj",
+          "module": "10.down"
+        },
+        {
+          "tensor": "model.layers.11.self_attn.q_proj",
+          "module": "11.q"
+        },
+        {
+          "tensor": "model.layers.11.self_attn.k_proj",
+          "module": "11.k"
+        },
+        {
+          "tensor": "model.layers.11.self_attn.o_proj",
+          "module": "11.o"
+        },
+        {
+          "tensor": "model.layers.11.mlp.gate_proj",
+          "module": "11.gate"
+        },
+        {
+          "tensor": "model.layers.11.mlp.up_proj",
+          "module": "11.up"
+        },
+        {
+          "tensor": "model.layers.11.mlp.down_proj",
+          "module": "11.down"
+        },
+        {
+          "tensor": "model.layers.12.self_attn.q_proj",
+          "module": "12.q"
+        },
+        {
+          "tensor": "model.layers.12.self_attn.k_proj",
+          "module": "12.k"
+        },
+        {
+          "tensor": "model.layers.12.self_attn.o_proj",
+          "module": "12.o"
+        },
+        {
+          "tensor": "model.layers.12.mlp.gate_proj",
+          "module": "12.gate"
+        },
+        {
+          "tensor": "model.layers.12.mlp.up_proj",
+          "module": "12.up"
+        },
+        {
+          "tensor": "model.layers.12.mlp.down_proj",
+          "module": "12.down"
+        },
+        {
+          "tensor": "model.layers.13.self_attn.q_proj",
+          "module": "13.q"
+        },
+        {
+          "tensor": "model.layers.13.self_attn.k_proj",
+          "module": "13.k"
+        },
+        {
+          "tensor": "model.layers.13.self_attn.o_proj",
+          "module": "13.o"
+        },
+        {
+          "tensor": "model.layers.13.mlp.gate_proj",
+          "module": "13.gate"
+        },
+        {
+          "tensor": "model.layers.13.mlp.up_proj",
+          "module": "13.up"
+        },
+        {
+          "tensor": "model.layers.13.mlp.down_proj",
+          "module": "13.down"
+        },
+        {
+          "tensor": "model.layers.14.self_attn.q_proj",
+          "module": "14.q"
+        },
+        {
+          "tensor": "model.layers.14.self_attn.k_proj",
+          "module": "14.k"
+        },
+        {
+          "tensor": "model.layers.14.self_attn.o_proj",
+          "module": "14.o"
+        },
+        {
+          "tensor": "model.layers.14.mlp.gate_proj",
+          "module": "14.gate"
+        },
+        {
+          "tensor": "model.layers.14.mlp.up_proj",
+          "module": "14.up"
+        },
+        {
+          "tensor": "model.layers.14.mlp.down_proj",
+          "module": "14.down"
+        },
+        {
+          "tensor": "model.layers.15.self_attn.q_proj",
+          "module": "15.q"
+        },
+        {
+          "tensor": "model.layers.15.self_attn.k_proj",
+          "module": "15.k"
+        },
+        {
+          "tensor": "model.layers.15.self_attn.o_proj",
+          "module": "15.o"
+        },
+        {
+          "tensor": "model.layers.15.mlp.gate_proj",
+          "module": "15.gate"
+        },
+        {
+          "tensor": "model.layers.15.mlp.up_proj",
+          "module": "15.up"
+        },
+        {
+          "tensor": "model.layers.15.mlp.down_proj",
+          "module": "15.down"
+        },
+        {
+          "tensor": "model.layers.16.self_attn.q_proj",
+          "module": "16.q"
+        },
+        {
+          "tensor": "model.layers.16.self_attn.k_proj",
+          "module": "16.k"
+        },
+        {
+          "tensor": "model.layers.16.self_attn.o_proj",
+          "module": "16.o"
+        },
+        {
+          "tensor": "model.layers.16.mlp.gate_proj",
+          "module": "16.gate"
+        },
+        {
+          "tensor": "model.layers.16.mlp.up_proj",
+          "module": "16.up"
+        },
+        {
+          "tensor": "model.layers.17.self_attn.q_proj",
+          "module": "17.q"
+        },
+        {
+          "tensor": "model.layers.17.self_attn.k_proj",
+          "module": "17.k"
+        },
+        {
+          "tensor": "model.layers.17.self_attn.o_proj",
+          "module": "17.o"
+        },
+        {
+          "tensor": "model.layers.17.mlp.gate_proj",
+          "module": "17.gate"
+        },
+        {
+          "tensor": "model.layers.17.mlp.up_proj",
+          "module": "17.up"
+        },
+        {
+          "tensor": "model.layers.18.self_attn.q_proj",
+          "module": "18.q"
+        },
+        {
+          "tensor": "model.layers.18.self_attn.k_proj",
+          "module": "18.k"
+        },
+        {
+          "tensor": "model.layers.18.self_attn.o_proj",
+          "module": "18.o"
+        },
+        {
+          "tensor": "model.layers.18.mlp.gate_proj",
+          "module": "18.gate"
+        },
+        {
+          "tensor": "model.layers.18.mlp.up_proj",
+          "module": "18.up"
+        },
+        {
+          "tensor": "model.layers.18.mlp.down_proj",
+          "module": "18.down"
+        },
+        {
+          "tensor": "model.layers.19.self_attn.q_proj",
+          "module": "19.q"
+        },
+        {
+          "tensor": "model.layers.19.self_attn.k_proj",
+          "module": "19.k"
+        },
+        {
+          "tensor": "model.layers.19.self_attn.o_proj",
+          "module": "19.o"
+        },
+        {
+          "tensor": "model.layers.19.mlp.gate_proj",
+          "module": "19.gate"
+        },
+        {
+          "tensor": "model.layers.19.mlp.up_proj",
+          "module": "19.up"
+        },
+        {
+          "tensor": "model.layers.19.mlp.down_proj",
+          "module": "19.down"
+        },
+        {
+          "tensor": "model.layers.20.self_attn.q_proj",
+          "module": "20.q"
+        },
+        {
+          "tensor": "model.layers.20.self_attn.k_proj",
+          "module": "20.k"
+        },
+        {
+          "tensor": "model.layers.20.self_attn.o_proj",
+          "module": "20.o"
+        },
+        {
+          "tensor": "model.layers.20.mlp.gate_proj",
+          "module": "20.gate"
+        },
+        {
+          "tensor": "model.layers.20.mlp.up_proj",
+          "module": "20.up"
+        },
+        {
+          "tensor": "model.layers.20.mlp.down_proj",
+          "module": "20.down"
+        },
+        {
+          "tensor": "model.layers.21.self_attn.q_proj",
+          "module": "21.q"
+        },
+        {
+          "tensor": "model.layers.21.self_attn.k_proj",
+          "module": "21.k"
+        },
+        {
+          "tensor": "model.layers.21.self_attn.o_proj",
+          "module": "21.o"
+        },
+        {
+          "tensor": "model.layers.21.mlp.gate_proj",
+          "module": "21.gate"
+        },
+        {
+          "tensor": "model.layers.21.mlp.up_proj",
+          "module": "21.up"
+        },
+        {
+          "tensor": "model.layers.21.mlp.down_proj",
+          "module": "21.down"
+        },
+        {
+          "tensor": "model.layers.22.self_attn.q_proj",
+          "module": "22.q"
+        },
+        {
+          "tensor": "model.layers.22.self_attn.k_proj",
+          "module": "22.k"
+        },
+        {
+          "tensor": "model.layers.22.self_attn.o_proj",
+          "module": "22.o"
+        },
+        {
+          "tensor": "model.layers.22.mlp.gate_proj",
+          "module": "22.gate"
+        },
+        {
+          "tensor": "model.layers.22.mlp.up_proj",
+          "module": "22.up"
+        },
+        {
+          "tensor": "model.layers.22.mlp.down_proj",
+          "module": "22.down"
+        },
+        {
+          "tensor": "model.layers.23.self_attn.q_proj",
+          "module": "23.q"
+        },
+        {
+          "tensor": "model.layers.23.self_attn.k_proj",
+          "module": "23.k"
+        },
+        {
+          "tensor": "model.layers.23.self_attn.o_proj",
+          "module": "23.o"
+        },
+        {
+          "tensor": "model.layers.23.mlp.gate_proj",
+          "module": "23.gate"
+        },
+        {
+          "tensor": "model.layers.23.mlp.up_proj",
+          "module": "23.up"
+        },
+        {
+          "tensor": "model.layers.23.mlp.down_proj",
+          "module": "23.down"
+        },
+        {
+          "tensor": "model.layers.24.self_attn.q_proj",
+          "module": "24.q"
+        },
+        {
+          "tensor": "model.layers.24.self_attn.k_proj",
+          "module": "24.k"
+        },
+        {
+          "tensor": "model.layers.24.self_attn.o_proj",
+          "module": "24.o"
+        },
+        {
+          "tensor": "model.layers.24.mlp.gate_proj",
+          "module": "24.gate"
+        },
+        {
+          "tensor": "model.layers.24.mlp.up_proj",
+          "module": "24.up"
+        },
+        {
+          "tensor": "model.layers.24.mlp.down_proj",
+          "module": "24.down"
+        },
+        {
+          "tensor": "model.layers.25.self_attn.q_proj",
+          "module": "25.q"
+        },
+        {
+          "tensor": "model.layers.25.self_attn.k_proj",
+          "module": "25.k"
+        },
+        {
+          "tensor": "model.layers.25.self_attn.o_proj",
+          "module": "25.o"
+        },
+        {
+          "tensor": "model.layers.25.mlp.gate_proj",
+          "module": "25.gate"
+        },
+        {
+          "tensor": "model.layers.25.mlp.up_proj",
+          "module": "25.up"
+        },
+        {
+          "tensor": "model.layers.25.mlp.down_proj",
+          "module": "25.down"
+        },
+        {
+          "tensor": "model.layers.26.self_attn.q_proj",
+          "module": "26.q"
+        },
+        {
+          "tensor": "model.layers.26.self_attn.k_proj",
+          "module": "26.k"
+        },
+        {
+          "tensor": "model.layers.26.self_attn.o_proj",
+          "module": "26.o"
+        },
+        {
+          "tensor": "model.layers.26.mlp.gate_proj",
+          "module": "26.gate"
+        },
+        {
+          "tensor": "model.layers.26.mlp.up_proj",
+          "module": "26.up"
+        },
+        {
+          "tensor": "model.layers.26.mlp.down_proj",
+          "module": "26.down"
+        },
+        {
+          "tensor": "model.layers.27.self_attn.q_proj",
+          "module": "27.q"
+        },
+        {
+          "tensor": "model.layers.27.self_attn.k_proj",
+          "module": "27.k"
+        },
+        {
+          "tensor": "model.layers.27.self_attn.o_proj",
+          "module": "27.o"
+        },
+        {
+          "tensor": "model.layers.27.mlp.gate_proj",
+          "module": "27.gate"
+        },
+        {
+          "tensor": "model.layers.27.mlp.up_proj",
+          "module": "27.up"
+        },
+        {
+          "tensor": "model.layers.27.mlp.down_proj",
+          "module": "27.down"
+        }
+      ],
+      "base_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+      "quantized_by": "yiakwy-xpu-team/YuE2-3B-INT8-H128",
+      "license": "cc-by-nc-4.0"
+    },
+    "files": {
+      "ar_int8.safetensors": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128/ar_int8.safetensors",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128/ar_int8.safetensors",
+        "bytes": 1315008944,
+        "sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d"
+      },
+      "quant_config.json": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128/quant_config.json",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-3B-int8-h128/quant_config.json",
+        "bytes": 14999,
+        "sha256": "22ad41c2c59ef7a8baba9acd5692ac3f2295a254d841851477c363968ed8f8dd"
+      }
+    },
+    "runtime": {
+      "enabled": true,
+      "patch_info": {},
+      "dispatch": null,
+      "extension_symbols": {},
+      "worker": {
+        "int8_enabled": true,
+        "quant_dispatch": {
+          "mode": "fused",
+          "quant_ref": "exact",
+          "fused": true,
+          "requested": "1",
+          "symbol": "quantize_act_h128",
+          "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+          "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+          "extension_version": "12c4e7fc6b19df56"
+        },
+        "patch_info": {
+          "source": "delta",
+          "delta_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b/ar_int8.safetensors",
+          "patched_modules": 165,
+          "delta_weight_tensors": 165,
+          "listed_modules": 165,
+          "keep_bf16_manifest": [
+            "*.v",
+            "16.down",
+            "17.down",
+            "9.down"
+          ],
+          "lm_head": "bf16",
+          "dispatch": {
+            "mode": "fused",
+            "quant_ref": "exact",
+            "fused": true,
+            "requested": "1",
+            "symbol": "quantize_act_h128",
+            "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+            "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+            "extension_version": "12c4e7fc6b19df56"
+          }
+        },
+        "patch_quant_config_keep": [
+          "*.v",
+          "16.down",
+          "17.down",
+          "9.down"
+        ],
+        "patch_quant_config_scope": "ar_linears_only",
+        "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+        "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+        "extension_symbols": {
+          "linear": true,
+          "quantize_act_h128": true
+        }
+      }
+    }
+  },
+  "vae": {
+    "dir": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy",
+    "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy",
+    "release_variant": "legacy",
+    "decode_core_frames": 1024,
+    "decode_halo_frames": 16,
+    "config_sha256": "a5053282e619d241155769b9b26751a5badd1f5644707ea3ebb0c6ed849a038c",
+    "weights": {
+      "model.safetensors": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy/model.safetensors",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy/model.safetensors",
+        "bytes": 530512720,
+        "sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+      },
+      "weights_manifest.json": {
+        "path": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy/weights_manifest.json",
+        "realpath": "/home/rocm/yue2-int8-blog-1.4/models/YuE2-Vae-legacy/weights_manifest.json",
+        "bytes": 178,
+        "sha256": "92652174b1218d24303dbad37cc420058de3d90229c218e0cf9a57c1114ed0aa"
+      }
+    }
+  },
+  "worker_runtime": {
+    "pid": 572963,
+    "runtime": {
+      "int8_enabled": true,
+      "quant_dispatch": {
+        "mode": "fused",
+        "quant_ref": "exact",
+        "fused": true,
+        "requested": "1",
+        "symbol": "quantize_act_h128",
+        "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+        "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+        "extension_version": "12c4e7fc6b19df56"
+      },
+      "patch_info": {
+        "source": "delta",
+        "delta_path": "/home/rocm/yue2-int8-blog-1.4/models_int8/yue2-3b/ar_int8.safetensors",
+        "patched_modules": 165,
+        "delta_weight_tensors": 165,
+        "listed_modules": 165,
+        "keep_bf16_manifest": [
+          "*.v",
+          "16.down",
+          "17.down",
+          "9.down"
+        ],
+        "lm_head": "bf16",
+        "dispatch": {
+          "mode": "fused",
+          "quant_ref": "exact",
+          "fused": true,
+          "requested": "1",
+          "symbol": "quantize_act_h128",
+          "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+          "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+          "extension_version": "12c4e7fc6b19df56"
+        }
+      },
+      "patch_quant_config_keep": [
+        "*.v",
+        "16.down",
+        "17.down",
+        "9.down"
+      ],
+      "patch_quant_config_scope": "ar_linears_only",
+      "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+      "extension_file": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/torch_extensions/yue2_int8_block_gemv_12c4e7fc6b19df56/yue2_int8_block_gemv_12c4e7fc6b19df56.so",
+      "extension_symbols": {
+        "linear": true,
+        "quantize_act_h128": true
+      }
+    },
+    "vae_release_variant": "legacy",
+    "graph_audit_hook": false,
+    "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "graph_audit": {
+      "graph_audit_hook": false,
+      "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+      "hook_version": "graph-audit-v15-1",
+      "schema": "yue2-graph-audit-event/1",
+      "installed": false,
+      "pid": 572963,
+      "sites": [],
+      "events_log": null
+    }
+  },
+  "graph_audit_hook": false,
+  "graph_audit_digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+  "graph_audit": {
+    "graph_audit_hook": false,
+    "digest": "c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb",
+    "hook_version": "graph-audit-v15-1",
+    "schema": "yue2-graph-audit-event/1",
+    "installed": false,
+    "pid": 572963,
+    "sites": [],
+    "events_log": null
+  },
+  "runtime_source": {
+    "package_root": "/home/rocm/yue2-int8-blog-1.4/src/sglang/python/sglang",
+    "git_commit": "169e03ccba5af964ba833bb466d4ecab1c3f17c6",
+    "digest": "6d6a002d90e6e85324b450d1041c40c3537f5c06f13965e3111df33f967a281a",
+    "files": {
+      "srt/models/yue2/__init__.py": "9e10b2f732e17c90ea28057571ed5b536d641310e8824c6976fac3c513dded9f",
+      "srt/models/yue2/batched.py": "13673750547417a047c58b0fe5ea345ebd27718cd4b574fb38002022468618f2",
+      "srt/models/yue2/capacity_24gb.py": "b630540aacdb50613144c5970252ac11cb07ac6eebf1ac41442049fdc3441692",
+      "srt/models/yue2/csrc/block_int8_gemv.cu": "07270eb53e9748ca61272629e8f9ffc977b8bd1d35502ac017bdfd872427638a",
+      "srt/models/yue2/csrc/block_int8_gemv.hip": "e15250e2d37eff92a72ca18040e7390b50b512884091eeb82c41b1cb34319f56",
+      "srt/models/yue2/csrc/gemv.cu": "a8a1d04d1cea1cb2a8732738696d4b10146f3debfc83a652868ae0283af16c72",
+      "srt/models/yue2/csrc/gemv.hip": "7d127c23871bab8833ef0fc07011dc5ece3192390d5a143a61b92b612bd6e368",
+      "srt/models/yue2/csrc/hip_compat.h": "b49f2d37cd4c9229a1af3552969e57219734d1ff39c3379e63be0569a82c46bb",
+      "srt/models/yue2/csrc/test_gemv.py": "ec990e049924250248e9cd3643136b847420a85e295ed8fa840cf34a8aca8dbb",
+      "srt/models/yue2/cuda_graph.py": "844a273c3e957e5f0f4a299ea1d570325f5d0cf56d60ea9063eafe42047f9f05",
+      "srt/models/yue2/fa3.py": "693c5e4224371abfbf8725d4be64c56389e81934cd217ac737dd4f6fe4c25c41",
+      "srt/models/yue2/fastpath.py": "5f43216d8d84bdf04d3d10e461de27d9a528a4f6c728930231c9b21b479ec427",
+      "srt/models/yue2/gemv_amdgpu.py": "2fb6d0bddbb4318b36c124a5c3414168e02a480387be69a9b2361de99607c909",
+      "srt/models/yue2/generation.py": "1b65d5b4643afee5e2f8d0e397fdfcc1ef66ef55c9b00b04440e7ab0848b97b8",
+      "srt/models/yue2/graph_audit.py": "99fa886c68c1f06674623fe0858fe51a79e0ad307d19facc96cc1554e77fe5c3",
+      "srt/models/yue2/int8_h128.py": "27b2da842329cc33b8e18e499c9b922e3913e54b04d5730db68938015fb764e5",
+      "srt/models/yue2/modeling_vae.py": "7d2b66550a09cddde33253428393b1322712a7ef4ad40713b17a7e663495e59e",
+      "srt/models/yue2/modeling_yue2.py": "acab2897dce7300cb68056a0056ab9ea6fc861ef5b3afb3766c1870d30b4406c",
+      "srt/models/yue2/nar.py": "c56571856b50fb8cd7e46e9f0e777b785806746d75e6d7f211af11cb5b4409d0",
+      "srt/models/yue2/nar_fast.py": "b0462e928628087753930981107e99626cde115294facf90dfaee618d4820662",
+      "srt/models/yue2/protocol.py": "70cf3f0d01505688c7af4a76287152e7d62dc3dc3856e8443fb670141fa8deb7",
+      "srt/models/yue2/sampling.py": "dfc3bb829022bf559434d709e275569f1048948658c232d2248cf20eea16bead",
+      "srt/models/yue2/song.py": "9c92d9cb742df73b8f9b3e361875a34a8ed9e32e5817646955021675d7c1a223",
+      "srt/models/yue2/storage.py": "5ae9347c5d1f586f9ef261db1051b0d00195c2f90940f0233aeec9fe81d02fc1",
+      "srt/models/yue2/streaming.py": "c4312f3b4f83480925f3b6bdb246ebebc84e5cafa05db371989f983aca117bfe",
+      "srt/models/yue2/tokenization_yue2.py": "401d16feab07a5f841492dcb07e6a74bc74527422726ffc8c04be541e05df266",
+      "srt/models/yue2/triton_gated_mlp.py": "2ee5f8460a582809110bd87a3ff784acedb28578e4ed943f6725909d1e5e8286",
+      "srt/models/yue2/triton_norm_rope.py": "2267fba110178aac29e236924cd12aa08a0e6c872865286aeee1b3042baea7cd",
+      "multimodal_gen/runtime/pipelines/yue2_pipeline.py": "15afcccd85e81543892cb81c2ceec20fd9a8253b80b3d9121bc1544572032a0c",
+      "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py": "460620aa21dc39aa116ac733649bc4b38bfebafd5992fe06d20c84d4581d2b6c",
+      "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py": "fea706de5a22f1fea7e602d1e319778db3866c832515295c52543b444043f5de",
+      "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py": "938f4143b1b9dbb34fd3818ee67ccce0e3e69e5985f8d13a4ab68266242b6bd8",
+      "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/artifacts.py": "2a9aeef22cafe074ff471bb141fae155dab2b64846e2621bacadff3adf7fdb21",
+      "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/request.py": "a8baa9efe0ab46e57688b11e0a991db9ee63c4e2f00f6946e082e22edb205677"
+    }
+  },
+  "torch_runtime": {
+    "num_threads": 12,
+    "num_interop_threads": 12,
+    "float32_matmul_precision": "highest"
+  },
+  "sampling_defaults": {
+    "ode_steps": 32,
+    "ode_method": "midpoint",
+    "context": 24576,
+    "abc": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 30,
+      "repetition_penalty": 1.005,
+      "penalty_window": 100,
+      "min_tokens": 32
+    },
+    "semantic": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 100,
+      "repetition_penalty": 1.2,
+      "penalty_window": 50,
+      "min_tokens": 200
+    }
+  },
+  "vae_core_frames": 1024,
+  "vae_halo_frames": 16,
+  "wav_format": {
+    "container": "WAV",
+    "subtype": "FLOAT",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

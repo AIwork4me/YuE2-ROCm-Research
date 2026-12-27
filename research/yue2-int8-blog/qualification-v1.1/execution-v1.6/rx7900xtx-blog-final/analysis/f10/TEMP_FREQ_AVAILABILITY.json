@@ -1,0 +1,32 @@
+{
+ "schema": "yue2-v15-f10-temp-freq-availability/1",
+ "recorded_utc": "2026-12-26T22:18:00Z",
+ "available": false,
+ "probes": [
+  {
+   "probe": "WSL2 /sys/class/hwmon",
+   "result": "no hwmon devices present (/sys/class/hwmon missing); /sys/class/drm/card0/device has only driver/drm/subsystem/uevent; mem_info_vram_used absent"
+  },
+  {
+   "probe": "rocm-smi (WSL2)",
+   "result": "command not found"
+  },
+  {
+   "probe": "Windows powerShell Get-Counter -ListSet 'GPU*'",
+   "result": "counter sets: GPU Local Adapter Memory; GPU Engine; GPU Adapter Memory; GPU Process Memory; GPU Non Local Adapter Memory - none expose GPU temperature or clocks"
+  },
+  {
+   "probe": "Windows Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory",
+   "result": "works for dedicated/shared/committed bytes (used for memory telemetry) but has no temperature/frequency fields"
+  },
+  {
+   "probe": "Windows root/wmi MSAcpi_ThermalZoneTemperature",
+   "result": "no instances"
+  },
+  {
+   "probe": "Windows Win32_VideoController",
+   "result": "no temperature or current-clock counters"
+  }
+ ],
+ "conclusion": "GPU temperature and frequency are not exposed by any interface reachable in this WSL2 setup; temperature/frequency recorded as null (never fabricated). Memory dedicated/shared IS available via Windows GPU Adapter Memory counters and is recorded per request."
+}

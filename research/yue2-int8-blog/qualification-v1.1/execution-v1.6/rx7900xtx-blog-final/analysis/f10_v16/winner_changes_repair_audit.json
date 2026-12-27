@@ -1,0 +1,189 @@
+{
+  "schema": "yue2-v16-f10-winner-changes-repair/1",
+  "created_utc": "2026-12-27T04:15:25Z",
+  "status": "REPAIRED_VERIFIED",
+  "input_hashes": {
+    "pre_repair_winner_changes": "b3aaf4b9e119c4758b83b983dd27c1a20cecc3af9cf9e58cfb45cdff9ed7ba6d",
+    "fallback_candidate_scores": "70aa37886e1f29818d87732653df99a1e74df5911d6bbceaa4ab85cc30b1b483",
+    "native_candidate_scores": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551"
+  },
+  "output_hashes": {
+    "winner_changes": "8682739d4ee1a4ba80f34ff415abc7f8c92634b5f3d0f0a8c91ff22bf8ac453b",
+    "winner_changes_v16_copy": "8682739d4ee1a4ba80f34ff415abc7f8c92634b5f3d0f0a8c91ff22bf8ac453b"
+  },
+  "defect": {
+    "description": "fallback_c0_per and fallback_c1_per were both set to the per-prompt fallback winner PER instead of the two per-candidate PER values",
+    "old_both_fallback_columns_equal": 192,
+    "old_both_equal_to_fallback_winner_per": 192,
+    "old_rows_matching_source_fallback_per": 3,
+    "old_rows_mismatching_source_fallback_per": 189,
+    "old_rows_matching_source_native_per": 192,
+    "old_c0_cells_changed": 96,
+    "old_c1_cells_changed": 93,
+    "cells_changed": 189,
+    "rows_changed": 189,
+    "genuine_fallback_per_tie_prompts": [
+      15,
+      118,
+      120
+    ]
+  },
+  "ties": [
+    {
+      "prompt_index": 15,
+      "c0": {
+        "slot_id": "B_p015_c0",
+        "per": "0.07713498622589532",
+        "asr_edits": "56",
+        "asr_ref_phonemes": "726",
+        "asr_hyp_phonemes": "721"
+      },
+      "c1": {
+        "slot_id": "B_p015_c1",
+        "per": "0.07713498622589532",
+        "asr_edits": "56",
+        "asr_ref_phonemes": "726",
+        "asr_hyp_phonemes": "723"
+      },
+      "winner_v14_fallback": "B_p015_c1",
+      "tie_break": "edits -> |hyp-ref| -> candidate_index"
+    },
+    {
+      "prompt_index": 118,
+      "c0": {
+        "slot_id": "B_p118_c0",
+        "per": "1.0",
+        "asr_edits": "717",
+        "asr_ref_phonemes": "717",
+        "asr_hyp_phonemes": "0"
+      },
+      "c1": {
+        "slot_id": "B_p118_c1",
+        "per": "1.0",
+        "asr_edits": "717",
+        "asr_ref_phonemes": "717",
+        "asr_hyp_phonemes": "0"
+      },
+      "winner_v14_fallback": "B_p118_c0",
+      "tie_break": "edits -> |hyp-ref| -> candidate_index"
+    },
+    {
+      "prompt_index": 120,
+      "c0": {
+        "slot_id": "B_p120_c0",
+        "per": "1.0",
+        "asr_edits": "462",
+        "asr_ref_phonemes": "462",
+        "asr_hyp_phonemes": "0"
+      },
+      "c1": {
+        "slot_id": "B_p120_c1",
+        "per": "1.0",
+        "asr_edits": "462",
+        "asr_ref_phonemes": "462",
+        "asr_hyp_phonemes": "0"
+      },
+      "winner_v14_fallback": "B_p120_c0",
+      "tie_break": "edits -> |hyp-ref| -> candidate_index"
+    }
+  ],
+  "winners": {
+    "winner_v14_fallback_changed": 0,
+    "winner_v15_native_changed": 0,
+    "flip_fallback_to_native_changed": 0,
+    "flip_v13_to_native_changed": 0,
+    "flip_fallback_to_native_count": 55,
+    "flip_v13_to_native_count": 79,
+    "flip_fallback_to_native_prompts": [
+      2,
+      3,
+      6,
+      10,
+      11,
+      12,
+      14,
+      17,
+      18,
+      23,
+      25,
+      28,
+      30,
+      32,
+      35,
+      37,
+      41,
+      46,
+      48,
+      49,
+      57,
+      58,
+      64,
+      69,
+      74,
+      80,
+      83,
+      85,
+      89,
+      92,
+      100,
+      101,
+      102,
+      103,
+      105,
+      109,
+      113,
+      114,
+      116,
+      118,
+      119,
+      127,
+      132,
+      133,
+      134,
+      137,
+      140,
+      144,
+      149,
+      151,
+      158,
+      159,
+      160,
+      179,
+      182
+    ],
+    "flip_set_sha256": "2856aaeb647b7bc0b906029241ef53c6545dccc7490cea1f21c089e356c6b859",
+    "v1_5_flips_verified_unchanged": true,
+    "selected_v14_fallback_n": 192,
+    "selected_v15_native_n": 192,
+    "selected_symmetric_difference_n": 110,
+    "selected_intersection_n": 137,
+    "selected_union_n": 247
+  },
+  "p105_check": {
+    "fallback_c0_per": 6.354988399071925,
+    "fallback_c1_per": 0.9891724671307038,
+    "expected": {
+      "c0": 6.354988399071925,
+      "c1": 0.9891724671307038
+    },
+    "ok": true,
+    "native_c0_per": "0.2877030162412993",
+    "native_c1_per": "0.9876256767208044"
+  },
+  "checks": {
+    "per_equals_edits_over_ref_fallback_384": true,
+    "per_equals_edits_over_ref_native_384": true,
+    "repaired_fallback_384_match_source": true,
+    "repaired_native_384_match_source": true,
+    "repaired_fallback_384_match_raw_asr_best_repeat_checked_by_validator": true,
+    "v13_winner_column_carried_forward": true
+  },
+  "v13_note": "winner_v13_w7900d is carried forward verbatim from v1.5 (no v13 W7900D candidate_score ledger exists in F); it is not recomputed.",
+  "files": {
+    "winner_changes": "winner_changes.csv",
+    "winner_changes_copy": "analysis/f10_v16/winner_changes_v16.csv",
+    "field_diff_csv": "analysis/f10_v16/winner_changes_field_diff.csv",
+    "flips_csv": "analysis/f10_v16/winner_flips_v16.csv"
+  },
+  "commands": "python3 F/scripts/v16_f10_repair_winner_changes.py"
+}

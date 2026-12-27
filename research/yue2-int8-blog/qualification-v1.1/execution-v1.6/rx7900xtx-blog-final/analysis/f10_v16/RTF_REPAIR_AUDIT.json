@@ -1,0 +1,130 @@
+{
+  "schema": "yue2-v16-f10-rtf-repair/1",
+  "created_utc": "2026-12-27T04:16:29Z",
+  "status": "REPAIRED_VERIFIED",
+  "input_hashes": {
+    "generation_runs": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9",
+    "candidate_scores_native": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
+    "candidate_scores_fallback": "70aa37886e1f29818d87732653df99a1e74df5911d6bbceaa4ab85cc30b1b483",
+    "selected_192_native": "4a45a0293db63285538235efcc3a5fa473b37507197a3b3fd70ff8cb58235cde",
+    "selected_192_fallback": "aa38276f4916d085816ce16c32366c2165ba4a210c8d63cc578611b2240e5c47",
+    "rtf_pre_repair": "88fe4ac4a57c265cabd5a24050e323a4c57f6926bcf04cbc3f407b0724c9521f"
+  },
+  "output_hashes": {
+    "RTF_FULL_384": "66f6e38689416403adb318f26c70a593d3b499985628c3b2dcad2e410a824ffe",
+    "RTF_COHORTS": "38bebd3316d3fde6ee6227ab3459b1ba83fcaf8e80fcb7ce12a04e2f479838b2",
+    "RTF_COHORTS_csv": "da6393eec2ad64ea4925c3956f75703c21140ce695555ad4d793d4107f17e4ae"
+  },
+  "defect": {
+    "description": "v1.5 RTF_FULL_384.csv had a single ambiguous boolean column 'selected' that was the v14-fallback selection (not the v15-native selection). It is replaced by three explicit cohort flags.",
+    "old_selected_semantics": "v14_fallback",
+    "old_selected_true_n": 192,
+    "old_selected_equals_v14_fallback": true,
+    "old_selected_equals_v15_native": false,
+    "old_vs_v15_symmetric_difference_n": 110,
+    "reconstruction_mismatch_count_other_columns": 0
+  },
+  "columns": [
+    "slot_id",
+    "prompt_index",
+    "candidate_index",
+    "language",
+    "selected_v14_fallback",
+    "selected_v15_native",
+    "selected_v16_final",
+    "audio_seconds",
+    "client_wall_s",
+    "rtf",
+    "server_inference_s",
+    "abc_seconds",
+    "semantic_seconds",
+    "nar_seconds",
+    "vae_decode_seconds",
+    "vae_write_seconds",
+    "peak_memory_mb",
+    "attempts_used",
+    "stop_abc",
+    "stop_semantic"
+  ],
+  "rtf_formula": {
+    "audio_seconds": "audio.frames / 48000 (sample_rate verified 48000 for all 384 rows)",
+    "rtf": "client_wall_s / audio_seconds",
+    "weighted_rtf": "sum(client_wall_s) / sum(audio_seconds)",
+    "mean_rtf": "arithmetic mean of the 384 per-row rtf values",
+    "p50_p95": "linear-interpolated percentile on sorted per-row rtf (numpy default linear / type 7): k=(n-1)*p/100",
+    "n_rtf_lt_1": "count of per-row rtf < 1 (raw, unrounded)",
+    "note": "offline generation; client_wall_s includes request round trip; not streaming/full-duplex"
+  },
+  "target_checks": {
+    "all_384.weighted_rtf": true,
+    "selected_v14_fallback.weighted_rtf": true,
+    "selected_v14_fallback.n_rtf_lt_1": true,
+    "selected_v15_native.weighted_rtf": true,
+    "selected_v15_native.p50_rtf": true,
+    "selected_v15_native.p95_rtf": true,
+    "selected_v15_native.n_rtf_lt_1": true,
+    "selected_v16_final_equals_selected_v15_native": true
+  },
+  "cohorts": {
+    "all_384": {
+      "n": 384,
+      "weighted_rtf": 0.938151952953704,
+      "mean_rtf": 0.9212637189936198,
+      "p50_rtf": 0.9108821046629908,
+      "p95_rtf": 1.1061659318802115,
+      "min_rtf": 0.7265594793490994,
+      "max_rtf": 1.2235395621835634,
+      "n_rtf_lt_1": 308,
+      "sum_client_wall_s": 81364.53792,
+      "sum_audio_seconds": 86728.528,
+      "sum_server_inference_s": 81356.28813917209
+    },
+    "selected_v14_fallback": {
+      "n": 192,
+      "weighted_rtf": 0.9312214195494926,
+      "mean_rtf": 0.9161798910058169,
+      "p50_rtf": 0.9062762043849254,
+      "p95_rtf": 1.0971984891013253,
+      "min_rtf": 0.7374001193966102,
+      "max_rtf": 1.2235395621835634,
+      "n_rtf_lt_1": 160,
+      "sum_client_wall_s": 40139.800155,
+      "sum_audio_seconds": 43104.464,
+      "sum_server_inference_s": 40135.505017325064
+    },
+    "selected_v15_native": {
+      "n": 192,
+      "weighted_rtf": 0.9274021938873768,
+      "mean_rtf": 0.9133466063375103,
+      "p50_rtf": 0.9047564062563667,
+      "p95_rtf": 1.0614467444776547,
+      "min_rtf": 0.7374001193966102,
+      "max_rtf": 1.2235395621835634,
+      "n_rtf_lt_1": 164,
+      "sum_client_wall_s": 39911.369209,
+      "sum_audio_seconds": 43035.664,
+      "sum_server_inference_s": 39906.994079826014
+    },
+    "selected_v16_final": {
+      "n": 192,
+      "weighted_rtf": 0.9274021938873768,
+      "mean_rtf": 0.9133466063375103,
+      "p50_rtf": 0.9047564062563667,
+      "p95_rtf": 1.0614467444776547,
+      "min_rtf": 0.7374001193966102,
+      "max_rtf": 1.2235395621835634,
+      "n_rtf_lt_1": 164,
+      "sum_client_wall_s": 39911.369209,
+      "sum_audio_seconds": 43035.664,
+      "sum_server_inference_s": 39906.994079826014
+    }
+  },
+  "selection_derivation": {
+    "v14_fallback": "argmin over v14 fallback candidate tuples (F/v14_fallback_inherited/candidate_scores_B.csv)",
+    "v15_native": "argmin over v15 native candidate tuples (F/candidate_scores_B.csv) == selected_192_B.csv",
+    "v16_final": "argmin over current F/candidate_scores_B.csv == v15 native (derive, not hardcode)",
+    "symmetric_difference_v14_v15": 110,
+    "intersection_v14_v15": 137,
+    "union_v14_v15": 247
+  }
+}

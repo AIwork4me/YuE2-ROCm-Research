@@ -1,0 +1,5 @@
+comparison,steps,top1_agreement,top1_mismatch_count,top5_overlap_mean,relative_l2_mean,relative_l2_median,relative_l2_p95,relative_l2_max,max_abs_diff_max,first_nonzero_logit_diff,first_top1_divergence,threshold_top1_ok,threshold_l2_ok,PASS,source_file
+R_exact vs B1,9435,1.0,0,1.0,0.0,0.0,0.0,0.0,0.0,,,True,True,True,F/analysis/f01_v16/F01_B1_SUMMARY.json
+R_exact vs B0 (strict argmax),9435,0.9774244833068363,213,,,,,0.0597325918499683,,27,728,False,False,False,F/analysis/f01_v16/F01_B1_SUMMARY.json
+B0 vs B1,9435,0.9774244833068363,213,0.9703232644409115,0.00816816516438411,0.006747100940470219,0.017637585647268725,0.06009205935272757,0.796875,27,728,False,False,False,F/analysis/f02_v16/compare_B0_B1.json
+R_exact vs B2,9435,0.9730789613142554,254,0.970386857445681,0.008267961724078478,0.006782732947939889,0.01815546426626354,0.06131889699887462,0.685302734375,4,258,False,False,False,F/analysis/f03_v16/B2_REPLAY_VS_REXACT.json

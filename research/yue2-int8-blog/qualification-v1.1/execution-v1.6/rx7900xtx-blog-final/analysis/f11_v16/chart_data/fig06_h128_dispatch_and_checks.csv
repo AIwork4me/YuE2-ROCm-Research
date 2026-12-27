@@ -1,0 +1,23 @@
+check,value,unit,source
+capture calls,2310,calls,B1_QUANT_VERIFY.json rows
+capture codes,6164480,int8 codes,B1_QUANT_VERIFY.json codes
+capture blocks,48160,128-ch blocks,B1_QUANT_VERIFY.json audit
+B1 quant blocks observed,48160,blocks,B1_QUANT_VERIFY.json audit.end
+B1 quant launches observed,2310,launches,B1_QUANT_VERIFY.json audit.end
+B1 dispatch exact,true,bool,B1_QUANT_VERIFY.json audit
+B1 audit-vs-clean code mismatch,0,codes,B1_QUANT_VERIFY.json audit
+B2 quant blocks observed,48160,blocks,B2_QUANT_VERIFY.json audit.end
+B2 quant launches observed,2310,launches,B2_QUANT_VERIFY.json audit.end
+B2 dispatch exact,true,bool,B2_QUANT_VERIFY.json audit
+synthetic matrix cases,126,cases,B1_SYNTHETIC_MATRIX_VERIFY.json
+synthetic matrix codes,403968,codes,B1_SYNTHETIC_MATRIX_VERIFY.json
+synthetic matrix blocks,3156,blocks,B1_SYNTHETIC_MATRIX_VERIFY.json
+GEMV modules,165,modules,B1_GEMV_VERIFY.json
+static v_dot4_i32_i8,16,instructions/kernel,B1_ISA_VERIFICATION.json
+B1 replay steps,9434,graph steps,F01_B1_SUMMARY.actual_execution
+B1 replay quant launches,1028306,launches,F01_B1_SUMMARY.actual_execution
+B1 replay quant blocks,24000096,blocks,F01_B1_SUMMARY.actual_execution
+B1 replay GEMV launches,1556610,launches,F01_B1_SUMMARY.actual_execution
+B1 replay GEMV blocks,317586176,blocks,F01_B1_SUMMARY.actual_execution.b1_device_audit.end[2] (== B2_DECISION_INPUT dispatch_audit.replay.gemv_blocks)
+B2 rot_u16 exact vs R_oracle,6164480,values; diff=0,B2_QUANT_VERIFY.json rot_u16_check
+B2 dispatch counters identical to B1 replay,true,bool,B2_QUANT_VERIFY.json / B2_DECISION_INPUT.json

@@ -1,0 +1,564 @@
+{
+  "schema": "yue2-v16-f01-b1-summary/1",
+  "generated_utc": "2026-12-27T04:45:31.131587+00:00",
+  "thresholds_source": "D/environment/kernel_tolerance.json",
+  "thresholds": {
+    "scale_relative_diff_max": 1e-06,
+    "quant_code_exact_agreement_min": 0.999,
+    "quant_code_max_abs_diff": 1,
+    "dequant_relative_l2_max": 0.0001,
+    "gemv_bf16_output_exact_agreement_min": 0.99,
+    "gemv_relative_l2_max": 0.001,
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01
+  },
+  "note": "All thresholds unchanged. B1 passes every activation-level threshold vs R_exact at both 2310-call and 24,657,920-code extended capture; passes gemv and forced replay vs R_exact. It does NOT pass all against independent mathematical R_oracle (scale & dequant fail); see oracle report. B2 is oracle-exact but fails vs R_exact and is not adopted. No blanket numerical-qualification PASS is declared here.",
+  "b1_build": {
+    "manifest": {
+      "schema": "yue2-v16-f01-b1-build-manifest/1",
+      "built_utc": "2026-12-27T04:02:10.636921+00:00",
+      "torch": "2.14.0+rocm10.1.0",
+      "hip": "7.16.26385",
+      "device": "AMD Radeon RX 7900 XTX",
+      "arch": "gfx1100",
+      "hipcc": "/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/hipcc",
+      "compiler_version_text": "HIP version: 7.16.26385-0000000\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin\nConfiguration file: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel/lib/llvm/bin/clang++.cfg\n",
+      "builds": [
+        {
+          "kind": "clean",
+          "name": "yue2_int8_block_gemv_b1_clean_f4036ff9",
+          "source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/csrc/block_int8_gemv_b1.cu",
+          "source_sha256": "f4036ff93eb2f8d8ef3f34c1ac0f5acdf41148dd4cdff7eba89187a4d14531a3",
+          "build_directory": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9",
+          "shared_library": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9/yue2_int8_block_gemv_b1_clean_f4036ff9.so",
+          "shared_library_sha256": "6f0f6a47d8b65ba480c37ce2e2d8101f1bc4515ca7df6b1c4ae9410c345b2d9d",
+          "shared_library_bytes": 281176,
+          "objects": {
+            "block_int8_gemv_b1.cuda.o": {
+              "sha256": "3eef9e0f25ccfe8149d3000fdb8e42cb71434eca3f7bcb7f436719edb2a464da",
+              "bytes": 468664
+            }
+          },
+          "cuda_flags": [
+            "-O3",
+            "-D__HIP_PLATFORM_AMD__=1",
+            "--offload-arch=gfx1100"
+          ],
+          "cflags": [
+            "-O2"
+          ],
+          "build_seconds": 24.7
+        },
+        {
+          "kind": "audit",
+          "name": "yue2_int8_block_gemv_b1_audit_72145cf4",
+          "source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/csrc/block_int8_gemv_b1_audit.cu",
+          "source_sha256": "72145cf472a36d4368d61b5217beecaee1d2e83e7c26889860f134a7a14c114b",
+          "build_directory": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4",
+          "shared_library": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4/yue2_int8_block_gemv_b1_audit_72145cf4.so",
+          "shared_library_sha256": "a0eb519f50f57bf10c0bdd5bb25b497f75f7c69383905112a25af99ff1b83226",
+          "shared_library_bytes": 292328,
+          "objects": {
+            "block_int8_gemv_b1_audit.cuda.o": {
+              "sha256": "ef7023f2dfb0694db7c4921eeed0bca2086b71eea364930ab7ddd5fcb0b27e4f",
+              "bytes": 487088
+            }
+          },
+          "cuda_flags": [
+            "-O3",
+            "-D__HIP_PLATFORM_AMD__=1",
+            "--offload-arch=gfx1100"
+          ],
+          "cflags": [
+            "-O2"
+          ],
+          "build_seconds": 23.5
+        }
+      ]
+    },
+    "isa": {
+      "schema": "yue2-v16-f01-b1-isa-verification/1",
+      "builds": {
+        "clean": {
+          "source_sha256": "f4036ff93eb2f8d8ef3f34c1ac0f5acdf41148dd4cdff7eba89187a4d14531a3",
+          "object": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9/block_int8_gemv_b1.cuda.o",
+          "object_sha256": "3eef9e0f25ccfe8149d3000fdb8e42cb71434eca3f7bcb7f436719edb2a464da",
+          "shared_library_sha256": "6f0f6a47d8b65ba480c37ce2e2d8101f1bc4515ca7df6b1c4ae9410c345b2d9d",
+          "device_code_object": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_clean_f4036ff9/device_gfx1100.o",
+          "device_code_sha256": "bfa419f8b600c3029d0ac556140bad50350788d5257550502bdda292608bc26c",
+          "disassembly_lines": 995,
+          "instruction_counts": {
+            "v_dot4_i32_i8": 16,
+            "v_fma_f32": 10,
+            "v_fmac_f32_e32": 4
+          },
+          "dot4_int8_instruction_count": 16,
+          "dot4_instructions": {
+            "v_dot4_i32_i8": 16
+          },
+          "gemv_kernel_present": true,
+          "quantize_kernel_present": true,
+          "gfx1100_code_object": true,
+          "disassembly_excerpt": "\tv_dot4_i32_i8 v3, v16, v12, 0                              // 000000002648: CC164003 7A021910\n\tv_dot4_i32_i8 v3, v17, v13, v3                             // 00000000265C: CC164003 7C0E1B11\n\tv_dot4_i32_i8 v3, v18, v14, v3                             // 000000002674: CC164003 7C0E1D12\n\tv_dot4_i32_i8 v3, v19, v15, v3                             // 000000002688: CC164003 7C0E1F13\n\tv_dot4_i32_i8 v16, v34, v12, 0                             // 0000000026F0: CC164010 7A021922\n\tv_dot4_i32_i8 v16, v35, v13, v16                           // 000000002704: CC164010 7C421B23\n\tv_dot4_i32_i8 v16, v36, v14, v16                           // 00000000271C: CC164010 7C421D24\n\tv_dot4_i32_i8 v16, v37, v15, v16                           // 000000002730: CC164010 7C421F25\n\tv_dot4_i32_i8 v16, v34, v12, v16                           // 000000002784: CC164010 7C421922\n\tv_dot4_i32_i8 v16, v35, v13, v16                           // 00000000279C: CC164010 7C421B23\n\tv_dot4_i32_i8 v16, v36, v14, v16                           // 0000000027B0: CC164010 7C421D24\n\tv_dot4_i32_i8 v16, v37, v15, v16                           // 0000000027C8: CC164010 7C421F25\n\tv_dot4_i32_i8 v12, v32, v12, v16                           // 00000000281C: CC16400C 7C421920\n\tv_dot4_i32_i8 v12, v33, v13, v12                           // 000000002834: CC16400C 7C321B21\n\tv_dot4_i32_i8 v12, v34, v14, v12                           // 000000002848: CC16400C 7C321D22\n\tv_dot4_i32_i8 v12, v35, v15, v12                           // 000000002860: CC16400C 7C321F23"
+        },
+        "audit": {
+          "source_sha256": "72145cf472a36d4368d61b5217beecaee1d2e83e7c26889860f134a7a14c114b",
+          "object": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4/block_int8_gemv_b1_audit.cuda.o",
+          "object_sha256": "ef7023f2dfb0694db7c4921eeed0bca2086b71eea364930ab7ddd5fcb0b27e4f",
+          "shared_library_sha256": "a0eb519f50f57bf10c0bdd5bb25b497f75f7c69383905112a25af99ff1b83226",
+          "device_code_object": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/build/yue2_int8_block_gemv_b1_audit_72145cf4/device_gfx1100.o",
+          "device_code_sha256": "d6effd9f1647a41c44d2f5bfaeac2727fb3108658464b7f71f444b0bfb15a0bd",
+          "disassembly_lines": 1061,
+          "instruction_counts": {
+            "v_dot4_i32_i8": 16,
+            "v_fma_f32": 10,
+            "v_fmac_f32_e32": 4
+          },
+          "dot4_int8_instruction_count": 16,
+          "dot4_instructions": {
+            "v_dot4_i32_i8": 16
+          },
+          "gemv_kernel_present": true,
+          "quantize_kernel_present": true,
+          "gfx1100_code_object": true,
+          "disassembly_excerpt": "\tv_dot4_i32_i8 v3, v16, v12, 0                              // 0000000027CC: CC164003 7A021910\n\tv_dot4_i32_i8 v3, v17, v13, v3                             // 0000000027E0: CC164003 7C0E1B11\n\tv_dot4_i32_i8 v3, v18, v14, v3                             // 0000000027F8: CC164003 7C0E1D12\n\tv_dot4_i32_i8 v3, v19, v15, v3                             // 00000000280C: CC164003 7C0E1F13\n\tv_dot4_i32_i8 v16, v34, v12, 0                             // 000000002874: CC164010 7A021922\n\tv_dot4_i32_i8 v16, v35, v13, v16                           // 000000002888: CC164010 7C421B23\n\tv_dot4_i32_i8 v16, v36, v14, v16                           // 0000000028A0: CC164010 7C421D24\n\tv_dot4_i32_i8 v16, v37, v15, v16                           // 0000000028B4: CC164010 7C421F25\n\tv_dot4_i32_i8 v16, v34, v12, v16                           // 000000002908: CC164010 7C421922\n\tv_dot4_i32_i8 v16, v35, v13, v16                           // 000000002920: CC164010 7C421B23\n\tv_dot4_i32_i8 v16, v36, v14, v16                           // 000000002934: CC164010 7C421D24\n\tv_dot4_i32_i8 v16, v37, v15, v16                           // 00000000294C: CC164010 7C421F25\n\tv_dot4_i32_i8 v12, v32, v12, v16                           // 0000000029A0: CC16400C 7C421920\n\tv_dot4_i32_i8 v12, v33, v13, v12                           // 0000000029B8: CC16400C 7C321B21\n\tv_dot4_i32_i8 v12, v34, v14, v12                           // 0000000029CC: CC16400C 7C321D22\n\tv_dot4_i32_i8 v12, v35, v15, v12                           // 0000000029E4: CC16400C 7C321F23"
+        }
+      },
+      "verdict": "PASS"
+    }
+  },
+  "activation_2310": {
+    "R_legacy vs B0": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 668,
+        "code_exact_agreement": 0.9998916372508305,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0015184577787294984
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_exact vs B0": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      }
+    },
+    "R_exact vs B1": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      }
+    },
+    "R_legacy vs B1": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 668,
+        "code_exact_agreement": 0.9998916372508305,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 1.0587119447791338e-07,
+        "dequant_relative_l2_max": 0.0015184577787294984
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "B0 vs B1": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 0,
+        "code_exact_agreement": 1.0,
+        "code_max_abs_diff": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      }
+    },
+    "R_oracle vs B0": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590985230409,
+        "dequant_relative_l2_max": 0.0007685080576960181
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_oracle vs B1": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590985230409,
+        "dequant_relative_l2_max": 0.0007685080576960181
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_oracle vs R_exact": {
+      "n_codes": 6164480,
+      "metrics": {
+        "codes": 6164480,
+        "code_mismatch": 25,
+        "code_exact_agreement": 0.9999959445078903,
+        "code_max_abs_diff": 1,
+        "scale_max_rel_diff": 0.005347590893507004,
+        "dequant_relative_l2_max": 0.0007685081502213715
+      },
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    }
+  },
+  "activation_extended_4_requests": {
+    "R_exact vs B0": {
+      "codes": 24657920,
+      "code_mismatch": 1,
+      "code_exact_agreement": 0.9999999594450789,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0001965967592419551,
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_exact vs B1": {
+      "codes": 24657920,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0,
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": true
+      }
+    },
+    "B0 vs B1": {
+      "codes": 24657920,
+      "code_mismatch": 1,
+      "code_exact_agreement": 0.9999999594450789,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.00019659622354841968,
+      "threshold_checks": {
+        "scale_relative_diff_ok": true,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_oracle vs R_exact": {
+      "codes": 24657920,
+      "code_mismatch": 143,
+      "code_exact_agreement": 0.9999942006462832,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.007518793568979569,
+      "dequant_relative_l2_max": 0.0022183559462912636,
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_oracle vs B0": {
+      "codes": 24657920,
+      "code_mismatch": 144,
+      "code_exact_agreement": 0.9999941600913621,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.007518793568979569,
+      "dequant_relative_l2_max": 0.0022183559462912636,
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_oracle vs B1": {
+      "codes": 24657920,
+      "code_mismatch": 143,
+      "code_exact_agreement": 0.9999942006462832,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.007518793568979569,
+      "dequant_relative_l2_max": 0.0022183559462912636,
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_legacy vs B0": {
+      "codes": 24657920,
+      "code_mismatch": 3096,
+      "code_exact_agreement": 0.9998744419642858,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.007142854053146849,
+      "dequant_relative_l2_max": 0.0025538183497123327,
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    },
+    "R_legacy vs B1": {
+      "codes": 24657920,
+      "code_mismatch": 3095,
+      "code_exact_agreement": 0.9998744825192069,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.007142854053146849,
+      "dequant_relative_l2_max": 0.0025538183497123327,
+      "threshold_checks": {
+        "scale_relative_diff_ok": false,
+        "quant_code_exact_agreement_ok": true,
+        "quant_code_max_abs_diff_ok": true,
+        "dequant_relative_l2_ok": false
+      }
+    }
+  },
+  "synthetic_matrix_126": {
+    "R_oracle vs B1": {
+      "code_mismatch": 2,
+      "codes": 403968,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0005804495234080967,
+      "worst": {
+        "name": "randn_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 1,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0005804495234080967
+      },
+      "code_exact_agreement": 0.999995049112801
+    },
+    "R_oracle vs B0": {
+      "code_mismatch": 2,
+      "codes": 403968,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0005804495234080967,
+      "worst": {
+        "name": "randn_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 1,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0005804495234080967
+      },
+      "code_exact_agreement": 0.999995049112801
+    },
+    "R_exact vs B1": {
+      "code_mismatch": 0,
+      "codes": 403968,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0,
+      "worst": {
+        "name": "lognormal_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "code_exact_agreement": 1.0
+    },
+    "R_exact vs B0": {
+      "code_mismatch": 0,
+      "codes": 403968,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0,
+      "worst": {
+        "name": "lognormal_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "code_exact_agreement": 1.0
+    },
+    "R_oracle vs R_exact": {
+      "code_mismatch": 2,
+      "codes": 403968,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0005804495234080967,
+      "worst": {
+        "name": "randn_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 1,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0005804495234080967
+      },
+      "code_exact_agreement": 0.999995049112801
+    },
+    "B0 vs B1": {
+      "code_mismatch": 0,
+      "codes": 403968,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0,
+      "worst": {
+        "name": "lognormal_2048_seed3",
+        "category": "random_stress",
+        "K": 2048,
+        "code_mismatch": 0,
+        "scale_max_rel_diff": 0.0,
+        "dequant_relative_l2_max": 0.0
+      },
+      "code_exact_agreement": 1.0
+    }
+  },
+  "gemv": {
+    "n_modules": 165,
+    "B1_vs_blockwise_reference": {
+      "modules_checked": 165,
+      "exact_agreement_min": 1.0,
+      "exact_agreement_mean": 1.0,
+      "max_abs_diff_max": 0.0,
+      "relative_l2_max": 0.0
+    },
+    "B0_vs_blockwise_reference": {
+      "modules_checked": 165,
+      "exact_agreement_min": 1.0,
+      "exact_agreement_mean": 1.0,
+      "max_abs_diff_max": 0.0,
+      "relative_l2_max": 0.0
+    },
+    "B1_vs_B0_same_quant": {
+      "modules_checked": 165,
+      "exact_agreement_min": 1.0,
+      "exact_agreement_mean": 1.0,
+      "max_abs_diff_max": 0.0,
+      "relative_l2_max": 0.0
+    },
+    "threshold_checks": {
+      "gemv_bf16_output_exact_agreement_ok": true,
+      "gemv_relative_l2_ok": true
+    }
+  },
+  "forced_replay": {
+    "R_exact vs B1": {
+      "steps": 9435,
+      "top1_agreement": 1.0,
+      "top5_overlap_mean": 1.0,
+      "relative_l2_max": 0.0,
+      "relative_l2_mean": 0.0,
+      "relative_l2_median": 0.0,
+      "relative_l2_p95": 0.0,
+      "max_abs_diff_max": 0.0,
+      "first_nonzero_logit_diff": null,
+      "first_top1_divergence": null,
+      "PASS": true
+    },
+    "R_exact vs B0_strict_argmax": {
+      "steps": 9435,
+      "top1_agreement": 0.9774244833068363,
+      "relative_l2_max": 0.0597325918499683,
+      "first_nonzero_logit_diff": 27,
+      "first_top1_divergence": 728,
+      "PASS": false,
+      "legacy_toprows_top1_agreement": 0.9617382087970323,
+      "legacy_first_toprows_divergence": 210
+    },
+    "B0 vs B1": {
+      "top1_agreement": 0.9774244833068363,
+      "relative_l2_max": 0.06009205935272757,
+      "first_nonzero_logit_diff": 27
+    }
+  },
+  "actual_execution": {
+    "build_kind": "audit",
+    "source_sha256": "72145cf472a36d4368d61b5217beecaee1d2e83e7c26889860f134a7a14c114b",
+    "b1_device_audit": {
+      "reset_before_steps": true,
+      "end": [
+        24000096,
+        1028306,
+        317586176,
+        1556610
+      ],
+      "launches_observed": 1028306,
+      "blocks_observed": 24000096,
+      "gemv_launches_observed": 1556610,
+      "steps": 9434
+    },
+    "process_isolation": {
+      "b0_extension_in_proc_maps": false,
+      "b1_extension_in_proc_maps": true
+    },
+    "sequence_sha256": "d2df21dbecb3d6c7f2c370b5a45e86974f9600bd25bb260bb6f1a75e4672c71f",
+    "prefix_sha256": "a8c732be56f14030a746f90c045c6629e3e1464a9ced66e7240ee3c03a37d74b",
+    "is_full_official_sequence": true
+  },
+  "original_request_seed": 831188,
+  "thresholds_frozen": true
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "yue2-v16-f02-tie-audit-verify/1",
+  "num_steps": 9435,
+  "vocab": 184704,
+  "strict_argmax_top1_agree": 0.9774244833068363,
+  "strict_argmax_mismatch_count": 213,
+  "first_strict_mismatch": 728,
+  "legacy_top_rows_top1_agree": 0.9617382087970323,
+  "legacy_top_rows_mismatch_count": 361,
+  "first_legacy_top_rows_mismatch": 210,
+  "top1_max_value_equal_count": 5601,
+  "top1_max_value_equal_rate": 0.5936406995230524,
+  "strict_mismatch_equal_max_value_count": 105,
+  "strict_mismatch_different_max_value_count": 108,
+  "tie_aware_top1_agreement": 0.9885532591414944,
+  "top_rows_mismatch_equal_value_count": 203,
+  "top_rows_top1_ne_strict_argmax_R": 287,
+  "top_rows_top1_ne_strict_argmax_B": 295,
+  "ref_top1_margin_zero_count": 526,
+  "strict_mismatch_ref_margin_zero_count": 110,
+  "step_210": {
+    "R_strict_top1": 91,
+    "B_strict_top1": 91,
+    "R_max": 22.0,
+    "B_max": 22.0,
+    "R_toprows_top1": 96750,
+    "B_toprows_top1": 91,
+    "tied_candidates_R": [
+      91,
+      96750
+    ],
+    "tied_value": 22.0,
+    "verdict": "top_rows tie-order artefact; strict top1 both 91 = match"
+  },
+  "step_728": {
+    "R_strict_top1": 17,
+    "B_strict_top1": 23,
+    "R_max": 20.875,
+    "B_max": 20.875,
+    "R_top1_tied_candidate": 23,
+    "R_margin": 0.0,
+    "B_margin": 0.125,
+    "verdict": "first strict top1 mismatch is a reference top-1 exact tie crossing"
+  }
+}

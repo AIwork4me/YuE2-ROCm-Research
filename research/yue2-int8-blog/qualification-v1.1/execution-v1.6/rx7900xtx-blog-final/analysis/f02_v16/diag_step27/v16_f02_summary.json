@@ -1,0 +1,164 @@
+{
+  "schema": "yue2-v16-f02-summary/1",
+  "report": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/V16_F02_DIVERGENCE_REPORT.md",
+  "prereg": {
+    "PREREGISTRATION_V16_sha256": "1bdf8909e9e06bbd63e004d8d28d72f554bc9609aa4c7f18cfb566faf31e7f6c",
+    "F02_PREREG_sha256": "a210973df92da07052f05127ed16a171d4de3bddd0a277c4c854d148a1b315ef"
+  },
+  "tie_audit_verify": {
+    "schema": "yue2-v16-f02-tie-audit-verify/1",
+    "num_steps": 9435,
+    "vocab": 184704,
+    "strict_argmax_top1_agree": 0.9774244833068363,
+    "strict_argmax_mismatch_count": 213,
+    "first_strict_mismatch": 728,
+    "legacy_top_rows_top1_agree": 0.9617382087970323,
+    "legacy_top_rows_mismatch_count": 361,
+    "first_legacy_top_rows_mismatch": 210,
+    "top1_max_value_equal_count": 5601,
+    "top1_max_value_equal_rate": 0.5936406995230524,
+    "strict_mismatch_equal_max_value_count": 105,
+    "strict_mismatch_different_max_value_count": 108,
+    "tie_aware_top1_agreement": 0.9885532591414944,
+    "top_rows_mismatch_equal_value_count": 203,
+    "top_rows_top1_ne_strict_argmax_R": 287,
+    "top_rows_top1_ne_strict_argmax_B": 295,
+    "ref_top1_margin_zero_count": 526,
+    "strict_mismatch_ref_margin_zero_count": 110,
+    "step_210": {
+      "R_strict_top1": 91,
+      "B_strict_top1": 91,
+      "R_max": 22.0,
+      "B_max": 22.0,
+      "R_toprows_top1": 96750,
+      "B_toprows_top1": 91,
+      "tied_candidates_R": [
+        91,
+        96750
+      ],
+      "tied_value": 22.0,
+      "verdict": "top_rows tie-order artefact; strict top1 both 91 = match"
+    },
+    "step_728": {
+      "R_strict_top1": 17,
+      "B_strict_top1": 23,
+      "R_max": 20.875,
+      "B_max": 20.875,
+      "R_top1_tied_candidate": 23,
+      "R_margin": 0.0,
+      "B_margin": 0.125,
+      "verdict": "first strict top1 mismatch is a reference top-1 exact tie crossing"
+    }
+  },
+  "repeatability": {
+    "R": {
+      "sha256_equal": true,
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "top1_agreement": 1.0,
+      "step_time_median_s_primary": 0.0269695,
+      "step_time_median_s_repeat": 0.0269445
+    },
+    "B0": {
+      "sha256_equal": true,
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "top1_agreement": 1.0,
+      "step_time_median_s_primary": 0.019112499999999998,
+      "step_time_median_s_repeat": 0.019041000000000002
+    },
+    "B1": {
+      "sha256_equal": true,
+      "exact_equal": true,
+      "max_abs_diff": 0.0,
+      "top1_agreement": 1.0,
+      "step_time_median_s_primary": 0.0192085,
+      "step_time_median_s_repeat": 0.0191885
+    }
+  },
+  "step27_trigger": {
+    "first_difference_step": 27,
+    "call_index": 2938,
+    "ord": 104,
+    "slot": [
+      "26",
+      "down",
+      6144
+    ],
+    "block": 24,
+    "channel": 11,
+    "exact_f64": -2.2734374160063453,
+    "midpoint": -2.2734375,
+    "R_u16": 49170,
+    "R_bf16": -2.28125,
+    "B0_u16": 49169,
+    "B0_bf16": -2.265625,
+    "oracle_u16": 49169,
+    "R_scale": 0.01796259917318821,
+    "B0_scale": 0.017839567735791206,
+    "relative_scale_diff": 0.006896548123762405,
+    "codes_diff_block24": 53,
+    "oracle_vs_R_code_mismatch": 53,
+    "oracle_vs_B0_code_mismatch": 0,
+    "conclusion": "R_exact double-rounding (f64->f32->bf16); oracle agrees with B0; NOT fp32 butterfly"
+  },
+  "causal_intervention": {
+    "short_steps": 45,
+    "short_first_diff": 34,
+    "short_exact_prefix_rows": null,
+    "full_steps": 9435,
+    "full_first_diff": 34,
+    "full_exact_prefix_rows": 34,
+    "full_n_exact": 34,
+    "full_max_rel_l2": 1.0,
+    "note": "B0 with step27 ord104 quant replaced by R captured q/scale: logits exact to R rows 0..33; new divergence at 34. Both jobs exited 1 in a chunk-slice compare bug after writing logits; numbers recovered offline."
+  },
+  "indep": {
+    "B_p185_c1": {
+      "steps": 3564,
+      "R_vs_B1": {
+        "top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_top1_divergence": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        }
+      }
+    },
+    "B_p042_c0": {
+      "steps": 12583,
+      "R_vs_B1": {
+        "top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_top1_divergence": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        }
+      }
+    },
+    "B_p090_c0": {
+      "steps": 13098,
+      "R_vs_B1": {
+        "top1_agreement": 1.0,
+        "top5_overlap_mean": 1.0,
+        "relative_l2_max": 0.0,
+        "max_abs_diff_max": 0.0,
+        "first_top1_divergence": null,
+        "verdict": {
+          "top1_ok": true,
+          "relative_l2_ok": true,
+          "PASS": true
+        }
+      }
+    }
+  },
+  "indep_B0_status": "supplemental; reprioritized to 850 after F04; pending at report time (not measured)"
+}

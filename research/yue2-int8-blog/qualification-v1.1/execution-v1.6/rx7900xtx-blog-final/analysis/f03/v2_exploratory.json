@@ -1,0 +1,66 @@
+{
+  "schema": "yue2-v15-vae-v2-exploratory/1",
+  "note": "V2 = FAST + equal-shape tile batching (decode_tiles_stacked); exploratory only, 3 latents, start1, 2 reps. Not part of V0/V1 verdict.",
+  "latents": [
+    {
+      "id": "real_en_short_1717f",
+      "frames": 1717,
+      "v2_gpu_median_s": 0.724295,
+      "v2_gpu_seconds": [
+        0.722961,
+        0.725629
+      ],
+      "v2_first_call_seconds": 5.697032,
+      "v1_gpu_median_s_start1": 0.723399,
+      "v1_gpu_median_s_start2": 0.71897,
+      "v2_vs_v1_max_abs_error": 0.0,
+      "v2_vs_v1_bit_equal": true,
+      "v2_pcm24_sha256": "2cbc4dae6572280f88d0c950e30bcdc8104616f10e8f230dd3949587e200158c",
+      "v1_pcm24_sha256": "2cbc4dae6572280f88d0c950e30bcdc8104616f10e8f230dd3949587e200158c",
+      "v2_pcm24_bit_equal": true,
+      "v2_vs_v1_speed_ratio": 0.999
+    },
+    {
+      "id": "real_zh_long_5922f",
+      "frames": 5922,
+      "v2_gpu_median_s": 2.492718,
+      "v2_gpu_seconds": [
+        2.503075,
+        2.482361
+      ],
+      "v2_first_call_seconds": 5.037505,
+      "v1_gpu_median_s_start1": 2.488571,
+      "v1_gpu_median_s_start2": 2.482085,
+      "v2_vs_v1_max_abs_error": 5.334615707397461e-06,
+      "v2_vs_v1_bit_equal": false,
+      "v2_pcm24_sha256": "c28b0dca1738c1a96ade4b0ac6b853aeb970c75d080b5e0deb718ef6bd177705",
+      "v1_pcm24_sha256": "34e16213cedee3a1175c6f56356445ab02663d7148536d6c360720fbac4570d3",
+      "v2_pcm24_bit_equal": false,
+      "v2_vs_v1_speed_ratio": 0.998
+    },
+    {
+      "id": "boundary_1024",
+      "frames": 1024,
+      "v2_gpu_median_s": 0.414509,
+      "v2_gpu_seconds": [
+        0.411446,
+        0.417573
+      ],
+      "v2_first_call_seconds": 1.632072,
+      "v1_gpu_median_s_start1": 0.415012,
+      "v1_gpu_median_s_start2": 0.414583,
+      "v2_vs_v1_max_abs_error": 0.0,
+      "v2_vs_v1_bit_equal": true,
+      "v2_pcm24_sha256": "3f01efcd01e17923b86f0dbed60f6f61280b9b2a8b6c502a92395bed0f789dfc",
+      "v1_pcm24_sha256": "3f01efcd01e17923b86f0dbed60f6f61280b9b2a8b6c502a92395bed0f789dfc",
+      "v2_pcm24_bit_equal": true,
+      "v2_vs_v1_speed_ratio": 1.001
+    }
+  ],
+  "summary": {
+    "mean_v2_vs_v1_speed_ratio": 0.999,
+    "all_bit_equal": false,
+    "all_pcm24_equal": false,
+    "max_abs_error": 5.334615707397461e-06
+  }
+}

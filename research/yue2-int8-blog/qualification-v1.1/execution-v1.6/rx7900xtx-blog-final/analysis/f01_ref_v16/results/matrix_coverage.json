@@ -1,0 +1,411 @@
+{
+  "schema": "yue2-v16-f01-matrix-coverage/1",
+  "captured_2310": {
+    "calls": 2310,
+    "codes": 6164480,
+    "blocks": 48160,
+    "distinct_modules": 165,
+    "layers_present": 28,
+    "layer_min": 0,
+    "layer_max": 27,
+    "K": {
+      "2048": {
+        "modules": 140,
+        "calls": 1960,
+        "codes": 4014080
+      },
+      "6144": {
+        "modules": 25,
+        "calls": 350,
+        "codes": 2150400
+      }
+    },
+    "phase": {
+      "abc": {
+        "calls": 1320,
+        "codes": 3522560,
+        "blocks": 27520
+      },
+      "transition": {
+        "calls": 330,
+        "codes": 880640,
+        "blocks": 6880
+      },
+      "semantic": {
+        "calls": 660,
+        "codes": 1761280,
+        "blocks": 13760
+      }
+    },
+    "alias": {
+      "down": {
+        "calls": 350,
+        "modules": 25
+      },
+      "gate": {
+        "calls": 392,
+        "modules": 28
+      },
+      "k": {
+        "calls": 392,
+        "modules": 28
+      },
+      "o": {
+        "calls": 392,
+        "modules": 28
+      },
+      "q": {
+        "calls": 392,
+        "modules": 28
+      },
+      "up": {
+        "calls": 392,
+        "modules": 28
+      }
+    },
+    "module_list_2048": [
+      "0.gate",
+      "0.k",
+      "0.o",
+      "0.q",
+      "0.up",
+      "1.gate",
+      "1.k",
+      "1.o",
+      "1.q",
+      "1.up",
+      "10.gate",
+      "10.k",
+      "10.o",
+      "10.q",
+      "10.up",
+      "11.gate",
+      "11.k",
+      "11.o",
+      "11.q",
+      "11.up",
+      "12.gate",
+      "12.k",
+      "12.o",
+      "12.q",
+      "12.up",
+      "13.gate",
+      "13.k",
+      "13.o",
+      "13.q",
+      "13.up",
+      "14.gate",
+      "14.k",
+      "14.o",
+      "14.q",
+      "14.up",
+      "15.gate",
+      "15.k",
+      "15.o",
+      "15.q",
+      "15.up",
+      "16.gate",
+      "16.k",
+      "16.o",
+      "16.q",
+      "16.up",
+      "17.gate",
+      "17.k",
+      "17.o",
+      "17.q",
+      "17.up",
+      "18.gate",
+      "18.k",
+      "18.o",
+      "18.q",
+      "18.up",
+      "19.gate",
+      "19.k",
+      "19.o",
+      "19.q",
+      "19.up",
+      "2.gate",
+      "2.k",
+      "2.o",
+      "2.q",
+      "2.up",
+      "20.gate",
+      "20.k",
+      "20.o",
+      "20.q",
+      "20.up",
+      "21.gate",
+      "21.k",
+      "21.o",
+      "21.q",
+      "21.up",
+      "22.gate",
+      "22.k",
+      "22.o",
+      "22.q",
+      "22.up",
+      "23.gate",
+      "23.k",
+      "23.o",
+      "23.q",
+      "23.up",
+      "24.gate",
+      "24.k",
+      "24.o",
+      "24.q",
+      "24.up",
+      "25.gate",
+      "25.k",
+      "25.o",
+      "25.q",
+      "25.up",
+      "26.gate",
+      "26.k",
+      "26.o",
+      "26.q",
+      "26.up",
+      "27.gate",
+      "27.k",
+      "27.o",
+      "27.q",
+      "27.up",
+      "3.gate",
+      "3.k",
+      "3.o",
+      "3.q",
+      "3.up",
+      "4.gate",
+      "4.k",
+      "4.o",
+      "4.q",
+      "4.up",
+      "5.gate",
+      "5.k",
+      "5.o",
+      "5.q",
+      "5.up",
+      "6.gate",
+      "6.k",
+      "6.o",
+      "6.q",
+      "6.up",
+      "7.gate",
+      "7.k",
+      "7.o",
+      "7.q",
+      "7.up",
+      "8.gate",
+      "8.k",
+      "8.o",
+      "8.q",
+      "8.up",
+      "9.gate",
+      "9.k",
+      "9.o",
+      "9.q",
+      "9.up"
+    ],
+    "module_list_6144": [
+      "0.down",
+      "1.down",
+      "10.down",
+      "11.down",
+      "12.down",
+      "13.down",
+      "14.down",
+      "15.down",
+      "18.down",
+      "19.down",
+      "2.down",
+      "20.down",
+      "21.down",
+      "22.down",
+      "23.down",
+      "24.down",
+      "25.down",
+      "26.down",
+      "27.down",
+      "3.down",
+      "4.down",
+      "5.down",
+      "6.down",
+      "7.down",
+      "8.down"
+    ],
+    "missing_down_modules": [
+      "16.down",
+      "17.down",
+      "9.down"
+    ],
+    "aliases": {
+      "down": 25,
+      "gate": 28,
+      "k": 28,
+      "o": 28,
+      "q": 28,
+      "up": 28
+    },
+    "module_coverage_note": "165 distinct Int8H128Linear modules found (140 K=2048 q/k/o/gate/up + 25 K=6144 down; 28 down not quantised = 17.down,9.down,16.down and all *.v per v1.4 KEEP_BF16).",
+    "all_165_modules_covered": true
+  },
+  "prompt": {
+    "prompt_index": 187,
+    "slot": "B_p187_c0",
+    "lang": "en",
+    "eval_id": "201_en_df12cb59-020e-48ad-b4b4-00cafef215c7",
+    "abc_tokens": 2435,
+    "semantic_tokens": 6998,
+    "total_tokens": 9433,
+    "percentile_of_192_c0": 84.38,
+    "tertile_class": "long",
+    "tertile_bounds_tokens": [
+      6903.666666666667,
+      8180.0
+    ],
+    "lang_counts_192": {
+      "zh": 94,
+      "en": 98
+    },
+    "lyrics_chars": 1762
+  },
+  "extension_4_requests": {
+    "labels": [
+      {
+        "slot": "B_p031_c0",
+        "label": "zh_short",
+        "tokens": 5560,
+        "percentile": 9.9,
+        "tertile_class": "short",
+        "lyrics_chars": 324
+      },
+      {
+        "slot": "B_p022_c0",
+        "label": "zh_long",
+        "tokens": 9402,
+        "percentile": 83.9,
+        "tertile_class": "long",
+        "lyrics_chars": 2626
+      },
+      {
+        "slot": "B_p120_c0",
+        "label": "en_short",
+        "tokens": 9551,
+        "percentile": 84.9,
+        "tertile_class": "long",
+        "lyrics_chars": 756
+      },
+      {
+        "slot": "B_p101_c0",
+        "label": "en_long",
+        "tokens": 9324,
+        "percentile": 82.8,
+        "tertile_class": "long",
+        "lyrics_chars": 2997
+      }
+    ],
+    "recorded_from_partial_log": [
+      {
+        "slot": "B_p031_c0",
+        "label": "zh_short",
+        "calls": 2310,
+        "codes": 6164480,
+        "corrected_code_mismatch": 1,
+        "old_code_mismatch": 728
+      },
+      {
+        "slot": "B_p022_c0",
+        "label": "zh_long",
+        "calls": 2310,
+        "codes": 6164480,
+        "corrected_code_mismatch": 0,
+        "old_code_mismatch": 707
+      },
+      {
+        "slot": "B_p120_c0",
+        "label": "en_short",
+        "calls": 2310,
+        "codes": 6164480,
+        "corrected_code_mismatch": 0,
+        "old_code_mismatch": 797
+      },
+      {
+        "slot": "B_p101_c0",
+        "label": "en_long",
+        "calls": 2310,
+        "codes": 6164480,
+        "corrected_code_mismatch": 0,
+        "old_code_mismatch": 864
+      }
+    ],
+    "captured_inputs_available": false,
+    "status": "UNMEASURED for oracle: captured_x arrays were never written (v1.5 partial run crashed before save); only aggregate counts exist.",
+    "label_caveat": "en_short B_p120_c0 tokens=9551 (p84.9) lyrics_chars=756; labels do not equal token-length classes; see label_caveat."
+  },
+  "length_definition": "tertile of total token count (abc+semantic) over 192 B c0 prompts; short<=q33, medium<=q66, long>q66; informational only (not a preregistered threshold).",
+  "synthetic_matrix": {
+    "cases": 126,
+    "codes": 403968,
+    "blocks": 3156,
+    "categories": [
+      "structural",
+      "tiny_clamp",
+      "extremes",
+      "quant_boundary",
+      "rounding_tie",
+      "random_stress"
+    ],
+    "reference_outputs": "results/matrix_reference_outputs.npz"
+  },
+  "matrix_cells": [
+    {
+      "dimension": "original 2310 calls",
+      "status": "MEASURED",
+      "n": "2310 calls / 6,164,480 codes / 48,160 blocks"
+    },
+    {
+      "dimension": "existing extension 4 requests",
+      "status": "UNMEASURED (inputs not saved; v1.5 aggregate counts only)"
+    },
+    {
+      "dimension": "165 modules K=2048/K=6144",
+      "status": "MEASURED (captured): 140 K=2048 + 25 K=6144 = 165"
+    },
+    {
+      "dimension": "zh/en",
+      "status": "en MEASURED (p187); zh UNMEASURED (no captured inputs; extension zh_short/zh_long logs only)"
+    },
+    {
+      "dimension": "ABC/Semantic",
+      "status": "MEASURED: abc 1320 calls, transition 330, semantic 660 (captured p187)"
+    },
+    {
+      "dimension": "short/medium/long",
+      "status": "long MEASURED (p187 9433 tok, p84); short+medium UNMEASURED for oracle (extension only logs)"
+    },
+    {
+      "dimension": "all-zero",
+      "status": "MEASURED (synthetic: zeros_2048/6144)"
+    },
+    {
+      "dimension": "tiny/near-min",
+      "status": "MEASURED (synthetic: subnormal_min, min_normal, nearzero, threshold_below/above, amax_clamp below/above)"
+    },
+    {
+      "dimension": "+/-extremes",
+      "status": "MEASURED (synthetic: +-100, +-1e4, +-1e30, alt, outlier, wide range incl. big-int fallback)"
+    },
+    {
+      "dimension": "quantization boundary",
+      "status": "MEASURED (synthetic: linspace, near-integer boundary, +-127 amax boundary)"
+    },
+    {
+      "dimension": "halfway rounding/RNE stress",
+      "status": "MEASURED (synthetic: 638 exact .5 ties, 0 RNE violations; 8 tie + 8 near-tie blocks)"
+    },
+    {
+      "dimension": "fixed-seed random stresses",
+      "status": "MEASURED (synthetic: 50 cases, 196,608 codes)"
+    }
+  ],
+  "label_caveat": "The 4 extension labels (zh_short/zh_long/en_short/en_long) are v1.5 labels recorded in INT8_NUMERICS_RCA.md. They are not reproduced by token-length tertiles: en_short B_p120_c0 has 9551 total tokens (p84.9 = long by tokens) but only 756 lyrics chars (short lyrics); it is a short-lyrics / long-audio prompt. No authoritative short/medium/long definition was found in the F01 prereg. We report both the v1.5 label and measured token/lyrics lengths; treat labels as v1.5 names only."
+}

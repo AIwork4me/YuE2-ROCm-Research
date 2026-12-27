@@ -1,0 +1,82 @@
+{
+  "schema": "yue2-v16-f03-b2-preregistration/1",
+  "frozen_utc": "2026-12-27T04:18:10Z",
+  "status": "FROZEN_BEFORE_B2_MEASUREMENT",
+  "owner": "f03-b2 (F03 B2 kernel candidate)",
+  "inherited_from": [
+    "F/PREREGISTRATION_V16.json (f01 candidate gates, f02 replay gates, f03 production decision)",
+    "F/analysis/f02_v16/PREREGISTRATION_V16_F02.json (replay metric definitions, primary trajectory B_p187_c0, 9435 steps, sequence_sha256 d2df21db...)",
+    "F/analysis/f01_ref_v16/results/oracle_vs_exact_2310_full_summary.json (already-published F01 oracle result: R_exact double-rounding bug, 25 code / 64 rot / 10 block diffs)"
+  ],
+  "background": {
+    "b1": "B1 (fp64 butterfly) is bit-identical to v1.5 R_exact on the 2310-call capture and the 9435-step replay. F01 R_oracle independently proved R_exact's torch float64->bfloat16 path rounds via float32 (double rounding): 64 rot_u16 diffs -> 25 code diffs / 10 blocks / 10 calls on the 2310 capture, max scale rel diff 0.00534759 (limit 1e-6), max dequant rel L2 0.00076851 (limit 1e-4). B1 inherits this."
+  },
+  "candidate": {
+    "name_prefix": "yue2_int8_block_gemv_b2",
+    "description": "B1 with ONLY the fp64->bf16 rounding replaced by true single RNE directly from the binary64 value; no other arithmetic, launch configuration, scale, division, integer rounding, clamp, GEMV kernel, or wrapper change.",
+    "base_source": "F/analysis/f01_v16/csrc/block_int8_gemv_b1.cu",
+    "base_source_sha256": "f4036ff93eb2f8d8ef3f34c1ac0f5acdf41148dd4cdff7eba89187a4d14531a3",
+    "only_statement_delta": "B1: rotated_bf16 = float(bf16(float(buf[cur][t] * double(hcoeff))));  B2: rot64 = buf[cur][t] * double(hcoeff); bits = f64_to_bf16_rne_bits(rot64); rotated_bf16 = bf16_bits_to_float(bits).",
+    "rounding_rule": {
+      "contract": "round-to-nearest-even of the exact binary64 value to bfloat16; one rounding step only (never via float32)",
+      "normal": "keep top 8 significant bits of the 53-bit significand, round at bit 45 with RNE; carry 256->128 increments exponent; E>127 -> +-inf",
+      "subnormal_bf16": "round in units of 2^-133 with RNE; value rounding up to 128 units becomes the smallest normal 0x0080",
+      "zero": "signed zero preserved",
+      "inf_nan": "inf preserved; NaN -> quiet NaN (no NaN expected in the frozen inputs)",
+      "note": "This is the same rounding rule as F01 R_oracle r_oracle._f64_magnitude_to_bf16_u16 (normal path) extended to bf16 subnormal/underflow/overflow."
+    },
+    "builds": [
+      "clean: same exported symbols as B1 (linear, quantize_act_h128), no audit counters",
+      "audit: same math + device-side dispatch counters [quant_blocks, quant_launches, gemv_blocks, gemv_launches], b2_audit_read/b2_audit_reset, plus validation-only b2_quantize_act_h128_rot returning rotated bf16 u16 bits"
+    ],
+    "unchanged": [
+      "H128 fp64 Sylvester butterfly order (strides 1..64, double buffer)",
+      "hcoeff = float(bf16(1/sqrt(128))) = 181/2048 = 0.08837890625",
+      "amax/scale: fmaxf(amax,1e-8f)/127.0f",
+      "qf=rotated_bf16/scale; __float2int_rn; clamp [-127,127]",
+      "GEMV int8 dp4a block-scale kernel (byte-identical to B1)"
+    ]
+  },
+  "hypotheses_pre_registered": {
+    "H1_capture_rot": "B2 rot_u16 == R_oracle rot_u16 on all 6,164,480 captured values of the 2310 calls (0 diff), fixing all 64 B1/R_exact diffs",
+    "H2_capture_quant": "B2 codes == R_oracle codes and scale == R_oracle scale exactly on 2310 calls -> all four activation thresholds pass with exact equality (scale rel 0, code agreement 1, max abs diff 0, dequant rel L2 0)",
+    "H3_capture_vs_exact": "B2 vs R_exact reproduces the published R_oracle-vs-R_exact discrepancy exactly (25 code mismatches / 10 calls; scale max rel 0.00534759; dequant rel L2 max 0.00076851 -> FAIL against R_exact on the frozen thresholds); B2 is NOT expected to pass R_exact, it is expected to be the corrected arithmetic",
+    "H4_matrix": "B2 matches oracle_codes/oracle_scale and oracle rot_u16 on all 126 synthetic cases (3156 blocks, 403,968 codes) with 0 mismatch; all measured threshold criteria pass (row-level aggregate)",
+    "H5_replay": "B2 full 9435-step forced replay (B_p187_c0, exact sequence) vs R_exact differs from step ~27+ where the first oracle-vs-exact quantization discrepancy fires; top1 agreement and relative L2 are measured against the frozen f02 replay thresholds (top1>=0.99, relative_l2_max<=0.01); report first divergence and whether greedy sequence changes. No assumption about equality with R_exact is made.",
+    "H6_latency": "B2 quant kernel latency (CUDA events, K=2048 and K=6144) is compared to B1 clean and B0 quant kernels: report ratio and per-call delta; adoption is not recommended if B2 shows a material regression (>5% quant kernel or >2% median AR step)."
+  },
+  "thresholds_frozen": {
+    "source": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only/environment/kernel_tolerance.json",
+    "sha256": "c5624b4910beb15123f66f4d60a665970f5d877e9d8b3e19fea7e7d4ada1bfd2",
+    "scale_relative_diff_max": 0.000001,
+    "quant_code_exact_agreement_min": 0.999,
+    "quant_code_max_abs_diff": 1,
+    "dequant_relative_l2_max": 0.0001,
+    "gemv_bf16_output_exact_agreement_min": 0.99,
+    "gemv_relative_l2_max": 0.001,
+    "forced_replay_rb_top1_agreement_min": 0.99,
+    "forced_replay_rb_relative_l2_max": 0.01,
+    "rule": "inherited verbatim; no relaxation; the v1.5 FAIL against R_exact stays in the record"
+  },
+  "comparisons": {
+    "primary_oracle_target": "R_oracle (independent exact mathematical contract, true single RNE bf16)",
+    "also_reported": [
+      "B2 vs R_exact (v1.5 accepted reference, implemented with double rounding)",
+      "B2 vs B1",
+      "B2 vs B0",
+      "B1 vs R_oracle (inherited)"
+    ],
+    "activation_metrics": "F/analysis/f01_ref_v16/checks.py definitions verbatim: code_exact_agreement, code_max_abs_diff, scale_max_rel_diff, dequant_relative_l2_max (per activation, max over calls)",
+    "matrix": "F/analysis/f01_ref_v16/results/matrix_reference_outputs.npz fields x_u16 (off), oracle_codes, oracle_scale, names, categories, K; 126 cases; compare actual B2 GPU outputs to oracle_codes/oracle_scale",
+    "rot_check": "audit b2_quantize_act_h128_rot rot_u16 vs oracle rot_u16, elementwise exact, both capture and matrix",
+    "replay": "B_p187_c0 9435-step forced replay with B2 audit extension loaded as the only loaded INT8 extension; compare logits/top_rows to F/analysis/f04/forced_replay/R (R_exact) with the F02 compare metric definitions (top1 agreement, top5 overlap, per-step relative L2, max abs, first divergence, phase/window, near-tie)",
+    "microbench": "CUDA-event timing of quantize_act_h128 for K=2048 (16 blocks) and K=6144 (48 blocks), B0 cached extension vs B1 clean vs B2 clean, fixed random bf16 input, warmup excluded, report median/mean/p10/p90 over >=200 reps after >=50 warmup"
+  },
+  "decision_input_rule": "Report numeric PASS/FAIL vs R_oracle and vs R_exact separately using the frozen thresholds; report replay outcome vs R_exact; report latency/regression; state whether adoption is warranted given it may require full 384 regeneration (F09 rule). Recommendation only; no production change is made by F03.",
+  "no_post_hoc": "No thresholds changed, no samples dropped, no optional stopping; all runs and their raw outputs are listed with hashes.",
+  "inputs_hashes_expected": {
+    "captured_x_u16": "34a0cf8f914a98e938bbcac97b02e1a45d9e85d9a54f5c61393aeb8a9bd66c00",
+    "per_activation2": "d3a511972727f0e9a295a8d3ce2199f29f0b8b659914978ea56b2a5230c4a1bb",
+    "matrix_reference_outputs": "computed at verification time from F/analysis/f01_ref_v16/results/matrix_reference_outputs.npz"
+  }
+}

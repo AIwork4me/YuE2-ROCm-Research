@@ -1,0 +1,8 @@
+order,stage_id,stage_label,detail,share_of_client_wall_pct,seconds,evidence
+0,prompt,Prompt: text + lyrics + style,HTTP request input; tokenizer prompt; not a timed stage in the generation ledger,,,INPUT
+1,abc,ABC symbolic plan — AR decode,HIP Graph step graph; DeepSelect top-k; FlashAttention; 165 INT8 linear layers,14.521184308357853,11815.094513006916,yue2_timing.abc.seconds
+2,semantic,Semantic acoustic tokens (25 Hz) — AR decode,HIP Graph step graph; DeepSelect top-k; FlashAttention; 165 INT8 linear layers,52.668434712607464,42853.42853360995,yue2_timing.semantic.seconds
+3,nar,NAR flow matching — 32 midpoint steps,64 velocity replays per request (2 per ODE step); NAR velocity graph,28.87599680854925,23494.821373070045,yue2_stage_seconds.yue2_nar_seconds
+4,vae_decode,Legacy VAE decode — FP32,"core 1024, halo 16; V1 fast path (MIOPEN_FIND_MODE=FAST) in v1.5 timing",3.7706628570637584,3067.982410170997,yue2_stage_seconds.yue2_vae_decode_seconds
+5,vae_write,48 kHz stereo WAV → PCM24 FLAC write,audio write to disk,0.06959551533813615,56.626069467917205,yue2_stage_seconds.yue2_vae_write_seconds
+6,other,Other / HTTP overhead,client_wall_s − (ABC + Semantic + NAR + VAE decode + VAE write),0.09412579808352742,76.5850206741743,residual

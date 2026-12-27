@@ -1,0 +1,272 @@
+{
+  "schema": "yue2-v16-f03-b2-decision-input/1",
+  "created_utc": "2026-12-27T04:42:00Z",
+  "owner": "f03-b2",
+  "task_id": "task-8",
+  "status": "COMPLETE",
+  "recommendation": "NOT_ADOPTED",
+  "recommendation_text": "Do not adopt B2. B2 is mathematically exact against the independent R_oracle (0 code/scale/rot diffs on the 2310 capture and the 126-case matrix) but FAILS the frozen forced-replay thresholds against R_exact (top1 0.973079 < 0.99; relative_l2_max 0.061319 > 0.01; first logit diff step 4; first top1 divergence 258; 254 top1 mismatches; greedy sequence changed). B1 remains the only candidate bit-identical to R_exact (9435/9435 steps, 0 difference). Lead decision: keep B0 production; no candidate passes both reference semantics, so report the Pareto trade-off. Adopting B2 would also require a full new B-only 384-candidate generation and all four metrics (F09 rule).",
+  "references": {
+    "preregistration": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f03_v16/PREREGISTRATION_V16_F03_B2.json",
+    "build_manifest": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f03_v16/B2_BUILD_MANIFEST.json",
+    "quant_verify": ".../analysis/f03_v16/B2_QUANT_VERIFY.json",
+    "synthetic_matrix_verify": ".../analysis/f03_v16/B2_SYNTHETIC_MATRIX_VERIFY.json",
+    "microbench": ".../analysis/f03_v16/B2_MICROBENCH.json",
+    "microbench_interleaved": ".../analysis/f03_v16/B2_MICROBENCH_INTERLEAVED.json",
+    "replay_compare": ".../analysis/f03_v16/B2_REPLAY_VS_REXACT.json",
+    "replay_compare_csv": ".../analysis/f03_v16/B2_REPLAY_VS_REXACT.csv",
+    "replay_worker": ".../analysis/f03_v16/forced_replay/B2_audit/worker_result.json",
+    "report": ".../V16_F03_B2_REPORT.md"
+  },
+  "candidate": {
+    "name_clean": "yue2_int8_block_gemv_b2_clean_bcd9ba18",
+    "name_audit": "yue2_int8_block_gemv_b2_audit_a4f5d11d",
+    "source_sha256_clean": "bcd9ba185ab3fa24749886e1529cc92ee945b96c89e09bd269f066157416c162",
+    "source_sha256_audit": "a4f5d11d5069c6f0c36e913c55112b31fc5fe3f23d60912e9a83b1affc6c06be",
+    "so_sha256_clean": "1407056d9a83e53660dd41e31b8cfc5023d8288d3c2c3d8b5703706d2278b47c",
+    "so_sha256_audit": "85ef4f155c48974155749c15968cc82bc8d0b6118c5cdd92057a00ea0ade79e6",
+    "only_delta_from_B1": "fp64 butterfly result rounded to bf16 by TRUE single RNE directly from the binary64 value (f64_to_bf16_rne_bits); B1 went float64 -> float32 -> bf16. No other arithmetic, dispatch or GEMV change.",
+    "unchanged_from_B1": [
+      "fp64 Sylvester butterfly order",
+      "hcoeff 181/2048",
+      "amax/scale fmaxf(amax,1e-8f)/127.0f",
+      "randint rounding and clamp",
+      "GEMV dp4a kernel (source-identical)"
+    ]
+  },
+  "verdicts": {
+    "activation_quant_vs_R_oracle_2310": {
+      "verdict": "PASS",
+      "rows": 2310,
+      "codes": 6164480,
+      "blocks": 48160,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0,
+      "dequant_relative_l2_max": 0,
+      "thresholds": {
+        "scale_relative_diff": true,
+        "quant_code_exact_agreement": true,
+        "quant_code_max_abs_diff": true,
+        "dequant_relative_l2": true
+      }
+    },
+    "activation_quant_vs_R_exact_2310": {
+      "verdict": "FAIL",
+      "code_mismatch": 25,
+      "code_exact_agreement": 0.9999959445078903,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.005319146366074071,
+      "dequant_relative_l2_max": 0.0007684970481389563,
+      "mismatched_calls": [
+        512,
+        620,
+        983,
+        1043,
+        1084,
+        1523,
+        1644,
+        1645,
+        1903,
+        2138
+      ],
+      "mismatched_blocks": [
+        10676,
+        12907,
+        20509,
+        21770,
+        22635,
+        31765,
+        34281,
+        34297,
+        39697,
+        44565
+      ],
+      "thresholds": {
+        "scale_relative_diff": false,
+        "quant_code_exact_agreement": true,
+        "quant_code_max_abs_diff": true,
+        "dequant_relative_l2": false
+      },
+      "note": "identical discrepancy set to oracle vs R_exact (R_exact double rounding); R_exact vs B1 remains 0."
+    },
+    "rot_u16_exact_vs_R_oracle": {
+      "verdict": "PASS",
+      "values_checked": 6164480,
+      "diff_elements": 0,
+      "diff_blocks": 0,
+      "diff_calls": [],
+      "note": "measured from audit-only b2_quantize_act_h128_rot (same kernel + rotated-bit output), compare to oracle rot_u16"
+    },
+    "synthetic_matrix_vs_R_oracle": {
+      "verdict": "PASS",
+      "cases": 126,
+      "codes": 403968,
+      "blocks": 3156,
+      "code_mismatch": 0,
+      "scale_bit_mismatch": 0,
+      "rot_u16_diff_elements": 0,
+      "cases_passing_all_measured_thresholds": 126,
+      "cases_failing": [],
+      "aggregate": {
+        "scale_max_rel_diff": 0,
+        "code_exact_agreement": 1,
+        "code_max_abs_diff": 0,
+        "dequant_relative_l2_max": 0
+      }
+    },
+    "synthetic_matrix_vs_R_exact": {
+      "verdict": "FAIL (dequant only)",
+      "code_mismatch": 2,
+      "dequant_relative_l2_max": 0.000580438083,
+      "scale_max_rel_diff": 0,
+      "note": "same 2 mismatches as oracle-vs-exact; dequant limit 1e-4"
+    },
+    "dispatch_audit": {
+      "verdict": "PASS",
+      "capture": {
+        "quant_blocks": 48160,
+        "quant_launches": 2310,
+        "gemv_blocks": 0,
+        "gemv_launches": 0,
+        "expected_exact": true,
+        "audit_vs_clean_mismatch": 0
+      },
+      "matrix": {
+        "quant_blocks": 3156,
+        "quant_launches": 126,
+        "expected_exact": true
+      },
+      "replay": {
+        "quant_blocks": 24000096,
+        "quant_launches": 1028306,
+        "gemv_blocks": 317586176,
+        "gemv_launches": 1556610,
+        "identical_to_B1_replay": true
+      },
+      "isolation": {
+        "b0_extension_in_proc_maps": false,
+        "b2_extension_in_proc_maps": true
+      }
+    },
+    "forced_replay_vs_R_exact_9435": {
+      "verdict": "FAIL",
+      "steps": 9435,
+      "vocab": 184704,
+      "top1_agreement": 0.9730789613142554,
+      "top1_mismatch_count": 254,
+      "top5_overlap_mean": 0.970386857445681,
+      "relative_l2_mean": 0.008267961724078478,
+      "relative_l2_median": 0.006782732947939889,
+      "relative_l2_p95": 0.01815546426626354,
+      "relative_l2_max": 0.06131889699887462,
+      "max_abs_diff_max": 0.685302734375,
+      "first_nonzero_logit_diff": 4,
+      "first_top1_divergence": 258,
+      "greedy_sequence_equal": false,
+      "greedy_sequence_sha256_B2": "6e352d83c0dcefb93e9bb83b7b8f0af82b52fba6b6259b97e5e2c45a0338e7a8",
+      "greedy_sequence_sha256_R_exact_B1": "a456b7aaa79716d99b05036493ee88638c28843bf4b29b3b999791998b000198",
+      "thresholds": {
+        "top1_agreement_ok": false,
+        "relative_l2_ok": false,
+        "PASS": false
+      },
+      "by_phase": {
+        "abc": {
+          "n": 2435,
+          "top1_agreement": 0.997125,
+          "relative_l2_max": 0.061319
+        },
+        "transition": {
+          "n": 2,
+          "top1_agreement": 1,
+          "relative_l2_max": 0.016724
+        },
+        "semantic": {
+          "n": 6998,
+          "top1_agreement": 0.964704,
+          "relative_l2_max": 0.051861
+        }
+      },
+      "top1_mismatch_by_phase": {
+        "abc": 7,
+        "semantic": 247
+      },
+      "context_for_comparison": {
+        "B0_vs_R_exact_F02": {
+          "top1_agreement": 0.9774244833068363,
+          "relative_l2_max": 0.0597325918499683,
+          "first_nonzero": 27,
+          "first_top1": 728,
+          "top1_mismatch_count": 213
+        },
+        "B1_vs_R_exact": {
+          "top1_agreement": 1,
+          "relative_l2_max": 0,
+          "first_nonzero": null
+        }
+      }
+    },
+    "performance": {
+      "verdict": "NO REGRESSION (within noise)",
+      "quant_kernel_first_run_median_us": {
+        "K2048": {
+          "B0": 7.026,
+          "B1": 5.868,
+          "B2": 6.616
+        },
+        "K6144": {
+          "B0": 6.506,
+          "B1": 6.679,
+          "B2": 6.41
+        }
+      },
+      "quant_kernel_interleaved_median_us": {
+        "K2048": {
+          "B0": 5.888,
+          "B1": 5.906,
+          "B2": 5.815
+        },
+        "K6144": {
+          "B0": 5.95,
+          "B1": 5.998,
+          "B2": 5.634
+        }
+      },
+      "quant_kernel_interleaved_ratio_vs_B1": {
+        "K2048": 0.985,
+        "K6144": 0.939
+      },
+      "ar_step_median_s": {
+        "B0": 0.0191125,
+        "B1": 0.0192085,
+        "B2": 0.0192105
+      },
+      "ar_step_mean_s": {
+        "B1": 0.0192401934492262,
+        "B2": 0.019225150519397924
+      },
+      "note": "quant kernel is launch-overhead dominated (~5-7 us/launch); interleaved randomized-order 45 rounds x 100-launch batches; B2 shows no measurable penalty; AR step median same as B1 (19.21 ms)."
+    }
+  },
+  "reference_semantics_conflict": "The frozen PREREGISTRATION_V16 text says R_exact applies 'one RNE bf16 round', but the v1.5 R_exact implementation (torch float64->bfloat16) rounds through float32 (F01 oracle finding). R_oracle implements the written contract exactly (true single RNE). B2 implements the written contract and matches R_oracle exactly; but vs the accepted v1.5 implementation R_exact it reproduces the oracle-vs-exact discrepancy and FAILS the frozen activation + replay thresholds. No candidate passes both reference semantics: B1 satisfies R_exact bit-exactly (and fails R_oracle as R_exact does); B2 satisfies R_oracle exactly (and fails R_exact).",
+  "adoption": {
+    "adopted": false,
+    "production_kept": "B0 (lead decision 2026-12-27, after F03 input)",
+    "requires_if_ever_adopted": [
+      "reference semantics amendment documenting R_oracle as the corrected contract (R_exact double-rounding bug).",
+      "per F09: full new B-only 384-candidate generation and all four metric evaluations; do not transfer old B0/B1 scores.",
+      "re-run of F02 forced replay + independent validation trajectories and repeatability arms against the corrected semantics.",
+      "GEMV metrics with B2-quantized inputs (GEMV kernel is byte-identical to B1; F01 B1_GEMV_VERIFY 165 modules bit-exact vs blockwise f64 reference)."
+    ],
+    "estimated_cost": "full 384 regeneration + four-metric scoring (not run; F03 only reports recommendation)."
+  },
+  "not_done": [
+    "optional independent torch single-RNE reference replay was not run (lead requested no more long GPU jobs after B2 replay result).",
+    "B2 independent validation trajectories (B_p185_c1, B_p042_c0, B_p090_c0) and repeatability arms not run.",
+    "B2 not tested on F01 extended capture (4 slots, 9240 calls); only the frozen 2310 capture and 126-case matrix were required and run.",
+    "B2-specific GEMV numeric re-measurement not run (GEMV code identical to B1; F01 B1 GEMV verify exists).",
+    "no production source or binary changed; no 384 regeneration performed."
+  ]
+}

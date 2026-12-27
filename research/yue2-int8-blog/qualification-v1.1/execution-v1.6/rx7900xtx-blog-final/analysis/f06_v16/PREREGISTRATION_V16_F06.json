@@ -1,0 +1,288 @@
+{
+  "schema": "yue2-v16-f06-native-anomaly-preregistration/1",
+  "status": "FROZEN_BEFORE_NEW_V16_GPU_MEASUREMENTS",
+  "frozen_utc": "2026-12-27T04:08:00Z",
+  "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+  "workstream": "F06",
+  "owner": "f06-native",
+  "shared_task": "task-4",
+  "evidence_root": "F = /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
+  "lineage": {
+    "v15_native_ledger": "E/asr_repeats_native_B.jsonl (copied byte-identical to F/asr_repeats_native_B.jsonl; sha256 below)",
+    "v15_native_report": "F/NATIVE_PER_QUALIFICATION.json, F/NATIVE_PER_RUN_LOG.md",
+    "v15_prereg": "F/analysis/f05/NATIVE_VLLM_PREREG.md (sha256 9a558e96a4a2a4a5cda1a051fa65ccf530f8ab7b0b1749c69c60b13f7e4f9fa2)",
+    "evaluator": "wsb_eval_rocm/vendor/historical_per.py PerScorer + edit_distance; qwen_asr.inference.utils.parse_asr_output",
+    "rule": "Frozen v1.5 records and E/D are read-only. All v1.6 sensitivity outputs go to F/analysis/f06_v16/ only. No frozen record is edited or overwritten."
+  },
+  "inputs_sha256": {
+    "asr_repeats_native_B.jsonl": "51c00f91c285b3704e799590d06231b11a0408bc7058797de8c7afd1199c8733",
+    "candidate_scores_B.csv": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
+    "asr_native_per_candidates.csv": "0beee8182a6d34f999e3af313dc46ca083faaf2a8f35721e8bb8a1bcf5c9e5e1",
+    "selected_192_B.csv": "4a45a0293db63285538235efcc3a5fa473b37507197a3b3fd70ff8cb58235cde",
+    "analysis/f05/native_wavs_manifest.json": "15c1844fdbf85a8fd1a42676dd3b912b3e87f5a20598da322799d9b6eede7863",
+    "analysis/f05/native_raw_gen.jsonl": "5e1b361f88b8ef53ddc27ebd6b5238ad9c2a1ef77a43fd56033a6e180c8da580",
+    "analysis/f05/native_tasks.jsonl": "b58240c841a09978fcacf954eb513448389c82bc04d5c400d6c628330a6dbc92",
+    "analysis/f05/native_per_report.json": "b9daafd8b7c7b3060045c7327565bb4a4055f61c2245efdcc512e52753ec4579",
+    "analysis/f05/native_engine_info.json": "7e96ad3b1028dfffbdce9a6bfbb0d37edb184630501f4061f224285c9d6ed7d0",
+    "analysis/f05/runtime_fingerprint.json": "0cf5b6a3a409f2f9f15b3f25fe2b7132733633525c4ac6bd4e37727f07a821d6",
+    "NATIVE_PER_QUALIFICATION.json": "73d7599e8d6db8ea3b6487ddefca7ae04f4f814548e8106169c63477f45c8dac",
+    "PREREGISTRATION_V16.json": "1bdf8909e9e06bbd63e004d8d28d72f554bc9609aa4c7f18cfb566faf31e7f6c"
+  },
+  "frozen_protocol_summary": {
+    "backend": "native-vllm-rocm101-0.36.0",
+    "engine": "vLLM 0.36.0+rocm101 V1, LLM.generate offline, Qwen3ASRForConditionalGeneration, dtype bfloat16",
+    "runtime": "/home/rocm/yue2-int8-blog-1.4/runtime-vllm101/venv/bin/python (Python 3.14.0rc3, torch 2.14.0+rocm10.1.0, HIP 7.16.26385, ROCm 10.1.0)",
+    "model_snapshot": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm/evaluation_models/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5",
+    "llm_kwargs": {
+      "dtype": "bfloat16",
+      "gpu_memory_utilization": 0.85,
+      "max_model_len": 16384,
+      "max_num_seqs": 1,
+      "seed": 0,
+      "enforce_eager": false,
+      "limit_mm_per_prompt": {
+        "audio": 1
+      },
+      "enable_prefix_caching": false,
+      "disable_log_stats": false,
+      "kv_cache_memory_bytes": 2500000000
+    },
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 4096,
+      "language": null,
+      "context": ""
+    },
+    "prompt_variant": "sdk",
+    "prompt_sha256": "0f4c636e27aa9873c9cfdec51e4bebde56f2b7ee7f466b209f9225fcdfe3b52d",
+    "prompt": "<|im_start|>system\\n<|im_end|>\\n<|im_start|>user\\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\\n<|im_start|>assistant\\n",
+    "audio": "F/../runtime-vllm101/f05_wavs/<slot>.npy = qwen_asr normalize_audios(eval_views/B/<slot>/audio.flac) 16 kHz mono float32; chunks=1 for all 384 (MAX_ASR_INPUT_SECONDS=1200; max audio 359.999 s)",
+    "scoring": "qwen_asr.inference.utils.parse_asr_output(raw_text, None) -> (language, text); text -> historical_per.PerScorer.tokens(); edits=edit_distance(hyp,reference_tokens); per=edits/reference_phonemes; truncated=(finish_reason=='length'); empty=(len(tokens)==0)",
+    "repeats": "384 slots x 4 repeats = 1536; all 4 repeats bit-identical (text, token ids, per) for 384/384"
+  },
+  "frozen_anomaly_enumeration": {
+    "derived_from": "F/asr_repeats_native_B.jsonl (1536 rows), cross-checked with F/asr_native_per_candidates.csv and F/candidate_scores_B.csv",
+    "counts": {
+      "slots": 384,
+      "repeats": 1536,
+      "truncated_repeats": 32,
+      "truncated_slots_4of4": 8,
+      "empty_repeats": 16,
+      "empty_slots": 4,
+      "finish_reason_stop": 1504,
+      "finish_reason_length": 32,
+      "eos_true": 1504,
+      "eos_false": 32
+    },
+    "truncated_4of4_slots": [
+      "B_p012_c0",
+      "B_p053_c0",
+      "B_p090_c0",
+      "B_p101_c0",
+      "B_p103_c0",
+      "B_p105_c1",
+      "B_p135_c0",
+      "B_p139_c1"
+    ],
+    "empty_slots": [
+      "B_p120_c0",
+      "B_p120_c1",
+      "B_p125_c1",
+      "B_p188_c1"
+    ],
+    "empty_definition": "hyp_phonemes==0 for all 4 repeats; raw_text='language None<asr_text>'; generated_tokens=4; finish_reason=stop; eos=true",
+    "selected_cohort": {
+      "definition": "candidate_scores_B.csv selected==True (192 rows; equals selected_192_B.csv slot set)",
+      "truncated_selected": [
+        "B_p103_c0",
+        "B_p139_c1"
+      ],
+      "empty_selected": [
+        "B_p120_c0"
+      ],
+      "evidence": "2 truncated + 1 empty selected-cohort cases, matching mission statement"
+    },
+    "no_partial_truncation": true
+  },
+  "baseline_observations_used_only_for_design": {
+    "frozen_all4_truncated_summary": "all 4 repeats identical; generated_tokens=4096 exactly; eos=false; finish_reason=length",
+    "frozen_empty_summary": "all 4 repeats identical: token ids [11528,2240,151704,151645] = 'language None<asr_text>'; generated_tokens=4; finish_reason=stop; eos=true; language=''",
+    "frozen_per_of_8_truncated": {
+      "B_p012_c0": 0.313485,
+      "B_p053_c0": 0.137291,
+      "B_p090_c0": 10.691729,
+      "B_p101_c0": 0.631324,
+      "B_p103_c0": 0.198423,
+      "B_p105_c1": 0.987626,
+      "B_p135_c0": 13.395652,
+      "B_p139_c1": 0.040217
+    },
+    "frozen_per_of_4_empty": 1,
+    "nontruncated_generated_tokens_max": 794,
+    "nontruncated_generated_tokens_p99": 734,
+    "reference_token_count_range": "all 384 reference lyrics: 164..815 tokens (of the 12 anomalies: 180..758)",
+    "text_vs_raw": "parse_asr_output applies detect_and_fix_repetitions(threshold=20) before scoring (qwen_asr SDK behaviour). The long loops of p090_c0 (period 72 chars) and p135_c0 (period 21 chars) are NOT collapsed; the other 6 truncated outputs are collapsed to the loop prefix.",
+    "note": "these are descriptive facts from the frozen ledger only; no v1.6 GPU outcome has been observed at freeze time"
+  },
+  "hypotheses": [
+    {
+      "id": "H1_MODEL_LOOP",
+      "statement": "the 8 all-4-truncated slots are deterministic greedy decoder repetition loops that hit the frozen 4096-token cap; not audio-preprocessing/prompt failure; not a stochastic flake",
+      "predictions": "E0 exact replay 48/48; S1 8192 still length; S4 repetition detection triggers early; S2 chunking interrupts loop"
+    },
+    {
+      "id": "H2_CAP_TOO_SMALL",
+      "statement": "the frozen max_tokens=4096 is too small for legitimate transcript length",
+      "predictions": "nontruncated generated tokens would approach 4096 and reference token counts would exceed 4096; S1 would stop with better PER. Observed margin (max 794 vs 4096; reference max 815 tokens) argues against it."
+    },
+    {
+      "id": "H3_EMPTY_COLLAPSE",
+      "statement": "the 4 empty slots are the model's own 'language None<asr_text>' silent/no-speech answer (4 tokens to EOS), not an evaluator parsing error; parse_asr_output's empty heuristic matches the qwen_asr SDK contract",
+      "predictions": "E0 exact replay; S2 chunking may or may not produce text; S5 forced-language prompt tests whether the model can transcribe with language forced"
+    },
+    {
+      "id": "H4_SEGMENTATION",
+      "statement": "the frozen single-chunk handling of 149-360 s audio (within the official 1200 s native limit) is a contributor to looping",
+      "predictions": "S2 30s/60s chunking yields stop-terminated transcripts and lower PER than frozen for the loop slots"
+    },
+    {
+      "id": "H5_CONTENT",
+      "statement": "song content properties (repetitive hook phrases in reference lyrics; a generation-truncated audio; loud screamy/non-lexical content) are contributors",
+      "predictions": "descriptive: loop block appears in reference lyrics; generation_truncated; audio RMS not silent"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E0_REPRO_FROZEN",
+      "job_id": "f06_v16_repro_frozen",
+      "priority": 650,
+      "purpose": "exact frozen-protocol reproduction on the 12 anomaly slots",
+      "design": "12 anomaly slots x 4 repeats = 48 tasks, identical to v1.5 native protocol: frozen wav npy, sdk prompt, SamplingParams(temperature=0.0,max_tokens=4096), LLM kwargs frozen, fresh worker process",
+      "tasks": 48,
+      "endpoint": "per-(slot,repeat) token_ids list exact equality, text equality, finish_reason, generated_tokens vs frozen E ledger",
+      "pass_rule": "E0_PASS iff 48/48 token_ids + finish_reason equal to frozen; any mismatch is recorded and blocks causal attribution until resolved",
+      "output": "analysis/f06_v16/runs/repro_frozen_raw.jsonl + repro_frozen_scored.jsonl"
+    },
+    {
+      "id": "S1_CAP8192",
+      "job_id": "f06_v16_cap",
+      "priority": 650,
+      "purpose": "does a larger decode cap let interrupted transcripts finish?",
+      "design": "8 all-4-truncated slots x 1 repeat (repeat_index=0), SamplingParams(temperature=0.0,max_tokens=8192), everything else frozen (max_model_len=16384, kv_cache_memory_bytes=2.5e9, sdk prompt)",
+      "tasks": 8,
+      "endpoint": "finish_reason (stop|length); generated_tokens; PER recomputed with frozen scoring; token prefix equality with frozen first 4096 tokens",
+      "stopping_rule": "if a slot still yields finish_reason=length at 8192, SMALLER additional step S1B_CONTEXT_FILL runs for that slot (same settings, max_tokens = 16384 - prompt_tokens - 1, i.e. fill the 16384 context) to see whether any natural EOS exists before the model-length limit"
+    },
+    {
+      "id": "S1B_CONTEXT_FILL",
+      "job_id": "f06_v16_cap (same job, conditional)",
+      "priority": 650,
+      "purpose": "confirm whether the loop ever terminates before the 16384 context limit",
+      "design": "conditional only for S1 length slots; 1 repeat; max_tokens=16384-prompt_tokens-1; same frozen otherwise",
+      "endpoint": "finish_reason; generated_tokens; whether any EOS occurs before context end"
+    },
+    {
+      "id": "S2_SEG30",
+      "job_id": "f06_v16_seg",
+      "priority": 650,
+      "purpose": "does shorter-window audio segmentation avoid loops / empty collapse?",
+      "design": "12 anomaly slots, qwen_asr split_audio_into_chunks(wav,16000,max_chunk_sec=30.0) low-energy boundary; per chunk: same sdk prompt, greedy, max_tokens=768; chunk text parsed with parse_asr_output and concatenated with ' '; PER against the same reference_tokens",
+      "tasks": "sum over 12 anomaly slots of num 30s chunks (expected ~97)",
+      "endpoint": "combined PER; all-chunk finish_reason; does combined text terminate normally; compare to frozen PER",
+      "note": "exploratory sensitivity only, not a replacement for frozen records; max_chunk 30s is shorter than the SDK 1200s rule"
+    },
+    {
+      "id": "S2B_SEG60",
+      "job_id": "f06_v16_seg",
+      "priority": 650,
+      "purpose": "segmentation sensitivity at 60 s window",
+      "design": "same as S2_SEG30 with max_chunk_sec=60.0, max_tokens=1536 per chunk",
+      "endpoint": "combined PER; chunk finish_reasons"
+    },
+    {
+      "id": "S3_LONG_CONTEXT30",
+      "job_id": "f06_v16_seg",
+      "priority": 650,
+      "purpose": "long-audio handling sensitivity: carry previous chunk text as system context",
+      "design": "same 30s chunks as S2; chunk k>0 prompt = sdk prompt with system content set to the previous chunk's parsed text (system\\n<prev text>); chunk 0 = frozen sdk prompt; greedy, max_tokens=768",
+      "endpoint": "combined PER; chunk finish_reasons; comparison to S2_SEG30"
+    },
+    {
+      "id": "S4_REPETITION_STOP",
+      "job_id": "f06_v16_stop",
+      "priority": 650,
+      "purpose": "adapted stopping criterion: vLLM built-in repetition detection",
+      "design": "8 all-4-truncated slots x 1 repeat; SamplingParams(temperature=0.0,max_tokens=4096,repetition_detection=RepetitionDetectionParams(min_pattern_size=1,max_pattern_size=24,min_count=4)); all else frozen",
+      "tasks": 8,
+      "endpoint": "finish_reason=='repetition' or 'length'; generated_tokens at stop; freeze-scored PER of returned text",
+      "fallback": "if any slot remains length at 4096, secondary setting min_count=3 for that slot (same rule, recorded as S4B)"
+    },
+    {
+      "id": "S5_FORCE_LANGUAGE_EMPTY",
+      "job_id": "f06_v16_emptylang",
+      "priority": 650,
+      "purpose": "empty handling: does the model produce text when language is forced (official qwen_asr force-language prompt suffix)?",
+      "design": "4 empty slots x 1 repeat; prompt = sdk prompt + 'language English<asr_text>'; greedy max_tokens=4096; all else frozen",
+      "tasks": 4,
+      "endpoint": "generated text/per; finish_reason; does 'language None' collapse disappear"
+    }
+  ],
+  "metrics_and_endpoints": {
+    "primary": [
+      "per",
+      "edits",
+      "hyp_phonemes",
+      "generated_tokens",
+      "finish_reason",
+      "truncated(by finish_reason)"
+    ],
+    "secondary": [
+      "token-prefix equality vs frozen",
+      "loop period/onset (token-level suffix cycle)",
+      "language output",
+      "empty flag"
+    ],
+    "scoring_identity": "frozen PerScorer/edit_distance and parse_asr_output for all sensitivity PER values; sensitivity PER is labelled SENSITIVITY_* and is never written into asr_repeats_native_B.jsonl or candidate_scores_B.csv",
+    "reporting": "counts, hashes and labels only in public docs; no transcript text published"
+  },
+  "classification_rules": {
+    "primary_root_cause_for_each_of_12_slots": [
+      "MODEL_RECOGNITION_LOOP: deterministic greedy cycle hits max_tokens=4096; prefix transcript before loop; all-4-identical; E0 reproduces",
+      "MODEL_EMPTY_LANGUAGE_NONE: model emits 4-token 'language None<asr_text>' then EOS; parse_asr_output(empty heuristic) is SDK-defined",
+      "EVALUATOR_ENGINEERING_DEFECT: only if E0 is non-reproducible, or S1/S2/S3/S4/S5 show the frozen evaluator protocol itself (cap/segmentation/normalization/empty handling) changes the outcome in a way that must be fixed for the formal PER",
+      "SONG_CONTENT_CONTRIBUTOR: descriptive contributor (generation_truncated, repetitive lyrics, non-lexical/scream singing); not an evaluator defect"
+    ],
+    "evidence_required": "root cause statement must cite E0 and the sensitivity rows + baseline audit (audio hash, npy, prompt, context, token loop, normalization, phoneme recompute)"
+  },
+  "rerun_rule": {
+    "trigger": "A formal 384x4 native PER rerun is required only if a defect in the frozen evaluator protocol is established (E0 mismatch, cap truncating legitimate transcripts, wrong segmentation vs SDK/own contract, normalization/phoneme/empty-handling bug). A sensitivity variant that only helps by changing the evaluator design (shorter chunks, forced language, repetition-stop) is not a defect fix and must not be cherry-picked.",
+    "if_triggered": "new evaluator identity required and full 384x4 (1536 native calls) rerun; no partial replacement of anomaly slots; report to lead BEFORE launching, do not launch without approval",
+    "measured_v15_full_native_cost": "1536 calls, 640,396 generated tokens, 4568.9 s generation + 18.1 s load = 4748 s wall (74m48s); mean 2.97 s/call; 0.00713 s/token",
+    "tentative_identities_if_new_evaluator_needed": [
+      "native-vllm-rocm101-0.36.0__seg30s-v16 (S2_SEG30)",
+      "native-vllm-rocm101-0.36.0__cap8192-v16 (S1)",
+      "native-vllm-rocm101-0.36.0__repetition-stop-v16 (S4)"
+    ],
+    "cost_estimates": "to be refined after sensitivity; indicative: cap8192 full rerun <= +131,072 tokens (~5500 s, ~1.5 h); chunked 30s full rerun ~86,728.5/30=2,891 chunks; full forced-language ~1.3 h"
+  },
+  "budget_order": [
+    "E0_REPRO_FROZEN",
+    "S1_CAP8192+S1B",
+    "S4_REPETITION_STOP",
+    "S2_SEG30",
+    "S2B_SEG60",
+    "S3_LONG_CONTEXT30",
+    "S5_FORCE_LANGUAGE_EMPTY"
+  ],
+  "exclusions": [
+    "no frozen record edited",
+    "no E/D edits",
+    "no threshold change",
+    "no pair added",
+    "no Q3O",
+    "no BF16 full-model generation/scoring",
+    "no transcript text in public report",
+    "all GPU via state-v16/bin/v16q priority 650"
+  ],
+  "deviation_log": []
+}

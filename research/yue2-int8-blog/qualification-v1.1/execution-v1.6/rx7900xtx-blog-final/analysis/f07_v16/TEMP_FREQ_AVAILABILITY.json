@@ -1,0 +1,14 @@
+{
+ "schema": "yue2-v16-f07-temp-freq-availability/1",
+ "probed_utc": "2026-12-27T04:15:45.258Z",
+ "temperature_frequency_available": false,
+ "reason": "WSL2 exposes no GPU hwmon/rocm-smi; Windows GPU performance counters expose no temperature or clock counters.",
+ "evidence": {
+  "sysfs_hwmon_dri": false,
+  "rocm_smi_on_path": false,
+  "thermal_zones_only_acpi": true,
+  "wsl_sysfs_vram_available": false
+ },
+ "wsl_sysfs_vram_note": "no mem_info_vram_used in WSL2 sysfs; recorded null, never zero-filled",
+ "value": null
+}

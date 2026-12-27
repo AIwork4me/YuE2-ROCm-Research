@@ -1,0 +1,63 @@
+{
+ "schema": "yue2-v16-f05-manifest/1",
+ "stage": "R",
+ "created_utc": "2026-12-27T04:20:00Z",
+ "conditions": [
+  {
+   "id": "R_D1",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_c1_alone",
+     "slots": [
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "notes": "v1.5 D1 reproduction"
+  },
+  {
+   "id": "R_D2",
+   "inner": 1,
+   "env_profile": "full_v14_worker",
+   "groups": [
+    {
+     "name": "p065_orig8",
+     "slots": [
+      "B_p039_c0",
+      "B_p039_c1",
+      "B_p040_c0",
+      "B_p040_c1",
+      "B_p044_c0",
+      "B_p044_c1",
+      "B_p065_c0",
+      "B_p065_c1"
+     ]
+    }
+   ],
+   "notes": "v1.5 D2 reproduction (original v1.4 8-candidate batch)"
+  },
+  {
+   "id": "R_E1",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "focus8",
+     "slots": [
+      "B_p065_c1",
+      "B_p075_c0",
+      "B_p075_c1",
+      "B_p085_c0",
+      "B_p085_c1",
+      "B_p114_c0",
+      "B_p114_c1",
+      "B_p133_c1"
+     ]
+    }
+   ],
+   "notes": "v1.5 E1 reproduction (probe env, focus8)"
+  }
+ ]
+}

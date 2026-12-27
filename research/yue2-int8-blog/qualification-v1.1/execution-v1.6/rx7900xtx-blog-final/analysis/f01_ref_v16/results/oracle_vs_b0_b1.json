@@ -1,0 +1,428 @@
+{
+  "schema": "yue2-v16-f01-oracle-vs-b0-b1/1",
+  "calls": 2310,
+  "codes": 6164480,
+  "pairs": {
+    "R_oracle vs B0": {
+      "codes": 6164480,
+      "code_mismatch": 25,
+      "code_exact_agreement": 0.9999959445078903,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.005347590985230409,
+      "dequant_relative_l2_max": 0.0007685080576960181,
+      "thresholds": {
+        "scale_relative_diff": {
+          "value": 0.005347590985230409,
+          "threshold_le": 1e-06,
+          "pass": false
+        },
+        "quant_code_exact_agreement": {
+          "value": 0.9999959445078903,
+          "threshold_ge": 0.999,
+          "pass": true
+        },
+        "quant_code_max_abs_diff": {
+          "value": 1,
+          "threshold_le": 1,
+          "pass": true
+        },
+        "dequant_relative_l2": {
+          "value": 0.0007685080576960181,
+          "threshold_le": 0.0001,
+          "pass": false
+        }
+      }
+    },
+    "R_oracle vs B1": {
+      "codes": 6164480,
+      "code_mismatch": 25,
+      "code_exact_agreement": 0.9999959445078903,
+      "code_max_abs_diff": 1,
+      "scale_max_rel_diff": 0.005347590985230409,
+      "dequant_relative_l2_max": 0.0007685080576960181,
+      "thresholds": {
+        "scale_relative_diff": {
+          "value": 0.005347590985230409,
+          "threshold_le": 1e-06,
+          "pass": false
+        },
+        "quant_code_exact_agreement": {
+          "value": 0.9999959445078903,
+          "threshold_ge": 0.999,
+          "pass": true
+        },
+        "quant_code_max_abs_diff": {
+          "value": 1,
+          "threshold_le": 1,
+          "pass": true
+        },
+        "dequant_relative_l2": {
+          "value": 0.0007685080576960181,
+          "threshold_le": 0.0001,
+          "pass": false
+        }
+      }
+    },
+    "B0 vs B1": {
+      "codes": 6164480,
+      "code_mismatch": 0,
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "scale_max_rel_diff": 0.0,
+      "dequant_relative_l2_max": 0.0,
+      "thresholds": {
+        "scale_relative_diff": {
+          "value": 0.0,
+          "threshold_le": 1e-06,
+          "pass": true
+        },
+        "quant_code_exact_agreement": {
+          "value": 1.0,
+          "threshold_ge": 0.999,
+          "pass": true
+        },
+        "quant_code_max_abs_diff": {
+          "value": 0,
+          "threshold_le": 1,
+          "pass": true
+        },
+        "dequant_relative_l2": {
+          "value": 0.0,
+          "threshold_le": 0.0001,
+          "pass": true
+        }
+      }
+    }
+  },
+  "consistency": {
+    "b0_scale_equals_recorded_sf": true,
+    "b0_scale_vs_sf_ne": 0
+  },
+  "oracle_vs_b1_mismatch_details": [
+    {
+      "seq": 512,
+      "key": "2.down",
+      "layer": 2,
+      "alias": "down",
+      "phase": "abc",
+      "flat_index": 1366654,
+      "block": 10676,
+      "oracle_code": -58,
+      "b1_code": -59,
+      "oracle_scale": 0.0015840304549783468,
+      "b1_scale": 0.0015840304549783468
+    },
+    {
+      "seq": 620,
+      "key": "21.o",
+      "layer": 21,
+      "alias": "o",
+      "phase": "abc",
+      "flat_index": 1652149,
+      "block": 12907,
+      "oracle_code": -23,
+      "b1_code": -24,
+      "oracle_scale": 0.00390625,
+      "b1_scale": 0.00390625
+    },
+    {
+      "seq": 983,
+      "key": "26.down",
+      "layer": 26,
+      "alias": "down",
+      "phase": "abc",
+      "flat_index": 2625269,
+      "block": 20509,
+      "oracle_code": 83,
+      "b1_code": 82,
+      "oracle_scale": 0.036909449845552444,
+      "b1_scale": 0.036909449845552444
+    },
+    {
+      "seq": 1043,
+      "key": "8.down",
+      "layer": 8,
+      "alias": "down",
+      "phase": "abc",
+      "flat_index": 2786594,
+      "block": 21770,
+      "oracle_code": 74,
+      "b1_code": 73,
+      "oracle_scale": 0.0014148622285574675,
+      "b1_scale": 0.0014148622285574675
+    },
+    {
+      "seq": 1084,
+      "key": "15.down",
+      "layer": 15,
+      "alias": "down",
+      "phase": "abc",
+      "flat_index": 2897360,
+      "block": 22635,
+      "oracle_code": -104,
+      "b1_code": -105,
+      "oracle_scale": 0.0016609252197667956,
+      "b1_scale": 0.0016609252197667956
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065921,
+      "block": 31765,
+      "oracle_code": -8,
+      "b1_code": -7,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065937,
+      "block": 31765,
+      "oracle_code": 68,
+      "b1_code": 67,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065939,
+      "block": 31765,
+      "oracle_code": -46,
+      "b1_code": -45,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065956,
+      "block": 31765,
+      "oracle_code": 80,
+      "b1_code": 79,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065977,
+      "block": 31765,
+      "oracle_code": -37,
+      "b1_code": -36,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065982,
+      "block": 31765,
+      "oracle_code": -30,
+      "b1_code": -29,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065986,
+      "block": 31765,
+      "oracle_code": 13,
+      "b1_code": 12,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4065999,
+      "block": 31765,
+      "oracle_code": -58,
+      "b1_code": -57,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066003,
+      "block": 31765,
+      "oracle_code": 41,
+      "b1_code": 40,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066004,
+      "block": 31765,
+      "oracle_code": 15,
+      "b1_code": 14,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066013,
+      "block": 31765,
+      "oracle_code": 17,
+      "b1_code": 16,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066024,
+      "block": 31765,
+      "oracle_code": -79,
+      "b1_code": -78,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066030,
+      "block": 31765,
+      "oracle_code": 110,
+      "b1_code": 109,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066032,
+      "block": 31765,
+      "oracle_code": -23,
+      "b1_code": -22,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066036,
+      "block": 31765,
+      "oracle_code": 53,
+      "b1_code": 52,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1523,
+      "key": "6.o",
+      "layer": 6,
+      "alias": "o",
+      "phase": "transition",
+      "flat_index": 4066041,
+      "block": 31765,
+      "oracle_code": 70,
+      "b1_code": 69,
+      "oracle_scale": 0.0007189653115347028,
+      "b1_scale": 0.0007228100439533591
+    },
+    {
+      "seq": 1644,
+      "key": "27.q",
+      "layer": 27,
+      "alias": "q",
+      "phase": "transition",
+      "flat_index": 4388044,
+      "block": 34281,
+      "oracle_code": 80,
+      "b1_code": 79,
+      "oracle_scale": 0.017101377248764038,
+      "b1_scale": 0.017101377248764038
+    },
+    {
+      "seq": 1645,
+      "key": "27.k",
+      "layer": 27,
+      "alias": "k",
+      "phase": "transition",
+      "flat_index": 4390092,
+      "block": 34297,
+      "oracle_code": 80,
+      "b1_code": 79,
+      "oracle_scale": 0.017101377248764038,
+      "b1_scale": 0.017101377248764038
+    },
+    {
+      "seq": 1903,
+      "key": "14.down",
+      "layer": 14,
+      "alias": "down",
+      "phase": "semantic",
+      "flat_index": 5081221,
+      "block": 39697,
+      "oracle_code": 84,
+      "b1_code": 85,
+      "oracle_scale": 0.002352977404370904,
+      "b1_scale": 0.002352977404370904
+    },
+    {
+      "seq": 2138,
+      "key": "26.down",
+      "layer": 26,
+      "alias": "down",
+      "phase": "semantic",
+      "flat_index": 5704390,
+      "block": 44565,
+      "oracle_code": -49,
+      "b1_code": -50,
+      "oracle_scale": 0.025098424404859543,
+      "b1_scale": 0.025098424404859543
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+=== F10 launch f10_smoke_1024 groups=1000 maxs=2 at 2026-12-26T22:21:06Z ===
+=== F10 launch f10_smoke_1024 groups=1024 maxs=2 at 2026-12-26T22:22:04Z ===
+=== F10 launch f10_smoke_1024 groups=1024 maxs=0 at 2026-12-26T22:25:37Z ===
+Terminated
+v15_gpu_run: GPU lock timeout
+=== F10 launch f10_smoke_1024 groups=1024 maxs=0 at 2026-12-26T22:50:44Z ===
+Terminated
+v15_gpu_run: GPU lock timeout
+=== F10 launch f10_smoke_1024 groups=1024 maxs=0 at 2026-12-26T22:59:21Z ===
+activate_rocm101: /home/rocm/yue2-int8-blog-1.4/runtime-rocm101 (/home/rocm/yue2-int8-blog-1.4/runtime-rocm101/venv/bin/python3)
+env_v14 loaded: YUE2-INT8-1.4-RX7900XTX-WSL2-B (execution-v1.4/rx7900xtx-wsl2-int8-only), state=/home/rocm/yue2-int8-blog-1.4/state-v14
+F10 wrapper: campaign=YUE2-INT8-1.5-PERF-RB state=/home/rocm/yue2-int8-blog-1.4/state-v15/perf groups=1024 maxs=0
+[07:17:36] driver invocation 20261226T231736Z groups=['1024']
+[07:17:36] resume: 0 valid members already in ledger
+[07:17:36] SESSION S01_1024_R_legacy arm=R_legacy todo=['1024-01', '1024-02']
+[07:18:18]   identity OK mode=reference fused=False quant_ref=legacy startup=42.2s
+[07:18:49]   warmup success 31.4s dispatch_ok=True
+[07:19:15]   ok 1024-01 R_legacy wall=25.90s srv=25.88s audio=41.0s tokens=128+1024 rtf=0.6324
+[07:19:41]   ok 1024-02 R_legacy wall=25.87s srv=25.85s audio=41.0s tokens=128+1024 rtf=0.6317
+[07:19:41] SESSION DONE S01_1024_R_legacy wall=125.5s
+[07:19:42]   server stopped (rc=-15)
+[07:19:42] SESSION S02_1024_B arm=B todo=['1024-01', '1024-02', '1024-03', '1024-04']
+[07:20:18]   identity OK mode=fused fused=True quant_ref=exact startup=36.5s
+[07:20:45]   warmup success 26.6s dispatch_ok=True
+[07:21:07]   ok 1024-01 B wall=21.90s srv=21.87s audio=41.0s tokens=128+1024 rtf=0.5346
+[07:21:29]   ok 1024-02 B wall=21.81s srv=21.79s audio=41.0s tokens=128+1024 rtf=0.5325
+[07:21:50]   ok 1024-03 B wall=21.79s srv=21.77s audio=41.0s tokens=128+1024 rtf=0.5321
+[07:22:12]   ok 1024-04 B wall=21.72s srv=21.71s audio=41.0s tokens=128+1024 rtf=0.5304
+[07:22:12] SESSION DONE S02_1024_B wall=150.5s
+[07:22:12]   server stopped (rc=-15)
+[07:22:12] SESSION S03_1024_R_legacy arm=R_legacy todo=['1024-03', '1024-04', '1024-05', '1024-06']
+[07:22:49]   identity OK mode=reference fused=False quant_ref=legacy startup=36.2s
+[07:23:19]   warmup success 30.8s dispatch_ok=True
+[07:23:45]   ok 1024-03 R_legacy wall=25.88s srv=25.86s audio=41.0s tokens=128+1024 rtf=0.6319
+[07:24:11]   ok 1024-04 R_legacy wall=25.91s srv=25.89s audio=41.0s tokens=128+1024 rtf=0.6325
+[07:24:37]   ok 1024-05 R_legacy wall=25.90s srv=25.88s audio=41.0s tokens=128+1024 rtf=0.6324
+[07:25:03]   ok 1024-06 R_legacy wall=25.88s srv=25.86s audio=41.0s tokens=128+1024 rtf=0.6320
+[07:25:03] SESSION DONE S03_1024_R_legacy wall=170.8s
+[07:25:04]   server stopped (rc=-15)
+[07:25:04] SESSION S04_1024_B arm=B todo=['1024-05', '1024-06', '1024-07', '1024-08']
+[07:25:38]   identity OK mode=fused fused=True quant_ref=exact startup=34.1s
+[07:26:04]   warmup success 26.8s dispatch_ok=True
+[07:26:26]   ok 1024-05 B wall=21.91s srv=21.89s audio=41.0s tokens=128+1024 rtf=0.5350
+[07:26:48]   ok 1024-06 B wall=21.86s srv=21.83s audio=41.0s tokens=128+1024 rtf=0.5336
+[07:27:10]   ok 1024-07 B wall=21.82s srv=21.80s audio=41.0s tokens=128+1024 rtf=0.5326
+[07:27:32]   ok 1024-08 B wall=21.87s srv=21.85s audio=41.0s tokens=128+1024 rtf=0.5340
+[07:27:32] SESSION DONE S04_1024_B wall=148.5s
+[07:27:32]   server stopped (rc=-15)
+[07:27:32] SESSION S05_1024_R_legacy arm=R_legacy todo=['1024-07', '1024-08', '1024-09', '1024-10']
+[07:28:11]   identity OK mode=reference fused=False quant_ref=legacy startup=38.7s
+[07:28:43]   warmup success 31.4s dispatch_ok=True
+[07:29:09]   ok 1024-07 R_legacy wall=25.85s srv=25.83s audio=41.0s tokens=128+1024 rtf=0.6312
+[07:29:34]   ok 1024-08 R_legacy wall=25.91s srv=25.90s audio=41.0s tokens=128+1024 rtf=0.6326
+[07:30:00]   ok 1024-09 R_legacy wall=25.89s srv=25.87s audio=41.0s tokens=128+1024 rtf=0.6321
+[07:30:26]   ok 1024-10 R_legacy wall=25.82s srv=25.81s audio=41.0s tokens=128+1024 rtf=0.6305
+[07:30:26] SESSION DONE S05_1024_R_legacy wall=173.9s
+[07:30:27]   server stopped (rc=-15)
+[07:30:27] SESSION S06_1024_B arm=B todo=['1024-09', '1024-10']
+[07:31:03]   identity OK mode=fused fused=True quant_ref=exact startup=36.3s
+[07:31:29]   warmup success 26.1s dispatch_ok=True
+[07:31:51]   ok 1024-09 B wall=21.76s srv=21.74s audio=41.0s tokens=128+1024 rtf=0.5312
+[07:32:13]   ok 1024-10 B wall=21.73s srv=21.72s audio=41.0s tokens=128+1024 rtf=0.5306
+[07:32:13] SESSION DONE S06_1024_B wall=106.0s
+[07:32:13]   server stopped (rc=-15)
+[07:32:13] driver done inv=20261226T231736Z sessions=6 valid_members=20

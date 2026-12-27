@@ -1,0 +1,5 @@
+step,event,comparison,value,note
+27,first_nonzero_logit_diff,R_exact vs B0 (same for B0 vs B1),0.0035756766635949948,"first step with any nonzero per-step relative L2; rel L2 0.003576, max abs 0.0625, top1 still agrees"
+210,legacy_top_rows_first_mismatch,R_exact vs B0,,"NOT a strict top1 divergence: top_rows/argpartition tie-order artifact; canonical np.argmax agrees (both 91 at 22.0; ref top1 tie 91 vs 96750, max 22.0). Legacy top_rows agreement 0.961738 / 361 mismatches vs strict 0.977424 / 213 mismatches."
+728,first_strict_top1_mismatch,R_exact vs B0 (same for B0 vs B1),0.004378469084097153,"strict np.argmax: ref top1 17 vs cand top1 23, both top1 value 20.875 (tie); ref margin 0.000, cand margin 0.125; rel L2 0.004378"
+1351,max_relative_l2,R_exact vs B0,0.0597325918499683,max per-step relative L2 = 0.059733 (phase abc)

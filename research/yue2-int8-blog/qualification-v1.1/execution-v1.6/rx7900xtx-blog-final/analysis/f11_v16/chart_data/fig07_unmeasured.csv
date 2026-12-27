@@ -1,0 +1,11 @@
+item,status,reason,source
+"B2 on extended 4-request capture (24,657,920 codes)",NOT MEASURED,"not run: B2 was validated on the 2,310-call capture and the 126-case matrix only",V16_F03_B2_REPORT.md / B2_DECISION_INPUT.json not_done
+B2 independent validation trajectories / repeatability arms,NOT MEASURED,not run after the B2 replay result,B2_DECISION_INPUT.json not_done
+B2-specific GEMV numeric re-measurement,NOT MEASURED,not run: GEMV kernel byte-identical to B1; only B1 GEMV verify exists,B2_DECISION_INPUT.json not_done
+B2 forced replay vs R_oracle,NOT MEASURED,forced replay was against R_exact only,B2_REPLAY_VS_REXACT.json
+R_oracle forced replay,NOT MEASURED,only R_exact vs B0 / B1 / B2 replays exist,F01_B1_SUMMARY.json forced_replay; B2_REPLAY_VS_REXACT.json
+R_legacy forced replay (v1.6 summary),NOT MEASURED,"F01_B1_SUMMARY forced_replay has R_exact vs B1, R_exact vs B0, B0 vs B1 only",F01_B1_SUMMARY.json forced_replay
+R_legacy vs R_exact / R_oracle activation comparison,NOT MEASURED,no such pair in F01 activation summary,F01_B1_SUMMARY.json activation_2310 / activation_extended
+B0 vs B2 synthetic matrix,NOT MEASURED,B2_SYNTHETIC_MATRIX_VERIFY pairs list has B1 vs B2 but not B0 vs B2,B2_SYNTHETIC_MATRIX_VERIFY.json pairs
+B1/B2 end-to-end 384-candidate generation or quality,NOT RUN - NOT ADOPTED,production remains B0; no candidate passes both reference semantics; F09 rule would require a full new 384 generation if adopted,B2_DECISION_INPUT.json adoption; MISSION_STATUS.json
+dynamic per-instruction v_dot4_i32_i8 count,NOT MEASURED,"only static ISA count 16; device counters count launches/blocks, not per-instruction executions",V16_F01_B1_RESULTS.md / V16_F08_GRAPH_REPORT.md
