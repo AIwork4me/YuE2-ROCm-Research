@@ -19,7 +19,7 @@ This file is the closed audit trail for the F11 draft set. All former pending fi
 | PR_URL | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 | PR record |
 | PR_HEAD_SHA | `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) | PR record |
 | FIXED_PATH_PREFIX | https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final | FINAL_ACCEPTANCE.json |
-| MANIFEST_ENTRY_COUNT | 1369 | manifest record |
+| MANIFEST_ENTRY_COUNT | 1376 | manifest record |
 | MANIFEST_SHA256 | recorded in REMOTE_VERIFICATION.json.manifest_sha256 | REMOTE_VERIFICATION.json |
 | REMOTE_VERIFICATION | REMOTE_VERIFICATION.json | F12 |
 | REMOTE_VERIFICATION_SHA | REMOTE_VERIFICATION.json.expected_sha | REMOTE_VERIFICATION.json |
@@ -38,7 +38,7 @@ All six V16-PEND bookkeeping rows are FILLED/RETIRED: F04 → V16-F04-01..12; F0
 | F06 native anomaly audit | COMPLETE — `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`; evaluator defect=false; rerun=false; 12 anomalies retained | `V16_F06_NATIVE_REPORT.md`; V16-F06-01..14 |
 | F07 R/B ablation | COMPLETE — `R_B_PERFORMANCE_ABLATION=PASS`; 76 pairs / 152 rows; 152/152 dispatch; 8/8 replay; fixed 1024/2048/4096 clear; natural CI includes 1.0; overall 1.1164×; replay 1.2115×; `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted | `V16_F07_ABLATION_REPORT.md`; `V16_F07_VERDICT.json`; V16-F07-01..16 |
 | F09 final acceptance | COMPLETE — 23 gates, counts, six judgements, 12/12 figures, claim audit accepted | `FINAL_ACCEPTANCE.json`; snapshot 2026-12-27T21:22:42Z |
-| F12 publication | COMPLETE — content anchor, PR #58, manifest 1369 entries, clean-clone/remote verification | `REMOTE_VERIFICATION.json`; FINAL_ACCEPTANCE.json |
+| F12 publication | COMPLETE — content anchor, PR #58, manifest 1376 entries, clean-clone/remote verification | `REMOTE_VERIFICATION.json`; FINAL_ACCEPTANCE.json |
 
 **Final gate count:** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. **Final judgements:** `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`; `AMD_EDITORIAL_REVIEW_READY=NO`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
