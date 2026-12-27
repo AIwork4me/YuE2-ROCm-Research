@@ -1,6 +1,6 @@
 {
  "schema": "yue2-v16-f06-findings/1",
- "generated_utc": "2026-12-27T06:28:23Z",
+ "generated_utc": "2026-12-27T11:26:30Z",
  "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
  "workstream": "F06",
  "preregistration": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f06_v16/PREREGISTRATION_V16_F06.json",
@@ -173,12 +173,185 @@
     "B_p135_c0",
     "B_p139_c1"
    ]
+  },
+  "S2_SEG30": {
+   "n_slots": 12,
+   "n_slots_per_lower_than_frozen": 10,
+   "n_slots_per_better_by_gt_0.05": 10,
+   "n_chunks_with_stop": 103,
+   "n_chunks": 110
+  },
+  "S2B_SEG60": {
+   "n_slots": 12,
+   "n_slots_per_lower_than_frozen": 9,
+   "n_slots_per_better_by_gt_0.05": 9,
+   "n_chunks_with_stop": 55,
+   "n_chunks": 57
+  },
+  "S3_LONG_CONTEXT30": {
+   "n_slots": 12,
+   "n_slots_per_lower_than_frozen": 8,
+   "n_slots_per_better_by_gt_0.05": 8,
+   "n_chunks_with_stop": 103,
+   "n_chunks": 110
+  },
+  "S4_REPETITION_STOP": {
+   "n_slots": 8,
+   "still_length": []
+  },
+  "S5_FORCE_LANGUAGE_EMPTY": {
+   "n_slots": 4,
+   "n_nonempty_text": 4,
+   "n_stop": 4
   }
  },
  "root_cause_counts": {
   "MODEL_RECOGNITION_LOOP": 8,
   "MODEL_EMPTY_LANGUAGE_NONE": 4
  },
- "formal_results_rerun_required": null,
- "evaluator_engineering_defect_found": null
+ "formal_results_rerun_required": false,
+ "evaluator_engineering_defect_found": false,
+ "sensitivity_micro_per": {
+  "frozen_all12": 2.178483,
+  "frozen_trunc8": 2.573035,
+  "frozen_empty4": 1.0,
+  "S2_SEG30": {
+   "all12": 0.304048,
+   "trunc8": 0.338911,
+   "empty4": 0.199918
+  },
+  "S2B_SEG60": {
+   "all12": 0.326038,
+   "trunc8": 0.367988,
+   "empty4": 0.200737
+  },
+  "S3_LONG_CONTEXT30": {
+   "all12": 0.468352,
+   "trunc8": 0.361953,
+   "empty4": 0.786153
+  },
+  "S4_REPETITION_STOP": {
+   "trunc8": 0.656837
+  },
+  "S5_FORCE_LANGUAGE_EMPTY": {
+   "empty4": 0.175338
+  },
+  "S1_CAP8192": {
+   "trunc8": 4.943629
+  },
+  "S1B_CONTEXTFILL": {
+   "trunc8": 7.067755
+  }
+ },
+ "sensitivity_counts": {
+  "S2_SEG30": {
+   "better_gt_0.01": 10,
+   "worse_gt_0.01": 2,
+   "n_chunks": 110,
+   "n_chunks_stop": 103,
+   "n_chunks_length": 7
+  },
+  "S2B_SEG60": {
+   "better_gt_0.01": 9,
+   "worse_gt_0.01": 3,
+   "n_chunks": 57,
+   "n_chunks_stop": 55,
+   "n_chunks_length": 2
+  },
+  "S3_LONG_CONTEXT30": {
+   "better_gt_0.01": 8,
+   "worse_gt_0.01": 3,
+   "n_chunks": 110,
+   "n_chunks_stop": 103,
+   "n_chunks_length": 7
+  },
+  "S4_REPETITION_STOP": {
+   "better_gt_0.01": 3,
+   "worse_gt_0.01": 3,
+   "n_repetition_stops": 8
+  },
+  "S5_FORCE_LANGUAGE_EMPTY": {
+   "n_recovered_nonempty": 4,
+   "n_stop": 4
+  }
+ },
+ "rerun_cost_estimates": {
+  "basis": {
+   "frozen_v15_measured_wall_s": 4748.0,
+   "frozen_v15_generation_sum_s": 4568.9,
+   "frozen_v15_gen_tokens": 640396,
+   "frozen_v15_non_anomaly_elapsed_s": 3765.3,
+   "frozen_v15_truncated_elapsed_s": 799.7,
+   "frozen_v15_empty_elapsed_s": 4.0,
+   "measured_S1_8192_per_call_s": 51.4,
+   "measured_S1B_contextfill_per_call_s": 88.4,
+   "measured_S4_stop_8_sum_s": 12.0,
+   "measured_S5_4_sum_s": 8.1,
+   "measured_S2_seg30_110_chunks_s": 57.0,
+   "measured_S2B_seg60_57_chunks_s": 41.6,
+   "measured_call_overhead_s": 0.164,
+   "engine_load_s": 18.0
+  },
+  "full_384x4_estimated": {
+   "S1_CAP8192": {
+    "seconds": 5428,
+    "hours": 1.51,
+    "note": "non-anomaly 1504 calls as frozen (3765.2 s) + 32 x 51.4 s + load"
+   },
+   "S2_SEG30": {
+    "seconds": 8490,
+    "hours": 2.36,
+    "n_chunks_per_pass": 3105,
+    "n_calls": 12418,
+    "note": "4 passes; 3041-3160 chunks estimated from 110/3072.9 s scaling; 0.518 s/chunk + 0.164 s/call overhead"
+   },
+   "S2B_SEG60": {
+    "seconds": 5770,
+    "hours": 1.6,
+    "n_chunks_per_pass": 1609,
+    "n_calls": 6435
+   },
+   "S4_REPETITION_STOP": {
+    "seconds": 3795,
+    "hours": 1.05,
+    "note": "non-anomaly 1504 calls as frozen (3765.2 s) + 8 stopped slots 12.0 s + load"
+   },
+   "S5_FORCE_LANGUAGE": {
+    "seconds": 3133,
+    "hours": 0.87,
+    "note": "1536 calls at 2.025 s/call measured on 4 empties; assumes normal-slot cost unchanged (unverified)"
+   }
+  }
+ },
+ "verdict": "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT",
+ "verdict_line": "Frozen v1.5 native PER is a faithful, reproducible property of the frozen protocol: 8 deterministic greedy repetition loops (cap not the cause: 8192 and context-limit still length) + 4 empty language-None answers (non-silent audio). Inputs, preprocessing, prompt, normalization, phoneme conversion and scoring arithmetic pass 384/384. No evaluator engineering defect; no mandatory 384x4 rerun. Sensitivity arms that would improve PER (30 s chunking, forced language, repetition stop) are new evaluator designs only: not cherry-picked and not substituted into the frozen record.",
+ "rerun_recommendation": "No rerun required under the frozen evaluator identity. If lead elects to adopt a new evaluator identity (e.g. native-vllm-rocm101-0.36.0__seg30-v16, ~2.3 h for 384x4; or native-vllm-rocm101-0.36.0__force-language-v16, ~0.9 h), the entire 384x4 native PER must be rerun (1536 slot-repeats; no partial replacement), selection recomputed, and downstream aggregates re-derived.",
+ "conditional_new_evaluator_identities": [
+  {
+   "identity": "native-vllm-rocm101-0.36.0__seg30-v16",
+   "change": "30 s low-energy-boundary chunks; per-chunk greedy max_tokens 768; space-join parsed texts",
+   "evidence": "12-anomaly micro 2.1785 -> 0.3040 (10/12 better; 7/110 chunks still hit length, all in p053/p101/p105); est 384x4 ~2.3 h"
+  },
+  {
+   "identity": "native-vllm-rocm101-0.36.0__force-language-v16",
+   "change": "sdk prompt + language <dataset lang><asr_text>; all 384",
+   "evidence": "4/4 empties recovered: PER 1.0 -> 0.1212/0.0303/0.3643/0.0228 (micro 0.1753); only tested on 4 empties; est 384x4 ~0.9 h"
+  },
+  {
+   "identity": "native-vllm-rocm101-0.36.0__repetition-stop-v16",
+   "change": "vLLM RepetitionDetectionParams(1,24,4) sampling stop",
+   "evidence": "8/8 loops stopped early, trunc8 micro 2.573->0.657 but mixed: 3 worse by >0.01 (p101,p103,p139); not recommended standalone"
+  },
+  {
+   "identity": "native-vllm-rocm101-0.36.0__cap8192-v16",
+   "change": "max_tokens 8192 (+context fill)",
+   "evidence": "0/8 fixed (still length); trunc8 micro 2.573->4.944->7.068 -> do not adopt"
+  }
+ ],
+ "what_remains_undone": [
+  "No full 384x4 remeasurement was run for any sensitivity variant (deliberate: prereg says report to lead before launching a new evaluator rerun; lead did not request it).",
+  "Only 12 anomaly slots were included in sensitivities; effects on the other 372 slots are untested (a new evaluator rerun would cover all 384).",
+  "No audio listening/generation-level content analysis; song-content attribution is descriptive (lyric overlap, generation_truncated flag, RMS).",
+  "Five non-anomaly global language-detection mismatches were logged but not investigated."
+ ]
 }

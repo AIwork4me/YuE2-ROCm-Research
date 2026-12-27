@@ -1,0 +1,15 @@
+
+===== V16 F05 CONDITION E_OMP8_FLASH start=2026-12-27T11:44:01Z =====
+WARNING 12-27 19:44:05 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 75.83it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 1, "slots": ["B_p065_c1"], "generate_seconds": 18.0, "gen_tokens": [590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 1, "batch_index": 0, "batch_size": 1, "slots": ["B_p065_c1"], "generate_seconds": 15.6, "gen_tokens": [590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 2, "batch_index": 0, "batch_size": 1, "slots": ["B_p065_c1"], "generate_seconds": 15.0, "gen_tokens": [590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 3, "batch_index": 0, "batch_size": 1, "slots": ["B_p065_c1"], "generate_seconds": 15.2, "gen_tokens": [590]}
+{"group": "p065_c1_screen", "seconds": 67.5, "summary": [["B_p065_c1", 51.25, 534, 590]]}
+DONE E_OMP8_FLASH COMPLETE /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/results/E_OMP8_FLASH.json

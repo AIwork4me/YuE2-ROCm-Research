@@ -2,12 +2,14 @@
 
 **Status: COMPLETE.** Campaign `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · workstream **F06** · owner `f06-native` (shared task `task-4`).
 
-**One-line answer:** the 8 all-4-truncated native-vLLM candidates are deterministic greedy decoder repetition loops, and the 4 empty candidates are the model`s own 4-token `language None<asr_text>` ("empty audio") response. Frozen-input integrity checks pass 384/384. The frozen protocol replay reproduces all 48 anomaly-repeat rows token-for-token (48/48). Larger decode caps do not fix them (8/8 still `length` at 8192 and at the 16384 context limit); shorter-window chunking and other sensitivity variants are reported as exploratory only. **No evaluator defect affecting formal results was found; the frozen v1.5 native PER result stands and does not require a 384x4 rerun.**
+**Machine verdict:** `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT` · `evaluator_engineering_defect_found=false` · `formal_results_rerun_required=false` · 12 anomaly slots (8 truncated, 4 empty), selected cohort 2 truncated + 1 empty.
+
+**One-line answer:** the 8 all-4-truncated native-vLLM candidates are deterministic greedy decoder repetition loops, and the 4 empty candidates are the model's own 4-token `language None<asr_text>` ("empty audio") response. Frozen-input integrity passes 384/384 and the frozen-protocol replay reproduces all 48 anomaly-repeat rows token-for-token (48/48). Larger decode caps do not fix the loops (8/8 still `length` at 8192 and at the 16384 context limit; micro 2.573→4.944→7.068). Sensitivity (12 anomaly slots, exploratory): 30 s chunking gives micro 2.1785→0.3040 (10/12 better), 60 s 0.3260, context-conditioned 30 s 0.4684; vLLM repetition-stop trunc8 2.573→0.657 (mixed, 3 slots worse); forced language recovers 4/4 empties (1.0→0.1753). All of these are *new evaluator designs*, not fixes of an evaluator defect. **No evaluator engineering defect was found; the frozen v1.5 native PER record stands and no 384x4 rerun is required.**
 
 Evidence root: `F = .../qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`  
 Preregistration: `F/analysis/f06_v16/PREREGISTRATION_V16_F06.json`  
 Owner report: `F/V16_F06_NATIVE_REPORT.md`  
-Generated: 2026-12-27T06:28:23Z
+Generated: 2026-12-27T11:28:14Z
 
 ---
 
@@ -114,6 +116,23 @@ Token-level suffix cycle detection on `llm_token_ids` (shortest suffix that is a
 
 All sensitivity outputs live in `F/analysis/f06_v16/SENSITIVITY_*.json` and are NOT written to `asr_repeats_native_B.jsonl` / `candidate_scores_B.csv`. Every variant reuses the frozen wav npy, sdk prompt, greedy temperature 0.0, model, max_model_len=16384, max_num_seqs=1, kv cap 2.5e9; only the stated axis changes.
 
+### 5.0 Sensitivity summary (micro PER, reference-token weighted over the 12 anomaly slots)
+
+| arm | all12 | trunc8 | empty4 |
+|---|---:|---:|---:|
+| frozen | 2.1785 | 2.5730 | 1.0000 |
+| S2 seg30 | 0.3040 | 0.3389 | 0.1999 |
+| S2B seg60 | 0.3260 | 0.3680 | 0.2007 |
+| S3 ctx30 | 0.4684 | 0.3620 | 0.7862 |
+| S4 repetition stop | — | 0.6568 | — |
+| S5 forced language | — | — | 0.1753 |
+| S1 cap8192 | — | 4.9436 | — |
+| S1B contextfill | — | 7.0678 | — |
+
+Reference: frozen micro all12 2.1785 (edits 21201 / ref 9732), trunc8 2.5730 (18760/7291), empty4 1.0. Lower is better; all sensitivity arms are exploratory.
+
+**Sensitivity verdict:** only new evaluator designs change the outcome materially: 30 s boundary chunking (10/12 slots better, 7/110 chunks still length), forcing language for the 4 empty slots (4/4 recovered), and aggressive repetition-stop (mixed, worse on 3 slots). 60 s chunking and context-conditioned chunking are similar/mixed. None is a correction of a frozen-protocol implementation error; none was substituted.
+
 ### 5.1 S1 — larger decode token cap (8 truncated slots) — **does not fix**
 
 | slot | 8192 finish | 8192 gen | 8192 PER | frozen PER | ctxfill finish | ctxfill max_tokens | ctxfill PER | prefix equal |
@@ -133,16 +152,72 @@ All sensitivity outputs live in `F/analysis/f06_v16/SENSITIVITY_*.json` and are 
 
 ### 5.2 S4 — adapted stopping criterion: vLLM built-in repetition detection (8 truncated slots)
 
-_S4 result pending_
+`SamplingParams(repetition_detection=RepetitionDetectionParams(min_pattern_size=1, max_pattern_size=24, min_count=4))`, max_tokens=4096, 1 repeat per slot.
+
+| slot | finish_reason | generated_tokens | PER | frozen PER | prefix equal until |
+|---|---|---:|---:|---:|---:|
+| `B_p012_c0` | repetition | 210 | 0.3117 | 0.3135 | 210 |
+| `B_p053_c0` | repetition | 264 | 0.1280 | 0.1373 | 42 |
+| `B_p090_c0` | repetition | 393 | 0.3394 | 10.6917 | 3 |
+| `B_p101_c0` | repetition | 26 | 0.9868 | 0.6313 | 26 |
+| `B_p103_c0` | repetition | 12 | 0.9816 | 0.1984 | 12 |
+| `B_p105_c1` | repetition | 23 | 0.9776 | 0.9876 | 23 |
+| `B_p135_c0` | repetition | 211 | 0.1239 | 13.3957 | 211 |
+| `B_p139_c1` | repetition | 203 | 0.5677 | 0.0402 | 203 |
+
+All 8 slots ended with `finish_reason=repetition` in the primary setting; no slot fell back to `length`, so the secondary `min_count=3` setting (S4B) was not run.
+
 
 ### 5.3 S2 — audio segmentation: low-energy-boundary 30 s / 60 s chunks (12 anomaly slots)
 
+`qwen_asr.inference.utils.split_audio_into_chunks(wav, 16000, max_chunk_sec=30.0 / 60.0)` (same low-energy boundary method as SDK); per chunk: same sdk prompt, greedy, max_tokens 768 (30 s) / 1536 (60 s); chunk text via `parse_asr_output`, joined with a space; PER against the same reference_tokens.
+
+| slot | frozen PER | seg30 chunks (stops) | seg30 PER | Δ | seg60 chunks (stops) | seg60 PER | Δ |
+|---|---:|---|---:|---:|---|---:|---:|
+| `B_p012_c0` | 0.3135 | 8 (8) | 0.0648 | -0.2487 | 4 (4) | 0.0718 | -0.2417 |
+| `B_p053_c0` | 0.1373 | 6 (5) | 0.2709 | 0.1336 | 3 (3) | 0.1929 | 0.0557 |
+| `B_p090_c0` | 10.6917 | 13 (13) | 0.4275 | -10.2642 | 7 (7) | 0.4425 | -10.2492 |
+| `B_p101_c0` | 0.6313 | 10 (9) | 0.4615 | -0.1698 | 5 (5) | 0.4421 | -0.1892 |
+| `B_p103_c0` | 0.1984 | 5 (5) | 0.1091 | -0.0894 | 3 (3) | 0.4599 | 0.2615 |
+| `B_p105_c1` | 0.9876 | 6 (1) | 0.7788 | -0.2088 | 3 (1) | 0.7951 | -0.1926 |
+| `B_p135_c0` | 13.3957 | 11 (11) | 0.1196 | -13.2761 | 6 (6) | 0.0913 | -13.3043 |
+| `B_p139_c1` | 0.0402 | 12 (12) | 0.0611 | 0.0209 | 6 (6) | 0.0526 | 0.0124 |
+| `B_p120_c0` | 1.0000 | 10 (10) | 0.0736 | -0.9264 | 5 (5) | 0.0411 | -0.9589 |
+| `B_p120_c1` | 1.0000 | 9 (9) | 0.0281 | -0.9719 | 5 (5) | 0.0649 | -0.9351 |
+| `B_p125_c1` | 1.0000 | 10 (10) | 0.4361 | -0.5639 | 5 (5) | 0.4213 | -0.5787 |
+| `B_p188_c1` | 1.0000 | 10 (10) | 0.0491 | -0.9509 | 5 (5) | 0.0737 | -0.9263 |
+
+- seg30: 10/12 slots lower PER than frozen by >0.01; 10/12 by >0.05; chunk finish stops 103/110.
 
 ### 5.4 S3 — long-audio handling: 30 s chunks with previous-chunk text as system context (12 anomaly slots)
 
+Chunk k>0 prompt = sdk prompt with system content = previous chunk parsed text; chunk 0 = frozen sdk prompt; 30 s chunks, greedy, max_tokens 768.
+
+| slot | seg30 PER | ctx30 PER | Δ vs seg30 | frozen PER |
+|---|---:|---:|---:|---:|
+| `B_p012_c0` | 0.0648 | 0.0595 | -0.0053 | 0.3135 |
+| `B_p053_c0` | 0.2709 | 0.3451 | 0.0742 | 0.1373 |
+| `B_p090_c0` | 0.4275 | 0.3835 | -0.0440 | 10.6917 |
+| `B_p101_c0` | 0.4615 | 0.4650 | 0.0035 | 0.6313 |
+| `B_p103_c0` | 0.1091 | 0.2773 | 0.1682 | 0.1984 |
+| `B_p105_c1` | 0.7788 | 0.7742 | -0.0046 | 0.9876 |
+| `B_p135_c0` | 0.1196 | 0.2609 | 0.1413 | 13.3957 |
+| `B_p139_c1` | 0.0611 | 0.0456 | -0.0155 | 0.0402 |
+| `B_p120_c0` | 0.0736 | 0.0693 | -0.0043 | 1.0000 |
+| `B_p120_c1` | 0.0281 | 0.0303 | 0.0022 | 1.0000 |
+| `B_p125_c1` | 0.4361 | 1.9461 | 1.5100 | 1.0000 |
+| `B_p188_c1` | 0.0491 | 0.0526 | 0.0035 | 1.0000 |
 
 ### 5.5 S5 — empty handling: force language on the 4 empty slots
 
+Prompt = frozen sdk prompt + `language English<asr_text>` (the qwen_asr official force-language prompt suffix; all 4 prompts are `en`); greedy, max_tokens 4096; text parsed with `parse_asr_output(raw, user_language="English")`.
+
+| slot | generated_tokens | finish_reason | hyp_phonemes | PER | frozen PER |
+|---|---:|---|---:|---:|---:|
+| `B_p120_c0` | 187 | stop | 510 | 0.1212 | 1.0000 |
+| `B_p120_c1` | 171 | stop | 457 | 0.0303 | 1.0000 |
+| `B_p125_c1` | 468 | stop | 1095 | 0.3643 | 1.0000 |
+| `B_p188_c1` | 217 | stop | 566 | 0.0228 | 1.0000 |
 
 ## 6. Root-cause classification per anomaly slot
 
@@ -161,13 +236,13 @@ _S4 result pending_
 | `B_p125_c1` | empty | MODEL_EMPTY_LANGUAGE_NONE | non_silent_audio_but_no_speech_decoded_language_None | no | no |
 | `B_p188_c1` | empty | MODEL_EMPTY_LANGUAGE_NONE | non_silent_audio_but_no_speech_decoded_language_None | no | no |
 
-**Primary root causes (all 12):** 8 × `MODEL_RECOGNITION_LOOP` (deterministic greedy token-repetition cycle, hits max_tokens 4096 even at 8192 and at the 16384 context limit) and 4 × `MODEL_EMPTY_LANGUAGE_NONE` (4-token `language None<asr_text>` EOS; the model`s no-speech answer). **Evaluator engineering defect: none found (0/12).** Song content is a contributor, not a separate cause: loop phrases match the reference lyrics for 5/8 (p101 matches "oh yeah" modulo punctuation); p090_c0 was itself generation-truncated (abc+semantic) at 360 s; the 4 empty audios are non-silent and have normal RMS; dataset languages are en/zh and reference lyrics are non-empty. See ROOT_CAUSE_MATRIX.csv and F06_V16_FINDINGS.json for per-slot evidence fields.
+**Primary root causes (all 12):** 8 × `MODEL_RECOGNITION_LOOP` (deterministic greedy token-repetition cycle, hits max_tokens 4096 even at 8192 and at the 16384 context limit) and 4 × `MODEL_EMPTY_LANGUAGE_NONE` (4-token `language None<asr_text>` EOS; the model's no-speech answer). **Evaluator engineering defect: none found (0/12).** Song content is a contributor, not a separate cause: loop phrases match the reference lyrics for 5/8 (p101 matches "oh yeah" modulo punctuation); p090_c0 was itself generation-truncated (abc+semantic) at 360 s; the 4 empty audios are non-silent and have normal RMS; dataset languages are en/zh and reference lyrics are non-empty. See ROOT_CAUSE_MATRIX.csv and F06_V16_FINDINGS.json for per-slot evidence fields.
 
 ## 7. Formal-results decision
 
-- **No formal 384×4 native PER rerun is required.** E0 reproduces the frozen record exactly (48/48), inputs and scorer arithmetic check out 384/384, and every sensitivity that would change the outcome is a *new evaluator design* (shorter than the SDK 1200 s chunk limit, forcing language, artificial repetition stopping) rather than a fix of a broken frozen protocol. Per the frozen evaluator contract, the v1.5 native PER record (micro 17.755%, `native-vllm-rocm101-0.36.0__wsb_metrics-2026.09.09.2-rocm101-patched-v14`) stands unchanged; no record was edited, no pair added, no cherry-pick replacement.
+- **No formal 384×4 native PER rerun is required.** E0 reproduces the frozen record exactly (48/48), inputs and scorer arithmetic check out 384/384, and every sensitivity that would change the outcome is a *new evaluator design* (shorter than the official qwen_asr 1200 s chunk limit, forcing language, repetition stopping) rather than a fix of a broken frozen protocol. S1 cap: 0/8 fixed (8192 and context-limit both length). S2 seg30: micro 2.1785→0.3040 (10/12 better; 7/110 chunks still length). S4 repetition stop: trunc8 2.573→0.657 but mixed (3 worse). S5 forced language: 4/4 empties recovered (1.0→0.1753). Per the frozen evaluator contract, the v1.5 native PER record (micro 17.755%, `native-vllm-rocm101-0.36.0__wsb_metrics-2026.09.09.2-rocm101-patched-v14`) stands unchanged; no record was edited, no pair added, no cherry-pick replacement.
 - Residual required disclosure: the frozen native PER includes 32 truncated repeats (8 slots) and 16 empty repeats (4 slots), retained without filtering; among the selected 192: 2 truncated + 1 empty. The aggregate is not a quality estimate and the anomalies remain a limitation.
-- If the lead chooses to adopt a mitigation as a **new evaluator identity**, it must be a full 384×4 (1536-call) rerun with no partial replacement. Measured cost basis: frozen native run 1536 calls / 640,396 generated tokens / 4568.9 s generation + 18.1 s load = 4748 s wall (74m48s), 0.00713 s/token. Candidate identities: `native-vllm-rocm101-0.36.0__cap8192-v16` (≤ +131,072 tokens; ~1.5 h), `native-vllm-rocm101-0.36.0__seg30-v16` (2,891 chunks at 30 s for 384 audios; extrapolate from measured seg30 chunk timing), `native-vllm-rocm101-0.36.0__repetition-stop-v16` (stops loops early; extrapolate from S4 timing). None was launched; the frozen identity is unchanged.
+- If the lead chooses to adopt a mitigation as a **new evaluator identity**, it must be a full 384×4 (1536 slot-repeat) rerun with no partial replacement. Measured cost basis: frozen native run 1536 calls / 640,396 generated tokens / 4568.9 s generation + 18.1 s load + ~161 s other wall overhead = 4748 s wall (79m08s), 0.00713 s/token. Extrapolated full 384×4 costs: `native-vllm-rocm101-0.36.0__seg30-v16` ~8,490 s = 2.36 h (~3,105 chunks/pass, 12,418 calls); `native-vllm-rocm101-0.36.0__seg60-v16` ~5,770 s = 1.60 h (6,435 calls); `native-vllm-rocm101-0.36.0__force-language-v16` ~3,133 s = 0.87 h (1536 calls at 2.025 s/call, measured on 4 empties only); `native-vllm-rocm101-0.36.0__repetition-stop-v16` ~3,795 s = 1.05 h; `native-vllm-rocm101-0.36.0__cap8192-v16` ~5,428 s = 1.51 h (not recommended: PER worsens). None was launched; the frozen identity is unchanged. Adopting any new identity also requires recomputing selection and downstream aggregates.
 
 ## 8. Residual limits
 
@@ -197,6 +272,10 @@ _S4 result pending_
 | `analysis/f06_v16/ROOT_CAUSE_MATRIX.csv` | per-slot root-cause classification + sensitivity columns |
 | `analysis/f06_v16/F06_V16_SENSITIVITY_SUMMARY.csv` | long-form per-slot PER by experiment |
 | `analysis/f06_v16/F06_V16_FINDINGS.json` | machine-readable findings/verdict |
+| `analysis/f06_v16/F06_V16_VERDICT.json` | machine-readable final verdict + sensitivity micro + rerun cost |
+| `analysis/f06_v16/F06_V16_JOB_PLAN.json` | remaining-job task counts and runtime estimates |
+| `analysis/f06_v16/SEGMENTATION_CHUNKS_MANIFEST.json` | chunk manifest for S2/S3 (110 x 30 s + 57 x 60 s) |
+| `analysis/f06_v16/FROZEN_PREPROCESS_RECHECK.json` | normalize_audios to frozen npy recheck for 12 anomaly slots |
 | `analysis/f06_v16/F06_V16_DELIVERABLES_SHA256.json` | sha256 of all F06 v1.6 deliverables |
 | `scripts/v16_native_audit.py` | frozen-input audit |
 | `scripts/v16_native_experiments.py` | sensitivity driver (builds tasks, runs worker, rescores) |

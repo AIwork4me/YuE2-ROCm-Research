@@ -106,11 +106,19 @@ def run_job(job, lf):
         log.write(f'=== V16 GPU JOB {jid} name={job["name"]} start={utcnow()} ===\n'.encode())
         log.flush()
         try:
-            cp = subprocess.run(['/bin/bash', job['script']], cwd=job.get('cwd') or str(Path.cwd()),
-                                env=env, stdout=log, stderr=subprocess.STDOUT, timeout=job.get('timeout_s') or None)
-            rc = cp.returncode
-        except subprocess.TimeoutExpired:
-            rc = 124; err = 'timeout'
+            # start_new_session puts bash + all grandchildren in a dedicated process group.
+            # On timeout, kill the WHOLE group (the old subprocess.run(timeout=) only
+            # killed the bash wrapper and left python workers orphaned).
+            proc = subprocess.Popen(['/bin/bash', job['script']], cwd=job.get('cwd') or str(Path.cwd()),
+                                    env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            try:
+                rc = proc.wait(timeout=job.get('timeout_s') or None)
+            except subprocess.TimeoutExpired:
+                rc = 124; err = 'timeout'
+                try: os.killpg(proc.pid, 9)
+                except Exception: pass
+                try: proc.wait(timeout=15)
+                except Exception: pass
         except Exception as e:
             rc = 125; err = repr(e); traceback.print_exc()
         log.write(f'\n=== V16 GPU JOB {jid} exit={rc} end={utcnow()} elapsed={round(time.time()-t0,3)}s ===\n'.encode())

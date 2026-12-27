@@ -1,0 +1,59 @@
+{
+ "condition": "OUTER1_INNER8_focus8",
+ "phase": "OUTER1_INNER8_focus8",
+ "stage": "B_small",
+ "groups": [
+  {
+   "name": "outer1_B_p065_c1",
+   "slots": [
+    "B_p065_c1"
+   ]
+  },
+  {
+   "name": "outer1_B_p075_c0",
+   "slots": [
+    "B_p075_c0"
+   ]
+  },
+  {
+   "name": "outer1_B_p075_c1",
+   "slots": [
+    "B_p075_c1"
+   ]
+  },
+  {
+   "name": "outer1_B_p085_c0",
+   "slots": [
+    "B_p085_c0"
+   ]
+  },
+  {
+   "name": "outer1_B_p085_c1",
+   "slots": [
+    "B_p085_c1"
+   ]
+  },
+  {
+   "name": "outer1_B_p114_c0",
+   "slots": [
+    "B_p114_c0"
+   ]
+  },
+  {
+   "name": "outer1_B_p114_c1",
+   "slots": [
+    "B_p114_c1"
+   ]
+  },
+  {
+   "name": "outer1_B_p133_c1",
+   "slots": [
+    "B_p133_c1"
+   ]
+  }
+ ],
+ "expected_wsb_rocm_asr_batch": 8,
+ "deterministic": false,
+ "capture_margins": true,
+ "notes": "8 separate score_batch(1-row) calls at WSB_ROCM_ASR_BATCH=8 -> effective inner batch 1"
+}

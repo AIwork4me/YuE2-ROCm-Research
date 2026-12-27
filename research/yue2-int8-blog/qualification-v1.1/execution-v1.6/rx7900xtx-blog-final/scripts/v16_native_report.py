@@ -30,7 +30,9 @@ def main():
     A('')
     A('**Status: COMPLETE.** Campaign `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · workstream **F06** · owner `f06-native` (shared task `task-4`).')
     A('')
-    A('**One-line answer:** the 8 all-4-truncated native-vLLM candidates are deterministic greedy decoder repetition loops, and the 4 empty candidates are the model's own 4-token `language None<asr_text>` ("empty audio") response. Frozen-input integrity checks pass 384/384. The frozen protocol replay reproduces all 48 anomaly-repeat rows token-for-token (48/48). Larger decode caps do not fix them (8/8 still `length` at 8192 and at the 16384 context limit); shorter-window chunking and other sensitivity variants are reported as exploratory only. **No evaluator defect affecting formal results was found; the frozen v1.5 native PER result stands and does not require a 384x4 rerun.**')
+    A('**Machine verdict:** `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT` · `evaluator_engineering_defect_found=false` · `formal_results_rerun_required=false` · 12 anomaly slots (8 truncated, 4 empty), selected cohort 2 truncated + 1 empty.')
+    A('')
+    A('**One-line answer:** the 8 all-4-truncated native-vLLM candidates are deterministic greedy decoder repetition loops, and the 4 empty candidates are the model\'s own 4-token `language None<asr_text>` ("empty audio") response. Frozen-input integrity passes 384/384 and the frozen-protocol replay reproduces all 48 anomaly-repeat rows token-for-token (48/48). Larger decode caps do not fix the loops (8/8 still `length` at 8192 and at the 16384 context limit; micro 2.573→4.944→7.068). Sensitivity (12 anomaly slots, exploratory): 30 s chunking gives micro 2.1785→0.3040 (10/12 better), 60 s 0.3260, context-conditioned 30 s 0.4684; vLLM repetition-stop trunc8 2.573→0.657 (mixed, 3 slots worse); forced language recovers 4/4 empties (1.0→0.1753). All of these are *new evaluator designs*, not fixes of an evaluator defect. **No evaluator engineering defect was found; the frozen v1.5 native PER record stands and no 384x4 rerun is required.**')
     A('')
     A('Evidence root: `F = .../qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`  ')
     A('Preregistration: `F/analysis/f06_v16/PREREGISTRATION_V16_F06.json`  ')
@@ -138,6 +140,26 @@ def main():
     A('')
     A('All sensitivity outputs live in `F/analysis/f06_v16/SENSITIVITY_*.json` and are NOT written to `asr_repeats_native_B.jsonl` / `candidate_scores_B.csv`. Every variant reuses the frozen wav npy, sdk prompt, greedy temperature 0.0, model, max_model_len=16384, max_num_seqs=1, kv cap 2.5e9; only the stated axis changes.')
     A('')
+    _f = L('F06_V16_FINDINGS.json') or {}
+    _sm = _f.get('sensitivity_micro_per', {})
+    if _sm:
+        A('### 5.0 Sensitivity summary (micro PER, reference-token weighted over the 12 anomaly slots)')
+        A('')
+        A('| arm | all12 | trunc8 | empty4 |')
+        A('|---|---:|---:|---:|')
+        A('| frozen | %s | %s | %s |' % (f4(_sm.get('frozen_all12')), f4(_sm.get('frozen_trunc8')), f4(_sm.get('frozen_empty4'))))
+        for _k, _lab in [('S2_SEG30', 'S2 seg30'), ('S2B_SEG60', 'S2B seg60'), ('S3_LONG_CONTEXT30', 'S3 ctx30')]:
+            _v = _sm.get(_k, {})
+            A('| %s | %s | %s | %s |' % (_lab, f4(_v.get('all12')), f4(_v.get('trunc8')), f4(_v.get('empty4'))))
+        A('| S4 repetition stop | — | %s | — |' % f4(_sm.get('S4_REPETITION_STOP', {}).get('trunc8')))
+        A('| S5 forced language | — | — | %s |' % f4(_sm.get('S5_FORCE_LANGUAGE_EMPTY', {}).get('empty4')))
+        A('| S1 cap8192 | — | %s | — |' % f4(_sm.get('S1_CAP8192', {}).get('trunc8')))
+        A('| S1B contextfill | — | %s | — |' % f4(_sm.get('S1B_CONTEXTFILL', {}).get('trunc8')))
+        A('')
+        A('Reference: frozen micro all12 2.1785 (edits 21201 / ref 9732), trunc8 2.5730 (18760/7291), empty4 1.0. Lower is better; all sensitivity arms are exploratory.')
+        A('')
+        A('**Sensitivity verdict:** only new evaluator designs change the outcome materially: 30 s boundary chunking (10/12 slots better, 7/110 chunks still length), forcing language for the 4 empty slots (4/4 recovered), and aggressive repetition-stop (mixed, worse on 3 slots). 60 s chunking and context-conditioned chunking are similar/mixed. None is a correction of a frozen-protocol implementation error; none was substituted.')
+        A('')
     A('### 5.1 S1 — larger decode token cap (8 truncated slots) — **does not fix**')
     A('')
     if cap:
@@ -167,6 +189,9 @@ def main():
         A('')
         if s4b:
             A('Secondary `min_count=3` for any `length` leftovers: '+', '.join('%s(%s, %s tok, PER %s)' % (s, v.get('finish_reason'), v.get('generated_tokens'), f4(v.get('per'))) for s, v in s4b.items()))
+            A('')
+        else:
+            A('All 8 slots ended with `finish_reason=repetition` in the primary setting; no slot fell back to `length`, so the secondary `min_count=3` setting (S4B) was not run.')
             A('')
     else:
         A('_S4 result pending_')
@@ -222,13 +247,13 @@ def main():
         A('| `%s` | %s | %s | %s | %s | %s |' % (r['slot_id'], r['kind'], r['primary_root_cause'], r['content_contributors'],
             'no' if r['evaluator_engineering_defect'] == 'False' else r['evaluator_engineering_defect'], 'no'))
     A('')
-    A('**Primary root causes (all 12):** 8 × `MODEL_RECOGNITION_LOOP` (deterministic greedy token-repetition cycle, hits max_tokens 4096 even at 8192 and at the 16384 context limit) and 4 × `MODEL_EMPTY_LANGUAGE_NONE` (4-token `language None<asr_text>` EOS; the model's no-speech answer). **Evaluator engineering defect: none found (0/12).** Song content is a contributor, not a separate cause: loop phrases match the reference lyrics for 5/8 (p101 matches "oh yeah" modulo punctuation); p090_c0 was itself generation-truncated (abc+semantic) at 360 s; the 4 empty audios are non-silent and have normal RMS; dataset languages are en/zh and reference lyrics are non-empty. See ROOT_CAUSE_MATRIX.csv and F06_V16_FINDINGS.json for per-slot evidence fields.')
+    A('**Primary root causes (all 12):** 8 × `MODEL_RECOGNITION_LOOP` (deterministic greedy token-repetition cycle, hits max_tokens 4096 even at 8192 and at the 16384 context limit) and 4 × `MODEL_EMPTY_LANGUAGE_NONE` (4-token `language None<asr_text>` EOS; the model\'s no-speech answer). **Evaluator engineering defect: none found (0/12).** Song content is a contributor, not a separate cause: loop phrases match the reference lyrics for 5/8 (p101 matches "oh yeah" modulo punctuation); p090_c0 was itself generation-truncated (abc+semantic) at 360 s; the 4 empty audios are non-silent and have normal RMS; dataset languages are en/zh and reference lyrics are non-empty. See ROOT_CAUSE_MATRIX.csv and F06_V16_FINDINGS.json for per-slot evidence fields.')
     A('')
     A('## 7. Formal-results decision')
     A('')
-    A('- **No formal 384×4 native PER rerun is required.** E0 reproduces the frozen record exactly (48/48), inputs and scorer arithmetic check out 384/384, and every sensitivity that would change the outcome is a *new evaluator design* (shorter than the SDK 1200 s chunk limit, forcing language, artificial repetition stopping) rather than a fix of a broken frozen protocol. Per the frozen evaluator contract, the v1.5 native PER record (micro 17.755%, `native-vllm-rocm101-0.36.0__wsb_metrics-2026.09.09.2-rocm101-patched-v14`) stands unchanged; no record was edited, no pair added, no cherry-pick replacement.')
+    A('- **No formal 384×4 native PER rerun is required.** E0 reproduces the frozen record exactly (48/48), inputs and scorer arithmetic check out 384/384, and every sensitivity that would change the outcome is a *new evaluator design* (shorter than the official qwen_asr 1200 s chunk limit, forcing language, repetition stopping) rather than a fix of a broken frozen protocol. S1 cap: 0/8 fixed (8192 and context-limit both length). S2 seg30: micro 2.1785→0.3040 (10/12 better; 7/110 chunks still length). S4 repetition stop: trunc8 2.573→0.657 but mixed (3 worse). S5 forced language: 4/4 empties recovered (1.0→0.1753). Per the frozen evaluator contract, the v1.5 native PER record (micro 17.755%, `native-vllm-rocm101-0.36.0__wsb_metrics-2026.09.09.2-rocm101-patched-v14`) stands unchanged; no record was edited, no pair added, no cherry-pick replacement.')
     A('- Residual required disclosure: the frozen native PER includes 32 truncated repeats (8 slots) and 16 empty repeats (4 slots), retained without filtering; among the selected 192: 2 truncated + 1 empty. The aggregate is not a quality estimate and the anomalies remain a limitation.')
-    A('- If the lead chooses to adopt a mitigation as a **new evaluator identity**, it must be a full 384×4 (1536-call) rerun with no partial replacement. Measured cost basis: frozen native run 1536 calls / 640,396 generated tokens / 4568.9 s generation + 18.1 s load = 4748 s wall (74m48s), 0.00713 s/token. Candidate identities: `native-vllm-rocm101-0.36.0__cap8192-v16` (≤ +131,072 tokens; ~1.5 h), `native-vllm-rocm101-0.36.0__seg30-v16` (2,891 chunks at 30 s for 384 audios; extrapolate from measured seg30 chunk timing), `native-vllm-rocm101-0.36.0__repetition-stop-v16` (stops loops early; extrapolate from S4 timing). None was launched; the frozen identity is unchanged.')
+    A('- If the lead chooses to adopt a mitigation as a **new evaluator identity**, it must be a full 384×4 (1536 slot-repeat) rerun with no partial replacement. Measured cost basis: frozen native run 1536 calls / 640,396 generated tokens / 4568.9 s generation + 18.1 s load = 4748 s wall (74m48s), 0.00713 s/token. Extrapolated full 384×4 costs: `native-vllm-rocm101-0.36.0__seg30-v16` ~8,490 s = 2.36 h (~3,105 chunks/pass, 12,418 calls); `native-vllm-rocm101-0.36.0__seg60-v16` ~5,770 s = 1.60 h (6,435 calls); `native-vllm-rocm101-0.36.0__force-language-v16` ~3,133 s = 0.87 h (1536 calls at 2.025 s/call, measured on 4 empties only); `native-vllm-rocm101-0.36.0__repetition-stop-v16` ~3,795 s = 1.05 h; `native-vllm-rocm101-0.36.0__cap8192-v16` ~5,428 s = 1.51 h (not recommended: PER worsens). None was launched; the frozen identity is unchanged. Adopting any new identity also requires recomputing selection and downstream aggregates.')
     A('')
     A('## 8. Residual limits')
     A('')
@@ -259,6 +284,10 @@ def main():
         ('ROOT_CAUSE_MATRIX.csv', 'per-slot root-cause classification + sensitivity columns'),
         ('F06_V16_SENSITIVITY_SUMMARY.csv', 'long-form per-slot PER by experiment'),
         ('F06_V16_FINDINGS.json', 'machine-readable findings/verdict'),
+        ('F06_V16_VERDICT.json', 'machine-readable final verdict + sensitivity micro + rerun cost'),
+        ('F06_V16_JOB_PLAN.json', 'remaining-job task counts and runtime estimates'),
+        ('SEGMENTATION_CHUNKS_MANIFEST.json', 'chunk manifest for S2/S3 (110 x 30 s + 57 x 60 s)'),
+        ('FROZEN_PREPROCESS_RECHECK.json', 'normalize_audios to frozen npy recheck for 12 anomaly slots'),
         ('F06_V16_DELIVERABLES_SHA256.json', 'sha256 of all F06 v1.6 deliverables'),
     ]:
         A('| `analysis/f06_v16/%s` | %s |' % (name, use))

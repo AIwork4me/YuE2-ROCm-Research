@@ -1,0 +1,27 @@
+{
+ "schema": "yue2-v16-f05-cpu-feature-omp-test/1",
+ "what": "CPU-only WhisperFeatureExtractor (torch.stft) rerun for B_p065_c1 with OMP_NUM_THREADS=8 (torch threads 8) vs unset (torch threads 12); reproduces the recorded asr_feature_sha256 for E_OMP8 (786ed186...) and E0_probe (40c84a38...) exactly.",
+ "prompt_ids_sha256": "d8486c786290f4fbea106536576058ce4a14f6c976fe999b048130672f7e05bb",
+ "torch_threads": {
+  "omp8": 8,
+  "unset": 12
+ },
+ "feature_sha256": {
+  "omp8": "786ed186e0bb3e9c85a53a6eb523f9716728002e6b8c6cf5a713002298777e64",
+  "unset": "40c84a387d1f9d9c7016aeb264bc54660220de41a83471a4b24bafec5dd0ffb3"
+ },
+ "float32_diff": {
+  "max_abs": 1.1920928955078125e-07,
+  "n_diff": 107791,
+  "n_total": 4236672,
+  "mean_abs": 1.7553146713922274e-09
+ },
+ "bf16_diff": {
+  "n_diff": 26,
+  "n_total": 4236672,
+  "frac": 6.1368923532433e-06,
+  "max_int16_abs": 4
+ },
+ "decoded_waveform_sha256": "c99a26ec3ff19e7b59e43a212accc70fe61a61cf215b8acef0f4a38b79b80386",
+ "conclusion": "OMP_NUM_THREADS changes only the float32 log-mel feature values at the 1e-7 level (torch CPU STFT); after the model bf16 cast 26 of 4236672 feature elements differ by <=4 bf16 int16 units. Decoded waveform/prompt tokens/masks are identical. Downstream greedy divergence starts at generated token index 101."
+}

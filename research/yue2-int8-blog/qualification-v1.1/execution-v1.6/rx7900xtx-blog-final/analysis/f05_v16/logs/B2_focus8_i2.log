@@ -1,0 +1,39 @@
+
+===== V16 F05 CONDITION B2_focus8_i2 start=2026-12-27T12:07:28Z =====
+WARNING 12-27 20:07:33 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 88.21it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 2, "slots": ["B_p065_c1", "B_p075_c0"], "generate_seconds": 28.0, "gen_tokens": [635, 421]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 0, "batch_index": 1, "batch_size": 2, "slots": ["B_p075_c1", "B_p085_c0"], "generate_seconds": 15.5, "gen_tokens": [408, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 0, "batch_index": 2, "batch_size": 2, "slots": ["B_p085_c1", "B_p114_c0"], "generate_seconds": 23.2, "gen_tokens": [4, 590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 0, "batch_index": 3, "batch_size": 2, "slots": ["B_p114_c1", "B_p133_c1"], "generate_seconds": 21.9, "gen_tokens": [540, 254]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 4, "repeat": 1, "batch_index": 0, "batch_size": 2, "slots": ["B_p065_c1", "B_p075_c0"], "generate_seconds": 25.8, "gen_tokens": [635, 421]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 5, "repeat": 1, "batch_index": 1, "batch_size": 2, "slots": ["B_p075_c1", "B_p085_c0"], "generate_seconds": 15.3, "gen_tokens": [408, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 6, "repeat": 1, "batch_index": 2, "batch_size": 2, "slots": ["B_p085_c1", "B_p114_c0"], "generate_seconds": 22.7, "gen_tokens": [4, 590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 7, "repeat": 1, "batch_index": 3, "batch_size": 2, "slots": ["B_p114_c1", "B_p133_c1"], "generate_seconds": 21.9, "gen_tokens": [540, 254]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 8, "repeat": 2, "batch_index": 0, "batch_size": 2, "slots": ["B_p065_c1", "B_p075_c0"], "generate_seconds": 25.8, "gen_tokens": [635, 421]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 9, "repeat": 2, "batch_index": 1, "batch_size": 2, "slots": ["B_p075_c1", "B_p085_c0"], "generate_seconds": 15.3, "gen_tokens": [408, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 10, "repeat": 2, "batch_index": 2, "batch_size": 2, "slots": ["B_p085_c1", "B_p114_c0"], "generate_seconds": 22.8, "gen_tokens": [4, 590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 11, "repeat": 2, "batch_index": 3, "batch_size": 2, "slots": ["B_p114_c1", "B_p133_c1"], "generate_seconds": 22.0, "gen_tokens": [540, 254]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 12, "repeat": 3, "batch_index": 0, "batch_size": 2, "slots": ["B_p065_c1", "B_p075_c0"], "generate_seconds": 25.8, "gen_tokens": [635, 421]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 13, "repeat": 3, "batch_index": 1, "batch_size": 2, "slots": ["B_p075_c1", "B_p085_c0"], "generate_seconds": 15.5, "gen_tokens": [408, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 14, "repeat": 3, "batch_index": 2, "batch_size": 2, "slots": ["B_p085_c1", "B_p114_c0"], "generate_seconds": 22.9, "gen_tokens": [4, 590]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 15, "repeat": 3, "batch_index": 3, "batch_size": 2, "slots": ["B_p114_c1", "B_p133_c1"], "generate_seconds": 21.9, "gen_tokens": [540, 254]}
+{"group": "focus8", "seconds": 368.3, "summary": [["B_p065_c1", 59.12, 616, 635], ["B_p075_c0", 36.3, 277, 635], ["B_p075_c1", 36.17, 276, 408], ["B_p085_c0", 18.06, 123, 408], ["B_p085_c1", 100.0, 681, 590], ["B_p114_c0", 23.14, 336, 590], ["B_p114_c1", 15.22, 221, 540], ["B_p133_c1", 67.31, 280, 540]]}
+DONE B2_focus8_i2 COMPLETE /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/results/B2_focus8_i2.json

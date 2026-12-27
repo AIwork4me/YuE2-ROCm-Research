@@ -1,0 +1,75 @@
+{
+ "schema": "yue2-v16-f06-job-plan/1",
+ "utc": "2026-12-27T06:52:00Z",
+ "note": "Remaining F06 sensitivity jobs are pending at priority 650 (no priority changes). Task counts and cost estimates from frozen ledger + chunk manifest.",
+ "queue_state": {
+  "pending": 26,
+  "running": "f04_vae_v0_s1 (prio 900)",
+  "done": 35
+ },
+ "completed": {
+  "f06_v16_repro_frozen": {
+   "n_tasks": 48,
+   "wall_s": 879.4,
+   "verdict": "E0_REPRO_PASS"
+  },
+  "f06_v16_cap": {
+   "n_tasks": 16,
+   "wall_s": 1203.1,
+   "verdict": "S1_CAP_NO_FIX",
+   "detail": "8 x 8192 + 8 x context fill (8 + 8)"
+  }
+ },
+ "pending_jobs": {
+  "f06_v16_stop": {
+   "priority": 650,
+   "script": "F/scripts/v16_native_job_stop.sh",
+   "n_tasks": 8,
+   "design": "8 truncated slots x1; max_tokens=4096; vLLM RepetitionDetectionParams(min_pattern_size=1,max_pattern_size=24,min_count=4); conditional min_count=3 leftovers",
+   "expected_prompt_tokens_sum": 25901,
+   "expected_wall_estimate_s": "120-300",
+   "cost_basis": "prefill 25,901 tok / 259 tok/s = 100 s; decode stops at first repetition (<<4096); one engine load (18-60 s)"
+  },
+  "f06_v16_seg": {
+   "priority": 650,
+   "script": "F/scripts/v16_native_job_seg.sh",
+   "n_tasks": 277,
+   "breakdown": {
+    "S2_SEG30": 110,
+    "S2B_SEG60": 57,
+    "S3_LONG_CONTEXT30": 110
+   },
+   "design": "12 anomaly slots; 30 s and 60 s low-energy-boundary chunks; ctx30 reuses 30 s chunks (no new npy)",
+   "expected_prompt_tokens_sum": 124785,
+   "expected_wall_estimate_s": "600-1200",
+   "cost_basis": "3 passes x ~41,595 prompt tokens = 124,785 / 259 tok/s = 482 s prefill; decode ~3 x 7,291 ref tok at 160 tok/s = 137 s; 3 engine loads 60-180 s; per-call overhead ~60 s",
+   "disk": "chunk npy 110 x 30 s + 57 x 60 s ~= 0.43 GB (host C: currently ~69 GB free)"
+  },
+  "f06_v16_emptylang": {
+   "priority": 650,
+   "script": "F/scripts/v16_native_job_emptylang.sh",
+   "n_tasks": 4,
+   "design": "4 empty slots x1; prompt sdk + 'language English<asr_text>'; max_tokens=4096; parse with user_language=English",
+   "expected_prompt_tokens_sum": 14226,
+   "expected_wall_estimate_s": "60-180",
+   "cost_basis": "prefill 14,226 tok / 259 tok/s = 55 s; decode <=4x4096 worst; one engine load"
+  }
+ },
+ "recommendation": "No reordering needed for cost: stop (8 tasks) and emptylang (4 tasks) are tiny; seg is the only multi-minute job (277 calls, est 10-20 min). If only one stage can be promoted when a slot is free, promote f06_v16_stop+emptylang first (same queue call, ~3-5 min total), then seg.",
+ "completed_utc": "2026-12-27T11:26:05Z",
+ "completion": {
+  "f06_v16_stop": {
+   "wall_s": 64.668,
+   "verdict": "SENSITIVITY_STOPPING_COMPLETE"
+  },
+  "f06_v16_emptylang": {
+   "wall_s": 53.183,
+   "verdict": "SENSITIVITY_EMPTYLANG_COMPLETE"
+  },
+  "f06_v16_seg": {
+   "wall_s": 248.053,
+   "verdict": "SENSITIVITY_SEGMENTATION_COMPLETE"
+  }
+ },
+ "outcome": "All F06 v1.6 jobs complete exit 0; see F06_V16_VERDICT.json and V16_F06_NATIVE_REPORT.md."
+}

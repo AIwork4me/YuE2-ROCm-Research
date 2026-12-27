@@ -1,0 +1,11 @@
+## 0. Verdict (honest; a 0 exit code is not a PASS)
+
+| gate | verdict | basis |
+|---|---|---|
+| **VAE_COMPLETE_PAIRING** | **PASS** | 24/24 prompts ≡ 96/96 arms complete: fallback PER 48/48 (4 real repeats), native PER 48/48 (4 real repeats), SongBench 48/48, MuQ-MuLan 48/48, AllMusicCaps 48/48; 48 real + boundary3 latents decoded; all original 7 complete (both evaluators, all 4 arms) |
+| **VAE_NUMERICS** | **PASS** | 51/51 inputs pass every inherited threshold: worst max_abs 1.908e-4 ≤ 5e-4; nrmse 3.502e-6 ≤ 1e-5; SNR 109.11 dB ≥ 80; multires_logmag 2.415e-6 ≤ 1e-4; peak_rel 1.174e-6; rms_rel 4.647e-9; silence_diff 5.378e-7; clip_diff 0; boundary 1023/1024/1025 pass |
+| **VAE_REPEATABILITY** | **PASS_WITH_DEVIATION** | V1: 51/51 two-process × 5 steady bit-identical; V0: 51/51 have ≥5 steady timings, all bit-identical within process; V0 two-process evidence only 17/51 (8 v1.5 anchors + boundary3 + 6-new subset) → 34/51 single-process V0: unresolved deviation, no full compliance claimed |
+| **VAE_WINNER_STABILITY** | **NOT_CLEAN** | native: 1/24 winner flip (prompt 12; new 4/4 truncation B_p012_c1); fallback: 6/24 flips (71,75,103,105,114,149); new fallback truncation B_p071_c0; within-audio self-repeat noise is 0 → flips are beyond noise |
+| **VAE_NUMERICAL_QUALIFICATION** | **NOT_CLEAN** | numeric thresholds PASS but PCM24 is not bit-identical (0/51); the fixed-evaluator paired validation shows a new truncation anomaly and a native winner flip → the inherited `pcm24_rule` no-winner-flip clause is NOT cleanly satisfied |
+
+**Bottom line.** v1.5's incomplete pairing is fixed: 24 prompts × 2 candidates × 2 variants (96 arms) are fully paired and evaluated with both evaluators and all four metrics, and the inherited numeric tolerances pass 51/51. The strict PCM24 rule is however NOT cleanly satisfied: native winner flips for prompt 12 driven by a new 4/4 truncation on V0-c1 (B_p012_c1), and the historical fallback evaluator shows 6/24 flips plus non-deterministic anchor PER values (p105 c0 19.799% vs 48.18% on identical audio). V0 two-process repeatability is only partial (17/51). The v1.6 native path itself (V1) is identity-proven bit-identical to the v1.4 formal audio; the numerics and timing results support the same 14.6× steady-state speedup with unchanged thresholds.

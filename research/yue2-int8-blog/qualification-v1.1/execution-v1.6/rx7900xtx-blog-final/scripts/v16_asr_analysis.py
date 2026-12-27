@@ -391,6 +391,28 @@ if 'A_I8_full' in A and 'A_I1_full' in A:
     except Exception as exc:
         summary['stage_A_first_divergence_error'] = str(exc)
 
+# ---------------- Stage V validation ----------------
+V = {}
+d = load('V_MIN_holdout8')
+if d is None:
+    summary['missing_conditions'].append('V_MIN_holdout8')
+else:
+    f = flat(d)
+    vrows = []
+    for s in f:
+        m = slot_metric(d, s)
+        vrows.append({**m, **cmp_D(m, s), **cmp_H(m, s)})
+    V = {'status': d.get('status'), 'n_slots': len(f), 'rows': vrows,
+         'd_exact_count': sum(r['d_exact'] for r in vrows),
+         'd_metric_exact_count': sum(r['d_metric_exact'] for r in vrows),
+         'repeats_identical_all': all(r['repeats_identical'] for r in vrows),
+         'stamp': {k: d['stamp'].get(k) for k in ['started_utc', 'finished_utc', 'load_seconds',
+                                                     'attn_implementation', 'torch_num_threads',
+                                                     'wsb_rocm_asr_batch_env', 'rocm_asr_internal_batch']}}
+    summary['stage_V'] = {k: v for k, v in V.items() if k != 'rows'}
+    write_csv(TAB / 'stageV_validation.csv', vrows)
+    summary['stage_V']['holdout8'] = HOLDOUT8
+
 (AN / 'ANALYSIS_SUMMARY.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str) + '\n')
 print('WROTE', AN / 'ANALYSIS_SUMMARY.json')
 print('missing:', summary['missing_conditions'])

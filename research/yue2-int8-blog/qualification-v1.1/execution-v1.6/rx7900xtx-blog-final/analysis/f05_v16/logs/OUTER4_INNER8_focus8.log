@@ -1,0 +1,24 @@
+
+===== V16 F05 CONDITION OUTER4_INNER8_focus8 start=2026-12-27T12:23:52Z =====
+WARNING 12-27 20:23:56 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 81.22it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 4, "slots": ["B_p065_c1", "B_p075_c0", "B_p075_c1", "B_p085_c0"], "generate_seconds": 33.2, "gen_tokens": [567, 419, 395, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 1, "batch_index": 0, "batch_size": 4, "slots": ["B_p065_c1", "B_p075_c0", "B_p075_c1", "B_p085_c0"], "generate_seconds": 30.9, "gen_tokens": [567, 419, 395, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 2, "batch_index": 0, "batch_size": 4, "slots": ["B_p065_c1", "B_p075_c0", "B_p075_c1", "B_p085_c0"], "generate_seconds": 31.4, "gen_tokens": [567, 419, 395, 289]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 3, "batch_index": 0, "batch_size": 4, "slots": ["B_p065_c1", "B_p075_c0", "B_p075_c1", "B_p085_c0"], "generate_seconds": 31.1, "gen_tokens": [567, 419, 395, 289]}
+{"group": "outer4_a", "seconds": 137.0, "summary": [["B_p065_c1", 48.94, 510, 567], ["B_p075_c0", 36.44, 278, 567], ["B_p075_c1", 31.19, 238, 567], ["B_p085_c0", 18.06, 123, 567]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 4, "repeat": 0, "batch_index": 0, "batch_size": 4, "slots": ["B_p085_c1", "B_p114_c0", "B_p114_c1", "B_p133_c1"], "generate_seconds": 29.1, "gen_tokens": [4, 524, 530, 255]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 5, "repeat": 1, "batch_index": 0, "batch_size": 4, "slots": ["B_p085_c1", "B_p114_c0", "B_p114_c1", "B_p133_c1"], "generate_seconds": 29.0, "gen_tokens": [4, 524, 530, 255]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 6, "repeat": 2, "batch_index": 0, "batch_size": 4, "slots": ["B_p085_c1", "B_p114_c0", "B_p114_c1", "B_p133_c1"], "generate_seconds": 29.2, "gen_tokens": [4, 524, 530, 255]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 7, "repeat": 3, "batch_index": 0, "batch_size": 4, "slots": ["B_p085_c1", "B_p114_c0", "B_p114_c1", "B_p133_c1"], "generate_seconds": 29.1, "gen_tokens": [4, 524, 530, 255]}
+{"group": "outer4_b", "seconds": 128.1, "summary": [["B_p085_c1", 100.0, 681, 530], ["B_p114_c0", 13.36, 194, 530], ["B_p114_c1", 15.36, 223, 530], ["B_p133_c1", 66.83, 278, 530]]}
+DONE OUTER4_INNER8_focus8 COMPLETE /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/results/OUTER4_INNER8_focus8.json

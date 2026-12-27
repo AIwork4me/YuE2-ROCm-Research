@@ -1,0 +1,226 @@
+{
+ "schema": "yue2-v16-vae-boundary-tests/1",
+ "source": "prefix crops of frozen real_en_short_1717f (B_p115_c1) latents, same bytes as v1.5 boundary latents",
+ "boundary_frames": [
+  1023,
+  1024,
+  1025
+ ],
+ "core_frames": 1024,
+ "halo_frames": 16,
+ "tests": [
+  {
+   "latent_id": "boundary_1023",
+   "frames": 1023,
+   "expected_output_frames": 1964096,
+   "audio_seconds": 40.92,
+   "tiles": [
+    {
+     "start": 0,
+     "end": 1023,
+     "left": 0,
+     "right": 1023,
+     "input_len": 1023
+    }
+   ],
+   "tile_input_lengths": [
+    1023
+   ],
+   "shape_ok": true,
+   "finite": true,
+   "v0_vs_v1": {
+    "shape_match": true,
+    "max_abs_error": 2.4244189262390137e-05,
+    "mean_abs_error": 1.2482864515205916e-07,
+    "nrmse": 2.0728752301624823e-06,
+    "snr_db": 113.66853676065736,
+    "snr_db_infinite": false,
+    "ref_peak": 0.8895260095596313,
+    "cand_peak": 0.8895262479782104,
+    "peak_relative_diff": 2.680287889722235e-07,
+    "ref_rms": 0.13215901773846891,
+    "cand_rms": 0.13215901855312293,
+    "rms_relative_diff": 6.164195412898388e-09,
+    "ref_silence": 0.002506496627456092,
+    "cand_silence": 0.0025067511974974747,
+    "silence_fraction_abs_diff": 2.545700413828997e-07,
+    "ref_clip": 0.0,
+    "cand_clip": 0.0,
+    "clip_fraction_abs_diff": 0.0,
+    "ref_clip_ge1_clamped": 0.0,
+    "cand_clip_ge1_clamped": 0.0,
+    "clip_fraction_clamped_abs_diff": 0.0,
+    "bit_equal_float32": false,
+    "finite_ref": true,
+    "finite_cand": true,
+    "max_abs_error_ch0": 2.4244189262390137e-05,
+    "max_abs_error_ch1": 2.3892149329185486e-05
+   },
+   "multires_logmag_nrmse": 1.4945599533616112e-06,
+   "threshold_checks": {
+    "shape_match": true,
+    "finite": true,
+    "max_abs_error": true,
+    "nrmse": true,
+    "snr_db": true,
+    "multires_logmag_nrmse": true,
+    "peak_relative_diff": true,
+    "rms_relative_diff": true,
+    "silence_fraction_abs_diff": true,
+    "clip_fraction_abs_diff": true,
+    "clip_fraction_clamped_abs_diff": true
+   },
+   "pass": true,
+   "pcm24_bit_equal": false,
+   "pcm24_mismatch_fraction": 0.5830028165629378,
+   "v0_flac_sha256": "6caa900eaf77f49523157330c71a6c206ff9bc6c2f347da09630490b12a396c7",
+   "v1_flac_sha256": "83756b84d02454930a8ab1f0c47bd5f38ee7e3cec0ecd91c06deeb6466f2179e"
+  },
+  {
+   "latent_id": "boundary_1024",
+   "frames": 1024,
+   "expected_output_frames": 1966016,
+   "audio_seconds": 40.96,
+   "tiles": [
+    {
+     "start": 0,
+     "end": 1024,
+     "left": 0,
+     "right": 1024,
+     "input_len": 1024
+    }
+   ],
+   "tile_input_lengths": [
+    1024
+   ],
+   "shape_ok": true,
+   "finite": true,
+   "v0_vs_v1": {
+    "shape_match": true,
+    "max_abs_error": 2.2962689399719238e-05,
+    "mean_abs_error": 1.275891748959091e-07,
+    "nrmse": 2.033383581596358e-06,
+    "snr_db": 113.83561374886264,
+    "snr_db_infinite": false,
+    "ref_peak": 0.8895260691642761,
+    "cand_peak": 0.8895262479782104,
+    "peak_relative_diff": 2.0102157825927508e-07,
+    "ref_rms": 0.13226822199596722,
+    "cand_rms": 0.13226822280643907,
+    "rms_relative_diff": 6.127487344002596e-09,
+    "ref_silence": 0.0025012512614342917,
+    "cand_silence": 0.0025012512614342917,
+    "silence_fraction_abs_diff": 0.0,
+    "ref_clip": 0.0,
+    "cand_clip": 0.0,
+    "clip_fraction_abs_diff": 0.0,
+    "ref_clip_ge1_clamped": 0.0,
+    "cand_clip_ge1_clamped": 0.0,
+    "clip_fraction_clamped_abs_diff": 0.0,
+    "bit_equal_float32": false,
+    "finite_ref": true,
+    "finite_cand": true,
+    "max_abs_error_ch0": 2.2962689399719238e-05,
+    "max_abs_error_ch1": 2.2677704691886902e-05
+   },
+   "multires_logmag_nrmse": 1.4547931884855264e-06,
+   "threshold_checks": {
+    "shape_match": true,
+    "finite": true,
+    "max_abs_error": true,
+    "nrmse": true,
+    "snr_db": true,
+    "multires_logmag_nrmse": true,
+    "peak_relative_diff": true,
+    "rms_relative_diff": true,
+    "silence_fraction_abs_diff": true,
+    "clip_fraction_abs_diff": true,
+    "clip_fraction_clamped_abs_diff": true
+   },
+   "pass": true,
+   "pcm24_bit_equal": false,
+   "pcm24_mismatch_fraction": 0.5896053236596244,
+   "v0_flac_sha256": "f1ae180d6e0049902f9215758609ce859980de932aa852134403450043056e17",
+   "v1_flac_sha256": "9a36e0bd97787cf403b55779d9eee14ec5c716210b04ae38202d42354024933c"
+  },
+  {
+   "latent_id": "boundary_1025",
+   "frames": 1025,
+   "expected_output_frames": 1967936,
+   "audio_seconds": 41.0,
+   "tiles": [
+    {
+     "start": 0,
+     "end": 1024,
+     "left": 0,
+     "right": 1025,
+     "input_len": 1025
+    },
+    {
+     "start": 1024,
+     "end": 1025,
+     "left": 1008,
+     "right": 1025,
+     "input_len": 17
+    }
+   ],
+   "tile_input_lengths": [
+    1025,
+    17
+   ],
+   "shape_ok": true,
+   "finite": true,
+   "v0_vs_v1": {
+    "shape_match": true,
+    "max_abs_error": 1.3560056686401367e-05,
+    "mean_abs_error": 1.2284247853126742e-07,
+    "nrmse": 1.6660817239378288e-06,
+    "snr_db": 115.56607399154082,
+    "snr_db_infinite": false,
+    "ref_peak": 0.8895263671875,
+    "cand_peak": 0.8895260095596313,
+    "peak_relative_diff": 4.020430218196789e-07,
+    "ref_rms": 0.13223770884579908,
+    "cand_rms": 0.13223770896050951,
+    "rms_relative_diff": 8.674563148134044e-10,
+    "ref_silence": 0.002494745764089889,
+    "cand_silence": 0.0024949998373930858,
+    "silence_fraction_abs_diff": 2.5407330319672516e-07,
+    "ref_clip": 0.0,
+    "cand_clip": 0.0,
+    "clip_fraction_abs_diff": 0.0,
+    "ref_clip_ge1_clamped": 0.0,
+    "cand_clip_ge1_clamped": 0.0,
+    "clip_fraction_clamped_abs_diff": 0.0,
+    "bit_equal_float32": false,
+    "finite_ref": true,
+    "finite_cand": true,
+    "max_abs_error_ch0": 1.3560056686401367e-05,
+    "max_abs_error_ch1": 1.3219192624092102e-05
+   },
+   "multires_logmag_nrmse": 1.1605685527023087e-06,
+   "threshold_checks": {
+    "shape_match": true,
+    "finite": true,
+    "max_abs_error": true,
+    "nrmse": true,
+    "snr_db": true,
+    "multires_logmag_nrmse": true,
+    "peak_relative_diff": true,
+    "rms_relative_diff": true,
+    "silence_fraction_abs_diff": true,
+    "clip_fraction_abs_diff": true,
+    "clip_fraction_clamped_abs_diff": true
+   },
+   "pass": true,
+   "pcm24_bit_equal": false,
+   "pcm24_mismatch_fraction": 0.584804333067742,
+   "v0_flac_sha256": "2fc6eb471f3a44c09cb50ca062a3102381a7ac9b32209135df3a475f7c881445",
+   "v1_flac_sha256": "05ba085a7940c7c61419b5148731f016264f73e4ec5c7599dc924da4c8a8efdc"
+  }
+ ],
+ "all_pass": true,
+ "all_finite": true,
+ "all_shape_ok": true,
+ "pcm24_bit_identical_all": false
+}

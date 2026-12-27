@@ -1,0 +1,24 @@
+{
+ "condition": "V_MIN_holdout8",
+ "phase": "V_MIN_holdout8",
+ "stage": "V",
+ "groups": [
+  {
+   "name": "holdout8",
+   "slots": [
+    "B_p001_c0",
+    "B_p015_c1",
+    "B_p036_c1",
+    "B_p061_c1",
+    "B_p098_c0",
+    "B_p113_c1",
+    "B_p143_c1",
+    "B_p183_c0"
+   ]
+  }
+ ],
+ "expected_wsb_rocm_asr_batch": 1,
+ "deterministic": false,
+ "capture_margins": true,
+ "notes": "minimal condition chosen from stage E: E_OMP8 (sufficient=['E_OMP8', 'E_OMP8_FLASH'])"
+}

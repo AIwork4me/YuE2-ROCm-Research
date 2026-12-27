@@ -1,0 +1,31 @@
+{
+ "schema": "yue2-v16-f05-manifest/1",
+ "stage": "V",
+ "conditions": [
+  {
+   "id": "V_MIN_holdout8",
+   "inner": 1,
+   "env_profile": "probe_e1",
+   "groups": [
+    {
+     "name": "holdout8",
+     "slots": [
+      "B_p001_c0",
+      "B_p015_c1",
+      "B_p036_c1",
+      "B_p061_c1",
+      "B_p098_c0",
+      "B_p113_c1",
+      "B_p143_c1",
+      "B_p183_c0"
+     ]
+    }
+   ],
+   "capture_margins": true,
+   "notes": "minimal condition chosen from stage E: E_OMP8 (sufficient=['E_OMP8', 'E_OMP8_FLASH'])",
+   "env_set": {
+    "OMP_NUM_THREADS": "8"
+   }
+  }
+ ]
+}

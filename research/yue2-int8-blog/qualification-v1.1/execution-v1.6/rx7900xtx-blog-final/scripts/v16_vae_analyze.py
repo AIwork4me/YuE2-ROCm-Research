@@ -92,13 +92,13 @@ print('all pass', sum(1 for x in per.values() if x['pass']), '/', len(per))
 print('any fail', [k for k,x in per.items() if not x['pass']][:20])
 # aggregate
 def agg(prefix):
-    xs=[x for k,x in per.items() if x['kind']=='real']
+    xs=[(i,x) for i,x in per.items() if x['kind']=='real']
     vals={}
     for k in ['max_abs_error','nrmse','snr_db','multires_logmag_nrmse','peak_relative_diff','rms_relative_diff','silence_fraction_abs_diff','clip_fraction_abs_diff']:
         vv=[]
-        for x in xs:
+        for i,x in xs:
             v=x['metrics'].get(k) if k!='multires_logmag_nrmse' else x['multires']['max_logmag_nrmse']
-            if v is not None: vv.append((v,k))
+            if v is not None: vv.append((v,i))
         if vv:
             worst=max(vv) if k!='snr_db' else min(vv)
             vals[k]={'worst':worst[0],'latent':worst[1]}

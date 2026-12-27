@@ -1,15 +1,15 @@
-# TECHNICAL REPORT (EN) — YuE2 INT8 H128 v1.6 integrated technical report (F11 DRAFT; pre-F04–F07)
+# TECHNICAL REPORT (EN) — YuE2 INT8 H128 v1.6 integrated technical report (F11 DRAFT; F04+F06 integrated, F05/F07 pending)
 
-**Status: DRAFT — assembled before F04 (VAE), F05 (ASR), F06 (native anomaly) and F07 (R/B ablation) reports were delivered. Not a snapshot, not final acceptance, not a publication, not an AMD- or author-endorsed document.** F04–F07 fields are explicit `[[PENDING-F0x: ...]]` placeholders and carry no number.
+**Status: DRAFT — F04 (VAE; delivered 11:23:23Z) and F06 (native anomaly audit; delivered 11:28:14Z) are integrated; F05 (ASR) and F07 (R/B ablation) are not yet delivered. Not a snapshot, not final acceptance, not a publication, not an AMD- or author-endorsed document.** F05/F07 fields are explicit `[[PENDING-F0x: ...]]` placeholders and carry no number.
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
 - **Branch / base:** `validation/yue2-int8-v16-blog-final` / `452b5c3ce5d098576ff98f460c84f54272be03f5` (PR #57 head)
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **Read-only history:** E = `execution-v1.5/rx7900xtx-final-qualification`; D = `execution-v1.4/rx7900xtx-wsl2-int8-only`
-- **Draft cutoff:** 2026-12-27 ~06:30Z (14:30 CST). **Provisional gate source:** `F/MISSION_STATUS.json`, `as_of_utc 2026-12-27T05:41:36Z`, `provisional:true`. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (`yue2-v15-final-acceptance/1`), not a v1.6 acceptance.
+- **Draft cutoff:** 2026-12-27 ~11:45Z (19:45 CST); F04 report generated 11:23:23Z and F06 report 11:28:14Z, both integrated. **Gate sources:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `V16_F06_NATIVE_REPORT.md` §0 / `F06_V16_VERDICT.json` (lead-confirmed); other gates from `F/MISSION_STATUS.json`, `as_of_utc 2026-12-27T05:41:36Z`, `provisional:true` (still pre-F04/F06). `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (`yue2-v15-final-acceptance/1`), not a v1.6 acceptance.
 - **Claim ledger:** `v16_blog_claims_draft.md` (V16-* IDs). **Pending list / inconsistencies:** `v16_pending_inputs.md`.
 
-> **Reading rule:** this report only uses completed, reported v1.6 evidence (F01/F02/F03/F08/F10) and the inherited v1.5 native-PER baseline. F04–F07 are not delivered; all their fields are placeholders. Never fill a placeholder from an in-flight log, partial file, inherited v1.5 value, or estimate.
+> **Reading rule:** this report uses completed, reported v1.6 evidence (F01/F02/F03/F04/F06/F08/F10) and the inherited v1.5 native-PER baseline. F04 is integrated in §9 and F06 in §11; F05/F07 are not delivered and their fields are placeholders. Never fill a placeholder from an in-flight log, partial file, inherited v1.5 value, or estimate.
 
 ## 1. Executive summary
 
@@ -21,13 +21,17 @@
 - **F02:** first nonzero logit diff at step 27 comes from the layer-26 `down_proj` block 24 channel 11 R_exact double-rounding — **not** the fp32 butterfly (the oracle agrees with B0). Causal substitution restores rows 0..33. Tie-corrected strict canonical top1 **0.977424** (213/9,435), first strict mismatch **728**; the legacy 0.961738 / step 210 value is an argpartition tie-ordering artefact. R/B0/B1 repeats are bit-identical; three predeclared independent trajectories (29,245 steps) are bit-identical R_vs_B1 (V16-F02-01..06).
 - **F10:** 189 wrong fallback PER cells repaired (96 c0 + 93 c1; 3 genuine PER ties explain why not 192); 55 flips unchanged; **110 selected-slot identifiers** = 55 out + 55 in (symmetric difference; intersection 137, union 247); RTF rebuilt from raw: all-384 weighted **0.938151952953704**; selected_v15_native weighted **0.927402193887** (P50 0.904756, P95 1.061447, RTF<1 164/192); second independent CPU validator PASS, **100 checks / 0 errors**, **27/27** tests (V16-F10-01..07).
 - **F08:** warmup-excluded headline: **18 requests, 42,547 AR replays (9,687 abc + 50 transition + 32,810 semantic), 1,152 NAR replays**. The warmup-inclusive 19 / 43,701 / 1,216 must be labelled as such (V16-F08-01). Hook-level evidence only, not a hardware counter.
+- **F04 VAE is delivered (24 prompts / 48 real latents / 96 arms; not a 384 rerun):** `VAE_COMPLETE_PAIRING=PASS`; `VAE_NUMERICS=PASS` (51/51; worst max_abs 1.908e-4, NRMSE 3.502e-6, SNR 109.11 dB); `VAE_REPEATABILITY=PASS_WITH_DEVIATION` (V1 51/51 two-process ×5; **V0 two-process only 17/51**, 34/51 single-process); `VAE_WINNER_STABILITY=NOT_CLEAN` (native 1/24 flip = prompt 12; fallback 6/24); `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN` (numeric PASS but **PCM24 0/51** plus new anomaly/winner flip → `pcm24_rule` no-winner-flip clause not cleanly satisfied). Timing **14.60×** (V0 1644.677 s → V1 112.619 s over 48 real latents; old 14.83× was an 11-input v1.5 sample). V16-F04-01..12
+- **F06 native anomaly audit is complete — `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`; `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`.** 12 anomaly slots = 8 all-4-truncated deterministic greedy repetition loops + 4 empty 4-token `language None<asr_text>` answers (non-silent); selected = 2 truncated (B_p103_c0, B_p139_c1) + 1 empty (B_p120_c0). Inputs 384/384 PASS; E0 replay 48/48 fields equal; no context overflow. **No evaluator engineering defect; the frozen v1.5 native PER record stands; no 384×4 rerun.** Larger cap does not fix (8/8 still length; micro 2.573→4.944→7.068); seg30 all12 2.1785→0.3040 (10/12 better), force-language 4/4 recovered, repetition stop mixed — exploratory new evaluator designs only, not adopted. (V16-F06-01..14)
 - **Quality remains the inherited v1.5 native-PER four-metric dataset** (no v1.6 full regeneration): all-384 micro PER **17.755349%**, SB 6.709830, MuLan 0.501164, AMC 0.405755; selected-192 micro PER **8.410751%**, 6.720979, 0.503760, 0.409897 (V16-WSB-01/02). **Q3O = 0/384 CANCELLED_BY_USER; four metrics only, never a five-metric WildSongBench.**
-- **Provisional gate snapshot (23 gates):** 9 PASS / 1 PASS_WITH_SCOPE / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 6 IN_PROGRESS / 6 PENDING. No v1.6 FINAL_ACCEPTANCE exists.
-- **F04–F07 are not delivered** — see §10 for explicit placeholders; no result is claimed.
+- **Gate snapshot (23 gates; F04/F06 verdicts updated, other gates provisional):** **11 PASS / 1 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 1 IN_PROGRESS / 6 PENDING**. No v1.6 FINAL_ACCEPTANCE exists. `MISSION_STATUS.json` is still the 05:41:36Z pre-F04/F06 snapshot; this draft uses the F04 report §0 and F06 verdict.
+- **F05/F07 are not delivered** — see §12 for explicit placeholders; no result is claimed. F04 is integrated in §9 and F06 in §11.
 
 ## 2. Scope, invariants and reference semantics
 
 - **Formal scope — four metrics only:** PER, SongBench, MuQ-MuLan, AllMusicCaps. Candidate denominator 384×4 = **1536**; selected 192×4 = **768**. **Not a five-metric WildSongBench**; no 1920/960 numbers; no Q3O mean (V16-SCOPE-01).
+- **VAE validation scope:** F04 is a **24-prompt / 48-real-latent / 96-arm** paired validation (plus 3 boundary inputs); it is NOT a new 384-song quality table. The formal 384 four-metric baseline is still the inherited v1.5 native-PER dataset; F04 adopted no production change.
+- **F06 audit scope:** F06 audits the 12 native-ASR anomaly slots of the frozen 1536-row record plus exploratory sensitivity; it is NOT a new evaluator, NOT a formal rerun, and does not change the 384 four-metric table. Anomalies are retained.
 - **Q3O:** 0/384, `CANCELLED_BY_USER`, `in_scope=false`; cancelled by the user because of insufficient VRAM, evidence archived, no zero-fill, no further Q3O work (V16-SCOPE-07).
 - **Exclusions:** no same-machine BF16 arm, no new listening study, no new demo, WDDM shared memory is never counted as dedicated VRAM (V16-SCOPE-06).
 - **Frozen thresholds (unchanged):** `kernel_tolerance.json` sha256 `c5624b49…`, `vae_tolerance.json` sha256 `87a29db3…` (V16-SCOPE-05).
@@ -205,15 +209,41 @@ Second independent pure-Python CPU validator (no numpy; does not import v15 reco
 ### 8.4 Named textual corrections C1–C8 (must be used verbatim in spirit)
 
 1. **C1 denominators:** VAE decode 3,067.982410 s / audio 86,728.528 s = **3.54% audio**; / client wall 81,364.53792 s = **3.77% client wall**; decode+write = **3.84% client wall** (3.60% audio). Never 3.84% of audio. RTF excl VAE 0.902119; VAE contribution 0.036033.
-2. **C2 14.83×:** fixed-latent GPU-synchronized steady-state V0→V1 of the same Legacy VAE (V0 original MIOpen find; V1 MIOPEN_FIND_MODE=FAST): 473.47→31.92 s over 11 inputs; starts 14.78×/14.89×. Not an independent decoder, not whole-song, no quality claim.
+2. **C2 VAE timing:** v1.6 F04: 48 real latents, V0 1644.677 s → V1 112.619 s, **14.60×** steady-state (V16-F04-05); v1.5 11-input 14.83× is history only. Same Legacy VAE, fixed-latent (V0 original MIOpen find; V1 MIOPEN_FIND_MODE=FAST). Not an independent decoder, not whole-song, no quality claim.
 3. **C3 graph "19" includes 1 warmup:** warmup-excluded 18 requests, 42,547 AR (9,687+50+32,810), 1,152 NAR, topk 46, AR captures 7; inclusive 19 / 43,701 / 1,216 / topk 51 / captures 8. Label accordingly.
 4. **C4 native PER != fallback PER:** native all-384 17.755349% vs fallback 37.616932%; selected 8.410751% vs 17.406889%; PER exact 7/384, native better 360, worse 17, equal 7. Never pool or substitute.
 5. **C5 winner list change is not a speed gain:** 55 flips are evaluator-driven; RTF cohort change 0.93122142→0.92740219 is composition.
-6. **C6 versioned CANCELLED / FAIL statuses, do not launder:** v1.5 baseline 11 PASS / 5 FAIL / 1 PASS_WITH_SCOPE / 1 CANCELLED_BY_USER; v1.6 provisional counts as in §11; Q3O CANCELLED_BY_USER.
+6. **C6 versioned CANCELLED / FAIL statuses, do not launder:** v1.5 baseline 11 PASS / 5 FAIL / 1 PASS_WITH_SCOPE / 1 CANCELLED_BY_USER; v1.6 (F04+F06-updated) counts as in §13; Q3O CANCELLED_BY_USER.
 7. **C7 formal vs diagnostic:** formal four metrics only; denominators; diagnostics (anomaly audit, sensitivity, ablation, fixed-latent timing) separate; formal PER is native only.
 8. **C8 tie correction:** strict np.argmax 0.9774244833 (213/9,435), first 728; legacy 0.961738 (361/9,435)/210 is a top_rows artefact.
 
-## 9. Inherited v1.5 native-PER four-metric baseline (retained; re-verified in v1.6)
+## 9. F04 — complete VAE V0/V1 pairing, numerics, repeatability and quality (V16-F04-01..12)
+
+**Delivered:** `F/V16_F04_VAE_REPORT.md` (generated 2026-12-27T11:23:23Z; owner f04-vae) — a 24-prompt / 48-real-latent V0/V1 four-arm paired validation (48 real + boundary3 = 51 inputs). Prereg `PREREGISTRATION_V16_F04.json` sha `73fd9446…`, addendum1 `e45f45ba…`, tolerance `87a29db3…` unchanged. **Gate verdicts below are from F04 report §0 (lead-confirmed); the on-disk `MISSION_STATUS.json` is the 05:41:36Z pre-F04 snapshot (four VAE gates IN_PROGRESS) and must be refreshed.** F04 is not a new 384-song quality table.
+
+| F04 gate / judgement | verdict | basis |
+|---|---|---|
+| VAE_COMPLETE_PAIRING | **PASS** | 24/24 prompts → 96/96 arms; every cell n=48: fallback PER 48, native PER 48, SongBench 48, MuQ-MuLan 48, AllMusicCaps 48; all original 7 complete |
+| VAE_NUMERICS | **PASS** | 51/51 inputs pass all 8 inherited thresholds; boundary 1023/1024/1025 pass |
+| VAE_REPEATABILITY | **PASS_WITH_DEVIATION** | V1 51/51 two-process ×5 steady bit-identical; V0 two-process only 17/51 (8 anchors + boundary3 + 6-new); 34/51 single-process unresolved deviation |
+| VAE_WINNER_STABILITY | **NOT_CLEAN** | native 1/24 flip (prompt 12, from V0-c1 new 4/4 truncation B_p012_c1); fallback 6/24 flips (71,75,103,105,114,149) |
+| VAE_NUMERICAL_QUALIFICATION | **NOT_CLEAN** | numeric PASS but PCM24 0/51 + new anomaly/winner flip → inherited `pcm24_rule` no-winner-flip clause not cleanly satisfied |
+
+**Pairing and coverage (V16-F04-01).** 24 prompts = original 7 `[5,25,59,105,115,164,185]` + anomaly_extra 10 + representative_extra 7; reporting groups history_anomaly **13** / representative **11**; zh 12 / en 12; 15 genres; length 8/8/8; PER bands 4/11/9. Every prompt has four arms V0-c0/V0-c1/V1-c0/V1-c1; every arm has both evaluators (4 real ASR repeats each) and three metrics. **96/96 arms complete.**
+
+**Numerics, boundary, identity, PCM24 (V16-F04-02..03).** 51/51 inputs pass all 8 inherited thresholds (48-real worst: max_abs **1.908e-4** ≤5e-4; NRMSE **3.502e-6** ≤1e-5; SNR **109.11 dB** ≥80; multires_logmag 2.415e-6; peak_rel 1.174e-6; rms_rel 4.647e-9; silence_diff 5.378e-7; clip_diff 0). Boundary 1023/1024/1025 all PASS (max_abs 2.424e-5 / 2.296e-5 / 1.356e-5; SNR 113.67 / 113.84 / 115.57 dB). V1 identity: 48/48 interleaved fp32 == v1.4 formal; FLAC/PCM24 0 mismatch; V1 identity check PASS. **But V0↔V1 is not bit-identical: FP32 0/51, PCM24 0/51; PCM24 mismatch fraction median 0.651 (0.457–0.742), max LSB24 1600; boundary PCM24 eq false.** Never write "bit-identical / lossless".
+
+**Repeatability (V16-F04-04).** V1: 51/51 two independent processes ×5 steady bit-identical (start1 51/51, start2 51/51, cross-process 51/51, all-5 51/51). V0: 51/51 have ≥5 steady timings, within-process bit-identical (start1 43/43, start2 9/9); **but only 17/51 have two-process evidence** (8 v1.5 anchors + boundary3 + 6-new subset), **34/51 are single-process** → unresolved deviation. `VAE_REPEATABILITY=PASS_WITH_DEVIATION`; literal all-input two-process requirement NOT met for V0. V1 start2 cold-vs-steady 50/51 (B_p029_c1); steady equals 51/51.
+
+**Timing and MIOpen state (V16-F04-05..06).** Sum of per-latent steady medians over 48 real latents: V0 **1644.677 s** → V1 **112.619 s** = **14.60×** (paired median 14.59×, range 14.41–15.25×; audio 10,688.7 s); cold first-call sum V0 3529.3 s vs V1 156.2 s. Same Legacy VAE, fixed-latent steady state; **not an independent decoder, not whole-song acceleration**; v1.5 11-input 14.83× is superseded for v1.6 by 14.60×. V0 default find: user_db 280 records / 446 solver entries → 1,000 records; V1 FAST: 0 records; cache 139,264 B vs 86,016 B. **Per-launch solver names were not traced.**
+
+**Quality (V16-F04-07..10).** V0−V1 per-candidate PER delta (pp; positive = V0 worse) — native all n=48: mean **+0.11**, median 0, range −1.83..+5.26, abs>1pp **4**, >5pp **1**, V0 worse 8; ASR selected text equal **21/48** (27 changed). Fallback all n=48: mean **−4.05**, median 0, range −587.32..+401.05, abs>1pp **15**, >5pp **5**, V0 worse 14; text equal 16/48 (32 changed). Truncation: native V0 7 / V1 6, **new on V0 = B_p012_c1**, resolved none; empty 3/3. Fallback V0 8 / V1 9, **new on V0 = B_p071_c0**, resolved B_p105_c0, B_p164_c0; empty 4/4. **Winner:** native **1/24 flip — prompt 12** (V0 31.35/33.45 → c0; V1 31.35/29.07 → c1; margins 2.10/2.28 pp; driven by V0-c1 new 4/4 truncation); fallback **6/24 flips — 71,75,103,105,114,149**; self-repeat noise **0.000 pp** in every arm (all 4 repeats text-identical) → flips beyond noise. Four-metric delta (V0−V1): SongBench mean +0.00059 (max 0.01318; >0.01: 2), MuQ-MuLan −0.00012 (max 0.01011; >0.01: 1), AllMusicCaps −0.00008 (max 0.00262; >0.01: 0). Report groups: history_anomaly 13/26 — native mean +0.23, max 5.26, 1 native flip / 4 fallback flips, 16 native text changes, 1 new native truncation; representative 11/22 — native mean −0.03, max 0.73, 0 native flip / 2 fallback flips, 11 text changes, 0 new native truncation.
+
+**p105 RCA (V16-F04-11).** V1-c0 fallback **635.50%** (8,217 edits, 4/4 4096-token truncation) vs V0-c0 fallback **48.18%** (623 edits, 0/4); native V1-c0 28.77% (372 edits, 0/4) vs V0-c0 29.47% (381, 0/4) → no native p105 anomaly and no flip (+0.70 pp). Waveform near-identical (max_abs 1.784e-5, NRMSE 1.515e-6, SNR 116.39 dB) but PCM24 differs in 74.0% of values (max 150 LSB24) and mp3 sha differs. The same V0 audio fallback was 19.799% in v1.5 supplementary vs 48.18% in v1.6 (3/8 anchors equal, 5/8 differ) → fallback PER is not stable across runs/batch composition; the 635.499% historical value is a fallback 4/4-truncation outlier; evaluators must not be mixed.
+
+**Gate reading (V16-F04-12).** `VAE_NUMERICS=PASS` is a numeric-threshold PASS; but `VAE_WINNER_STABILITY=NOT_CLEAN` → **`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`** (report code `NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED`); never write "VAE numeric gate clean PASS / VAE lossless / winner stable". F04 adopted no production change; the formal 384 four-metric baseline is unchanged; no full-384 rerun was performed.
+
+## 10. Inherited v1.5 native-PER four-metric baseline (retained; re-verified in v1.6)
 
 | scope | n | micro PER | SongBench | MuQ-MuLan | AllMusicCaps | Q3O |
 |---|---:|---:|---:|---:|---:|---|
@@ -226,37 +256,49 @@ CIs (20,000 prompt-level language-stratified bootstrap, seed 74074, 95% percenti
 
 **Selection rule (unchanged):** candidate = min over 4 repeats of (PER, edits, |hyp−ref|, repeat_index); prompt winner = min over c0/c1 of (PER, edits, |hyp−ref|, candidate_index); winner carries all four metrics. (V16-WSB-05)
 
-## 10. PENDING INPUTS APPENDIX — F04, F05, F06, F07 (placeholders only; NO numbers)
+## 11. F06 — native ROCm vLLM truncation / empty-output anomaly audit and sensitivity (V16-F06-01..14)
 
-> **This section has no results and no PASS/FAIL direction.** Every `[[PENDING-F0x: ...]]` must be filled from its delivered report and raw artifacts, with a V16 claim added. Full field list: `v16_pending_inputs.md` §2–§5.
+**Delivered:** `F/V16_F06_NATIVE_REPORT.md` (generated 2026-12-27T11:28:14Z; owner f06-native). Machine verdict **`F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`**; `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`. **F06 is an audit plus exploratory sensitivity; the frozen v1.5 native PER record is unchanged and no 384×4 rerun was run.**
 
-### 10.1 F04 — VAE complete pairing / numerics / repeatability / winner stability — PENDING
+| F06 item | result |
+|---|---|
+| anomaly enumeration | 12 slots: **8 all-4-truncated + 4 empty**; selected = 2 truncated (B_p103_c0, B_p139_c1) + 1 empty (B_p120_c0); 384/384 all-4-identical; no partial truncation |
+| input integrity | 384/384 PASS; FLAC/npy/wav/manifest sha equal; 1 chunk per 384; max 359.999 s; total 86,728.7 s; 12 anomaly normalize bit-equal 12/12; RMS −18.0..−14.7 dBFS (non-silent) |
+| context sanity | max prompt 4,695; max prompt+gen 8,791 (53.7% of 16,384); 0 over-context / 0 errors; 1536/1536 complete; non-truncated max gen 794, p99 734; 4,096 ≈5× largest legitimate output |
+| E0 frozen replay | 48 calls, 879.4 s; 48/48 fields equal (token ids, text, finish_reason, generated_tokens, PER); exact=true |
+| root cause | 8× `MODEL_RECOGNITION_LOOP` + 4× `MODEL_EMPTY_LANGUAGE_NONE`; evaluator engineering defect 0/12 |
+| sensitivity (exploratory) | S1 cap 8192 / context-fill: 8/8 still length; trunc8 micro 2.573→4.944→7.068; S2 seg30 all12 2.1785→0.3040 (10/12 better), seg60 0.3260; S3 ctx30 0.4684; S4 repetition stop trunc8 0.6568 (mixed); S5 forced language empty4 1.0→0.1753 (4/4 recovered). **None adopted.** |
 
-- Gates `VAE_COMPLETE_PAIRING`, `VAE_NUMERICS`, `VAE_REPEATABILITY`, `VAE_WINNER_STABILITY` are IN_PROGRESS in MISSION_STATUS; `V16_F04_VAE_REPORT.md` not delivered.
-- [ ] `[[PENDING-F04: COMPLETE_PAIRING_COUNTS]]` — original 7 prompts plus extension >=24 prompts / 48 latents, all four arms.
-- [ ] `[[PENDING-F04: NUMERIC_THRESHOLDS]]`; `[[PENDING-F04: BOUNDARY_REPEATABILITY]]`; `[[PENDING-F04: PCM24_IDENTITY]]`; `[[PENDING-F04: PAIRED_QUALITY]]`; `[[PENDING-F04: P105_RCA]]`; `[[PENDING-F04: GATES]]`.
+**Anomaly enumeration (V16-F06-02).** 1536 rows / 384 slots / 4 repeats; 1504 stop + **32 length**. 8 all-4-truncated slots: `B_p012_c0`, `B_p053_c0`, `B_p090_c0`, `B_p101_c0`, `B_p103_c0`, `B_p105_c1`, `B_p135_c0`, `B_p139_c1` (4 repeats each; eos=false). 4 empty slots: `B_p120_c0`, `B_p120_c1`, `B_p125_c1`, `B_p188_c1` (16 repeats; finish_reason=stop, eos=true, generated_tokens=4, token ids [11528,2240,151704,151645], raw `language None<asr_text>`). 384/384 all-4-identical text/token_ids/PER; no partial truncation; selected = 2 truncated + 1 empty.
 
-### 10.2 F05 — ASR batch 1/2/4/8 causal experiment and environment isolation — PENDING
+**Inputs, context and E0 (V16-F06-03..06).** Input integrity 384/384 (FLAC sha==ledger; npy/wav/manifest sha; 1 chunk per 384; max 359.999 s; total 86,728.7 s; 12 anomaly normalize bit-equal 12/12; RMS −18.0..−14.7 dBFS; anomaly 3,072.9 s). Context sanity: max_model_len 16,384; max_tokens 4,096; max prompt 4,695; max prompt+gen 8,791 (53.7%); 0 over-context; 0 errors; 1536/1536 complete; non-truncated max gen 794, p99 734 → 4,096 is ~5× the largest legitimate output. 8/8 truncated outputs use dataset language; 4 empties return language None; the 5 global language-mismatch slots are none of the anomalies; reference-token checks 384/384. **E0 frozen replay** (vLLM 0.36.0+rocm101, 12 slots ×4, 48 calls, 879.4 s) **48/48** fields equal; `n_token_finish_equal=48`, `n_all_fields_equal=48`, `exact_reproduction_pass=true`.
+
+**Loop mechanism (V16-F06-05).** All 8 truncated slots are deterministic greedy token-repetition loops: onset 16–696 tokens, period 1–17, repeat count 200–3,889. Frozen `detect_and_fix_repetitions(threshold=20)` collapses 6/8; p090 (period 72) and p135 (period 21) are not collapsed and carry the worst PER (10.69, 13.40). The loop phrase is in the reference lyrics for 5/8. A loop-onset prefix diagnostic gives 3634/7291 = **0.498** micro PER vs frozen 2.573 (diagnostic only, NOT an evaluator; not substituted).
+
+**Sensitivity (V16-F06-07..11; all exploratory, no frozen record changed).** **S1/S1B cap:** 8192 → 8/8 still length, trunc8 micro 2.573→**4.944**; context-fill (max_tokens 11,688–14,435) → 8/8 length, prompt+generated=16,383, micro **7.068**; first 4096 tokens bit-identical to frozen 8/8 → the 4096 cap is not the cause and a larger cap is not adopted. **S2 segmentation:** 30 s low-energy chunks → all12 2.1785→**0.3040**, trunc8 0.3389, empty4 0.1999; 10/12 slots >0.01 better (10/12 >0.05), 103/110 chunks stop (7 length); 60 s → all12 0.3260, trunc8 0.3680, empty4 0.2007, 9/12 >0.01 better, 55/57 stop. **S3 context-conditioned 30 s:** all12 0.4684, trunc8 0.3620, empty4 0.7862; 8/12 >0.01 better, 3 worse; mixed. **S4 repetition stop:** 8/8 finish_reason=repetition (no length fallback), trunc8 2.573→**0.6568**, 3 better / 3 worse (mixed), not recommended standalone; S4B min_count=3 not run. **S5 forced language:** 4/4 empties recovered (PER 1.0→0.1212 / 0.0303 / 0.3643 / 0.0228; empty4 micro 1.0→**0.1753**; all stop). **These are new evaluator designs, not fixes of an implementation error; none is adopted.**
+
+**Root cause and conclusion (V16-F06-12..14).** Root-cause classes: 8× MODEL_RECOGNITION_LOOP + 4× MODEL_EMPTY_LANGUAGE_NONE; evaluator engineering defect **0/12**; `formal_results_rerun_required=false`. Content is a descriptor contributor only (5/8 loop phrase in reference lyrics; p090 generation-truncated at 360 s; empties non-silent with normal RMS; reference non-empty), not an independent cause. **The frozen 384×4 native PER identity stands; no record was changed**; 32 truncated + 16 empty repeats are still included; selected includes 2 truncated + 1 empty → still a limitation. If the lead adopts a new evaluator identity, a full 384×4 rerun (1536 slot-repeats) + selection/aggregate recompute is required; conditional costs: seg30 8,490 s=2.36 h (3,105 chunks/pass; 12,418 calls), seg60 5,770 s=1.60 h, force-language 3,133 s=0.87 h, repetition stop 3,795 s=1.05 h, cap8192 5,428 s=1.51 h (not recommended); none launched. Remaining limits: sensitivity is 1 repeat/variant (not a repeatability study), only 12 slots, simple space-join chunks, no listening/regeneration, 5 non-anomaly language mismatches not investigated, no global re-score, no transcript text in report.
+
+## 12. PENDING INPUTS APPENDIX — F05, F07 (placeholders only; NO numbers)
+
+> **F04 is delivered and integrated in §9; F06 in §11; this appendix lists only F05/F07.** Every `[[PENDING-F0x: ...]]` below must be filled from its delivered report and raw artifacts, with a V16 claim added. Full field list: `v16_pending_inputs.md` §3, §5 (F04/F06 marked FILLED). No PENDING-F04 or PENDING-F06 placeholder remains.
+
+### 12.1 F05 — ASR batch 1/2/4/8 causal experiment and environment isolation — PENDING
 
 - Gates `ASR_BATCH_CAUSAL_EXPERIMENT`, `ASR_ENVIRONMENT_ISOLATION` = PENDING; `V16_F05_ASR_REPORT.md` not delivered.
 - [ ] `[[PENDING-F05: BATCH_1_2_4_8]]`; `[[PENDING-F05: ENV_ISOLATION]]`; `[[PENDING-F05: GATES]]`. Keep single-machine shown mechanism apart from unproven historical cross-platform cause.
 
-### 10.3 F06 — Native vLLM truncation/empty anomaly audit — PENDING
-
-- Gate `NATIVE_PER_ANOMALY_AUDIT` = IN_PROGRESS; `V16_F06_NATIVE_REPORT.md` not delivered.
-- [ ] `[[PENDING-F06: ANOMALY_ENUMERATION]]`; `[[PENDING-F06: FROZEN_REPRO]]`; `[[PENDING-F06: SENSITIVITY]]`; `[[PENDING-F06: FORMAL_IMPACT]]`; `[[PENDING-F06: GATES]]`.
-
-### 10.4 F07 — Expanded R/B HIP fused-quantization ablation — PENDING
+### 12.2 F07 — Expanded R/B HIP fused-quantization ablation — PENDING
 
 - Gate `R_B_PERFORMANCE_ABLATION` = PENDING; `V16_F07_ABLATION_REPORT.md` not delivered.
 - [ ] `[[PENDING-F07: SAMPLES]]` (1024 >=20 pairs, 2048 >=20, 4096 >=12, natural >=24 pairs at >=12 prompts, fixed trajectories >=8); `[[PENDING-F07: PRIMARY_RESULT]]`; `[[PENDING-F07: SECONDARY]]`; `[[PENDING-F07: GATES]]`.
 - Do not reuse the v1.5 F10 23-pair result as the v1.6 F07 result; separate fixed-budget / equal-token / equal-sequence / fixed-trajectory endpoints.
 
-## 11. Provisional gate state (23 gates; MISSION_STATUS.json as_of_utc 2026-12-27T05:41:36Z)
+## 13. Gate state (23 gates; F04+F06 verdicts updated; other gates provisional)
 
-No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (18 gates, 11 PASS / 5 FAIL / 1 PASS_WITH_SCOPE / 1 CANCELLED_BY_USER) and must not be shown as the v1.6 table.
+**Sources:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `V16_F06_NATIVE_REPORT.md` §0 / `F06_V16_VERDICT.json` (both lead-confirmed, 2026-12-27); all other gate statuses from `F/MISSION_STATUS.json` (`as_of_utc 2026-12-27T05:41:36Z`, `provisional: true`), which is still a pre-F04/F06 snapshot (VAE gates and NATIVE_PER_ANOMALY_AUDIT read IN_PROGRESS there). No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (18 gates) and must not be shown as the v1.6 table.
 
-| gate | provisional | basis at draft cut |
+| gate | status | basis |
 |---|---|---|
 | BASELINE_INTEGRITY | PASS | F00 baseline; F10 hash checks |
 | ENVIRONMENT_IDENTITY | PASS | ENVIRONMENT_LOCK/HARDWARE_SNAPSHOT; v1.5 8/8 inherited (no fresh v1.6 8/8) |
@@ -266,13 +308,13 @@ No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline 
 | INT8_ACTIVATION_NUMERICS | **FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY** | V16-F01-06/07/10 |
 | INT8_FORCED_REPLAY | **PASS_WITH_SCOPE** | V16-F01-04; R_exact-vs-B1 only; B0 still FAIL |
 | INT8_PRODUCTION_PERFORMANCE | IN_PROGRESS | F01/F03/F07 not complete |
-| VAE_COMPLETE_PAIRING | IN_PROGRESS | F04 pending |
-| VAE_NUMERICS | IN_PROGRESS | F04 pending |
-| VAE_REPEATABILITY | IN_PROGRESS | F04 pending |
-| VAE_WINNER_STABILITY | IN_PROGRESS | F04 pending |
+| VAE_COMPLETE_PAIRING | **PASS** | V16-F04-01; F04 §0 |
+| VAE_NUMERICS | **PASS** | V16-F04-02; F04 §0 |
+| VAE_REPEATABILITY | **PASS_WITH_DEVIATION** | V16-F04-04; V0 two-process 17/51 |
+| VAE_WINNER_STABILITY | **NOT_CLEAN** | V16-F04-07; native 1/24 flip + fallback 6/24 |
 | ASR_BATCH_CAUSAL_EXPERIMENT | PENDING | F05 pending |
 | ASR_ENVIRONMENT_ISOLATION | PENDING | F05 pending |
-| NATIVE_PER_ANOMALY_AUDIT | IN_PROGRESS | F06 pending |
+| NATIVE_PER_ANOMALY_AUDIT | **F06_V16_COMPLETE_NO_EVALUATOR_DEFECT** | V16-F06-01; evaluator defect=false; rerun=false |
 | R_B_PERFORMANCE_ABLATION | PENDING | F07 pending |
 | HIP_GRAPH_REGRESSION | PASS | V16-F08-01..03 |
 | FOUR_METRIC_COVERAGE | PASS | V16-WSB-01/02; F10 |
@@ -282,14 +324,14 @@ No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline 
 | GITHUB_PUBLISHED | PENDING | F12 |
 | REMOTE_VERIFIED | PENDING | F12 |
 
-**Provisional counts: 9 PASS / 1 PASS_WITH_SCOPE / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 6 IN_PROGRESS / 6 PENDING = 23.**
+**Counts after F06 (23 gates): 11 PASS / 1 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 1 IN_PROGRESS / 6 PENDING.** Transition: NATIVE_PER_ANOMALY_AUDIT IN_PROGRESS→F06_V16_COMPLETE_NO_EVALUATOR_DEFECT; F04 had moved VAE_COMPLETE_PAIRING→PASS, VAE_NUMERICS→PASS, VAE_REPEATABILITY→PASS_WITH_DEVIATION, VAE_WINNER_STABILITY→NOT_CLEAN.
 
-**Provisional judgements:** `ENGINEERING_BLOG_READY=PENDING`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `VAE_NUMERICAL_QUALIFICATION=IN_PROGRESS`; `AMD_EDITORIAL_REVIEW_READY=PENDING`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
+**Judgements after F04/F06:** `ENGINEERING_BLOG_READY=PENDING`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`; `AMD_EDITORIAL_REVIEW_READY=PENDING`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
-## 12. 20-question answer skeleton (English)
+## 14. 20-question answer skeleton (English)
 
-**Q01 — One-paragraph verdict?** B0 production kept; B1 executed and bit-identical to R_exact but the independent oracle exposes R_exact double rounding; B2 is oracle-exact but fails R_exact/forced replay and is not adopted; no candidate passes both references; no blanket INT8 numerical PASS; `INT8_NUMERICAL_QUALIFICATION=NO_GO` (provisional); four-metric scope; Q3O CANCELLED_BY_USER; F04–F07 not delivered. `[V16-F01-06/10, V16-F03-04, V16-SCOPE-01]`
-**Q02 — What is new or overturned versus v1.5?** B1 executed; R_oracle and double-rounding; residual localization; B2; step-27 cause changed; tie correction; F10 repairs; graph warmup accounting; F04–F07 still pending. `[V16-F01..F03, V16-F02, V16-F08, V16-F10]`
+**Q01 — One-paragraph verdict?** B0 production kept; B1 executed and bit-identical to R_exact but the independent oracle exposes R_exact double rounding; B2 is oracle-exact but fails R_exact/forced replay and is not adopted; no candidate passes both references; no blanket INT8 numerical PASS; `INT8_NUMERICAL_QUALIFICATION=NO_GO` (provisional); four-metric scope; Q3O CANCELLED_BY_USER; **F04 VAE delivered but `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`** (numeric PASS, PCM24 0/51, new anomaly/winner flip); **F06 delivered: `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT` (no evaluator defect, no rerun required)**; F05/F07 not delivered. `[V16-F01-06/10, V16-F03-04, V16-F04-12, V16-F06-01, V16-SCOPE-01]`
+**Q02 — What is new or overturned versus v1.5?** B1 executed; R_oracle and double-rounding; residual localization; B2; step-27 cause changed; tie correction; F10 repairs; graph warmup accounting; **F04 VAE complete pairing delivered but VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN**; **F06 anomaly audit delivered: 8 loops + 4 empty are decoder outcomes, not an evaluator defect; no rerun**; F05/F07 still pending. `[V16-F01..F04, V16-F06, V16-F08, V16-F10]`
 **Q03 — Any new 384 generation or production change?** No. Six core ledgers SHA-equal to E; B0 kept; `selected_v16_final` derived equals v15-native. `[V16-SCOPE-03, V16-F03-04]`
 **Q04 — Why is production still B0 and why not B1/B2?** B1 matches R_exact but fails R_oracle; B2 matches R_oracle but fails R_exact and replay; no candidate passes both; adopting would require a new full 384 generation. `[V16-F01-06, V16-F03-01..04]`
 **Q05 — Did B1 really execute and how is dispatch proven?** Yes: build hashes; B0 extension absent; device counters 24,000,096 blocks / 1,028,306 quant launches / 317,586,176 GEMV blocks / 1,556,610 GEMV launches; 16 static dot4; not WMMA. `[V16-F01-01..03]`
@@ -305,23 +347,27 @@ No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline 
 **Q15 — RTF cohorts and is the cohort change a speed gain?** all-384 0.93815195, P50 0.910882, P95 1.106166, RTF<1 308/384; v14 selected 0.93122142 (160/192); v15-native 0.92740219 (P50 0.904756, P95 1.061447, 164/192); v16-final=v15-native. No: it is cohort composition. `[V16-F10-03/04]`
 **Q16 — Graph numbers and boundary?** Excl warmup: 18 requests, 42,547 AR (9,687+50+32,810), 1,152 NAR. Incl warmup: 19 / 43,701 / 1,216. topk 51/51; AR captures 8, NAR 9; 0 eager fallback; hook-level only; inherited v1.5 worker. `[V16-F08-01..03]`
 **Q17 — Current four-metric numbers and Q3O?** all-384 17.755349% / 6.709830 / 0.501164 / 0.405755; selected-192 8.410751% / 6.720979 / 0.503760 / 0.409897. Q3O 0/384 CANCELLED_BY_USER; four metrics only; historical WSB_1920/SELECTED_960 FAILs remain. `[V16-WSB-01..03, V16-SCOPE-01]`
-**Q18 — F04 VAE completion result?** `[[PENDING-F04: ...]]` — report not delivered; no result may be written. Four VAE gates IN_PROGRESS.
+**Q18 — F04 VAE completion result?** Delivered: 24 prompts / 48 real latents (+3 boundary) / 96 arms; original 7 complete in all four arms; `VAE_COMPLETE_PAIRING=PASS`; `VAE_NUMERICS=PASS` (51/51; worst max_abs 1.908e-4, NRMSE 3.502e-6, SNR 109.11 dB); `VAE_REPEATABILITY=PASS_WITH_DEVIATION` (V1 51/51 two-process ×5; V0 two-process 17/51, 34/51 single-process); `VAE_WINNER_STABILITY=NOT_CLEAN` (native 1/24 flip = prompt 12 from new V0-c1 4/4 truncation B_p012_c1; fallback 6/24 flips); `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN` (numeric PASS but PCM24 0/51 and new anomaly/winner flip; pcm24_rule no-winner-flip clause not met); timing 14.60× (V0 1644.7 → V1 112.6 s); p105 635.499% is a fallback 4/4-truncation outlier. `[V16-F04-01..12]`
 **Q19 — F05 ASR batch/environment isolation result?** `[[PENDING-F05: ...]]` — report not delivered; two gates PENDING.
-**Q20 — F06 anomaly audit, F07 ablation, current gates and publication advice?** F06 `[[PENDING-F06: ...]]` (IN_PROGRESS); F07 `[[PENDING-F07: ...]]` (PENDING). Provisional gates §11: 9 PASS / 1 PASS_WITH_SCOPE / 1 FAIL_UNRESOLVED / 6 IN_PROGRESS / 6 PENDING; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `ENGINEERING_BLOG_READY=PENDING`; `AMD_EDITORIAL_REVIEW_READY=PENDING`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. Wait for F04–F07 and the v1.6 FINAL_ACCEPTANCE before final text; this draft is not final acceptance.
+**Q20 — F06 anomaly audit, F07 ablation, current gates and publication advice?** **F06 delivered (§11): `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`; `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`; 12 anomalies retained, no rerun.** F07 `[[PENDING-F07: ...]]` (PENDING); F05 still PENDING (Q19). F04 delivered (§9; `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`). Gates §13: 11 PASS / 1 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 1 IN_PROGRESS / 6 PENDING; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `ENGINEERING_BLOG_READY=PENDING`; `AMD_EDITORIAL_REVIEW_READY=PENDING`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. Wait for F05/F07 and the v1.6 FINAL_ACCEPTANCE before final text; this draft is not final acceptance.
 
-## 13. Inconsistencies and hand-off cautions (full list: `v16_pending_inputs.md` §7)
+## 15. Inconsistencies and hand-off cautions (full list: `v16_pending_inputs.md` §7)
 
-- `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (18 gates); no v1.6 FINAL_ACCEPTANCE exists; only `MISSION_STATUS.json` (provisional) is quoted.
+- `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline (18 gates); no v1.6 FINAL_ACCEPTANCE exists; `MISSION_STATUS.json` (05:41:36Z, provisional) is quoted only for non-F04/F06 gates.
+- **`MISSION_STATUS.json` / `SCOREBOARD.md` / `RECOVERY_CHECKPOINT.json` are still the 05:41:36Z pre-F04/F06 snapshot** (four VAE gates and NATIVE_PER_ANOMALY_AUDIT IN_PROGRESS; headline says F04 in progress) although F04 was delivered at 11:23Z and F06 at 11:28Z. This draft uses the F04 report §0 verdicts and the F06 verdict; lead must refresh these files and write the v1.6 acceptance.
+- The F04+F06-updated count (11 PASS / 1 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 1 IN_PROGRESS / 6 PENDING) is not yet in any gate JSON; only this draft set records it.
 - F-root v1.5 documents (`FINAL_REPORT_ZH.md`, `TECHNICAL_BRIEF_EN.md`, `BLOG_CLAIMS.md`, ...) are still v1.5 snapshots; this draft does not overwrite them. There is no `TECHNICAL_REPORT_EN.md` in F (baseline name is `TECHNICAL_BRIEF_EN.md`).
 - v1.5 and v1.6 gate vocabularies differ; never mix them in one table. `INT8_FORCED_REPLAY=PASS_WITH_SCOPE` is R_exact-vs-B1 only; `INT8_ACTIVATION_NUMERICS` is `FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY`, not a simple PASS/FAIL.
 - `ENVIRONMENT_IDENTITY=PASS` is provisional; `ENVIRONMENT_LOCK.json` explicitly says no fresh v1.6 8/8 check.
-- Status narrative is stale (figures 2/3/4/12 only; F06 cap8192 note) — use the filesystem and delivered reports.
+- Status narrative is stale (figures 2/3/4/12 only; F04/F06 in progress); the F06 cap8192/contextfill no-fix note is now confirmed by the delivered report (V16-F06-07). Use the filesystem and delivered reports.
 - `selected_v16_final` is derived and equals v15-native; any production change requires re-derivation. F08 inherited hook evidence is conditional on no production change (B0 kept).
-- v1.5 statements superseded: B1 never acquired GPU lock; 0.961738/210; residual unmeasured; old fallback PER cells; old RTF selected column. Keep them only as history.
+- v1.5 statements superseded: B1 never acquired GPU lock; 0.961738/210; residual unmeasured; old fallback PER cells; old RTF selected column; old 11-input 14.83× VAE timing. Keep them only as history.
+- F04 has unresolved deviations (V0 two-process 17/51; V1 start2 cold-vs-steady 50/51; fallback PER non-deterministic) and a new native truncation anomaly (B_p012_c1); never write "VAE all PASS/stable".
+- **F06 is a dedicated verdict, not a generic PASS:** `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`; `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`. The 12 anomalies are retained; the frozen native PER record is unchanged; no rerun. Sensitivity arms are exploratory new evaluator designs, not formal results; never write "evaluator defect / fixed / anomalies excluded / F06 PASS".
 - F07 must not reuse the v1.5 F10 23-pair result; the expanded v1.6 groups are pending.
 - Manifests (`MANIFEST_SHA256.txt`, `PUBLICATION_MANIFEST.json`) are inherited v1.5-path manifests; F12 must rebuild and re-verify. Do not claim a validated v1.6 commit.
 
-## 14. Evidence index (relative to F) and reproduction pointers
+## 16. Evidence index (relative to F) and reproduction pointers
 
 | document / path | content |
 |---|---|
@@ -330,11 +376,13 @@ No v1.6 FINAL_ACCEPTANCE exists. `F/FINAL_ACCEPTANCE.json` is the v1.5 baseline 
 | `V16_F01_REFERENCE_EXTENDED.md` | 24.66M extended capture, localization, propagation |
 | `V16_F02_DIVERGENCE_REPORT.md` | step 27, causal substitution, tie correction, repeatability, trajectories |
 | `V16_F03_B2_REPORT.md` | B2 and NOT ADOPTED decision |
+| `V16_F04_VAE_REPORT.md` | F04 complete pairing, numerics, repeatability, timing, winner stability, p105 RCA |
+| `V16_F06_NATIVE_REPORT.md` | F06 anomaly enumeration, input integrity, E0, sensitivity, root cause, verdict |
 | `V16_F08_GRAPH_REPORT.md` | warmup-excluded graph recompute |
 | `V16_F10_REPORT.md` | F10 repair, cohorts, validator, C1–C8 |
-| `analysis/f01_v16/`, `analysis/f01_ref_v16/`, `analysis/f02_v16/`, `analysis/f03_v16/`, `analysis/f08_v16/`, `analysis/f10_v16/`, `analysis/f11_v16/figures/`, `analysis/f11_v16/chart_data/` | raw/summary data, scripts, figures |
+| `analysis/f01_v16/`, `analysis/f01_ref_v16/`, `analysis/f02_v16/`, `analysis/f03_v16/`, `analysis/f04_vae_v16/`, `analysis/f06_v16/`, `analysis/f08_v16/`, `analysis/f10_v16/`, `analysis/f11_v16/figures/`, `analysis/f11_v16/chart_data/` | raw/summary data, scripts, figures |
 | `analysis/f11_v16/drafts/v16_blog_claims_draft.md` | V16-* claim ledger |
 | `analysis/f11_v16/drafts/v16_pending_inputs.md` | authoritative pending list and inconsistencies |
 | `REPRODUCE.md` (v1.5, baseline style) and `v16_reproduce_draft.md` | reproduction routes: v1.6-specific sections are in the draft |
 
-*This is an F11 draft, not final acceptance and not an AMD- or author-endorsed document. F04–F07 and the v1.6 FINAL_ACCEPTANCE are still pending.*
+*This is an F11 draft (F04+F06 integrated), not final acceptance and not an AMD- or author-endorsed document. F05/F07 and the v1.6 FINAL_ACCEPTANCE are still pending.*

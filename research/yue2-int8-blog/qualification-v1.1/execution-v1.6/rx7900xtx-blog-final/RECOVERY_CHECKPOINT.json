@@ -1,8 +1,8 @@
 {
   "schema": "yue2-v16-recovery-checkpoint/2",
-  "updated_utc": "2026-12-27T05:41:36Z",
+  "updated_utc": "2026-12-27T09:28:49Z",
   "branch": "validation/yue2-int8-v16-blog-final",
-  "current_phase": "F04 VAE chain running; F05/F06/F07 queued behind",
+  "current_phase": "F04: v0_s1 exit0 10470.8s (43 outputs), v0_s2 exit0 937.8s; f04_vae_fallback_per running; then native_per, metrics_v0, v1_s2_retry",
   "completed": [
     "F00 frozen baseline/hardware/env/prereg/queue; F copy of E; 470 tracked files baseline-verified",
     "F01 B1 built clean+audit, device-dispatch proven, quant 2310+extended+matrix, GEMV 165, ISA 16 DOT4, full replay bit-identical to R_exact, oracle exposes double-rounding",
@@ -30,5 +30,30 @@
     "f10_report": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/V16_F10_REPORT.md",
     "f03_report": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/V16_F03_B2_REPORT.md",
     "f08_report": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/V16_F08_GRAPH_REPORT.md"
+  },
+  "interim_publication": {
+    "commit": "a1d4d574da3b3134f6d57870f4517c5bfb095e4b",
+    "branch": "validation/yue2-int8-v16-blog-final",
+    "pr": 58,
+    "pr_url": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58",
+    "note": "interim evidence snapshot; final manifest/remote verification pending",
+    "staged_files": 865,
+    "public_bytes_approx": 271900000
+  },
+  "disk_recovery": {
+    "host_free_gb_after": 74.5,
+    "sparse_vhdx": true,
+    "baseline_hardlinks_files": 776,
+    "new_logits_hardlinks": 63
+  },
+  "f04_status": {
+    "v0_s1": "DONE exit0 10470.8s",
+    "v0_s2": "DONE exit0 937.8s",
+    "running": "f04_vae_fallback_per",
+    "pending_f04": [
+      "f04_vae_native_per",
+      "f04_vae_metrics_v0",
+      "f04_vae_v1_s2_retry"
+    ]
   }
 }

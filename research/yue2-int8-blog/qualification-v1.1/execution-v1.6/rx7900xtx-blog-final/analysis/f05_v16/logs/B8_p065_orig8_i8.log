@@ -1,0 +1,15 @@
+
+===== V16 F05 CONDITION B8_p065_orig8_i8 start=2026-12-27T12:32:24Z =====
+WARNING 12-27 20:32:29 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 83.19it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p039_c0", "B_p039_c1", "B_p040_c0", "B_p040_c1", "B_p044_c0", "B_p044_c1", "B_p065_c0", "B_p065_c1"], "generate_seconds": 49.6, "gen_tokens": [312, 302, 367, 312, 475, 587, 545, 533]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p039_c0", "B_p039_c1", "B_p040_c0", "B_p040_c1", "B_p044_c0", "B_p044_c1", "B_p065_c0", "B_p065_c1"], "generate_seconds": 47.7, "gen_tokens": [312, 302, 367, 312, 475, 587, 545, 533]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p039_c0", "B_p039_c1", "B_p040_c0", "B_p040_c1", "B_p044_c0", "B_p044_c1", "B_p065_c0", "B_p065_c1"], "generate_seconds": 48.0, "gen_tokens": [312, 302, 367, 312, 475, 587, 545, 533]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p039_c0", "B_p039_c1", "B_p040_c0", "B_p040_c1", "B_p044_c0", "B_p044_c1", "B_p065_c0", "B_p065_c1"], "generate_seconds": 47.8, "gen_tokens": [312, 302, 367, 312, 475, 587, 545, 533]}
+{"group": "p065_orig8", "seconds": 212.2, "summary": [["B_p039_c0", 32.04, 247, 587], ["B_p039_c1", 28.4, 219, 587], ["B_p040_c0", 30.49, 232, 587], ["B_p040_c1", 5.78, 44, 587], ["B_p044_c0", 40.16, 502, 587], ["B_p044_c1", 29.36, 367, 587], ["B_p065_c0", 26.01, 271, 587], ["B_p065_c1", 42.8, 446, 587]]}
+DONE B8_p065_orig8_i8 COMPLETE /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/results/B8_p065_orig8_i8.json

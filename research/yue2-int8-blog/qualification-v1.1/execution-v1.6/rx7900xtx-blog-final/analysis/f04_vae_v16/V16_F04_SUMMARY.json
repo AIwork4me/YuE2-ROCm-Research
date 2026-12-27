@@ -1,0 +1,167 @@
+{
+ "schema": "yue2-v16-f04-summary/1",
+ "generated_utc": "2026-12-27T11:24:26Z",
+ "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+ "prereg_sha256": "73fd9446b22abe652e242474364f501c4364f7b35a9156de717b9ae1036462e5",
+ "addendum1_sha256": "e45f45ba82d1913de570c06a68260a49f1deb08fd8ebacd849837bd2da293b88",
+ "verdicts": {
+  "VAE_COMPLETE_PAIRING": "PASS",
+  "VAE_NUMERICS": "PASS",
+  "VAE_REPEATABILITY": "PASS_WITH_DEVIATION",
+  "VAE_WINNER_STABILITY": "NOT_CLEAN",
+  "VAE_NUMERICAL_QUALIFICATION": "NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED"
+ },
+ "counts": {
+  "prompts": 24,
+  "real_latents": 48,
+  "boundary_latents": 3,
+  "arms": 96,
+  "original7": 7,
+  "history_anomaly_prompts": 13,
+  "representative_prompts": 11
+ },
+ "numerics": {
+  "n": 51,
+  "pass": 51,
+  "all_pass": true,
+  "pcm24_bit_equal": 0,
+  "fp32_bit_equal": 0,
+  "worst": {
+   "max_abs_error": {
+    "value": 0.0001907944679260254,
+    "latent": "B_p090_c0"
+   },
+   "nrmse": {
+    "value": 3.5024004508369806e-06,
+    "latent": "B_p092_c1"
+   },
+   "snr_db": {
+    "value": 109.11268399745525,
+    "latent": "B_p092_c1"
+   },
+   "multires_logmag_nrmse": {
+    "value": 2.415008102222467e-06,
+    "latent": "B_p092_c1"
+   },
+   "peak_relative_diff": {
+    "value": 1.1737633013637277e-06,
+    "latent": "B_p125_c1"
+   },
+   "rms_relative_diff": {
+    "value": 4.6471346149076575e-09,
+    "latent": "B_p005_c0"
+   },
+   "silence_fraction_abs_diff": {
+    "value": 5.377824433393935e-07,
+    "latent": "B_p115_c0"
+   },
+   "clip_fraction_abs_diff": {
+    "value": 0.0,
+    "latent": "B_p185_c1"
+   }
+  }
+ },
+ "repeatability": {
+  "v1": {
+   "n": 51,
+   "start1_reps_bit_equal": 51,
+   "start2_reps_bit_equal": 51,
+   "cross_process_equal": 51,
+   "all_5_steady_equal": 51,
+   "cold_equals_steady_start1": 51,
+   "cold_diff_start1": [],
+   "steady_per_input": 5
+  },
+  "v0": {
+   "n": 51,
+   "anchors_v15_2proc_5steady_equal": 8,
+   "anchor_n": 8,
+   "boundary_plus_repeat6_v16_cross_process_equal": 9,
+   "subset_n": 9,
+   "start1_within_reps_equal": 43,
+   "start1_n": 43,
+   "start2_n": 9,
+   "new40_with_ge5_steady": 40,
+   "new40_n": 40,
+   "two_process_inputs": 17,
+   "single_process_inputs": 34
+  },
+  "v0_two_process_ids": [
+   "B_p005_c1",
+   "B_p025_c1",
+   "B_p059_c0",
+   "B_p105_c0",
+   "B_p115_c0",
+   "B_p115_c1",
+   "B_p164_c1",
+   "B_p185_c1",
+   "B_p053_c0",
+   "B_p012_c0",
+   "B_p171_c0",
+   "B_p106_c0",
+   "B_p114_c0",
+   "B_p090_c0",
+   "boundary_1023",
+   "boundary_1024",
+   "boundary_1025"
+  ]
+ },
+ "timing": {
+  "v0_sum_median_s": 1644.677,
+  "v1_sum_median_s": 112.619,
+  "speedup_sum_medians": 14.604,
+  "paired_median_speedup": 14.591,
+  "v0_sum_first_call_s": 3529.3,
+  "v1_sum_first_call_s": 156.2
+ },
+ "quality": {
+  "flips_native": [
+   12
+  ],
+  "flips_fallback": [
+   71,
+   75,
+   103,
+   105,
+   114,
+   149
+  ],
+  "native_delta_pp": {
+   "mean": 0.1118,
+   "median": 0.0,
+   "maxabs": 5.263
+  },
+  "fallback_delta_pp": {
+   "mean": -4.049,
+   "median": 0.0,
+   "maxabs": 587.32
+  },
+  "native_text_changed": 27,
+  "fallback_text_changed": 32,
+  "new_trunc_native": [
+   "B_p012_c1"
+  ],
+  "new_trunc_fallback": [
+   "B_p071_c0"
+  ],
+  "self_repeat_range_max_pp": 0.0,
+  "four_metric_delta_mean": {
+   "songbench": 0.00059,
+   "mulan": -0.00012,
+   "allmusiccaps": -8e-05
+  },
+  "four_metric_delta_maxabs": {
+   "songbench": 0.01318,
+   "mulan": 0.01011,
+   "allmusiccaps": 0.00262
+  }
+ },
+ "deviations": [
+  "V0 two-independent-process coverage is 17/51 inputs (8 v1.5 anchors + boundary3 + 6-new subset); 34/51 new V0 inputs had a single V0 process with 5 steady timings. Literal all-input two-process requirement NOT cleanly met for V0; V1 is 51/51.",
+  "8 v1.5 anchor V0 decodes reused from v1.5 (input sha equal), not re-decoded in v1.6 V0.",
+  "fallback PER run was killed by 3600s timeout after 24/48 slots and resumed; one orphaned probe was killed; batch grouping unchanged (contiguous groups of 8).",
+  "native_per job exit_code=1 is a wrapper trailing tail|cut pipeline artifact under pipefail; all 3 phases rc=0 and outputs complete (192 rows).",
+  "fallback PER anchor values are not reproducible on identical audio across batch composition (v1.5 supp vs v1.6): 3/8 equal, 5/8 shifted; p105 c0 19.799% -> 48.18%. Not a threshold change; reported as ASR numeric sensitivity.",
+  "actual per-launch convolution solver names are not traced; user_db solver candidate lists and cache state are recorded."
+ ]
+}

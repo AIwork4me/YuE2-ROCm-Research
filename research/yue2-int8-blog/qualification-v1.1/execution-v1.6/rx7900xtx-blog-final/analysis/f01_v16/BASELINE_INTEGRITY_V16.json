@@ -1,0 +1,28 @@
+{
+  "schema": "yue2-v16-baseline-integrity/1",
+  "verified_utc": "2026-12-27T08:10:25Z",
+  "E_tracked_manifest_entries": 470,
+  "E_missing": 0,
+  "E_sha_mismatch": 0,
+  "E_verified_from": "BASELINE_MANIFEST.json files (470 tracked E files); E untouched",
+  "raw_artifact_counts": {
+    "state_v14_candidates_B_dirs": 384,
+    "flac_candidates_state_v14": 384,
+    "flac_eval_views": 384,
+    "mp3_scores": 384,
+    "candidate_json": 2688,
+    "candidate_npy": 1536,
+    "eval_views_npy": 1536,
+    "native_asr_repeats": 1536,
+    "four_metric_rows_in_candidate_scores": 384,
+    "q3o_rows": 0
+  },
+  "core_ledger_sha256": {
+    "candidate_scores_B.csv": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
+    "generation_runs_B.jsonl": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9",
+    "asr_repeats_native_B.jsonl": "51c00f91c285b3704e799590d06231b11a0408bc7058797de8c7afd1199c8733",
+    "metric_results_B.jsonl": "f466504b32e3591f10cbdcae614052fcc0d42b255991b732679e99c47bb9ae85"
+  },
+  "dedup": "After host disk incident, 776 byte-identical F baseline copies were hardlinked to E (sha256 verified before linking); 63 identical new large logits/audio hardlinked to each other. Content/hashes unchanged. See analysis/f11_v16/DEDUP_HARDLINKS.json and INCIDENT_HOST_DISK_FULL_20261227.md.",
+  "f10_repairs": "F/winner_changes.csv and F/RTF_FULL_384.csv were repaired deliberately by F10; pre-repair copies remain in analysis/f10_v16; E originals untouched and remain authoritative baseline."
+}
