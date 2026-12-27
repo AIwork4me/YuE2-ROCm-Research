@@ -1,6 +1,7 @@
 # BLOG_CLAIMS — v1.6 public claim ledger (FINAL; F04 + F05 + F06 + F07 integrated; F09/F12 complete)
 
 > [公开复核说明](PUBLIC_REVIEW_ZH.md) · [中文工程稿](BLOG_DRAFT_ZH.md) · [当前验收](FINAL_ACCEPTANCE.json) · [复验回执](REMOTE_VERIFICATION.json)
+> [Exploratory natural-song analysis](PUBLIC_REVIEW_ZH.md) is outside the frozen ledger. Never use it to claim conclusive elapsed-time gains.
 > The 2026-12-27 freeze describes the GPU experiment. Public file hashes and CPU verification are versioned separately. Use the linked review for scope and read-only commands.
 
 **Status: FINAL / FROZEN — final claim audit accepted (`BLOG_CLAIMS_AUDITED=PASS`); 106 active claims in 13 families. Assembles the completed v1.6 evidence (F01/F02/F03/F04/F05/F06/F07/F08/F10/F11 figures), the inherited v1.5 native-PER baseline, and the FINAL_ACCEPTANCE.json record. No placeholder remains; all 6 V16-PEND records are FILLED/RETIRED.**
@@ -10,7 +11,7 @@
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **Baseline (E):** `execution-v1.5/rx7900xtx-final-qualification`; **history (D):** `execution-v1.4/rx7900xtx-wsl2-int8-only` (read only)
 - **Gate sources:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z) is authoritative for the 23 final gates, counts and six judgements; `MISSION_STATUS.json` v3 (as_of 21:22:42Z, provisional:false) and `SCOREBOARD.md` agree. Per-family evidence: F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `F06_V16_VERDICT.json`; F05 gate verdicts from `GATE_VERDICTS_F05.json`; F07 gate from `V16_F07_VERDICT.json`. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is accepted in FINAL_ACCEPTANCE (see V16-F07-14).
-- **Final freeze:** 2026-12-27T21:50:00Z (F04 11:23:23Z, F06 11:28:14Z, F05 verdicts 15:50:00Z, F07 report 21:11:17Z / verdict 21:10:35Z); content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1395; live queue state is not a result.
+- **Final freeze:** 2026-12-27T21:50:00Z (F04 11:23:23Z, F06 11:28:14Z, F05 verdicts 15:50:00Z, F07 report 21:11:17Z / verdict 21:10:35Z); content anchor `f3e53b90f7a5350ce46adf1db0200e234e84d93b`; PR #58; manifest entries 1395; live queue state is not a result.
 - **Companion files:** `FINAL_REPORT_ZH.md`, `TECHNICAL_REPORT_EN.md`, `REPRODUCE.md`, `LIMITATIONS.md`, `AUTHOR_REVIEW.md`, `analysis/f11_v16/drafts/v16_pending_inputs.md` (the authoritative pending-input list); companions: `BLOG_EVIDENCE_FREEZE.md`, `EVIDENCE_INDEX.md`, `RELEASE_CANDIDATE.md`.
 
 ## 0. Status vocabulary and usage rule
@@ -220,7 +221,7 @@ Source report: `V16_F07_ABLATION_REPORT.md`; machine verdict: `analysis/f07_v16/
 | V16-PEND-F06 | RETIRED — F06 delivered and integrated as V16-F06-01..14 (see §1.7). No F06 placeholder remains. | `V16_F06_NATIVE_REPORT.md`; `analysis/f06_v16/F06_V16_VERDICT.json` | FILLED |
 | V16-PEND-F07 | RETIRED — F07 delivered and integrated as V16-F07-01..16 (see §1.9). No F07 placeholder remains. | `V16_F07_ABLATION_REPORT.md`; `V16_F07_VERDICT.json` | FILLED |
 | V16-PEND-F09 | FILLED — FINAL_ACCEPTANCE.json (23 gates, counts, six judgements, claim audit, 12/12 figures) delivered. | `FINAL_ACCEPTANCE.json` | FILLED |
-| V16-PEND-F12 | FILLED — content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1395; `REMOTE_VERIFICATION.json` record. | `REMOTE_VERIFICATION.json`; `FINAL_ACCEPTANCE.json` | FILLED |
+| V16-PEND-F12 | FILLED — content anchor `f3e53b90f7a5350ce46adf1db0200e234e84d93b`; PR #58; manifest entries 1395; `REMOTE_VERIFICATION.json` record. | `REMOTE_VERIFICATION.json`; `FINAL_ACCEPTANCE.json` | FILLED |
 
 All former pending fields are closed. The closed-field register is retained in `analysis/f11_v16/drafts/v16_pending_inputs.md`; no placeholder token remains in the final set.
 

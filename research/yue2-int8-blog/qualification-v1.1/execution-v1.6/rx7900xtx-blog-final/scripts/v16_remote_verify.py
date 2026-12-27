@@ -108,8 +108,11 @@ def main():
             t=m.group(1).strip('<>')
             if t.startswith(('http:','https:','mailto:','data:')): continue
             n_links+=1; tgt=(md.parent/t).resolve(); alt=(E/t).resolve()
-            if not tgt.exists() and not alt.exists(): broken.append({'md':str(md.relative_to(E)),'target':t})
+            if not tgt.exists(): broken.append({'md':str(md.relative_to(E)),'target':t})
     out['doc_links']={'n_relative_links':n_links,'n_broken':len(broken),'broken_sample':broken[:30]}; out['doc_links_ok']=not broken
+    if broken: errors.append('broken document links')
+    rc, status, _ = run(['git','status','--porcelain','--untracked-files=no'])
+    if rc or status: errors.append('verification changed tracked files')
     out['errors']=errors; out['verdict']='PASS' if not errors else 'FAIL'
     tmp.cleanup()
     Path(a.out).write_text(json.dumps(out,indent=2)+'\n')
