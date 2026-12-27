@@ -5,6 +5,14 @@ Mission YuE2 INT8 1.6-Q-R2, 2026-12-27. Real frozen weights (revision `26291f79�
 frozen WildSongBench path (`PaperQ3OScorer` → `LocalVllmQwenJudge._build_audio_input` → `process_mm_info`
 → `pad_to_hop_length` + `Qwen3OmniMoeProcessor(truncation=False)` → `get_audio_features` slicing).
 
+> **Platform caveat (`GFX1151_PLATFORM_VERDICT.md`).** The per-operator numbers in §3 were measured in a
+> single process each; on this stack the same kernels are correct in ~1 of 6 processes and wrong otherwise,
+> so a "0.32 vs 0.0017" pair records what that process did, not a fixed property of MIOpen or of the cast
+> kernels. What is robust: the aten native conv path, bf16↔f32 casts, hipBLAS GEMM, sort/softmax/mean were
+> correct in **every** measurement; the isolated-tower end-to-end result with `q3o_gfx1151_castfix.py`
+> (rel_l2 1.69e-2 vs CPU bf16) was reproduced in 3 repetitions and the 24-check self-test in dozens of engine
+> starts. Disabling MIOpen keeps the tower on the path that was correct every time.
+
 ## 1. Isolated load (no 30B model)
 
 `Qwen3OmniMoeAudioEncoder` instantiated from the official class; **525 tensors, 1 295 854 336 B = 1.207 GiB,

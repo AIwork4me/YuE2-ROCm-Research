@@ -1,0 +1,184 @@
+{
+ "schema": "yue2-v16q-platform-barrier-lottery/1",
+ "recorded_utc": "2026-12-27T12:50:00Z",
+ "what": "independent fresh python processes per barrier mode on one WSL VM boot; each runs scripts/q3o_platform_baseline.py (reps=12)",
+ "good_process_rule": "all items reliable except pinned_copy_then_gemm (that item compares a CPU f32 Gram-matrix GEMM against the GPU with rel-L2 1e-4 and is not a platform signal)",
+ "per_mode": {
+  "after_h2d": {
+   "good": 2,
+   "bad": 6
+  },
+  "both": {
+   "good": 1,
+   "bad": 7
+  },
+  "none": {
+   "good": 1,
+   "bad": 7
+  }
+ },
+ "unreliable_set_in_bad_processes": [
+  "argmax_151936",
+  "cast_ceil_div_long",
+  "cast_f32_to_int64",
+  "cast_int32_to_int64",
+  "cast_int64_to_f32",
+  "conv_bf16_miopen",
+  "pad_sequence_bool_122x13",
+  "pinned_copy_then_gemm",
+  "slice_write_bf16_odd_width",
+  "sum_12148_f32",
+  "sum_151936_f32",
+  "sum_151936_int64",
+  "sum_2078_f32",
+  "sum_448_f32",
+  "sum_64_f32"
+ ],
+ "runs": [
+  {
+   "file": "L_after_h2d_1.json",
+   "mode": "after_h2d",
+   "unreliable_n": 12,
+   "good": false
+  },
+  {
+   "file": "L_after_h2d_2.json",
+   "mode": "after_h2d",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_after_h2d_3.json",
+   "mode": "after_h2d",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_after_h2d_4.json",
+   "mode": "after_h2d",
+   "unreliable_n": 12,
+   "good": false
+  },
+  {
+   "file": "L_after_h2d_5.json",
+   "mode": "after_h2d",
+   "unreliable_n": 1,
+   "good": true
+  },
+  {
+   "file": "L_after_h2d_6.json",
+   "mode": "after_h2d",
+   "unreliable_n": 1,
+   "good": true
+  },
+  {
+   "file": "L_after_h2d_7.json",
+   "mode": "after_h2d",
+   "unreliable_n": 12,
+   "good": false
+  },
+  {
+   "file": "L_after_h2d_8.json",
+   "mode": "after_h2d",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_both_1.json",
+   "mode": "both",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_both_2.json",
+   "mode": "both",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_both_3.json",
+   "mode": "both",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_both_4.json",
+   "mode": "both",
+   "unreliable_n": 12,
+   "good": false
+  },
+  {
+   "file": "L_both_5.json",
+   "mode": "both",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_both_6.json",
+   "mode": "both",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_both_7.json",
+   "mode": "both",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_both_8.json",
+   "mode": "both",
+   "unreliable_n": 1,
+   "good": true
+  },
+  {
+   "file": "L_none_1.json",
+   "mode": "none",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_none_2.json",
+   "mode": "none",
+   "unreliable_n": 1,
+   "good": true
+  },
+  {
+   "file": "L_none_3.json",
+   "mode": "none",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_none_4.json",
+   "mode": "none",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_none_5.json",
+   "mode": "none",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_none_6.json",
+   "mode": "none",
+   "unreliable_n": 13,
+   "good": false
+  },
+  {
+   "file": "L_none_7.json",
+   "mode": "none",
+   "unreliable_n": 14,
+   "good": false
+  },
+  {
+   "file": "L_none_8.json",
+   "mode": "none",
+   "unreliable_n": 13,
+   "good": false
+  }
+ ],
+ "conclusion": "the barrier does not change the outcome: ~1 in 6 processes is 'good' regardless of mode; in 'bad' processes the same kernel family (int<->float casts, large reductions, MIOpen bf16 conv, sub-4-byte unaligned slice copies, pad_sequence(bool), argmax over 151936) is wrong"
+}

@@ -1,0 +1,15 @@
+=== py-spy dump PID 22 ===
+Process 22: /root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/bin/python /root/yue2-q3o-16q/F_scripts/q3o_conv_matrix.py --wsb-root /root/yue2-q3o-16q/wsb_eval_rocm --manifest /root/yue2-q3o-16q/state/scores/B/audio_manifest.jsonl --slot B_p020_c1 --out /root/yue2-q3o-16q/F/audio_tower/convmatrix_FAST --chunks 32,16,8,64,128,500
+Python v3.12.11 (/root/yue2-q3o-16q/wsb_eval_rocm/.runtime/python/cpython-3.12.11-linux-x86_64-gnu/bin/python3.12)
+
+Thread 22 (active): "MainThread"
+    rocr::core::BusyWaitSignal::WaitRelaxed (libhsa-runtime64.so.1)
+    st (q3o_conv_matrix.py:28)
+    main (q3o_conv_matrix.py:165)
+    <module> (q3o_conv_matrix.py:181)
+=== FAST stdout tail ===
+chunk nomiopen_f32           cs=   8: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.383s peak+107MiB rss+0.0MiB
+chunk nomiopen_f32           cs=  64: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.273s peak+677MiB rss+0.0MiB
+chunk nomiopen_f32           cs= 128: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.272s peak+1272MiB rss+0.0MiB
+=== FAST stderr tail ===
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.

@@ -1,0 +1,7 @@
+int64 sum(dim=1) ones(1,n): bad= [(16384, -9223372036854771681)]
+int64 sum() 1-D: bad (n, sum, sum0, cumsum_last)= [(16968, 2017612633061986535, 16968, 16968), (100000, -8070450532247903459, 100000, 100000)]
+mask shape (1, 12148) torch.int32 unique [1] cpu sum 12148
+gpu sum(dim=1) 12148 gpu sum() 12148 gpu .sum(dim=1, dtype=int64) 12148
+bf16 sum gpu 12160.0 f32 12148.0
+i32 sum gpu 12148
+int64 sum via .sum(1, dtype=int64) on 2D vs .view(-1).sum() 12148

@@ -303,8 +303,10 @@ def main() -> int:
     s.add_argument("--wsb-root", required=True); s.add_argument("--manifest", required=True)
     s.add_argument("--slots", required=True); s.add_argument("--repeat", type=int, default=1)
     s.add_argument("--out", required=True); s.add_argument("--tag", default="single")
-    s.add_argument("--placement", default="auto")
-    v = sub.add_parser("verify"); v.add_argument("--wsb-root", required=True); v.add_argument("--out", required=True); v.add_argument("--placement", default="auto")
+    # placement default follows Q3O_PLACEMENT_MODE (the same env the worker and the supervisor use)
+    s.add_argument("--placement", default=os.environ.get("Q3O_PLACEMENT_MODE", "auto"))
+    v = sub.add_parser("verify"); v.add_argument("--wsb-root", required=True); v.add_argument("--out", required=True)
+    v.add_argument("--placement", default=os.environ.get("Q3O_PLACEMENT_MODE", "auto"))
     a = p.parse_args()
     if a.cmd == "worker":
         return worker_main(a.rest)

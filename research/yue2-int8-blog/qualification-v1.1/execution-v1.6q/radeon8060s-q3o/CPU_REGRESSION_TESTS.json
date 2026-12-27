@@ -1,17 +1,18 @@
 {
  "schema": "yue2-v16q-cpu-regression-tests/1",
- "recorded_utc": "2026-12-27T11:12:35Z",
+ "recorded_utc": "2026-12-27T13:01:34Z",
  "python": "3.13.13",
  "platform": "Windows-11-10.0.26300-SP0",
  "gpu_required": false,
  "pytest_returncode": 0,
- "wall_seconds": 2.01,
- "n_tests": 29,
- "n_passed": 29,
+ "wall_seconds": 1.86,
+ "n_tests": 33,
+ "n_passed": 33,
  "n_failed": 0,
  "all_passed": true,
  "test_files": [
   "test_analysis_no_q3o.py",
+  "test_q3o_mem_watchdog.py",
   "test_q3o_planner_v16q.py",
   "test_q3o_receipt_validation.py"
  ],
@@ -23,17 +24,20 @@
  "script_sha256": {
   "phase1_audio_verify.py": "f12a9a71d2946519fe1968139b2c35dad2172a748139f9bc1445c14785a9e0ef",
   "phase1b_rebuild_mp3.py": "e3ea789267e532e433d2dddea2ec4e77f0251226eef48d2846c99dee9c3165d9",
+  "q3o_aten_audit.py": "b4c9f88dc845a585b8415770214f4cc111804483becb8cbaac13e756e2296f7a",
   "q3o_audio_tower_probe.py": "b9fdd85b9b64d11ec13d892945722ded95f90bc18feda716ec94b14014df1783",
   "q3o_conv_matrix.py": "5fea05aad79c25e58d31e12b17b433be2b3e395b7c117765bc7fd04db0b18e4c",
   "q3o_diag_timing.py": "e664bb61f5c44ac762c42095fb7a37f0309b6a1957481a9a828e117ea6a37a0e",
-  "q3o_gfx1151_castfix.py": "d0fef53963162abba47550a97e5ce0972a8f278bb40e236f23d104ca88dbfc82",
-  "q3o_layerwise_diff.py": "7d709d44afd00a20947ebff6e1195db85561698d9bb0a812f3c9d617b68f20cf",
-  "q3o_mem_watchdog.py": "edfba97b8090931849b9aeef54aa45cae2f4a3b9e460b9ed79a0e3adc56db2dc",
+  "q3o_evidence_summary.py": "7bdb76e8066eaaeb56349bc7e4f10b26172d3498acd64e3b5287cf864a5e874e",
+  "q3o_gfx1151_castfix.py": "112222d336e336774a602c1f4c03d1e794e22342c53a4d26c4266d67c7a0e529",
+  "q3o_layerwise_diff.py": "74ef365acb762c620e216435a8d70fa2e4d5bf5a92afa908b0a99cb079a69761",
+  "q3o_mem_watchdog.py": "31f31fbb3ac3f358b0df9c22d591e2a72a800177ee5277607a2d67280fb5bd74",
   "q3o_memprobe.py": "56c2e70773877103083b664f368bfde774e45a4490589df7a286d92718979c76",
+  "q3o_platform_baseline.py": "d776d768c776f93a5fc973d4b7ce39af9c6f328c516b1afcde6369d5121c5f5c",
   "q3o_receipt_validation.py": "96b9c92580931298cbce1fb285ca7af5e5d890ecf4928b370d9a697480045d6a",
   "q3o_rocm_engine_v15.py": "66f2f32b81fc74fcec79f285293515cf1359f412fd8fae7adc46c6653e43ed9f",
-  "q3o_rocm_engine_v16q.py": "fc5867b111932136aa1250946c4c7fb6c3917de345f683dc6b6e797e4582feb1",
-  "q3o_rocm_runner_v16q.py": "db40d42b51f378a2287d00b24a4e469347d52004df59c7fa5b901527b653b1e2",
+  "q3o_rocm_engine_v16q.py": "07da3c86a441d0539051c9bf384b878f7e1aacd27f6159ffa859cd14acb3d980",
+  "q3o_rocm_runner_v16q.py": "9b7e0df160a3a26635d6ea2d99c23aeb7fd8b4e0b2b3adfada9b62b30104df57",
   "q3o_step_repro.py": "6544c1adefe4abc7121bb67355164ce00c329c3b0c98a53c5b3cf16ea9ee45e1",
   "q3o_supervisor_v16q.py": "e1f69c38b0032c27850de84926493f3b58dbfcbbf0313fc0752a9cbdb465e50f",
   "verify_environment.py": "e5dc0d2bda387e734e804c48c6df0219daaa69f3b1d09d4788f8a4940080de58"
@@ -43,25 +47,49 @@
    "file": "test_analysis_no_q3o.py",
    "test": "test_no_q3o_gives_null_pending_not_nan",
    "status": "passed",
-   "seconds": 0.3
+   "seconds": 0.242
   },
   {
    "file": "test_analysis_no_q3o.py",
    "test": "test_q3o_rows_complete_and_non_valid_rows_are_refused",
    "status": "passed",
-   "seconds": 0.281
+   "seconds": 0.224
   },
   {
    "file": "test_analysis_no_q3o.py",
    "test": "test_cross_device_no_data_is_pending_without_nan",
    "status": "passed",
-   "seconds": 0.217
+   "seconds": 0.216
   },
   {
    "file": "test_analysis_no_q3o.py",
    "test": "test_cross_device_excludes_mixed_model_audio_target",
    "status": "passed",
-   "seconds": 0.246
+   "seconds": 0.221
+  },
+  {
+   "file": "test_q3o_mem_watchdog.py",
+   "test": "test_operator_stays_open_across_polls_without_new_events",
+   "status": "passed",
+   "seconds": 0.006
+  },
+  {
+   "file": "test_q3o_mem_watchdog.py",
+   "test": "test_partial_line_is_re_read_next_time_and_bad_lines_skipped",
+   "status": "passed",
+   "seconds": 0.004
+  },
+  {
+   "file": "test_q3o_mem_watchdog.py",
+   "test": "test_missing_stage_file_is_not_fatal",
+   "status": "passed",
+   "seconds": 0.001
+  },
+  {
+   "file": "test_q3o_mem_watchdog.py",
+   "test": "test_build_rec_never_raises_without_operator_or_event",
+   "status": "passed",
+   "seconds": 0.0
   },
   {
    "file": "test_q3o_planner_v16q.py",
@@ -109,7 +137,7 @@
    "file": "test_q3o_planner_v16q.py",
    "test": "test_auto_falls_back_to_hybrid_and_unknown_mode_raises",
    "status": "passed",
-   "seconds": 0.0
+   "seconds": 0.001
   },
   {
    "file": "test_q3o_planner_v16q.py",
@@ -121,7 +149,7 @@
    "file": "test_q3o_receipt_validation.py",
    "test": "test_384_genuinely_valid_accepts_full",
    "status": "passed",
-   "seconds": 0.022
+   "seconds": 0.018
   },
   {
    "file": "test_q3o_receipt_validation.py",
@@ -139,31 +167,31 @@
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_missing",
    "status": "passed",
-   "seconds": 0.017
+   "seconds": 0.018
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_duplicate",
    "status": "passed",
-   "seconds": 0.046
+   "seconds": 0.043
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_wrong_sha",
    "status": "passed",
-   "seconds": 0.018
+   "seconds": 0.017
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_nan",
    "status": "passed",
-   "seconds": 0.019
+   "seconds": 0.017
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_truncated_output",
    "status": "passed",
-   "seconds": 0.018
+   "seconds": 0.016
   },
   {
    "file": "test_q3o_receipt_validation.py",
@@ -175,31 +203,31 @@
    "file": "test_q3o_receipt_validation.py",
    "test": "test_383_valid_plus_1_illegal_sub_item",
    "status": "passed",
-   "seconds": 0.018
+   "seconds": 0.016
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_mixed_engine_fingerprints_refused",
    "status": "passed",
-   "seconds": 0.02
+   "seconds": 0.017
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_disallowed_engine_variant_refused",
    "status": "passed",
-   "seconds": 0.017
+   "seconds": 0.016
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_result_tampering_breaks_sha",
    "status": "passed",
-   "seconds": 0.018
+   "seconds": 0.016
   },
   {
    "file": "test_q3o_receipt_validation.py",
    "test": "test_score_range_and_model_identity",
    "status": "passed",
-   "seconds": 0.018
+   "seconds": 0.017
   },
   {
    "file": "test_q3o_receipt_validation.py",
@@ -211,8 +239,8 @@
    "file": "test_q3o_receipt_validation.py",
    "test": "test_registry_missing_flac_fails_closed",
    "status": "passed",
-   "seconds": 0.005
+   "seconds": 0.004
   }
  ],
- "pytest_tail": ".............................                                            [100%]\n29 passed in 1.45s\n"
+ "pytest_tail": ".................................                                        [100%]\n33 passed in 1.37s\n"
 }

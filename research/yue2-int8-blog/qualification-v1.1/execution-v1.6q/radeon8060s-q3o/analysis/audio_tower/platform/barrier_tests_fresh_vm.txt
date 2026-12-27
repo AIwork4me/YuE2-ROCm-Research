@@ -1,0 +1,23 @@
+uptime: up 0 min,  0 users,  load average: 0.00, 0.00, 0.00
+{
+ "fails_over": {
+  "cast int64->f32": "25/30",
+  "ceil.long": "28/30",
+  "f32->int64": "25/30",
+  "int32->int64": "22/30",
+  "sum(151936) f32": "30/30",
+  "sum(151936) i64": "30/30",
+  "argmax(151936)": "22/30",
+  "pinned copy+GEMM": "21/30",
+  "pageable copy+argmax": "0/30",
+  "MIOpen bf16 conv": "30/30",
+  "aten bf16 conv": "0/30",
+  "pad_sequence bool": "30/30",
+  "odd-width slice write": "30/30"
+ },
+ "miopen_rel_l2_with_barrier": [
+  0.55805,
+  0.55805,
+  0.55885
+ ]
+}

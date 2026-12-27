@@ -1,0 +1,65 @@
+Mem:           62103         543       61317           2         243       61041
+Swap:          16384           0       16383
+MemAvailable:   62503988 kB
+Cached:           201480 kB
+root          16  0.0  0.0   7092  3164 pts/0    R+   12:24   0:00 ps aux --sort
+=== quiet audit run 1 ===
+wall 14.1s
+  matmul_ones_sum        fail  88/ 88 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  index_add              fail 120/120 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  topk8_last             fail  48/ 48 (100%)  bad=['float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(32, 2078, 128)', 'float32:(4096, 2048)']
+  count_nonzero          fail 120/132 (91%)  bad=['float32:(448,)', 'float32:(2078,)', 'float32:(12148,)', 'float32:(151936,)']
+  norm                   fail  52/ 88 (59%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(12148,)', 'float32:(151936,)']
+  sum_all                fail  77/132 (58%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(151936,)', 'float32:(1, 151936)']
+  argmax                 fail  69/132 (52%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(128, 2078, 1)']
+  mean_last              fail  62/132 (47%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(64,)', 'bfloat16:(12148,)']
+  var_last               fail  18/ 88 (20%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(2078,)', 'bfloat16:(151936,)']
+  sum_last               fail  25/132 (19%)  bad=['float32:(12148,)', 'float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(151936,)']
+  max                    fail  25/132 (19%)  bad=['int64:(12148,)', 'int64:(151936,)', 'int64:(1, 151936)', 'int64:(2078, 128)']
+  cumsum                 fail  24/132 (18%)  bad=['bfloat16:(448,)', 'bfloat16:(2078,)', 'bfloat16:(12148,)', 'bfloat16:(151936,)']
+  logsumexp_last         fail   7/ 40 (18%)  bad=['float32:(1, 151936)', 'bfloat16:(1, 151936)']
+  argmax_last            fail  23/132 (17%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(151936,)', 'bfloat16:(1, 151936)']
+  max_last               fail  18/132 (14%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(1, 151936)', 'int64:(448,)']
+RELIABLE: ['all', 'any', 'masked_scatter_sum', 'nonzero_len', 'softmax_last', 'sort_desc_stable_last']
+UNRELIABLE: ['argmax', 'argmax_last', 'count_nonzero', 'cumsum', 'index_add', 'logsumexp_last', 'matmul_ones_sum', 'max', 'max_last', 'mean_last', 'norm', 'sum_all', 'sum_last', 'topk8_last', 'var_last']
+=== quiet audit run 2 ===
+wall 13.7s
+  matmul_ones_sum        fail  88/ 88 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  index_add              fail 120/120 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  topk8_last             fail  48/ 48 (100%)  bad=['float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(32, 2078, 128)', 'float32:(4096, 2048)']
+  count_nonzero          fail 120/132 (91%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  sum_all                fail  78/132 (59%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(151936,)']
+  norm                   fail  51/ 88 (58%)  bad=['float32:(2078,)', 'float32:(12148,)', 'float32:(151936,)', 'float32:(1, 151936)']
+  argmax                 fail  66/132 (50%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(128, 2078, 1)']
+  mean_last              fail  60/132 (46%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(151936,)', 'bfloat16:(1, 151936)']
+  sum_last               fail  30/132 (23%)  bad=['float32:(2078,)', 'float32:(12148,)', 'float32:(151936,)', 'float32:(1, 151936)']
+  var_last               fail  19/ 88 (22%)  bad=['float32:(2078,)', 'float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(448,)']
+  argmax_last            fail  24/132 (18%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(151936,)', 'bfloat16:(1, 151936)']
+  max                    fail  24/132 (18%)  bad=['int64:(151936,)', 'int64:(1, 151936)', 'int64:(2078, 128)', 'int64:(128, 2078, 1)']
+  cumsum                 fail  24/132 (18%)  bad=['bfloat16:(448,)', 'bfloat16:(2078,)', 'bfloat16:(12148,)', 'bfloat16:(151936,)']
+  logsumexp_last         fail   7/ 40 (18%)  bad=['float32:(1, 151936)', 'bfloat16:(1, 151936)']
+  max_last               fail  18/132 (14%)  bad=['float32:(151936,)', 'bfloat16:(151936,)', 'bfloat16:(1, 151936)', 'int64:(2078,)']
+RELIABLE: ['all', 'any', 'masked_scatter_sum', 'nonzero_len', 'softmax_last', 'sort_desc_stable_last']
+UNRELIABLE: ['argmax', 'argmax_last', 'count_nonzero', 'cumsum', 'index_add', 'logsumexp_last', 'matmul_ones_sum', 'max', 'max_last', 'mean_last', 'norm', 'sum_all', 'sum_last', 'topk8_last', 'var_last']
+=== explicit checks x3 (same process) ===
+BAD sum 64 torch.float32 64.0
+BAD argmax
+BAD argmax
+BAD argmax
+BAD argmax
+BAD sum 151936 torch.float32 80232.0
+BAD sum 151936 torch.int64 -5188146770730670208
+BAD argmax
+BAD argmax
+BAD argmax
+BAD argmax
+BAD sum 151936 torch.float32 80228.0
+BAD sum 151936 torch.int64 -2386907802506283922
+BAD argmax
+BAD argmax
+BAD argmax
+BAD argmax
+BAD sum 151936 torch.float32 78708.0
+BAD sum 151936 torch.int64 -2674012278751150226
+BAD argmax
+explicit: bad 20 / 60

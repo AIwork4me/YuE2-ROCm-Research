@@ -1,0 +1,27 @@
+{
+ "miopen_bf16_conv_rel_l2_with_h2d_barrier_x5": [
+  0.57101,
+  0.57134,
+  0.57004,
+  0.57172,
+  0.57037
+ ],
+ "miopen_bf16_conv_122_rel_l2_with_barrier": 0.57444,
+ "miopen_bf16_conv_122_rel_l2_NO_barrier": 0.57439,
+ "bf16_odd_width_row_writes_bad_widths_with_barrier": [
+  3,
+  5,
+  7,
+  13,
+  17,
+  33,
+  101,
+  1579
+ ],
+ "kernel_to_d2h_without_sync_fails": 79,
+ "kernel_to_d2h_runs": 120,
+ "pinned_copy_then_gemm_fails_no_barrier_of_60": 39,
+ "pinned_copy_then_gemm_fails_with_barrier_of_60": 30,
+ "pageable_h2d_then_argmax_fails_no_barrier_of_60": 60,
+ "pageable_h2d_then_argmax_fails_with_barrier_of_60": 60
+}

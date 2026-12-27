@@ -1,5 +1,12 @@
 # Q3O OOM Root Cause — Radeon 8060S (gfx1151) WSL2 ROCm 10.1 / torch 2.14.0+rocm10.1.0
 
+> **Read `GFX1151_PLATFORM_VERDICT.md` first.** Every measurement below stands. The *attribution* in §2.1–2.3
+> ("broken cast / slice-write / MIOpen kernels") was too specific: later statistics (24 independent processes,
+> `analysis/audio_tower/platform/BARRIER_LOTTERY.json`) show the wrong values are stale buffer content, that
+> the same kernel family fails in ~5 of 6 processes regardless of host-side synchronisation, and that the
+> kernels are correct in the remaining processes. The host-memory blow-up in §2.1 is real and was reproduced
+> with the 1.21 GiB tower alone; what produces the wrong `chunk_num` is the platform, not the tower.
+
 **Status: ROOT-CAUSED, FIXED, VERIFIED.** Mission YuE2 INT8 1.6-Q-R2, 2026-12-27. All numbers below are
 from measurements on this machine; the evidence files are under `analysis/audio_tower/`.
 
@@ -132,3 +139,39 @@ even after SIGKILL), and SIGTERM/SIGKILLs the worker's process group when MemAva
 samples, VmSwap > threshold, RssAnon > threshold, or wall time > limit — then writes `WATCHDOG_TRIP.json`.
 The stage markers are written by the worker with `fsync` on every operator enter/exit **before** any GPU
 sync (`q3o_audio_tower_probe.py`), so an open marker is always honest.
+
+## 7. Whole-model findings after the tower fix (same session)
+
+### 7.1 Pinned host expert buffers count against the GPU budget on this APU → `hybrid` (pinned) is not viable
+
+With the tower fixed, the full model loaded (reserve 8 → 33 resident / 15 streamed, GPU allocated
+41.6 GiB) but the Windows side reported **GPU Adapter Memory: shared usage 70.8 GiB, total committed
+74.7 GiB** — far past the ~54–56 GiB cliff (F1). The difference is the **pinned host expert buffers
+(15 × 1.13 GiB)** which are mapped into the GPU address space on this APU under WSL2. Even 20/28 would
+commit ≈59 GiB, so no reserve makes pinned-hybrid fit. Consequence observed: decode ran 520 tokens at
+~0.5 s/token and then the GPU stopped completing work (next section).
+
+**Placement that fits: `hybrid_disk`** (v1.5 `DiskExpertStore` / `DiskStreamedMoe`, wired into the v16q
+planner this session): 33 resident layers on GPU, 15 layers mmap-streamed from the safetensors shards,
+no pinned copy → **GPU committed 44.5 GiB**, worker RSS 12 GiB. `reserve_gib=8` → 33/15 confirmed in the
+live receipt (`Q3O_MEMORY_BUDGET.json`, `Q3O_PLACEMENT_FINAL.json`).
+
+### 7.2 The stalls (three full-model runs, GPU idle) and what was tried
+
+Three full-model runs stalled at three different points (decode token 520; first forward; first forward) with
+the **GPU compute engine idle (0.4 %)** and the main thread busy-waiting in ROCr at the next synchronous
+copy. Not an operator: SDPA was swept over 115 KV lengths × 4 backends without a stall, and the isolated
+tower never stalled. It is the platform-level unreliability of `GFX1151_PLATFORM_VERDICT.md` §3 showing up as
+a completion that never arrives.
+
+Tried and **not adopted** (none changed the failure profile):
+1. Inputs placed on the model device before `generate()` — reverted: it moved
+   `feature_attention_mask.sum()` onto the GPU, where this platform's reductions are unreliable (12 124 for
+   12 148 → `split_with_sizes` crash). The frozen engine keeps the batch on CPU.
+2. `HSA_ENABLE_SDMA=0` — removed from `activate_q3o_8060s.sh` (no effect measured).
+3. Memory-timeline sampler no longer calls HIP from its thread (host-side counters + procfs only) — kept;
+   it is strictly safer and loses nothing.
+4. In-worker decode-stall watchdog (`_ProgressStreamer._watch_loop`): no token for `Q3O_DECODE_STALL_EXIT_S`
+   (120 s) → stack dump to `decode_stall_stack.log`, journal `decode_stall`, worker exit (rc 70) — kept; the
+   frozen worker has already cached every completed receipt, so a restart repeats nothing.
+5. Supervisor `--stall-min` restarts an attempt that produces no new valid receipt.

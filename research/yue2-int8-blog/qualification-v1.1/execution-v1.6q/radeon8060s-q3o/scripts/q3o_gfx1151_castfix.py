@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """gfx1151 (Radeon 8060S, WSL2, ROCm 10.1 / torch 2.14) dtype-cast kernel defect: verified workaround.
 
-ROOT CAUSE (measured 2026-12-27, see Q3O_OOM_ROOT_CAUSE.md + GFX1151_CAST_MATRIX.json):
-  On this platform every generic PyTorch dtype-conversion kernel is broken (returns raw bit
-  patterns / lane-misaligned garbage): int64->f32, f32->int64, int32->int64, f64->*, bool->f32, ...
-  Only the specialised bf16<->f32 and f16<->f32 copy kernels are bit-exact. Device copies
-  (H2D/D2H) are bit-exact for every dtype. Computed (non-cast) kernels are correct, so
-  `int64_tensor + 0.0` -> f32 and `(L + 99) // 100` give the right values.
+MEASURED on this platform (2026-12-27, fresh WSL VM, see GFX1151_PLATFORM_VERDICT.md and
+analysis/audio_tower/platform/):
+  the generic dtype conversions int64/int32 -> f32, f32 -> int64, int32 -> int64 return wrong values in
+  75-95 % of calls (raw bit patterns / lane-misaligned data); only bf16<->f32 and f16<->f32 are bit-exact.
+  Device copies (H2D/D2H) are bit-exact for every dtype. Computed (non-cast) kernels are correct, so
+  `int64_tensor + 0.0` -> f32 and `(L + 99) // 100` give the right values. Whether the wrong values come
+  from the cast kernels themselves or from dependent kernels/copies not being ordered on this WSL2/dxg
+  path could NOT be isolated (an explicit synchronize() after every H2D copy gave 0/350 failures once and
+  the usual failure rates in three later runs); the routed paths below are correct in every measurement.
 
   Effects in the frozen Q3O judge path (all BEFORE any weight arithmetic):
     * Qwen3OmniMoeAudioEncoder.forward  `torch.ceil(feature_lens / 100).long()` -> 1_123_218_688

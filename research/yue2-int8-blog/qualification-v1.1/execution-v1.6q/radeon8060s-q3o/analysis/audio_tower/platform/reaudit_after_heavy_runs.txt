@@ -1,0 +1,39 @@
+=== 1) D2H fidelity WITH vs WITHOUT HSA_ENABLE_SDMA=0 ===
+HSA_ENABLE_SDMA='': D2H nonzero: 4091 / 4096  sum: 3947.640625  all-zero: False
+   H2D+D2H roundtrip mask sum: 12148  (expect 12148)
+   f32 sum(64 ones) via .item(): 64.0  via .cpu().sum(): 64.0
+HSA_ENABLE_SDMA='0': D2H nonzero: 4092 / 4096  sum: 3954.02734375  all-zero: False
+   H2D+D2H roundtrip mask sum: 12148  (expect 12148)
+   f32 sum(64 ones) via .item(): 64.0  via .cpu().sum(): 64.0
+=== 2) CLEAN aten audit (no SDMA override, no castfix) ===
+wall 13.3s
+  matmul_ones_sum        fail  88/ 88 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  index_add              fail 120/120 (100%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(12148,)']
+  topk8_last             fail  48/ 48 (100%)  bad=['float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(32, 2078, 128)', 'float32:(4096, 2048)']
+  count_nonzero          fail 118/132 (89%)  bad=['float32:(448,)', 'float32:(2078,)', 'float32:(12148,)', 'float32:(151936,)']
+  sum_all                fail  78/132 (59%)  bad=['float32:(64,)', 'float32:(448,)', 'float32:(2078,)', 'float32:(151936,)']
+  norm                   fail  52/ 88 (59%)  bad=['float32:(2078,)', 'float32:(12148,)', 'float32:(151936,)', 'float32:(1, 151936)']
+  mean_last              fail  64/132 (48%)  bad=['float32:(2078,)', 'float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(2078,)']
+  argmax                 fail  58/132 (44%)  bad=['float32:(1, 151936)', 'float32:(2078, 128)', 'float32:(128, 2078, 1)', 'float32:(32, 2078, 128)']
+  logsumexp_last         fail   8/ 40 (20%)  bad=['float32:(1, 151936)', 'bfloat16:(1, 151936)']
+  sum_last               fail  26/132 (20%)  bad=['float32:(12148,)', 'float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(64,)']
+  var_last               fail  17/ 88 (19%)  bad=['float32:(2078,)', 'float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(151936,)']
+  max                    fail  25/132 (19%)  bad=['int64:(12148,)', 'int64:(151936,)', 'int64:(1, 151936)', 'int64:(2078, 128)']
+  cumsum                 fail  24/132 (18%)  bad=['bfloat16:(448,)', 'bfloat16:(2078,)', 'bfloat16:(12148,)', 'bfloat16:(151936,)']
+  argmax_last            fail  18/132 (14%)  bad=['float32:(1, 151936)', 'bfloat16:(151936,)', 'bfloat16:(1, 151936)', 'int64:(448,)']
+  max_last               fail  16/132 (12%)  bad=['float32:(151936,)', 'float32:(1, 151936)', 'bfloat16:(1, 151936)', 'int64:(64,)']
+  any                    fail   0/132 (0%)  bad=[]
+  all                    fail   0/132 (0%)  bad=[]
+  nonzero_len            fail   0/132 (0%)  bad=[]
+  masked_scatter_sum     fail   0/ 88 (0%)  bad=[]
+  sort_desc_stable_last  fail   0/ 60 (0%)  bad=[]
+  softmax_last           fail   0/ 40 (0%)  bad=[]
+RELIABLE: ['all', 'any', 'masked_scatter_sum', 'nonzero_len', 'softmax_last', 'sort_desc_stable_last']
+UNRELIABLE: ['argmax', 'argmax_last', 'count_nonzero', 'cumsum', 'index_add', 'logsumexp_last', 'matmul_ones_sum', 'max', 'max_last', 'mean_last', 'norm', 'sum_all', 'sum_last', 'topk8_last', 'var_last']
+=== 3) CLEAN reduction test (the earlier redtest, same lens) ===
+CLEAN sum():  ALL CORRECT
+expert_mask.sum(dim=(-1,-2)) x5 wrong entries total: 0
+argmax(151936) x5 wrong: 0
+index_add_ (8,2048) x3 wrong: 0
+f32 mean(2048) x3 wrong: 0
+RC=0

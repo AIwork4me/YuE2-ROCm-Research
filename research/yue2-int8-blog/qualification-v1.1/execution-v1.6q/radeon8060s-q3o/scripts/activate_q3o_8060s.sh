@@ -46,6 +46,9 @@ export TORCH_BLAS_PREFER_HIPBLASLT="${TORCH_BLAS_PREFER_HIPBLASLT:-0}"
 # solvers (EvaluateInvokers) and the HIP event timing returns elapsed<=0, so every solver is rejected
 # ("No suitable algorithm") for the audio-tower convolutions. FAST selects by heuristics without
 # benchmarking; verified on the exact conv shapes (L=12000 / 36000) in the conv probe.
+# MIOpen bf16 convolutions are numerically WRONG on gfx1151 (rel_l2 0.56 vs CPU fp32; the aten native path
+# is correct at 0.0017, see GFX1151_PLATFORM_VERDICT.md); the gfx1151 cast fix disables MIOpen process-wide.
+# FAST is kept only for the historical record. (HSA_ENABLE_SDMA=0 was tried and removed: no effect measured.)
 export MIOPEN_FIND_MODE="${MIOPEN_FIND_MODE:-FAST}"
 export MIOPEN_USER_DB_PATH="${MIOPEN_USER_DB_PATH:-$ROCM101_ROOT/miopen_cache/user_db}"
 export MIOPEN_CUSTOM_CACHE_DIR="${MIOPEN_CUSTOM_CACHE_DIR:-$ROCM101_ROOT/miopen_cache/custom}"

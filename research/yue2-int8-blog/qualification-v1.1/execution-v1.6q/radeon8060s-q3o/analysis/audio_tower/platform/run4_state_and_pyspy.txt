@@ -1,0 +1,55 @@
+--- stdout tail ---
+[q3o-rocm] loading model bf16/sdpa, placement=hybrid_disk
+[q3o-rocm] hybrid disk streaming installed on layers [33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47] (135 dense tensors read from shards, mmap store ready)
+[q3o-rocm] model ready in 74s params=31.72B free=59.7GiB
+[q3o-v16q] scorer ready 83.9s load_seconds=74.27696051599969
+--- stderr tail ---
+val_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/generation/utils.py:2534: UserWarning: You are calling .generate() with the `input_ids` being on a device type different than your model's device. `input_ids` is on cpu, whereas the model is on cuda. You may experience unexpected behaviors or slower generation. Please make sure that you have put `input_ids` to the correct device by calling for example input_ids = input_ids.to('cuda') before running `.generate()`.
+  warnings.warn(
+--- journal ---
+{"ts": "2026-12-27T11:45:26Z", "event": "gfx1151_cast_fix_installed", "self_test_all_ok": true, "calls": {}}
+{"ts": "2026-12-27T11:46:46Z", "event": "host_memory_hygiene", "released_cpu_expert_tensors": 5760, "released_cpu_expert_bytes": 18119393280, "released_cpu_expert_gib": 16.875, "dropped_shard_page_cac
+--- timeline tail ---
+elapsed=1045.7 gpu_used=43.98GiB gpu_free=58.94GiB alloc=41.53GiB reserved=42.27GiB VmRSS=11.70GiB VmSwap=12062396MB avail=1186MiB
+elapsed=1047.7 gpu_used=43.98GiB gpu_free=58.94GiB alloc=41.53GiB reserved=42.27GiB VmRSS=11.70GiB VmSwap=12062396MB avail=1186MiB
+--- proc ---
+    PID STAT     ELAPSED     TIME %CPU   RSS
+    699 Rl         17:34 00:17:31 99.7 12062396
+VmRSS:	12062396 kB
+RssAnon:	10843472 kB
+VmSwap:	       0 kB
+Threads:	38
+--- io ---
+rchar: 425101228
+wchar: 621911025
+syscr: 36087
+syscw: 2646
+--- page cache / mem ---
+Mem:           62103       11209       47049           6        3844       50107
+Swap:          16384           0       16383
+MemAvailable:   51309624 kB
+Cached:          3824768 kB
+Dirty:                24 kB
+Shmem:              7024 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+--- disk ---
+/dev/sdd       1007G  154G  803G  17% /
+1.01 1.02 1.00 2/404 1797
+--- py-spy ---
+Thread 699 (active): "MainThread"
+    CastFix._to (q3o_gfx1151_castfix.py:126)
+    _make.<locals>.m (q3o_gfx1151_castfix.py:266)
+    Qwen3OmniMoeThinkerForConditionalGeneration.get_placeholder_mask (transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py:1962)
+    Qwen3OmniMoeThinkerForConditionalGeneration.forward (transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py:2076)
+    can_return_tuple.<locals>.wrapper (transformers/utils/generic.py:918)
+    Module._call_impl (torch/nn/modules/module.py:1794)
+    Module._wrapped_call_impl (torch/nn/modules/module.py:1783)
+    GenerationMixin._sample (transformers/generation/utils.py:2786)
+    GenerationMixin.generate (transformers/generation/utils.py:2566)
+    context_decorator.<locals>.decorate_context (torch/utils/_contextlib.py:124)
+    Qwen3OmniMoeForConditionalGeneration.generate (transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py:3958)
+    context_decorator.<locals>.decorate_context (torch/utils/_contextlib.py:124)
+    RocmJudgeCoreV16q._install_decode_progress_streamer.<locals>.generate_with_progress (q3o_rocm_engine_v16q.py:482)
+    HfGenerateEngine.generate (q3o_rocm_engine_v15.py:504)
+    PaperQ3OScorer.__init__.<locals>.record (wsb_q3o.py:53)

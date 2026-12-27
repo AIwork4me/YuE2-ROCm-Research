@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/yue2-q3o-16q/F_scripts/q3o_mem_watchdog.py", line 198, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/yue2-q3o-16q/F_scripts/q3o_mem_watchdog.py", line 133, in main
+    "gpu_allocated_bytes": open_op.get("alloc", last.get("alloc") if last else None) if (open_op or last) else None,
+                           ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'

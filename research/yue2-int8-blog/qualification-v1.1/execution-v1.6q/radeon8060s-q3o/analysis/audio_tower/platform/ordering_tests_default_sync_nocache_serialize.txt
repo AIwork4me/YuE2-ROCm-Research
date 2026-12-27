@@ -1,0 +1,8 @@
+=== A) default ===
+MODE=default (alloc_caching_off=None) runs=350 fails={'sum(64,float32)': 1, 'sum(64,int64)': 0, 'argmax(151936)': 40, 'argmax(151936) gpu-born': 46, 'index_add_': 0, 'int64->f32 cast': 41, 'ceil/100.long': 46, 'sum(448,float32)': 0, 'sum(448,int64)': 1, 'sum(2078,float32)': 0, 'sum(2078,int64)': 0, 'sum(12148,float32)': 0, 'sum(12148,int64)': 1, 'sum(151936,float32)': 10, 'sum(151936,int64)': 10}
+=== B) sync after every H2D (test only) ===
+MODE=sync_after_h2d (alloc_caching_off=None) runs=350 fails={'sum(64,float32)': 0, 'sum(64,int64)': 0, 'argmax(151936)': 0, 'argmax(151936) gpu-born': 0, 'index_add_': 0, 'int64->f32 cast': 0, 'ceil/100.long': 0, 'sum(448,float32)': 0, 'sum(448,int64)': 0, 'sum(2078,float32)': 0, 'sum(2078,int64)': 0, 'sum(12148,float32)': 0, 'sum(12148,int64)': 0, 'sum(151936,float32)': 0, 'sum(151936,int64)': 0}
+=== C) PYTORCH_NO_CUDA_MEMORY_CACHING=1 ===
+MODE=default (alloc_caching_off=1) runs=350 fails={'sum(64,float32)': 2, 'sum(64,int64)': 0, 'argmax(151936)': 40, 'argmax(151936) gpu-born': 47, 'index_add_': 0, 'int64->f32 cast': 45, 'ceil/100.long': 43, 'sum(448,float32)': 0, 'sum(448,int64)': 1, 'sum(2078,float32)': 1, 'sum(2078,int64)': 1, 'sum(12148,float32)': 1, 'sum(12148,int64)': 0, 'sum(151936,float32)': 10, 'sum(151936,int64)': 10}
+=== D) AMD_SERIALIZE_KERNEL=3 (full serialization; test only) ===
+MODE=AMD_SERIALIZE_KERNEL=3 runs 15 fails {'sum(64)': 1, 'sum(151936)': 5, 'argmax': 5}

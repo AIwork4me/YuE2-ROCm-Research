@@ -1,0 +1,7 @@
+# Windows-side GPU Adapter Memory and host commit counters sampled during the full-model runs (2026-12-27, UTC)
+# run2 = hybrid(pinned) reserve 8 -> 33/15, worker busy-waiting at a synchronous copy (GPU compute engine idle)
+ts,scenario,dedicated_usage_gib,shared_usage_gib,total_committed_gib,host_free_physical_gib,host_commit_used_gib,host_commit_limit_gib,gpu_compute_util_percent,gpu_3d_util_percent
+2026-12-27T11:29:30Z,run2_hybrid_pinned_reserve8_stalled,3.74,70.81,74.74,26.8,111.0,166.6,0.0,0.4
+2026-12-27T11:29:31Z,run2_hybrid_pinned_reserve8_stalled,3.74,70.81,74.74,26.8,111.0,166.6,0.0,0.4
+2026-12-27T12:02:40Z,run4_hybrid_disk_reserve8_stalled,3.74,40.66,44.52,23.0,,166.6,0.0,0.4
+2026-12-27T11:27:50Z,run2_hybrid_pinned_decoding,,,,,27.0,,,21.3,0

@@ -1,0 +1,60 @@
+=== code objects in torch lib ===
+aotriton.images
+libaoti_custom_ops.so
+libaotriton_v2.so
+libaotriton_v2.so.0.14.50
+libbackend_with_compiler.so
+libc10.so
+libc10_hip.so
+libc10d_hip_test.so
+libcaffe2_nvrtc.so
+libjitbackend_test.so
+libshm
+libshm.so
+libshm_windows
+libtorch.so
+libtorch_cpu.so
+libtorch_global_deps.so
+libtorch_hip.so
+libtorch_python.so
+libtorch_rocshmem.so
+libtorchbind_test.so
+--- /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/lib/libtorch_hip.so: gfx strings ---
+      1 gfx1010
+      1 gfx1011
+      1 gfx1012
+      1 gfx1030
+      3 gfx1100
+      1 gfx1101
+      1 gfx1102
+      1 gfx1103
+      1 gfx1150
+      1 gfx1151
+      1 gfx1152
+      1 gfx1153
+=== hiprtc / miopen / hipblas archs ===
+libMIOpen.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 
+libMIOpen.so.1: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 
+libMIOpen.so.1.0: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 
+libMIOpenCKGroupedConv_gfx1151.so: gfx1151 gfx1152 gfx1153 
+libamd_comgr.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1154 gfx1170 gfx1171 gfx1172 
+libamd_comgr.so.3: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1154 gfx1170 gfx1171 gfx1172 
+libamd_comgr.so.3.5.0: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1154 gfx1170 gfx1171 gfx1172 
+libamdhip64.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libamdhip64.so.7: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libamdhip64.so.7.16.26385-0000000: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipblaslt.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipblaslt.so.1: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipblaslt.so.1.4: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipfile.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipfile.so.0: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhipfile.so.0.5.0: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 
+libhiprtc.so: gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 
+=== HSA_OVERRIDE_GFX_VERSION=11.0.0 test ===
+props: gfx1100 AMD Radeon(TM) 8060S Graphics
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+torch.AcceleratorError: CUDA error: invalid kernel file
+Search for `hipErrorInvalidKernelFile' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+Device-side assertion tracking was not enabled by user.
+rc=0

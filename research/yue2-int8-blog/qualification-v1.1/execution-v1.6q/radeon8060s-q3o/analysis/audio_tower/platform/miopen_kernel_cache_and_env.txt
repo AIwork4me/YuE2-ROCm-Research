@@ -1,0 +1,142 @@
+=== _build_audio_input / judge_score ===
+102:    def __init__(self, config: LocalVllmConfig):
+103-        self.config = config
+104-        os.environ.setdefault("VLLM_USE_V1", "0")
+105-        os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+--
+179:    def judge_score(self, item: OpenEvalItem, *, system_prompt: str) -> dict[str, Any]:
+180-        started_at = _timestamp()
+181-        total_start = time.perf_counter()
+182-        payload_start = time.perf_counter()
+--
+237:    def _build_text_input(self, system_prompt: str, user_text: str) -> dict[str, Any]:
+238-        conversation = [
+239-            {"role": "system", "content": system_prompt},
+240-            {"role": "user", "content": [{"type": "text", "text": user_text}]},
+--
+247:    def _build_audio_input(self, system_prompt: str, user_text: str, audio_path: Path) -> dict[str, Any]:
+248-        conversation = [
+249-            {"role": "system", "content": system_prompt},
+250-            {
+
+=== full _build_audio_input ===
+    def _build_audio_input(self, system_prompt: str, user_text: str, audio_path: Path) -> dict[str, Any]:
+        conversation = [
+            {"role": "system", "content": system_prompt},
+            {
+                "role": "user",
+                "content": [
+                    {"type": "audio", "audio": str(audio_path)},
+                    {"type": "text", "text": user_text},
+                ],
+            },
+        ]
+        prompt = self.processor.apply_chat_template(
+            conversation, tokenize=False, add_generation_prompt=True
+        )
+        audios, images, videos = self._process_mm_info(conversation, use_audio_in_video=False)
+        if not audios:
+            raise ValueError(f"failed to load audio for local vLLM: {audio_path}")
+        inputs: dict[str, Any] = {
+            "prompt": prompt,
+            "multi_modal_data": {},
+            "mm_processor_kwargs": {"use_audio_in_video": False},
+        }
+        if images is not None:
+            inputs["multi_modal_data"]["image"] = images
+        if videos is not None:
+            inputs["multi_modal_data"]["video"] = videos
+        if audios is not None:
+            inputs["multi_modal_data"]["audio"] = audios
+        return inputs
+
+
+def load_env_file(path: Path | None) -> None:
+    if path is None or not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def build_items_from_eval_manifest(
+    eval_manifest: Path,
+    *,
+    artifact_root: Path | None = None,
+    models: list[str] | None = None,
+    limit_prompts: int | None = None,
+) -> list[OpenEvalItem]:
+    selected = models or DEFAULT_EVAL_MODELS
+    artifact_root = artifact_root.resolve() if artifact_root is not None else None
+    items: list[OpenEvalItem] = []
+    for prompt_index, doc in enumerate(iter_json_records(eval_manifest)):
+        if limit_prompts is not None and prompt_index >= limit_prompts:
+            break
+        clip_id = str(doc.get("clip_id") or "").strip()
+        if not clip_id:
+
+=== LocalVllmConfig ===
+87:class LocalVllmConfig:
+88-    model_path: str
+89-    model_name: str = DEFAULT_LOCAL_VLLM_MODEL_NAME
+90-    tensor_parallel_size: int = 1
+91-    gpu_memory_utilization: float = 0.95
+92-    max_model_len: int = 32768
+93-    max_num_seqs: int = 1
+94-    max_tokens: int = 1024
+95-    temperature: float = 0.0
+96-    top_p: float = 1.0
+97-    top_k: int = -1
+98-    seed: int = 1234
+99-
+100-
+101-class LocalVllmQwenJudge:
+102-    def __init__(self, config: LocalVllmConfig):
+103-        self.config = config
+104-        os.environ.setdefault("VLLM_USE_V1", "0")
+105-        os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
+106-        os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+107-
+108-        from qwen_omni_utils import process_mm_info
+109-        from transformers import Qwen3OmniMoeProcessor
+110-        from vllm import LLM, SamplingParams
+111-
+112-        self._process_mm_info = process_mm_info
+
+=== wsb_q3o judge construction ===
+24:        from eval_control.open_format_judge import LocalVllmConfig,LocalVllmQwenJudge
+40:        if config['seed']!=1234 or any(cfg.get(k)!=v for k,v in required.items()):
+47:        fields={f.name for f in dataclasses.fields(LocalVllmConfig)}
+48:        self.judge=LocalVllmQwenJudge(LocalVllmConfig(model_path=str(self.root/model['path']),seed=1234,
+63:        if row['seed']!=frozen['seed']:raise ValueError('WSB candidate seed mismatch')
+
+=== audio manifest row for B_p020_c1 ===
+
+=== audio dir ===
+wsb_000_r0_s831001
+wsb_000_r1_s831019
+wsb_001_r0_s831002
+384
+
+=== evaluation_assets q3o path ===
+{'repo_id': 'Qwen/Qwen3-Omni-30B-A3B-Instruct', 'revision': '26291f793822fb6be9555850f06dfe95f2d7e695', 'path': 'evaluation_models/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695', 'metrics': ['control']}
+
+=== rocm-smi / drm mem ===
+version
+cat: '/sys/class/drm/card*/device/mem_info_vram_used': No such file or directory
+cat: '/sys/class/drm/card*/device/mem_info_gtt_used': No such file or directory
+
+=== MIOpen env / version ===
+3006001 True
+gfx115128.HIP.3_6_1_39d8d603.ufdb.txt
+gfx115128.HIP.3_6_1_39d8d603.ufdb.txt.time
+gfx1151_20.HIP.3_5_2_cd957402.ufdb.txt
+gfx1151_20.HIP.3_5_2_cd957402.ufdb.txt.time
+3.5.2.cd957402
+3.6.1.39d8d603

@@ -1,0 +1,15 @@
+=== decode shape (q_len=1, non-causal) ===
+default              q_len=1 tested=115 max_ms=80.2 bad=[]
+FLASH                q_len=1 tested=115 max_ms=0.9 bad=[]
+MATH                 q_len=1 tested=115 max_ms=1245.0 bad=[]
+EFFICIENT            q_len=1 tested=115 max_ms=4.1 bad=[]
+=== prefill shape (q_len=2078 causal, kv=2078) and q_len=kv_len sweep ===
+default prefill      q_len=1 tested=8 max_ms=1.3 bad=[]
+default causal q=k=2078 q_len=2078 tested=1 max_ms=18.5 bad=[]
+default causal q=k=2079 q_len=2079 tested=1 max_ms=2.5 bad=[]
+default causal q=k=2598 q_len=2598 tested=1 max_ms=3.4 bad=[]
+default causal q=k=3000 q_len=3000 tested=1 max_ms=4.5 bad=[]
+default causal q=k=3657 q_len=3657 tested=1 max_ms=6.3 bad=[]
+default causal q=k=5000 q_len=5000 tested=1 max_ms=11.1 bad=[]
+DONE
+rc=0

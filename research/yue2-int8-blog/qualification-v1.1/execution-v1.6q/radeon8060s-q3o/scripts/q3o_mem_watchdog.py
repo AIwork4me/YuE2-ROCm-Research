@@ -63,13 +63,17 @@ def read_meminfo() -> dict:
     return out
 
 
-def read_last_stage(stage_file: Path, offset: int):
-    """Return (new_offset, open_stack, last_event). Tracks enter/exit by nesting order."""
-    stack, last = [], None
+def read_last_stage(stage_file: Path, offset: int, stack: list | None = None, last: dict | None = None):
+    """Incrementally follow the worker's stage journal. `stack` (open operators) and `last` (last event)
+    are PERSISTENT across calls: an operator that was entered earlier stays open until its exit event
+    arrives, even if no new event is written for a long time. Returns (new_offset, stack, last)."""
+    stack = [] if stack is None else stack
     try:
         with open(stage_file, "rb") as f:
             f.seek(offset)
             for raw in f:
+                if not raw.endswith(b"\n"):
+                    break  # partial line (writer mid-write): re-read it next time
                 offset += len(raw)
                 raw = raw.strip()
                 if not raw:
@@ -86,6 +90,27 @@ def read_last_stage(stage_file: Path, offset: int):
     except OSError:
         pass
     return offset, stack, last
+
+
+def _pick(*srcs, key):
+    for s in srcs:
+        if isinstance(s, dict) and key in s:
+            return s[key]
+    return None
+
+
+def build_rec(open_op: dict | None, last: dict | None, st: dict, mi: dict, t0: float, now: float | None = None) -> dict:
+    """One external sampler row (pure). Never raises on missing operators/events."""
+    now = time.time() if now is None else now
+    return {"ts": utcnow(), "elapsed_s": round(now - t0, 2), "worker_state": st.get("State"),
+            "open_operator": open_op.get("op") if open_op else None,
+            "open_operator_enter_s": open_op.get("elapsed_s") if open_op else None,
+            "open_operator_age_s": (round(now - t0 - float(open_op.get("elapsed_s") or 0), 2) if open_op else None),
+            "gpu_allocated_bytes": _pick(open_op, last, key="alloc"),
+            "gpu_reserved_bytes": _pick(open_op, last, key="reserved"),
+            "last_event": last.get("op") if last else None,
+            **{k + "_kB": v for k, v in st.items() if k != "State" and isinstance(v, int)},
+            **mi}
 
 
 def write_json_atomic(path: Path, obj):
@@ -117,6 +142,7 @@ def main() -> int:
     csv_path = out / f"EXTERNAL_MEMORY_TIMELINE{suffix}.csv"
     t0 = time.time()
     offset, low_streak, tripped = 0, 0, None
+    stack, last = [], None
     peak = {"VmRSS_kB": 0, "RssAnon_kB": 0, "VmSwap_kB": 0, "gpu_allocated_bytes": 0, "gpu_reserved_bytes": 0}
     min_avail = None
     w = None
@@ -124,17 +150,9 @@ def main() -> int:
         while True:
             st = read_status(a.pid)
             mi = read_meminfo()
-            offset, stack, last = read_last_stage(stages, offset)
+            offset, stack, last = read_last_stage(stages, offset, stack, last)
             open_op = stack[-1] if stack else None
-            rec = {"ts": utcnow(), "elapsed_s": round(time.time() - t0, 2), "worker_state": st.get("State"),
-                   "open_operator": open_op.get("op") if open_op else None,
-                   "open_operator_enter_s": open_op.get("elapsed_s") if open_op else None,
-                   "open_operator_age_s": (round(time.time() - t0 - float(open_op.get("wall_s", time.time() - t0)), 2) if open_op and "wall_s" in open_op else None),
-                   "gpu_allocated_bytes": open_op.get("alloc", last.get("alloc") if last else None) if (open_op or last) else None,
-                   "gpu_reserved_bytes": open_op.get("reserved", last.get("reserved") if last else None) if (open_op or last) else None,
-                   "last_event": (last or {}).get("op") if last else None,
-                   **{k + "_kB": v for k, v in st.items() if k not in ("State",) and isinstance(v, int)},
-                   **mi}
+            rec = build_rec(open_op, last, st, mi, t0)
             if w is None:
                 w = csv.DictWriter(f, fieldnames=list(rec.keys())); w.writeheader()
             w.writerow(rec); f.flush()

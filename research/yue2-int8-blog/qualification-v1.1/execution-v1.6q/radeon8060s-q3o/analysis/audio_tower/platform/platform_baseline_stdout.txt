@@ -1,0 +1,40 @@
+uptime: up 0 min,  0 users,  load average: 0.00, 0.00, 0.00
+{
+ "argmax_151936": "10/30",
+ "cast_bf16_to_f32": "0/30",
+ "cast_ceil_div_long": "27/30",
+ "cast_f32_to_bf16": "0/30",
+ "cast_f32_to_int64": "30/30",
+ "cast_int32_to_int64": "29/30",
+ "cast_int64_to_f32": "28/30",
+ "conv_bf16_aten_native": "0/30",
+ "conv_bf16_miopen": "30/30",
+ "gemm_bf16_2078x2048x5120": "0/30",
+ "gemm_bf16_lmhead_1x2048x151936": "0/30",
+ "index_add_8x2048": "0/30",
+ "mean_2048_f32": "0/30",
+ "pad_sequence_bool_122x13": "30/30",
+ "pinned_copy_then_gemm": "17/30",
+ "slice_write_bf16_odd_width": "30/30",
+ "softmax_2078x128": "0/30",
+ "sort_stable_2078x128": "0/30",
+ "sum_12148_f32": "1/30",
+ "sum_151936_f32": "30/30",
+ "sum_151936_int64": "30/30",
+ "sum_2078_f32": "0/30",
+ "sum_448_f32": "3/30",
+ "sum_64_f32": "2/30",
+ "var_2048_f32": "0/30"
+}
+RELIABLE ['cast_bf16_to_f32', 'cast_f32_to_bf16', 'conv_bf16_aten_native', 'gemm_bf16_2078x2048x5120', 'gemm_bf16_lmhead_1x2048x151936', 'index_add_8x2048', 'mean_2048_f32', 'softmax_2078x128', 'sort_stable_2078x128', 'sum_2078_f32', 'var_2048_f32']
+UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_f32', 'sum_151936_f32', 'sum_151936_int64', 'sum_448_f32', 'sum_64_f32']
+=== barrier ===
+ "argmax_151936": "0/30",
+ "cast_int64_to_f32": "0/30",
+ "conv_bf16_miopen": "0/30",
+ "pinned_copy_then_gemm": "30/30",
+ "sum_151936_f32": "0/30",
+ "sum_151936_int64": "0/30",
+RELIABLE ['argmax_151936', 'cast_bf16_to_f32', 'cast_ceil_div_long', 'cast_f32_to_bf16', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_aten_native', 'conv_bf16_miopen', 'gemm_bf16_2078x2048x5120', 'gemm_bf16_lmhead_1x2048x151936', 'index_add_8x2048', 'mean_2048_f32', 'pad_sequence_bool_122x13', 'slice_write_bf16_odd_width', 'softmax_2078x128', 'sort_stable_2078x128', 'sum_12148_f32', 'sum_151936_f32', 'sum_151936_int64', 'sum_2078_f32', 'sum_448_f32', 'sum_64_f32', 'var_2048_f32']
+UNRELIABLE ['pinned_copy_then_gemm']
+=== uptime after: up 2 min,  0 users,  load average: 3.05, 1.39, 0.54

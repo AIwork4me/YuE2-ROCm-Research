@@ -1,0 +1,28 @@
+uptime: up 7 min,  0 users,  load average: 2.04, 2.10, 1.07
+  none run 1: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  none run 2: unreliable=1 :: UNRELIABLE ['pinned_copy_then_gemm']
+  none run 3: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+  none run 4: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  none run 5: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  none run 6: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+  none run 7: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  none run 8: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+MODE=none good=1 bad=7
+  both run 1: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  both run 2: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+  both run 3: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  both run 4: unreliable=12 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  both run 5: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  both run 6: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+  both run 7: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  both run 8: unreliable=1 :: UNRELIABLE ['pinned_copy_then_gemm']
+MODE=both good=1 bad=7
+  after_h2d run 1: unreliable=12 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_151936
+  after_h2d run 2: unreliable=14 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  after_h2d run 3: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  after_h2d run 4: unreliable=12 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  after_h2d run 5: unreliable=1 :: UNRELIABLE ['pinned_copy_then_gemm']
+  after_h2d run 6: unreliable=1 :: UNRELIABLE ['pinned_copy_then_gemm']
+  after_h2d run 7: unreliable=12 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+  after_h2d run 8: unreliable=13 :: UNRELIABLE ['argmax_151936', 'cast_ceil_div_long', 'cast_f32_to_int64', 'cast_int32_to_int64', 'cast_int64_to_f32', 'conv_bf16_miopen', 'pad_sequence_bool_122x13', 'pinned_copy_then_gemm', 'slice_write_bf16_odd_width', 'sum_12148_
+MODE=after_h2d good=2 bad=6

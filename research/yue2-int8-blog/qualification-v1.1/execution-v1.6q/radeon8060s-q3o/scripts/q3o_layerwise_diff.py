@@ -165,7 +165,7 @@ def main():
                 e.update({"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]})
             R["sdpa_backends"].append(e); print(f"   sdpa {b.name:20} ok={e['ok']} rel_l2={e.get('rel_l2')} {e.get('error','')}", flush=True)
         # out_proj on the same sdpa output
-        og = sl.out_proj(Ag.reshape(-1, sl.embed_dim).contiguous()); oc = lc.out_proj(Ac.reshape(-1, sl.embed_dim).contiguous())
+        og = sl.out_proj(Ag.reshape(-1, sl.embed_dim).contiguous()); oc = lc.self_attn.out_proj(Ac.reshape(-1, sl.embed_dim).contiguous())
         s = stats(og, oc); s.update({"stage": f"layer{li:02d}.out_proj"}); R["stages"].append(s)
         # FFN
         f1g, f1c = lg.fc1(ng), lc.fc1(nc2)
@@ -175,7 +175,7 @@ def main():
         f2g, f2c = lg.fc2(a1g), lc.fc2(a1c)
         s = stats(f2g, f2c); s.update({"stage": f"layer{li:02d}.fc2"}); R["stages"].append(s); print(f"{f'layer{li:02d}.fc2':26} rel_l2={s['rel_l2']:.3e} max_abs={s['max_abs']:.3e}", flush=True)
     # ---- MIOpen disabled: conv chain via the aten native path ----
-    torch.backends.cudnn.enabled = False
+    torch.backends.cudnn.enabled = False  # (already off via the cast fix; bf16 native path is the shipped one)
     try:
         with torch.inference_mode():
             x = padded; t0 = time.perf_counter()

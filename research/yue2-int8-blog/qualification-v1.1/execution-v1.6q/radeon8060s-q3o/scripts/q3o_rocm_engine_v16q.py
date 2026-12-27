@@ -213,12 +213,15 @@ class MemoryTimeline:
         self.peak = {"gpu_allocated_bytes": 0, "gpu_reserved_bytes": 0, "gpu_used_bytes": 0, "VmRSS_kB": 0, "VmHWM_kB": 0}
 
     def _sample(self):
+        # HOST-SIDE ONLY: torch's allocator counters are plain counters and /proc reads are file reads.
+        # No HIP API (no mem_get_info) from this thread: a second thread entering HIP while the main
+        # thread drives the GPU is a completion-signal race on the WSL2/dxg path. GPU-pool numbers come
+        # from the main process at stage boundaries (journal) and the Windows-side sampler instead.
         import torch
-        free, total = torch.cuda.mem_get_info()
         rec = {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "elapsed_s": round(time.time() - self._t0, 1),
-            "gpu_total_bytes": int(total), "gpu_free_bytes": int(free), "gpu_used_bytes": int(total - free),
+            "gpu_total_bytes": -1, "gpu_free_bytes": -1, "gpu_used_bytes": -1,
             "gpu_allocated_bytes": int(torch.cuda.memory_allocated()),
             "gpu_reserved_bytes": int(torch.cuda.memory_reserved()),
             "gpu_max_allocated_bytes": int(torch.cuda.max_memory_allocated()),
@@ -424,8 +427,9 @@ class RocmJudgeCoreV16q(frozen.RocmJudgeCore):
         return None
 
     def _install_decode_progress_streamer(self):
-        """Observation only: token-level decode progress to the journal through the official HF `streamer`
-        hook (`GenerationMixin.generate` calls streamer.put per step). No effect on outputs."""
+        """Observation-only token-level decode progress through the official HF `streamer` hook (journal:
+        tokens/rate, decoded head/tail every 64 tokens, stack dump + worker exit if decoding stalls).
+        No effect on outputs."""
         model = self.llm.model
         orig_generate = model.generate
         journal = self.journal
@@ -466,18 +470,34 @@ class RocmJudgeCoreV16q(frozen.RocmJudgeCore):
                          "text_head": text[:200], "text_tail": text[-200:], "first_ids": self.ids[:12], "last_ids": self.ids[-12:]})
             def _watch_loop(self):
                 import faulthandler
+                import os
+                stall_s = float(os.environ.get("Q3O_DECODE_STALL_EXIT_S", "120"))
+                armed_at = None
                 while True:
                     time.sleep(10)
-                    if self.calls > 1 and not self._stall_logged and (time.perf_counter() - self.last_ts) > 90:
-                        self._stall_logged = True
-                        journal({"event": "decode_stall", "new_tokens": self.calls - 1, "idle_s": round(time.perf_counter() - self.last_ts, 1)})
-                        try:
-                            with open(getattr(journal, "path", None) and (journal.path.parent / "decode_stall_stack.log") or "decode_stall_stack.log", "a") as fh:
-                                faulthandler.dump_traceback(file=fh, all_threads=True)
-                        except Exception:  # noqa: BLE001
-                            pass
+                    if self.calls <= 1:
+                        continue  # prefill in progress: no token yet, nothing to judge
+                    idle = time.perf_counter() - self.last_ts
+                    if idle > stall_s:
+                        if not self._stall_logged:
+                            self._stall_logged = True; armed_at = time.perf_counter()
+                            journal({"event": "decode_stall", "new_tokens": self.calls - 1, "idle_s": round(idle, 1),
+                                     "action": "exit worker after grace so the supervisor restarts the attempt (completed receipts are cached by the frozen worker)"})
+                            try:
+                                with open(getattr(journal, "path", None) and (str(journal.path.parent) + "/decode_stall_stack.log") or "decode_stall_stack.log", "a") as fh:
+                                    faulthandler.dump_traceback(file=fh, all_threads=True)
+                            except Exception:  # noqa: BLE001
+                                pass
+                        elif time.perf_counter() - armed_at > 20:
+                            journal({"event": "decode_stall_exit", "new_tokens": self.calls - 1, "idle_s": round(idle, 1)})
+                            os._exit(70)  # lost GPU completion (WSL2/dxg): the only recovery is a fresh process
 
         def generate_with_progress(*args, **kwargs):
+            # Observation only. Inputs stay exactly where the frozen engine puts them (CPU batch; accelerate
+            # hooks move each tensor to its module's device). Moving the batch to the GPU up front was tried
+            # and REVERTED: it made get_audio_features' feature_attention_mask.sum() run on the GPU, where
+            # this platform's reductions are unreliable (measured: the sum returned 12124 for 12148 ->
+            # split_with_sizes crash). On CPU that sum is correct.
             kwargs.setdefault("streamer", _ProgressStreamer())
             return orig_generate(*args, **kwargs)
         model.generate = generate_with_progress

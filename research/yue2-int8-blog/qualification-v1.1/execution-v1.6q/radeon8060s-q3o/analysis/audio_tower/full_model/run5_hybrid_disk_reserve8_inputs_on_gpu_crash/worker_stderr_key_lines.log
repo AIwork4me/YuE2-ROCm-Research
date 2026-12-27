@@ -1,0 +1,27 @@
+10:Traceback (most recent call last):
+11:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_runner_v16q.py", line 319, in <module>
+14:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_runner_v16q.py", line 314, in main
+17:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_runner_v16q.py", line 252, in single_main
+20:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_runner_v16q.py", line 128, in _score_with_engine
+23:  File "/root/yue2-q3o-16q/wsb_eval_rocm/vendor/wsb_q3o.py", line 79, in score
+26:  File "/root/yue2-q3o-16q/wsb_eval_rocm/vendor/eval_control/open_format_judge.py", line 191, in judge_score
+29:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_engine_v15.py", line 751, in _generate_text
+32:  File "/root/yue2-q3o-16q/wsb_eval_rocm/vendor/wsb_q3o.py", line 53, in record
+35:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_engine_v15.py", line 504, in generate
+38:  File "/root/yue2-q3o-16q/F_scripts/q3o_rocm_engine_v16q.py", line 496, in generate_with_progress
+41:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+44:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py", line 3958, in generate
+47:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+50:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/generation/utils.py", line 2566, in generate
+53:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/generation/utils.py", line 2786, in _sample
+56:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+59:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+62:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/utils/generic.py", line 918, in wrapper
+65:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py", line 2070, in forward
+68:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py", line 1922, in get_audio_features
+71:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+74:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+77:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/accelerate/hooks.py", line 175, in new_forward
+80:  File "/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/models/qwen3_omni_moe/modeling_qwen3_omni_moe.py", line 726, in forward
+83:  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/_tensor.py", line 1069, in split
+86:RuntimeError: split_with_sizes expects split_sizes to sum exactly to 12148 (input tensor's size at dimension 0), but got split_sizes=[100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100

@@ -1,0 +1,8 @@
+=== bundled targets in libtorch_hip.so ===
+offload-arch
+tool: 
+=== under override: which op fails first? ===
+11.0.0 -> ['randn:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', "mul:name 'x' is not defined", "dot:name 'x' is not defined", 'sum:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', 'gemm:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK']
+11.0.1 -> ['randn:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', "mul:name 'x' is not defined", "dot:name 'x' is not defined", 'sum:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', 'gemm:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK']
+11.0.2 -> ['randn:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', "mul:name 'x' is not defined", "dot:name 'x' is not defined", 'sum:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', 'gemm:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK']
+10.3.0 -> ['randn:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', "mul:name 'x' is not defined", "dot:name 'x' is not defined", 'sum:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK', 'gemm:CUDA error: invalid kernel file\nSearch for `hipErrorInvalidK']
