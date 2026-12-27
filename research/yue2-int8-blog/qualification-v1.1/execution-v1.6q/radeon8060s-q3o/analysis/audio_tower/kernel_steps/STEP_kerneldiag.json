@@ -1,0 +1,407 @@
+{
+ "step": "kerneldiag",
+ "state": "OK",
+ "wall_s": 0.983,
+ "torch_alloc_bytes": 512,
+ "torch_peak_bytes": 2560,
+ "rss_anon_delta_mib": 213.4,
+ "host_after": {
+  "VmRSS_kB": 942736,
+  "RssAnon_kB": 509128,
+  "VmSwap_kB": 0
+ },
+ "miopen_find_mode": "FAST",
+ "cudnn_enabled": true,
+ "desc": {
+  "kernel_diag": {
+   "true_divide_int64": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.47999572753906
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.4800033569336
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": [
+     1123218882
+    ],
+    "gpu_bits_as_float": [
+     121.47999572753906
+    ]
+   },
+   "true_divide_int64_explicit_f32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     1.214785099029541
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.4800033569336
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": [
+     1067154964
+    ],
+    "gpu_bits_as_float": [
+     1.214785099029541
+    ]
+   },
+   "to_float32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.478515625
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     12148.0
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": [
+     1123218688
+    ],
+    "gpu_bits_as_float": [
+     121.478515625
+    ]
+   },
+   "to_float64": {
+    "gpu_dtype": "float64",
+    "gpu": [
+     12148.0
+    ],
+    "cpu_dtype": "float64",
+    "cpu": [
+     12148.0
+    ],
+    "equal": true
+   },
+   "ceil_f32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     122.0
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     122.0
+    ],
+    "equal": true
+   },
+   "ceil_f64": {
+    "gpu_dtype": "float64",
+    "gpu": [
+     122.0
+    ],
+    "cpu_dtype": "float64",
+    "cpu": [
+     122.0
+    ],
+    "equal": true
+   },
+   "long_from_f32": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     4638285403726544896,
+     0,
+     205,
+     0
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     122,
+     121,
+     7,
+     0
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "to_int64_from_f32": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     4638285403726544896,
+     0,
+     205,
+     0
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     122,
+     121,
+     7,
+     0
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "int_from_f32": {
+    "gpu_dtype": "int32",
+    "gpu": [
+     0,
+     1079934976,
+     205,
+     0
+    ],
+    "cpu_dtype": "int32",
+    "cpu": [
+     122,
+     121,
+     7,
+     0
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "long_from_f64": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     4638285403726544896,
+     0,
+     154
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     122,
+     121,
+     7
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "long_from_int32": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     4638285403726545018,
+     121,
+     7
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     122,
+     121,
+     7
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "float32_from_int64_multi": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     0.0,
+     3.4765625,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     1.0,
+     2.0,
+     3.0,
+     12148.0,
+     100.0,
+     50.0
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": [
+     0,
+     1079934976,
+     0,
+     0,
+     0,
+     0
+    ],
+    "gpu_bits_as_float": [
+     0.0,
+     3.4765625,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "long_from_float32_multi": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     4638285403726544896,
+     0,
+     0,
+     0,
+     0
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     1,
+     2,
+     3,
+     12148,
+     100
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "add_int64": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     12247
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     12247
+    ],
+    "equal": true
+   },
+   "floordiv_int64": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     122
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     122
+    ],
+    "equal": true
+   },
+   "mul_int64_f32_scalar": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.47999572753906
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.47999572753906
+    ],
+    "equal": true
+   },
+   "div_scalar_int": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.47999572753906
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.4800033569336
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": [
+     1123218882
+    ],
+    "gpu_bits_as_float": [
+     121.47999572753906
+    ]
+   },
+   "int_ceil_via_float": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     0
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     123
+    ],
+    "equal": false,
+    "gpu_raw_int32_bits": null,
+    "gpu_bits_as_float": null
+   },
+   "round_f32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.0,
+     122.0,
+     0.0,
+     2.0
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.0,
+     122.0,
+     0.0,
+     2.0
+    ],
+    "equal": true
+   },
+   "floor_f32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     121.0,
+     121.0
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     121.0,
+     121.0
+    ],
+    "equal": true
+   },
+   "argmax_int64": {
+    "gpu_dtype": "int64",
+    "gpu": 1,
+    "cpu_dtype": "int64",
+    "cpu": 1,
+    "equal": true
+   },
+   "cumsum_int64": {
+    "gpu_dtype": "int64",
+    "gpu": [
+     1,
+     3,
+     6
+    ],
+    "cpu_dtype": "int64",
+    "cpu": [
+     1,
+     3,
+     6
+    ],
+    "equal": true
+   },
+   "arange_f32": {
+    "gpu_dtype": "float32",
+    "gpu": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "cpu_dtype": "float32",
+    "cpu": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "equal": true
+   },
+   "sum_int64_to_f32": {
+    "gpu_dtype": "float32",
+    "gpu": 0.0,
+    "cpu_dtype": "float32",
+    "cpu": 6.0,
+    "equal": false,
+    "gpu_raw_int32_bits": 0,
+    "gpu_bits_as_float": null
+   }
+  },
+  "broken": [
+   "div_scalar_int",
+   "float32_from_int64_multi",
+   "int_ceil_via_float",
+   "int_from_f32",
+   "long_from_f32",
+   "long_from_f64",
+   "long_from_float32_multi",
+   "long_from_int32",
+   "sum_int64_to_f32",
+   "to_float32",
+   "to_int64_from_f32",
+   "true_divide_int64",
+   "true_divide_int64_explicit_f32"
+  ]
+ },
+ "ts": "2026-12-27T10:18:53Z"
+}

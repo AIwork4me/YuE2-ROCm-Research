@@ -1,0 +1,151 @@
+{
+ "schema": "yue2-v16q-q3o-coverage-negative-tests/1",
+ "recorded_utc": "2026-12-27T11:14:26Z",
+ "predicate": "q3o_receipt_validation.validate_q3o_receipt / validate_receipts (the ONLY counter used by the supervisor, resume, progress and acceptance)",
+ "rule": "not_applicable is never a valid score; coverage_full requires all 384 valid, every slot unique and preregistered, identity/SHA/model/engine bound, one engine variant",
+ "scenarios": [
+  {
+   "scenario": "384_not_applicable",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 0,
+   "missing": 384,
+   "invalid_receipts": 384,
+   "single_engine_fingerprint": false,
+   "engine_variants_seen": [],
+   "first_invalid_reasons": [
+    "status_not_complete:not_applicable",
+    "score_not_finite_number:None"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_missing",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 0,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_duplicate",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 1,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [
+    "identity_mismatch:receipt not bound to this slot's prompt_index/candidate_index/seed/MP3 sha/target/code/assets"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_wrong_sha",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 1,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [
+    "identity_mismatch:receipt not bound to this slot's prompt_index/candidate_index/seed/MP3 sha/target/code/assets"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_nan",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 1,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [
+    "result_not_hashable(NaN/inf or non-JSON)",
+    "score_not_finite_number:nan"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_truncated",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 1,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [
+    "finish_reason:length",
+    "output_truncated:1024>=max_tokens"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "383_valid_plus_1_illegal_sub_item",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 383,
+   "missing": 1,
+   "invalid_receipts": 1,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [
+    "invalid_score_count:1"
+   ],
+   "expectation_met": true
+  },
+  {
+   "scenario": "mixed_engine_fingerprints",
+   "expected_coverage_full": false,
+   "coverage_full": false,
+   "valid_complete": 384,
+   "missing": 0,
+   "invalid_receipts": 0,
+   "single_engine_fingerprint": false,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID",
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID_DISK"
+   ],
+   "first_invalid_reasons": [],
+   "expectation_met": true
+  },
+  {
+   "scenario": "384_genuinely_valid",
+   "expected_coverage_full": true,
+   "coverage_full": true,
+   "valid_complete": 384,
+   "missing": 0,
+   "invalid_receipts": 0,
+   "single_engine_fingerprint": true,
+   "engine_variants_seen": [
+    "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID"
+   ],
+   "first_invalid_reasons": [],
+   "expectation_met": true
+  }
+ ],
+ "all_expectations_met": true,
+ "first_eight_refused": true,
+ "ninth_accepted": true
+}

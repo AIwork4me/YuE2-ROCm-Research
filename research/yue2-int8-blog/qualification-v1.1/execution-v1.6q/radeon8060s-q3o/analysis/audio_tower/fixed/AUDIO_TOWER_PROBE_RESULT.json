@@ -1,0 +1,2475 @@
+{
+ "schema": "yue2-v16q-audio-tower-probe/1",
+ "slot": "B_p020_c1",
+ "recorded_utc": "2026-12-27T11:00:31Z",
+ "steps": [
+  {
+   "rep": 1,
+   "wall_s": 1.9019,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.288,
+   "host_after": {
+    "VmHWM_kB": 5.6,
+    "VmRSS_kB": 3.6,
+    "RssAnon_kB": 2.9,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 56.5,
+    "wsl_SwapFree_kB": 16.0
+   }
+  },
+  {
+   "rep": 2,
+   "wall_s": 1.2329,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.294,
+   "host_after": {
+    "VmHWM_kB": 5.6,
+    "VmRSS_kB": 3.6,
+    "RssAnon_kB": 2.9,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 56.5,
+    "wsl_SwapFree_kB": 16.0
+   }
+  },
+  {
+   "rep": 3,
+   "wall_s": 1.2164,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.953,
+   "host_after": {
+    "VmHWM_kB": 5.6,
+    "VmRSS_kB": 3.6,
+    "RssAnon_kB": 2.9,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 56.5,
+    "wsl_SwapFree_kB": 16.0
+   }
+  }
+ ],
+ "cast_fix": {
+  "installed": true,
+  "self_test": {
+   "int64_float": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int64_to_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int32_to_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bool_float": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bool_where": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_int64": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f64_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_int": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "i32_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "i64_bool": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f64_double_noop": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bf16_float_native_hot_path": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_bf16_native_hot_path": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bf16_to_f16_via_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int64_double": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_f64": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int_ceil_div": {
+    "ok": true,
+    "gpu": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ],
+    "cpu_ref": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ]
+   },
+   "audio_tower_ceil_long_via_fix": {
+    "ok": true,
+    "gpu": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ]
+   },
+   "native_unfixed_is_broken": {
+    "ceil_long_equal_to_cpu": false,
+    "float_equal_to_cpu": false,
+    "native_long_sample": [
+     4824193996265026816,
+     4333543705533349888,
+     4575657222473609216
+    ],
+    "native_float_sample": [
+     121.478515625,
+     121.48828125,
+     121.0
+    ]
+   },
+   "pad_sequence_bool_122x13": {
+    "ok": true,
+    "gpu_sum": 1579
+   },
+   "bf16_odd_width_row_writes": {
+    "ok": true,
+    "bad_widths": []
+   },
+   "bool_odd_width_row_fill": {
+    "ok": true
+   },
+   "native_unfixed_pad_sequence_bool": {
+    "equal_to_cpu": false,
+    "native_sum": 1494,
+    "cpu_sum": 1579
+   },
+   "conv_bf16_miopen_rel_l2": {
+    "ok": true,
+    "rel_l2": 0.5249015688896179,
+    "note": "informational: MIOpen bf16 conv is the broken path"
+   },
+   "conv_bf16_native_aten_rel_l2": {
+    "ok": true,
+    "rel_l2": 0.0016575460322201252,
+    "max_abs": 0.003873467445373535
+   },
+   "all_ok": true
+  }
+ },
+ "load_receipt": {
+  "n_tensors": 525,
+  "total_gib": 1.2069,
+  "params_byte_equal_to_shard": "525/525",
+  "weights_sha256_in_key_order": "a7a81b2bb0079a0b91e9a0f9a2febee1c671ecf22031aa81767bbf0b94d25df5",
+  "state_dict_keys_match_exactly": true
+ },
+ "conv_chunksize_effective": 500,
+ "input": {
+  "id": "wsb_020_r1_s831039",
+  "slot_id": "B_p020_c1",
+  "seed": 831039,
+  "lang": "zh",
+  "audio_path": "/root/yue2-q3o-16q/state/scores/B/audio/wsb_020_r1_s831039/audio.mp3",
+  "audio_sha256_mp3": "59acf587639104b1706985968b509e6a4fac244a6911e751cba2c4e71e47e134",
+  "raw_audio_shapes": [
+   [
+    1943659
+   ]
+  ],
+  "input_samples": 1943659,
+  "input_audio_seconds": 121.479,
+  "padded_samples": 1943659,
+  "input_features_shape": [
+   1,
+   128,
+   12148
+  ],
+  "input_features_dtype": "torch.float32",
+  "feature_attention_mask_sum": 12148,
+  "feature_attention_mask_shape": [
+   1,
+   12148
+  ],
+  "prompt_tokens": 2078,
+  "batch_keys": {
+   "input_ids": [
+    1,
+    2078
+   ],
+   "attention_mask": [
+    1,
+    2078
+   ],
+   "feature_attention_mask": [
+    1,
+    12148
+   ],
+   "input_features": [
+    1,
+    128,
+    12148
+   ]
+  },
+  "batch_devices": {
+   "input_ids": "cpu",
+   "attention_mask": "cpu",
+   "feature_attention_mask": "cpu",
+   "input_features": "cpu"
+  },
+  "frozen_decode_seconds": 1.0,
+  "processor_seconds": 0.025
+ },
+ "tower_input": {
+  "input_features_shape": [
+   128,
+   12148
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cuda:0",
+  "feature_lens": [
+   12148
+  ],
+  "device_of_feature_lens": "cuda:0"
+ },
+ "placement_note": {
+  "input_ids_device": "cpu",
+  "attention_mask_device": "cpu",
+  "note": "input_ids/attention_mask are NOT consumed by the isolated tower (thinker-only tensors); they stay on CPU exactly as the frozen engine passes them to generate(). input_features + feature_lens (the only tensors the tower reads) are placed on the tower device explicitly."
+ },
+ "cpu_reference": {
+  "shape": [
+   1579,
+   2048
+  ],
+  "wall_s": 24.7253,
+  "gpu_shape": [
+   1579,
+   2048
+  ],
+  "shape_equal": true,
+  "max_abs": 0.0150146484375,
+  "mean_abs": 0.00019792490638792515,
+  "rel_l2": 0.01691140979528427,
+  "bit_equal_bf16": false,
+  "cosine": 0.9997665882110596,
+  "cpu_abs_max": 0.25,
+  "cpu_std": 0.017222091555595398
+ },
+ "sdpa_first_calls": [
+  {
+   "call": 1,
+   "q": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "k": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "v": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "out": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "dtype": "torch.bfloat16",
+   "attn_mask": false,
+   "is_causal": false,
+   "scale": 0.125,
+   "can_use_flash": null,
+   "flash_sdp_enabled": true,
+   "math_sdp_enabled": true
+  },
+  {
+   "call": 2,
+   "q": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "k": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "v": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "out": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "dtype": "torch.bfloat16",
+   "attn_mask": false,
+   "is_causal": false,
+   "scale": 0.125,
+   "can_use_flash": null,
+   "flash_sdp_enabled": true,
+   "math_sdp_enabled": true
+  }
+ ],
+ "gelu_first_calls": [
+  {
+   "call": 1,
+   "in": [
+    122,
+    480,
+    64,
+    50
+   ],
+   "out": [
+    122,
+    480,
+    64,
+    50
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "call": 2,
+   "in": [
+    122,
+    480,
+    32,
+    25
+   ],
+   "out": [
+    122,
+    480,
+    32,
+    25
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "call": 3,
+   "in": [
+    122,
+    480,
+    16,
+    13
+   ],
+   "out": [
+    122,
+    480,
+    16,
+    13
+   ],
+   "dtype": "torch.bfloat16"
+  }
+ ],
+ "pad_sequence_first_calls": [
+  {
+   "call": 1,
+   "n_seqs": 122,
+   "seq_shape": [
+    100,
+    128
+   ],
+   "out": [
+    122,
+    100,
+    128
+   ]
+  },
+  {
+   "call": 2,
+   "n_seqs": 122,
+   "seq_shape": [
+    13
+   ],
+   "out": [
+    122,
+    13
+   ]
+  },
+  {
+   "call": 3,
+   "n_seqs": 122,
+   "seq_shape": [
+    100,
+    128
+   ],
+   "out": [
+    122,
+    100,
+    128
+   ]
+  }
+ ],
+ "embedding": {
+  "shape": [
+   1579,
+   2048
+  ],
+  "dtype": "torch.bfloat16",
+  "n_frames": 1579,
+  "out_dim": 2048,
+  "sha256_bf16_bytes": "fba95a3dadcf9e3353dfe9f5da30179371bced56c57fb27f4d145c4e606f8772",
+  "abs_max": 0.25,
+  "mean": -0.00028970680432394147,
+  "std": 0.017231641337275505,
+  "is_finite": true
+ },
+ "per_op_aggregate": [
+  {
+   "op": "castfix.install",
+   "calls": 1,
+   "wall_s_total": 3.7502,
+   "wall_s_max": 3.7502,
+   "peak_alloc_bytes_max": 108077568,
+   "peak_delta_bytes_max": 108077568
+  },
+  {
+   "op": "load.audio_tower",
+   "calls": 1,
+   "wall_s_total": 8.9601,
+   "wall_s_max": 8.9601,
+   "peak_alloc_bytes_max": 1363182080,
+   "peak_delta_bytes_max": 1329627648
+  },
+  {
+   "op": "input.audio_decode_frozen_path",
+   "calls": 1,
+   "wall_s_total": 1.6961,
+   "wall_s_max": 1.6961,
+   "peak_alloc_bytes_max": 1333689344,
+   "peak_delta_bytes_max": 0
+  },
+  {
+   "op": "input.audio_preprocess_frozen_path",
+   "calls": 1,
+   "wall_s_total": 0.0266,
+   "wall_s_max": 0.0266,
+   "peak_alloc_bytes_max": 1333689344,
+   "peak_delta_bytes_max": 0
+  },
+  {
+   "op": "input.to_device",
+   "calls": 1,
+   "wall_s_total": 0.0082,
+   "wall_s_max": 0.0082,
+   "peak_alloc_bytes_max": 1339909120,
+   "peak_delta_bytes_max": 6219776
+  },
+  {
+   "op": "pad_sequence",
+   "calls": 6,
+   "wall_s_total": 0.11019999999999999,
+   "wall_s_max": 0.0208,
+   "peak_alloc_bytes_max": 1346458624,
+   "peak_delta_bytes_max": 3123200
+  },
+  {
+   "op": "conv2d1",
+   "calls": 3,
+   "wall_s_total": 0.11520000000000001,
+   "wall_s_max": 0.0917,
+   "peak_alloc_bytes_max": 1724967424,
+   "peak_delta_bytes_max": 378571264
+  },
+  {
+   "op": "F.gelu",
+   "calls": 9,
+   "wall_s_total": 0.05510000000000001,
+   "wall_s_max": 0.0413,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 632723456
+  },
+  {
+   "op": "conv2d2",
+   "calls": 3,
+   "wall_s_total": 0.0791,
+   "wall_s_max": 0.0269,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 375390208
+  },
+  {
+   "op": "conv2d3",
+   "calls": 3,
+   "wall_s_total": 0.0507,
+   "wall_s_max": 0.0175,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 657084416
+  },
+  {
+   "op": "conv_out",
+   "calls": 3,
+   "wall_s_total": 0.019700000000000002,
+   "wall_s_max": 0.0164,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 677697536
+  },
+  {
+   "op": "layer00.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.016500000000000004,
+   "wall_s_max": 0.0158,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718298112
+  },
+  {
+   "op": "F.scaled_dot_product_attention",
+   "calls": 96,
+   "wall_s_total": 0.2091000000000002,
+   "wall_s_max": 0.0792,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 702128640
+  },
+  {
+   "op": "layer00.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.2549,
+   "wall_s_max": 0.2431,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer00.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0007,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer00.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0032000000000000006,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer00.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer00.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0044,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer00",
+   "calls": 3,
+   "wall_s_total": 0.3461,
+   "wall_s_max": 0.2852,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718298112
+  },
+  {
+   "op": "layer01.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer01.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.1014,
+   "wall_s_max": 0.0902,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer01.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer01.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0032,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer01.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer01.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0045000000000000005,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer01",
+   "calls": 3,
+   "wall_s_total": 0.1744,
+   "wall_s_max": 0.1157,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer02.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0016999999999999997,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer02.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.016399999999999998,
+   "wall_s_max": 0.0058,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer02.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer02.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer02.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer02.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer02",
+   "calls": 3,
+   "wall_s_total": 0.0879,
+   "wall_s_max": 0.0297,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer03.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer03.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0165,
+   "wall_s_max": 0.0056,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer03.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer03.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer03.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer03.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer03",
+   "calls": 3,
+   "wall_s_total": 0.087,
+   "wall_s_max": 0.0297,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer04.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer04.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0167,
+   "wall_s_max": 0.0059,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer04.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer04.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer04.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer04.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0049,
+   "wall_s_max": 0.0017,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer04",
+   "calls": 3,
+   "wall_s_total": 0.0882,
+   "wall_s_max": 0.0302,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer05.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer05.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.016300000000000002,
+   "wall_s_max": 0.006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer05.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer05.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer05.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer05.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer05",
+   "calls": 3,
+   "wall_s_total": 0.089,
+   "wall_s_max": 0.0302,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer06.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer06.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0165,
+   "wall_s_max": 0.0058,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer06.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer06.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer06.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer06.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer06",
+   "calls": 3,
+   "wall_s_total": 0.0871,
+   "wall_s_max": 0.0297,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer07.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer07.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0181,
+   "wall_s_max": 0.0064,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer07.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer07.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0033,
+   "wall_s_max": 0.0012,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer07.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer07.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0047,
+   "wall_s_max": 0.0017,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer07",
+   "calls": 3,
+   "wall_s_total": 0.0949,
+   "wall_s_max": 0.0353,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer08.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer08.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.019,
+   "wall_s_max": 0.0072,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer08.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0009,
+   "wall_s_max": 0.0003,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer08.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer08.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer08.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0042,
+   "wall_s_max": 0.0014,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer08",
+   "calls": 3,
+   "wall_s_total": 0.0909,
+   "wall_s_max": 0.0326,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer09.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer09.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0166,
+   "wall_s_max": 0.0056,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer09.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer09.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer09.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer09.fc2",
+   "calls": 3,
+   "wall_s_total": 0.004399999999999999,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer09",
+   "calls": 3,
+   "wall_s_total": 0.08850000000000001,
+   "wall_s_max": 0.0302,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer10.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer10.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.016300000000000002,
+   "wall_s_max": 0.0056,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer10.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer10.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer10.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer10.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0045,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer10",
+   "calls": 3,
+   "wall_s_total": 0.088,
+   "wall_s_max": 0.0308,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer11.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer11.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.017099999999999997,
+   "wall_s_max": 0.006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer11.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer11.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer11.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer11.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer11",
+   "calls": 3,
+   "wall_s_total": 0.0886,
+   "wall_s_max": 0.0304,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer12.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer12.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.016399999999999998,
+   "wall_s_max": 0.0056,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer12.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer12.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer12.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer12.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0044,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer12",
+   "calls": 3,
+   "wall_s_total": 0.0886,
+   "wall_s_max": 0.0307,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer13.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer13.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0166,
+   "wall_s_max": 0.0057,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer13.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer13.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer13.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer13.fc2",
+   "calls": 3,
+   "wall_s_total": 0.004399999999999999,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer13",
+   "calls": 3,
+   "wall_s_total": 0.0897,
+   "wall_s_max": 0.0306,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer14.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer14.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0172,
+   "wall_s_max": 0.0061,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer14.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer14.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer14.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer14.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer14",
+   "calls": 3,
+   "wall_s_total": 0.08910000000000001,
+   "wall_s_max": 0.0315,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer15.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0017000000000000001,
+   "wall_s_max": 0.0007,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer15.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0165,
+   "wall_s_max": 0.0057,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer15.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer15.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0032,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer15.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer15.fc2",
+   "calls": 3,
+   "wall_s_total": 0.004399999999999999,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer15",
+   "calls": 3,
+   "wall_s_total": 0.0885,
+   "wall_s_max": 0.03,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer16.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer16.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0158,
+   "wall_s_max": 0.0054,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer16.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer16.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer16.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer16.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer16",
+   "calls": 3,
+   "wall_s_total": 0.0874,
+   "wall_s_max": 0.0293,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer17.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer17.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0168,
+   "wall_s_max": 0.0056,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer17.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer17.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer17.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer17.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0042,
+   "wall_s_max": 0.0014,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer17",
+   "calls": 3,
+   "wall_s_total": 0.0886,
+   "wall_s_max": 0.0298,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer18.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer18.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0161,
+   "wall_s_max": 0.0055,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer18.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0009,
+   "wall_s_max": 0.0003,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer18.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer18.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer18.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0041,
+   "wall_s_max": 0.0014,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer18",
+   "calls": 3,
+   "wall_s_total": 0.0883,
+   "wall_s_max": 0.0297,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer19.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer19.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0167,
+   "wall_s_max": 0.0057,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer19.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer19.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer19.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015999999999999999,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer19.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0017,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer19",
+   "calls": 3,
+   "wall_s_total": 0.0883,
+   "wall_s_max": 0.0302,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer20.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer20.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.018099999999999998,
+   "wall_s_max": 0.0067,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer20.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer20.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0033,
+   "wall_s_max": 0.0012,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer20.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015999999999999999,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer20.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0018,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer20",
+   "calls": 3,
+   "wall_s_total": 0.09309999999999999,
+   "wall_s_max": 0.0343,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer21.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer21.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0168,
+   "wall_s_max": 0.0058,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer21.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer21.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer21.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer21.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer21",
+   "calls": 3,
+   "wall_s_total": 0.0886,
+   "wall_s_max": 0.0308,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer22.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer22.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0175,
+   "wall_s_max": 0.006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer22.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer22.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer22.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer22.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer22",
+   "calls": 3,
+   "wall_s_total": 0.0897,
+   "wall_s_max": 0.0301,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer23.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer23.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.016900000000000002,
+   "wall_s_max": 0.0057,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer23.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0009,
+   "wall_s_max": 0.0003,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer23.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer23.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer23.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0047,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer23",
+   "calls": 3,
+   "wall_s_total": 0.0864,
+   "wall_s_max": 0.0296,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer24.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer24.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0172,
+   "wall_s_max": 0.0061,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer24.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer24.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer24.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer24.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer24",
+   "calls": 3,
+   "wall_s_total": 0.088,
+   "wall_s_max": 0.0303,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer25.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer25.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0259,
+   "wall_s_max": 0.0154,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer25.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0010999999999999998,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer25.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0032,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer25.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer25.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0045000000000000005,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer25",
+   "calls": 3,
+   "wall_s_total": 0.0964,
+   "wall_s_max": 0.039,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer26.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer26.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0156,
+   "wall_s_max": 0.0052,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer26.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0009,
+   "wall_s_max": 0.0003,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer26.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0032000000000000006,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer26.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014999999999999998,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer26.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0045000000000000005,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer26",
+   "calls": 3,
+   "wall_s_total": 0.0858,
+   "wall_s_max": 0.029,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer27.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer27.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.017,
+   "wall_s_max": 0.006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer27.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0009,
+   "wall_s_max": 0.0003,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer27.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer27.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer27.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0043,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer27",
+   "calls": 3,
+   "wall_s_total": 0.0881,
+   "wall_s_max": 0.0297,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer28.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer28.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0169,
+   "wall_s_max": 0.0061,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer28.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer28.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0031000000000000003,
+   "wall_s_max": 0.0011,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer28.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0015999999999999999,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer28.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0044,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer28",
+   "calls": 3,
+   "wall_s_total": 0.0891,
+   "wall_s_max": 0.0302,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer29.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer29.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.017,
+   "wall_s_max": 0.0059,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer29.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer29.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer29.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer29.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0041,
+   "wall_s_max": 0.0014,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer29",
+   "calls": 3,
+   "wall_s_total": 0.0878,
+   "wall_s_max": 0.03,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer30.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0012000000000000001,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer30.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0162,
+   "wall_s_max": 0.0055,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer30.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0010999999999999998,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "layer30.fc1",
+   "calls": 3,
+   "wall_s_total": 0.0033,
+   "wall_s_max": 0.0013,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710213632
+  },
+  {
+   "op": "layer30.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697326592
+  },
+  {
+   "op": "layer30.fc2",
+   "calls": 3,
+   "wall_s_total": 0.0046,
+   "wall_s_max": 0.0016,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 698086912
+  },
+  {
+   "op": "layer30",
+   "calls": 3,
+   "wall_s_total": 0.0883,
+   "wall_s_max": 0.0307,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "layer31.self_attn_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0013,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "layer31.self_attn",
+   "calls": 3,
+   "wall_s_total": 0.0166,
+   "wall_s_max": 0.0058,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714148352
+  },
+  {
+   "op": "layer31.final_layer_norm",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714166272
+  },
+  {
+   "op": "layer31.fc1",
+   "calls": 3,
+   "wall_s_total": 0.003,
+   "wall_s_max": 0.001,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 710106112
+  },
+  {
+   "op": "layer31.activation_fn",
+   "calls": 3,
+   "wall_s_total": 0.0014,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer31.fc2",
+   "calls": 3,
+   "wall_s_total": 0.004399999999999999,
+   "wall_s_max": 0.0015,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 697997312
+  },
+  {
+   "op": "layer31",
+   "calls": 3,
+   "wall_s_total": 0.0883,
+   "wall_s_max": 0.0303,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718208512
+  },
+  {
+   "op": "ln_post",
+   "calls": 3,
+   "wall_s_total": 0.0012,
+   "wall_s_max": 0.0005,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 718316032
+  },
+  {
+   "op": "proj1",
+   "calls": 3,
+   "wall_s_total": 0.0016999999999999997,
+   "wall_s_max": 0.0006,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "act.gelu_proj",
+   "calls": 3,
+   "wall_s_total": 0.0011,
+   "wall_s_max": 0.0004,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714273792
+  },
+  {
+   "op": "proj2",
+   "calls": 3,
+   "wall_s_total": 0.0018999999999999998,
+   "wall_s_max": 0.0007,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 714255872
+  },
+  {
+   "op": "forward.audio_tower[rep1]",
+   "calls": 1,
+   "wall_s_total": 1.9019,
+   "wall_s_max": 1.9019,
+   "peak_alloc_bytes_max": 1382920704,
+   "peak_delta_bytes_max": 46120960
+  },
+  {
+   "op": "forward.audio_tower[rep2]",
+   "calls": 1,
+   "wall_s_total": 1.2329,
+   "wall_s_max": 1.2329,
+   "peak_alloc_bytes_max": 1389388288,
+   "peak_delta_bytes_max": 46120960
+  },
+  {
+   "op": "forward.audio_tower[rep3]",
+   "calls": 1,
+   "wall_s_total": 1.2164,
+   "wall_s_max": 1.2164,
+   "peak_alloc_bytes_max": 2097176576,
+   "peak_delta_bytes_max": 753909248
+  },
+  {
+   "op": "reference.cpu_bf16_forward",
+   "calls": 1,
+   "wall_s_total": 24.7253,
+   "wall_s_max": 24.7253,
+   "peak_alloc_bytes_max": 1343267328,
+   "peak_delta_bytes_max": 0
+  }
+ ],
+ "peak_alloc_gib": 1.251,
+ "host_mem_final": {
+  "VmHWM_kB": 6977160,
+  "VmRSS_kB": 5918180,
+  "RssAnon_kB": 5122876,
+  "RssFile_kB": 791212,
+  "RssShmem_kB": 4092,
+  "VmSwap_kB": 0,
+  "wsl_MemTotal_kB": 63594164,
+  "wsl_MemAvailable_kB": 57173564,
+  "wsl_SwapFree_kB": 16777216
+ },
+ "cast_fix_calls_during_probe": {
+  "float:int->f32": 46,
+  "to:int64->float32": 23,
+  "to:int32->float32": 23,
+  "long:float64->i64": 46,
+  "to:float64->int64": 23,
+  "int:float64->i32": 23,
+  "long:int32->i64": 23,
+  "bool:int64->bool": 23,
+  "to:bfloat16->float16": 23,
+  "double:int64->f64": 23,
+  "double:float32->f64": 23,
+  "long:float32->i64": 4,
+  "pad_sequence:bool": 4,
+  "setitem:unaligned:bfloat16": 448,
+  "fill_:unaligned:bool": 60,
+  "pad_sequence:bfloat16": 3,
+  "to:bfloat16->float64": 2
+ },
+ "status": "OK"
+}

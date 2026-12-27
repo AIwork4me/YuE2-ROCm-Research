@@ -1,0 +1,175 @@
+{
+ "schema": "yue2-v16q-gfx1151-cast-fix/1",
+ "recorded_utc": "2026-12-27T11:00:34Z",
+ "platform": {
+  "torch": "2.14.0+rocm10.1.0",
+  "hip": "7.16.26385",
+  "gpu": "AMD Radeon(TM) 8060S Graphics"
+ },
+ "what": "route broken int<->float / f64 dtype-cast kernels through verified bit-exact paths (computed +, CPU round-trip); bf16<->f32 native",
+ "self_test": {
+  "int64_float": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "int64_to_f32": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "int32_to_f32": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "bool_float": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "bool_where": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f32_long": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f32_to_int64": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f64_long": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f32_int": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "i32_long": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "i64_bool": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f64_double_noop": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "bf16_float_native_hot_path": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f32_to_bf16_native_hot_path": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "bf16_to_f16_via_f32": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "int64_double": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "f32_to_f64": {
+   "ok": true,
+   "bad_shapes": []
+  },
+  "int_ceil_div": {
+   "ok": true,
+   "gpu": [
+    122,
+    122,
+    121,
+    1,
+    1,
+    1,
+    360,
+    361
+   ],
+   "cpu_ref": [
+    122,
+    122,
+    121,
+    1,
+    1,
+    1,
+    360,
+    361
+   ]
+  },
+  "audio_tower_ceil_long_via_fix": {
+   "ok": true,
+   "gpu": [
+    122,
+    122,
+    121,
+    1,
+    1,
+    1,
+    360,
+    361
+   ]
+  },
+  "native_unfixed_is_broken": {
+   "ceil_long_equal_to_cpu": false,
+   "float_equal_to_cpu": false,
+   "native_long_sample": [
+    4824193996265026816,
+    4333543705533349888,
+    4575657222473609216
+   ],
+   "native_float_sample": [
+    121.478515625,
+    121.48828125,
+    121.0
+   ]
+  },
+  "pad_sequence_bool_122x13": {
+   "ok": true,
+   "gpu_sum": 1579
+  },
+  "bf16_odd_width_row_writes": {
+   "ok": true,
+   "bad_widths": []
+  },
+  "bool_odd_width_row_fill": {
+   "ok": true
+  },
+  "native_unfixed_pad_sequence_bool": {
+   "equal_to_cpu": false,
+   "native_sum": 1494,
+   "cpu_sum": 1579
+  },
+  "conv_bf16_miopen_rel_l2": {
+   "ok": true,
+   "rel_l2": 0.5249015688896179,
+   "note": "informational: MIOpen bf16 conv is the broken path"
+  },
+  "conv_bf16_native_aten_rel_l2": {
+   "ok": true,
+   "rel_l2": 0.0016575460322201252,
+   "max_abs": 0.003873467445373535
+  },
+  "all_ok": true
+ },
+ "self_test_seconds": 3.75,
+ "patched": [
+  "Tensor.to",
+  "Tensor.float",
+  "Tensor.long",
+  "Tensor.int",
+  "Tensor.bool",
+  "Tensor.double",
+  "Tensor.copy_",
+  "Tensor.fill_",
+  "Tensor.__setitem__",
+  "nn.utils.rnn.pad_sequence"
+ ],
+ "miopen_conv_disabled": true,
+ "cudnn_enabled_before": true,
+ "cudnn_enabled_after": false,
+ "numerical_effect": "none vs a correct GPU: identical values to the official CUDA/W7900D path; without it RoPE cos/sin are NaN, the audio tower chunk count is 1.1e9, the frame mask drops 91/1579 frames and MIOpen bf16 convs carry a 25-36% relative error",
+ "installed": true
+}

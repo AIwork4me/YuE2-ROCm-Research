@@ -1,0 +1,77 @@
+{
+ "schema": "yue2-v16q-audio-tower-load-receipt/1",
+ "recorded_utc": "2026-12-27T10:11:46Z",
+ "model_dir": "/root/yue2-q3o-16q/wsb_eval_rocm/evaluation_models/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695",
+ "model_revision": "26291f793822fb6be9555850f06dfe95f2d7e695",
+ "load_method": "selective: safetensors index -> thinker.audio_tower.* only (full model never instantiated)",
+ "class": "transformers.models.qwen3_omni_moe.modeling_qwen3_omni_moe.Qwen3OmniMoeAudioEncoder",
+ "config_source": "config.json:thinker_config.audio_config",
+ "attn_implementation": "sdpa",
+ "n_tensors": 525,
+ "total_bytes": 1295854336,
+ "total_gib": 1.2069,
+ "n_params": 647927168,
+ "shards": {
+  "model-00001-of-00015.safetensors": 525
+ },
+ "dtypes": [
+  "bfloat16"
+ ],
+ "all_bfloat16": true,
+ "state_dict_keys_match_exactly": true,
+ "non_persistent_buffers": [
+  "positional_embedding.positional_embedding"
+ ],
+ "params_byte_equal_to_shard": "525/525",
+ "weights_sha256_in_key_order": "a7a81b2bb0079a0b91e9a0f9a2febee1c671ecf22031aa81767bbf0b94d25df5",
+ "per_group_bytes": {
+  "conv2d1": 9600,
+  "conv2d2": 4148160,
+  "conv2d3": 4148160,
+  "conv_out": 19660800,
+  "layers.N.fc1": 419758080,
+  "layers.N.fc2": 419512320,
+  "layers.N.final_layer_norm": 163840,
+  "layers.N.self_attn.k_proj": 104939520,
+  "layers.N.self_attn.out_proj": 104939520,
+  "layers.N.self_attn.q_proj": 104939520,
+  "layers.N.self_attn.v_proj": 104939520,
+  "layers.N.self_attn_layer_norm": 163840,
+  "ln_post": 5120,
+  "proj1": 3279360,
+  "proj2": 5246976
+ },
+ "conv": {
+  "conv2d1": [
+   480,
+   1,
+   3,
+   3
+  ],
+  "conv2d2": [
+   480,
+   480,
+   3,
+   3
+  ],
+  "conv2d3": [
+   480,
+   480,
+   3,
+   3
+  ]
+ },
+ "conv_out": [
+  1280,
+  7680
+ ],
+ "n_encoder_layers": 32,
+ "d_model": 1280,
+ "n_window": 50,
+ "n_window_infer": 800,
+ "conv_chunksize": 500,
+ "cpu_init_seconds": 4.89,
+ "device": "cuda",
+ "dtype_after_move": "torch.bfloat16",
+ "conv_chunksize_effective": 500
+}

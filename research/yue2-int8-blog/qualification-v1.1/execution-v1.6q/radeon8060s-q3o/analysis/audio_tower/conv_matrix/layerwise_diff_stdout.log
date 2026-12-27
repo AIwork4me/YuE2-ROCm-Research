@@ -1,0 +1,21 @@
+conv2d1                    rel_l2=3.207e-01 max_abs=1.917e+00 cos=0.983585 gpu=2623.3ms cpu=130.7ms
+gelu1                      rel_l2=3.467e-01 max_abs=1.610e+00 cos=0.977812 gpu=19.0ms cpu=52.4ms
+conv2d2                    rel_l2=3.450e-01 max_abs=1.681e+01 cos=0.947772 gpu=54.8ms cpu=594.5ms
+gelu2                      rel_l2=4.066e-01 max_abs=4.060e+00 cos=0.920245 gpu=1.3ms cpu=13.5ms
+conv2d3                    rel_l2=4.891e-01 max_abs=6.056e+00 cos=0.876911 gpu=18.2ms cpu=136.6ms
+gelu3                      rel_l2=4.084e-01 max_abs=4.595e+00 cos=0.915240 gpu=0.8ms cpu=2.1ms
+conv_out                   rel_l2=2.532e-01 max_abs=3.055e+01 cos=0.967707 gpu=32.0ms cpu=33.2ms
+pos+mask_select            rel_l2=2.482e-01 out=[1579, 1280]
+layer00                   rel_l2=2.373e-03 max_abs=6.806e-01 cos=1.000366
+layer01                   rel_l2=2.085e-03 max_abs=4.938e-01 cos=1.000407
+layer02                   rel_l2=2.111e-03 max_abs=4.729e-01 cos=1.000353
+layer03                   rel_l2=2.452e-03 max_abs=4.862e-01 cos=1.000265
+layer00.self_attn_layer_norm rel_l2=1.661e-03
+layer00.q_proj             rel_l2=1.629e-03 max_abs=3.908e-03
+layer00.k_proj             rel_l2=1.657e-03 max_abs=7.785e-03
+layer00.v_proj             rel_l2=1.704e-03 max_abs=7.811e-03
+layer00.sdpa_default       rel_l2=1.614e-03 max_abs=4.098e-03 cos=1.000752 gpu=1.7ms
+   sdpa FLASH_ATTENTION      ok=True rel_l2=0.0016137965338472737 
+   sdpa EFFICIENT_ATTENTION  ok=True rel_l2=0.0016137965338472737 
+   sdpa MATH                 ok=True rel_l2=0.0016128590240649598 
+   sdpa CUDNN_ATTENTION      ok=False rel_l2=None RuntimeError: No available kernel. Aborting execution.

@@ -1,0 +1,29 @@
+miopen_bf16            chain cs500: rel_l2=2.536e-01 max_abs=3.080e+01 wall=2.60s peak+716MiB | c1=3.21e-01 c2=2.27e-01 c3=3.62e-01
+nomiopen_bf16          chain cs500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.07s peak+716MiB | c1=1.67e-03 c2=1.71e-03 c3=1.86e-03
+miopen_f32             chain cs500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=1.09s peak+1272MiB | c1=1.67e-03 c2=1.71e-03 c3=1.86e-03
+nomiopen_f32           chain cs500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.26s peak+1273MiB | c1=1.67e-03 c2=1.71e-03 c3=1.86e-03
+unfold_matmul_bf16     chain cs500: rel_l2=2.227e-03 max_abs=3.028e-01 wall=0.09s peak+1520MiB | c1=2.42e-03 c2=2.38e-03 c3=2.37e-03
+unfold_matmul_f32      chain cs500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.34s peak+3404MiB | c1=1.67e-03 c2=1.71e-03 c3=1.86e-03
+chunk miopen_bf16            cs=  32: rel_l2=2.535e-01 max_abs=3.130e+01 wall=0.222s peak+190MiB rss+0.6MiB
+chunk miopen_bf16            cs=  16: rel_l2=2.532e-01 max_abs=3.080e+01 wall=0.062s peak+97MiB rss+0.0MiB
+chunk miopen_bf16            cs=   8: rel_l2=2.533e-01 max_abs=2.952e+01 wall=0.063s peak+50MiB rss+0.0MiB
+chunk miopen_bf16            cs=  64: rel_l2=2.530e-01 max_abs=2.977e+01 wall=0.109s peak+376MiB rss+0.0MiB
+chunk miopen_bf16            cs= 128: rel_l2=2.531e-01 max_abs=3.080e+01 wall=0.106s peak+716MiB rss+0.0MiB
+chunk miopen_bf16            cs= 500: rel_l2=2.532e-01 max_abs=3.055e+01 wall=0.061s peak+716MiB rss+0.0MiB
+chunk nomiopen_bf16          cs=  32: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.064s peak+190MiB rss+0.0MiB
+chunk nomiopen_bf16          cs=  16: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.059s peak+97MiB rss+0.0MiB
+chunk nomiopen_bf16          cs=   8: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.065s peak+50MiB rss+0.0MiB
+chunk nomiopen_bf16          cs=  64: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.061s peak+375MiB rss+0.0MiB
+chunk nomiopen_bf16          cs= 128: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.067s peak+716MiB rss+0.0MiB
+chunk nomiopen_bf16          cs= 500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.060s peak+716MiB rss+0.0MiB
+chunk miopen_f32             cs=  32: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.420s peak+352MiB rss+0.0MiB
+chunk miopen_f32             cs=  16: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.354s peak+189MiB rss+0.0MiB
+chunk miopen_f32             cs=   8: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.398s peak+107MiB rss+0.0MiB
+chunk miopen_f32             cs=  64: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.409s peak+678MiB rss+0.0MiB
+chunk miopen_f32             cs= 128: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.348s peak+1272MiB rss+0.0MiB
+chunk miopen_f32             cs= 500: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.278s peak+1272MiB rss+0.0MiB
+chunk nomiopen_f32           cs=  32: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.292s peak+352MiB rss+0.0MiB
+chunk nomiopen_f32           cs=  16: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.322s peak+188MiB rss+0.0MiB
+chunk nomiopen_f32           cs=   8: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.383s peak+107MiB rss+0.0MiB
+chunk nomiopen_f32           cs=  64: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.273s peak+677MiB rss+0.0MiB
+chunk nomiopen_f32           cs= 128: rel_l2=2.066e-03 max_abs=2.798e-01 wall=0.272s peak+1272MiB rss+0.0MiB

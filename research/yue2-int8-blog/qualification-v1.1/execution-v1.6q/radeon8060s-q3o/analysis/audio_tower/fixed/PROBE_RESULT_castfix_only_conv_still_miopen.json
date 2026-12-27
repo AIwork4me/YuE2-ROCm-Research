@@ -1,0 +1,492 @@
+{
+ "schema": "yue2-v16q-audio-tower-probe/1",
+ "slot": "B_p020_c1",
+ "recorded_utc": "2026-12-27T10:41:27Z",
+ "steps": [
+  {
+   "rep": 1,
+   "wall_s": 5.4254,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.288,
+   "host_after": {
+    "VmHWM_kB": 4.8,
+    "VmRSS_kB": 2.8,
+    "RssAnon_kB": 2.1,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 57.0,
+    "wsl_SwapFree_kB": 16.0
+   }
+  },
+  {
+   "rep": 2,
+   "wall_s": 1.4424,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.294,
+   "host_after": {
+    "VmHWM_kB": 4.8,
+    "VmRSS_kB": 2.8,
+    "RssAnon_kB": 2.1,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 57.1,
+    "wsl_SwapFree_kB": 16.0
+   }
+  },
+  {
+   "rep": 3,
+   "wall_s": 1.3742,
+   "embedding_shape": [
+    1579,
+    2048
+   ],
+   "peak_alloc_gib": 1.953,
+   "host_after": {
+    "VmHWM_kB": 4.8,
+    "VmRSS_kB": 2.8,
+    "RssAnon_kB": 2.1,
+    "RssFile_kB": 0.7,
+    "RssShmem_kB": 0.0,
+    "VmSwap_kB": 0.0,
+    "wsl_MemTotal_kB": 60.6,
+    "wsl_MemAvailable_kB": 57.1,
+    "wsl_SwapFree_kB": 16.0
+   }
+  }
+ ],
+ "cast_fix": {
+  "installed": true,
+  "self_test": {
+   "int64_float": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int64_to_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int32_to_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bool_float": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bool_where": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_int64": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f64_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_int": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "i32_long": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "i64_bool": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f64_double_noop": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bf16_float_native_hot_path": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_bf16_native_hot_path": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "bf16_to_f16_via_f32": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int64_double": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "f32_to_f64": {
+    "ok": true,
+    "bad_shapes": []
+   },
+   "int_ceil_div": {
+    "ok": true,
+    "gpu": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ],
+    "cpu_ref": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ]
+   },
+   "audio_tower_ceil_long_via_fix": {
+    "ok": true,
+    "gpu": [
+     122,
+     122,
+     121,
+     1,
+     1,
+     1,
+     360,
+     361
+    ]
+   },
+   "native_unfixed_is_broken": {
+    "ceil_long_equal_to_cpu": false,
+    "float_equal_to_cpu": false,
+    "native_long_sample": [
+     4824193996265026816,
+     4333543705533349888,
+     4575657222473609216
+    ],
+    "native_float_sample": [
+     121.478515625,
+     121.48828125,
+     121.0
+    ]
+   },
+   "pad_sequence_bool_122x13": {
+    "ok": true,
+    "gpu_sum": 1579
+   },
+   "bf16_odd_width_row_writes": {
+    "ok": true,
+    "bad_widths": []
+   },
+   "bool_odd_width_row_fill": {
+    "ok": true
+   },
+   "native_unfixed_pad_sequence_bool": {
+    "equal_to_cpu": false,
+    "native_sum": 1494,
+    "cpu_sum": 1579
+   },
+   "all_ok": true
+  }
+ },
+ "load_receipt": {
+  "n_tensors": 525,
+  "total_gib": 1.2069,
+  "params_byte_equal_to_shard": "525/525",
+  "weights_sha256_in_key_order": "a7a81b2bb0079a0b91e9a0f9a2febee1c671ecf22031aa81767bbf0b94d25df5",
+  "state_dict_keys_match_exactly": true
+ },
+ "conv_chunksize_effective": 500,
+ "input": {
+  "id": "wsb_020_r1_s831039",
+  "slot_id": "B_p020_c1",
+  "seed": 831039,
+  "lang": "zh",
+  "audio_path": "/root/yue2-q3o-16q/state/scores/B/audio/wsb_020_r1_s831039/audio.mp3",
+  "audio_sha256_mp3": "59acf587639104b1706985968b509e6a4fac244a6911e751cba2c4e71e47e134",
+  "raw_audio_shapes": [
+   [
+    1943659
+   ]
+  ],
+  "input_samples": 1943659,
+  "input_audio_seconds": 121.479,
+  "padded_samples": 1943659,
+  "input_features_shape": [
+   1,
+   128,
+   12148
+  ],
+  "input_features_dtype": "torch.float32",
+  "feature_attention_mask_sum": 12148,
+  "feature_attention_mask_shape": [
+   1,
+   12148
+  ],
+  "prompt_tokens": 2078,
+  "batch_keys": {
+   "input_ids": [
+    1,
+    2078
+   ],
+   "attention_mask": [
+    1,
+    2078
+   ],
+   "feature_attention_mask": [
+    1,
+    12148
+   ],
+   "input_features": [
+    1,
+    128,
+    12148
+   ]
+  },
+  "batch_devices": {
+   "input_ids": "cpu",
+   "attention_mask": "cpu",
+   "feature_attention_mask": "cpu",
+   "input_features": "cpu"
+  },
+  "frozen_decode_seconds": 1.715,
+  "processor_seconds": 0.063
+ },
+ "tower_input": {
+  "input_features_shape": [
+   128,
+   12148
+  ],
+  "dtype": "torch.bfloat16",
+  "device": "cuda:0",
+  "feature_lens": [
+   12148
+  ],
+  "device_of_feature_lens": "cuda:0"
+ },
+ "placement_note": {
+  "input_ids_device": "cpu",
+  "attention_mask_device": "cpu",
+  "note": "input_ids/attention_mask are NOT consumed by the isolated tower (thinker-only tensors); they stay on CPU exactly as the frozen engine passes them to generate(). input_features + feature_lens (the only tensors the tower reads) are placed on the tower device explicitly."
+ },
+ "cpu_reference": {
+  "shape": [
+   1579,
+   2048
+  ],
+  "wall_s": 24.8416,
+  "gpu_shape": [
+   1579,
+   2048
+  ],
+  "shape_equal": true,
+  "max_abs": 0.171875,
+  "mean_abs": 0.0075853546150028706,
+  "rel_l2": 0.6099801063537598,
+  "bit_equal_bf16": false,
+  "cosine": 0.811895489692688,
+  "cpu_abs_max": 0.25,
+  "cpu_std": 0.017222091555595398
+ },
+ "sdpa_first_calls": [
+  {
+   "call": 1,
+   "q": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "k": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "v": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "out": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "dtype": "torch.bfloat16",
+   "attn_mask": false,
+   "is_causal": false,
+   "scale": 0.125,
+   "can_use_flash": null,
+   "flash_sdp_enabled": true,
+   "math_sdp_enabled": true
+  },
+  {
+   "call": 2,
+   "q": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "k": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "v": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "out": [
+    1,
+    20,
+    1579,
+    64
+   ],
+   "dtype": "torch.bfloat16",
+   "attn_mask": false,
+   "is_causal": false,
+   "scale": 0.125,
+   "can_use_flash": null,
+   "flash_sdp_enabled": true,
+   "math_sdp_enabled": true
+  }
+ ],
+ "gelu_first_calls": [
+  {
+   "call": 1,
+   "in": [
+    122,
+    480,
+    64,
+    50
+   ],
+   "out": [
+    122,
+    480,
+    64,
+    50
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "call": 2,
+   "in": [
+    122,
+    480,
+    32,
+    25
+   ],
+   "out": [
+    122,
+    480,
+    32,
+    25
+   ],
+   "dtype": "torch.bfloat16"
+  },
+  {
+   "call": 3,
+   "in": [
+    122,
+    480,
+    16,
+    13
+   ],
+   "out": [
+    122,
+    480,
+    16,
+    13
+   ],
+   "dtype": "torch.bfloat16"
+  }
+ ],
+ "pad_sequence_first_calls": [
+  {
+   "call": 1,
+   "n_seqs": 122,
+   "seq_shape": [
+    100,
+    128
+   ],
+   "out": [
+    122,
+    100,
+    128
+   ]
+  },
+  {
+   "call": 2,
+   "n_seqs": 122,
+   "seq_shape": [
+    13
+   ],
+   "out": [
+    122,
+    13
+   ]
+  },
+  {
+   "call": 3,
+   "n_seqs": 122,
+   "seq_shape": [
+    100,
+    128
+   ],
+   "out": [
+    122,
+    100,
+    128
+   ]
+  }
+ ],
+ "embedding": {
+  "shape": [
+   1579,
+   2048
+  ],
+  "dtype": "torch.bfloat16",
+  "n_frames": 1579,
+  "out_dim": 2048,
+  "sha256_bf16_bytes": "b8fbc7cb9362feb23275434ac1920af8665d403085ba23a3c880587ee2a96ae2",
+  "abs_max": 0.25,
+  "mean": -0.00036016912781633437,
+  "std": 0.017033565789461136,
+  "is_finite": true
+ },
+ "status": "EXCEPTION ValueError: You are trying to save a non contiguous tensor: `conv1_input` which is not allowed. It either means you are trying to save tensors which are reference of each other in which case it's recommended to save only the full tensors, and reslice at load time, or simply call `.contiguous()` on your tensor to pack it before saving.",
+ "traceback": "Traceback (most recent call last):\n  File \"/root/yue2-q3o-16q/F_scripts/q3o_audio_tower_probe.py\", line 542, in tower_main\n    save_file(to_save, str(out / \"AUDIO_TOWER_INTERMEDIATES_LOCAL_ONLY.safetensors\"))\n  File \"/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/safetensors/torch.py\", line 307, in save_file\n    serialize_file(_flatten(tensors), filename, metadata=metadata)\n                   ^^^^^^^^^^^^^^^^^\n  File \"/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/safetensors/torch.py\", line 547, in _flatten\n    \"data\": _tobytes(v, k),\n            ^^^^^^^^^^^^^^\n  File \"/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/safetensors/torch.py\", line 456, in _tobytes\n    raise ValueError(\nValueError: You are trying to save a non contiguous tensor: `conv1_input` which is not allowed. It either means you are trying to save tensors which are reference of each other in which case it's recommended to save only the full tensors, and reslice at load time, or simply call `.contiguous()` on your tensor to pack it before saving.\n",
+ "host_mem_at_exception": {
+  "VmHWM_kB": 6794024,
+  "VmRSS_kB": 6771592,
+  "RssAnon_kB": 5978644,
+  "RssFile_kB": 788856,
+  "RssShmem_kB": 4092,
+  "VmSwap_kB": 0,
+  "wsl_MemTotal_kB": 63594152,
+  "wsl_MemAvailable_kB": 56391480,
+  "wsl_SwapFree_kB": 16777216
+ }
+}

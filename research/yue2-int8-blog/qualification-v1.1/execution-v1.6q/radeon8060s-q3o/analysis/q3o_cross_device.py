@@ -29,14 +29,19 @@ def read_jsonl(p):
 
 def pearson(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
-    if x.std() == 0 or y.std() == 0:
-        return float("nan")
+    if len(x) < 2 or x.std() == 0 or y.std() == 0:
+        return None  # undefined, never NaN
     return float(np.corrcoef(x, y)[0, 1])
 
 
 def spearman(x, y):
     from scipy.stats import rankdata
     return pearson(rankdata(x), rankdata(y))
+
+
+def _mean_or_none(v):
+    v = [x for x in v if x is not None]
+    return float(np.mean(v)) if v else None  # never NaN
 
 
 def boot_ci(diff, n=20000, seed=74074):
@@ -57,25 +62,51 @@ def main():
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     man = {r["slot_id"]: r for r in csv.DictReader(open(a.manifest, newline="", encoding="utf-8"))}
-    mine = {r["slot_id"]: r for r in read_jsonl(a.q3o_results)}
+    mine = {}
+    if Path(a.q3o_results).is_file():
+        mine = {r["slot_id"]: r for r in read_jsonl(a.q3o_results)}
     v13 = [r for r in read_jsonl(a.v13_metric_results) if r["metric"] == "Q3O"]
     v13_by_flac = defaultdict(list)
     for r in v13:
         v13_by_flac[r["audio_sha256"]].append(r)
     rows, excluded = [], defaultdict(int)
+    exclude_detail = []
+    def drop(slot, why, **info):
+        excluded[why] += 1
+        exclude_detail.append({"slot_id": slot, "reason": why, **info})
     for slot, m in mine.items():
+        if slot not in man:
+            drop(slot, "slot_not_in_transfer_manifest"); continue
         mf = man[slot]
+        # local row must be a VALID formal score (same predicate family as the supervisor)
+        if m.get("status") != "complete" or not isinstance(m.get("score"), (int, float)) or m.get("score") is None:
+            drop(slot, "local_not_complete", status=m.get("status")); continue
+        if m.get("finish_reason") != "stop" or m.get("truncated") is not False or (m.get("invalid_score_count") or 0) != 0:
+            drop(slot, "local_not_valid_score", finish_reason=m.get("finish_reason"), invalid=m.get("invalid_score_count")); continue
+        # schema: FLAC sha from the local row must equal the transfer manifest's FLAC sha for this slot
+        if not m.get("flac_sha256") or m["flac_sha256"] != mf["flac_sha256"]:
+            drop(slot, "local_flac_sha_mismatch_or_missing", local=m.get("flac_sha256"), manifest=mf["flac_sha256"]); continue
+        if m.get("audio_sha256_mp3") != mf["q3o_audio_sha256"]:
+            drop(slot, "local_mp3_sha_mismatch"); continue
+        if int(m["prompt_index"]) != int(mf["prompt_index"]) or int(m["candidate_index"]) != int(mf["candidate_index"]) or int(m["seed"]) != int(mf["seed"]):
+            drop(slot, "slot_fields_disagree_with_manifest"); continue
         cands = [r for r in v13_by_flac.get(m["flac_sha256"], []) if r["status"] == "complete"]
-        if m["status"] != "complete" or m["score"] is None:
-            excluded["local_not_complete"] += 1; continue
         if not cands:
             excluded["no_v13_same_flac"] += 1; continue
         if len(cands) > 1:
             excluded["ambiguous_v13_flac"] += 1; continue
         h = cands[0]
+        hs, ms = h.get("sub_scores") or {}, (m.get("judgement") or {})
+        # never mix models / targets / seeds: the v1.3 row must be the SAME model identity, same slot fields
+        if hs.get("model_identity") != m.get("model_identity"):
+            drop(slot, "model_identity_differs", v13=hs.get("model_identity"), local=m.get("model_identity")); continue
+        if h.get("seed") != m.get("seed") or h.get("prompt_index") != m.get("prompt_index") or h.get("candidate_index") != m.get("candidate_index"):
+            drop(slot, "v13_slot_fields_differ"); continue
         if mf["same_audio_h_ref"] != "1" or mf["h_ref_slot_id"] != h["slot_id"]:
             excluded["manifest_h_ref_disagrees"] += 1; continue
-        hs, ms = h.get("sub_scores") or {}, (m.get("judgement") or {})
+        if h.get("evaluator_id") and m.get("evaluator_id") and not str(m["evaluator_id"]).startswith(str(h["evaluator_id"]).rsplit("-", 1)[0]):
+            # different evaluator families are reported, not silently mixed (same frozen WSB release lineage)
+            excluded["evaluator_family_differs"] += 1; continue
         rows.append({
             "slot_id": slot, "h_ref_slot_id": h["slot_id"], "flac_sha256": m["flac_sha256"], "mp3_sha256_local": m["audio_sha256_mp3"],
             "seed": m["seed"], "language": m["language"],
@@ -92,8 +123,8 @@ def main():
     x = np.array([r["q3o_8060s"] for r in rows]); y = np.array([r["q3o_w7900d"] for r in rows]); d = x - y
     n = len(rows)
     exact = int(sum(r["score_exact"] for r in rows))
-    lo, hi = boot_ci(d) if n else (float("nan"), float("nan"))
-    tok_eq = sum(1 for r in rows if r["generated_tokens_equal"]); fin_eq = sum(1 for r in rows if r["finish_reason_equal")); ptok_eq = sum(1 for r in rows if r["prompt_tokens_equal"])
+    lo, hi = boot_ci(d) if n else (None, None)
+    tok_eq = sum(1 for r in rows if r["generated_tokens_equal"]); fin_eq = sum(1 for r in rows if r["finish_reason_equal"]); ptok_eq = sum(1 for r in rows if r["prompt_tokens_equal"])
     anomalies = [r for r in rows if not r["score_exact"]]
     anomalies.sort(key=lambda r: -abs(r["diff"]))
     stats = {
@@ -104,18 +135,23 @@ def main():
         "score_max_abs_diff": float(np.abs(d).max()) if n else None, "score_mean_abs_diff": float(np.abs(d).mean()) if n else None,
         "score_rmse": float(np.sqrt((d ** 2).mean())) if n else None, "pearson": pearson(x, y) if n > 1 else None, "spearman": spearman(x, y) if n > 1 else None,
         "paired_mean_diff_8060s_minus_w7900d": float(d.mean()) if n else None, "paired_mean_diff_ci95": [lo, hi] if n else None,
+        "status": "COMPLETE" if n else "PENDING", "excluded_detail": exclude_detail[:80],
+        "comparability_checks": ["local status==complete, finish_reason==stop, not truncated, invalid_score_count==0",
+                                 "local flac_sha256 == transfer manifest flac_sha256 (schema-unified Q3O_RESULTS_B.jsonl)",
+                                 "local MP3 sha == manifest q3o_audio_sha256; prompt/candidate/seed == manifest",
+                                 "v1.3 row found by FLAC sha; model_identity equal; v1.3 slot fields equal; manifest h_ref agrees"],
         "mean_8060s": float(x.mean()) if n else None, "mean_w7900d": float(y.mean()) if n else None,
         "generated_tokens_equal_n": tok_eq, "finish_reason_equal_n": fin_eq, "prompt_tokens_equal_n": ptok_eq,
         "anomalies_n": len(anomalies), "anomalies_top": [{k: r[k] for k in ("slot_id", "h_ref_slot_id", "language", "q3o_8060s", "q3o_w7900d", "diff", "generated_tokens_8060s", "generated_tokens_w7900d", "prompt_tokens_8060s", "prompt_tokens_w7900d", "finish_reason_8060s", "finish_reason_w7900d")} for r in anomalies[:40]],
         "engines": {"8060s": sorted({r["engine_8060s"] for r in rows}), "w7900d": sorted({r["engine_w7900d"] for r in rows})},
-        "seconds_mean_8060s": float(np.mean([r["seconds_8060s"] for r in rows if r["seconds_8060s"]])) if n else None,
-        "seconds_mean_w7900d": float(np.mean([r["seconds_w7900d"] for r in rows if r["seconds_w7900d"]])) if n else None,
+        "seconds_mean_8060s": _mean_or_none([r["seconds_8060s"] for r in rows]),
+        "seconds_mean_w7900d": _mean_or_none([r["seconds_w7900d"] for r in rows]),
         "bootstrap": {"n": 20000, "seed": 74074, "ci": "two-sided 95% percentile of paired mean difference"},
     }
     if rows:
         with open(out / "Q3O_CROSS_DEVICE_COMPARISON.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    json.dump(stats, open(out / "Q3O_CROSS_DEVICE_COMPARISON.json", "w"), indent=1)
+    json.dump(stats, open(out / "Q3O_CROSS_DEVICE_COMPARISON.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     # local repeatability from calibration summaries
     rep = {"schema": "yue2-v16q-q3o-local-repeatability/1", "sources": []}
     import glob
@@ -134,7 +170,7 @@ def main():
     rep["repeated_slots"] = all_rep
     rep["all_repeats_identical"] = bool(all_rep) and all(r["identical_score"] and r["identical_tokens"] and r["identical_prompt_tokens"] and r["identical_finish"] for r in all_rep)
     rep["n_repeated_slots"] = len(all_rep); rep["n_identical"] = sum(1 for r in all_rep if r["identical_score"] and r["identical_tokens"])
-    json.dump(rep, open(out / "Q3O_REPEATABILITY.json", "w"), indent=1)
+    json.dump(rep, open(out / "Q3O_REPEATABILITY.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     # report
     md = [f"# Q3O cross-device consistency — Radeon 8060S (gfx1151, WSL2, resident) vs W7900D 48 GB (gfx1100, v1.3 hybrid)", "",
           f"* comparable set: **{n}** slots (of {len(mine)} local / {len(v13)} v1.3); excluded: {dict(excluded)}",

@@ -7,27 +7,48 @@ Drives the FROZEN evaluator entry point exactly as the v1.4 pipeline did:
         --mode shard --metrics q3o --eval-python <metrics python> --per-python <launcher>
 
 The launcher (make_launcher) execs q3o_rocm_runner_v16q.py worker for `--metric q3o`, which
-swaps only the judge engine (resident 8060S engine) and then runs the frozen worker:
-verify_release -> verify_environment -> mot_infer.eval_worker.run(root, 'q3o', jobs).
-The frozen worker re-verifies every MP3 SHA256 before scoring, writes one atomic receipt per
-song (receipts/<id>/q3o.json, bound to the audio/target/protocol identity) and only caches
-complete/not_applicable results, so a restart resumes automatically.
+swaps only the judge engine (8060S hybrid engine + the gfx1151 platform fixes) and then runs the
+frozen worker: verify_release -> verify_environment -> mot_infer.eval_worker.run(root, 'q3o', jobs).
+The frozen worker re-verifies every MP3 SHA256 before scoring and writes one atomic receipt per song
+(receipts/<id>/q3o.json, bound to the audio/target/protocol identity).
 
-This supervisor adds (no scoring logic): restart on worker crash, stall detection (no new
-receipt for --stall-min), attempt ledger, ETA from real per-song receipts, progress JSON,
-memory timeline paths, and a final per-song projection to Q3O_RESULTS_B.jsonl / .csv.
+VALIDITY (single source of truth: q3o_receipt_validation.validate_q3o_receipt):
+  every count, the resume decision, progress, ETA and the final acceptance go through
+  validate_receipts() over the preregistered 384 slots. A receipt counts as a formal score ONLY if it
+  is bound (identity hash) to that slot's prompt_index/candidate_index/seed/MP3 sha/target/evaluator
+  code/assets, its result_sha256 matches, status == complete (not_applicable / failed NEVER count),
+  model+engine fingerprints match and are a single engine variant across the run, the score is a finite
+  number in [0, 5] with invalid_score_count == 0, finish_reason == stop, 0 < generated_tokens < 1024,
+  no input/output truncation, and the full-audio evidence is self-consistent. coverage_full == True
+  requires all 384 valid; 384 not_applicable is 0/384.
+
+This supervisor adds (no scoring logic): restart on worker crash, stall detection, attempt ledger,
+ETA from valid receipts, progress JSON, and the final per-song projection to Q3O_RESULTS_B.jsonl/.csv.
 """
 from __future__ import annotations
 
-import argparse, csv, json, math, os, signal, subprocess, sys, time
+import argparse
+import csv
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import q3o_receipt_validation as rv  # noqa: E402
+
+ALLOWED_ENGINE_VARIANTS = {"ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID", "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID_DISK",
+                           "ROCM_PORTED_Q3O_SDPA_RESIDENT_V1"}  # the collection check still requires exactly ONE per run
 
 
 def utcnow():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
-def read_receipts(scores: Path):
+def read_receipts(scores: Path) -> dict:
     rows = {}
     rdir = scores / "receipts"
     if not rdir.is_dir():
@@ -36,14 +57,31 @@ def read_receipts(scores: Path):
         p = d / "q3o.json"
         if p.is_file():
             try:
-                v = json.loads(p.read_text())
-                rows[d.name] = v
-            except Exception:
+                rows[d.name] = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
                 rows[d.name] = {"result": {"status": "unreadable"}}
     return rows
 
 
-def make_launcher(path: Path, scripts: Path, metrics_py: Path, key_py: Path, journal: Path, timeline: Path, budget: Path, extra_env: dict):
+def build_registry_from_state(state: Path, manifest: Path) -> dict:
+    """Preregistered slots: manifest rows (MP3 sha) + FLAC sha per song (frozen encoding.json, cross-checked
+    against evaluation_inputs_B.jsonl) + protocol.json (config/asset_hashes/code_files -> receipt identity)."""
+    rows = [json.loads(l) for l in manifest.read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(rows) == rv.EXPECTED_SLOTS, f"manifest has {len(rows)} rows, expected {rv.EXPECTED_SLOTS}"
+    protocol = json.loads((manifest.parent / "protocol.json").read_text(encoding="utf-8"))
+    flac_by_id = {}
+    for r in rows:
+        enc = manifest.parent / "audio" / r["id"] / "encoding.json"
+        flac_by_id[r["id"]] = json.loads(enc.read_text(encoding="utf-8")).get("source_flac_sha256") if enc.is_file() else None
+    inputs_p = state / "evaluation_inputs_B.jsonl"
+    flac_by_slot = None
+    if inputs_p.is_file():
+        flac_by_slot = {rv.slot_id_of(i["prompt_index"], i["candidate_index"]): i["audio_flac_sha256"]
+                        for i in (json.loads(l) for l in inputs_p.read_text(encoding="utf-8").splitlines() if l.strip())}
+    return rv.build_registry(rows, flac_by_id, protocol, flac_by_slot)
+
+
+def make_launcher(path: Path, scripts: Path, metrics_py: Path, key_py: Path, journal: Path, timeline: Path, budget: Path, env: dict):
     content = f"""#!/usr/bin/env bash
 set -euo pipefail
 unset LD_LIBRARY_PATH PYTHONHOME PYTHONPATH
@@ -51,15 +89,15 @@ export PYTHONPATH="{scripts}"
 export FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE
 export WSB_ROCM_TORCH_OVERRIDE=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False
-export Q3O_PLACEMENT_MODE={extra_env.get('Q3O_PLACEMENT_MODE', 'auto')}
-export Q3O_RESERVE_GIB={extra_env.get('Q3O_RESERVE_GIB', '8.0')}
+export Q3O_PLACEMENT_MODE={env['Q3O_PLACEMENT_MODE']}
+export Q3O_RESERVE_GIB={env['Q3O_RESERVE_GIB']}
 export Q3O_JOURNAL="{journal}"
 export Q3O_TIMELINE="{timeline}"
 export Q3O_MEMORY_BUDGET="{budget}"
 export WSB_KEY_PYTHON="{key_py}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1 TOKENIZERS_PARALLELISM=false
-export OMP_NUM_THREADS={extra_env.get('OMP_NUM_THREADS', '8')}
-export MIOPEN_FIND_MODE={extra_env.get('MIOPEN_FIND_MODE', 'FAST')}
+export OMP_NUM_THREADS={env.get('OMP_NUM_THREADS', '8')}
+export MIOPEN_FIND_MODE={env.get('MIOPEN_FIND_MODE', 'FAST')}
 export TORCH_BLAS_PREFER_HIPBLASLT=0
 if [[ " $* " == *" --metric q3o "* ]]; then
   exec "{metrics_py}" "{scripts}/q3o_rocm_runner_v16q.py" worker "$@"
@@ -68,52 +106,32 @@ else
 fi
 """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content)
+    path.write_bytes(content.encode("utf-8"))
     path.chmod(0o755)
     return path
 
 
-def project_results(scores: Path, manifest_rows, out_dir: Path, identity: dict):
-    """Project per-song receipts into Q3O_RESULTS_B.jsonl (schema yue2-qual-metric-result/1, like metric_results_B.jsonl)."""
-    by_id = {r["id"]: r for r in manifest_rows}
+def project_results(scores: Path, cov: dict, out_dir: Path, identity: dict):
+    """Project VALID receipts only -> Q3O_RESULTS_B.jsonl (one row per valid slot) + failures + runtime CSV."""
     results, runtime, failures = [], [], []
-    for rid, rec in read_receipts(scores).items():
-        m = by_id.get(rid)
-        if m is None:
-            continue
-        res = rec.get("result", {})
-        q = res.get("q3o") or {}
-        em = q.get("engine_metrics") or {}
-        slot = f"B_p{m['prompt_index']:03d}_c{m['candidate_index']}"
-        base = {"slot_id": slot, "prompt_index": m["prompt_index"], "candidate_index": m["candidate_index"], "seed": m["seed"],
-                "language": m["lang"], "id": rid, "audio_sha256_mp3": m["audio_sha256"],
-                "status": res.get("status"), "score": (res.get("scores") or {}).get("q3o"),
-                "sub_scores": {k: q.get(k) for k in ("overall_0_5", "overall_0_1", "weight_sum", "invalid_score_count")} if q else None,
-                "judgement": q.get("judgement"), "prompt_tokens": em.get("prompt_tokens"), "generated_tokens": em.get("generated_tokens"),
-                "input_samples": em.get("input_samples"), "feature_frames": em.get("feature_frames"),
-                "audio_seconds": em.get("input_audio_seconds"), "finish_reason": em.get("finish_reason"),
-                "invalid_score_count": q.get("invalid_score_count"), "inference_seconds": em.get("seconds"),
-                "memory_peak_bytes": em.get("vram_peak_alloc_bytes"), "memory_peak_gib": em.get("vram_peak_alloc_gib"),
-                "truncated": em.get("truncated"), "full_audio_no_truncation": em.get("full_audio_no_truncation"),
-                "model_revision": "26291f793822fb6be9555850f06dfe95f2d7e695", "model_identity": q.get("model_identity"),
-                "evaluator_id": identity["evaluator_id"], "engine_variant": q.get("engine_variant"),
-                "generation_device": "AMD Radeon RX 7900 XTX 24GB (historical B0 generation)",
-                "evaluation_device": identity["evaluation_device"], "receipt_identity": rec.get("identity"),
-                "receipt_result_sha256": rec.get("result_sha256"), "recorded_utc": utcnow()}
+    valid = cov["_rows"]
+    for slot_id in sorted(valid, key=lambda s: (valid[s]["slot"]["prompt_index"], valid[s]["slot"]["candidate_index"])):
+        rec, slot = valid[slot_id]["receipt"], valid[slot_id]["slot"]
+        base = rv.project_row(rec, slot, identity)
         results.append(base)
         runtime.append({k: base[k] for k in ("slot_id", "prompt_index", "candidate_index", "seed", "language", "status", "score", "prompt_tokens",
                                               "generated_tokens", "input_samples", "feature_frames", "audio_seconds", "finish_reason",
                                               "inference_seconds", "memory_peak_gib", "engine_variant")})
-        if res.get("status") != "complete":
-            failures.append({**base, "error": res.get("error")})
-    results.sort(key=lambda r: (r["prompt_index"], r["candidate_index"]))
-    runtime.sort(key=lambda r: (r["prompt_index"], r["candidate_index"]))
+    for rid in sorted(cov["invalid"]):
+        rec = read_receipts(scores).get(rid) or {}
+        res = rec.get("result") or {}
+        failures.append({"id": rid, "reasons": cov["invalid"][rid], "status": res.get("status"), "error": res.get("error")})
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "Q3O_RESULTS_B.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in results))
+    (out_dir / "Q3O_RESULTS_B.jsonl").write_bytes("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in results).encode("utf-8"))
     if runtime:
         with open(out_dir / "Q3O_RUNTIME_384.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(runtime[0].keys())); w.writeheader(); w.writerows(runtime)
-    (out_dir / "Q3O_FAILURES_AND_RETRIES.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in failures))
+    (out_dir / "Q3O_FAILURES_AND_RETRIES.jsonl").write_bytes("".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in failures).encode("utf-8"))
     return results, failures
 
 
@@ -124,36 +142,44 @@ def main():
     ap.add_argument("--state", required=True)
     ap.add_argument("--out", required=True, help="run output dir (ledger, progress, launcher)")
     ap.add_argument("--final-dir", required=True, help="where Q3O_RESULTS_B.* are projected")
+    ap.add_argument("--manifest", required=True, help="scores/B/audio_manifest.jsonl (preregistered slots; drives identity checks)")
+    ap.add_argument("--reserve-gib", type=float, default=8.0, help="the ONE reserve for the planner (8 -> 33/15, 12 -> 30/18)")
     ap.add_argument("--max-attempts", type=int, default=12)
-    ap.add_argument("--stall-min", type=float, default=90.0, help="restart if no new receipt for this long")
+    ap.add_argument("--stall-min", type=float, default=90.0, help="restart if no new valid receipt for this long")
     ap.add_argument("--attempt-timeout-h", type=float, default=48.0)
-    ap.add_argument("--max-song-seconds", type=float, default=3600.0)
-    ap.add_argument("--manifest", required=True)
     a = ap.parse_args()
-    eval_root, scripts, state, out, final = (Path(x).resolve() for x in (a.eval_root, a.scripts, a.state, a.out, a.final))
+    eval_root, scripts, state, out, final_dir = (Path(x).resolve() for x in (a.eval_root, a.scripts, a.state, a.out, a.final_dir))
+    manifest = Path(a.manifest).resolve()
     out.mkdir(parents=True, exist_ok=True)
     metrics_py = eval_root / ".venvs/metrics/bin/python"
     key_py = eval_root / ".venvs/key/bin/python"
     inp = state / "evaluation_inputs_B.jsonl"
     scores = state / "scores" / "B"
+    env_q = {"Q3O_PLACEMENT_MODE": os.environ.get("Q3O_PLACEMENT_MODE", "auto"), "Q3O_RESERVE_GIB": f"{a.reserve_gib:g}"}
     launcher = make_launcher(out / "q3o_per_python.sh", scripts, metrics_py, key_py, out / "q3o_journal.jsonl",
-                             out / "Q3O_MEMORY_TIMELINE.csv", out / "Q3O_MEMORY_BUDGET.json", os.environ)
-    manifest_rows = [json.loads(l) for l in (scores / "audio_manifest.jsonl").read_text().splitlines() if l.strip()]
-    assert len(manifest_rows) == 384, len(manifest_rows)
+                             out / "Q3O_MEMORY_TIMELINE.csv", out / "Q3O_MEMORY_BUDGET.json", {**os.environ, **env_q})
+    registry = build_registry_from_state(state, manifest)
+    assert len(registry) == rv.EXPECTED_SLOTS, len(registry)
+    sha = lambda p: __import__("hashlib").sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
     identity = {"evaluator_id": "wsb_metrics-2026.09.09.2-rocm101-patched-v14",
                 "evaluation_device": "AMD Radeon 8060S (gfx1151) WSL2 ROCm 10.1.0",
-                "evaluator_root_sha": {p.name: __import__("hashlib").sha256(p.read_bytes()).hexdigest() for p in
-                                       (eval_root / "wsb_eval.py", eval_root / "src/mot_infer/eval_worker.py", eval_root / "vendor/wsb_q3o.py", eval_root / "assets.lock.json")},
-                "frozen_engine_v15_sha256": __import__("hashlib").sha256((scripts / "q3o_rocm_engine_v15.py").read_bytes()).hexdigest(),
-                "engine_v16q_sha256": __import__("hashlib").sha256((scripts / "q3o_rocm_engine_v16q.py").read_bytes()).hexdigest(),
-                "runner_sha256": __import__("hashlib").sha256((scripts / "q3o_rocm_runner_v16q.py").read_bytes()).hexdigest(),
-                "input_manifest_sha256": __import__("hashlib").sha256(inp.read_bytes()).hexdigest(),
-                "audio_manifest_sha256": __import__("hashlib").sha256((scores / "audio_manifest.jsonl").read_bytes()).hexdigest(),
-                "decoding": {"greedy": True, "temperature": 0, "max_tokens": 1024, "eos_token_id": 151645, "truncation": False},
-                "dtype": "bfloat16", "attn": "sdpa", "routing": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES", "placement_mode": os.environ.get("Q3O_PLACEMENT_MODE", "auto"),
+                "evaluator_root_sha": {p.name: sha(eval_root / p) for p in ("wsb_eval.py", "src/mot_infer/eval_worker.py", "vendor/wsb_q3o.py", "assets.lock.json")},
+                "frozen_engine_v15_sha256": sha(scripts / "q3o_rocm_engine_v15.py"),
+                "engine_v16q_sha256": sha(scripts / "q3o_rocm_engine_v16q.py"),
+                "runner_sha256": sha(scripts / "q3o_rocm_runner_v16q.py"),
+                "gfx1151_cast_fix_sha256": sha(scripts / "q3o_gfx1151_castfix.py"),
+                "receipt_validation_sha256": sha(scripts / "q3o_receipt_validation.py"),
+                "input_manifest_sha256": sha(inp), "audio_manifest_sha256": sha(manifest),
+                "protocol_sha256": sha(scores / "protocol.json"),
+                "decoding": {"greedy": True, "temperature": 0, "max_tokens": rv.MAX_TOKENS, "eos_token_id": 151645, "truncation": False},
+                "dtype": "bfloat16", "attn": "sdpa", "routing": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES",
+                "placement_mode": env_q["Q3O_PLACEMENT_MODE"], "reserve_gib": a.reserve_gib,
+                "allowed_engine_variants": sorted(ALLOWED_ENGINE_VARIANTS), "single_engine_variant_required": True,
+                "platform_fixes": "gfx1151 dtype-cast kernels + unaligned sub-4-byte slice writes + MIOpen bf16 conv disabled (bit-exact self-test, fail-closed)",
                 "retry_policy": {"max_attempts": a.max_attempts, "stall_min": a.stall_min, "attempt_timeout_h": a.attempt_timeout_h},
                 "frozen_utc": utcnow()}
-    (out / "RUN_IDENTITY.json").write_text(json.dumps(identity, indent=1))
+    (out / "RUN_IDENTITY.json").write_bytes(json.dumps(identity, indent=1).encode("utf-8"))
+    (out / "SLOT_REGISTRY.json").write_bytes(json.dumps({k: {kk: vv for kk, vv in v.items()} for k, v in registry.items()}, indent=1).encode("utf-8"))
     ledger = out / "EXECUTION_LEDGER.jsonl"
     progress = out / "PROGRESS.json"
 
@@ -166,47 +192,55 @@ def main():
     for k in ("LD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH", "ROCK_HOME", "ROCM_PATH"):
         env.pop(k, None)
     env.update({"WSB_ROCM_TORCH_OVERRIDE": "1", "FLASH_ATTENTION_TRITON_AMD_ENABLE": "TRUE", "HF_HUB_OFFLINE": "1",
-                "TRANSFORMERS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false", "Q3O_PLACEMENT_MODE": os.environ.get("Q3O_PLACEMENT_MODE", "auto"),
-                "Q3O_RESERVE_GIB": os.environ.get("Q3O_RESERVE_GIB", "8.0"), "WSB_KEY_PYTHON": str(key_py)})
-    env.pop("Q3O_JOURNAL", None); env.pop("Q3O_TIMELINE", None); env.pop("Q3O_MEMORY_BUDGET", None)
+                "TRANSFORMERS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false", "WSB_KEY_PYTHON": str(key_py), **env_q})
+    for k in ("Q3O_JOURNAL", "Q3O_TIMELINE", "Q3O_MEMORY_BUDGET"):
+        env.pop(k, None)
     cmd = [str(metrics_py), str(eval_root / "wsb_eval.py"), "score", "--input", str(inp), "--output", str(scores),
            "--mode", "shard", "--metrics", "q3o", "--eval-python", str(metrics_py), "--per-python", str(launcher)]
     log({"event": "supervisor_start", "cmd": cmd, "identity": identity})
     t_start = time.time()
-    durations = []
+    durations: list[float] = []
+
+    def n_valid():
+        c = rv.validate_receipts(read_receipts(scores), registry, ALLOWED_ENGINE_VARIANTS)
+        return c["valid_complete"], c
+
+    n0, cov0 = n_valid()
+    log({"event": "resume_state", "valid_before": n0, "invalid": len(cov0["invalid"]), "missing": len(cov0["missing"])})
+    attempt = 0
     for attempt in range(1, a.max_attempts + 1):
-        seen = {k for k, v in read_receipts(scores).items() if v.get("result", {}).get("status") in ("complete", "not_applicable")}
-        if len(seen) >= 384:
+        n, cov = n_valid()
+        if n >= rv.EXPECTED_SLOTS:
             break
-        log({"event": "attempt_start", "attempt": attempt, "complete_before": len(seen)})
+        log({"event": "attempt_start", "attempt": attempt, "valid_before": n, "invalid_before": len(cov["invalid"])})
         logf = (out / f"score_B_q3o_attempt{attempt}.log").open("ab")
         p = subprocess.Popen(cmd, env=env, stdout=logf, stderr=subprocess.STDOUT, start_new_session=True)
-        last_n, last_t = len(seen), time.time()
+        last_n, last_t = n, time.time()
         while p.poll() is None:
             time.sleep(15)
-            recs = read_receipts(scores)
-            n = sum(1 for v in recs.values() if v.get("result", {}).get("status") in ("complete", "not_applicable"))
-            failed = sum(1 for v in recs.values() if v.get("result", {}).get("status") not in ("complete", "not_applicable"))
-            done_secs = [v["result"].get("seconds") for v in recs.values() if v.get("result", {}).get("status") == "complete" and v["result"].get("seconds")]
+            n, cov = n_valid()
+            failed = len(cov["invalid"])
+            done_secs = [r["receipt"]["result"].get("seconds") for r in cov["_rows"].values()]
             for s in done_secs:
-                if s not in durations:
+                if isinstance(s, (int, float)) and s not in durations:
                     durations.append(s)
             if n > last_n:
                 last_n, last_t = n, time.time()
             stalled = (time.time() - last_t) / 60 > a.stall_min
             timed_out = (time.time() - t_start) / 3600 > a.attempt_timeout_h
             mean_s = (sum(durations) / len(durations)) if durations else None
-            p95 = sorted(durations)[int(0.95 * (len(durations) - 1))] if durations else None
-            eta_h = ((384 - n) * mean_s / 3600) if mean_s else None
-            prog = {"ts": utcnow(), "attempt": attempt, "completed_receipts": n, "valid_complete": n, "failed_receipts": failed, "pending": 384 - n,
-                    "retried_slots": len(recs) - n - failed if len(recs) > n + failed else 0,
-                    "average_seconds_per_song": round(mean_s, 2) if mean_s else None, "p50_seconds_per_song": round(sorted(durations)[len(durations)//2], 2) if durations else None,
-                    "p95_seconds_per_song": round(p95, 2) if p95 else None, "estimated_remaining_hours": round(eta_h, 2) if eta_h else None,
+            eta_h = ((rv.EXPECTED_SLOTS - n) * mean_s / 3600) if mean_s else None
+            prog = {"ts": utcnow(), "attempt": attempt, "valid_complete": n, "valid_slots": n, "failed_or_invalid_receipts": failed,
+                    "pending": rv.EXPECTED_SLOTS - n, "not_applicable_counted": False, "single_engine_fingerprint": cov["single_engine_fingerprint"],
+                    "average_seconds_per_song": round(mean_s, 2) if mean_s else None,
+                    "p50_seconds_per_song": round(sorted(durations)[len(durations) // 2], 2) if durations else None,
+                    "p95_seconds_per_song": round(sorted(durations)[int(0.95 * (len(durations) - 1))], 2) if durations else None,
+                    "estimated_remaining_hours": round(eta_h, 2) if eta_h else None,
                     "elapsed_hours": round((time.time() - t_start) / 3600, 2), "engine_identity": identity["evaluator_id"],
-                    "placement_mode": identity["placement_mode"], "stalled": stalled, "pid": p.pid}
-            tmp = progress.with_suffix(".tmp"); tmp.write_text(json.dumps(prog, indent=1)); tmp.replace(progress)
+                    "placement_mode": identity["placement_mode"], "reserve_gib": identity["reserve_gib"], "stalled": stalled, "pid": p.pid}
+            tmp = progress.with_suffix(".tmp"); tmp.write_bytes(json.dumps(prog, indent=1).encode("utf-8")); tmp.replace(progress)
             if stalled or timed_out:
-                log({"event": "attempt_kill", "attempt": attempt, "reason": "stall" if stalled else "timeout", "complete": n})
+                log({"event": "attempt_kill", "attempt": attempt, "reason": "stall" if stalled else "timeout", "valid": n})
                 os.killpg(p.pid, signal.SIGTERM); time.sleep(20)
                 try: os.killpg(p.pid, signal.SIGKILL)
                 except ProcessLookupError: pass
@@ -216,28 +250,24 @@ def main():
         except subprocess.TimeoutExpired:
             pass
         logf.close()
-        recs = read_receipts(scores)
-        n = sum(1 for v in recs.values() if v.get("result", {}).get("status") in ("complete", "not_applicable"))
-        log({"event": "attempt_end", "attempt": attempt, "rc": p.returncode, "complete_after": n})
-        if n >= 384:
+        n, cov = n_valid()
+        log({"event": "attempt_end", "attempt": attempt, "rc": p.returncode, "valid_after": n, "invalid_after": len(cov["invalid"])})
+        if n >= rv.EXPECTED_SLOTS:
             break
-        if p.returncode == 0 and n < 384:
-            # frozen worker returned 0 but coverage incomplete: nothing more will change
-            break
+        if p.returncode == 0 and n < rv.EXPECTED_SLOTS:
+            break  # frozen worker returned 0 but coverage incomplete: nothing more will change
         time.sleep(10)
-    recs = read_receipts(scores)
-    n = sum(1 for v in recs.values() if v.get("result", {}).get("status") in ("complete", "not_applicable"))
-    results, failures = project_results(scores, manifest_rows, final, identity)
-    cov = {"schema": "yue2-v16q-q3o-coverage/1", "recorded_utc": utcnow(), "expected": 384, "complete": n,
-           "failed": sum(1 for v in recs.values() if v.get("result", {}).get("status") not in ("complete", "not_applicable")),
-           "missing": 384 - len(recs), "zero_filled": False, "historical_scores_used": False,
-           "unique_slots": len({r["slot_id"] for r in results}), "coverage_full": n == 384,
-           "total_wall_seconds": round(time.time() - t_start, 1), "attempts": attempt,
-           "average_seconds_per_song": round(sum(durations) / len(durations), 2) if durations else None}
-    (final / "Q3O_COVERAGE.json").write_text(json.dumps(cov, indent=1))
-    log({"event": "supervisor_end", "coverage": cov})
-    print(json.dumps(cov), flush=True)
-    return 0 if n == 384 else 1
+    n, cov = n_valid()
+    results, failures = project_results(scores, cov, final_dir, identity)
+    cov_out = {k: v for k, v in cov.items() if not k.startswith("_")}
+    cov_out.update({"recorded_utc": utcnow(), "attempts": attempt, "total_wall_seconds": round(time.time() - t_start, 1),
+                    "average_seconds_per_song": round(sum(durations) / len(durations), 2) if durations else None,
+                    "unique_slots": len({r["slot_id"] for r in results}), "projected_rows": len(results),
+                    "receipt_validation": "q3o_receipt_validation.validate_q3o_receipt (single predicate)", "registry_sha256": sha(out / "SLOT_REGISTRY.json")})
+    (final_dir / "Q3O_COVERAGE.json").write_bytes(json.dumps(cov_out, indent=1).encode("utf-8"))
+    log({"event": "supervisor_end", "coverage": {k: cov_out[k] for k in ("valid_complete", "coverage_full", "single_engine_fingerprint")}})
+    print(json.dumps({k: cov_out[k] for k in ("valid_complete", "coverage_full", "single_engine_fingerprint", "engine_variants_seen")}), flush=True)
+    return 0 if cov_out["coverage_full"] else 1
 
 
 if __name__ == "__main__":

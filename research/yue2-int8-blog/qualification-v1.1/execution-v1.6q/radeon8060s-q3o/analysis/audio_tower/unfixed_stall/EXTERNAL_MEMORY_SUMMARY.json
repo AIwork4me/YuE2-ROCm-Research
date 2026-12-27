@@ -1,0 +1,23 @@
+{
+ "schema": "yue2-v16q-external-memory-watchdog/1",
+ "recorded_utc": "2026-12-27T10:14:21Z",
+ "worker_pid": 28,
+ "watchdog_tripped": "MemAvailable 51 MiB < 1500 MiB for 4 samples",
+ "wall_seconds": 173.7,
+ "peak": {
+  "VmRSS_kB": 59.699,
+  "RssAnon_kB": 59.545,
+  "VmSwap_kB": 0.074,
+  "gpu_allocated_bytes": 1303552512,
+  "gpu_reserved_bytes": 1455423488
+ },
+ "min_wsl_MemAvailable_mib": 50.7,
+ "thresholds": {
+  "min_avail_mib": 1500.0,
+  "trip_samples": 4,
+  "max_swap_gib": 4.0,
+  "max_rss_anon_gib": 40.0,
+  "max_wall_s": 900.0
+ },
+ "note": "gpu counters are the worker's published torch.cuda memory_allocated/reserved at the last stage event"
+}

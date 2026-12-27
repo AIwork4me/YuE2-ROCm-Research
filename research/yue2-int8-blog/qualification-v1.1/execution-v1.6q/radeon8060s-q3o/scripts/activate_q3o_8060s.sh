@@ -34,7 +34,10 @@ export WSB_KEY_PYTHON="$Q3O_KEY_PY"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-8}"
 export Q3O_PLACEMENT_MODE="${Q3O_PLACEMENT_MODE:-auto}"
-export Q3O_RESERVE_GIB="${Q3O_RESERVE_GIB:-4.5}"
+# Reserve for the unified-memory planner. ONE value drives every mode: 8 GiB -> 33 resident / 15 streamed
+# layers on the measured 50 GiB pool (12 -> 30/18, 4.5 -> 36/12). The supervisor passes --reserve-gib
+# explicitly; this default only applies to ad-hoc runner invocations.
+export Q3O_RESERVE_GIB="${Q3O_RESERVE_GIB:-8.0}"
 # Measured usable GPU pool on this APU under WSL2 (context collapses at 56 GiB committed).
 export Q3O_USABLE_POOL_GIB="${Q3O_USABLE_POOL_GIB:-50}"
 mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR" "$XDG_CACHE_HOME"

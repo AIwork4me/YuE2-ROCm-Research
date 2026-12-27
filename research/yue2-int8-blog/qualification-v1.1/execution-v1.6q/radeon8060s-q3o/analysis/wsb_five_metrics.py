@@ -99,12 +99,18 @@ def select_winners(cands):
 
 def micro_per(rows):
     e = sum(r["edits"] for r in rows); n = sum(r["reference_phonemes"] for r in rows)
-    return 100.0 * e / n if n else float("nan")
+    return 100.0 * e / n if n else None
 
 
 def mean(rows, k):
+    """Arithmetic mean over non-None cells; None (never NaN) when a metric has no data."""
     v = [r[k] for r in rows if r[k] is not None]
-    return (sum(v) / len(v)) if v else float("nan")
+    return (sum(v) / len(v)) if v else None
+
+
+def metric_status(rows, k, expected):
+    n = sum(1 for r in rows if r[k] is not None)
+    return "COMPLETE" if n == expected else ("PENDING" if n == 0 else f"PARTIAL {n}/{expected}")
 
 
 def bootstrap(rows, strat_key, lang_of, n_boot=N_BOOT, seed=SEED, selected=False):
@@ -135,8 +141,17 @@ def bootstrap(rows, strat_key, lang_of, n_boot=N_BOOT, seed=SEED, selected=False
         E["e"] += per_e[idx].sum(1); E["n"] += per_n[idx].sum(1); E["cnt"] += per_cnt[idx].sum(1)
         E["song"] += song[idx].sum(1); E["mul"] += mul[idx].sum(1); E["amc"] += amc[idx].sum(1); E["q3o"] += q3o[idx].sum(1); E["q3on"] += q3o_n[idx].sum(1)
     draws = {"per": 100.0 * E["e"] / E["n"], "songbench": E["song"] / E["cnt"], "mulan": E["mul"] / E["cnt"],
-             "allmusiccaps": E["amc"] / E["cnt"], "q3o": E["q3o"] / np.maximum(E["q3on"], 1)}
-    return {k: (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))) for k, v in draws.items()}
+             "allmusiccaps": E["amc"] / E["cnt"]}
+    ci = {k: (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))) for k, v in draws.items()}
+    # Q3O: no data -> no interval (never [0, 0]); a resample with zero Q3O cells is skipped, and if
+    # every resample is empty the CI is undefined
+    if E["q3on"].min() > 0 and q3o_n.sum() > 0:
+        q = E["q3o"] / np.maximum(E["q3on"], 1)
+        q = q[E["q3on"] > 0]
+        ci["q3o"] = (float(np.percentile(q, 2.5)), float(np.percentile(q, 97.5))) if len(q) else None
+    else:
+        ci["q3o"] = None
+    return ci
 
 
 def main():
@@ -159,7 +174,10 @@ def main():
     joined = 0; q_invalid = []
     for q in q3o:
         slot = q["slot_id"]; m = man.get(slot)
-        if m is None or q["audio_sha256_mp3"] != m["q3o_audio_sha256"] or q["status"] != "complete" or q["score"] is None:
+        if (m is None or q.get("audio_sha256_mp3") != m["q3o_audio_sha256"] or q.get("flac_sha256") != m["flac_sha256"]
+                or q.get("status") != "complete" or not isinstance(q.get("score"), (int, float)) or q.get("score") is None
+                or not (0 <= q["score"] <= 5) or q.get("finish_reason") != "stop" or (q.get("invalid_score_count") or 0) != 0
+                or q.get("truncated") is not False):
             q_invalid.append(slot); continue
         assert cands[slot]["flac_sha256"] == m["flac_sha256"]
         cands[slot]["q3o"] = float(q["score"]); cands[slot]["q3o_mp3_sha256"] = q["audio_sha256_mp3"]; joined += 1
@@ -183,7 +201,7 @@ def main():
             if int(r["asr_best_repeat"]) != c["best_repeat"] or int(r["asr_edits"]) != c["edits"] or abs(float(r["per"]) - c["per"]) > 1e-12:
                 mism.append((r["slot_id"], r["asr_best_repeat"], c["best_repeat"]))
         sel_audit["candidate_ledger_rows"] = len(cs); sel_audit["candidate_ledger_mismatches"] = mism[:20]; sel_audit["candidate_ledger_matches"] = not mism
-    json.dump(sel_audit, open(out / "WSB_SELECTION_AUDIT.json", "w"), indent=1)
+    json.dump(sel_audit, open(out / "WSB_SELECTION_AUDIT.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     write_csv(out / "analysis" / "PER_REPEAT_AUDIT_384.csv", audit_repeats)
     # ---- tables ----
     all_rows = sorted(cands.values(), key=lambda c: (c["prompt_index"], c["candidate_index"]))
@@ -194,11 +212,14 @@ def main():
         t["per_micro_percent"] = micro_per(rows); t["per_sum_edits"] = sum(r["edits"] for r in rows); t["per_sum_reference_phonemes"] = sum(r["reference_phonemes"] for r in rows)
         for k in ("songbench", "mulan", "allmusiccaps", "q3o"):
             t[k + "_mean"] = mean(rows, k)
+            t[k + "_status"] = metric_status(rows, k, len(rows))
         t["valid_cells"] = sum(1 for r in rows for k in METRICS if r[k] is not None); t["expected_cells"] = 5 * len(rows)
         ci = bootstrap(rows, None, lang_of, selected=(name == "selected_192"))
         for k in METRICS:
             key = "per" if k == "per" else k
-            t[k + "_ci95_low"], t[k + "_ci95_high"] = ci[key]
+            lo_hi = ci[key]
+            t[key + "_ci95_low"], t[key + "_ci95_high"] = (lo_hi if lo_hi is not None else (None, None))
+            t[key + "_ci95_status"] = "COMPLETE" if lo_hi is not None else "PENDING"
         return t
     tables = [table(all_rows, "all_384"), table(sel_rows, "selected_192"),
               table([r for r in all_rows if r["language"] == "zh"], "zh_all_188"), table([r for r in all_rows if r["language"] == "en"], "en_all_196"),
@@ -208,18 +229,21 @@ def main():
     write_csv(out / "WSB_LANGUAGE_BREAKDOWN.csv", [t for t in tables if t["population"].startswith(("zh", "en"))])
     write_csv(out / "WSB_FIVE_METRICS_ALL_384.csv", all_rows)
     write_csv(out / "WSB_FIVE_METRICS_SELECTED_192.csv", [{**r, "winner": True} for r in sel_rows])
-    ci_rows = [{"population": t["population"], "metric": k, "point": t["per_micro_percent"] if k == "per" else t[k + "_mean"], "ci95_low": t[k + "_ci95_low"], "ci95_high": t[k + "_ci95_high"],
+    ci_rows = [{"population": t["population"], "metric": k, "point": t["per_micro_percent"] if k == "per" else t[k + "_mean"], "ci95_low": t["per_ci95_low" if k == "per" else k + "_ci95_low"], "ci95_high": t["per_ci95_high" if k == "per" else k + "_ci95_high"],
+                "status": t["per_ci95_status" if k == "per" else k + "_ci95_status"],
                 "n_bootstrap": N_BOOT, "seed": SEED, "resampling_unit": "prompt", "stratified_by": "language", "paired_all_384": t["population"].endswith("all_384")} for t in tables for k in METRICS]
     write_csv(out / "WSB_BOOTSTRAP_CI.csv", ci_rows)
     # Table F: Q3O distribution + cross-device placeholder (filled by the cross-device script)
     qv = [r["q3o"] for r in all_rows if r["q3o"] is not None]
     dist = {"n": len(qv), "mean": mean(all_rows, "q3o"), "min": min(qv) if qv else None, "max": max(qv) if qv else None,
             "histogram": {str(k): sum(1 for v in qv if abs(v - k) < 1e-9) for k in [i / 9 for i in range(46)] if any(abs(v - k) < 1e-9 for v in qv)} if qv else {}}
-    json.dump({"schema": "yue2-v16q-q3o-distribution/1", "all_384": dist, "q3o_joined": joined}, open(out / "Q3O_DISTRIBUTION.json", "w"), indent=1)
+    dist["status"] = "COMPLETE" if dist["n"] == len(all_rows) else ("PENDING" if dist["n"] == 0 else f"PARTIAL {dist['n']}/{len(all_rows)}")
+    json.dump({"schema": "yue2-v16q-q3o-distribution/1", "all_384": dist, "q3o_joined": joined}, open(out / "Q3O_DISTRIBUTION.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     summary = {"schema": "yue2-v16q-wsb-five-metrics/1", "all_384": tables[0], "selected_192": tables[1], "language": {"zh_all": tables[2], "en_all": tables[3], "zh_selected": tables[4], "en_selected": tables[5]},
                "candidate_index": {"c0": tables[6], "c1": tables[7]}, "coverage": {"all_384": f"{tables[0]['valid_cells']}/{tables[0]['expected_cells']}", "selected_192": f"{tables[1]['valid_cells']}/{tables[1]['expected_cells']}"},
                "q3o_joined": joined, "selection_audit": {k: v for k, v in sel_audit.items() if k != "candidate_ledger_mismatches"}}
-    json.dump(summary, open(out / "WSB_FIVE_METRICS_SUMMARY.json", "w"), indent=1)
+    # the whole summary must be JSON with NO NaN/Infinity: allow_nan=False makes any leak a hard error
+    json.dump(summary, open(out / "WSB_FIVE_METRICS_SUMMARY.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     print(json.dumps({"all_384": {k: tables[0][k] for k in ("per_micro_percent", "songbench_mean", "mulan_mean", "allmusiccaps_mean", "q3o_mean", "valid_cells")},
                       "selected_192": {k: tables[1][k] for k in ("per_micro_percent", "songbench_mean", "mulan_mean", "allmusiccaps_mean", "q3o_mean", "valid_cells")},
                       "selection_matches_E": sel_audit.get("selected_matches_E_selected_192"), "candidate_ledger_matches": sel_audit.get("candidate_ledger_matches"), "q3o_joined": joined}, indent=1))

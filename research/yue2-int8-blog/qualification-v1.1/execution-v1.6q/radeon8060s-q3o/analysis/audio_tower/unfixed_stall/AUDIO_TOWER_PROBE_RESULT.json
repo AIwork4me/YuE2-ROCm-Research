@@ -1,0 +1,27 @@
+{
+ "schema": "yue2-v16q-audio-tower-probe/1",
+ "slot": "B_p020_c1",
+ "recorded_utc": "2026-12-27T10:10:11Z",
+ "steps": [],
+ "load_receipt": {
+  "n_tensors": 525,
+  "total_gib": 1.2069,
+  "params_byte_equal_to_shard": "525/525",
+  "weights_sha256_in_key_order": "a7a81b2bb0079a0b91e9a0f9a2febee1c671ecf22031aa81767bbf0b94d25df5",
+  "state_dict_keys_match_exactly": true
+ },
+ "conv_chunksize_effective": 500,
+ "status": "EXCEPTION AttributeError: 'ProcessorOnlyJudge' object has no attribute 'llm'",
+ "traceback": "Traceback (most recent call last):\n  File \"/root/yue2-q3o-16q/F_scripts/q3o_audio_tower_probe.py\", line 334, in tower_main\n    fi = build_frozen_input(root, row)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/yue2-q3o-16q/F_scripts/q3o_audio_tower_probe.py\", line 261, in build_frozen_input\n    scorer = PaperQ3OScorer(root, config)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/yue2-q3o-16q/wsb_eval_rocm/vendor/wsb_q3o.py\", line 51, in __init__\n    self.capture=[];original=self.judge.llm.generate\n                             ^^^^^^^^^^^^^^\nAttributeError: 'ProcessorOnlyJudge' object has no attribute 'llm'\n",
+ "host_mem_at_exception": {
+  "VmHWM_kB": 4896540,
+  "VmRSS_kB": 2614028,
+  "RssAnon_kB": 2085652,
+  "RssFile_kB": 524284,
+  "RssShmem_kB": 4092,
+  "VmSwap_kB": 0,
+  "wsl_MemTotal_kB": 63594164,
+  "wsl_MemAvailable_kB": 60052384,
+  "wsl_SwapFree_kB": 16777216
+ }
+}

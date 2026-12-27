@@ -75,14 +75,21 @@ def plan_placement_v16q(
     total_vram_bytes: int,
     mode: str = "auto",
     reserve_gib: float = 8.0,
-    reserve_fallback_gib: float = 4.5,
+    reserve_fallback_gib: float | None = None,
 ) -> dict[str, Any]:
     """Pick the placement for this device. `auto` = resident if it fits, else hybrid, else hybrid_disk.
 
     The 8060S is an APU: GPU memory, WSL2 guest RAM and the Windows host all draw on one 128 GB
     pool. Only the GPU-visible pool (`free_vram_bytes` from the HIP runtime) is budgeted here;
     host RAM is NOT added to it (that would double count the same bytes).
-    """
+
+    `reserve_gib` is THE reserve for every mode (resident fit test AND the frozen hybrid planner);
+    it is reported in the receipt as `reserve_gib`. `reserve_fallback_gib` is only used when
+    `reserve_gib` is None (legacy callers). With the 8060S pool (50 GiB) this gives
+    reserve 4.5 -> 36/12, 8 -> 33/15, 12 -> 30/18 resident/streamed layers (unit-tested)."""
+    if reserve_gib is None:
+        reserve_gib = 4.5 if reserve_fallback_gib is None else reserve_fallback_gib
+    reserve_gib = float(reserve_gib)
     reserve = int(reserve_gib * 1024**3)
     weights = thinker_weight_bytes(cfg)
     n = cfg["num_hidden_layers"]
@@ -138,15 +145,32 @@ def plan_placement_v16q(
             "streamed_layers": [],
             "receipt": receipt,
         }
-    if mode == "hybrid":
-        # frozen hybrid planner (layered load, then _install_hybrid: dense parts of all layers on GPU,
-        # experts of the tail layers in pinned host buffers streamed per forward) against the
-        # MEASURED usable pool instead of the nominal mem_get_info free value.
-        plan = frozen.plan_placement(cfg, budget_vram, "hybrid", reserve_bytes=int(reserve_fallback_gib * 1024**3))
+    if mode in ("hybrid", "hybrid_disk"):
+        # frozen hybrid planner (layered load, then _install_hybrid / _install_hybrid_disk: dense parts of
+        # all layers on GPU, experts of the tail layers streamed per forward) against the MEASURED usable
+        # pool instead of the nominal mem_get_info free value. The SAME reserve_gib drives the layer count.
+        plan = frozen.plan_placement(cfg, budget_vram, "hybrid", reserve_bytes=reserve)
+        plan["mode"] = mode
         plan["receipt"]["unified_pool_receipt"] = receipt
-        plan["receipt"]["cpu_offload"] = True
-        plan["receipt"]["cpu_offload_kind"] = "pinned host expert buffers (frozen _install_hybrid)"
-        plan["receipt"]["disk_offload"] = False
+        plan["receipt"]["reserve_gib"] = reserve_gib
+        plan["receipt"]["reserve_source"] = "plan_placement_v16q(reserve_gib) -> frozen.plan_placement(reserve_bytes)"
+        if mode == "hybrid":
+            plan["receipt"]["cpu_offload"] = True
+            plan["receipt"]["cpu_offload_kind"] = "pinned host expert buffers (frozen _install_hybrid)"
+            plan["receipt"]["disk_offload"] = False
+        else:
+            # v1.5 disk-backed hybrid: same layout, streamed experts are mmap-read from the safetensors
+            # shards (DiskExpertStore / DiskStreamedMoe via the frozen _install_hybrid_disk); no pinned copy
+            plan["effective_layout"] = {
+                "gpu": ["audio_tower", "embed_tokens", "lm_head", "norm", "all dense parts of all layers",
+                        f"experts of layers 0..{plan['resident_layers'] - 1}"],
+                "disk_streamed": [f"experts of layers {plan['resident_layers']}..{n - 1} (mmap per forward, v1.5 DiskExpertStore)"],
+                "cpu_offloaded_unused": ["visual"],
+            }
+            plan["receipt"]["cpu_offload"] = False
+            plan["receipt"]["cpu_offload_kind"] = None
+            plan["receipt"]["disk_offload"] = True
+            plan["receipt"]["disk_offload_kind"] = "mmap safetensors expert store (frozen _install_hybrid_disk)"
         return plan
     raise ValueError(f"unknown placement mode: {mode}")
 
@@ -365,10 +389,14 @@ class RocmJudgeCoreV16q(frozen.RocmJudgeCore):
     """Frozen core with resident placement and observation receipts. No arithmetic changes."""
 
     def __init__(self, config, placement=None, journal=None, timeline_path=None):
+        # gfx1151 platform defects (dtype-cast kernels, unaligned sub-4-byte slice writes, MIOpen bf16 conv)
+        # must be fixed BEFORE any tensor op; install() self-tests bit-exact against CPU and fails closed.
+        import q3o_gfx1151_castfix as castfix
+        self.cast_fix_receipt = castfix.install(getattr(journal, "path", None) and (journal.path.parent / "GFX1151_CAST_FIX_RECEIPT.json"), journal)
         self.timeline = MemoryTimeline(timeline_path).start() if timeline_path else None
         super().__init__(config, placement=placement, journal=journal)
         self.host_hygiene = None
-        if placement and placement.get("mode") == "hybrid":
+        if placement and placement.get("mode") in ("hybrid", "hybrid_disk"):
             self.host_hygiene = release_redundant_host_copies(self.model, placement, getattr(self.model.config, "_name_or_path", None) or config.model_path)
             if self.journal is not None:
                 self.journal({"event": "host_memory_hygiene", **self.host_hygiene})
@@ -384,11 +412,75 @@ class RocmJudgeCoreV16q(frozen.RocmJudgeCore):
         }
         self.engine_identity["device_name"] = self.engine_identity.get("gpu")
         self.engine_identity["gcn_arch_name"] = _gcn_arch()
+        if self.journal is not None:
+            self._install_decode_progress_streamer()
+        self.engine_identity["gfx1151_platform_fixes"] = {"installed": bool(self.cast_fix_receipt.get("installed")),
+                                                          "self_test_all_ok": bool((self.cast_fix_receipt.get("self_test") or {}).get("all_ok")),
+                                                          "miopen_conv_disabled": True, "patched": self.cast_fix_receipt.get("patched")}
 
     def stop_timeline(self):
         if self.timeline is not None:
             return self.timeline.stop()
         return None
+
+    def _install_decode_progress_streamer(self):
+        """Observation only: token-level decode progress to the journal through the official HF `streamer`
+        hook (`GenerationMixin.generate` calls streamer.put per step). No effect on outputs."""
+        model = self.llm.model
+        orig_generate = model.generate
+        journal = self.journal
+
+        tok = getattr(getattr(self.llm, "processor", None), "tokenizer", None)
+
+        class _ProgressStreamer:
+            """Journal-only observer: token count/rate every `every` tokens, decoded head/tail every 64, and
+            a stall watcher thread that dumps every thread's Python stack if no token arrives for 90 s."""
+            def __init__(self, every=8):
+                self.every, self.calls, self.t0 = every, 0, time.perf_counter()
+                self.ids: list[int] = []
+                self.last_ts = time.perf_counter()
+                self._stall_logged = False
+                self._watch = threading.Thread(target=self._watch_loop, name="q3o-decode-stall-watch", daemon=True)
+                self._watch.start()
+            def put(self, value):
+                self.calls += 1
+                self.last_ts = time.perf_counter()
+                if self.calls > 1:
+                    try:
+                        self.ids.extend(int(t) for t in value[0].reshape(-1).tolist())
+                    except Exception:  # noqa: BLE001
+                        pass
+                new = self.calls - 1  # first put is the prompt
+                if new > 0 and new % self.every == 0:
+                    el = time.perf_counter() - self.t0
+                    ev = {"event": "decode_progress", "new_tokens": new, "elapsed_s": round(el, 2), "tok_per_s": round(new / el, 3)}
+                    if new % 64 == 0 and tok is not None:
+                        text = tok.decode(self.ids, skip_special_tokens=False)
+                        ev["text_head"] = text[:160]; ev["text_tail"] = text[-160:]
+                    journal(ev)
+            def end(self):
+                el = time.perf_counter() - self.t0
+                text = tok.decode(self.ids, skip_special_tokens=False) if tok is not None else ""
+                journal({"event": "decode_end", "new_tokens": self.calls - 1, "elapsed_s": round(el, 2),
+                         "tok_per_s": round(max(self.calls - 1, 1) / el, 3), "text_len": len(text),
+                         "text_head": text[:200], "text_tail": text[-200:], "first_ids": self.ids[:12], "last_ids": self.ids[-12:]})
+            def _watch_loop(self):
+                import faulthandler
+                while True:
+                    time.sleep(10)
+                    if self.calls > 1 and not self._stall_logged and (time.perf_counter() - self.last_ts) > 90:
+                        self._stall_logged = True
+                        journal({"event": "decode_stall", "new_tokens": self.calls - 1, "idle_s": round(time.perf_counter() - self.last_ts, 1)})
+                        try:
+                            with open(getattr(journal, "path", None) and (journal.path.parent / "decode_stall_stack.log") or "decode_stall_stack.log", "a") as fh:
+                                faulthandler.dump_traceback(file=fh, all_threads=True)
+                        except Exception:  # noqa: BLE001
+                            pass
+
+        def generate_with_progress(*args, **kwargs):
+            kwargs.setdefault("streamer", _ProgressStreamer())
+            return orig_generate(*args, **kwargs)
+        model.generate = generate_with_progress
 
 
 def _gcn_arch():
