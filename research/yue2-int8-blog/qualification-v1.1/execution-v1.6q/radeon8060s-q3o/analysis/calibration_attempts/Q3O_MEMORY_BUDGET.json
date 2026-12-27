@@ -1,0 +1,63 @@
+{
+ "schema": "yue2-v16q-q3o-memory-budget/1",
+ "recorded_utc": "2026-12-27T08:46:14Z",
+ "mode": "hybrid",
+ "vram_probe": {
+  "free": 109299728384,
+  "total": 110508012339,
+  "arch": "gfx1151",
+  "device": "AMD Radeon(TM) 8060S Graphics"
+ },
+ "receipt": {
+  "free_vram_bytes": 53687091200,
+  "reserve_bytes": 4831838208,
+  "vocab_lm_head_bytes": 1245708288,
+  "audio_tower_bytes": 1259520000,
+  "per_layer_dense_bytes": 38273536,
+  "per_layer_expert_bytes": 1207959552,
+  "budget_for_experts_bytes": 44512894976,
+  "expert_bytes_resident": 43486543872,
+  "cpu_pinned_expert_bytes": 14495514624,
+  "unified_pool_receipt": {
+   "device_pool_total_bytes": 110508012339,
+   "device_pool_free_bytes": 109299728384,
+   "measured_usable_pool_bytes": 53687091200,
+   "measured_usable_pool_gib": 50.0,
+   "planner_free_vram_bytes": 53687091200,
+   "budget_source": "min(mem_get_info free, Q3O_USABLE_POOL_GIB); cliff measured at 56 GiB committed",
+   "thinker_weight_bytes": 62324416512,
+   "thinker_weight_gib": 58.044,
+   "reserve_bytes": 4831838208,
+   "reserve_gib": 4.5,
+   "budget_after_reserve_bytes": 104467890176,
+   "fits_resident": false,
+   "per_layer_expert_bytes": 1207959552,
+   "per_layer_dense_bytes": 38273536,
+   "note": "unified memory: GPU pool and host RAM are the same physical bytes; host RAM is not added"
+  },
+  "cpu_offload": true,
+  "cpu_offload_kind": "pinned host expert buffers (frozen _install_hybrid)",
+  "disk_offload": false
+ },
+ "resident_layers": 36,
+ "streamed_layers": [
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "cpu_offload": true,
+ "disk_offload": false,
+ "cpu_offload_kind": "pinned host expert buffers",
+ "placement_source": "plan_placement_v16q: min(mem_get_info free, Q3O_USABLE_POOL_GIB measured cliff); host RAM not added",
+ "reserve_gib_env": "4.5",
+ "usable_pool_gib_env": "50"
+}

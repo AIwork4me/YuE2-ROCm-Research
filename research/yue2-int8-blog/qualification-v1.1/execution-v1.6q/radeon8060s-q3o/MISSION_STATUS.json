@@ -1,0 +1,55 @@
+{
+ "schema": "yue2-v16q-mission-status/1",
+ "campaign_id": "MISSION YuE2 INT8 1.6-Q — Radeon 8060S WSL2 Q3O 384/384",
+ "checkpoint_utc": "2026-12-27T09:40:00Z",
+ "status": "PAUSED_BY_USER",
+ "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+ "branch": "validation/yue2-int8-v16q-8060s-q3o",
+ "worktree": "C:/Users/<user>/Desktop/YuE2_AMD/scratch/v16q_wt (partial clone --filter=blob:none, sparse checkout)",
+ "gates": {
+  "G01_WSL2_ROCM_READY": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json", "ENVIRONMENT.json", "requirements.lock"], "note": "Ubuntu 22.04.5 WSL2 2.7.10, ROCm 10.1.0 (pip rocm-sdk), torch 2.14.0+rocm10.1.0, HIP 7.16.26385, 7/7 real GPU tests PASS"},
+  "G02_RADEON_8060S_GPU_EXECUTION_VERIFIED": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json"], "note": "gcnArchName=gfx1151, is_integrated=1, 20 CUs; no HSA_OVERRIDE_GFX_VERSION; real bf16 GEMM/SDPA/MoE kernels executed"},
+  "G03_AUDIO_IDENTITY_384_VERIFIED": {"status": "PASS", "evidence": ["AUDIO_HASH_VERIFICATION.json", "Q3O_MP3_RECONSTRUCTION.json", "analysis/inputs/PATH_REMAP_384.csv"], "note": "384/384 FLAC SHA256 match (16,989,125,066 B); 384/384 Q3O MP3 rebuilt byte-exact with frozen ffmpeg (2,082,032,832 B); evaluation_inputs_B.jsonl sha256 == historical 3a02eea6...; all 384 rows pass frozen PaperQ3OScorer identity gates"},
+  "G04_Q3O_MODEL_REVISION_VERIFIED": {"status": "PASS", "evidence": ["MODEL_IDENTITY.json"], "note": "frozen wsb_eval.verify_assets(['q3o']) OK: 119 files incl. 15 shards vs assets.lock.json de1b1b9f...; revision 26291f79..."},
+  "G05_Q3O_BF16_PRECISION_VERIFIED": {"status": "PASS", "evidence": ["analysis/placement_resident/Q3O_PLACEMENT_VERIFICATION.json", "analysis/placement_hybrid/Q3O_PLACEMENT_VERIFICATION.json"], "note": "all_parameters_bfloat16=true in both resident and hybrid loads; no quantization"},
+  "G06_Q3O_MEMORY_PLACEMENT_VERIFIED": {"status": "PASS_WITH_SCOPE", "evidence": ["analysis/placement_hybrid/", "analysis/bandwidth/bw_cliff.json"], "note": "Plan A resident 48/48 loads but the WSL2 GPU pool is only ~54 GiB usable (context collapses at 56 GiB committed); 62.4 GB overflows into paged memory. Plan B hybrid: 36 resident / 12 pinned-host streamed layers (frozen planner against measured 50 GiB budget), cuda 47.9 GB + cpu 13.5 GiB pinned, no disk offload. Verified load + device map; end-to-end inference NOT yet verified (see blockers)"},
+  "G07_Q3O_DETERMINISTIC_ROUTING_VERIFIED": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json", "analysis/moebench/"], "note": "48/48 MoE blocks carry the frozen make_moe_forward (code-object identity); tie->lowest index, 20x deterministic, equals fp64 stable sort; frozen forward bit-identical to single-sync variant"},
+  "G08_Q3O_FULL_AUDIO_NO_TRUNCATION": {"status": "PENDING", "note": "engine path enforces truncation=False + pad_to_hop_length; per-song receipts not yet produced"},
+  "G09_Q3O_LOCAL_REPEATABILITY": {"status": "PENDING", "note": "calibration runs did not complete (see blockers)"},
+  "G10_Q3O_FULL_384": {"status": "PENDING"},
+  "G11_Q3O_VALID_SCORES_384": {"status": "PENDING"},
+  "G12_Q3O_CROSS_DEVICE_PARITY": {"status": "PENDING", "note": "script ready (analysis/q3o_cross_device.py); 223 same-source slots identified via manifest"},
+  "G13_NATIVE_PER_SELECTION_REPRODUCED": {"status": "PASS", "evidence": ["analysis/baseline_recompute/WSB_SELECTION_AUDIT.json", "analysis/baseline_recompute/WSB_FIVE_METRICS_SUMMARY.json"], "note": "rebuilt from 1536 native ASR repeats: All-384 micro PER 17.755349%, SongBench 6.709830, MuQ-MuLan 0.501164, AllMusicCaps 0.405755; Selected-192 8.410751% / 6.720979 / 0.503760 / 0.409897 — all equal to historical; 192 winners identical to E/selected_192_B.csv"},
+  "G14_WSB_ALL_1920_COMPLETE": {"status": "PENDING", "note": "1536/1920 (four metrics) recomputed; Q3O 384 pending"},
+  "G15_WSB_SELECTED_960_COMPLETE": {"status": "PENDING", "note": "768/960 pending Q3O"},
+  "G16_BOOTSTRAP_AND_LANGUAGE_ANALYSIS": {"status": "PENDING", "note": "implemented (20,000 resamples, seed 74074, prompt-stratified, paired all-384); runs once Q3O results exist"},
+  "G17_BLOG_EVIDENCE_READY": {"status": "PENDING"},
+  "G18_GITHUB_UPLOAD_COMPLETE": {"status": "PENDING", "note": "local commit only; nothing pushed"},
+  "G19_CLEAN_CLONE_RECOMPUTE_PASS": {"status": "PENDING"}
+ },
+ "key_findings": [
+  "F1 WSL2 GPU pool: HIP reports 102.9 GiB total, but committed GPU memory reads at ~215 GiB/s only up to 54 GiB; at 56 GiB the context collapses (CreateContext c000000d). Windows shared-GPU-memory budget (~50% of 123.65 GB RAM) is the real limit. Qwen3-Omni thinker BF16 = 62.37 GB does not fit in fast memory (Plan A not viable).",
+  "F2 expandable_segments:True (set by the frozen engine + historical env) fails on this WSL2/dxg path with hipErrorInvalidValue; default caching allocator allocates and releases a single 60 GiB block cleanly. Allocator backend has no numerical effect. Fixed via PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False (pre-set so the frozen setdefault stays inert).",
+  "F3 MIOpen default find mode fails under WSL2 (EvaluateInvokers elapsed<=0 -> 'No suitable algorithm') for the audio-tower convolutions; MIOPEN_FIND_MODE=FAST (the historical v1.3 setting) works on the exact conv shapes (L=12000/36000).",
+  "F4 Host<->GPU: pageable 2.4-8.5 GB/s, pinned 45-72 GB/s (also with 44 GiB resident on GPU); .item() sync ~180-400 us, kernel launch ~26 us under WSL2/dxg (~10x native Linux). Frozen MoE decode = 5.7 ms/layer -> ~0.27 s/token; prefill 2078 tok = 116 ms/layer.",
+  "F5 The layered from_pretrained(device_map) materialises the streamed layers' experts on CPU (13.5 GiB) in addition to the frozen pinned buffers -> 27 GiB host RAM; WSL guest (60 GiB) swaps. Mitigation added: release redundant CPU expert copies after _install_hybrid (hybrid forward never reads them) + drop shard page cache.",
+  "F6 OPEN BLOCKER: the first generate() is stuck for >5 min inside Qwen3OmniMoeAudioEncoder (audio tower) and grows host anonymous memory by ~30 GB (RssAnon 32->62 GB) until the WSL guest OOM-kills the process (RC=137). Reproduced 3x (diag runs with max_tokens=1). Not yet root-caused (candidates: MIOpen FAST-mode solver with host-side workspace for the chunked audio convs; SDPA path in the audio encoder). This is the next thing to fix."
+ ],
+ "blockers_next_steps": [
+  "Root-cause the audio-tower stall/host-memory growth with an isolated audio-tower experiment (1.3 GB model, 12148-frame input) under MIOPEN_FIND_MODE variants and torch.backends.cudnn.enabled=False (native aten conv), timing + RssAnon.",
+  "Then run calibration B_p020_c1 x3 (expected historical: Q3O 3.888888888888889, prompt_tokens 2078, generated_tokens 156), 8 more samples incl. B_p112_c1 (360 s), then the supervisor for 384 (scripts/q3o_supervisor_v16q.py).",
+  "Cross-device comparison (analysis/q3o_cross_device.py), five-metric tables (analysis/wsb_five_metrics.py), blog pack, push, PR, clean-clone verify."
+ ],
+ "resume": {
+  "wsl_root": "/root/yue2-q3o-16q",
+  "activate": "source /root/yue2-q3o-16q/F_scripts/activate_q3o_8060s.sh",
+  "evaluator_root": "/root/yue2-q3o-16q/wsb_eval_rocm (rebuilt v14 identity: wsb_eval.py efb89042..., eval_worker.py 8482d261...; .venvs/metrics py3.12.11, .venvs/key py3.10.18)",
+  "rocma": "/root/yue2-q3o-16q/rocm101/venv (torch 2.14.0+rocm10.1.0, gfx1151 device wheels)",
+  "model": "/root/yue2-q3o-16q/model (hard-linked into wsb_eval_rocm/evaluation_models/hub/.../snapshots/26291f79...)",
+  "state": "/root/yue2-q3o-16q/state (evaluation_inputs_B.jsonl, eval_views/B/<slot>, scores/B/audio_manifest.jsonl + 384 MP3)",
+  "calibration_cmd": "python F_scripts/q3o_rocm_runner_v16q.py single --wsb-root $WSB_EVAL_ROOT --manifest /root/yue2-q3o-16q/state/scores/B/audio_manifest.jsonl --slots B_p020_c1 --repeat 3 --out /root/yue2-q3o-16q/F/calibration --tag b020c1_x3",
+  "diag_cmd": "bash /root/yue2-q3o-16q/run_diag.sh B_p020_c1",
+  "supervisor_cmd": "python F_scripts/q3o_supervisor_v16q.py --eval-root $WSB_EVAL_ROOT --scripts /root/yue2-q3o-16q/F_scripts --state /root/yue2-q3o-16q/state --out /root/yue2-q3o-16q/F/run --final-dir /root/yue2-q3o-16q/F",
+  "note": "WSL VM may be Stopped; it restarts on first wsl.exe call. Sync F/scripts (worktree) -> /root/yue2-q3o-16q/F_scripts before running (see scratch/q3o_sync.sh)."
+ }
+}

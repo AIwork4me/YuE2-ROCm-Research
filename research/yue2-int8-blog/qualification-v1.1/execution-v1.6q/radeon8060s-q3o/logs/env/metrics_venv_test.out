@@ -1,0 +1,19 @@
+=== python ===
+Python 3.12.11
+=== flash_attn import (AMD triton backend) ===
+flash_attn 2.8.3 from /root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/flash_attn/__init__.py
+spec True
+find_spec ok True
+=== torch via .pth ===
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+ImportError: cannot import name 'is_flash_attn_2_available' from 'transformers' (/root/yue2-q3o-16q/wsb_eval_rocm/.venvs/metrics/lib/python3.12/site-packages/transformers/__init__.py)
+torch 2.14.0+rocm10.1.0 hip 7.16.26385 cuda_avail True arch gfx1151
+transformers 4.57.6 numpy 2.2.6 accelerate 1.12.0 qwen_omni_utils 0.0.9 soundfile 0.13.1
+=== frozen verify_environment (metrics lock) ===
+verify_release OK 104 code files
+verify_environment PASS
+passed True python 3.12.11 errors ['torch: expected 2.9.1, found 2.14.0+rocm10.1.0', 'torchaudio: expected 2.9.1, found 2.11.0.3+rocm10.1.0', 'torchvision: expected 0.24.1, found 0.29.0a0+rocm10.1.0', 'triton: expected 3.5.1, found 3.8.0+git669b31ac.rocm10.1.0'] override ['torch', 'torchaudio', 'torchvision', 'triton']
+actual torch-family: {'torch': '2.14.0+rocm10.1.0', 'torchaudio': '2.11.0.3+rocm10.1.0', 'torchvision': '0.29.0a0+rocm10.1.0', 'triton': '3.8.0+git669b31ac.rocm10.1.0', 'flash-attn': '2.8.3'}
+=== q3o assets (model not yet linked; expect missing shards) ===
+verify_assets: Missing/corrupt evaluator asset: evaluation_models/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/26291f793822fb6be9555850f06dfe95f2d7e695/chat_template.json; run prepare --download

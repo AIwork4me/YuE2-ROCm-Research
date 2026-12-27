@@ -1,0 +1,9 @@
+--- MIOPEN_FIND_MODE=default ---
+MIOpen: Error [EvaluateInvokers] DESKTOP-IF0424E:/__w/rockrel/rockrel/rocm-libraries/projects/miopen/src/conv/solver_finders.cpp:535: Invalid elapsed time detected in EvaluateInvokers, failed conditio
+--- MIOPEN_FIND_MODE=FAST ---
+MIOPEN_FIND_MODE=FAST cudnn_enabled=True L=12000: conv OK; final shape (1, 128, 3000, 32); max|diff| vs cpu fp32 (slice) = 10.2253
+--- MIOPEN_FIND_MODE=FULL ---
+MIOpen Error: stoul
+RuntimeError: miopenStatusUnknownError
+--- cudnn disabled (native aten conv) ---
+MIOPEN_FIND_MODE=FAST cudnn_enabled=False L=12000: conv OK; final shape (1, 128, 3000, 32); max|diff| vs cpu fp32 (slice) = 0.0254

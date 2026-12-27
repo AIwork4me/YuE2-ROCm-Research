@@ -1,0 +1,360 @@
+2026-12-27T05:01:28Z OFFLINE INSTALL START
+0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/zipfile.py", line 1456, in testzip
+    while f.read(chunk_size):     # Check CRC-32
+  File "/usr/lib/python3.10/zipfile.py", line 946, in read
+    data = self._read1(n)
+  File "/usr/lib/python3.10/zipfile.py", line 1022, in _read1
+    data = self._decompressor.decompress(data, n)
+zlib.error: Error -3 while decompressing data: invalid stored block lengths
+BAD WHEEL /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_devel-10.1.0-py3-none-linux_x86_64.whl
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/zipfile.py", line 1456, in testzip
+    while f.read(chunk_size):     # Check CRC-32
+  File "/usr/lib/python3.10/zipfile.py", line 946, in read
+    data = self._read1(n)
+  File "/usr/lib/python3.10/zipfile.py", line 1022, in _read1
+    data = self._decompressor.decompress(data, n)
+zlib.error: Error -3 while decompressing data: invalid code lengths set
+BAD WHEEL /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_device_gfx1151-10.1.0-py3-none-linux_x86_64.whl
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.10/zipfile.py", line 1288, in __init__
+    self._RealGetContents()
+  File "/usr/lib/python3.10/zipfile.py", line 1355, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
+BAD WHEEL /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl
+wheel zip test done
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm-10.1.0.tar.gz (from rocm[device-gfx1151,libraries]==10.1.0)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_devel-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl
+ERROR: Wheel 'rocm-sdk-libraries' located at /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl is invalid.
+attempt 1 failed
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm-10.1.0.tar.gz (from rocm[device-gfx1151,libraries]==10.1.0)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_devel-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl
+ERROR: Wheel 'rocm-sdk-libraries' located at /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl is invalid.
+attempt 2 failed
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm-10.1.0.tar.gz (from rocm[device-gfx1151,libraries]==10.1.0)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_devel-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl
+ERROR: Wheel 'rocm-sdk-libraries' located at /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl is invalid.
+attempt 3 failed
+2026-12-27T05:02:11Z pip done; rocm-sdk init
+/mnt/c/Users/<user>/Desktop/YuE2_AMD/scratch/q3o_install_offline.sh: line 25: /root/yue2-q3o-16q/rocm101/venv/bin/rocm-sdk: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+2026-12-27T05:02:11Z OFFLINE INSTALL DONE
+2026-12-27T05:08:57Z OFFLINE INSTALL START
+0
+wheel zip test done
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm-10.1.0.tar.gz (from rocm[device-gfx1151,libraries]==10.1.0)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_devel-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_device_gfx1151-10.1.0-py3-none-linux_x86_64.whl
+Collecting rocm-bootstrap==0.3.0
+  Downloading rocm_bootstrap-0.3.0-py3-none-any.whl (30 kB)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torch-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torch[device-gfx1151]==2.14.0+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torchvision-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torchaudio-2.11.0.3+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/triton-3.8.0+git669b31ac.rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx1151-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx115x-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torchvision_device_gfx1151-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Collecting filelock (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0) (84.2.1)
+Collecting sympy>=1.13.3 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Collecting networkx>=2.5.1 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting jinja2 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec>=0.8.5 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting numpy (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Building wheels for collected packages: rocm
+  Building wheel for rocm (pyproject.toml): started
+  Building wheel for rocm (pyproject.toml): finished with status 'done'
+  Created wheel for rocm: filename=rocm-10.1.0-py3-none-any.whl size=32979 sha256=bdff74448aff5958f18f6ec2b4f4df24c0ef4825d1903534a738e7ac791b0554
+  Stored in directory: /root/.cache/pip/wheels/9b/5d/24/78d2b64ceccec88e5a6f5dfa8ba4bb08c602ade4b900bd7b02
+Successfully built rocm
+Installing collected packages: torchaudio, rocm-sdk-libraries, rocm-sdk-devel, rocm-sdk-core, mpmath, typing-extensions, triton, sympy, rocm-sdk-device-gfx1151, rocm-bootstrap, rocm, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision, amd-torch-device-gfx115x, amd-torch-device-gfx1151, amd-torchvision-device-gfx1151
+ERROR: Exception:
+Traceback (most recent call last):
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 110, in _run_wrapper
+    status = _inner_run()
+             ^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 103, in _inner_run
+    return self.run(options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/req_command.py", line 162, in wrapper
+    return func(self, options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/commands/install.py", line 735, in run
+    installed = install_given_reqs(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/__init__.py", line 86, in install_given_reqs
+    requirement.install(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/req_install.py", line 832, in install
+    install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 904, in install_wheel
+    _install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 747, in _install_wheel
+    file.save()
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 381, in save
+    shutil.copyfileobj(f, dest, blocksize)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/shutil.py", line 203, in copyfileobj
+    while buf := fsrc_read(length):
+                 ^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1017, in read
+    data = self._read1(n)
+           ^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1123, in _read1
+    self._update_crc(data)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1035, in _update_crc
+    raise BadZipFile("Bad CRC-32 for file %r" % self.name)
+zipfile.BadZipFile: Bad CRC-32 for file '_rocm_sdk_core/bin/rocgdb-py3.14'
+attempt 1 failed
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Collecting rocm==10.1.0 (from rocm[device-gfx1151,libraries]==10.1.0)
+  Using cached rocm-10.1.0-py3-none-any.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Requirement already satisfied: rocm-sdk-devel==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Requirement already satisfied: rocm-sdk-libraries==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_device_gfx1151-10.1.0-py3-none-linux_x86_64.whl
+Collecting rocm-bootstrap==0.3.0
+  Using cached rocm_bootstrap-0.3.0-py3-none-any.whl (30 kB)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torch-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torch[device-gfx1151]==2.14.0+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torchvision-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+Requirement already satisfied: torchaudio==2.11.0.3+rocm10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (2.11.0.3+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/triton-3.8.0+git669b31ac.rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx1151-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx115x-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torchvision_device_gfx1151-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Collecting filelock (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached filelock-4.7.0-py3-none-any.whl (250 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0) (84.2.1)
+Collecting sympy>=1.13.3 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Collecting networkx>=2.5.1 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting jinja2 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec>=0.8.5 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting numpy (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: rocm-sdk-core, mpmath, typing-extensions, triton, sympy, rocm-sdk-device-gfx1151, rocm-bootstrap, rocm, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision, amd-torch-device-gfx115x, amd-torch-device-gfx1151, amd-torchvision-device-gfx1151
+ERROR: Exception:
+Traceback (most recent call last):
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 110, in _run_wrapper
+    status = _inner_run()
+             ^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 103, in _inner_run
+    return self.run(options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/req_command.py", line 162, in wrapper
+    return func(self, options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/commands/install.py", line 735, in run
+    installed = install_given_reqs(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/__init__.py", line 86, in install_given_reqs
+    requirement.install(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/req_install.py", line 832, in install
+    install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 904, in install_wheel
+    _install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 747, in _install_wheel
+    file.save()
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 381, in save
+    shutil.copyfileobj(f, dest, blocksize)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/shutil.py", line 203, in copyfileobj
+    while buf := fsrc_read(length):
+                 ^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1017, in read
+    data = self._read1(n)
+           ^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1123, in _read1
+    self._update_crc(data)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1035, in _update_crc
+    raise BadZipFile("Bad CRC-32 for file %r" % self.name)
+zipfile.BadZipFile: Bad CRC-32 for file '_rocm_sdk_core/bin/rocgdb-py3.14'
+attempt 2 failed
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Collecting rocm==10.1.0 (from rocm[device-gfx1151,libraries]==10.1.0)
+  Using cached rocm-10.1.0-py3-none-any.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Requirement already satisfied: rocm-sdk-devel==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Requirement already satisfied: rocm-sdk-libraries==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_device_gfx1151-10.1.0-py3-none-linux_x86_64.whl
+Collecting rocm-bootstrap==0.3.0
+  Using cached rocm_bootstrap-0.3.0-py3-none-any.whl (30 kB)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torch-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torch[device-gfx1151]==2.14.0+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torchvision-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+Requirement already satisfied: torchaudio==2.11.0.3+rocm10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (2.11.0.3+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/triton-3.8.0+git669b31ac.rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx1151-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx115x-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torchvision_device_gfx1151-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Collecting filelock (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached filelock-4.7.0-py3-none-any.whl (250 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0) (84.2.1)
+Collecting sympy>=1.13.3 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Collecting networkx>=2.5.1 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting jinja2 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec>=0.8.5 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting numpy (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: rocm-sdk-core, mpmath, typing-extensions, triton, sympy, rocm-sdk-device-gfx1151, rocm-bootstrap, rocm, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision, amd-torch-device-gfx115x, amd-torch-device-gfx1151, amd-torchvision-device-gfx1151
+ERROR: Exception:
+Traceback (most recent call last):
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 110, in _run_wrapper
+    status = _inner_run()
+             ^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py", line 103, in _inner_run
+    return self.run(options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/cli/req_command.py", line 162, in wrapper
+    return func(self, options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/commands/install.py", line 735, in run
+    installed = install_given_reqs(
+                ^^^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/__init__.py", line 86, in install_given_reqs
+    requirement.install(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/req/req_install.py", line 832, in install
+    install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 904, in install_wheel
+    _install_wheel(
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 747, in _install_wheel
+    file.save()
+  File "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/pip/_internal/operations/install/wheel.py", line 381, in save
+    shutil.copyfileobj(f, dest, blocksize)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/shutil.py", line 203, in copyfileobj
+    while buf := fsrc_read(length):
+                 ^^^^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1017, in read
+    data = self._read1(n)
+           ^^^^^^^^^^^^^^
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1123, in _read1
+    self._update_crc(data)
+  File "/root/yue2-q3o-16q/rocm101/uv-python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1035, in _update_crc
+    raise BadZipFile("Bad CRC-32 for file %r" % self.name)
+zipfile.BadZipFile: Bad CRC-32 for file '_rocm_sdk_core/bin/rocgdb-py3.14'
+attempt 3 failed
+2026-12-27T05:10:52Z pip done; rocm-sdk init
+/mnt/c/Users/<user>/Desktop/YuE2_AMD/scratch/q3o_install_offline.sh: line 25: /root/yue2-q3o-16q/rocm101/venv/bin/rocm-sdk: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+2026-12-27T05:10:52Z OFFLINE INSTALL DONE
+2026-12-27T05:14:48Z OFFLINE INSTALL START
+0
+wheel zip test done
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Looking in links: /root/yue2-q3o-16q/rocm101/wheelhouse
+Collecting rocm==10.1.0 (from rocm[device-gfx1151,libraries]==10.1.0)
+  Using cached rocm-10.1.0-py3-none-any.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl
+Requirement already satisfied: rocm-sdk-devel==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Requirement already satisfied: rocm-sdk-libraries==10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/rocm_sdk_device_gfx1151-10.1.0-py3-none-linux_x86_64.whl
+Collecting rocm-bootstrap==0.3.0
+  Using cached rocm_bootstrap-0.3.0-py3-none-any.whl (30 kB)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torch-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torch[device-gfx1151]==2.14.0+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/torchvision-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl (from torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+Requirement already satisfied: torchaudio==2.11.0.3+rocm10.1.0 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (2.11.0.3+rocm10.1.0)
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/triton-3.8.0+git669b31ac.rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx1151-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torch_device_gfx115x-2.14.0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Processing /root/yue2-q3o-16q/rocm101/wheelhouse/amd_torchvision_device_gfx1151-0.29.0a0+rocm10.1.0-cp312-cp312-linux_x86_64.whl
+Collecting filelock (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached filelock-4.7.0-py3-none-any.whl (250 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0) (84.2.1)
+Collecting sympy>=1.13.3 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Collecting networkx>=2.5.1 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Collecting jinja2 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec>=0.8.5 (from torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting numpy (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.0a0+rocm10.1.0->torchvision[device-gfx1151]==0.29.0a0+rocm10.1.0)
+  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.14.0+rocm10.1.0->torch[device-gfx1151]==2.14.0+rocm10.1.0)
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: rocm-sdk-core, mpmath, typing-extensions, triton, sympy, rocm-sdk-device-gfx1151, rocm-bootstrap, rocm, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision, amd-torch-device-gfx115x, amd-torch-device-gfx1151, amd-torchvision-device-gfx1151
+Successfully installed MarkupSafe-3.0.4 amd-torch-device-gfx1151-2.14.0+rocm10.1.0 amd-torch-device-gfx115x-2.14.0+rocm10.1.0 amd-torchvision-device-gfx1151-0.29.0a0+rocm10.1.0 filelock-4.7.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 pillow-13.0.0 rocm-10.1.0 rocm-bootstrap-0.3.0 rocm-sdk-core-10.1.0 rocm-sdk-device-gfx1151-10.1.0 sympy-1.14.0 torch-2.14.0+rocm10.1.0 torchvision-0.29.0a0+rocm10.1.0 triton-3.8.0+git669b31ac.rocm10.1.0 typing-extensions-4.16.0
+2026-12-27T05:16:45Z pip done; rocm-sdk init
+Devel contents expanded to '/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_devel'
+torch 2.14.0+rocm10.1.0 hip 7.16.26385 cuda None
+torchvision 0.29.0a0+rocm10.1.0 torchaudio 2.11.0.3+rocm10.1.0 triton 3.8.0+git669b31ac.rocm10.1.0
+cuda_available True
+gpu AMD Radeon(TM) 8060S Graphics | arch gfx1151 | total_mem_GiB 102.919 | multi_processor_count 20
+mem_get_info free_GiB 100.245 total_GiB 102.919
+bf16 matmul ok 25.525577545166016
+2026-12-27T05:17:10Z OFFLINE INSTALL DONE

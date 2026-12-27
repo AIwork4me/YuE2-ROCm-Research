@@ -1,0 +1,7 @@
+decode bit-identical frozen vs sync-free: True
+prefill bit-identical: True
+frozen     decode(1 tok)    5.65 ms/layer -> x48 = 0.27 s/token | prefill(2078 tok)   115.7 ms/layer
+sync-free  decode(1 tok)    4.55 ms/layer -> x48 = 0.22 s/token | prefill(2078 tok)   105.7 ms/layer
+single expert on 1 token: 130 us
+trivial sync (.item()) overhead: 183 us
+tiny kernel launch (arange, no sync): 26 us

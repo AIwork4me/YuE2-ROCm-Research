@@ -1,0 +1,115 @@
+{
+ "schema": "yue2-v16q-gpu-preflight/1",
+ "recorded_utc": "2026-12-27T05:32:27Z",
+ "device": {
+  "name": "AMD Radeon(TM) 8060S Graphics",
+  "gcnArchName": "gfx1151",
+  "total_memory_bytes": 110508012339,
+  "total_memory_gib": 102.919,
+  "multi_processor_count": 20,
+  "is_integrated": 1,
+  "max_threads_per_multi_processor": 2048,
+  "l2_cache_size": 2097152
+ },
+ "executing_device_verified_radeon_8060s": true,
+ "gcnArchName": "gfx1151",
+ "hsa_override_gfx_version_set": null,
+ "tests": {
+  "1_bf16_gemm": {
+   "status": "PASS",
+   "shape": [
+    4096,
+    4096
+   ],
+   "mean_abs_rel_err_vs_fp32": 0.001409,
+   "finite": true,
+   "device": "cuda:0",
+   "dtype": "torch.bfloat16"
+  },
+  "2_bf16_sdpa": {
+   "status": "PASS",
+   "shape_qkv": [
+    [
+     1,
+     32,
+     2048,
+     128
+    ],
+    [
+     1,
+     8,
+     2048,
+     128
+    ],
+    [
+     1,
+     8,
+     2048,
+     128
+    ]
+   ],
+   "is_causal": true,
+   "enable_gqa": true,
+   "max_abs_diff_vs_fp32": 0.00823,
+   "finite": true
+  },
+  "3_moe_routing": {
+   "status": "PASS",
+   "exact_tie_at_k_boundary_selects_lowest_index": true,
+   "matches_float64_stable_sort_reference": true,
+   "deterministic_over_20_repeats": true,
+   "frozen_make_moe_forward_deterministic_over_10_runs": true,
+   "equals_torch_topk_set_when_no_ties": true,
+   "frozen_forward_vs_fp32_reference_max_abs_diff": 0.00177,
+   "frozen_forward_vs_fp32_reference_mean_rel_err": 0.003323,
+   "parity_gate_rel": 0.02,
+   "routing_variant": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES",
+   "router_dtype": "bfloat16",
+   "selected_experts_shape": [
+    64,
+    8
+   ]
+  },
+  "4_gpu_alloc_free": {
+   "status": "PASS",
+   "iterations": 8,
+   "per_iter_gib": 2.0,
+   "free_before_gib": 99.703,
+   "free_after_gib": 99.703
+  },
+  "5_cpu_gpu_transfer": {
+   "status": "PASS",
+   "bytes_each_way": 268435456,
+   "bit_exact_roundtrip": true,
+   "h2d_gbps": 0.75,
+   "d2h_gbps": 0.682,
+   "pageable": true
+  },
+  "6_long_sequence_attention": {
+   "status": "PASS",
+   "seq_len": 16384,
+   "heads_q": 32,
+   "heads_kv": 8,
+   "head_dim": 128,
+   "dtype": "bfloat16",
+   "causal_finite": true,
+   "noncausal_finite": true,
+   "peak_alloc_gib": 0.713
+  },
+  "7_consecutive_inference_stability": {
+   "status": "PASS",
+   "passes": 30,
+   "blocks": 12,
+   "seq_len": 4096,
+   "outputs_bit_identical_across_passes": true,
+   "final_output_finite": true,
+   "peak_alloc_gib": 0.161,
+   "free_before_gib": 99.671,
+   "free_after_gib": 99.566,
+   "memory_growth_gib": 0.105
+  }
+ },
+ "all_tests_pass": true,
+ "elapsed_seconds": 36.2,
+ "torch_cuda_available_only_is_not_sufficient": "each test above executed real kernels on the device"
+}

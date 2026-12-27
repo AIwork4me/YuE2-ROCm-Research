@@ -1,0 +1,17 @@
+{
+ "schema": "yue2-v16q-local-only-manifests/1",
+ "audio_manifest_jsonl": {
+  "path_alias": "alias:wsl-8060s/state/scores/B/audio_manifest.jsonl",
+  "sha256": "0d00346cc3ce871eddee73633ea43a6facaa019d1d2b5512d5af5706ce4d5363",
+  "rows": 384,
+  "kept_local_reason": "rows carry full control_prompt/reference_lyrics (evaluation targets); not published, hash recorded"
+ },
+ "evaluation_inputs_B_jsonl": {
+  "path_alias": "alias:wsl-8060s/state/evaluation_inputs_B.jsonl",
+  "sha256": "3a02eea640c925cdc1c3fab88cd259db61244142f0c59b4a67130846637df9e6",
+  "published": "analysis/inputs/evaluation_inputs_B.jsonl",
+  "historical_sha256_match": true
+ },
+ "historical_audio_manifest_sha256": "83e178ae9b180a0658d60afefcbbb74b2d1dbde221b1759804d5902656130492",
+ "note": "local audio_manifest.jsonl differs from the historical file only in absolute audio_path prefixes (remap table above); every row's id/seed/clip_id/target/audio_sha256 is identical (384/384 verified against the frozen weights)"
+}

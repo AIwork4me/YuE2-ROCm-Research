@@ -1,0 +1,33 @@
+{
+ "schema": "yue2-v16q-q3o-placement-verification/1",
+ "recorded_utc": "2026-12-27T06:26:17Z",
+ "placement_mode": "resident",
+ "resident_layers": 48,
+ "streamed_layers": [],
+ "cpu_offload": false,
+ "disk_offload": false,
+ "n_moe_layers": 48,
+ "n_moe_layers_all_experts_and_dense_on_gpu": 48,
+ "n_moe_blocks_frozen_deterministic_forward": 48,
+ "all_parameters_bfloat16": true,
+ "tensor_device_totals_bytes": {
+  "cuda": 62368828488,
+  "cpu": 0,
+  "meta": 0,
+  "other": 0
+ },
+ "timeline_peak": {
+  "gpu_allocated_bytes": 62369078784,
+  "gpu_reserved_bytes": 62499323904,
+  "gpu_used_bytes": 65294402355,
+  "VmRSS_kB": 10098908,
+  "VmHWM_kB": 10112824
+ },
+ "host_mem_after_load": {
+  "VmHWM": 10112824,
+  "VmRSS": 5232880,
+  "VmSwap": 0
+ },
+ "gpu": "AMD Radeon(TM) 8060S Graphics",
+ "gcn_arch": "gfx1151"
+}

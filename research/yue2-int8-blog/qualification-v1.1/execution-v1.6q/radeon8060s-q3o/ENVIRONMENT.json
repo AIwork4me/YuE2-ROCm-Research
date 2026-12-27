@@ -1,0 +1,144 @@
+{
+ "schema": "yue2-v16q-environment/1",
+ "recorded_utc": "2026-12-27T05:32:27Z",
+ "wsl2": {
+  "uname": "Linux DESKTOP-IF0424E 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"",
+  "dev_dxg": "crw-rw-rw- 1 root root 10, 258 Dec 27 04:26 /dev/dxg",
+  "wsl_lib": "libd3d12.so\nlibd3d12core.so\nlibdxcore.so",
+  "amd_wsl_driver_dir": "amdwin-u0197030.inf_amd64_019970e22532eb68\namdwin-u0197030.inf_amd64_019970e22532eb68.ini\nu0197030.inf_amd64_b66dc4ad076b5324\nu0197030.inf_amd64_b66dc4ad076b5324.ini",
+  "dxcore_lib": "",
+  "meminfo": {
+   "MemTotal_kB": 63594156,
+   "MemAvailable_kB": 62094240,
+   "Cached_kB": 59794212,
+   "SwapTotal_kB": 16777216,
+   "SwapFree_kB": 16777012
+  },
+  "free": "total        used        free      shared  buff/cache   available\nMem:            60Gi       849Mi       915Mi       2.0Mi        58Gi        59Gi\nSwap:           16Gi       0.0Ki        15Gi",
+  "df_root": "/dev/sdd       1007G  128G  828G  14% /",
+  "python": "3.12.16",
+  "python_executable": "alias:wsl-8060s/yue2-q3o-16q/rocm101/venv/bin/python",
+  "cpu": "CPU(s):                                  32\nModel name:                              AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "wslconfig_present": false,
+  "env_rocm": {},
+  "hsa_override_gfx_version": null,
+  "torch": {
+   "version": "2.14.0+rocm10.1.0",
+   "hip": "7.16.26385",
+   "cuda": null,
+   "cxx11abi": true,
+   "file": "alias:wsl-8060s/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/torch/__init__.py"
+  },
+  "gpu": {
+   "name": "AMD Radeon(TM) 8060S Graphics",
+   "gcnArchName": "gfx1151",
+   "total_memory_bytes": 110508012339,
+   "total_memory_gib": 102.919,
+   "multi_processor_count": 20,
+   "is_integrated": 1,
+   "max_threads_per_multi_processor": 2048,
+   "l2_cache_size": 2097152
+  },
+  "mem_get_info": {
+   "free_bytes": 107559395328,
+   "total_bytes": 110508012339,
+   "free_gib": 100.172,
+   "total_gib": 102.919
+  },
+  "cuda_available": true,
+  "device_count": 1,
+  "sdpa_backends": [
+   "flash",
+   "mem_efficient",
+   "math",
+   "cuda"
+  ],
+  "rocminfo_gfx": "",
+  "rocm_sdk_version": "",
+  "hipcc": "",
+  "mapped_rocm_libs": [
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libamd.so.3",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libcamd.so.3",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libccolamd.so.3",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libcholmod.so.5",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libcolamd.so.3",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/librocm-openblas.so.0",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/host-math/lib/libsuitesparseconfig.so.7",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamd_comgr.so.3",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamd_smi.so.27",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhipfile.so.0",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhiprtc.so.7",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-amd-aqlprofile64.so.1",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocdxg.so.1",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocm-core.so.1",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocm_kpack.so.0",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocprofiler-register.so.0",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocprofiler-sdk-roctx.so.1",
+   "/root/yue2-q3o-16q/rocm101/venv/lib/python3.12/site-packages/_rocm_sdk_core/lib/librocprofiler-sdk.so.1"
+  ],
+  "windows": {
+   "gpu_controllers": [
+    {
+     "name": "GameViewer Virtual Display Adapter",
+     "pnp_device_id": "ROOT\\DISPLAY\\0000",
+     "driver_date": "02/28/2026 08:00:00",
+     "adapter_ram_bytes": null,
+     "driver_version": "15.6.5.199",
+     "status": "OK"
+    },
+    {
+     "name": "AMD Radeon(TM) 8060S Graphics",
+     "pnp_device_id": "PCI\\VEN_1002&DEV_1586&SUBSYS_17141043&REV_C1\\4&35FE04F8&0&0041",
+     "driver_date": "12/15/2025 08:00:00",
+     "adapter_ram_bytes": 4293918720,
+     "driver_version": "32.0.22032.6002",
+     "status": "OK"
+    }
+   ],
+   "wsl_version": "WSL Hr,g: 2.7.10.0\r\n\r\n\u532d8hHr,g: 6.18.33.2-2\r\n\r\nWSLg Hr,g: 1.0.73.2\r\n\r\nMSRDC Hr,g: 1.2.6676\r\n\r\nDirect3D Hr,g: 1.611.1-81528511\r\n\r\nDXCore Hr,g: 10.0.26100.1-240331-1435.ge-release\r\n\r\nWindows: 10.0.26300.10251",
+   "physical_disks": {
+    "media": "SSD",
+    "friendly": "KBG60ZNS1T02 KIOXIA",
+    "size_gb": 953.9,
+    "bus": "NVMe"
+   },
+   "os": {
+    "build": "26300",
+    "version": "10.0.26300",
+    "caption": "Microsoft Windows 11 \u5bb6\u5ead\u7248 \u4e2d\u6587\u7248",
+    "total_physical_gb": 123.65,
+    "free_physical_gb": 38.66,
+    "commit_total_gb": 131.4
+   },
+   "recorded_utc": "2026-12-27T05:28:46Z",
+   "wslconfig": "ABSENT (WSL defaults: memory=50% of host RAM)",
+   "system": {
+    "threads": 32,
+    "cores": 16,
+    "manufacturer": "ASUS",
+    "model": "ProArt PX13 HN7306EA",
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S          "
+   },
+   "disk_c": {
+    "free_gb": 102.5,
+    "used_gb": 820.1
+   },
+   "schema": "yue2-v16q-windows-environment/1",
+   "gpu_memory_counters_bytes": {},
+   "wsl_distributions": "NAME          STATE           VERSION\r\n\r\n* Ubuntu2204    Running         2"
+  },
+  "preflight_summary": {
+   "1_bf16_gemm": "PASS",
+   "2_bf16_sdpa": "PASS",
+   "3_moe_routing": "PASS",
+   "4_gpu_alloc_free": "PASS",
+   "5_cpu_gpu_transfer": "PASS",
+   "6_long_sequence_attention": "PASS",
+   "7_consecutive_inference_stability": "PASS"
+  }
+ },
+ "scope": "Q3O evaluation device (Radeon 8060S); not the YuE2 generation device"
+}
