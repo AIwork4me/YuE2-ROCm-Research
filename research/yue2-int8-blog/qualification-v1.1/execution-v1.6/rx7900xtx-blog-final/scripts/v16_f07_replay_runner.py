@@ -224,7 +224,10 @@ def main():
             patch_mode = "module_proxy"
         try:
             nwin = min(INSTR_STEPS, nsteps - WARMUP_STEPS)
-            g2 = GraphAR(rt.model, [prefix], max_tokens=len(seq) + 2, capture=True)
+            # IMPORTANT: capture=False (eager decode) is required so the Python wrappers
+            # (timed_quant / timed_linear) are actually invoked. In the graph-replayed timed
+            # pass the CUDA graph replays kernels opaquely with no Python hooks.
+            g2 = GraphAR(rt.model, [prefix], max_tokens=len(seq) + 2, capture=False)
             _ = g2.prefill()
             torch.cuda.synchronize()
             q_step_sums, g_step_sums = [], []

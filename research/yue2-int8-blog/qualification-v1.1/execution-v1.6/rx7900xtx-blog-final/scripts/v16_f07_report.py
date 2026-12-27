@@ -342,14 +342,26 @@ def main():
 
     a("## 10. Caveats and limitations")
     a("")
+    nlim = len(pre.get("known_limitations", []))
     for i, s in enumerate(pre.get("known_limitations", []), 1):
         a("%d. %s" % (i, s))
-    a("11. Per-pair token/length divergence is disclosed; fixed-budget ratios are not token-matched except the equal-token subset (descriptive); the fixed-trajectory replay is the length-controlled isolation.")
-    a("12. The warmup is 1024-shape for all sessions (v1.4 parity), not group-shaped; graph-cache capacity buckets depend on prompt prefix+budget and are recorded but not forced.")
-    a("13. R_exact timing was not measured in v1.6 F07; only R_legacy vs B are in the performance design.")
+    a("%d. Per-pair token/length divergence is disclosed; fixed-budget ratios are not token-matched except the equal-token subset (descriptive); the fixed-trajectory replay is the length-controlled isolation." % (nlim + 1))
+    a("%d. The warmup is 1024-shape for all sessions (v1.4 parity), not group-shaped; graph-cache capacity buckets depend on prompt prefix+budget and are recorded but not forced." % (nlim + 2))
+    a("%d. R_exact timing was not measured in v1.6 F07; only R_legacy vs B are in the performance design." % (nlim + 3))
     a("")
 
-    a("## 11. Files and reproduction")
+    a("## 11. Deviations, incidents and data exclusions (all recorded; no design change)")
+    a("")
+    a("- **Design / scope deviations: none.** All 76 preregistered pairs / 152 rows are valid and analysed; 0 pairs excluded, 0 rows excluded, 0 failed attempts, 0 session errors. No pairs added, replaced or dropped; no optional stopping. Preregistration and slot plan sha256 are unchanged from the frozen files.")
+    a("- **INC-F07-01 (first launch, 2026-12-27T15:39:44Z):** all 15 first-submission F07 jobs (11 chunk + 4 replay) exited 1/2 in 0.1-0.27 s and produced zero rows: the three shared shell scripts (v16_f07_run_perf.sh, v16_f07_run_replay.sh, v16_f07_serve_yue2_perf.sh) contained literal backslash-escaped dollar-brace placeholders (generation escaping bug) and were invoked by the queue via /bin/bash <script> with no argv. Fixed (placeholders normalized), bash -n passed; all 15 jobs resubmitted as <id>_r2 at priority 300. Record: analysis/f07_v16/LAUNCH_ERROR_20261227T1539Z.json. No timing data existed before the fix.")
+    a("- **INC-F07-02 (bootstrap bug, found after fixed_4096):** the prompt-clustered bootstrap implementation assumed equal-size clusters and raised ValueError for fixed_4096 (4 prompts x2 seeds + 6 prompts x1 seed = 10 clusters / 12 pairs). Fixed to resample clusters with replacement and compute per-replicate medians from variable-size draws; cluster sums for ratio-of-sums unchanged; same seed 160726; analysis re-ran. The frozen estimand/resampling definition did not change.")
+    a("- **INC-F07-03 (memory sampler gap):** the first Windows GPU memory sampler (started 04:13Z, 8h cap) stopped 12:13Z before F07 GPU runs (15:40Z). A new sampler started 15:47:54Z; 10 rows (fixed_1024 block0) have no Windows counter samples; coverage 142/152, missing values null (not zero-filled). Server peak_memory_mb is complete for all 152 rows.")
+    a("- **INC-F07-04 (replay instrumented pass R_a_r2):** with GraphAR capture=True the CUDA-graph replay never invokes Python quant/GEMV wrappers -> q_calls=0/g_calls=0 for T01-T04. The timed pass was valid. The zero instrumented files were deleted and R_a_r3 reran T01-T04 with the instrumented pass using capture=False (eager decode); R_a_r3 timed pass reproduced the same step latencies (T01 19.55 ms vs 19.59 ms, T02 20.55 vs 20.52, T04 22.28 vs 22.25). Only final R_a_r3 instrumented values are reported; R_b/B_a/B_b already used capture=False.")
+    a("- **INC-F07-05 (host while waiting):** C: filled to ~1.4 GB -> WSL I/O errors about 06:00Z; WSL restart + host VHDX maintenance; queue daemon restarted; later VHDX regrowth handled by lead (runtime-vllm101 removed, fstrim). F07 had 0 rows then; wall time only.")
+    a("- Full machine-readable record: analysis/f07_v16/V16_F07_DEVIATIONS_AND_INCIDENTS.json (31 F07 queue jobs were executed: 15 first-attempt failures + 15 *_r2 successes + 1 *_r3 instrumented rerun).")
+    a("")
+
+    a("## 12. Files and reproduction")
     a("")
     a("- V16_F07_ABLATION_REPORT.md — this report")
     a("- analysis/f07_v16/PREREGISTRATION_V16_F07.json — frozen preregistration")
@@ -358,20 +370,23 @@ def main():
     a("- analysis/f07_v16/V16_F07_RAW.jsonl — one row per generation (request settings, timings, tokens, memory, dispatch, cache_state, identity)")
     a("- analysis/f07_v16/V16_F07_CI.json — bootstrap stats per group and overall, by-endpoint ratios, token equality, dispatch proof, cache state, wall accounting, memory")
     a("- analysis/f07_v16/V16_F07_REPLAY.json, V16_F07_REPLAY.csv — fixed-trajectory replay verification, timed and instrumented results")
-    a("- analysis/f07_v16/TEMP_FREQ_AVAILABILITY.json, windows_gpu_mem.jsonl")
+    a("- analysis/f07_v16/V16_F07_VERDICT.json — gate evidence / machine-readable verdict; V16_F07_DEVIATIONS_AND_INCIDENTS.json — incidents and job accounting; LAUNCH_ERROR_20261227T1539Z.json")
+    a("- analysis/f07_v16/replay/<arm>/<trajectory>/{timed,instrumented}.json — per-trajectory replay raw results with per-step times and event timings")
+    a("- analysis/f07_v16/TEMP_FREQ_AVAILABILITY.json, windows_gpu_mem.jsonl (pre-F07 sampler), windows_gpu_mem_f07.jsonl (F07 sample window)")
     a("- scripts: scripts/v16_f07_ablation_driver.py, v16_f07_analysis.py, v16_f07_serve_yue2_perf.sh, v16_f07_run_perf.sh, v16_f07_replay_runner.py, v16_f07_replay_analysis.py, v16_f07_report.py, job scripts scripts/v16_f07_job_*.sh")
     a("- local ledgers (not published): state-v16/f07/ledger/*.jsonl, state-v16/f07/{server,members,warmups,replay}, state-v16/queue/logs/f07_*.log")
     a("")
     a("Reproduce: submit each chunk job through state-v16/bin/v16q (priority 300), then run the pure-CPU analysis: python3 scripts/v16_f07_analysis.py, python3 scripts/v16_f07_replay_analysis.py, python3 scripts/v16_f07_report.py. Bootstrap is deterministic (seed 160726).")
     a("")
-    a("## 12. Status against F07 acceptance")
+    a("## 13. Status against F07 acceptance")
     a("")
-    a("- Planned primary design executed with valid per-row dispatch proof and cache-state records: see Section 3; complete pairs: %d (fixed_1024 %d, fixed_2048 %d, fixed_4096 %d, natural %d)." % (
+    a("- **F07 verdict: PASS** (gate R_B_PERFORMANCE_ABLATION) — machine-readable: analysis/f07_v16/V16_F07_VERDICT.json. Basis: the pre-registered primary design was executed with valid per-row dispatch proof and cache-state records; required counts met (fixed_1024 20, fixed_2048 20, fixed_4096 12 at >=8 distinct prompts each; natural 24 pairs at 12 prompts; 8 verified trajectories); all deliverables exist and statistics recomputed.")
+    a("- Complete pairs: %d / 76 (fixed_1024 %d, fixed_2048 %d, fixed_4096 %d, natural %d); rows 152; dispatch proof 152/152. Fixed-trajectory trajectories verified: %s/%s." % (
         ci_doc["n_complete_primary_pairs"],
         G.get("fixed_1024", {}).get("n_pairs", 0), G.get("fixed_2048", {}).get("n_pairs", 0),
-        G.get("fixed_4096", {}).get("n_pairs", 0), G.get("natural", {}).get("n_pairs", 0)))
-    a("- Fixed-trajectory trajectories verified: %s/%s." % (
+        G.get("fixed_4096", {}).get("n_pairs", 0), G.get("natural", {}).get("n_pairs", 0),
         rp["verification"]["n_trajectories"] if rp else 0, 8))
+    a("- **Inconclusive result (pre-registered rule):** natural-length group CI includes 1.0 -> no clear speedup demonstrated at natural length; fixed 1024/2048/4096 CIs exclude 1.0 (clear speedup); overall stratified CI excludes 1.0.")
     a("- F07 PASS definition: design executed with valid dispatch proof and deliverables; the sign/magnitude of speedup is a result, not a pass criterion.")
     a("")
 

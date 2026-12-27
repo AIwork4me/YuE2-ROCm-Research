@@ -1,0 +1,58 @@
+{
+ "schema": "yue2-v16-f05-gate-verdicts/1",
+ "recorded_utc": "2026-12-27T15:50:00Z",
+ "workstream": "F05",
+ "owner": "f05-asr",
+ "gates": {
+  "ASR_BATCH_CAUSAL_EXPERIMENT": {
+   "verdict": "PASS",
+   "statement": "WSB_ROCM_ASR_BATCH=1,2,4,8 were actually executed in the same RX7900XTX/full-v1.4-worker environment on the original p065 8-candidate diagnostic set (focus8) and extended: outer vs inner separated; B8 focus8 + B8 p065_orig8 executed; formal anomaly set inner1 (A_I1_full, 50/50 D exact) plus a lead-approved exploratory inner8 (length-ordered robust). Inner batch is a real causal knob for greedy transcripts (7/8 focus8 slots change at each of inner2/4/8) but inner batch 8 does NOT reproduce the historical W7900D H ledger (h_triple_exact 0/8 focus8, 0/8 p065_orig8, 4/31 anomaly31 in exploratory A8).",
+   "evidence": [
+    "F/analysis/f05_v16/stage_summaries/B_small.json, B_b8.json",
+    "F/analysis/f05_v16/tables/stageB_batch_matrix.csv, stageB_first_divergence_vs_B1.csv",
+    "F/analysis/f05_v16/tables/stageA_anomaly_set.csv, stageA8_exploratory.csv",
+    "F/analysis/f05_v16/results/B1_focus8_i1.json ... B8_focus8_i8.json, B8_p065_orig8_i8.json, A_I1_full.json, A_I8_len_ordered_robust_exploratory.json",
+    "state-v16/queue/logs/f05_v16_stageB_small.log, f05_v16_stageB_b8.log, f05_v16_stageA.log, f05_v16_stageA8_robust.log"
+   ],
+   "numbers": {
+    "B1_D_exact": "8/8",
+    "B2_changed_vs_B1": "7/8",
+    "B4_changed_vs_B1": "7/8",
+    "B8_changed_vs_B1": "7/8",
+    "B8_H_metric_exact": "0/8",
+    "B8_H_triple_exact": "0/8",
+    "OUTER1_INNER8_equals_B1": "8/8",
+    "OUTER4_INNER8_equals_B4": "8/8",
+    "A_I1_D_exact": "50/50",
+    "A8_exploratory_anomaly31_changed": "23/31",
+    "A8_exploratory_anomaly31_H_triple_exact": "4/31"
+   },
+   "limits": "Historical W7900D host absent; H's evaluator env/working state not preserved; batch8 does not reproduce H. A_I8_full pre-registered-order NOT_COMPLETED (timeout budget); exploratory A8 is not confirmatory. See DEVIATIONS_V16_F05.json and report §5,§7,§8."
+  },
+  "ASR_ENVIRONMENT_ISOLATION": {
+   "verdict": "PASS",
+   "statement": "16 fresh-process single-variable/interaction conditions on B_p065_c1 isolated OMP_NUM_THREADS as the sufficient+necessary variable for the E1 (59.0211%) -> D1 (51.2476%) difference. probe_env + OMP_NUM_THREADS=8 alone returns D1 exact (per/edits/hyp/tokens/text sha) and validates 8/8 D_exact on the pre-registered independent holdout8. FLASH_ATTENTION_TRITON_AMD_ENABLE, HF_HOME, TRITON_CACHE_DIR, TORCHINDUCTOR_CACHE_DIR, MIOPEN_USER_DB_PATH, all cache paths, worker vars and torch.use_deterministic_algorithms(True) have no effect. attn_implementation sdpa in all conditions; torch threads 12 (OMP unset) vs 8. Mechanism: OMP changes torch-CPU STFT log-mel feature at ~1e-7 (26/4,236,672 bf16 elements differ) while prompt/masks/decoded waveform are identical; first greedy divergence at token 101 (margin 0.0 vs 0.25).",
+   "evidence": [
+    "F/analysis/f05_v16/results/E0_probe_p065.json ... E_OMP8_FLASH_DET.json (16 conditions)",
+    "F/analysis/f05_v16/tables/stageE_env_isolation.csv, stageE_first_divergence_vs_E0.csv",
+    "F/analysis/f05_v16/tables/stageV_validation.csv, VALIDATION_DECISION.json",
+    "F/analysis/f05_v16/cpu_feature_omp_test.json",
+    "F/analysis/f05_v16/tables/stageR_reproduction.csv"
+   ],
+   "numbers": {
+    "E0_probe_per_pct": 59.02111324376199,
+    "E_OMP8_per_pct": 51.24760076775432,
+    "E_OMP8_D_exact": true,
+    "E_FLASH_D_exact": false,
+    "FULL_NO_OMP_D_exact": false,
+    "FULL_NO_FLASH_D_exact": true,
+    "V_MIN_holdout8_D_exact": "8/8",
+    "torch_threads_probe": 12,
+    "torch_threads_omp8": 8,
+    "attn_implementation": "sdpa (all conditions)"
+   },
+   "limits": "OMP screen is one candidate (B_p065_c1) + independent 8-slot holdout validation, not the full 31/50. Whether the historical W7900D used different OMP is unknown; no cross-platform causal claim. See report §3,§4,§8."
+  }
+ },
+ "notes": "Verdicts are recommendations from the F05 owner for the two F05 gates in F/PREREGISTRATION_V16.json::final_gate_names. F05 report: F/V16_F05_ASR_REPORT.md; prereg sha a47baa46...; deviations: F/analysis/f05_v16/DEVIATIONS_V16_F05.json."
+}

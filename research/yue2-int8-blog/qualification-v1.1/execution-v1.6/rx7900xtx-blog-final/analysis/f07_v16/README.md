@@ -22,3 +22,7 @@ v16_f07_replay_analysis.py, v16_f07_report.py, v16_f07_job_*.sh.
 
 Local state (not published): state-v16/f07/{ledger,server,members,warmups,replay};
 queue logs: state-v16/queue/logs/f07_*.log.
+
+## FINAL STATUS (2026-12-28)
+
+F07 PASS: all 76 pairs / 152 rows valid; fixed_1024 20, fixed_2048 20, fixed_4096 12, natural 24; 8 fixed-trajectory replays verified. See ../V16_F07_ABLATION_REPORT.md and V16_F07_VERDICT.json; deviations/incidents in V16_F07_DEVIATIONS_AND_INCIDENTS.json. Additional files: V16_F07_VERDICT.json, V16_F07_DEVIATIONS_AND_INCIDENTS.json, LAUNCH_ERROR_20261227T1539Z.json, replay/, windows_gpu_mem_f07.jsonl.

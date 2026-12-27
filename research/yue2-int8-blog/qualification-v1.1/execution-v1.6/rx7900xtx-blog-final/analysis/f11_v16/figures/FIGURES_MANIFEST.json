@@ -1,14 +1,14 @@
 {
   "schema": "yue2-v16-f11-foundational-figures-manifest/1",
-  "created_utc": "2026-12-27T04:28:59Z",
+  "created_utc": "2026-12-27T15:58:09Z",
   "campaign": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
-  "scope": "F11 v1.6 data figures: foundational 2, 3, 4, 12 (round 1) + mechanistic/accounting 1, 5, 6, 7, 8 (round 2); four-metric WSB scope only; Q3O CANCELLED_BY_USER; no new measurement; no threshold changed.",
+  "scope": "F11 v1.6 data figures: foundational 2,3,4,12; mechanistic/accounting 1,5,6,7,8; F04 VAE 9,10,11 \u2014 12 figures; four-metric WSB scope only; Q3O CANCELLED_BY_USER; no new measurement; no threshold changed.",
   "owner": "F11 data-figures (f10-metrics extension)",
   "root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
   "figures_dir": "analysis/f11_v16/figures",
   "chart_data_dir": "analysis/f11_v16/chart_data",
   "script": "analysis/f11_v16/figures/plot_f11_foundational.py",
-  "run_command": "source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh && cd /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final && python3 analysis/f11_v16/figures/plot_f11_foundational.py && python3 analysis/f11_v16/figures/plot_f11_mechanistic.py",
+  "run_command": "source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh && cd /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final && python3 analysis/f11_v16/figures/plot_f11_foundational.py && python3 analysis/f11_v16/figures/plot_f11_mechanistic.py && python3 analysis/f11_v16/figures/plot_f11_vae.py",
   "environment": {
     "python": "3.12.3",
     "numpy": "2.5.3",
@@ -43,7 +43,19 @@
     "analysis/f02_v16/compare_B0_B1.json": "a5f75d752f8f2aef367d8394b01f9b85273123076db7761582ea3d5ad5daa65a",
     "analysis/f02_v16/compare_R_B1.json": "f63ec302e72223fac45d195e19a36a25b016deffd8a498ff1117439e37409414",
     "analysis/f02_v16/top1_tie_audit.json": "a7bb8d03597d218f2373ab26a32060ac0297ba6dfff8394206de9735b930aef2",
-    "GRAPH_REPLAY_EVENTS.jsonl": "fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831"
+    "GRAPH_REPLAY_EVENTS.jsonl": "fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831",
+    "analysis/f04_vae_v16/V16_F04_SUMMARY.json": "a19059725e2b9c45364be67a8390d3877ff008503700778bf07b6363ae47d70e",
+    "analysis/f04_vae_v16/VAE_NUMERICS_V16.json": "099ed7d2093a2b0f14e6e6ba1661a247433a145e6c2155355104d0f5b21c2152",
+    "analysis/f04_vae_v16/VAE_BOUNDARY_TESTS_V16.json": "b8f5b37b49f5f66b32b389034e5afe5045403c393408e1e8a5f88dc3c00a6883",
+    "analysis/f04_vae_v16/VAE_TIMING_RAW_V16.csv": "acdcdfddd5c89e78a75f629b612b2bdf73ddf511286ef29db7def4b45c4da2c5",
+    "analysis/f04_vae_v16/VAE_TIMING_SUMMARY_V16.json": "5b648bb6572c2c063612f23e6253c9f8029900d178a43ee3e8e1f0838f6a5a9d",
+    "analysis/f04_vae_v16/VAE_REPEATABILITY_V16.json": "26a887ae1b316d80a45db71e8d61c04741bbe32a11af7ba014ee0563775fce4f",
+    "analysis/f04_vae_v16/V1_IDENTITY_CHECK.json": "efa7e73e3a8b606f505d610a74016505eaf1c152ffc88fd93118452537255599",
+    "analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json": "a1fd5cea038a09062f1cc37dccf65732224b831c8f7f63c29c63eaa81432a2e9",
+    "analysis/f04_vae_v16/PREREGISTRATION_V16_F04.json": "73fd9446b22abe652e242474364f501c4364f7b35a9156de717b9ae1036462e5",
+    "analysis/f04_vae_v16/PREREGISTRATION_V16_F04_ADDENDUM_1.json": "e45f45ba82d1913de570c06a68260a49f1deb08fd8ebacd849837bd2da293b88",
+    "V16_F04_VAE_REPORT.md": "8d588ccf5be0656f35faa6201d98f1ef6d4bde19f266edf969e1b08e8139d114",
+    "vae_tolerance.json": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7"
   },
   "figures": [
     {
@@ -384,6 +396,145 @@
       "caveat": "Strict canonical np.argmax; 105 equal-max ties; tie-aware 0.988553 still <0.99; no sampling CI; 1024-step context windows; step 210 is a top_rows/argpartition artifact, not strict top1."
     },
     {
+      "figure_number": 9,
+      "id": "fig09_vae_numerics_thresholds",
+      "title": "Figure 9 \u2014 VAE numerics: V1 vs V0 on the same latent bytes against inherited thresholds \u2014 51/51 PASS",
+      "question": "Does V1 fast-path VAE reproduce V0 outputs within the inherited numeric thresholds, and is bit-level identity claimed?",
+      "png": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.png",
+      "svg": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        7125,
+        3397
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig09_numeric_per_input.csv",
+        "analysis/f11_v16/chart_data/fig09_numeric_threshold_margins.csv",
+        "analysis/f11_v16/chart_data/fig09_boundary_tests.csv",
+        "analysis/f11_v16/chart_data/fig09_pcm24_mismatch.csv",
+        "analysis/f11_v16/chart_data/fig09_summary.csv",
+        "analysis/f11_v16/chart_data/fig09_summary.json"
+      ],
+      "n": {
+        "inputs": 51,
+        "real": 48,
+        "boundary": 3,
+        "pass": 51,
+        "threshold_metrics": 8
+      },
+      "units": "8 numeric metric units; worst normalized margin = value/limit or limit/value (\u22641 = PASS)",
+      "error_bars": "not applicable \u2014 deterministic census of 51 inputs; no sampling interval",
+      "evaluator_identity": "deterministic VAE numeric comparison V1 vs V0 on identical latent bytes; no LLM/ASR evaluator; thresholds inherited verbatim from v1.4 vae_tolerance.json sha256 87a29d\u2026",
+      "sources": [
+        "F/analysis/f04_vae_v16/VAE_NUMERICS_V16.json",
+        "F/analysis/f04_vae_v16/VAE_BOUNDARY_TESTS_V16.json",
+        "F/analysis/f04_vae_v16/V16_F04_SUMMARY.json",
+        "F/V16_F04_VAE_REPORT.md",
+        "v1.4 environment/vae_tolerance.json (sha256 87a29d\u2026)"
+      ],
+      "notes": [
+        "51/51 inputs pass all 8 inherited numeric gates (48 real + 3 boundary 1023/1024/1025)",
+        "worst normalized gate = SNR 0.733 (109.11 dB vs \u226580, B_p092_c1); next max_abs_error 0.382 (1.908e-4 vs \u22645e-4, B_p090_c0)",
+        "PCM24 bit-equal 0/51 and FP32 bit-equal 0/51; PCM24 mismatch fraction median 0.651 (0.457\u20130.742); max |LSB24| 1600",
+        "VAE_NUMERICS=PASS but VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN because inherited pcm24_rule is not satisfied"
+      ],
+      "caption": "Figure 9. VAE numerics: V1 vs V0 on identical latent bytes, n=51 (48 real + boundary 1023/1024/1025). All 51 pass the 8 inherited numeric gates; worst normalized gate SNR 0.733 (109.11 dB vs >=80, B_p092_c1). PCM24 bit-equal 0/51. VAE_NUMERICS=PASS; VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN (inherited pcm24_rule not satisfied).",
+      "caveat": "Deterministic census, no CI; PASS is numeric-only; PCM24 not bit-identical (0/51) so the inherited pcm24_rule is not satisfied; no clean qualification claim."
+    },
+    {
+      "figure_number": 10,
+      "id": "fig10_vae_timing_speedup",
+      "title": "Figure 10 \u2014 VAE timing and repeatability: V1 fast path vs V0 default on 48 real latents (14.60\u00d7 steady-state speedup)",
+      "question": "How large is the V1 speedup over V0 across the 48 real latents and boundary cases, and is repeatability established?",
+      "png": "analysis/f11_v16/figures/fig10_vae_timing_speedup.png",
+      "svg": "analysis/f11_v16/figures/fig10_vae_timing_speedup.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        6312,
+        3463
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig10_timing_per_latent.csv",
+        "analysis/f11_v16/chart_data/fig10_timing_summary.csv",
+        "analysis/f11_v16/chart_data/fig10_timing_summary.json",
+        "analysis/f11_v16/chart_data/fig10_timing_boundary.csv",
+        "analysis/f11_v16/chart_data/fig10_repeatability_summary.csv",
+        "analysis/f11_v16/chart_data/fig10_repeatability_inputs.csv"
+      ],
+      "n": {
+        "real_latents": 48,
+        "prompts": 24,
+        "boundary_cases": 3,
+        "repeatability_inputs": 51,
+        "steady_calls_per_latent": "5\u20136"
+      },
+      "units": "seconds per VAE decode; speedup \u00d7; percent coverage",
+      "error_bars": "no confidence interval \u2014 medians of repeated steady calls; spread shown as min\u2013max and histogram",
+      "evaluator_identity": "VAE GPU decode timing (no LLM/ASR evaluator); V0 default vs V1 fast path; timing from VAE_TIMING_RAW_V16.csv (621 rows)",
+      "sources": [
+        "F/analysis/f04_vae_v16/VAE_TIMING_RAW_V16.csv",
+        "F/analysis/f04_vae_v16/VAE_TIMING_SUMMARY_V16.json",
+        "F/analysis/f04_vae_v16/VAE_REPEATABILITY_V16.json",
+        "F/analysis/f04_vae_v16/V16_F04_SUMMARY.json",
+        "F/V16_F04_VAE_REPORT.md"
+      ],
+      "notes": [
+        "48 real latents (24 prompts \u00d7 c0,c1; audio 10,688.7 s): V0 1,644.7 s \u2192 V1 112.6 s, ratio-of-sums 14.60\u00d7; paired median 14.59\u00d7 (14.41\u201315.25\u00d7)",
+        "first-call sums: V0 3,529.3 s \u2192 V1 156.2 s; boundary 1023/1024/1025: 6.17/6.16/6.26 s \u2192 0.414/0.415/0.432 s",
+        "VAE_REPEATABILITY=PASS_WITH_DEVIATION: V1 two-process \u00d7 5 steady 51/51; V0 two-process coverage only 17/51 (34/51 single-process)",
+        "V0 all inputs \u22655 steady; V0 start1 within-rep 43/43; new40 40/40; V1 cold==steady start1 51/51; V0 anchors 8/8"
+      ],
+      "caption": "Figure 10. VAE timing and repeatability, n=48 real latents (24 prompts x c0,c1; 10,688.7 s audio). V0 1,644.7 s -> V1 112.6 s, ratio-of-sums 14.60x; paired median 14.59x (14.41-15.25x); first-call sums 3,529.3 -> 156.2 s. VAE_REPEATABILITY=PASS_WITH_DEVIATION: V1 two-process 51/51, V0 two-process 17/51.",
+      "caveat": "VAE decode timing only (not end-to-end); per-latent steady medians; V0 two-process only 17/51 (34 single-process) is a declared deviation; boundary/cold not in sums; v1.5 14.83x is not this v1.6 estimate."
+    },
+    {
+      "figure_number": 11,
+      "id": "fig11_vae_quality_winner_stability",
+      "title": "Figure 11 \u2014 VAE quality and winner stability: complete 4-arm V0/V1 comparison over 24 prompts (native and fallback PER)",
+      "question": "Do V1 and V0 produce quality-equivalent candidates and stable winners across the complete 4-arm evaluation?",
+      "png": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.png",
+      "svg": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.svg",
+      "png_dpi": 300,
+      "png_pixels": [
+        6087,
+        3815
+      ],
+      "source_csv": [
+        "analysis/f11_v16/chart_data/fig11_quality_candidate_deltas.csv",
+        "analysis/f11_v16/chart_data/fig11_winner_stability.csv",
+        "analysis/f11_v16/chart_data/fig11_winner_flips.csv",
+        "analysis/f11_v16/chart_data/fig11_metric_deltas.csv",
+        "analysis/f11_v16/chart_data/fig11_truncation_changes.csv",
+        "analysis/f11_v16/chart_data/fig11_quality_summary.csv",
+        "analysis/f11_v16/chart_data/fig11_quality_summary.json"
+      ],
+      "n": {
+        "prompts": 24,
+        "candidates": 48,
+        "arms": 96,
+        "native_flips": 1,
+        "fallback_flips": 6
+      },
+      "units": "PER percentage points (pp); SongBench / MuQ-MuLan / AllMusicCaps deltas; counts",
+      "error_bars": "no sampling CI \u2014 complete 24\u00d74 paired design; 4 ASR repeats per arm; within-arm self-repeat noise 0.00 pp",
+      "evaluator_identity": "formal Native ROCm vLLM PER + historical Transformers fallback PER (4 ASR repeats) + SongBench/MuQ-MuLan/AllMusicCaps; no LLM-judge; V1 identity 48/48 against v1.4 formal audio",
+      "sources": [
+        "F/analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json",
+        "F/analysis/f04_vae_v16/V16_F04_SUMMARY.json",
+        "F/analysis/f04_vae_v16/V1_IDENTITY_CHECK.json",
+        "F/V16_F04_VAE_REPORT.md"
+      ],
+      "notes": [
+        "24 prompts \u00d7 2 candidates \u00d7 2 variants = 96/96 arms complete; VAE_COMPLETE_PAIRING=PASS",
+        "native PER mean \u0394(V0\u2212V1) +0.11 pp (median 0, range \u22121.83\u2026+5.26); 1/24 winner flip (prompt 12; new 4/4 truncation B_p012_c1)",
+        "fallback PER mean \u22124.05 pp (median 0, range \u2212587.32\u2026+401.05); 6/24 flips (71,75,103,105,114,149); new truncation B_p071_c0; resolved B_p105_c0, B_p164_c0",
+        "4-metric mean \u0394: SongBench +0.00059, MuQ-MuLan \u22120.00012, AllMusicCaps \u22120.00008; V1 identity 48/48; self-repeat noise 0.00 pp",
+        "VAE_WINNER_STABILITY=NOT_CLEAN; VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN \u2014 do not claim clean qualification"
+      ],
+      "caption": "Figure 11. VAE quality and winner stability, 24 prompts x {c0,c1} x {V0,V1} = 96/96 arms. Native PER mean delta(V0-V1) +0.11 pp, 1/24 winner flip (prompt 12); fallback PER mean -4.05 pp, 6/24 flips. VAE_COMPLETE_PAIRING=PASS; VAE_WINNER_STABILITY=NOT_CLEAN; V1 identity to v1.4 formal audio 48/48.",
+      "caveat": "Fallback PER is non-deterministic across runs/batches and must not be mixed with native PER; winner flips are beyond 0.00 pp self-noise; VAE_WINNER_STABILITY=NOT_CLEAN (not a pass)."
+    },
+    {
       "figure_number": 12,
       "id": "fig12_wsb_four_metric_aggregates",
       "title": "Figure 12 \u2014 WildSongBench four-metric aggregates with 95% confidence intervals (v1.5 native-PER dataset)",
@@ -437,6 +588,7 @@
   "chart_data_files": [
     "analysis/f11_v16/chart_data/README_DATA_SOURCES.md",
     "analysis/f11_v16/chart_data/README_MECHANISTIC_DATA.md",
+    "analysis/f11_v16/chart_data/README_VAE_DATA.md",
     "analysis/f11_v16/chart_data/fig01_chain_evidence_facts.csv",
     "analysis/f11_v16/chart_data/fig01_inference_chain_nodes.csv",
     "analysis/f11_v16/chart_data/fig01_optimization_positions.csv",
@@ -470,6 +622,25 @@
     "analysis/f11_v16/chart_data/fig08_forced_replay_summary.csv",
     "analysis/f11_v16/chart_data/fig08_forced_replay_summary.json",
     "analysis/f11_v16/chart_data/fig08_forced_replay_window1024.csv",
+    "analysis/f11_v16/chart_data/fig09_boundary_tests.csv",
+    "analysis/f11_v16/chart_data/fig09_numeric_per_input.csv",
+    "analysis/f11_v16/chart_data/fig09_numeric_threshold_margins.csv",
+    "analysis/f11_v16/chart_data/fig09_pcm24_mismatch.csv",
+    "analysis/f11_v16/chart_data/fig09_summary.csv",
+    "analysis/f11_v16/chart_data/fig09_summary.json",
+    "analysis/f11_v16/chart_data/fig10_repeatability_inputs.csv",
+    "analysis/f11_v16/chart_data/fig10_repeatability_summary.csv",
+    "analysis/f11_v16/chart_data/fig10_timing_boundary.csv",
+    "analysis/f11_v16/chart_data/fig10_timing_per_latent.csv",
+    "analysis/f11_v16/chart_data/fig10_timing_summary.csv",
+    "analysis/f11_v16/chart_data/fig10_timing_summary.json",
+    "analysis/f11_v16/chart_data/fig11_metric_deltas.csv",
+    "analysis/f11_v16/chart_data/fig11_quality_candidate_deltas.csv",
+    "analysis/f11_v16/chart_data/fig11_quality_summary.csv",
+    "analysis/f11_v16/chart_data/fig11_quality_summary.json",
+    "analysis/f11_v16/chart_data/fig11_truncation_changes.csv",
+    "analysis/f11_v16/chart_data/fig11_winner_flips.csv",
+    "analysis/f11_v16/chart_data/fig11_winner_stability.csv",
     "analysis/f11_v16/chart_data/fig12_bootstrap_recompute_check.json",
     "analysis/f11_v16/chart_data/fig12_four_metric_aggregates_data.csv",
     "analysis/f11_v16/chart_data/fig12_four_metric_per_candidate_values.csv"
@@ -489,6 +660,11 @@
       "path": "analysis/f11_v16/chart_data/README_MECHANISTIC_DATA.md",
       "bytes": 8006,
       "sha256": "044016c91b4c576f4555db737b17a89bb0a495183dcafb5a96d9e2c03db3c0ec"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/README_VAE_DATA.md",
+      "bytes": 5237,
+      "sha256": "0b316e55596e4ad66599cc0e171ef21c1da3f7cc51f46272715f89dcd43bdc2e"
     },
     {
       "path": "analysis/f11_v16/chart_data/fig01_chain_evidence_facts.csv",
@@ -656,9 +832,104 @@
       "sha256": "567f348b8536decb394aa51648d7cbc8adc05efe2cb05ec9793cf43ea4110a4a"
     },
     {
+      "path": "analysis/f11_v16/chart_data/fig09_boundary_tests.csv",
+      "bytes": 1650,
+      "sha256": "05ff358abf5895500e9368d9c2f18afcd73cf94c5bb810e105e818402e805ea7"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig09_numeric_per_input.csv",
+      "bytes": 20540,
+      "sha256": "c197671c7779494f35070595a749a2adb99d5dfee2af0665c0dd92571f1db28d"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig09_numeric_threshold_margins.csv",
+      "bytes": 1106,
+      "sha256": "2a3404a72b5a6e7ef86b77ced4ba4994c033a02f57cf16d5f166d32158cbefed"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig09_pcm24_mismatch.csv",
+      "bytes": 4091,
+      "sha256": "19b99aa26fca6a6a0ee232c5d6a2752db585bfa51773a7e7488df9ff5b8d3558"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig09_summary.csv",
+      "bytes": 1409,
+      "sha256": "41ef17ef106b29528a2a71b32642e4415c605adefa6b2f14e69988f4d9c1912b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig09_summary.json",
+      "bytes": 780,
+      "sha256": "21ea5da7d2a6d56e7a8e86ac0c53d44350035b2443309c2c29bc13b988b0bf1f"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_repeatability_inputs.csv",
+      "bytes": 1705,
+      "sha256": "84bccf79c33ae4328f2d53576f0c0f3543953d0446e7a6f025d6614529056e2e"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_repeatability_summary.csv",
+      "bytes": 1095,
+      "sha256": "136a4b1ca65a608629ec81413019928a600512b4fb686b1bc772ba9e86e0a8eb"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_timing_boundary.csv",
+      "bytes": 409,
+      "sha256": "ebe2a2a6bd8b0909156680303dfa6256b114111a2e0a096b10dd9c91378903c4"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_timing_per_latent.csv",
+      "bytes": 11001,
+      "sha256": "0c7b889daae135cdeae930d880c77159204e213296afb58c97ab7331a1a4751b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_timing_summary.csv",
+      "bytes": 1393,
+      "sha256": "b7a5bdff448ab44ac6e5b9c5b2f698beaf5e6bee91caa837dd3eeb14411db302"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig10_timing_summary.json",
+      "bytes": 4588,
+      "sha256": "b88086d25d06c81ca5a7d17ba5e7540dad7405775f56644e9bbac67b0f193e5b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_metric_deltas.csv",
+      "bytes": 391,
+      "sha256": "5bbca7869ad7d8f8360f30f93468aec8e4898de7bb526afc7ac44fec25f48958"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_quality_candidate_deltas.csv",
+      "bytes": 21039,
+      "sha256": "945681dfeaac71cf1a3c31bafee36c1dd1429ee2622ba8ab3382bda467dbed2b"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_quality_summary.csv",
+      "bytes": 2074,
+      "sha256": "4e652a7f9273d30aab44b0832c7c1e16b12d1d0c63cf789f6fbf5534aa78ea9d"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_quality_summary.json",
+      "bytes": 1988,
+      "sha256": "75e272def01dff4aca3a52f1974a179247e977ebc15f5b60a5fffe284e3203cc"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_truncation_changes.csv",
+      "bytes": 302,
+      "sha256": "c4b14266db667e3039056fde15f790bed24d25baa8851893a78a35bc756b82b7"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_winner_flips.csv",
+      "bytes": 958,
+      "sha256": "4e5359c007b9e8dfae0965de19937c0716c48c3b909971f98b7d70d5c2d78497"
+    },
+    {
+      "path": "analysis/f11_v16/chart_data/fig11_winner_stability.csv",
+      "bytes": 5364,
+      "sha256": "99a38b1050d82a0bbde7ac06fde3cb61096237bcd100976c61c6300bc71e0f91"
+    },
+    {
       "path": "analysis/f11_v16/chart_data/fig12_bootstrap_recompute_check.json",
       "bytes": 4812,
-      "sha256": "1d9b937eec9d196c2c3f90b0b8bd2c0777cd510b66e2c7c5823ba6cee5684723"
+      "sha256": "01cafe9914f688bd382b5503bea7eb8a95041ccebf2d7bab274110fe889a386a"
     },
     {
       "path": "analysis/f11_v16/chart_data/fig12_four_metric_aggregates_data.csv",
@@ -678,7 +949,7 @@
     {
       "path": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.svg",
       "bytes": 16632,
-      "sha256": "c30985280353cf893dc2fd40e4e868c8f37e278a164b2051486937ced5d8cd84"
+      "sha256": "13ca89dc09d386d62166b0d57a2aed524e7943e8bd3b9fa6fdd158a87201fdc8"
     },
     {
       "path": "analysis/f11_v16/figures/fig02_rtf_distribution_384.png",
@@ -688,7 +959,7 @@
     {
       "path": "analysis/f11_v16/figures/fig02_rtf_distribution_384.svg",
       "bytes": 31405,
-      "sha256": "4d6561d4223ff40a26fc4ce8c2c46fb370d717ecd99186d01c3926d9e70fd271"
+      "sha256": "64457b303983755f6511149fac0d555560df66f85a59ff98ab5cf5e3088cf95c"
     },
     {
       "path": "analysis/f11_v16/figures/fig03_rtf_by_language.png",
@@ -698,7 +969,7 @@
     {
       "path": "analysis/f11_v16/figures/fig03_rtf_by_language.svg",
       "bytes": 31252,
-      "sha256": "cd898971b5128fdaa8ada05784839e60f3679467b859570f7eaf05e34e571a47"
+      "sha256": "e04ad404fdfe10c7122f436cd1b81b6855b6356f7d4d39ceeb26be8e05ecfa8a"
     },
     {
       "path": "analysis/f11_v16/figures/fig04_stage_time_composition.png",
@@ -708,7 +979,7 @@
     {
       "path": "analysis/f11_v16/figures/fig04_stage_time_composition.svg",
       "bytes": 22314,
-      "sha256": "0063896f5712412249739e301fe5f6822e4df6c12beca27c098aa9dcfd02b046"
+      "sha256": "dd8ccd3f54a3ad1e5e726d328e2f917e63ba6e56a995d1385ae7c2949c29e3ea"
     },
     {
       "path": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.png",
@@ -718,7 +989,7 @@
     {
       "path": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.svg",
       "bytes": 39822,
-      "sha256": "f9551173a46f686b67f9cc06ef60d3ede269082d374e612fc3367dcf7b09a2fa"
+      "sha256": "b018d2c7aa30121fb1c9bc5e1d89a879eca051cf53c64b8355637272e8c11978"
     },
     {
       "path": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.png",
@@ -728,7 +999,7 @@
     {
       "path": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.svg",
       "bytes": 28982,
-      "sha256": "4583242bff5ced0e0dc2aacad10a5f20163f121d4a199959a876ce7bb28f1e70"
+      "sha256": "45dd64f3c7e9db143c6ec4c467d71b6fb366fb440c7ae2ef97559308fe7784e7"
     },
     {
       "path": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.png",
@@ -738,7 +1009,7 @@
     {
       "path": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.svg",
       "bytes": 79148,
-      "sha256": "737f98d25c13da309d18d74ea39c28390ad8737427f5a6685421a685f73812d4"
+      "sha256": "a47db7b256b4fce9731c67d8ed9e677ce343b879937cbcb14994c646eeda48c7"
     },
     {
       "path": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.png",
@@ -748,7 +1019,37 @@
     {
       "path": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.svg",
       "bytes": 247225,
-      "sha256": "687e2e065b55f0d69298c4df197d1da5837309ed9d758ca6ec3ebeb36c615e2a"
+      "sha256": "7eda60c4886fd12f05b84417fd5ed2cce90b1c3efafc65806250c9e9a033db84"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.png",
+      "bytes": 847064,
+      "sha256": "ce257d33b4fdca9df91a713f7bb89f3898408197fcfddc4ab0bc6410d716b046"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.svg",
+      "bytes": 43958,
+      "sha256": "d4c617b483e0509e24b8a301e340cd0dca5df2bfbcbc5039b071bdb801cae561"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig10_vae_timing_speedup.png",
+      "bytes": 856381,
+      "sha256": "8141868ab8431e30918a8da9c178bc3ec32d6e660986545decc8c59cfcd00c9e"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig10_vae_timing_speedup.svg",
+      "bytes": 69283,
+      "sha256": "482933334e02ca6d9922e63495d8e86efd11ebd6c075b67d68ddaf010261798d"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.png",
+      "bytes": 971795,
+      "sha256": "5283c00f6b30e37359e66a416e4544a92e1357c0767ad662cd13de677edd7e9a"
+    },
+    {
+      "path": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.svg",
+      "bytes": 67307,
+      "sha256": "ba96530565691e43698acc12583f3d88b47aa87e2990371ca0fb2d1333f03ec0"
     },
     {
       "path": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.png",
@@ -758,7 +1059,7 @@
     {
       "path": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.svg",
       "bytes": 35045,
-      "sha256": "89eed2858dbd637bc6bf5d0b69f61167a26d7d38545ef5998134af290bbf7a2a"
+      "sha256": "3487c61fb5f8ce5f4d25db51b2914b8efc01d0d135036494544a76d9fc1fbd2d"
     },
     {
       "path": "analysis/f11_v16/figures/plot_f11_foundational.py",
@@ -769,6 +1070,11 @@
       "path": "analysis/f11_v16/figures/plot_f11_mechanistic.py",
       "bytes": 129225,
       "sha256": "773613c82fda8b19d63d3532d5d26d51a3cdbfb9496c71081511b41a9e725273"
+    },
+    {
+      "path": "analysis/f11_v16/figures/plot_f11_vae.py",
+      "bytes": 78294,
+      "sha256": "1e29d429e3e2093f9419108cffe03035bc6d93fb534ea64a6d11284218c728a9"
     }
   ],
   "verification": {
@@ -786,9 +1092,42 @@
     "candidate_scores_vs_raw_max_abs_delta_per": 0.0,
     "rtf_full_vs_raw_max_abs_delta": 4.9973125637592375e-09,
     "selection_recomputed_equals_selected_192": true,
-    "rtf_summary_matches_f10_RTF_COHORTS": true
+    "rtf_summary_matches_f10_RTF_COHORTS": true,
+    "round3": {
+      "n_inputs": 51,
+      "n_pass": 51,
+      "pcm24_bit_equal_count": 0,
+      "worst_normalized_gate": 0.7331869867839176,
+      "worst_normalized_metric": "snr_db",
+      "n_timing_latents": 48,
+      "speedup_ratio_of_sums": 14.603919649975651,
+      "speedup_paired_median": 14.590812053450634,
+      "n_quality_candidates": 48,
+      "n_quality_arms": 96,
+      "native_flips": [
+        12
+      ],
+      "fallback_flips": [
+        71,
+        75,
+        103,
+        105,
+        114,
+        149
+      ],
+      "verdicts": {
+        "VAE_COMPLETE_PAIRING": "PASS",
+        "VAE_NUMERICS": "PASS",
+        "VAE_REPEATABILITY": "PASS_WITH_DEVIATION",
+        "VAE_WINNER_STABILITY": "NOT_CLEAN",
+        "VAE_NUMERICAL_QUALIFICATION": "NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED"
+      },
+      "n_round3_input_hashes": 12
+    }
   },
   "caveats": [
+    "Figure 10 timing is VAE decode only (48 real latents); boundary and first-call are labelled separately; no end-to-end speedup claimed.",
+    "Figure 11 fallback PER is a historical evaluator and non-deterministic across runs/batches; native PER is the formal evaluator.",
     "Figure 5 uses the warmup-excluded headline (18 requests, 42,547 AR, 1,152 NAR); warmup-inclusive totals are labelled separately.",
     "Figure 7 quotes only measured JSON values; unmeasured combinations are listed in fig07_unmeasured.csv and marked NOT MEASURED.",
     "Figure 8 uses strict canonical np.argmax; first strict top1 mismatch is step 728; step 210 is a legacy top_rows tie artifact.",
@@ -797,21 +1136,24 @@
     "PER uses the native vLLM 0.36.0+rocm101 evaluator; SongBench/MuQ-MuLan/AllMusicCaps use the v1.4 wsb_metrics evaluator. They are separate evaluator identities.",
     "RTF bootstrap CIs are F11-derived descriptive intervals and are not preregistered WSB CIs.",
     "Round 2 figures 1/5/6/7/8 are schematic/accounting figures from frozen F01/F02/F03/F08 evidence; no new GPU measurement.",
+    "Round 3 figures 9/10/11 cover F04 VAE: VAE_NUMERICS PASS 51/51 but VAE_NUMERICAL_QUALIFICATION NOT_CLEAN (PCM24 0/51 bit-equal); VAE_WINNER_STABILITY NOT_CLEAN; VAE_REPEATABILITY PASS_WITH_DEVIATION (V0 two-process 17/51).",
     "Selected_192 equals selected_v15_native (v16 final); no accepted v1.6 production change exists at this snapshot."
   ],
   "chart_data_readme": "analysis/f11_v16/chart_data/README_DATA_SOURCES.md",
-  "elapsed_seconds": 11.1,
-  "updated_utc": "2026-12-27T06:25:24Z",
+  "elapsed_seconds": 10.3,
+  "updated_utc": "2026-12-27T15:58:18Z",
   "scripts": [
     "analysis/f11_v16/figures/plot_f11_foundational.py",
-    "analysis/f11_v16/figures/plot_f11_mechanistic.py"
+    "analysis/f11_v16/figures/plot_f11_mechanistic.py",
+    "analysis/f11_v16/figures/plot_f11_vae.py"
   ],
   "run_sequence": [
     "python3 analysis/f11_v16/figures/plot_f11_foundational.py",
-    "python3 analysis/f11_v16/figures/plot_f11_mechanistic.py"
+    "python3 analysis/f11_v16/figures/plot_f11_mechanistic.py",
+    "python3 analysis/f11_v16/figures/plot_f11_vae.py"
   ],
   "round2": {
-    "updated_utc": "2026-12-27T06:25:24Z",
+    "updated_utc": "2026-12-27T15:58:14Z",
     "figures_added": [
       1,
       5,
@@ -868,6 +1210,76 @@
     },
     "unmeasured_file": "analysis/f11_v16/chart_data/fig07_unmeasured.csv"
   },
-  "figure_count": 9,
-  "n_files": 59
+  "figure_count": 12,
+  "n_files": 86,
+  "round3": {
+    "updated_utc": "2026-12-27T15:58:18Z",
+    "figures_added": [
+      9,
+      10,
+      11
+    ],
+    "script": "analysis/f11_v16/figures/plot_f11_vae.py",
+    "chart_data_readme": "analysis/f11_v16/chart_data/README_VAE_DATA.md",
+    "input_hashes": {
+      "analysis/f04_vae_v16/V16_F04_SUMMARY.json": "a19059725e2b9c45364be67a8390d3877ff008503700778bf07b6363ae47d70e",
+      "analysis/f04_vae_v16/VAE_NUMERICS_V16.json": "099ed7d2093a2b0f14e6e6ba1661a247433a145e6c2155355104d0f5b21c2152",
+      "analysis/f04_vae_v16/VAE_BOUNDARY_TESTS_V16.json": "b8f5b37b49f5f66b32b389034e5afe5045403c393408e1e8a5f88dc3c00a6883",
+      "analysis/f04_vae_v16/VAE_TIMING_RAW_V16.csv": "acdcdfddd5c89e78a75f629b612b2bdf73ddf511286ef29db7def4b45c4da2c5",
+      "analysis/f04_vae_v16/VAE_TIMING_SUMMARY_V16.json": "5b648bb6572c2c063612f23e6253c9f8029900d178a43ee3e8e1f0838f6a5a9d",
+      "analysis/f04_vae_v16/VAE_REPEATABILITY_V16.json": "26a887ae1b316d80a45db71e8d61c04741bbe32a11af7ba014ee0563775fce4f",
+      "analysis/f04_vae_v16/V1_IDENTITY_CHECK.json": "efa7e73e3a8b606f505d610a74016505eaf1c152ffc88fd93118452537255599",
+      "analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json": "a1fd5cea038a09062f1cc37dccf65732224b831c8f7f63c29c63eaa81432a2e9",
+      "analysis/f04_vae_v16/PREREGISTRATION_V16_F04.json": "73fd9446b22abe652e242474364f501c4364f7b35a9156de717b9ae1036462e5",
+      "analysis/f04_vae_v16/PREREGISTRATION_V16_F04_ADDENDUM_1.json": "e45f45ba82d1913de570c06a68260a49f1deb08fd8ebacd849837bd2da293b88",
+      "V16_F04_VAE_REPORT.md": "8d588ccf5be0656f35faa6201d98f1ef6d4bde19f266edf969e1b08e8139d114",
+      "vae_tolerance.json": "87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7"
+    },
+    "verification": {
+      "n_inputs": 51,
+      "n_pass": 51,
+      "pcm24_bit_equal_count": 0,
+      "worst_normalized_gate": 0.7331869867839176,
+      "worst_normalized_metric": "snr_db",
+      "n_timing_latents": 48,
+      "speedup_ratio_of_sums": 14.603919649975651,
+      "speedup_paired_median": 14.590812053450634,
+      "n_quality_candidates": 48,
+      "n_quality_arms": 96,
+      "native_flips": [
+        12
+      ],
+      "fallback_flips": [
+        71,
+        75,
+        103,
+        105,
+        114,
+        149
+      ],
+      "verdicts": {
+        "VAE_COMPLETE_PAIRING": "PASS",
+        "VAE_NUMERICS": "PASS",
+        "VAE_REPEATABILITY": "PASS_WITH_DEVIATION",
+        "VAE_WINNER_STABILITY": "NOT_CLEAN",
+        "VAE_NUMERICAL_QUALIFICATION": "NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED"
+      },
+      "n_round3_input_hashes": 12
+    },
+    "figures_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "all_12_present": true
+  }
 }

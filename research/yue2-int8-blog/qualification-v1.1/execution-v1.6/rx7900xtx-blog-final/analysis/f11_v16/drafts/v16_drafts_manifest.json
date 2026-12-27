@@ -1,13 +1,13 @@
 {
   "schema": "yue2-v16-f11-draft-manifest/1",
-  "status": "DRAFT_F04_F06_INTEGRATED_F05_F07_PENDING",
+  "status": "DRAFT_F04_F05_F06_F07_INTEGRATED_F09_F12_PENDING",
   "campaign": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
   "branch": "validation/yue2-int8-v16-blog-final",
   "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
-  "draft_cut_utc": "2026-12-27T11:45:00Z",
+  "draft_cut_utc": "2026-12-27T21:11:17Z",
   "f04_integrated_utc": "2026-12-27T11:25:00Z",
   "f06_integrated_utc": "2026-12-27T11:30:00Z",
-  "gate_sources": "F04 verdicts: V16_F04_VAE_REPORT.md §0; F06: F06_V16_VERDICT.json; others: F/MISSION_STATUS.json as_of 2026-12-27T05:41:36Z (pre-F04/F06 snapshot)",
+  "gate_sources": "F04 verdicts: V16_F04_VAE_REPORT.md §0; F05: GATE_VERDICTS_F05.json; F06: F06_V16_VERDICT.json; F07: V16_F07_VERDICT.json; INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE is a draft recommendation pending lead/F09; others: F/MISSION_STATUS.json as_of 2026-12-27T05:41:36Z (pre-F04/F05/F06/F07)",
   "f04_inputs": {
     "report": "V16_F04_VAE_REPORT.md",
     "report_sha256": "8d588ccf5be0656f35faa6201d98f1ef6d4bde19f266edf969e1b08e8139d114",
@@ -26,77 +26,136 @@
     "deliverables": "analysis/f06_v16/F06_V16_DELIVERABLES_SHA256.json",
     "deliverables_files": 65
   },
-  "gate_counts_after_f06": {
-    "PASS": 11,
-    "PASS_WITH_SCOPE": 1,
-    "PASS_WITH_DEVIATION": 1,
-    "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY": 1,
-    "NOT_CLEAN": 1,
-    "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT": 1,
-    "IN_PROGRESS": 1,
-    "PENDING": 6,
-    "total": 23
-  },
-  "note": "DRAFT files only under analysis/f11_v16/drafts/. F04 and F06 delivered and integrated; F05/F07 still placeholders. No top-level/E/D file modified. No GPU used. README_DRAFTS.md is the index; v16_pending_inputs.md is the authoritative pending list.",
+  "note": "DRAFT files only under analysis/f11_v16/drafts/. F04, F05, F06 and F07 delivered and integrated; evidence workstreams complete; F09/F12 lead-pending (FINAL_ACCEPTANCE, claim audit, publication, remote verification). NOT FROZEN; NOT_READY_FOR_RC. INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE is a draft recommendation pending lead/F09. 106 active claims in 13 families. No top-level/E/D file modified. No GPU used. README_DRAFTS.md is the index; v16_pending_inputs.md is the authoritative pending list.",
   "files": [
     {
       "name": "README_DRAFTS.md",
-      "bytes": 3597,
-      "sha256": "ccc059177e2a894efccf71ee6748f86d6f7bb5fc4f503c1ffd5d7658128e839b",
-      "lines": 35,
+      "bytes": 5801,
+      "sha256": "2468612898c4a45b22703952a1640fad5deda69f6f30595510eb77b62aa794ac",
+      "lines": 40,
       "pending_placeholder_occurrences": 1
     },
     {
       "name": "v16_author_review_draft.md",
-      "bytes": 17319,
-      "sha256": "7fd74270c82bf6ffba4e9d66f72f20c82d29cd4cacd8be4a930f430604637cb1",
-      "lines": 83,
+      "bytes": 20950,
+      "sha256": "df1f7157a42f2f3553086554afd43e4a5dd782a5549a954a2e7cf4d93f390d2f",
+      "lines": 87,
       "pending_placeholder_occurrences": 0
     },
     {
       "name": "v16_blog_claims_draft.md",
-      "bytes": 58989,
-      "sha256": "4a3072143e43074b0d1f4453fd508ce1a88862bca14c0b1e75ac16caa035ff4c",
-      "lines": 244,
+      "bytes": 81856,
+      "sha256": "f0a6a35a3fc57202a6ac15e0ee5ee97780ac1c100842ad7f60a4e1ce5b4fd8fa",
+      "lines": 307,
       "pending_placeholder_occurrences": 2
     },
     {
+      "name": "v16_blog_evidence_freeze_draft.md",
+      "bytes": 15083,
+      "sha256": "5aba30ea424ac3fd41c618e173f372320611f244dd8e967239d5fe34e177b0be",
+      "lines": 123,
+      "pending_placeholder_occurrences": 21
+    },
+    {
+      "name": "v16_evidence_index_draft.md",
+      "bytes": 15207,
+      "sha256": "d04e12e105d153265936437bf0cb3495a620f425469700822103d0268ab31219",
+      "lines": 79,
+      "pending_placeholder_occurrences": 38
+    },
+    {
       "name": "v16_final_report_zh_draft.md",
-      "bytes": 52663,
-      "sha256": "abf77ffebbee33dd2d379705c9e9bfafbb0485dec859055052f6e5508955933c",
-      "lines": 314,
-      "pending_placeholder_occurrences": 13
+      "bytes": 69742,
+      "sha256": "a7a93551655b457c8e6f00ad5b6ef71cb5c0d41c897267315d922ae6c4389353",
+      "lines": 354,
+      "pending_placeholder_occurrences": 6
     },
     {
       "name": "v16_limitations_draft.md",
-      "bytes": 25635,
-      "sha256": "bd6fc3c3486697c3dd284942c1a2009719f8f2332bbbaa9e1d231207b54d872a",
-      "lines": 155,
-      "pending_placeholder_occurrences": 1
+      "bytes": 35132,
+      "sha256": "6303f9727ce242fef3d90afc0f049e5b18cb159d9b9eb8592cf6a359f5fa9f60",
+      "lines": 184,
+      "pending_placeholder_occurrences": 0
     },
     {
       "name": "v16_pending_inputs.md",
-      "bytes": 23784,
-      "sha256": "d625bb8ea53dece1f6b677329b18e53bbbee9406bef3dcdb9b419811a1e1fb0e",
-      "lines": 136,
-      "pending_placeholder_occurrences": 12
+      "bytes": 29146,
+      "sha256": "1d7f66c9c06be14f8e90a38664260222b0d124be4412ca2cefb802c8774bbf9b",
+      "lines": 160,
+      "pending_placeholder_occurrences": 14
+    },
+    {
+      "name": "v16_release_candidate_draft.md",
+      "bytes": 14132,
+      "sha256": "5058e0aa8dc866802321fbf20d7a68b622cbfe552eab972a68d3b818b08e4e30",
+      "lines": 120,
+      "pending_placeholder_occurrences": 45
     },
     {
       "name": "v16_reproduce_draft.md",
-      "bytes": 21734,
-      "sha256": "fa948d674cb4efcc13eb82cc2c02bda1748365ebc95f8909116ad6fadae12594",
-      "lines": 225,
-      "pending_placeholder_occurrences": 1
+      "bytes": 28552,
+      "sha256": "972dcaadb4cebdaf88214008a9b22cb048afc2906ce88293a751ebf4a7b91366",
+      "lines": 267,
+      "pending_placeholder_occurrences": 2
     },
     {
       "name": "v16_technical_report_en_draft.md",
-      "bytes": 57935,
-      "sha256": "1274885470e4fdb43351c2c756e32b5aa2791d466be61fd89e6fff766d175d6d",
-      "lines": 389,
-      "pending_placeholder_occurrences": 11
+      "bytes": 74712,
+      "sha256": "1b62ec2b856ec3287406cb26ba1266c1d490828512d531c64b34c148e31e340a",
+      "lines": 430,
+      "pending_placeholder_occurrences": 6
     }
   ],
   "manifest_self": "v16_drafts_manifest.json is not self-hashed.",
   "pending_list": "v16_pending_inputs.md",
-  "claim_ledger": "v16_blog_claims_draft.md"
+  "claim_ledger": "v16_blog_claims_draft.md",
+  "f05_integrated_utc": "2026-12-27T15:50:00Z",
+  "f05_inputs": {
+    "report": "V16_F05_ASR_REPORT.md",
+    "report_sha256": "fdd3cc5119d2bf7d8ca555f7ec2d0c6dc3da7844d65bf1ff4c47c799a38df635",
+    "analysis_summary_sha256": "063fca131f8507db9126b8a07cd73770cc821c3ba21429cd4850e38541595fc1",
+    "gate_verdicts_sha256": "93bb9765605c9728c593dd4da5f1423c0be6a97f7a67b7c42a6548061c388dec",
+    "deviations_sha256": "a8a0d2713778d66d4ab12baa2019b7a66e39acdee4899d887402ba20da3ce20b",
+    "stageA8_exploratory_summary_sha256": "4844c578d5f606b2c58d74ae3571a7421e63393fbe9842188742bf870a6fe245",
+    "prereg_sha256": "a47baa46f833a74cfff7fc8cd0b8504b1f431f72a9adbfed579d85a3bd70c9d3",
+    "validation_decision_sha256": "201adbd309094e1795a81720b36aeea8cd12f05519062c067247999984a3936e"
+  },
+  "companion_docs_added_utc": "2026-12-27T17:40:00Z",
+  "companion_docs": [
+    "v16_blog_evidence_freeze_draft.md",
+    "v16_evidence_index_draft.md",
+    "v16_release_candidate_draft.md"
+  ],
+  "figure_manifest": {
+    "path": "analysis/f11_v16/figures/FIGURES_MANIFEST.json",
+    "updated_utc": "2026-12-27T15:58:18Z",
+    "figure_count": 12,
+    "files": 86,
+    "chart_data_files": 58,
+    "plot_scripts": 3,
+    "status": "12/12 figures present; BLOG_CLAIMS_AUDITED still PENDING"
+  },
+  "f07_integrated_utc": "2026-12-27T21:11:17Z",
+  "gate_counts_after_f07": {
+    "PASS": 14,
+    "PASS_WITH_SCOPE": 2,
+    "PASS_WITH_DEVIATION": 1,
+    "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY": 1,
+    "NOT_CLEAN": 1,
+    "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT": 1,
+    "IN_PROGRESS": 0,
+    "PENDING": 3,
+    "total": 23
+  },
+  "f07_inputs": {
+    "report": "V16_F07_ABLATION_REPORT.md",
+    "report_sha256": "219b282b1042da318ce646130fe772d88cf47cf61fc628ed67fa54b7ac995a97",
+    "verdict_sha256": "451fdc5a6b95868f19f7bab77841fdcde5b42dd6b7eaeed2f90ab2a664b78a4e",
+    "ci_sha256": "a62fa437c0419c01593395d2db27334751b311d7de5efd66c877f61b799cc54f",
+    "replay_sha256": "023e4b59d8b90c750e03fade73149dee30793361a7530b3f3d7a48f5b74da347",
+    "deviations_sha256": "b4d72be0e69751e639df9a3bcf1172956c704ab455bc16b3873175569feba606",
+    "prereg_sha256": "8aeed0f8d1361302f3e3d4909dda21d19c30927a09c2580a479ddde89fee9a06",
+    "slot_plan_sha256": "be1477949fdb22b092a36c89cdd34458e0cdabed15454f125fc697decc77a3f9",
+    "pairs_sha256": "1de0d69b45d26b7a93e7193c18e467e24e3bfb8725504abc44c2b356d3b83ae9"
+  }
 }

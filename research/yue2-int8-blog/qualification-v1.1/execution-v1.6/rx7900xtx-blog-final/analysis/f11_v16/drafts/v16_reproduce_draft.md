@@ -1,12 +1,14 @@
 # REPRODUCE (v1.6 DRAFT) — paths, commands, data availability, costs
 
-**Status: DRAFT — F04 (VAE) and F06 (native anomaly audit) are integrated 2026-12-27; F05/F07 not delivered.** This guide covers the completed v1.6 evidence (F01/F02/F03/F04/F06/F08/F10/F11 figures) and the inherited v1.5 native-PER baseline. It is not a final publication guide.
+**Status: DRAFT — F04 (VAE), F05 (ASR), F06 (native anomaly audit) and F07 (R/B ablation) are integrated 2026-12-27; F09/F12 finalization is lead-pending.** This guide covers the completed v1.6 evidence (F01/F02/F03/F04/F05/F06/F07/F08/F10/F11 figures) and the inherited v1.5 native-PER baseline. It is not a final publication guide.
+
+**Gate state after F04/F05/F06/F07 (using the draft `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` recommendation):** 14 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 0 IN_PROGRESS / 3 PENDING (23 gates). No v1.6 FINAL_ACCEPTANCE; F09/F12 pending.
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5`
 - **F (evidence root):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **E (v1.5 read-only baseline):** `.../execution-v1.5/rx7900xtx-final-qualification` · **D (v1.4 history):** `.../execution-v1.4/rx7900xtx-wsl2-int8-only`
 - **State / queue:** `/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q`; queue logs `state-v16/queue/logs/<job_id>.log`
-- **Draft cut:** 2026-12-27 ~11:45Z. **Gate sources:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `V16_F06_NATIVE_REPORT.md` §0 / `F06_V16_VERDICT.json`; other gates from `F/MISSION_STATUS.json` (`as_of_utc 2026-12-27T05:41:36Z`, still pre-F04/F06).
+- **Draft cut:** 2026-12-27 ~21:11Z (2026-12-28 05:11 CST). **Gate sources:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0; F06 verdict from `F06_V16_VERDICT.json`; F05 gates from `GATE_VERDICTS_F05.json`; F07 from `V16_F07_VERDICT.json`; other gates from `F/MISSION_STATUS.json` (`as_of_utc 2026-12-27T05:41:36Z`, still pre-F04/F05/F06/F07). `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is a draft recommendation pending lead/F09.
 
 ```bash
 Q=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1
@@ -20,10 +22,10 @@ D/E are read-only history — do not write there. All new outputs belong under F
 
 ## 0. What is publicly reproducible, and what is local-only
 
-- **In the branch (after the lead freezes it):** `PREREGISTRATION_V16.json`, `MISSION.md`, all delivered v1.6 reports and summary JSON/CSV, recompute and analysis scripts, v1.6 patches, and all evidence required to recompute the numbers in the F01/F02/F03/F04/F06/F08/F10 reports and F11 figures.
+- **In the branch (after the lead freezes it):** `PREREGISTRATION_V16.json`, `MISSION.md`, all delivered v1.6 reports and summary JSON/CSV, recompute and analysis scripts, v1.6 patches, and all evidence required to recompute the numbers in the F01/F02/F03/F04/F05/F06/F07/F08/F10 reports and F11 figures.
 - **Local only (hash-referenced, not committed):** per-candidate audio (FLAC/WAV/MP3), latent/token `.npy`, state logs, model weights, evaluator assets, Triton/MIOpen caches, and the two runtime trees. Do not publish lyrics, audio, transcripts, weights or tokens.
-- **CPU-only:** F10 repairs/validator/tests, F08 recompute, F01 oracle math (R_oracle/reference validation) on the saved captures, F02 compare scripts, F04 summary/quality analysis (after captures exist), F06 frozen-input audit/findings/report (after sensitivity jobs), F11 figures.
-- **GPU required:** B1/B2 build/load/dispatch, quant capture, forced replay, repeatability/diag captures, microbenchmarks, F04 VAE V0/V1 decode + quality evaluation, F06 E0 replay + sensitivity arms, and all pending F05/F07 measurements.
+- **CPU-only:** F10 repairs/validator/tests, F08 recompute, F01 oracle math (R_oracle/reference validation) on the saved captures, F02 compare scripts, F04 summary/quality analysis (after captures exist), F05 analysis/validation tables and feature test (after raw results exist), F06 frozen-input audit/findings/report (after sensitivity jobs), F07 analysis/replay/report, F11 figures.
+- **GPU required:** B1/B2 build/load/dispatch, quant capture, forced replay, repeatability/diag captures, microbenchmarks, F04 VAE V0/V1 decode + quality evaluation, F05 ASR stages R/E/B/V/A/A8, F06 E0 replay + sensitivity arms, F07 R/B ablation + fixed-trajectory replay, and all pending F09/F12 finalization.
 
 ## 1. Fast CPU checks (no GPU)
 
@@ -81,9 +83,10 @@ source /home/rocm/yue2-int8-blog-1.4/runtime-rocm101/activate_rocm101.sh
 cd $F
 python3 analysis/f11_v16/figures/plot_f11_foundational.py
 python3 analysis/f11_v16/figures/plot_f11_mechanistic.py
+python3 analysis/f11_v16/figures/plot_f11_vae.py
 ```
 
-Expect fig01–fig08 and fig12 (PNG 300 dpi + SVG + chart_data CSV + manifest); source READMEs: `analysis/f11_v16/chart_data/README_DATA_SOURCES.md`, `README_MECHANISTIC_DATA.md`; manifest `analysis/f11_v16/figures/FIGURES_MANIFEST.json`. **fig09–fig11 are not delivered at draft cut** — do not claim 12/12.
+Expect **12/12**: fig01–fig12 (PNG 300 dpi + SVG + chart_data CSV + manifest); source READMEs: `analysis/f11_v16/chart_data/README_DATA_SOURCES.md`, `README_MECHANISTIC_DATA.md`, `README_VAE_DATA.md`; manifest `analysis/f11_v16/figures/FIGURES_MANIFEST.json` (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data). `FIGURES_MANIFEST.json` is complete, but `BLOG_CLAIMS_AUDITED` remains PENDING — do not claim an accepted claim audit from figure count.
 
 ### 1.6 F04 — VAE summary / identity / quality checks (CPU; after artifacts exist)
 
@@ -108,6 +111,28 @@ $METRICS_PY scripts/v16_native_report.py      # V16_F06_NATIVE_REPORT.md
 ```
 
 See `V16_F06_NATIVE_REPORT.md` §9. Artifacts: `analysis/f06_v16/anomaly_enumeration.json`, `FROZEN_INPUT_AUDIT.json`, `FROZEN_PREPROCESS_RECHECK.json`, `ROOT_CAUSE_MATRIX.csv`, `F06_V16_SENSITIVITY_SUMMARY.csv`, `F06_V16_FINDINGS.json`, `F06_V16_VERDICT.json`; inputs `asr_repeats_native_B.jsonl` sha 51c00f91… etc (report §1). Expected: 12 anomaly slots (8 truncated + 4 empty), 384/384 input audit PASS, E0 48/48 fields equal, 48/48, exact=true; verdict `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`.
+
+### 1.8 F05 — ASR analysis, validation tables and CPU OMP feature test (CPU)
+
+```bash
+cd $F
+python3 scripts/v16_asr_analysis.py        # stage R/E/B/V/A summary tables
+python3 scripts/v16_asr_A8_analysis.py     # exploratory A8 summary
+python3 scripts/v16_asr_build_validation.py # stage V validation decision
+```
+
+See `V16_F05_ASR_REPORT.md` §10. Artifacts: `analysis/f05_v16/ANALYSIS_SUMMARY.json`, `VALIDATION_DECISION.json`, `stageA8_exploratory_summary.json`, `cpu_feature_omp_test.json`, `GATE_VERDICTS_F05.json`, `DEVIATIONS_V16_F05.json`, `tables/stageR_reproduction.csv`, `stageE_env_isolation.csv`, `stageB_batch_matrix.csv`, `stageV_validation.csv`, `stageA_anomaly_set.csv`, `stageA8_exploratory.csv`. Expected: D1 1/1 exact, D2 8/8, E1 8/8; 16 env conditions / 5 D_exact; A_I1_full 50/50 D_exact; A_I8_full NOT_COMPLETED; A8 robust exploratory D_exact 4/50; gates both PASS.
+
+### 1.9 F07 — R/B ablation analysis, replay analysis and report (CPU)
+
+```bash
+cd $F
+python3 scripts/v16_f07_analysis.py        # V16_F07_PAIRS.csv / V16_F07_CI.json
+python3 scripts/v16_f07_replay_analysis.py # V16_F07_REPLAY.json / csv
+python3 scripts/v16_f07_report.py          # V16_F07_ABLATION_REPORT.md
+```
+
+See `V16_F07_ABLATION_REPORT.md` §12. Artifacts: `analysis/f07_v16/V16_F07_RAW.jsonl`, `V16_F07_PAIRS.csv`, `V16_F07_CI.json`, `V16_F07_REPLAY.json/.csv`, `V16_F07_VERDICT.json`, `V16_F07_DEVIATIONS_AND_INCIDENTS.json`, `PREREGISTRATION_V16_F07.json`, `slot_plan.json`, `trajectories.json`. Expected: 76 pairs / 152 rows; fixed 1024/2048/4096 clear, natural includes 1.0, overall 1.1164×, replay 1.2115×; dispatch 152/152; bootstrap seed 160726 deterministic.
 
 ## 2. Environment (GPU)
 
@@ -177,10 +202,21 @@ Job ids from the F06 report: `f06_v16_repro_frozen` (E0; 48 calls, 879.4 s), `f0
 
 Artifacts: `analysis/f06_v16/REPRODUCTION_FROZEN.json`, `SENSITIVITY_CAP8192.json`, `SENSITIVITY_CAP_CONTEXTFILL.json`, `SENSITIVITY_SEGMENTATION.json`, `SENSITIVITY_REPETITION_STOP.json`, `SENSITIVITY_EMPTY_FORCE_LANGUAGE.json`, `F06_V16_FINDINGS.json`, `F06_V16_VERDICT.json`, `anomaly_enumeration.json`. Expected: 8 loops + 4 empties; E0 48/48 equal; cap 8/8 length; sensitivity micro as report §5; verdict `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`; no rerun performed.
 
-## 4. Pending F05/F07 — no reproduction commands yet
+### 3.8 F05 — ASR inner batch and environment isolation (GPU)
 
-- F05 (ASR) and F07 (R/B ablation) reports and their final analysis scripts are not delivered. Do not infer commands or numbers. Fill `[[PENDING-F0x: ...]]` after their reports land (see `v16_pending_inputs.md`).
-- Interim files in `analysis/f05_v16/`, `analysis/f07_v16/` are not reported evidence and must not be cited. F04 (§1.6, §3.6) and F06 (§1.7, §3.7) are delivered and reported; their artifacts may be cited.
+Jobs (all priority 660 via `state-v16/bin/v16q submit --priority 660 --script F/scripts/v16_asr_job_<stage>.sh`): `f05_v16_stageR` (827.6 s), `f05_v16_stageE`, `f05_v16_stageB_small` (1581.3 s), `f05_v16_stageB_b8` (459.5 s), `f05_v16_stageV` (288.2 s), `f05_v16_stageA` (A_I1_full 4281.7 s; A_I8_full rc −15), `f05_v16_stageA8_exploratory` (timeout exit 124 after OOM), `f05_v16_stageA8_robust` (2756.8 s, exit 0). Logs: `state-v16/queue/logs/f05_v16_*.log`; job records `state-v16/queue/done/*.json`.
+
+Artifacts: `analysis/f05_v16/results/*.json`, `stage_summaries/*.json`, `manifests/*.json`, `specs/*.json`, `tables/*`, `logs/*`. Expected: D1 1/1 exact; D2 8/8; E1 8/8; E_OMP8 51.2476% D_exact; holdout8 8/8; inner2/4/8 change 7/8; B8 h_metric 0/8; A_I1_full 50/50; A_I8_full NOT_COMPLETED (no claim); A8 v1 OOM (no claim); A8 robust exploratory (D_exact 4/50; not H); gates both PASS. Do not treat the exploratory A8 or any OOM run as confirmatory.
+
+### 3.9 F07 — R/B ablation and fixed-trajectory replay (GPU)
+
+Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F/scripts/v16_f07_job_*.sh` (31 jobs total: 15 first-submission failures with zero rows from the wrapper placeholder bug, 15 successful r2, 1 r3 instrumented rerun). Drivers/scripts: `scripts/v16_f07_ablation_driver.py`, `v16_f07_serve_yue2_perf.sh`, `v16_f07_run_perf.sh`, `v16_f07_replay_runner.py`, `v16_f07_run_replay.sh`, `v16_f07_analysis.py`, `v16_f07_replay_analysis.py`, `v16_f07_report.py`. Per-trajectory replay: `analysis/f07_v16/replay/<arm>/<trajectory>/{timed,instrumented}.json`. See report §11–12 and `V16_F07_DEVIATIONS_AND_INCIDENTS.json`. Expected: 76 pairs / 152 rows; 152/152 dispatch; 8/8 replay; 48,888 timed steps; natural inconclusive; no design deviations.
+
+## 4. F09 / F12 pending — lead finalization (no new evidence commands yet)
+
+- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE` and F12 publication/remote verification are still lead-owned: `[[PENDING-F09/F12: FINAL_ACCEPTANCE]]`, `[[PENDING-F09/F12: PUBLICATION]]`. No reproduction command is invented for them.
+- `MISSION_STATUS.json`/`SCOREBOARD.md` are still pre-F04/F05/F06/F07 snapshots; `MISSION_STATUS` must be refreshed by lead. `BLOG_CLAIMS_AUDITED`, `GITHUB_PUBLISHED`, `REMOTE_VERIFIED` remain PENDING.
+- The current draft gate count uses the draft recommendation `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` (lead/F09 confirm): 14 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 0 IN_PROGRESS / 3 PENDING = 23.
 
 ## 5. Costs and resource notes (completed evidence)
 
@@ -188,7 +224,9 @@ Artifacts: `analysis/f06_v16/REPRODUCTION_FROZEN.json`, `SENSITIVITY_CAP8192.jso
 - F02: diag capture 66 s; independent trajectory runs per report notes: B_p185_c1 R 111 s, B_p042_c0 R 418 s, B_p090_c0 R 437 s (B1 arms see logs); 728 capture 73 s; intervention runs exit 1 (recovered offline).
 - F03: B2 build 27.4 s clean / 21.7 s audit; validation 19.6 s; primary replay 215.5 s; microbench short.
 - F04: 51-input V0/V1 decode (48 real + boundary3), 48 V0 arms newly evaluated by both evaluators (4 ASR repeats each) + 3 metrics; V0 start1 reps 1→5 addendum cost +94 min (report §8). Measured timing: V0 median sum 1644.7 s vs V1 112.6 s; V0 cold sum 3529.3 s vs V1 156.2 s.
-- F06: E0 48 calls / 879.4 s; S1+S1B 16 calls / 1,203.1 s; S2+S3 277 calls; S4 8; S5 4. Conditional full 384×4 estimates (not run): seg30 2.36 h, seg60 1.60 h, force-language 0.87 h, repetition stop 1.05 h, cap8192 1.51 h. F05/F07 costs are pending and must be taken from their reports (do not estimate).
+- F06: E0 48 calls / 879.4 s; S1+S1B 16 calls / 1,203.1 s; S2+S3 277 calls; S4 8; S5 4. Conditional full 384×4 estimates (not run): seg30 2.36 h, seg60 1.60 h, force-language 0.87 h, repetition stop 1.05 h, cap8192 1.51 h.
+- F05: stageR 827.6 s; stageB_small 1581.3 s; stageB_b8 459.5 s; stageV 288.2 s; A_I1_full 4281.7 s (200 calls); A8 exploratory 3684.3 s (timeout after OOM); A8 robust 2756.8 s.
+- F07: 38 sessions; sum session wall 17,248.65 s (excludes queue wait); 38 warmups / 1,064.82 s (excluded); 152 successful requests client_wall sum 14,943.01 s; 0 failed attempts / 0 session errors; 11 driver invocations; 31 queue jobs = 15 failed + 15 r2 + 1 r3.
 - RAM/WDDM: v1.5 baseline shows `peak_memory_mb` (torch max reserved) median 23,919, P95 25,686, max 26,406 MiB; 157/384 exceed 24,576 MiB. WDDM shared spill in sampled v1.4 pair reaches 5.88 GiB; this is not dedicated VRAM. No new v1.6 memory claim is made.
 
 ## 6. Data availability and privacy
@@ -199,7 +237,7 @@ Artifacts: `analysis/f06_v16/REPRODUCTION_FROZEN.json`, `SENSITIVITY_CAP8192.jso
 
 ## 7. Known gotchas from the completed work
 
-1. `F/FINAL_ACCEPTANCE.json` is v1.5; use `MISSION_STATUS.json` provisional only and state so. It is still the 05:41:36Z pre-F04/F06 snapshot: use F04 report §0 for the four VAE gate verdicts and the F06 verdict for `NATIVE_PER_ANOMALY_AUDIT`. There is no v1.6 FINAL_ACCEPTANCE yet.
+1. `F/FINAL_ACCEPTANCE.json` is v1.5; use `MISSION_STATUS.json` provisional only and state so. It is still the 05:41:36Z pre-F04/F05/F06/F07 snapshot: use F04 report §0 for the four VAE gate verdicts, the F06 verdict for `NATIVE_PER_ANOMALY_AUDIT`, `GATE_VERDICTS_F05.json` for the two ASR gates and `V16_F07_VERDICT.json` for `R_B_PERFORMANCE_ABLATION`. There is no v1.6 FINAL_ACCEPTANCE yet. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is a draft recommendation pending lead/F09: do not claim all-green.
 2. v1.6 gate names differ from v1.5; do not mix `INT8_NUMERICS_PASS` with `INT8_ACTIVATION_NUMERICS`.
 3. `INT8_FORCED_REPLAY=PASS_WITH_SCOPE` is only R_exact-vs-B1. B0 vs R_exact remains FAIL (0.977424 / 0.059733).
 4. Strict top1 uses canonical `np.argmax` (first index). 0.961738 / step 210 is the legacy `top_rows` value — do not quote it as the gate number.
@@ -210,15 +248,19 @@ Artifacts: `analysis/f06_v16/REPRODUCTION_FROZEN.json`, `SENSITIVITY_CAP8192.jso
 9. v1.5 `V15-NUM-07` (B1 never ran), old residual wording, old tie values, old WSB docs and old VAE 11-input 14.83× are superseded; see `v16_blog_claims_draft.md` §4.
 10. F04: numeric thresholds PASS 51/51 but **PCM24 0/51**; `VAE_WINNER_STABILITY=NOT_CLEAN` (native 1/24 flip prompt 12; fallback 6/24); **`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`**; V0 two-process only 17/51 (34/51 single-process); never write a clean VAE PASS/lossless. `MISSION_STATUS.json` is still the pre-F04 snapshot — use F04 report §0 verdicts.
 12. F06: use exact verdict **`F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`** (not a generic PASS); `evaluator_engineering_defect_found=false`; `formal_results_rerun_required=false`; 8 loops + 4 empties retained; no rerun; sensitivity arms exploratory only (cap8192 worse; seg30/force-language/repetition-stop are new evaluator designs, not adopted).
+13. F05: both gates PASS, but do NOT read that as remediation or H↔D resolution: OMP_NUM_THREADS single-machine mechanism (1 candidate + holdout8); B8 does not reproduce H (0/8); A_I8_full NOT_COMPLETED; A8 v1 OOM no claim; A8 robust v2 exploratory only (D_exact 4/50, anomaly31 h_triple 4/31); H↔D cause UNPROVEN; no remediation.
+14. F07: `R_B_PERFORMANCE_ABLATION=PASS` (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); fixed 1024/2048/4096 clear, **natural 1.0784× CI [0.9403,1.1999] includes 1.0 → no clear speedup**, overall 1.1164×, replay 1.2115×; quant sub-stage 6.6567× is not end-to-end; single host; R_exact not timed; v1.5 F10 not pooled. Do not claim blanket speedup or natural-length clear speedup.
+15. F07 incidents: INC-F07-01 launch placeholder, INC-F07-02 bootstrap cluster fix, INC-F07-03 sampler gap, INC-F07-04 R_a_r2 zeros→r3, INC-F07-05 host disk; 0 design deviations/exclusions; 31 jobs=15 failed+15 r2+1 r3. Recommendation: `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` (lead/F09 confirm); never plain PASS.
 11. Manifests and remote verification are pending; no final commit SHA is claimed.
 
 ## 8. Reviewer-facing minimum checklist before final F11/F12
 
-- [ ] F05/F07 reports delivered, placeholders filled from reports only, all claims audited; F04/F06 integrated and their gate verdicts propagated to MISSION_STATUS/FINAL_ACCEPTANCE.
+- [x] F07 report delivered (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); F04/F05/F06/F07 integrated; gate verdicts + the `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` recommendation propagated to the draft. Final claim audit and acceptance remain pending.
 - [ ] v1.6 FINAL_ACCEPTANCE (23 gates) + 6 judgements written; top-level v1.5 docs replaced (via lead).
-- [ ] Figures 9–11 delivered; 12/12 figure manifest and chart data complete.
+- [ ] Claim ledger audit accepted (`BLOG_CLAIMS_AUDITED`); numeric audit artifacts exist but gate remains PENDING; no placeholder remains.
+- [x] Figures 12/12 delivered; 12/12 figure manifest and chart data complete (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data, 3 plot scripts).
 - [ ] Manifest rebuild and clean-clone remote verification done; commit SHA quoted.
 - [ ] Recheck `ENVIRONMENT_IDENTITY` basis and status-text staleness (see `v16_pending_inputs.md` §7).
 - [ ] Confirm no production change was adopted (B0 kept); otherwise F08 and RTF cohorts re-run/re-derived.
 
-*This is an F11 reproduction draft (F04+F06 integrated); the v1.5 REPRODUCE.md remains the baseline-style template until final F11 replaces it.*
+*This is an F11 reproduction draft (F04+F05+F06+F07 integrated; F09/F12 lead-pending); the v1.5 REPRODUCE.md remains the baseline-style template until final F11 replaces it.*

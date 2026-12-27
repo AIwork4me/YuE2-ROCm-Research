@@ -187,6 +187,7 @@ def main():
                 'groups': cond['groups'], 'expected_wsb_rocm_asr_batch': cond['inner'],
                 'deterministic': bool(cond.get('deterministic', False)),
                 'capture_margins': bool(cond.get('capture_margins', True)),
+                'empty_cache': bool(cond.get('empty_cache', False)),
                 'notes': cond.get('notes', '')}
         specp = SPECS / (cid + '.json')
         specp.write_text(json.dumps(spec, indent=1) + '\n')

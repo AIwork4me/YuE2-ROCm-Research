@@ -1,0 +1,78 @@
+
+===== V16 F05 CONDITION A_I8_len_ordered_robust_exploratory start=2026-12-27T14:53:50Z =====
+WARNING 12-27 22:54:22 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 4, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1"], "generate_seconds": 239.0, "gen_tokens": [4096, 4096, 4096, 104]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 1, "batch_index": 0, "batch_size": 4, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1"], "generate_seconds": 231.0, "gen_tokens": [4096, 4096, 4096, 104]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 2, "batch_index": 0, "batch_size": 4, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1"], "generate_seconds": 230.8, "gen_tokens": [4096, 4096, 4096, 104]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 3, "batch_index": 0, "batch_size": 4, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1"], "generate_seconds": 230.5, "gen_tokens": [4096, 4096, 4096, 104]}
+{"group": "robust_long_a4", "seconds": 946.1, "summary": [["B_p012_c1", 40.28, 230, 4096], ["B_p045_c0", 71.62, 886, 4096], ["B_p066_c0", 86.96, 360, 4096], ["B_p088_c1", 65.7, 293, 4096]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 4, "repeat": 0, "batch_index": 0, "batch_size": 4, "slots": ["B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 251.2, "gen_tokens": [645, 4096, 4096, 567]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 5, "repeat": 1, "batch_index": 0, "batch_size": 4, "slots": ["B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 251.1, "gen_tokens": [645, 4096, 4096, 567]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 6, "repeat": 2, "batch_index": 0, "batch_size": 4, "slots": ["B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 251.5, "gen_tokens": [645, 4096, 4096, 567]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 7, "repeat": 3, "batch_index": 0, "batch_size": 4, "slots": ["B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 251.4, "gen_tokens": [645, 4096, 4096, 567]}
+{"group": "robust_long_b4", "seconds": 1017.1, "summary": [["B_p105_c0", 15.31, 198, 4096], ["B_p105_c1", 98.92, 1279, 4096], ["B_p173_c0", 39.32, 337, 4096], ["B_p065_c1", 48.94, 510, 4096]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 8, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 44.4, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 9, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 44.1, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 10, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 44.0, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 11, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 43.9, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+{"group": "robust_rest_0", "seconds": 200.0, "summary": [["B_p114_c0", 13.36, 194, 544], ["B_p001_c1", 42.22, 423, 544], ["B_p114_c1", 15.5, 225, 544], ["B_p046_c1", 14.15, 179, 544], ["B_p001_c0", 26.95, 270, 544], ["B_p036_c1", 9.89, 95, 544], ["B_p075_c0", 34.08, 260, 544], ["B_p075_c1", 35.12, 268, 544]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 12, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p111_c0", "B_p182_c0", "B_p026_c1", "B_p172_c1", "B_p015_c1", "B_p049_c1", "B_p014_c1", "B_p017_c1"], "generate_seconds": 33.6, "gen_tokens": [392, 363, 365, 355, 355, 342, 342, 328]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 13, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p111_c0", "B_p182_c0", "B_p026_c1", "B_p172_c1", "B_p015_c1", "B_p049_c1", "B_p014_c1", "B_p017_c1"], "generate_seconds": 33.6, "gen_tokens": [392, 363, 365, 355, 355, 342, 342, 328]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 14, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p111_c0", "B_p182_c0", "B_p026_c1", "B_p172_c1", "B_p015_c1", "B_p049_c1", "B_p014_c1", "B_p017_c1"], "generate_seconds": 33.5, "gen_tokens": [392, 363, 365, 355, 355, 342, 342, 328]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 15, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p111_c0", "B_p182_c0", "B_p026_c1", "B_p172_c1", "B_p015_c1", "B_p049_c1", "B_p014_c1", "B_p017_c1"], "generate_seconds": 33.6, "gen_tokens": [392, 363, 365, 355, 355, 342, 342, 328]}
+{"group": "robust_rest_1", "seconds": 157.5, "summary": [["B_p111_c0", 20.07, 215, 392], ["B_p182_c0", 6.3, 62, 392], ["B_p026_c1", 37.74, 274, 392], ["B_p172_c1", 42.57, 338, 392], ["B_p015_c1", 7.71, 56, 392], ["B_p049_c1", 5.59, 48, 392], ["B_p014_c1", 12.74, 108, 392], ["B_p017_c1", 9.13, 66, 392]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 16, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p061_c1", "B_p187_c0", "B_p000_c1", "B_p005_c0", "B_p024_c1", "B_p005_c1", "B_p110_c0", "B_p143_c1"], "generate_seconds": 25.0, "gen_tokens": [325, 328, 318, 314, 312, 318, 302, 292]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 17, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p061_c1", "B_p187_c0", "B_p000_c1", "B_p005_c0", "B_p024_c1", "B_p005_c1", "B_p110_c0", "B_p143_c1"], "generate_seconds": 25.0, "gen_tokens": [325, 328, 318, 314, 312, 318, 302, 292]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 18, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p061_c1", "B_p187_c0", "B_p000_c1", "B_p005_c0", "B_p024_c1", "B_p005_c1", "B_p110_c0", "B_p143_c1"], "generate_seconds": 24.9, "gen_tokens": [325, 328, 318, 314, 312, 318, 302, 292]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 19, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p061_c1", "B_p187_c0", "B_p000_c1", "B_p005_c0", "B_p024_c1", "B_p005_c1", "B_p110_c0", "B_p143_c1"], "generate_seconds": 24.9, "gen_tokens": [325, 328, 318, 314, 312, 318, 302, 292]}
+{"group": "robust_rest_2", "seconds": 119.4, "summary": [["B_p061_c1", 32.43, 288, 328], ["B_p187_c0", 23.96, 243, 328], ["B_p000_c1", 21.92, 139, 328], ["B_p005_c0", 8.32, 64, 328], ["B_p024_c1", 24.97, 218, 328], ["B_p005_c1", 14.3, 110, 328], ["B_p110_c0", 6.94, 55, 328], ["B_p143_c1", 3.95, 32, 328]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 20, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p155_c1", "B_p152_c1", "B_p113_c1", "B_p081_c1", "B_p098_c0", "B_p183_c0", "B_p004_c1", "B_p038_c0"], "generate_seconds": 24.2, "gen_tokens": [298, 295, 279, 266, 247, 246, 231, 230]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 21, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p155_c1", "B_p152_c1", "B_p113_c1", "B_p081_c1", "B_p098_c0", "B_p183_c0", "B_p004_c1", "B_p038_c0"], "generate_seconds": 24.1, "gen_tokens": [298, 295, 279, 266, 247, 246, 231, 230]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 22, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p155_c1", "B_p152_c1", "B_p113_c1", "B_p081_c1", "B_p098_c0", "B_p183_c0", "B_p004_c1", "B_p038_c0"], "generate_seconds": 24.1, "gen_tokens": [298, 295, 279, 266, 247, 246, 231, 230]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 23, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p155_c1", "B_p152_c1", "B_p113_c1", "B_p081_c1", "B_p098_c0", "B_p183_c0", "B_p004_c1", "B_p038_c0"], "generate_seconds": 24.2, "gen_tokens": [298, 295, 279, 266, 247, 246, 231, 230]}
+{"group": "robust_rest_3", "seconds": 116.1, "summary": [["B_p155_c1", 3.02, 24, 298], ["B_p152_c1", 11.42, 87, 298], ["B_p113_c1", 49.4, 369, 298], ["B_p081_c1", 32.67, 231, 298], ["B_p098_c0", 9.59, 70, 298], ["B_p183_c0", 12.64, 70, 298], ["B_p004_c1", 4.17, 22, 298], ["B_p038_c0", 8.85, 47, 298]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 24, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p004_c0", "B_p067_c1", "B_p067_c0", "B_p174_c1", "B_p121_c0", "B_p085_c1", "B_p120_c1", "B_p125_c1"], "generate_seconds": 18.9, "gen_tokens": [225, 224, 210, 197, 180, 4, 4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 25, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p004_c0", "B_p067_c1", "B_p067_c0", "B_p174_c1", "B_p121_c0", "B_p085_c1", "B_p120_c1", "B_p125_c1"], "generate_seconds": 18.5, "gen_tokens": [225, 224, 210, 197, 180, 4, 4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 26, "repeat": 2, "batch_index": 0, "batch_size": 8, "slots": ["B_p004_c0", "B_p067_c1", "B_p067_c0", "B_p174_c1", "B_p121_c0", "B_p085_c1", "B_p120_c1", "B_p125_c1"], "generate_seconds": 18.6, "gen_tokens": [225, 224, 210, 197, 180, 4, 4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 27, "repeat": 3, "batch_index": 0, "batch_size": 8, "slots": ["B_p004_c0", "B_p067_c1", "B_p067_c0", "B_p174_c1", "B_p121_c0", "B_p085_c1", "B_p120_c1", "B_p125_c1"], "generate_seconds": 18.6, "gen_tokens": [225, 224, 210, 197, 180, 4, 4, 4]}
+{"group": "robust_rest_4", "seconds": 94.6, "summary": [["B_p004_c0", 6.26, 33, 225], ["B_p067_c1", 3.0, 16, 225], ["B_p067_c0", 5.06, 27, 225], ["B_p174_c1", 10.38, 54, 225], ["B_p121_c0", 17.31, 81, 225], ["B_p085_c1", 100.0, 681, 225], ["B_p120_c1", 100.0, 462, 225], ["B_p125_c1", 100.0, 947, 225]]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 28, "repeat": 0, "batch_index": 0, "batch_size": 2, "slots": ["B_p133_c1", "B_p188_c1"], "generate_seconds": 1.4, "gen_tokens": [4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 29, "repeat": 1, "batch_index": 0, "batch_size": 2, "slots": ["B_p133_c1", "B_p188_c1"], "generate_seconds": 1.4, "gen_tokens": [4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 30, "repeat": 2, "batch_index": 0, "batch_size": 2, "slots": ["B_p133_c1", "B_p188_c1"], "generate_seconds": 1.4, "gen_tokens": [4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 31, "repeat": 3, "batch_index": 0, "batch_size": 2, "slots": ["B_p133_c1", "B_p188_c1"], "generate_seconds": 1.3, "gen_tokens": [4, 4]}
+{"group": "robust_rest_5", "seconds": 12.9, "summary": [["B_p133_c1", 100.0, 416, 4], ["B_p188_c1", 100.0, 570, 4]]}
+DONE A_I8_len_ordered_robust_exploratory COMPLETE /home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/results/A_I8_len_ordered_robust_exploratory.json

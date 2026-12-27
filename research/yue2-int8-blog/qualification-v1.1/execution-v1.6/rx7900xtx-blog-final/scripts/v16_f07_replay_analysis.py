@@ -102,6 +102,13 @@ def main():
             "R_prefill_s": R["prefill_seconds"], "B_prefill_s": B["prefill_seconds"],
         })
 
+    ver["all_sequence_sha_equal"] = bool(per) and all(
+        ver["per_trajectory"][x["trajectory_id"]].get("sequence_sha_equal") for x in per)
+    ver["all_prefix_sha_equal"] = bool(per) and all(
+        ver["per_trajectory"][x["trajectory_id"]].get("prefix_sha_equal") for x in per)
+    ver["all_step_counts_equal"] = bool(per) and all(
+        ver["per_trajectory"][x["trajectory_id"]].get("step_counts_equal") for x in per)
+
     # pooled timed
     TRall = []; TBall = []; per_sumR = []; per_sumB = []
     for x in per:

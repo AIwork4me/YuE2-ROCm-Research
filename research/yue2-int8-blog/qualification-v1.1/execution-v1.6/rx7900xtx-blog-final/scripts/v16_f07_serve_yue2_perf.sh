@@ -3,23 +3,23 @@
 # Adapted from v1.5 F10 f10_serve_yue2_perf.sh for execution-v1.6 / F07 only.
 # Usage: v16_f07_serve_yue2_perf.sh <B|R_legacy> [extra sglang serve args...]
 set -euo pipefail
-ARM="\${1:?arm required (B|R_legacy)}"
+ARM="${1:?arm required (B|R_legacy)}"
 shift || true
 case "$ARM" in
   B|R_legacy) ;;
   *) echo "v16 f07 perf server: arm '$ARM' not allowed" >&2; exit 2 ;;
 esac
-: "\${PORT:?PORT required}"
-: "\${OUT_DIR:?OUT_DIR required}"
-: "\${LOG:?LOG required}"
-: "\${SGLANG_REPO:?SGLANG_REPO required}"
-: "\${FLASH_FLOAT_REPO:?FLASH_FLOAT_REPO required}"
-: "\${MODEL_ROOT:?MODEL_ROOT required}"
-: "\${INT8_LINK_ROOT:?INT8_LINK_ROOT required}"
-: "\${YUE2_PYTHON:?YUE2_PYTHON required}"
-: "\${YUE2_CAMPAIGN_REL:?YUE2_CAMPAIGN_REL required}"
-: "\${YUE2_CAMPAIGN_ID:?YUE2_CAMPAIGN_ID required}"
-: "\${INT8_MODEL_PATH:?INT8_MODEL_PATH required}"
+: "${PORT:?PORT required}"
+: "${OUT_DIR:?OUT_DIR required}"
+: "${LOG:?LOG required}"
+: "${SGLANG_REPO:?SGLANG_REPO required}"
+: "${FLASH_FLOAT_REPO:?FLASH_FLOAT_REPO required}"
+: "${MODEL_ROOT:?MODEL_ROOT required}"
+: "${INT8_LINK_ROOT:?INT8_LINK_ROOT required}"
+: "${YUE2_PYTHON:?YUE2_PYTHON required}"
+: "${YUE2_CAMPAIGN_REL:?YUE2_CAMPAIGN_REL required}"
+: "${YUE2_CAMPAIGN_ID:?YUE2_CAMPAIGN_ID required}"
+: "${INT8_MODEL_PATH:?INT8_MODEL_PATH required}"
 
 [ "$YUE2_CAMPAIGN_REL" = "execution-v1.6/rx7900xtx-blog-final" ] || { echo "bad campaign_rel" >&2; exit 2; }
 [ "$YUE2_CAMPAIGN_ID" = "YUE2-INT8-1.6-F07-PERF-RB" ] || { echo "bad campaign_id" >&2; exit 2; }
@@ -36,12 +36,12 @@ export SGLANG_YUE2_SESSION=1 SGLANG_YUE2_NAR_QUERY_CHUNK=auto
 export SGLANG_YUE2_VELOCITY_GRAPH=1
 export MIOPEN_FIND_MODE=FAST SGLANG_USE_ROCM_CUDNN_BENCHMARK=0
 export OMP_WAIT_POLICY=passive GOMP_SPINCOUNT=0 KMP_BLOCKTIME=0
-export SGLANG_YUE2_VAE_DIR="\${MODEL_ROOT}/YuE2-Vae-legacy"
-export SGLANG_YUE2_BASE_MODEL="\${MODEL_ROOT}/YuE2-3B"
-export SGLANG_YUE2_WORKER_IDENTITY_FILE="\${SGLANG_YUE2_WORKER_IDENTITY_FILE:-\${OUT_DIR}/worker_identity_\${PORT}.json}"
-export PATH="$(dirname "$YUE2_PYTHON"):\${PATH}"
-export PYTHONPATH="\${SGLANG_REPO}/python:\${FLASH_FLOAT_REPO}"
-export FLASH_FLOAT_JIT_ROOT="\${FLASH_FLOAT_REPO}"
+export SGLANG_YUE2_VAE_DIR="${MODEL_ROOT}/YuE2-Vae-legacy"
+export SGLANG_YUE2_BASE_MODEL="${MODEL_ROOT}/YuE2-3B"
+export SGLANG_YUE2_WORKER_IDENTITY_FILE="${SGLANG_YUE2_WORKER_IDENTITY_FILE:-${OUT_DIR}/worker_identity_${PORT}.json}"
+export PATH="$(dirname "$YUE2_PYTHON"):${PATH}"
+export PYTHONPATH="${SGLANG_REPO}/python:${FLASH_FLOAT_REPO}"
+export FLASH_FLOAT_JIT_ROOT="${FLASH_FLOAT_REPO}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
 # --- THE ONLY DIFFERENCE BETWEEN ARMS: activation quantization implementation ---
@@ -57,7 +57,7 @@ case "$ARM" in
 esac
 
 # B-only server must use the published delta link, never an online-quant fallback.
-link="\${INT8_LINK_ROOT}/yue2-3b"
+link="${INT8_LINK_ROOT}/yue2-3b"
 if [ ! -L "$link" ]; then
   echo "missing INT8 delta symlink: $link" >&2
   exit 2
@@ -76,7 +76,7 @@ fi
 mkdir -p "$(dirname "$LOG")" "$OUT_DIR" "$(dirname "$SGLANG_YUE2_WORKER_IDENTITY_FILE")"
 rm -f "$SGLANG_YUE2_WORKER_IDENTITY_FILE"
 cd "$OUT_DIR"
-SCRIPT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Cheap guard in a child: exact ROCm 10.1 runtime and real RX 7900 XTX identity.
 "$YUE2_PYTHON" - <<'PY' >>"$LOG" 2>&1
@@ -93,8 +93,8 @@ assert os.path.exists("/dev/dxg") and not os.path.exists("/dev/kfd")
 print("V16_F07_SERVER_RUNTIME_OK", torch.__version__, torch.version.hip, p.name, p.gcnArchName, p.total_memory, file=sys.stderr)
 PY
 
-exec "$YUE2_PYTHON" "\${SCRIPT_DIR}/f10_sglang_entry.py" serve \
-  --model-path "\${INT8_LINK_ROOT}/yue2-3b" \
-  --host 127.0.0.1 --port "\${PORT}" \
+exec "$YUE2_PYTHON" "${SCRIPT_DIR}/f10_sglang_entry.py" serve \
+  --model-path "${INT8_LINK_ROOT}/yue2-3b" \
+  --host 127.0.0.1 --port "${PORT}" \
   --num-gpus 1 --ulysses-degree 1 --ring-degree 1 \
-  --warmup-mode off "$@" >"\${LOG}" 2>&1
+  --warmup-mode off "$@" >"${LOG}" 2>&1

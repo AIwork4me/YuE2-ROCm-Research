@@ -1,0 +1,21 @@
+quantity,value,unit,note
+n_inputs,51,inputs,48 real latents + 3 boundary (frames 1023/1024/1025)
+n_real,48,inputs,"24 prompts x c0,c1"
+n_boundary,3,inputs,"prefix crops of B_p115_c1; core 1024, halo 16"
+n_pass,51,inputs,all inherited thresholds pass (51/51)
+all_pass,true,bool,VAE_NUMERICS verdict PASS
+pcm24_bit_equal_count,0,inputs,0/51 bit-equal -> inherited pcm24 rule NOT satisfied
+fp32_bit_equal_count,0,inputs,0/51 bit-equal FP32
+pcm24_mismatch_fraction_median,0.6511299015464214,fraction,all 51 inputs
+pcm24_mismatch_fraction_min,0.45681462541923407,fraction,all 51 inputs
+pcm24_mismatch_fraction_max,0.7422895542094163,fraction,all 51 inputs
+pcm24_max_abs_lsb24_diff_max,1600.0,LSB24,all 51 inputs
+snr_db_min,109.11268399745525,dB,worst SNR; threshold >= 80 dB
+snr_db_max,122.10942946707925,dB,B_p114_c0
+worst_normalized_gate,0.7331869867839176,ratio,worst/limit or limit/worst; <=1 means PASS
+worst_normalized_metric,snr_db,metric,closest gate (SNR)
+worst_normalized_latent,B_p092_c1,latent_id,min SNR
+boundary_all_pass,true,bool,boundary 1023/1024/1025 all pass
+tolerance_sha256,87a29db336fdf9ff64fa7aa378e602582d808b8f6a863f0cfbd19b7045563cc7,sha256,inherited v1.4 vae_tolerance.json (unchanged)
+verdict_VAE_NUMERICS,PASS,verdict,F04
+verdict_VAE_NUMERICAL_QUALIFICATION,NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED,verdict,numeric PASS but PCM24 rule not cleanly satisfied

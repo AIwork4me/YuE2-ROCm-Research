@@ -1,0 +1,181 @@
+{
+  "n_real_latents": 48,
+  "audio_seconds_total": 10688.7,
+  "v0_sum_median_s": 1644.6774835,
+  "v1_sum_median_s": 112.618908,
+  "speedup_ratio_of_sums": 14.603919649975651,
+  "speedup_paired_median": 14.590812053450634,
+  "speedup_paired_mean": 14.605631620515267,
+  "speedup_paired_min": 14.410850756022386,
+  "speedup_paired_max": 15.251415624124238,
+  "v0_sum_first_call_s": 3529.260384,
+  "v1_sum_first_call_s": 156.155484,
+  "cold_speedup_ratio_of_sums": 22.600937819129044,
+  "boundary": [
+    {
+      "latent_id": "boundary_1023",
+      "frames": 1023,
+      "audio_seconds": 40.92,
+      "v0_median_s": 6.165411,
+      "v1_median_s": 0.414413,
+      "speedup": 14.877455581750572,
+      "v0_first_call_s": 64.909919,
+      "v1_first_call_s": 1.707672,
+      "cold_speedup": 38.01076494783541
+    },
+    {
+      "latent_id": "boundary_1024",
+      "frames": 1024,
+      "audio_seconds": 40.96,
+      "v0_median_s": 6.159818,
+      "v1_median_s": 0.415125,
+      "speedup": 14.838465522433001,
+      "v0_first_call_s": 64.168163,
+      "v1_first_call_s": 1.724172,
+      "cold_speedup": 37.216799136049076
+    },
+    {
+      "latent_id": "boundary_1025",
+      "frames": 1025,
+      "audio_seconds": 41.0,
+      "v0_median_s": 6.256438,
+      "v1_median_s": 0.43165,
+      "speedup": 14.494238387582532,
+      "v0_first_call_s": 65.710586,
+      "v1_first_call_s": 1.859002,
+      "cold_speedup": 35.347237926586416
+    }
+  ],
+  "repeatability": [
+    {
+      "check_id": "v1_start1_reps_bit_equal",
+      "check": "V1 start1 within-rep bit-equal",
+      "numerator": 51,
+      "denominator": 51,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v1_start2_reps_bit_equal",
+      "check": "V1 start2 within-rep bit-equal",
+      "numerator": 51,
+      "denominator": 51,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v1_cross_process_equal",
+      "check": "V1 cross-process equal",
+      "numerator": 51,
+      "denominator": 51,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v1_all_5_steady_equal",
+      "check": "V1 all 5 steady equal",
+      "numerator": 51,
+      "denominator": 51,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v1_cold_equals_steady_start1",
+      "check": "V1 cold == steady start1",
+      "numerator": 51,
+      "denominator": 51,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_start1_within_reps_equal",
+      "check": "V0 start1 within-rep equal",
+      "numerator": 43,
+      "denominator": 43,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_anchors_v15_2proc_5steady_equal",
+      "check": "V0 v1.5 anchors 2-proc x 5 steady equal",
+      "numerator": 8,
+      "denominator": 8,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_boundary_plus_repeat6_cross_process_equal",
+      "check": "V0 boundary + repeat6 cross-process equal",
+      "numerator": 9,
+      "denominator": 9,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_new40_with_ge5_steady",
+      "check": "V0 new40 with >=5 steady",
+      "numerator": 40,
+      "denominator": 40,
+      "value": "",
+      "pct": 100.0,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_two_process_inputs",
+      "check": "V0 two-process coverage",
+      "numerator": 17,
+      "denominator": 51,
+      "value": "",
+      "pct": 33.333333333333336,
+      "status": "PASS_WITH_DEVIATION",
+      "note": ""
+    },
+    {
+      "check_id": "v0_single_process_inputs",
+      "check": "V0 single-process inputs",
+      "numerator": 34,
+      "denominator": 51,
+      "value": "",
+      "pct": 66.66666666666667,
+      "status": "DEVIATION",
+      "note": ""
+    },
+    {
+      "check_id": "v0_passed_5_steady_all_inputs",
+      "check": "V0 all inputs have >=5 steady",
+      "numerator": "",
+      "denominator": "",
+      "value": "true",
+      "pct": "",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "check_id": "v0_passed_two_process_all_inputs",
+      "check": "V0 all inputs two-process",
+      "numerator": "",
+      "denominator": "",
+      "value": "false",
+      "pct": "",
+      "status": "NOT_CLEAN",
+      "note": ""
+    }
+  ]
+}

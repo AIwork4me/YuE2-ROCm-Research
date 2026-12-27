@@ -1,6 +1,6 @@
 {
   "schema": "yue2-v16-recovery-checkpoint/2",
-  "updated_utc": "2026-12-27T09:28:49Z",
+  "updated_utc": "2026-12-27T21:26:33Z",
   "branch": "validation/yue2-int8-v16-blog-final",
   "current_phase": "F04: v0_s1 exit0 10470.8s (43 outputs), v0_s2 exit0 937.8s; f04_vae_fallback_per running; then native_per, metrics_v0, v1_s2_retry",
   "completed": [
@@ -55,5 +55,64 @@
       "f04_vae_metrics_v0",
       "f04_vae_v1_s2_retry"
     ]
-  }
+  },
+  "completed_workstreams": [
+    "F00",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F08",
+    "F10",
+    "F11 figures 12/12"
+  ],
+  "latest_git": {
+    "interim_commit_2": "13e7de4a611a2d5de2b7ca8a9c8e858a05940a9b",
+    "pr": 58,
+    "pr_url": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58",
+    "note": "F04/F06/F05 part integrated; final F07+F09+F12 commit pending"
+  },
+  "f04_summary": {
+    "report": "V16_F04_VAE_REPORT.md",
+    "verdicts": [
+      "VAE_COMPLETE_PAIRING=PASS",
+      "VAE_NUMERICS=PASS",
+      "VAE_REPEATABILITY=PASS_WITH_DEVIATION",
+      "VAE_WINNER_STABILITY=NOT_CLEAN",
+      "VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN"
+    ],
+    "numbers": "51/51 numeric PASS; 0/51 PCM24 bit-equal; native 1/24 flip (p12); fallback 6/24 flips; 14.60x; p105 fallback 635.499% = v1.4 trunc; V0 2-proc 17/51 only"
+  },
+  "f05_summary": {
+    "report": "V16_F05_ASR_REPORT.md",
+    "gates": {
+      "ASR_BATCH_CAUSAL_EXPERIMENT": "PASS",
+      "ASR_ENVIRONMENT_ISOLATION": "PASS"
+    },
+    "numbers": "OMP_NUM_THREADS single variable (E0 59.0211->E_OMP8 51.2476 D exact; holdout8 8/8); inner2/4/8 changes 7/8 focus8; B8 not H; A_I1 50/50 D_exact; A_I8_full NOT_COMPLETED; robust exploratory done; historical cause UNPROVEN"
+  },
+  "f06_summary": {
+    "report": "V16_F06_NATIVE_REPORT.md",
+    "verdict": "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT",
+    "numbers": "12 anomalies 8 loops+4 empties; E0 48/48; cap8192 no fix; seg30 2.1785->0.3040; force-lang 4/4; no rerun required"
+  },
+  "f07_progress": {
+    "status": "RUNNING: 1024 20/20 done, 2048 20/20 done, 4096 c1 running at 16:49Z",
+    "completed_pairs": 40,
+    "total_fixed_pairs": 76,
+    "remaining": "4096 12 pairs, natural 24 pairs, replay 8 traversals",
+    "eta_utc": "~20:30-21:15Z (agent est)"
+  },
+  "disk_actions": {
+    "runtime_vllm101_deleted": true,
+    "freed_gb": 44.1,
+    "C_free_gb_at_16_54": 92.3,
+    "note": "runtime-vllm101 deleted after F05 confirmed no longer needed; runtime-rocm101 kept for F07"
+  },
+  "final_phase": "F09/F12 finalization in progress; all workstreams F00-F08,F10 complete; F07 complete 21:10Z",
+  "final_acceptance_written": true,
+  "f07_status": "COMPLETE verdict PASS",
+  "all_gpu_jobs_done": true
 }

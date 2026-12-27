@@ -1,7 +1,7 @@
-# LIMITATIONS — v1.6 残留不确定性、未完成门与不可越界的结论（F04+F06 已集成；F05/F07 前草稿）
+# LIMITATIONS — v1.6 残留不确定性、未完成门与不可越界的结论（F04+F05+F06+F07 已集成；F09/F12 待 lead）
 
-**Status: DRAFT — F04 与 F06 已交并集成；F05/F07 报告尚未交付；不是最终验收。** **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Evidence root:** F = `execution-v1.6/rx7900xtx-blog-final` · **Draft cut:** 2026-12-27 ~11:45Z (19:45 CST).
-**Gate source:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0；F06 verdict from `V16_F06_NATIVE_REPORT.md` §0 / `F06_V16_VERDICT.json`（lead 确认）；其余门来自 `F/MISSION_STATUS.json`（`as_of_utc 2026-12-27T05:41:36Z`，`provisional: true`，仍是 F04/F06 前快照）。**没有 v1.6 FINAL_ACCEPTANCE。** `F/FINAL_ACCEPTANCE.json` 是 v1.5 基线（18 门，11 PASS / 5 FAIL / 1 PASS_WITH_SCOPE / 1 CANCELLED_BY_USER），不能当 v1.6 表。
+**Status: DRAFT — F04、F05、F06 与 F07 已交并集成；证据 workstream 全部完成；F09/F12 仍待 lead；不是最终验收。** **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Evidence root:** F = `execution-v1.6/rx7900xtx-blog-final` · **Draft cut:** 2026-12-27 ~21:11Z (2026-12-28 05:11 CST).
+**Gate source:** F04 verdicts from `V16_F04_VAE_REPORT.md` §0；F06 verdict from `F06_V16_VERDICT.json`；F05 gates from `GATE_VERDICTS_F05.json`；F07 gate from `V16_F07_VERDICT.json`（均 lead 确认）；其余门来自 `F/MISSION_STATUS.json`（`as_of_utc 2026-12-27T05:41:36Z`，`provisional: true`，仍是 F04/F05/F06/F07 前快照）。**没有 v1.6 FINAL_ACCEPTANCE。** `F/FINAL_ACCEPTANCE.json` 是 v1.5 基线（18 门，11 PASS / 5 FAIL / 1 PASS_WITH_SCOPE / 1 CANCELLED_BY_USER），不能当 v1.6 表。`INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 是 draft 推荐（lead/F09 确认）。
 
 本文件列出审阅者应看到的所有限制。`v16_blog_claims_draft.md` 给出可写 claim；`v16_pending_inputs.md` §7 给出不一致清单。
 
@@ -12,21 +12,21 @@
 - **没有同机 BF16 对照、没有新的 listening study、没有新 demo。** 不能作 INT8 vs BF16 的速度、质量、非劣判断。
 - **不是 AMD 认证，不是作者认可，没有 upstream merge。** PR #57 是 draft。
 - **四指标范围。** PER、SongBench、MuQ-MuLan、AllMusicCaps，候选 384×4=1536、选优 192×4=768；**Q3O 0/384 `CANCELLED_BY_USER`**；不是五指标 WildSongBench。
-- **F04、F06 已交，F05/F07 未交。** F04 是 24 prompts / 48 real latents / 96 arms 的配对验证，**不是全 384 的新质量表**；正式 384 四指标基线仍是继承的 v1.5 native-PER 数据。F06 是 12 个 native ASR 异常槽的审计 + exploratory 敏感性，**不是新 evaluator、不是重跑**。F05/F07 的 `[[PENDING-...]]` 不是结果；不得用进行中的日志/部分文件填补。
-- **F04/F06 未带来生产变更。** B0 生产保持；VAE 的 V0/V1 是审计对照；F06 未改 native PER 记录、未改选优、未新生成 384 首歌曲。
+- **F04、F05、F06、F07 均已交；证据 workstream 全部完成，只余 F09/F12。** F04 是 24 prompts / 48 real latents / 96 arms 的配对验证，**不是全 384 的新质量表**；正式 384 四指标基线仍是继承的 v1.5 native-PER 数据。F05 是 single-machine ASR 诊断（16 env conditions + focus8 batch matrix + 50-slot anomaly set），**不是 384×4 重评、不是 remediation**。F06 是 12 个 native ASR 异常槽的审计 + exploratory 敏感性，**不是新 evaluator、不是重跑**。F07 是 single-host R_legacy-vs-B 消融（76 pairs / 152 rows；不是 384 生成、不是 BF16、不 time R_exact）。
+- **F04/F05/F06/F07 未带来生产变更，也无 remediation。** B0 生产保持；VAE 的 V0/V1 是审计对照；F05 未改 frozen PER、31 个 PER differences 仍在；F06 未改 native PER 记录、未改选优；F07 未改 B0 kernel、未新生成 384 首歌曲。
 
 ## 2. 门状态与缺失数据（草稿截止）
 
 | 项 | 状态 | 影响 |
 |---|---|---|
 | F04 VAE | **已交付**：`VAE_COMPLETE_PAIRING=PASS`；`VAE_NUMERICS=PASS`；`VAE_REPEATABILITY=PASS_WITH_DEVIATION`（V0 两进程 17/51）；`VAE_WINNER_STABILITY=NOT_CLEAN`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`（PCM24 0/51 + new anomaly/winner flip）。`V16_F04_VAE_REPORT.md` 已交 | 数值阈值 PASS 但不是 clean qualification；V0 两进程覆盖仅 17/51；native 1/24 flip (prompt 12) + fallback 6/24；详见 §7 与 V16-F04-01..12 |
-| F05 ASR | `ASR_BATCH_CAUSAL_EXPERIMENT`, `ASR_ENVIRONMENT_ISOLATION` = **PENDING** | batch 1/2/4/8 与 env 隔离未证；不得写机理已证实。v1.5 的 ASR_REPRODUCIBILITY_RESOLVED=PASS_WITH_SCOPE 是 v1.5 历史 |
+| F05 ASR | **已交付**：`ASR_BATCH_CAUSAL_EXPERIMENT=PASS`；`ASR_ENVIRONMENT_ISOLATION=PASS`（GATE_VERDICTS_F05；15:50Z） | 两门 PASS 是单机诊断证据，**不是 remediation、不是 A_I8_full 完成、不是 H↔D 跨平台根因证明**；A_I8_full NOT_COMPLETED；见 §9 与 V16-F05-01..16 |
 | F06 native anomaly | **已交付**：`NATIVE_PER_ANOMALY_AUDIT = F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`；12 anomaly slots（8 截断 + 4 空） | **不是 evaluator engineering defect；冻结 384×4 native PER 记录不变；无 384×4 rerun；异常保留、未过滤**；详见 §8 与 V16-F06-01..14 |
-| F07 R/B ablation | `R_B_PERFORMANCE_ABLATION` = **PENDING**；无 F07 结果 | 扩展的 1024/2048/4096/natural/fixed-trajectory 结果 unknown；不得把 v1.5 F10 23-pair 结果当 v1.6 |
-| INT8_PRODUCTION_PERFORMANCE | **IN_PROGRESS** | 不能把 v1.5 的 F10 或 v1.6 F01/F03 的单点数字当最终生产性能门 |
-| F09/F11/F12 | FINAL_ACCEPTANCE、12 图、claim audit、publish、remote verify = **PENDING** | 没有最终 23 门快照、没有最终 gate counts、没有最终 commit SHA；当前仅 provisional |
+| F07 R/B ablation | **已交付**：`R_B_PERFORMANCE_ABLATION=PASS`（V16_F07_VERDICT.json；21:10Z）；76 pairs / 152 rows；152/152 dispatch | fixed 1024/2048/4096 clear；**natural CI includes 1.0 → no clear speedup**；overall 1.1164×；replay 1.2115×；详见 §10 与 V16-F07-01..16 |
+| INT8_PRODUCTION_PERFORMANCE | **PASS_WITH_SCOPE**（draft 推荐；lead/F09 确认） | F07 fixed 1024/2048/4096 + overall + replay clear；**natural CI includes 1.0**；single host；R_legacy-vs-B only |
+| F09/F11/F12 | FINAL_ACCEPTANCE、claim audit、publish、remote verify = **PENDING**；**12 图 12/12 已存在**（manifest 15:58:18Z） | 没有最终 23 门快照、没有最终 gate counts、没有最终 commit SHA；`BLOG_CLAIMS_AUDITED`/`GITHUB_PUBLISHED`/`REMOTE_VERIFIED` 仍 PENDING |
 
-**门计数（F06 更新后，23 门）：11 PASS / 1 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 1 IN_PROGRESS / 6 PENDING。** `INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`ENGINEERING_BLOG_READY=PENDING`；`AMD_EDITORIAL_REVIEW_READY=PENDING`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。`MISSION_STATUS.json` 仍是 05:41:36Z 的 F04 前快照（4 个 VAE 门 IN_PROGRESS）；以 F04 报告 §0 verdict 为准。
+**门计数（F07 更新后，23 门；采用 draft `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 推荐）：14 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT / 0 IN_PROGRESS / 3 PENDING。** `INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`ENGINEERING_BLOG_READY=PENDING`；`AMD_EDITORIAL_REVIEW_READY=PENDING`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。`MISSION_STATUS.json` 仍是 05:41:36Z 的 F04 前快照（4 个 VAE 门 IN_PROGRESS；ASR/R_B 门 PENDING）；以 F04 §0、F06 verdict、GATE_VERDICTS_F05、V16_F07_VERDICT 为准；`INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 是 draft 推荐（lead/F09 确认）。
 
 ## 3. 数值验证限制（F01–F03）
 
@@ -52,7 +52,7 @@
 
 - **hook 级，不是硬件计数器。** 源级 in-worker hook（digest c090b684…, pid 567494），不是 device-side hardware counter，也不是 rocprof trace；无 kernel 级 topk 计数；无动态 DOT4 计数。
 - **warmup 口径必须说清：** 19 requests / 43,701 AR / 1,216 NAR 含 1 个 `f02_warmup`；正式 headline = **18 / 42,547 AR / 1,152 NAR**。不要把含 warmup 数当 formal。
-- **继承 v1.5 instrumented worker、v1.6 只 CPU 复算**，因为生产路径未变（B0 保持）；如果 F05/F07/F09 有任何生产变更，必须重跑 F08 回归。F04/F06 已交付且无生产变更。
+- **继承 v1.5 instrumented worker、v1.6 只 CPU 复算**，因为生产路径未变（B0 保持）；如果 F09 有任何生产变更，必须重跑 F08 回归。F04/F05/F06/F07 已交付且无生产变更。
 - **不重置生产决定：** 图计数证明的是执行路径与 replay 数，不证明“质量更好”或“全模型无损”。
 
 ## 6. F10 数据修复与 RTF 限制
@@ -89,7 +89,30 @@
 - **敏感性不是修好的 evaluator：** 30 s chunking（all12 2.1785→0.3040；10/12 better）、forced language（4/4 empties 恢复）、repetition stop（trunc8 2.573→0.657，mixed）都是**新的 evaluator design**，会改输出/选优；没有采用；采用必须全 384×4 rerun + 选优与下游重算。cap 8192/contextfill 不修（8/8 仍 length；micro 2.573→4.944→7.068）→ 不要采用。
 - **未做/未测：** 无 full 384×4 重测；无 WDDM 重新采样（F06 不需）；无 full transcript 发布；无 `S4B min_count=3`（因为没有 fallback 到 length）；实际 per-launch solver not traced（F04）。
 
-## 9. 质量数字的统计与测量限制（继承 v1.5 native-PER 四指标）
+## 9. F05 ASR inner batch 与环境隔离限制（已交付；V16-F05-01..16）
+
+- **范围：** F05 是 RX 7900 XTX 上的 single-machine 诊断：16 个 fresh-process env conditions（screen 仅为 B_p065_c1）、focus8 的 inner batch matrix（8 slots）与 50-slot formal anomaly set（A_I1_full）；**不是 384×4 全量重评，不是 remediation**。31 个 cross-platform PER differences 仍在，frozen 数字未改。
+- **OMP 证据的边界：** `OMP_NUM_THREADS` 的充分+必要是在 1 个 candidate（B_p065_c1）+ pre-registered independent holdout8 上验证的（8/8 D_exact），**不是 31/50 全异常集**；holdout8 没有 probe-env counterfactual（不需要以过判据）；无 W7900D host，**H↔D 的 historical cause 仍 UNPROVEN**；不能写 “OMP 解释 H”。
+- **机制是一个已测观察：** OMP 使 torch-CPU STFT log-mel float32 max abs 1.19e-7 级差、bf16 后 26/4,236,672 元素差（max 4 int16），prompt/mask/waveform 相同；first greedy divergence index 101（margin 0.0 vs 0.25）；只在这一个 candidate 上直接展示；不是对所有槽或所有 env 的完整因果图。
+- **inner batch 证据的边界：** 2/4/8 各改变 7/8 focus8 槽（mean Δper −1.73/−5.32/−5.03 pp；max abs 32.69/33.17/33.17；near-tie margins 0–0.5）；focus8 不是全 50 槽；B8 只额外测 p065_orig8；**无 50-slot batch2/4 矩阵，A_I2_full/A_I4_full/A_I8_full 均缺失（missing_conditions）**；outer size 仅在两个对照条件中被证明不独立（OUTER1_INNER8==B1；OUTER4_INNER8==B4）。
+- **B8 不重现 H：** focus8 与 p065_orig8 的 h_metric_exact 0/8、h_triple_exact 0/8；只有 B_p065_c1 的 per+edits 与 H 相同（42.8023%, 446）但 hyp_phonemes 986≠999；B8 是 feasible（232 s、无 OOM）但 outcome 是第三个结果。**不得写 “batch8→H” 或 “H 已复现”。**
+- **A_I8_full 无结果：** pre-registered-order A_I8_full **NOT_COMPLETED**（timeout budget；F05-DEV-01）；A_I8_len_ordered_exploratory **OOM**，无 claim（F05-DEV-02）；只有 lead-approved length-ordered robust v2 exploratory 完成（F05-DEV-03）：D_exact 4/50、changed 33/50、per==H 14/50、h_triple 13/50、h_metric 6/50；anomaly31 h_triple 4/31、per==H 5/31、changed 23/31。**exploratory，非 confirmatory；不能当作预注册 A_I8_full 的结果。**
+- **A_I1_full：** 50/50 D_exact、4281.7 s、200 calls，是 formal anomaly set 的完整复现；但它只是 50 槽（含 anomaly31 与 controls），**不是全部 384**；31/50 对 H 的 PER 仍不同。
+- **语义与统计边界：** 全部 greedy seed0、4 repeats；单 GPU、单机；batch-mode generated_tokens 是 padded batch 宽度（如 587），必须用 valid_token_count，不能与 H per-slot tokens 比较；无新 seed sweep / CUBLAS_WORKSPACE_CONFIG 全矩阵；无跨机器重复。
+- **没有 remediation：** 无 full 384×4 PER rerun；31 differences 保留；v1.5 ASR_REPRODUCIBILITY_RESOLVED=PASS_WITH_SCOPE 不是已修复；没有新 production change。
+
+## 10. F07 R/B 消融限制（已交付；V16-F07-01..16）
+
+- **范围：** F07 是 single-host、单 RX 7900 XTX 的 R_legacy→B（B0 production fused `quantize_act_h128`）预注册 performance ablation；76 pairs / 152 rows；固定预算 1024/2048/4096、natural 24、fixed-trajectory replay 8。**不是新 384 全量生成、不是 BF16 对照、不是 R_exact 计时、不是 production change。**
+- **不能把 F07 PASS 写成 blanket speedup：** fixed_1024/2048/4096 与 overall stratified/replay 的 CI excludes 1.0；但 **natural 1.0784× CI [0.9403,1.1999] includes 1.0 → no clear natural-length speedup demonstrated**；overall 是 group-stratified，不是 pooled primary endpoint。任何「always faster / 全部场景加速」的表述都违反 pre-registered rule。
+- **token/length comparability：** fixed-budget groups 可 token/audio divergence（tokens_equal 0/76；abc_equal 6/20,8/20,5/12,0/24；natural Δtokens +264.8、Δaudio +5.672 s）；equal actual-token subset 仅 n=40 descriptive（1.1657×）；equal actual-sequence n=0；fixed-trajectory replay 是唯一的 length-controlled isolation。不得把 fixed-budget ratio 写成 token-matched。
+- **instrumented sub-stage 不是 end-to-end：** quant step 6.6567×（11.804→1.773 ms）, GEMV 1.0271×（5.959→5.802 ms）来自 separate instrumented pass（n=256）；timed latency 来自 uninstrumented pass；quant 6.66× 不能当整模型/RTF 加速；top1 agreement 0.9769 仅 diagnostic，numerics 由 F01/F02 负责。
+- **semantics/caches：** cache state 被记录、未 equalise（ar cache hit inferred 40/152；capacity 随 prompt prefix+budget 变）；warmup 是 1024 形状对所有 session；prefill_seconds 服务端报 0.0（含在 phase seconds）；`R_exact` 未计时；v1.5 F10 23-pair 未 pool；新数据全部 v1.6。
+- **memory/温频：** server peak mean/max R 21035/25892 MB、B 20919/26436 MB；Windows counter coverage 142/152（10 null，不补零；1s 粒度）；dedicated peak means 21.02 vs 20.93 GB、shared peak max 4.78 GB（不算 VRAM）；**temperature/frequency NOT AVAILABLE（null）**；无温度/功耗 claim。
+- **deviations/incidents：** design/scope deviations **0**，pairs/rows excluded **0**，no optional stopping/replacements。5 记录：INC-F07-01 初 15 jobs 因 `${...}` placeholder bug 0 rows（已修/resubmit）；INC-F07-02 bootstrap unequal clusters 修复（同 seed/estimand）；INC-F07-03 sampler gap 10 rows null；INC-F07-04 R_a_r2 capture=True 的 instr q/g=0，R_a_r3 capture=False 重跑，timed pass 不变；INC-F07-05 host disk wall only。31 jobs=15 failed+15 r2+1 r3；**不得隐去，也不得说数据丢失**。
+- **`INT8_PRODUCTION_PERFORMANCE` 只是 draft 推荐（PASS_WITH_SCOPE；lead/F09 确认），不是 `V16_F07_VERDICT.json` 的字段。** 不得写 plain PASS/all-green；向 lead 提议时须带 natural CI includes 1.0、single host、R_legacy-vs-B only 的 scope。
+
+## 11. 质量数字的统计与测量限制（继承 v1.5 native-PER 四指标）
 
 - **单 campaign、单数据集**：192 prompts（94 zh / 98 en）×2 = 384；没有外部验证集、没有第二机器重复。
 - **全 384 micro PER 不是质量估计**：包含保留的 native ASR 截断循环（最高 B_p135_c0 1339.6%）、4 个空转写候选、3 个 PER>100%；选优 192 也只是描述性。
@@ -102,31 +125,31 @@
 - **Q3O 缺失**：0/384；不得做五指标、1920/960 或任何 Q3O 均值；`WSB_1920_PASS` / `SELECTED_960_PASS` 的 v1.5 FAIL 保留。
 - **隐私：** 公开包不含 transcript 文本、歌词、音频、token；只给 hash/长度/计数。
 
-## 10. ASR/native 与 v1.5 历史边界（在 F05 完成前）
+## 12. ASR/native 与 v1.5 历史边界（F05 已交付）
 
 - v1.5 的 native PER 是 **vLLM 0.36.0+rocm101**（Py3.14），不是 0.19.1；0.19.1 在 ROCm 10.1 无 wheel；sequential max_num_seqs=1，kv cap 2.5e9，sdk prompt，greedy 4096。
-- v1.5 ASR 跨平台归因（patch 0011 batch 8→1 + near-tie）只是 v1.5 结论；F05 未交付，不得当 v1.6 因果已证。v1.5 没有完成 env 逐变量隔离 / batch8 直接回放 / 单配置 384×4 重跑。
+- v1.5 ASR 跨平台归因（patch 0011 batch 8→1 + near-tie）只是 v1.5 结论，**未被 F05 证实**：F05 证明 OMP_NUM_THREADS 是单机 D↔E1-type 的充分+必要变量（16 conditions；holdout8 8/8 D_exact），inner batch 是真实 causal knob（2/4/8 改 7/8 focus8），但 **B8 不重现 H**（h_metric 0/8; h_triple 0/8），**A_I8_full NOT_COMPLETED**（timeout），A_I8_len_ordered_robust 仅 exploratory 且不重现 H；**历史 W7900D H↔D cause UNPROVEN**；**no remediation**；v1.5 没有完成 env 逐变量隔离 / 单配置 384×4 重跑。
 - v1.5 的 `ASR_REPRODUCIBILITY_RESOLVED=PASS_WITH_SCOPE` 不是 remediated；不是“两个 ledger 可比”。
 - v1.5 native PER PASS 的 scope 是 1536/1536，384/384 all-4-identical；但它不是 transcript-equivalent 于 fallback。
-- **F06 已交付（原未决解除，V16-F06-01..14）：** `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`。8 个 4/4 截断是 deterministic greedy repetition loops，4 个空是 4-token `language None<asr_text>`（非静音）；输入 384/384 PASS，E0 48/48 字段一致；无 evaluator engineering defect，**无 384×4 rerun**；异常仍保留在 frozen native PER 中。F05 尚未交付，**不得对 F05 的 ASR batch/env 因果下结论**。
+- **F06 已交付（原未决解除，V16-F06-01..14）：** `F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`。8 个 4/4 截断是 deterministic greedy repetition loops，4 个空是 4-token `language None<asr_text>`（非静音）；输入 384/384 PASS，E0 48/48 字段一致；无 evaluator engineering defect，**无 384×4 rerun**；异常仍保留在 frozen native PER 中。**F05 已交付（§9）；F07 已交付（§10）；F09/F12 仍待 lead。**
 
-## 11. Q3O 限制（CANCELLED_BY_USER）
+## 13. Q3O 限制（CANCELLED_BY_USER）
 
 - 用户决定（2026-12-27T02:38:51Z）：因显存不足取消全部 Q3O 工作；`CANCELLED_BY_USER`；0/384；证据归档、不补零、不再进行 Q3O 工作。
 - 不得给 Q3O 分数、均值、选优或五指标结论；不得借 W7900D Q3O 分数。
 - 容量证据（13/35 load、disk store 等）是 v1.5 历史；不是 Q3O 完成证据。
 
-## 12. 溯源、版本与复现限制
+## 14. 溯源、版本与复现限制
 
 - **v1.6 FINAL_ACCEPTANCE 不存在**；当前仅 provisional `MISSION_STATUS.json`。F 根顶层 docs 仍是 v1.5 快照（`FINAL_REPORT_ZH.md` 等）；本稿只是 `analysis/f11_v16/drafts/` 的草稿，不覆盖。
-- **F04、F06 已交但 `MISSION_STATUS.json` 仍是 05:41:36Z 的 pre-F04/F06 快照**（VAE 四门与 NATIVE_PER_ANOMALY_AUDIT 仍 IN_PROGRESS）；本稿的 VAE 四门 verdict 取 `V16_F04_VAE_REPORT.md` §0；`NATIVE_PER_ANOMALY_AUDIT` 取 `F06_V16_VERDICT.json`；需 lead/F09 刷新状态与 v1.6 acceptance。F04/F06 更新计数 11/1/1/1/1/1/1/6 尚未进 gate JSON。
+- **F04/F05/F06/F07 已交但 `MISSION_STATUS.json` 仍是 05:41:36Z 的 pre-F04/F05/F06/F07 快照**（VAE 四门与 NATIVE_PER_ANOMALY_AUDIT 仍 IN_PROGRESS；ASR 两门与 R_B 仍 PENDING）；本稿 verdict 取 F04 §0、F06 verdict、GATE_VERDICTS_F05、V16_F07_VERDICT；需 lead/F09 刷新状态与 v1.6 acceptance。F04/F05/F06/F07 更新计数 14/2/1/1/1/1/0/3 尚未进 gate JSON。
 - `ENVIRONMENT_IDENTITY=PASS` 是 provisional 依据继承 v1.5 8/8；`ENVIRONMENT_LOCK.json` 自述不是 v1.6 fresh 8/8 recheck。无 v1.6 fresh 8/8 主张。
-- F 图 9/12：fig09–fig11 未出（`V16-F11-01`）；`BLOG_CLAIMS_AUDITED`、`GITHUB_PUBLISHED`、`REMOTE_VERIFIED` 均 PENDING；MANIFEST/PUBLICATION_MANIFEST 是继承 v1.5-path。
-- 状态文字有 stale 项（“F11 figures2/3/4/12”；F04/F06 in progress）；F06 的 cap8192/contextfill no fix 已由报告确认（V16-F06-07）；以文件系统与报告为准。
+- F 图 **12/12** 已存在（`FIGURES_MANIFEST.json` updated 2026-12-27T15:58:18Z；86 files；58 chart_data；3 plot scripts）；`BLOG_CLAIMS_AUDITED`、`GITHUB_PUBLISHED`、`REMOTE_VERIFIED` 仍 PENDING；MANIFEST/PUBLICATION_MANIFEST 是继承 v1.5-path。
+- 状态文字有 stale 项（“F11 figures2/3/4/12”；F04/F05/F06 in progress）；实际 12/12（15:58Z）、F07 已交（21:10Z）；F06 的 cap8192/contextfill no fix 已由报告确认（V16-F06-07）；以文件系统与报告为准。
 - 部分数据（完整音频、latent、token、日志、模型权重、runtime）只在本地；公开包仅 hash/manifest/汇总；不能逐位重跑生成。
 - 权重 CC BY-NC 4.0（非商用）；不是法律意见；联合发布前需作者/AMD 法务确认；官方 demo 是作者 demo，不是本机测量。
 
-## 13. 审阅者可能提出的反对意见（预先列出）
+## 15. 审阅者可能提出的反对意见（预先列出）
 
 1. **“数值门 FAIL 了，为什么还叫 qualification？”** → 这是工程评审草稿，不是 full scientific qualification；`INT8_NUMERICAL_QUALIFICATION=NO_GO`；四指标 `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE` 仅限继承数据。
 2. **“R_oracle 是不是把参考改成自己的了？”** → R_oracle 是独立 exact 实现（不 import torch、不调 HIP），有 Fraction/整数验证；阈值未改；旧 FAIL 保留；语义冲突公开报告。
@@ -134,7 +157,13 @@
 4. **“B2 对 oracle 精确，那是不是更对？”** → 是 oracle-exact，但它对 R_exact 与 forced replay 失败；不能改写已冻结的判定；未采用；采用需全量 384 重生成。
 5. **“F04 不是通过了吗？为什么 VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN？”** → F04 numeric thresholds PASS 51/51，但 PCM24 0/51、native winner flip prompt 12 → `VAE_WINNER_STABILITY=NOT_CLEAN`；`VAE_REPEATABILITY=PASS_WITH_DEVIATION`（V0 两进程 17/51）。numeric PASS 不是 clean PASS。
 5b. **“F04 能替代 384 全量质量表吗？”** → 不能：F04 是 24 prompts / 48 real latents 的配对验证（96 arms），不是 384 新生成/新质量基线。
-5c. **“F05/F07 还没出，为什么写报告？”** → 这是 F11 的 **draft**，明确占位；F05/F07 不能填数字，最终要等报告。
+5c. **“F09/F12 还没出，为什么写报告？”** → 这是 F11 的 **draft**，F09/F12 明确占位；F07 已交，但 final acceptance 仍需 lead。
+5h. **“F07 PASS 是不是所有场景都加速？”** → 否：fixed 1024/2048/4096 与 overall/replay 的 CI excludes 1.0，但 **natural 1.0784× CI [0.9403,1.1999] includes 1.0 → no clear speedup**；fixed-budget 非 token-matched；single host；R_legacy-vs-B only（V16-F07-05/06/14）。
+5i. **“F07 的 quant 6.66× 不就是整机加速吗？”** → 否：6.6567× 是独立 instrumented sub-stage 的 quant step ratio；timed end-to-end 是 1.1632–1.2006×（fixed）/1.1164×（overall）/1.2115×（replay）；不是 RTF/whole-model claim（V16-F07-07/08/16）。
+5j. **“F07 改了生产吗？”** → 没有：R_legacy vs B（B0 production quantize_act_h128）；R_exact 未计时；无 384 重生成、无 BF16（V16-F07-09）。
+5e. **“F05 两门 PASS，是不是 ASR 问题解决了？”** → 否：只是 single-machine 诊断；31 个跨平台 PER 差异仍在；H↔D cause UNPROVEN；A_I8_full NOT_COMPLETED；no remediation（V16-F05-14/15）。
+5f. **“OMP_NUM_THREADS 找到了，是不是根因？”** → 它只是在 single-machine 单 candidate + holdout8 上的充分+必要变量；H 的 env 不明；B8 不重现 H；不能升级为跨平台因果（V16-F05-03/14）。
+5g. **“A_I8_len_ordered_robust 已跑 50 槽，是否预注册结果？”** → 否：EXPLORATORY_DEVIATION（F05-DEV-03）；A_I8_full NOT_COMPLETED（F05-DEV-01）；D_exact 4/50，anomaly31 h_triple 4/31，不重现 H。
 5d. **“F06 说没有 evaluator defect，是不是 native PER 的异常就解决了？”** → 否：F06 审计证明输入/评分路径完整、异常是 8 个 greedy loop + 4 个 language-None 空回答；frozen native PER 记录不变，32 截断 + 16 空 repeats 仍计入，选优含 2 截断 +1 空；no rerun；sensitivity 只是 exploratory 新 evaluator 设计，未采用。
 6. **“19 请求 43,701 次不是图 replay 吗？”** → 含 1 warmup；正式 18 / 42,547 / 1,152；hook 级非硬件计数器。
 7. **“VAE 加速 14.60×，整曲不也快？”** → 不是：fixed-latent steady-state；VAE decode 3.77% client wall；整曲 RTF 0.9382；没有 384 重跑；v1.5 的 14.83× 只作 11-input 历史。
@@ -142,13 +171,13 @@
 9. **“Q3O 还能补吗？”** → 用户已取消，不再进行；0/384；四指标 only。
 10. **“作者/AMD 同意了吗？”** → 没有；AUTHOR_REVIEW 列出待确认；不是背书；最终 commit 未验证。
 
-## 14. F05/F07 交付后必须重审的条款
+## 16. F09/F12 交付后必须重审的条款
 
 - F04 已交付：`VAE_COMPLETE_PAIRING=PASS`、`VAE_NUMERICS=PASS`、`VAE_REPEATABILITY=PASS_WITH_DEVIATION`、`VAE_WINNER_STABILITY=NOT_CLEAN`、`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；未采用生产变更。若未来复核改变 VAE 输出/性能结论，需新前置注册与重跑。
-- 若 F05 显示 ASR batch/env 能复现或不能复现 → 更新 ASR 章节与结论；不得从 v1.5 旧因果继承。
+- F05 已交付：`ASR_BATCH_CAUSAL_EXPERIMENT=PASS`、`ASR_ENVIRONMENT_ISOLATION=PASS`；OMP 单机机制；inner batch 因果；B8 不重现 H；A_I8_full NOT_COMPLETED；H↔D UNPROVEN；no remediation。若未来补 A_I2/A_I4/A_I8_full 或新 env 条件 → 更新 ASR 章节，不能从 v1.5 旧因果继承。
 - F06 已交付：`F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`（evaluator_engineering_defect_found=false；formal_results_rerun_required=false；12 anomaly 保留，无 rerun）。若未来采用新的 evaluator identity（seg30/force-language 等 sensitivity），必须全 384×4 重跑 + 重算选优；不得 cherry-pick。
-- 若 F07 显示显著/不显著各分组、inconclusive → 更新 `INT8_PRODUCTION_PERFORMANCE` 与 `R_B_PERFORMANCE_ABLATION`；不能把 v1.5 F10 的数字照抄。
+- F07 已交付：`R_B_PERFORMANCE_ABLATION=PASS`；fixed 1024/2048/4096、overall、replay clear；**natural CI includes 1.0 → no clear speedup**；`INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` 是 draft 推荐（lead/F09 确认）；single host；R_legacy-vs-B；no production change。若补充/复核改变结论，需新 prereg 或新 claim，不得从 v1.5 F10 照抄。
 - 任何生产变更（B1/B2/VAE） → 需新 384 generation / F08 重跑 / RTF cohort 重派生；当前 B0 保留。
-- 最终：F09 重写 `FINAL_ACCEPTANCE`（23 门），F11 填 12 图与 claim ledger，F12 重建 manifest 并 remote verify。
+- 最终：F09 重写 `FINAL_ACCEPTANCE`（23 门）；F11 12 图已存在（manifest 15:58Z），余 claim audit；F12 重建 manifest 并 remote verify。
 
 *本文件与 `v16_blog_claims_draft.md`、`v16_pending_inputs.md` 同步；冲突时以原始数据和 claim 状态为准。*

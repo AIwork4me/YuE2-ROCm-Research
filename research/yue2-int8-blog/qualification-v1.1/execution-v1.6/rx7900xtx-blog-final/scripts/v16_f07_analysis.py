@@ -19,7 +19,7 @@ F = Path(__file__).resolve().parents[1]
 STATE = Path("/home/rocm/yue2-int8-blog-1.4/state-v16/f07")
 LEDGER = STATE / "ledger"
 A = F / "analysis/f07_v16"
-MEM_SAMPLER = A / "windows_gpu_mem.jsonl"
+MEM_SAMPLERS = [A / "windows_gpu_mem.jsonl", A / "windows_gpu_mem_f07.jsonl"]
 
 RESAMPLES = 20000
 SEED = 160726
@@ -72,20 +72,21 @@ def read_jsonl(path):
 
 def load_mem_samples():
     """Return list of (epoch, dedicated, shared, committed, adapter_name) for the main GPU adapter."""
-    if not MEM_SAMPLER.is_file():
-        return []
     raw = []
-    for line in MEM_SAMPLER.read_text().splitlines():
-        if not line.strip():
+    for mp in MEM_SAMPLERS:
+        if not Path(mp).is_file():
             continue
-        try:
-            rec = json.loads(line)
-        except Exception:
-            continue
-        ts = parse_ts(rec.get("ts"))
-        if ts is None:
-            continue
-        raw.append((ts, rec.get("adapters") or []))
+        for line in Path(mp).read_text().splitlines():
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            ts = parse_ts(rec.get("ts"))
+            if ts is None:
+                continue
+            raw.append((ts, rec.get("adapters") or []))
     if not raw:
         return []
     names = {}
@@ -171,7 +172,12 @@ def summarize_boot(sample):
 
 
 def cluster_draws(TR, TB, clusters, rng, B):
-    """Prompt-cluster bootstrap: resample clusters with replacement, carry all their pairs."""
+    """Prompt-cluster bootstrap: resample clusters with replacement, carry all their pairs.
+
+    Cluster sizes may differ (fixed_4096: some prompts contribute 1 pair, some 2), so a
+    replicate has a variable number of pairs; medians are computed per replicate from the
+    drawn clusters' pair values.
+    """
     uniq = sorted(set(clusters), key=lambda x: int(x))
     idxs = [np.where(np.asarray(clusters) == c)[0] for c in uniq]
     k = len(uniq)
@@ -180,13 +186,13 @@ def cluster_draws(TR, TB, clusters, rng, B):
     cTB = np.array([TB[idx].sum() for idx in idxs])
     rs = cTR[draws].sum(axis=1); bs = cTB[draws].sum(axis=1)
     ratios = TR / TB; ds = TR - TB
-    pair_draw = np.empty((B, len(TR)), dtype=np.int32)
+    pmed = np.empty(B); dmed = np.empty(B)
     for i in range(B):
-        pair_draw[i] = np.concatenate([idxs[c] for c in draws[i]])
-    pmed = np.median(ratios[pair_draw], axis=1)
-    dmed = np.median(ds[pair_draw], axis=1)
+        idx = np.concatenate([idxs[c] for c in draws[i]])
+        pmed[i] = np.median(ratios[idx]); dmed[i] = np.median(ds[idx])
     return {"rs": rs, "bs": bs, "ratio": rs / bs, "tred": 1.0 - bs / rs,
-            "saved": rs - bs, "pmed": pmed, "dsaved": dmed, "pair_draw": pair_draw}
+            "saved": rs - bs, "pmed": pmed, "dsaved": dmed,
+            "draws": draws, "idxs": idxs}
 
 
 def pair_draws(TR, TB, rng, B):
@@ -394,16 +400,24 @@ def main():
     # ---------- overall stratified ----------
     if all(g in prompt_boot for g in GROUP_ORDER):
         def combine_strat(store):
-            rs = None; bs = None; cat_ratio = []; cat_ds = []
+            rs = None; bs = None
             for g in GROUP_ORDER:
-                b = store[g][0]; TRg, TBg = store[g][1], store[g][2]
+                b = store[g][0]
                 rs = b["rs"] if rs is None else rs + b["rs"]
                 bs = b["bs"] if bs is None else bs + b["bs"]
-                cat_ratio.append((TRg / TBg)[b["pair_draw"]])
-                cat_ds.append((TRg - TBg)[b["pair_draw"]])
             ratio = rs / bs; tred = 1 - bs / rs; saved = rs - bs
-            pmed = np.median(np.concatenate(cat_ratio, axis=1), axis=1)
-            dsaved = np.median(np.concatenate(cat_ds, axis=1), axis=1)
+            pmed = np.empty(B); dsaved = np.empty(B)
+            for i in range(B):
+                cr = []; cd = []
+                for g in GROUP_ORDER:
+                    b = store[g][0]; TRg, TBg = store[g][1], store[g][2]
+                    if "pair_draw" in b:
+                        idx = b["pair_draw"][i]
+                    else:
+                        idx = np.concatenate([b["idxs"][c] for c in b["draws"][i]])
+                    cr.append((TRg / TBg)[idx]); cd.append((TRg - TBg)[idx])
+                pmed[i] = np.median(np.concatenate(cr))
+                dsaved[i] = np.median(np.concatenate(cd))
             return {"ratio": ratio, "tred": tred, "saved": saved, "pmed": pmed, "dsaved": dsaved}
         TRc = np.concatenate([idx_by_group[g][0] for g in GROUP_ORDER])
         TBc = np.concatenate([idx_by_group[g][1] for g in GROUP_ORDER])

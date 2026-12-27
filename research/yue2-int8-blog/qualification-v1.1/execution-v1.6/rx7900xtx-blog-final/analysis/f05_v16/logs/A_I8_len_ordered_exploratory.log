@@ -1,0 +1,25 @@
+
+===== V16 F05 CONDITION A_I8_len_ordered_exploratory start=2026-12-27T13:52:22Z =====
+WARNING 12-27 21:52:30 [interface.py:222] Failed to import from vllm._C: ImportError('libcudart.so.12: cannot open shared object file: No such file or directory')
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.10s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.88it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.62it/s]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 0, "repeat": 0, "batch_index": 0, "batch_size": 8, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1", "B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 386.7, "gen_tokens": [4096, 4096, 4096, 4, 645, 4096, 4096, 533]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 1, "repeat": 0, "batch_index": 1, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 50.8, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 2, "repeat": 0, "batch_index": 2, "batch_size": 8, "slots": ["B_p111_c0", "B_p182_c0", "B_p026_c1", "B_p172_c1", "B_p015_c1", "B_p049_c1", "B_p014_c1", "B_p017_c1"], "generate_seconds": 36.3, "gen_tokens": [392, 363, 365, 355, 355, 342, 342, 328]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 3, "repeat": 0, "batch_index": 3, "batch_size": 8, "slots": ["B_p061_c1", "B_p187_c0", "B_p000_c1", "B_p005_c0", "B_p024_c1", "B_p005_c1", "B_p110_c0", "B_p143_c1"], "generate_seconds": 27.1, "gen_tokens": [325, 328, 318, 314, 312, 318, 302, 292]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 4, "repeat": 0, "batch_index": 4, "batch_size": 8, "slots": ["B_p155_c1", "B_p152_c1", "B_p113_c1", "B_p081_c1", "B_p098_c0", "B_p183_c0", "B_p004_c1", "B_p038_c0"], "generate_seconds": 25.9, "gen_tokens": [298, 295, 279, 266, 247, 246, 231, 230]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 5, "repeat": 0, "batch_index": 5, "batch_size": 8, "slots": ["B_p004_c0", "B_p067_c1", "B_p067_c0", "B_p174_c1", "B_p121_c0", "B_p085_c1", "B_p120_c1", "B_p125_c1"], "generate_seconds": 20.0, "gen_tokens": [225, 224, 210, 197, 180, 4, 4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 6, "repeat": 0, "batch_index": 6, "batch_size": 2, "slots": ["B_p133_c1", "B_p188_c1"], "generate_seconds": 1.4, "gen_tokens": [4, 4]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 7, "repeat": 1, "batch_index": 0, "batch_size": 8, "slots": ["B_p012_c1", "B_p045_c0", "B_p066_c0", "B_p088_c1", "B_p105_c0", "B_p105_c1", "B_p173_c0", "B_p065_c1"], "generate_seconds": 408.1, "gen_tokens": [4096, 4096, 4096, 4, 645, 4096, 4096, 533]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+{"call": 8, "repeat": 1, "batch_index": 1, "batch_size": 8, "slots": ["B_p114_c0", "B_p001_c1", "B_p114_c1", "B_p046_c1", "B_p001_c0", "B_p036_c1", "B_p075_c0", "B_p075_c1"], "generate_seconds": 50.6, "gen_tokens": [524, 544, 540, 518, 454, 445, 419, 408]}
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+[W1227 22:10:35.286639276 HIPCachingAllocator.cpp:3935] memory allocation failed with OOM on device 0 while trying to allocate 10718543872 bytes (free: 5061021696, total: 25728102400).

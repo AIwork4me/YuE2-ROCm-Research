@@ -1,0 +1,9 @@
+metric,label,operator,threshold,worst_value,worst_latent,normalized_worst,normalization,n_pass,n_inputs,pass_all
+snr_db,SNR (dB)  [higher is better],≥,80.0,109.11268399745525,B_p092_c1,0.7331869867839176,limit / worst,51,51,True
+max_abs_error,max |error| (waveform),≤,0.0005,0.0001907944679260254,B_p090_c0,0.3815889358520508,worst / limit,51,51,True
+nrmse,NRMSE,≤,1e-05,3.5024004508369806e-06,B_p092_c1,0.35024004508369805,worst / limit,51,51,True
+multires_logmag_nrmse,multires log-magnitude NRMSE,≤,0.0001,2.415008102222467e-06,B_p092_c1,0.02415008102222467,worst / limit,51,51,True
+peak_relative_diff,peak relative difference,≤,0.0001,1.1737633013637277e-06,B_p125_c1,0.011737633013637276,worst / limit,51,51,True
+silence_fraction_abs_diff,silence fraction |Δ|,≤,0.0001,5.377824433393935e-07,B_p115_c0,0.005377824433393935,worst / limit,51,51,True
+rms_relative_diff,RMS relative difference,≤,0.0001,6.164195412898388e-09,boundary_1023,6.164195412898387e-05,worst / limit,51,51,True
+clip_fraction_abs_diff,clip fraction |Δ|,≤,0.0001,0.0,B_p185_c1,0.0,worst / limit,51,51,True

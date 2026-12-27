@@ -1,0 +1,11 @@
+{
+ "schema": "yue2-v16-f07-infrastructure-launch-error/1",
+ "observed_utc": "2026-12-27T15:39:44Z",
+ "what_happened": "After f05 robust finished, the queue instantly ran all 15 F07 jobs (11 chunk jobs + 4 replay jobs); all failed in 0.1-0.27s (exit 1/2) with no rows produced.",
+ "cause": "v16_f07_run_perf.sh, v16_f07_run_replay.sh and v16_f07_serve_yue2_perf.sh contained literal backslash-escaped ${...} placeholders (generation bug: String.raw escaping); queue runs /bin/bash <script> with no args so the placeholders were never substituted. Queue is correct: per-chunk job scripts do pass the literal chunk id as argv.",
+ "evidence": "state-v16/queue/logs/f07_1024_c1.log: \"F07 wrapper: ... chunk=${1:?chunk id}\" then \"unknown chunk ${1:?chunk id}\", exit=1 elapsed=0.268s; state-v16/queue/done/f07_*.json exit_code 1/2; state-v16/f07/ledger absent (0 rows).",
+ "rows_produced": 0,
+ "fix": "Replaced \\${ with ${ in the three shell scripts (staging v16ops/f07 and F/scripts); bash -n passed for all three; resubmitted all 15 jobs as <id>_r2 at priority 300 using the same per-chunk job scripts and timeouts.",
+ "affected_design": false,
+ "prereg_unchanged": true
+}

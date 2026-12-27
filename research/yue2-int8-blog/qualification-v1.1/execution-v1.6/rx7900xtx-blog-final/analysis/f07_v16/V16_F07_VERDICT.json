@@ -1,0 +1,242 @@
+{
+ "schema": "yue2-v16-f07-verdict/1",
+ "item": "F07",
+ "gate": "R_B_PERFORMANCE_ABLATION",
+ "created_utc": "2026-12-27T21:10:35.513Z",
+ "verdict": "PASS",
+ "verdict_basis": "F07 pre-registered PASS definition: the planned primary design was executed with valid per-row dispatch proof and cache-state records; fixed_1024>=20, fixed_2048>=20, fixed_4096>=12, natural>=24 pairs at >=12 prompts and fixed-trajectory replay>=8 trajectories; all deliverables exist and statistics were recomputed. The sign/magnitude of speedup is a result, not a pass criterion.",
+ "counts": {
+  "rows": 152,
+  "complete_pairs": 76,
+  "fixed_1024": 20,
+  "fixed_2048": 20,
+  "fixed_4096": 12,
+  "natural": 24,
+  "distinct_prompts": {
+   "fixed_1024": 10,
+   "fixed_2048": 10,
+   "fixed_4096": 10,
+   "natural": 12
+  },
+  "trajectories": 8,
+  "timed_replay_steps": 48888
+ },
+ "checks": {
+  "preregistration_frozen_before_timing": true,
+  "preregistration_sha256": "8aeed0f8d1361302f3e3d4909dda21d19c30927a09c2580a479ddde89fee9a06",
+  "slot_plan_sha256": "be1477949fdb22b092a36c89cdd34458e0cdabed15454f125fc697decc77a3f9",
+  "required_counts_met": true,
+  "all_rows_valid": true,
+  "identity_validation_pass_sessions": 38,
+  "dispatch_proof_ok": "152/152",
+  "all_rows_dispatch_proof_ok": true,
+  "trajectory_sequence_prefix_step_hashes_equal": true,
+  "trajectories_verified": "8/8",
+  "natural_group_inconclusive": true,
+  "failed_attempts": 0,
+  "session_errors": 0,
+  "identity_validation_pass_all": true,
+  "sessions_completed": 38,
+  "warmups_success": 38,
+  "attempts_success": 152,
+  "trajectory_sequence_sha_equal": true,
+  "trajectory_prefix_sha_equal": true,
+  "trajectory_step_counts_equal": true,
+  "required_counts_detail": {
+   "fixed_1024": {
+    "pairs": 20,
+    "min_pairs": 20,
+    "prompts": 10,
+    "min_prompts": 8
+   },
+   "fixed_2048": {
+    "pairs": 20,
+    "min_pairs": 20,
+    "prompts": 10,
+    "min_prompts": 8
+   },
+   "fixed_4096": {
+    "pairs": 12,
+    "min_pairs": 12,
+    "prompts": 10,
+    "min_prompts": 8
+   },
+   "natural": {
+    "pairs": 24,
+    "min_pairs": 24,
+    "prompts": 12,
+    "min_prompts": 12,
+    "min_prompts_required": 12
+   },
+   "trajectories": {
+    "n": 8,
+    "min": 8
+   }
+  },
+  "mixed_language": true,
+  "multiple_seeds": true,
+  "n_cached_state_rows": 152,
+  "windows_gpu_memory_coverage": "142/152",
+  "source_pins_verified": true
+ },
+ "results": {
+  "fixed_1024": {
+   "n": 20,
+   "n_prompts": 10,
+   "n_seeds": 20,
+   "n_blocks": 4,
+   "sum_T_R_s": 544.960446,
+   "sum_T_B_s": 468.492016,
+   "ratio_of_sums": 1.163222,
+   "prompt_clustered_ci95": [
+    1.1305472250328326,
+    1.1806839682232961
+   ],
+   "pair_bootstrap_ci95": [
+    1.1294089223578616,
+    1.181192921207411
+   ],
+   "time_reduction": 0.140319,
+   "saved_seconds": 76.468,
+   "paired_median_ratio": 1.179294,
+   "pairs_ratio_gt_1": "19/20",
+   "ci_excludes_1": true,
+   "interpretation": "clear speedup (prompt-clustered 95% CI excludes 1.0)"
+  },
+  "fixed_2048": {
+   "n": 20,
+   "n_prompts": 10,
+   "n_seeds": 20,
+   "n_blocks": 4,
+   "sum_T_R_s": 1130.525028,
+   "sum_T_B_s": 956.664386,
+   "ratio_of_sums": 1.181736,
+   "prompt_clustered_ci95": [
+    1.1608139115748999,
+    1.2224555482508248
+   ],
+   "pair_bootstrap_ci95": [
+    1.161004334957479,
+    1.223845388465107
+   ],
+   "time_reduction": 0.153788,
+   "saved_seconds": 173.861,
+   "paired_median_ratio": 1.164347,
+   "pairs_ratio_gt_1": "20/20",
+   "ci_excludes_1": true,
+   "interpretation": "clear speedup (prompt-clustered 95% CI excludes 1.0)"
+  },
+  "fixed_4096": {
+   "n": 12,
+   "n_prompts": 10,
+   "n_seeds": 12,
+   "n_blocks": 3,
+   "sum_T_R_s": 1278.587883,
+   "sum_T_B_s": 1064.994449,
+   "ratio_of_sums": 1.200558,
+   "prompt_clustered_ci95": [
+    1.1258763968657877,
+    1.3237806898026137
+   ],
+   "pair_bootstrap_ci95": [
+    1.1161428618525129,
+    1.323361601581272
+   ],
+   "time_reduction": 0.167054,
+   "saved_seconds": 213.593,
+   "paired_median_ratio": 1.153821,
+   "pairs_ratio_gt_1": "11/12",
+   "ci_excludes_1": true,
+   "interpretation": "clear speedup (prompt-clustered 95% CI excludes 1.0)"
+  },
+  "natural": {
+   "n": 24,
+   "n_prompts": 12,
+   "n_seeds": 24,
+   "n_blocks": 8,
+   "sum_T_R_s": 4928.460478,
+   "sum_T_B_s": 4570.320315,
+   "ratio_of_sums": 1.078362,
+   "prompt_clustered_ci95": [
+    0.9403224938942252,
+    1.1999001662714674
+   ],
+   "pair_bootstrap_ci95": [
+    0.943122949373379,
+    1.198974097065594
+   ],
+   "time_reduction": 0.072668,
+   "saved_seconds": 358.14,
+   "paired_median_ratio": 1.126766,
+   "pairs_ratio_gt_1": "19/24",
+   "ci_excludes_1": false,
+   "interpretation": "no clear speedup demonstrated (prompt-clustered 95% CI includes 1.0)"
+  },
+  "overall": {
+   "n": 76,
+   "n_prompts": 42,
+   "sum_T_R_s": 7882.533835,
+   "sum_T_B_s": 7060.471166,
+   "ratio_of_sums": 1.116432,
+   "prompt_clustered_ci95": [
+    1.0190250830449794,
+    1.1967211543527132
+   ],
+   "pair_bootstrap_ci95": [
+    1.0226817908754056,
+    1.1959375046862597
+   ],
+   "time_reduction": 0.104289,
+   "saved_seconds": 822.063,
+   "paired_median_ratio": 1.168067,
+   "pairs_ratio_gt_1": "69/76",
+   "ci_excludes_1": true,
+   "interpretation": "clear speedup (prompt-clustered 95% CI excludes 1.0)"
+  },
+  "fixed_trajectory_replay": {
+   "n_trajectories": 8,
+   "n_timed_steps_total": 48888,
+   "sum_step_time_R_s": 1018.7611,
+   "sum_step_time_B_s": 840.9005,
+   "ratio_of_sums_R_over_B": 1.211512,
+   "time_reduction": 0.174585,
+   "saved_s": 177.861,
+   "paired_median_step_ratio": 1.21719,
+   "R_p50_ms": 20.3655,
+   "R_p95_ms": 26.681,
+   "B_p50_ms": 16.742,
+   "B_p95_ms": 23.04,
+   "trajectory_cluster_bootstrap_ci95": [
+    1.2014886327981593,
+    1.2268047615979005
+   ],
+   "sequence_sha_equal": true,
+   "prefix_sha_equal": true,
+   "step_counts_equal": true,
+   "quant_latency_step_ratio_R_over_B": 6.656666,
+   "int8_gemv_latency_step_ratio_R_over_B": 1.027095,
+   "quant_step_ms_R": 11.8036,
+   "quant_step_ms_B": 1.7732,
+   "gemv_step_ms_R": 5.9591,
+   "gemv_step_ms_B": 5.8019,
+   "top1_agreement": 0.9769
+  }
+ },
+ "inconclusive_groups": [
+  "natural: prompt-clustered 95% CI [0.9403, 1.1999] includes 1.0 -> no clear speedup demonstrated (pre-registered rule)"
+ ],
+ "blockers": [],
+ "deviations": "analysis/f07_v16/V16_F07_DEVIATIONS_AND_INCIDENTS.json",
+ "deliverables": [
+  "V16_F07_ABLATION_REPORT.md",
+  "analysis/f07_v16/V16_F07_PAIRS.csv",
+  "analysis/f07_v16/V16_F07_RAW.jsonl",
+  "analysis/f07_v16/V16_F07_CI.json",
+  "analysis/f07_v16/V16_F07_REPLAY.json",
+  "analysis/f07_v16/V16_F07_REPLAY.csv",
+  "analysis/f07_v16/PREREGISTRATION_V16_F07.json",
+  "analysis/f07_v16/slot_plan.json",
+  "analysis/f07_v16/V16_F07_DEVIATIONS_AND_INCIDENTS.json",
+  "analysis/f07_v16/V16_F07_VERDICT.json"
+ ]
+}

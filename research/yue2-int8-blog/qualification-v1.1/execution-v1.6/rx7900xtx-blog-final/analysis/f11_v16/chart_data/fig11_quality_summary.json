@@ -1,0 +1,88 @@
+{
+  "n_prompts": 24,
+  "n_candidates": 48,
+  "n_arms": 96,
+  "native_flips": [
+    12
+  ],
+  "fallback_flips": [
+    71,
+    75,
+    103,
+    105,
+    114,
+    149
+  ],
+  "native_stats": {
+    "mean": 0.11175757940687144,
+    "median": 0.0,
+    "min": -1.8259935553168627,
+    "max": 5.263157894736814,
+    "abs_gt_1": 4,
+    "abs_gt_5": 1,
+    "v0_worse": 8
+  },
+  "fallback_stats": {
+    "mean": -4.048538788641353,
+    "median": 0.0,
+    "min": -587.3163186388244,
+    "max": 401.0512483574244,
+    "abs_gt_1": 15,
+    "abs_gt_5": 5,
+    "v0_worse": 14
+  },
+  "metric_deltas": [
+    {
+      "metric": "songbench",
+      "metric_label": "SongBench Global Avg (0\u201310)",
+      "n": 48,
+      "mean_delta": 0.0005856041666666667,
+      "median_delta": 0.0008825,
+      "min_delta": -0.013179,
+      "max_delta": 0.01126,
+      "abs_gt_0.01_count": 2,
+      "v0_higher_count": 29
+    },
+    {
+      "metric": "mulan",
+      "metric_label": "MuQ-MuLan (0\u20131)",
+      "n": 48,
+      "mean_delta": -0.00011995833333333334,
+      "median_delta": 5.8e-05,
+      "min_delta": -0.010108,
+      "max_delta": 0.002538,
+      "abs_gt_0.01_count": 1,
+      "v0_higher_count": 24
+    },
+    {
+      "metric": "allmusiccaps",
+      "metric_label": "AllMusicCaps (0\u20131)",
+      "n": 48,
+      "mean_delta": -7.610416666666666e-05,
+      "median_delta": 8.999999999999999e-06,
+      "min_delta": -0.002089,
+      "max_delta": 0.002624,
+      "abs_gt_0.01_count": 0,
+      "v0_higher_count": 24
+    }
+  ],
+  "identity": {
+    "n": 51,
+    "n_start2": 51,
+    "formal_real_n": 48,
+    "interleaved_fp32_equal": 48,
+    "interleaved_fp32_mismatch": [],
+    "flac_pcm24_mismatch": [],
+    "repeat_problems": [],
+    "start1_cold_diff": [],
+    "start2_cold_diff": [
+      "B_p029_c1"
+    ],
+    "pass": true
+  },
+  "verdicts": {
+    "VAE_COMPLETE_PAIRING": "PASS",
+    "VAE_WINNER_STABILITY": "NOT_CLEAN",
+    "VAE_NUMERICAL_QUALIFICATION": "NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED"
+  }
+}

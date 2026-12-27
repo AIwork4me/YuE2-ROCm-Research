@@ -241,6 +241,19 @@ def main():
     if stamp['rocm_asr_internal_batch'] != inner:
         raise SystemExit('PERScorer internal batch %r != env inner %r' % (stamp['rocm_asr_internal_batch'], inner))
 
+    if spec.get('empty_cache', False):
+        _orig_transcribe = scorer.model.transcribe
+        def _transcribe_wrap(*ta, **tk):
+            import gc
+            torch.cuda.empty_cache()
+            gc.collect()
+            _out = _orig_transcribe(*ta, **tk)
+            torch.cuda.empty_cache()
+            gc.collect()
+            return _out
+        scorer.model.transcribe = _transcribe_wrap
+        stamp['empty_cache_after_transcribe'] = True
+
     mdl = scorer.model.model
     # attention backend / config introspection
     attn_impl = getattr(mdl.config, '_attn_implementation', None)

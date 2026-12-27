@@ -1,0 +1,71 @@
+{
+ "schema": "yue2-v16-f07-deviations-and-incidents/1",
+ "created_utc": "2026-12-27T21:10:43.435Z",
+ "preregistration": "analysis/f07_v16/PREREGISTRATION_V16_F07.json",
+ "preregistration_sha256": "8aeed0f8d1361302f3e3d4909dda21d19c30927a09c2580a479ddde89fee9a06",
+ "design_changes": [],
+ "scope_changes": [],
+ "data_exclusions": {
+  "pairs_excluded": 0,
+  "rows_excluded": 0,
+  "note": "all 76 preregistered pairs / 152 rows are valid and analysed; no replacement, no optional stopping"
+ },
+ "deviations_from_prereg": [],
+ "incidents": [
+  {
+   "id": "INC-F07-01",
+   "utc": "2026-12-27T15:39:44Z",
+   "phase": "first launch after F05 cleared the queue",
+   "what": "All 15 first-submission F07 jobs (11 chunk jobs + 4 replay jobs) exited 1/2 in 0.1-0.27s and produced zero rows: the three shared shell scripts v16_f07_run_perf.sh, v16_f07_run_replay.sh, v16_f07_serve_yue2_perf.sh contained literal backslash-escaped ${...} placeholders (generation escaping bug); the queue runs /bin/bash <script> without argv so the per-chunk job scripts argv was not substituted. Per-chunk job scripts were correct and passed literal ids; the bug was in the shared wrapper/server scripts.",
+   "evidence": "state-v16/queue/logs/f07_1024_c1.log: \"F07 wrapper: ... chunk=${1:?chunk id}\" / \"unknown chunk ${1:?chunk id}\", exit=1 elapsed=0.268s; state-v16/queue/done/f07_*.json exit 1/2; state-v16/f07/ledger absent (0 rows).",
+   "rows_produced": 0,
+   "fix": "replaced \\${ -> ${ in the three shell scripts (staging + F/scripts), bash -n passed, all 15 jobs resubmitted as <id>_r2 at priority 300; incident recorded in analysis/f07_v16/LAUNCH_ERROR_20261227T1539Z.json",
+   "status": "resolved; no design/data impact"
+  },
+  {
+   "id": "INC-F07-02",
+   "utc": "2026-12-27T17:33Z",
+   "phase": "analysis after fixed_4096 completion",
+   "what": "Prompt-clustered bootstrap implementation failed with ValueError (\"could not broadcast input array from shape (14,) into shape (12,)\") because fixed_4096 has prompt clusters of unequal size (2 prompts x2 pairs + 8 prompts x1 pair = 10 clusters / 12 pairs) while the original implementation assumed a fixed-size pair_draw matrix. The pre-registered prompt-clustered resampling definition was unchanged.",
+   "fix": "cluster_draws rewritten to resample clusters with replacement and compute per-replicate medians from variable-size draws (cluster sums for the ratio-of-sums are unchanged); combine_strat updated accordingly; analysis re-run with identical seed 160726. No change to estimand, prerequisites or data.",
+   "status": "resolved; no design/data impact"
+  },
+  {
+   "id": "INC-F07-03",
+   "utc": "2026-12-27T15:47:54Z",
+   "phase": "memory sampler gap",
+   "what": "The first Windows GPU memory sampler was started 04:13Z with an 8h cap and stopped 12:13Z (before any F07 row existed; F07 GPU runs started 15:40Z). A new sampler started 15:47:54Z; therefore 10 rows (fixed_1024 block0) have no Windows GPU counter samples (coverage 142/152). Server peak_memory_mb is available for all 152 rows. Missing counter values are null (never zero-filled).",
+   "status": "recorded; reported coverage 142/152; no effect on timing"
+  },
+  {
+   "id": "INC-F07-04",
+   "utc": "2026-12-27T20:28-20:37Z",
+   "phase": "fixed-trajectory instrumented pass (R_a_r2)",
+   "what": "For R_a_r2, the instrumented pass used GraphAR(capture=True): the CUDA graph replay runs kernels opaquely and never calls the Python quant/GEMV wrappers, so q_calls=0/g_calls=0 for T01-T04. The timed pass (un-instrumented) was valid. The zero instrumented.json files for R_legacy T01-T04 were deleted and R_a_r3 reran those trajectories with the instrumented pass using capture=False (eager decode) so the wrappers are invoked. R_b, B_a, B_b already used the fixed capture=False instrumented pass. R_a_r3 timed pass reproduced the R_a_r2 step latencies (e.g. T01 19.55 ms vs 19.59 ms; T02 20.55 vs 20.52; T04 22.28 vs 22.25). Only the final R_a_r3 instrumented values are reported.",
+   "status": "resolved; timed replay results unchanged; instrumented values from capture=False pass only"
+  },
+  {
+   "id": "INC-F07-05",
+   "utc": "2026-12-27T06:00Z",
+   "phase": "host during queue wait (no F07 row existed)",
+   "what": "C: filled to ~1.4GB -> WSL I/O errors at ~06:00Z; WSL restarted and host VHDX maintenance/cleanup happened; queue daemon restarted. Later VHDX regrowth was handled by lead (runtime-vllm101 deleted, fstrim). F07 had 0 rows then, so this affected wall time only.",
+   "status": "resolved; no F07 data impact"
+  }
+ ],
+ "job_accounting": {
+  "first_submission_jobs": 15,
+  "first_submission_failed": 15,
+  "r2_jobs": 15,
+  "r2_succeeded": 15,
+  "r3_rerun_jobs": 1,
+  "r3_succeeded": 1,
+  "total_queue_jobs_run_for_f07": 31,
+  "failed_jobs_all": 15
+ },
+ "notes": [
+  "No preregistered sample dropped, added or replaced.",
+  "R_exact not timed (excluded from v1.6 F07 by prereg).",
+  "v1.5 F10 pairs not pooled into v1.6 primary tables.",
+  "All counts are the preregistered minima; actual delivered: fixed_1024 20, fixed_2048 20, fixed_4096 12, natural 24, trajectories 8, rows 152, pairs 76."
+ ]
+}

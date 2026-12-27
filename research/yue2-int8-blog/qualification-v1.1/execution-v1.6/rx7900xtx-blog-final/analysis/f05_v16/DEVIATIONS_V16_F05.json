@@ -1,0 +1,41 @@
+{
+ "schema": "yue2-v16-f05-deviations/1",
+ "recorded_utc": "2026-12-27T15:05:00Z",
+ "requirement": "Preregistration deviations must be logged; primary preregistered analysis retained and deviation labelled exploratory.",
+ "pre_run_bugfix": "Before any F05 GPU outcome, v16_asr_orchestrate.py was fixed to set WSB_ROCM_ASR_BATCH per condition from manifest inner (previously only the probe default 1 would be used; inner 2/4/8 would have aborted on the expected-inner assert). Verified all 24 conditions' env after fix. No outcome existed at fix time.",
+ "deviations": [
+  {
+   "id": "F05-DEV-01",
+   "type": "PREREGISTERED_CONDITION_NOT_COMPLETED_DUE_TO_TIMEOUT_BUDGET",
+   "condition": "A_I8_full (pre-registered formal_anomaly_set_v16 50 slots, inner 8, pre-registered order)",
+   "detail": "A_I1_full completed 13:52:17Z after 4281.7 s. The stageA job timeout was 7200 s from 12:41:00Z = 14:41:00Z, leaving ~48 min. With the pre-registered order, 7 slots that hit the 4096-token cap (p012_c1,p045_c0,p066_c0,p088_c1,p105_c0,p105_c1,p173_c0) are spread over 5 of the 7 inner-8 batches; at the measured B8 speed (~0.099 s/token, a batch runs to max length) expected A_I8_full time is ~8451 s = 140.9 min. With lead approval (13:41Z), after submitting the exploratory replacement, the A_I8_full probe child was terminated with SIGTERM at 13:52:22Z (rc -15, wall 0.8 s) while only starting; no A_I8_full result exists and NO CLAIM is made from it. Partial log: analysis/f05_v16/logs/A_I8_full.log (startup only). Job f05_v16_stageA ended exit 0 at 13:52:22Z (A_I1_full COMPLETE; A_I8_full rc -15).",
+   "approved_by": "lead message 2026-12-27T13:41Z",
+   "claim_effect": "none; excluded from all claims"
+  },
+  {
+   "id": "F05-DEV-02",
+   "type": "EXPLORATORY_DEVIATION (v1, FAILED OOM)",
+   "condition": "A_I8_len_ordered_exploratory (same 50 formal_anomaly_set_v16 slots, full env, inner 8; slot order sorted by frozen D generated_tokens descending: 7 4096-cap slots in first batch)",
+   "detail": "Job f05_v16_stageA8_exploratory: submitted 13:41:13Z, priority 660, timeout 3600 s, started 13:52:23Z. It completed repeat 0 (7 calls, 548.2 s incl. call0 386.7 s for 8 rows with 4096 cap) and repeat-1 calls 7-8, then at 14:10:35Z hit HIPCachingAllocator OOM: memory allocation failed trying to allocate 10,718,543,872 bytes (free 5,061,021,696 of 25,728,102,400) after call 8. The probe then hung (no log after OOM); the orchestrator's 3600 s daemon timeout killed the job at 14:53:45Z (exit 124, wall 3684.3 s). Result JSON remains status RUNNING with no groups/calls/errors; log preserved: analysis/f05_v16/logs/A_I8_len_ordered_exploratory.log. NO CLAIM from this run. This is also the recorded exact batch-8 OOM evidence (after a 4096-length batch).",
+   "approved_by": "lead 13:41Z",
+   "claim_effect": "none"
+  },
+  {
+   "id": "F05-DEV-03",
+   "type": "EXPLORATORY_DEVIATION (v2, ROBUST, lead-approved replacement after OOM)",
+   "condition": "A_I8_len_ordered_robust_exploratory (same 50 formal_anomaly_set_v16 slots, full env, WSB_ROCM_ASR_BATCH=8; 4096-cap slots split into two size-4 outer groups so effective generate batch=4; remainder length-sorted in groups of 8; torch.cuda.empty_cache() + gc after each transcribe added; probe empty_cache flag)",
+   "detail": "Job f05_v16_stageA8_robust: submitted 14:29:27Z (priority 660, timeout 3600 s) BEFORE the old probe was killed; started 14:53:47Z after the old job timed out. Groups: robust_long_a4 [p012_c1,p045_c0,p066_c0,p088_c1]; robust_long_b4 [p105_c0,p105_c1,p173_c0,p065_c1]; robust_rest_0..5 = remaining 42 slots sorted by D generated_tokens desc (maxes 534,389,328,295,225,4). Deviates from prereg A_I8_full in grouping and from A_I8_len_ordered v1; labelled EXPLORATORY_DEVIATION, not confirmatory.",
+   "approved_by": "lead message 14:13Z ('resubmit a robust exploratory inner8 ... split 7x4096 slots across >=2 batches, call torch.cuda.empty_cache()/del between batches') and 13:41Z",
+   "claim_effect": "exploratory only; no preregistered claim amended"
+  }
+ ],
+ "timeline_utc": {
+  "A_I1_full_complete": "13:52:17Z",
+  "A_I8_full_killed": "13:52:22Z",
+  "A8_len_ordered_v1_start": "13:52:23Z",
+  "A8_v1_OOM": "14:10:35Z",
+  "A8_v1_timeout_kill": "14:53:45Z",
+  "A8_robust_submitted": "14:29:27Z",
+  "A8_robust_start": "14:53:47Z"
+ }
+}

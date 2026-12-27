@@ -1,0 +1,36 @@
+# README — YuE2 INT8 v1.6 blog-final evidence
+
+**Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
+**Branch:** `validation/yue2-int8-v16-blog-final` · **PR:** #58 (stacked on PR #57, base `452b5c3ce5d098576ff98f460c84f54272be03f5`).
+**Hardware:** one RX 7900 XTX 24GB (gfx1100) · ROCm 10.1.0 · PyTorch 2.14.0+rocm10.1.0 · WSL2.
+
+> **Scope:** Four formal metrics only (PER, SongBench, MuQ-MuLan, AllMusicCaps; candidate 384×4=1536, selected 192×4=768). Q3O is `CANCELLED_BY_USER`, `0/384`, `in_scope=false`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. **No blanket INT8 numerical PASS; production stays B0.** VAE numerical qualification is `NOT_CLEAN`. Natural-length F07 speedup is inconclusive (CI includes 1.0).
+
+## Start here
+
+- [`FINAL_ACCEPTANCE.json`](FINAL_ACCEPTANCE.json) — authoritative 23-gate snapshot, counts, six judgements, blocklist.
+- [`FINAL_REPORT_ZH.md`](FINAL_REPORT_ZH.md) / [`TECHNICAL_REPORT_EN.md`](TECHNICAL_REPORT_EN.md) — final reports, 20-question answers, Go/No-Go.
+- [`SCOREBOARD.md`](SCOREBOARD.md) — one-table gate status.
+- [`BLOG_CLAIMS.md`](BLOG_CLAIMS.md) — public claim ledger (106 active claims + F09/F12 records).
+- [`EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md) — claim → report → raw data → recompute → fixed path.
+- [`BLOG_EVIDENCE_FREEZE.md`](BLOG_EVIDENCE_FREEZE.md) — frozen anchor register and use rules.
+- [`RELEASE_CANDIDATE.md`](RELEASE_CANDIDATE.md) — release checklist and what is final.
+- [`REPRODUCE.md`](REPRODUCE.md) — CPU and GPU reproduction commands.
+- [`LIMITATIONS.md`](LIMITATIONS.md), [`AUTHOR_REVIEW.md`](AUTHOR_REVIEW.md) — unresolved limits and contribution boundary.
+- [`MISSION_STATUS.json`](MISSION_STATUS.json), [`RECOVERY_CHECKPOINT.json`](RECOVERY_CHECKPOINT.json), [`GPU_JOB_QUEUE.json`](GPU_JOB_QUEUE.json) — final state and single-GPU queue ledger.
+
+## Workstreams that produced the evidence
+
+F01 B1/oracle; F02 divergence; F03 B2; F04 VAE; F05 ASR batch/env; F06 native anomaly; F07 R/B performance ablation; F08 graph recount; F10 metric repair / RTF; F11 figures and reports; F12 publication.
+Reports: `V16_F01_*` … `V16_F10_REPORT.md` and `V16_F0*`.
+
+## Integrity
+
+- `MANIFEST_SHA256.txt` is `sha256sum -c`-compatible from the repository root.
+- `PUBLICATION_MANIFEST.json` lists every public file, its size and sha256, plus local-only exclusions.
+- `REMOTE_VERIFICATION.json` records a fresh-clone check at the fixed manifest commit.
+- F12 final anchor fields are recorded in `FINAL_ACCEPTANCE.json` and `REMOTE_VERIFICATION.json`.
+
+## Note on inherited files
+
+The parent v1.5 evidence remains at `../execution-v1.5/rx7900xtx-final-qualification/`. Some unmodified v1.5 files copied during F00 may remain in this working directory for continuity; they are **not** v1.6 findings. Everything authoritative for v1.6 is named `V16_*`, the final docs listed above, or is in `analysis/f*_v16/`. See `EVIDENCE_INDEX.md`.

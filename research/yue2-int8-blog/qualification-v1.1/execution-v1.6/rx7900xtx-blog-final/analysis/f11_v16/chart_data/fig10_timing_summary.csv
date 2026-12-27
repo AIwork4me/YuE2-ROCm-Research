@@ -1,0 +1,24 @@
+quantity,value,unit,note
+n_real_latents,48,latents,24 prompts x 2 candidates; boundary excluded from timing totals
+audio_seconds_total,10688.7,s,sum audio_seconds of 48 real latents
+v0_sum_median_s,1644.6774835,s,sum of per-latent steady medians
+v1_sum_median_s,112.618908,s,sum of per-latent steady medians
+speedup_ratio_of_sums,14.603919649975651,x,sum(V0 medians)/sum(V1 medians) = 14.60x
+speedup_paired_median,14.590812053450634,x,median of per-latent V0_median/V1_median
+speedup_paired_mean,14.605631620515267,x,mean of per-latent ratios
+speedup_paired_min,14.410850756022386,x,min per-latent ratio
+speedup_paired_max,15.251415624124238,x,max per-latent ratio
+v0_min_median_s,10.484688,s,min per-latent steady median
+v0_max_median_s,55.502605,s,max per-latent steady median
+v1_min_median_s,0.723224,s,min per-latent steady median
+v1_max_median_s,3.793981,s,max per-latent steady median
+v0_sum_first_call_s,3529.260384,s,sum of 48 first-call (cold) times
+v1_sum_first_call_s,156.155484,s,sum of 48 first-call (cold) times
+cold_speedup_ratio_of_sums,22.600937819129044,x,first-call sums V0/V1
+v0_cold_min_s,26.37683,s,
+v0_cold_max_s,172.609152,s,
+v1_cold_min_s,1.403071,s,
+v1_cold_max_s,10.155729,s,
+v0_steady_n_range,5-6,calls,per-latent steady samples
+v1_steady_n_range,5-5,calls,per-latent steady samples
+verdict_VAE_REPEATABILITY,PASS_WITH_DEVIATION,verdict,F04

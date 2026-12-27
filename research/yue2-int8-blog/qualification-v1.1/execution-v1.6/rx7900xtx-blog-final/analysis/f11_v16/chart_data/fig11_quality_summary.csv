@@ -1,0 +1,43 @@
+quantity,value,unit,note
+n_prompts,24,prompts,"24 prompts x c0,c1 x V0,V1"
+n_candidates,48,candidates,
+n_arms,96,arms,96/96 complete; all evaluators and 4 metrics
+verdict_VAE_COMPLETE_PAIRING,PASS,verdict,F04
+verdict_VAE_WINNER_STABILITY,NOT_CLEAN,verdict,F04
+verdict_VAE_NUMERICAL_QUALIFICATION,NOT_CLEAN_NUMERIC_PASS_PCM24_RULE_NOT_SATISFIED,verdict,numeric PASS but PCM24 rule not satisfied
+native_flips,[12],prompts,prompt 12 (c0 -> c1)
+fallback_flips,"[71, 75, 103, 105, 114, 149]",prompts,"71,75,103,105,114,149"
+native_flip_count,1,prompts,of 24
+fallback_flip_count,6,prompts,of 24
+native_delta_mean_pp,0.11175757940687144,pp,V0 minus V1 per candidate
+native_delta_median_pp,0.0,pp,
+native_delta_min_pp,-1.8259935553168627,pp,
+native_delta_max_pp,5.263157894736814,pp,
+native_abs_gt_1pp_count,4,candidates,of 48
+native_abs_gt_5pp_count,1,candidates,of 48
+native_v0_worse_count,8,candidates,of 48
+fallback_delta_mean_pp,-4.048538788641353,pp,V0 minus V1 per candidate
+fallback_delta_median_pp,0.0,pp,
+fallback_delta_min_pp,-587.3163186388244,pp,
+fallback_delta_max_pp,401.0512483574244,pp,
+fallback_abs_gt_1pp_count,15,candidates,of 48
+fallback_abs_gt_5pp_count,5,candidates,of 48
+fallback_v0_worse_count,14,candidates,of 48
+native_text_changed_count,27,candidates,of 48
+fallback_text_changed_count,32,candidates,of 48
+native_v0_any_trunc_arms,7,arms,
+native_v1_any_trunc_arms,6,arms,
+fallback_v0_any_trunc_arms,8,arms,
+fallback_v1_any_trunc_arms,9,arms,
+native_v0_any_empty_arms,3,arms,
+native_v1_any_empty_arms,3,arms,
+fallback_v0_any_empty_arms,4,arms,
+fallback_v1_any_empty_arms,4,arms,
+new_trunc_native,B_p012_c1,slot,new on V0; 4/4 repeats
+new_trunc_fallback,B_p071_c0,slot,new on V0; 4/4 repeats
+resolved_trunc_fallback,B_p105_c0;B_p164_c0,slots,resolved on V0
+self_repeat_range_max_pp,0.0,pp,within-arm 4 ASR repeats
+v1_identity_formal_real_n,48,candidates,V1 equals v1.4 formal audio
+v1_identity_interleaved_fp32_equal,48,candidates,48/48
+v1_identity_flac_pcm24_mismatches,0,candidates,0
+v1_identity_pass,true,bool,

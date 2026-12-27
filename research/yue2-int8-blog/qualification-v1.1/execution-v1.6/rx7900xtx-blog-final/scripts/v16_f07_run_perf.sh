@@ -2,7 +2,7 @@
 # v1.6 F07 driver wrapper: source fixed ROCm 10.1 runtime + v1.4 env template, then v1.6 F07 overrides.
 # Usage: v16_f07_run_perf.sh <chunk_id> [driver args...]
 set -euo pipefail
-CHUNK="\${1:?chunk id}"
+CHUNK="${1:?chunk id}"
 shift || true
 F=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final
 D=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only

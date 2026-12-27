@@ -3,8 +3,8 @@
 # then v1.6 F07 overrides and run the replay runner for one arm / a set of trajectories.
 # Usage: v16_f07_run_replay.sh <R_legacy|B> <T01,T02,...> [runner args...]
 set -euo pipefail
-ARM="\${1:?arm}"
-TRAJS="\${2:?trajs}"
+ARM="${1:?arm}"
+TRAJS="${2:?trajs}"
 shift 2 || true
 F=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final
 D=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.4/rx7900xtx-wsl2-int8-only
