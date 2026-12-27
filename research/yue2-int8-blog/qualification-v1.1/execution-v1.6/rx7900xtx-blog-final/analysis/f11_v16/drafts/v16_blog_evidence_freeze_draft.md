@@ -5,7 +5,7 @@
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
 - **Branch / base:** `validation/yue2-int8-v16-blog-final` / `452b5c3ce5d098576ff98f460c84f54272be03f5` (PR #57 head; fixed base)
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
-- **Final content anchor / PR:** `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` · https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · manifest entries 1369 · FINAL_FREEZE_DATE 2026-12-27T21:50:00Z
+- **Final content anchor / PR:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · manifest entries 1369 · FINAL_FREEZE_DATE 2026-12-27T21:50:00Z
 - **Authorities:** `FINAL_ACCEPTANCE.json` (23 gates, counts, six judgements), `v16_blog_claims_draft.md` (claim text/IDs), `v16_pending_inputs.md` (closed audit trail), `v16_drafts_manifest.json`, `v16_evidence_index_draft.md`, `v16_release_candidate_draft.md`.
 
 ## 0. Freeze state
@@ -20,7 +20,7 @@
 | Active claim rows | **106** in 13 claim families | `v16_blog_claims_draft.md`; see §2 |
 | Pending claim placeholders | **0** — all six V16-PEND rows FILLED/RETIRED; no placeholder token remains | `v16_blog_claims_draft.md` §1.14 |
 | Figures | **12/12 in `FIGURES_MANIFEST.json`** (12 PNG/SVG pairs; 86 files; 58 chart_data files; 3 plot scripts); BLOG_CLAIMS_AUDITED=PASS | manifest updated 2026-12-27T15:58:18Z |
-| Final anchor | `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` | PR #58; content anchor; manifest/verification commits follow on same branch |
+| Final anchor | `d8dde012e489b87d26f89a363805cd456e5b61f3` | PR #58; content anchor; manifest/verification commits follow on same branch |
 | Final acceptance | `FINAL_ACCEPTANCE.json` | 23 gates, counts, six judgements |
 | Final freeze time | `2026-12-27T21:50:00Z` | lead freeze record |
 
@@ -67,12 +67,12 @@ All six V16-PEND bookkeeping rows are FILLED/RETIRED; no placeholder token remai
 | Base commit (fixed inherited) | `452b5c3ce5d098576ff98f460c84f54272be03f5` (PR #57 head) |
 | Branch | `validation/yue2-int8-v16-blog-final` |
 | PR URL | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 |
-| Final content commit (anchor SHA) | **`1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`** |
-| Final PR head SHA | **`1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` (content anchor; manifest/verification commits follow on same branch)** |
+| Final content commit (anchor SHA) | **`d8dde012e489b87d26f89a363805cd456e5b61f3`** |
+| Final PR head SHA | **`d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch)** |
 | Manifest SHA-256 | **recorded in REMOTE_VERIFICATION.json.manifest_sha256** |
 | Manifest entry count | **1369** |
 | Remote-verification SHA / receipt | **`REMOTE_VERIFICATION.json.expected_sha`**; **`REMOTE_VERIFICATION.json`** |
-| Fixed GitHub path prefix | **https://github.com/AIwork4me/YuE2-ROCm-Research/blob/1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final** |
+| Fixed GitHub path prefix | **https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final** |
 | Final acceptance | **`FINAL_ACCEPTANCE.json`** |
 | Publication record | **PR #58 + final manifest/REMOTE_VERIFICATION.json** |
 | Final freeze date | **`2026-12-27T21:50:00Z`** |
@@ -102,7 +102,7 @@ The claim ledger §2 blocklist has **45 items** and remains authoritative in ful
 - [x] F09 wrote v1.6 `FINAL_ACCEPTANCE.json` with all 23 gate names, final counts, six final judgements (snapshot 2026-12-27T21:22:42Z).
 - [x] Claim ledger audit accepted (`BLOG_CLAIMS_AUDITED=PASS`); all numeric audit notes dispositioned; no placeholder remains.
 - [x] F11 final documents and 12/12 figure manifest in place; all anchor/manifest fields filled from F12; `v16_drafts_manifest.json` regenerated.
-- [x] F12 rebuilt manifest/remote verification: content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`, PR #58, manifest entries 1369, `REMOTE_VERIFICATION.json`; GITHUB_PUBLISHED=PASS and REMOTE_VERIFIED=PASS.
+- [x] F12 rebuilt manifest/remote verification: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`, PR #58, manifest entries 1369, `REMOTE_VERIFICATION.json`; GITHUB_PUBLISHED=PASS and REMOTE_VERIFIED=PASS.
 - [x] Lead recorded `2026-12-27T21:50:00Z`; this file state is FROZEN; no placeholders.
 
 ## 6. Cross-references

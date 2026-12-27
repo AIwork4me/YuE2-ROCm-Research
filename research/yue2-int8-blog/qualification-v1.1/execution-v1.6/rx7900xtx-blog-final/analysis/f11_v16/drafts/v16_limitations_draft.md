@@ -1,7 +1,7 @@
 # LIMITATIONS — v1.6 残留不确定性、最终门与不可越界的结论（FINAL；F04–F07 已集成；F09/F12 已完成）
 
 **Status: FINAL / FROZEN（2026-12-27T21:50:00Z）— F04、F05、F06、F07 已交并集成；证据 workstream 全部完成；F09/F12 已完成；`FINAL_ACCEPTANCE.json` 是最终验收。** **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Evidence root:** F = `execution-v1.6/rx7900xtx-blog-final` · **Final freeze:** 2026-12-27T21:50:00Z.
-**Gate source:** `F/FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z；23 gates、counts、六项 final judgements）为权威；与 `MISSION_STATUS.json` v3（provisional:false）、`SCOREBOARD.md` 一致。F04 verdicts 取 `V16_F04_VAE_REPORT.md` §0；F06 取 `F06_V16_VERDICT.json`；F05 取 `GATE_VERDICTS_F05.json`；F07 取 `V16_F07_VERDICT.json`。** `F/FINAL_ACCEPTANCE.json` 是 v1.6 最终验收；最终 anchor 为 `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`（PR #58，manifest entries 1369）。
+**Gate source:** `F/FINAL_ACCEPTANCE.json`（snapshot 2026-12-27T21:22:42Z；23 gates、counts、六项 final judgements）为权威；与 `MISSION_STATUS.json` v3（provisional:false）、`SCOREBOARD.md` 一致。F04 verdicts 取 `V16_F04_VAE_REPORT.md` §0；F06 取 `F06_V16_VERDICT.json`；F05 取 `GATE_VERDICTS_F05.json`；F07 取 `V16_F07_VERDICT.json`。** `F/FINAL_ACCEPTANCE.json` 是 v1.6 最终验收；最终 anchor 为 `d8dde012e489b87d26f89a363805cd456e5b61f3`（PR #58，manifest entries 1369）。
 
 本文件列出审阅者应看到的所有限制。`v16_blog_claims_draft.md` 给出可写 claim；`v16_pending_inputs.md` §7 给出不一致清单。
 
@@ -10,7 +10,7 @@
 - **v1.6 没有新的 384 全量生成。** 六个核心 F ledger 与 v1.5 E 字节相同（`V16-SCOPE-03`）；384 条 B0 生成、native-PER 四指标、RTF 都来自继承的 v1.5 数据并复算。B1/B2 没有任何 384 生成/质量结果；不得把 384 音频/评分归给 B1/B2。
 - **单机、单 campaign。** 一张 RX 7900 XTX 24 GB、一个 Windows/WSL2 主机、一个 ROCm 10.1 栈、一组冻结协议；没有第二台机器复现，没有跨 GPU 等价性。
 - **没有同机 BF16 对照、没有新的 listening study、没有新 demo。** 不能作 INT8 vs BF16 的速度、质量、非劣判断。
-- **不是 AMD 认证，不是作者认可，没有 upstream merge。** PR #58 是最终验证稿（content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`），不是 AMD/作者背书。
+- **不是 AMD 认证，不是作者认可，没有 upstream merge。** PR #58 是最终验证稿（content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`），不是 AMD/作者背书。
 - **四指标范围。** PER、SongBench、MuQ-MuLan、AllMusicCaps，候选 384×4=1536、选优 192×4=768；**Q3O 0/384 `CANCELLED_BY_USER`**；不是五指标 WildSongBench。
 - **F04、F05、F06、F07 均已交；证据 workstream 全部完成，只余 F09/F12。** F04 是 24 prompts / 48 real latents / 96 arms 的配对验证，**不是全 384 的新质量表**；正式 384 四指标基线仍是继承的 v1.5 native-PER 数据。F05 是 single-machine ASR 诊断（16 env conditions + focus8 batch matrix + 50-slot anomaly set），**不是 384×4 重评、不是 remediation**。F06 是 12 个 native ASR 异常槽的审计 + exploratory 敏感性，**不是新 evaluator、不是重跑**。F07 是 single-host R_legacy-vs-B 消融（76 pairs / 152 rows；不是 384 生成、不是 BF16、不 time R_exact）。
 - **F04/F05/F06/F07 未带来生产变更，也无 remediation。** B0 生产保持；VAE 的 V0/V1 是审计对照；F05 未改 frozen PER、31 个 PER differences 仍在；F06 未改 native PER 记录、未改选优；F07 未改 B0 kernel、未新生成 384 首歌曲。
@@ -24,7 +24,7 @@
 | F06 native anomaly | **已交付**：`NATIVE_PER_ANOMALY_AUDIT = F06_V16_COMPLETE_NO_EVALUATOR_DEFECT`；`evaluator_engineering_defect_found=false`；`formal_results_rerun_required=false`；12 anomaly slots（8 截断 + 4 空） | **不是 evaluator engineering defect；冻结 384×4 native PER 记录不变；无 384×4 rerun；异常保留、未过滤**；详见 §8 与 V16-F06-01..14 |
 | F07 R/B ablation | **已交付**：`R_B_PERFORMANCE_ABLATION=PASS`（V16_F07_VERDICT.json；21:10Z）；76 pairs / 152 rows；152/152 dispatch | fixed 1024/2048/4096 clear；**natural CI includes 1.0 → no clear speedup**；overall 1.1164×；replay 1.2115×；详见 §10 与 V16-F07-01..16 |
 | INT8_PRODUCTION_PERFORMANCE | **PASS_WITH_SCOPE**（FINAL_ACCEPTANCE 已接受） | F07 fixed 1024/2048/4096 + overall + replay clear；**natural CI includes 1.0**；single host；R_legacy-vs-B only |
-| F09/F11/F12 | **已完成**：FINAL_ACCEPTANCE（23 门）、claim audit（BLOG_CLAIMS_AUDITED=PASS）、publish（GITHUB_PUBLISHED=PASS）、remote verify（REMOTE_VERIFIED=PASS）；**12 图 12/12 已存在**（manifest 15:58:18Z） | 最终 23 门快照、最终 gate counts、content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`、manifest entries 1369 |
+| F09/F11/F12 | **已完成**：FINAL_ACCEPTANCE（23 门）、claim audit（BLOG_CLAIMS_AUDITED=PASS）、publish（GITHUB_PUBLISHED=PASS）、remote verify（REMOTE_VERIFIED=PASS）；**12 图 12/12 已存在**（manifest 15:58:18Z） | 最终 23 门快照、最终 gate counts、content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`、manifest entries 1369 |
 
 **最终门计数（23 门）：17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT。** `INT8_NUMERICAL_QUALIFICATION=NO_GO`；`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`；`FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`；`ENGINEERING_BLOG_READY=YES_WITH_SCOPE`；`AMD_EDITORIAL_REVIEW_READY=NO`；`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`。** Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`。
 

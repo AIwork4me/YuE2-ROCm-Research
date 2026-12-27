@@ -8,7 +8,7 @@
 - **F (evidence root):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **E (v1.5 read-only baseline):** `.../execution-v1.5/rx7900xtx-final-qualification` · **D (v1.4 history):** `.../execution-v1.4/rx7900xtx-wsl2-int8-only`
 - **State / queue:** `/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q`; queue logs `state-v16/queue/logs/<job_id>.log`
-- **Final freeze:** 2026-12-27T21:50:00Z; content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family verdicts: F04 §0, F06 verdict JSON, GATE_VERDICTS_F05.json, V16_F07_VERDICT.json.
+- **Final freeze:** 2026-12-27T21:50:00Z; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1369. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family verdicts: F04 §0, F06 verdict JSON, GATE_VERDICTS_F05.json, V16_F07_VERDICT.json.
 
 ```bash
 Q=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1
@@ -214,7 +214,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 ## 4. F09 / F12 finalization — COMPLETE (no new evidence commands)
 
-- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
+- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1369; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
 - `MISSION_STATUS.json` v3 (provisional:false), `SCOREBOARD.md` and `FINAL_ACCEPTANCE.json` agree on the final 23 gates. `BLOG_CLAIMS_AUDITED=PASS`, `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`.
 - Final gate state: 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements: `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`, `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`, `INT8_NUMERICAL_QUALIFICATION=NO_GO`, `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`, `AMD_EDITORIAL_REVIEW_READY=NO`, `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
@@ -251,7 +251,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 13. F05: both gates PASS, but do NOT read that as remediation or H↔D resolution: OMP_NUM_THREADS single-machine mechanism (1 candidate + holdout8); B8 does not reproduce H (0/8); A_I8_full NOT_COMPLETED; A8 v1 OOM no claim; A8 robust v2 exploratory only (D_exact 4/50, anomaly31 h_triple 4/31); H↔D cause UNPROVEN; no remediation.
 14. F07: `R_B_PERFORMANCE_ABLATION=PASS` (76 pairs/152 rows; 152/152 dispatch; 8/8 replay); fixed 1024/2048/4096 clear, **natural 1.0784× CI [0.9403,1.1999] includes 1.0 → no clear speedup**, overall 1.1164×, replay 1.2115×; quant sub-stage 6.6567× is not end-to-end; single host; R_exact not timed; v1.5 F10 not pooled. Do not claim blanket speedup or natural-length clear speedup.
 15. F07 incidents: INC-F07-01 launch placeholder, INC-F07-02 bootstrap cluster fix, INC-F07-03 sampler gap, INC-F07-04 R_a_r2 zeros→r3, INC-F07-05 host disk; 0 design deviations/exclusions; 31 jobs=15 failed+15 r2+1 r3. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` is accepted in FINAL_ACCEPTANCE; never plain PASS.
-11. Final manifest and remote verification are recorded: `REMOTE_VERIFICATION.json` (REMOTE_VERIFIED=PASS), content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`, PR #58, manifest entries 1369.
+11. Final manifest and remote verification are recorded: `REMOTE_VERIFICATION.json` (REMOTE_VERIFIED=PASS), content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`, PR #58, manifest entries 1369.
 
 ## 8. Reviewer-facing minimum checklist — final (all closed)
 
@@ -259,7 +259,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 - [x] v1.6 FINAL_ACCEPTANCE (23 gates) + 6 judgements written; top-level final docs delivered.
 - [x] Claim ledger audit accepted (`BLOG_CLAIMS_AUDITED=PASS`); numeric audit accepted; no placeholder remains.
 - [x] Figures 12/12 delivered; 12/12 figure manifest and chart data complete (updated 2026-12-27T15:58:18Z; 86 files, 58 chart_data, 3 plot scripts).
-- [x] Manifest rebuild and clean-clone remote verification done; content anchor `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369.
+- [x] Manifest rebuild and clean-clone remote verification done; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1369.
 - [x] `ENVIRONMENT_IDENTITY` basis and status-text staleness reviewed; MISSION_STATUS v3 is final (provisional:false).
 - [x] Confirmed no production change (B0 kept); F08 and RTF cohorts remain valid.
 

@@ -3,7 +3,7 @@
 **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
 **Branch:** `validation/yue2-int8-v16-blog-final` · **PR:** #58 (stacked on PR #57, base `452b5c3ce5d098576ff98f460c84f54272be03f5`).
 **Hardware:** one RX 7900 XTX 24GB (gfx1100) · ROCm 10.1.0 · PyTorch 2.14.0+rocm10.1.0 · WSL2.
-**Final anchor:** content commit `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` · **PR:** #58 · **manifest entries:** 1369 · **freeze:** 2026-12-27T21:50:00Z · **final gate count:** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT · **audit/publication gates:** BLOG_CLAIMS_AUDITED=PASS; GITHUB_PUBLISHED=PASS; REMOTE_VERIFIED=PASS.
+**Final anchor:** content commit `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR:** #58 · **manifest entries:** 1369 · **freeze:** 2026-12-27T21:50:00Z · **final gate count:** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT · **audit/publication gates:** BLOG_CLAIMS_AUDITED=PASS; GITHUB_PUBLISHED=PASS; REMOTE_VERIFIED=PASS.
 
 > **Scope:** Four formal metrics only (PER, SongBench, MuQ-MuLan, AllMusicCaps; candidate 384×4=1536, selected 192×4=768). Q3O is `CANCELLED_BY_USER`, `0/384`, `in_scope=false`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. **No blanket INT8 numerical PASS; production stays B0.** VAE numerical qualification is `NOT_CLEAN`. Natural-length F07 speedup is inconclusive (CI includes 1.0).
 
@@ -30,7 +30,7 @@ Reports: `V16_F01_*` … `V16_F10_REPORT.md` and `V16_F0*`.
 - `MANIFEST_SHA256.txt` is `sha256sum -c`-compatible from the repository root.
 - `PUBLICATION_MANIFEST.json` lists every public file, its size and sha256, plus local-only exclusions.
 - `REMOTE_VERIFICATION.json` records a fresh-clone check at the fixed manifest commit.
-- Final anchor: content commit `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df`; PR #58; manifest entries 1369; verification record: `REMOTE_VERIFICATION.json`; gate/acceptance record: `FINAL_ACCEPTANCE.json`.
+- Final anchor: content commit `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1369; verification record: `REMOTE_VERIFICATION.json`; gate/acceptance record: `FINAL_ACCEPTANCE.json`.
 
 ## Note on inherited files
 

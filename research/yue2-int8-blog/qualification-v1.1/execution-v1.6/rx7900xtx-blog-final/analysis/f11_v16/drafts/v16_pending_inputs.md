@@ -1,6 +1,6 @@
 # V16 F11 — CLOSED pending register and inconsistency audit trail (FINAL)
 
-**Status: FINAL / FROZEN — all fields are closed; no placeholder token remains. Freeze: 2026-12-27T21:50:00Z. Anchor: `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` (PR #58).**
+**Status: FINAL / FROZEN — all fields are closed; no placeholder token remains. Freeze: 2026-12-27T21:50:00Z. Anchor: `d8dde012e489b87d26f89a363805cd456e5b61f3` (PR #58).**
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5`
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
@@ -15,10 +15,10 @@ This file is the closed audit trail for the F11 draft set. All former pending fi
 
 | field | final value | source |
 |---|---|---|
-| FINAL_COMMIT_SHA | `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` | FINAL_ACCEPTANCE.json; git record |
+| FINAL_COMMIT_SHA | `d8dde012e489b87d26f89a363805cd456e5b61f3` | FINAL_ACCEPTANCE.json; git record |
 | PR_URL | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 | PR record |
-| PR_HEAD_SHA | `1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df` (content anchor; manifest/verification commits follow on same branch) | PR record |
-| FIXED_PATH_PREFIX | https://github.com/AIwork4me/YuE2-ROCm-Research/blob/1a86d9c60f688d7ce75c38d48f9fad6b04bcf9df/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final | FINAL_ACCEPTANCE.json |
+| PR_HEAD_SHA | `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) | PR record |
+| FIXED_PATH_PREFIX | https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final | FINAL_ACCEPTANCE.json |
 | MANIFEST_ENTRY_COUNT | 1369 | manifest record |
 | MANIFEST_SHA256 | recorded in REMOTE_VERIFICATION.json.manifest_sha256 | REMOTE_VERIFICATION.json |
 | REMOTE_VERIFICATION | REMOTE_VERIFICATION.json | F12 |
