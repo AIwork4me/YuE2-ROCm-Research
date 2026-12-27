@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import math
 from pathlib import Path
@@ -14,6 +15,8 @@ FORBIDDEN = {
     "raw_chunks", "phonemes", "text", "lyrics", "transcript",
     "asr_text", "generation_prompt", "prompt_text", "title",
     "text_raw", "raw_text", "raw_lyrics", "asr_transcript",
+    "llm_token_ids", "token_ids", "fallback_raw0", "fallback_text", "fallback_texts",
+    "first_text", "text_head", "loop_block_text", "loop_block_tokens", "abc_ids", "tokens_fed",
     "reference_text", "transcription", "raw_transcript",
 }
 
@@ -67,6 +70,13 @@ def main() -> int:
 
     # 1. all JSON/JSONL under the package must be free of blocked structured fields
     for p in sorted(pkg.rglob("*")):
+        if p.is_file() and p.name.lower().endswith(".jsonl.gz"):
+            with gzip.open(p, "rt", encoding="utf-8") as stream:
+                for line in stream:
+                    if line.strip():
+                        for issue in check_sensitive(json.loads(line)):
+                            errors.append(f"blocked field {p.relative_to(pkg)}:{issue}")
+            continue
         if not p.is_file() or p.suffix.lower() not in {".json", ".jsonl"}:
             continue
         try:

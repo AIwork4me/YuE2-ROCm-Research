@@ -55,7 +55,7 @@ Generated: 2026-12-27T11:28:14Z
 
 - FLAC SHA-256 recomputed from `state-v14/wsb/eval_views/B/<slot>/audio.flac` equals ledger `audio_sha256` for **384/384** (0 bad, 0 missing).
 - Frozen preprocessed npy (`runtime-vllm101/f05_wavs/<slot>.npy`) SHA-256 equals `native_wavs_manifest.json: npy_sha256` for **384/384**; wav SHA equals `wav_sha256` **384/384**; `audio_sha256` equals manifest **384/384**; peaks/n_samples consistent; all finite.
-- Totals: 1,387,656,576 samples = **86,728.7 s**; duration min 68.679 s, max 359.999 s, mean 225.9 s; **chunks=1 for 384/384** under `qwen_asr` `MAX_ASR_INPUT_SECONDS=1200`; none over 1200 s.
+- Totals: 1395,656,576 samples = **86,728.7 s**; duration min 68.679 s, max 359.999 s, mean 225.9 s; **chunks=1 for 384/384** under `qwen_asr` `MAX_ASR_INPUT_SECONDS=1200`; none over 1200 s.
 - `normalize_audios(flac)` recomputed for the 12 anomaly slots: **12/12 bit-equal** to the frozen npy (max abs diff 0.0, float32), each yields **1 chunk** at 1200 s. Audio RMS of the 12 anomalies is normal (about −18.0 to −14.7 dBFS; global p5 −18.04, p95 −14.80) → not silent audio.
 - Anomaly audio durations (s): B_p012_c0 222.7, B_p053_c0 169.8, B_p090_c0 360.0, B_p101_c0 271.7, B_p103_c0 149.8, B_p105_c1 148.7, B_p135_c0 323.7, B_p139_c1 336.7, B_p120_c0 275.0, B_p120_c1 264.1, B_p125_c1 281.2, B_p188_c1 269.4 (total 3072.9 s).
 

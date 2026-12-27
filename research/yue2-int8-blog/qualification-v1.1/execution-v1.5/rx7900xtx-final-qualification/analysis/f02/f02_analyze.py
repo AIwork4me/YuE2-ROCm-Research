@@ -2,6 +2,7 @@
 """F02 analysis: reconcile graph replay audit events against request accounting."""
 from __future__ import annotations
 
+import gzip
 import csv
 import json
 import math
@@ -16,6 +17,10 @@ RAW = F02 / 'raw'
 
 def rd_jsonl(p: Path):
     if not p.is_file():
+        compressed = Path(str(p) + '.gz')
+        if compressed.is_file():
+            with gzip.open(compressed, 'rt', encoding='utf-8') as stream:
+                return [json.loads(x) for x in stream if x.strip()]
         return []
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
 

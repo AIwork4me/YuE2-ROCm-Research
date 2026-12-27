@@ -1,224 +1,224 @@
 {
- "schema": "yue2-v15-native-per-qualification/1",
- "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
- "gate": "NATIVE_PER_PASS",
- "verdict": "PASS",
- "status_detail": "NATIVE_PER_1536_OF_1536_VIA_VLLM_0.36.0_ROCM101_SEQUENTIAL_MAX_NUM_SEQS_1_KV_CAP_2.5GB",
- "recorded_utc": "2026-12-27T00:56:32Z",
- "author": "vllm-native (F05)",
- "target": {
-  "version_specified": "native ROCm vLLM 0.19.1",
-  "hardware": "AMD Radeon RX 7900 XTX (gfx1100) 24GB, WSL2 Ubuntu-24.04, ROCm 10.1.0, HIP 7.16.26385"
- },
- "actual_attempted": {
-  "version": "vLLM 0.36.0+rocm101",
-  "wheel": "vllm-0.36.0+rocm101-cp314-cp314-manylinux_2_34_x86_64.whl",
-  "wheel_sha256": "efe645db1dc8a0f2262d358884c77264a90bec81ceca4e4c7764ed82eb7734f2",
-  "source_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
-  "python": "3.14.0rc3",
-  "torch": "2.14.0+rocm10.1.0",
-  "hip": "7.16.26385",
-  "env": "/home/rocm/yue2-int8-blog-1.4/runtime-vllm101",
-  "version_deviation": "0.19.1 only exists for rocm721 (ROCm 7.2.1, Py3.12, torch 2.10.0+git8514f05); no ROCm 10.1 wheel exists. ROCm 10.1 wheels are nightly-only cp314 (vllm 0.36.0+rocm101). Registered separately in analysis/f05/NATIVE_VLLM_PREREG.md; never called 0.19.1."
- },
- "counts": {
-  "native_asr_repeats": 1536,
-  "asr_repeats_target": 1536,
-  "native_candidate_per": 384,
-  "candidate_target": 384,
-  "errors": 0,
-  "slots": 384,
-  "repeats_per_slot": 4
- },
- "what_was_proven": [
-  "Native ROCm vLLM 0.36.0+rocm101 engine (vLLM V1, Qwen3ASRForConditionalGeneration, bfloat16, RX 7900 XTX gfx1100, HIP 7.16.26385, RocmPlatform) produced 1536/1536 real native audio transcriptions via LLM.generate with sdk prompt, greedy temperature 0.0, max_tokens 4096, max_num_seqs 1, kv_cache_memory_bytes=2500000000, enable_prefix_caching False.",
-  "PER computed with frozen evaluator historical_per.PerScorer + edit_distance; 384/384 reference token checks match; 1536 rows, 0 errors, all4 identical per slot (deterministic).",
-  "PER: native micro 17.755% (55,081/310,222), macro mean 18.909%, median 6.378% vs v1.4 fallback micro 37.617%, macro 38.068%, median 16.498%."
- ],
- "what_was_not_proven": [
-  "Not vLLM 0.19.1: version deviation 0.36.0+rocm101 is required for ROCm 10.1 (0.19.1 exists only for ROCm 7.2.1/Py3.12).",
-  "NOT transcript-equivalent to v1.4 fallback (best text exact 4/384, phoneme counts equal 27/384, per exact 7/384; 360 native better, 17 worse, 7 equal).",
-  "Not an exact re-run of the frozen evaluator: prompt=sdk chat template, sequential per-call max_num_seqs=1, kv cap 2.5GB added to avoid conv2d OOM; same checkpoint/audio/reference/scorer.",
-  "Selection (selected_192) not recomputed by F05; left to lead."
- ],
- "blocker": {
-  "resolved": true,
-  "resolution": "kv_cache_memory_bytes=2500000000"
- },
- "attempts": [
-  {
-   "step": "wheel/index survey",
-   "result": "ROCm 10.1 wheel = vllm 0.36.0+rocm101 only; 0.19.1 only rocm721/Py3.12"
+  "schema": "yue2-v15-native-per-qualification/1",
+  "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
+  "gate": "NATIVE_PER_PASS",
+  "verdict": "PASS",
+  "status_detail": "NATIVE_PER_1536_OF_1536_VIA_VLLM_0.36.0_ROCM101_SEQUENTIAL_MAX_NUM_SEQS_1_KV_CAP_2.5GB",
+  "recorded_utc": "2026-12-27T00:56:32Z",
+  "author": "vllm-native (F05)",
+  "intended_platform": {
+    "version_specified": "native ROCm vLLM 0.19.1",
+    "hardware": "AMD Radeon RX 7900 XTX (gfx1100) 24GB, WSL2 Ubuntu-24.04, ROCm 10.1.0, HIP 7.16.26385"
   },
-  {
-   "step": "uv venv py3.14.0rc3 + uv pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/",
-   "result": "254 packages installed after 9m41s resolve; 22GB"
+  "actual_attempted": {
+    "version": "vLLM 0.36.0+rocm101",
+    "wheel": "vllm-0.36.0+rocm101-cp314-cp314-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "efe645db1dc8a0f2262d358884c77264a90bec81ceca4e4c7764ed82eb7734f2",
+    "source_commit": "770a0d5eab903ce8c34f7fd24334cb190dabae94",
+    "python": "3.14.0rc3",
+    "torch": "2.14.0+rocm10.1.0",
+    "hip": "7.16.26385",
+    "env": "/home/rocm/yue2-int8-blog-1.4/runtime-vllm101",
+    "version_deviation": "0.19.1 only exists for rocm721 (ROCm 7.2.1, Py3.12, torch 2.10.0+git8514f05); no ROCm 10.1 wheel exists. ROCm 10.1 wheels are nightly-only cp314 (vllm 0.36.0+rocm101). Registered separately in analysis/f05/NATIVE_VLLM_PREREG.md; never called 0.19.1."
   },
-  {
-   "step": "runtime verify",
-   "result": "PASS (RocmPlatform, gfx1100, HIP 7.16.26385)"
+  "counts": {
+    "native_asr_repeats": 1536,
+    "asr_repeats_target": 1536,
+    "native_candidate_per": 384,
+    "candidate_target": 384,
+    "errors": 0,
+    "slots": 384,
+    "repeats_per_slot": 4
   },
-  {
-   "step": "engine load + 20 probe generations (10 slots x sdk/vllm)",
-   "result": "engine load OK 83.17s; first generation EngineCore conv2d hipErrorInvalidValue; 20/20 errors"
+  "what_was_proven": [
+    "Native ROCm vLLM 0.36.0+rocm101 engine (vLLM V1, Qwen3ASRForConditionalGeneration, bfloat16, RX 7900 XTX gfx1100, HIP 7.16.26385, RocmPlatform) produced 1536/1536 real native audio transcriptions via LLM.generate with sdk prompt, greedy temperature 0.0, max_tokens 4096, max_num_seqs 1, kv_cache_memory_bytes=2500000000, enable_prefix_caching False.",
+    "PER computed with frozen evaluator historical_per.PerScorer + edit_distance; 384/384 reference token checks match; 1536 rows, 0 errors, all4 identical per slot (deterministic).",
+    "PER: native micro 17.755% (55,081/310,222), macro mean 18.909%, median 6.378% vs v1.4 fallback micro 37.617%, macro 38.068%, median 16.498%."
+  ],
+  "what_was_not_proven": [
+    "Not vLLM 0.19.1: version deviation 0.36.0+rocm101 is required for ROCm 10.1 (0.19.1 exists only for ROCm 7.2.1/Py3.12).",
+    "NOT transcript-equivalent to v1.4 fallback (best text exact 4/384, phoneme counts equal 27/384, per exact 7/384; 360 native better, 17 worse, 7 equal).",
+    "Not an exact re-run of the frozen evaluator: prompt=sdk chat template, sequential per-call max_num_seqs=1, kv cap 2.5GB added to avoid conv2d OOM; same checkpoint/audio/reference/scorer.",
+    "Selection (selected_192) not recomputed by F05; left to lead."
+  ],
+  "blocker": {
+    "resolved": true,
+    "resolution": "kv_cache_memory_bytes=2500000000"
   },
-  {
-   "step": "conv2d direct repro (queued, lock contended)",
-   "result": "ALL PASS (contig/noncontig bf16, batches 8..224, fp32) → not layout/dtype; debug log f05_debug_conv.log"
+  "attempts": [
+    {
+      "step": "wheel/index survey",
+      "result": "ROCm 10.1 wheel = vllm 0.36.0+rocm101 only; 0.19.1 only rocm721/Py3.12"
+    },
+    {
+      "step": "uv venv py3.14.0rc3 + uv pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/",
+      "result": "254 packages installed after 9m41s resolve; 22GB"
+    },
+    {
+      "step": "runtime verify",
+      "result": "PASS (RocmPlatform, gfx1100, HIP 7.16.26385)"
+    },
+    {
+      "step": "engine load + 20 probe generations (10 slots x sdk/vllm)",
+      "result": "engine load OK 83.17s; first generation EngineCore conv2d hipErrorInvalidValue; 20/20 errors"
+    },
+    {
+      "step": "conv2d direct repro (queued, lock contended)",
+      "result": "ALL PASS (contig/noncontig bf16, batches 8..224, fp32) → not layout/dtype; debug log f05_debug_conv.log"
+    },
+    {
+      "step": "standalone conv2d repro (f05_debug_conv.py)",
+      "result": "ALL PASS (contig/noncontig bf16, batches 8..224, fp32) → not layout/dtype"
+    },
+    {
+      "step": "retry engine single audio with kv_cache_memory_bytes=2.5e9",
+      "result": "SUCCESS B_p108_c1: 215 tokens, stop, 5.037s, PER 0.02075 vs fallback 0.06415"
+    },
+    {
+      "step": "formal 1536 run",
+      "result": "COMPLETE 1536/1536 rows, 0 errors, 23:35:27Z→00:54:35Z, mean 2.97s/call, native micro PER 17.755%"
+    },
+    {
+      "step": "batch4 validation (max_num_seqs=4, 4 repeats one call)",
+      "result": "REJECTED: batch4_eq_seq [T,T,F,T] (1 punctuation-token diff), batch4 2 distinct texts; slot2 tokens [410,409,410,409]; speedup 2.19x → sequential max_num_seqs=1 used"
+    }
+  ],
+  "evidence": {
+    "runtime_verification": "VLLM_RUNTIME_VERIFICATION.json",
+    "runtime_verify_raw": "analysis/f05/runtime_verify.json",
+    "runtime_verify_log": "analysis/f05/runtime_verify.log",
+    "engine_info": "analysis/f05/probe_raw_engine.json",
+    "probe_raw": "analysis/f05/probe_raw.jsonl",
+    "probe_log": "analysis/f05/probe_run.log",
+    "probe_manifest": "analysis/f05/probe_manifest.json",
+    "prerereg": "analysis/f05/NATIVE_VLLM_PREREG.md",
+    "build": "VLLM_ROCM_BUILD.md",
+    "runner_scripts": "scripts/run_native_per_v15.py; scripts/f05_vllm_worker.py; analysis/f05/f05_engine_probe.py; analysis/f05/f05_runtime_verify.py",
+    "fingerprint": "analysis/f05/runtime_fingerprint.json (sha256 38f00c7a68ca51b5cd085bb238e2de14a706425c656fb44c65f0f7af5fa08294)"
   },
-  {
-   "step": "standalone conv2d repro (f05_debug_conv.py)",
-   "result": "ALL PASS (contig/noncontig bf16, batches 8..224, fp32) → not layout/dtype"
+  "honest_statement": "NATIVE_PER_PASS: 1536/1536 native ROCm vLLM PER rows on RX 7900 XTX via vLLM 0.36.0+rocm101 (not 0.19.1), Qwen3-ASR-1.7B frozen checkpoint, sdk prompt, greedy 4096, sequential max_num_seqs=1, kv_cache_memory_bytes=2.5e9. Native PER (micro 17.76%) is much lower than the v1.4 transformers-rocm-fallback PER (37.62%) and NOT transcript-equivalent; treat as an independent native PER protocol.",
+  "next_steps": [
+    "Lead: recompute selection (selected_192) / candidate_scores from native PER table (F05 did not).",
+    "Report native-vs-fallback PER difference as backend/version effect, not equivalence: native micro 17.755% vs fallback 37.617%; native better 360/384.",
+    "Review anomalies: B_p135_c0 native truncated PER 13.396 (fallback 0.0348), B_p090_c0, 8 all-4-truncated slots, 4 empty slots.",
+    "If 0.19.1 is ever required it needs a ROCm 7.2.1/Py3.12 environment (out of scope); this PASS is for vLLM 0.36.0+rocm101 only."
+  ],
+  "gate_met": {
+    "native_asr_repeats": "1536/1536",
+    "native_candidate_per": "384/384",
+    "all_rows_complete": true,
+    "errors": 0
   },
-  {
-   "step": "retry engine single audio with kv_cache_memory_bytes=2.5e9",
-   "result": "SUCCESS B_p108_c1: 215 tokens, stop, 5.037s, PER 0.02075 vs fallback 0.06415"
+  "per_summary": {
+    "method": "canonical best-of-4 per slot: min(per, repeat_index); evaluator historical_per.PerScorer tokens + edit_distance; micro = sum edits / sum reference phonemes",
+    "native": {
+      "micro_per": 0.17755349394949424,
+      "micro_per_percent": 17.755349394949423,
+      "macro_mean_per": 0.18909304565465573,
+      "median_per": 0.06377910506337653,
+      "sum_edits": 55081,
+      "sum_reference_phonemes": 310222,
+      "min_per": 0.0,
+      "max_per": 13.395652173913044
+    },
+    "fallback_v14": {
+      "micro_per": 0.37616932390352714,
+      "micro_per_percent": 37.616932390352716,
+      "macro_mean_per": 0.38068457031493375,
+      "median_per": 0.16498041219553738,
+      "sum_edits": 116696,
+      "sum_reference_phonemes": 310222,
+      "min_per": 0.0020876826722338203,
+      "max_per": 28.381165919282513
+    },
+    "native_counts": {
+      "truncated_repeats": 32,
+      "empty_repeats": 16,
+      "slots_any_truncated": 8,
+      "slots_all_truncated": 8
+    },
+    "fallback_counts": {
+      "truncated_repeats": 80,
+      "empty_repeats": 36,
+      "slots_any_truncated": 20,
+      "slots_all_truncated": 20
+    },
+    "agreement": {
+      "best_text_exact": 4,
+      "best_hyp_phonemes_equal": 27,
+      "best_per_exact": 7,
+      "native_better": 360,
+      "native_worse": 17,
+      "equal": 7
+    },
+    "per_delta_native_minus_fallback": {
+      "mean": -0.19159152466027804,
+      "median": -0.06907969485473138,
+      "min": -28.183856502242154,
+      "max": 13.360869565217392,
+      "abs_gt_0.01": 362
+    },
+    "native_all4_text_identical_slots": 384,
+    "native_best_repeat_hist": {
+      "0": 384,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    }
   },
-  {
-   "step": "formal 1536 run",
-   "result": "COMPLETE 1536/1536 rows, 0 errors, 23:35:27Z→00:54:35Z, mean 2.97s/call, native micro PER 17.755%"
+  "equivalence": {
+    "verdict": "NOT transcript-equivalent to v1.4 transformers-rocm-fallback; native is a new independent PER protocol",
+    "best_text_exact": 4,
+    "best_hyp_phonemes_equal": 27,
+    "best_per_exact": 7,
+    "native_better": 360,
+    "native_worse": 17,
+    "equal": 7,
+    "non_truncated_360_slots": {
+      "native_micro_per": 0.10940427387701701,
+      "fallback_micro_per": 0.1960819886611426
+    },
+    "note": "native micro PER 17.76% vs fallback 37.62% overall; 360/384 slots native better. Native is not equivalent to fallback."
   },
-  {
-   "step": "batch4 validation (max_num_seqs=4, 4 repeats one call)",
-   "result": "REJECTED: batch4_eq_seq [T,T,F,T] (1 punctuation-token diff), batch4 2 distinct texts; slot2 tokens [410,409,410,409]; speedup 2.19x → sequential max_num_seqs=1 used"
-  }
- ],
- "evidence": {
-  "runtime_verification": "VLLM_RUNTIME_VERIFICATION.json",
-  "runtime_verify_raw": "analysis/f05/runtime_verify.json",
-  "runtime_verify_log": "analysis/f05/runtime_verify.log",
-  "engine_info": "analysis/f05/probe_raw_engine.json",
-  "probe_raw": "analysis/f05/probe_raw.jsonl",
-  "probe_log": "analysis/f05/probe_run.log",
-  "probe_manifest": "analysis/f05/probe_manifest.json",
-  "prerereg": "analysis/f05/NATIVE_VLLM_PREREG.md",
-  "build": "VLLM_ROCM_BUILD.md",
-  "runner_scripts": "scripts/run_native_per_v15.py; scripts/f05_vllm_worker.py; analysis/f05/f05_engine_probe.py; analysis/f05/f05_runtime_verify.py",
-  "fingerprint": "analysis/f05/runtime_fingerprint.json (sha256 38f00c7a68ca51b5cd085bb238e2de14a706425c656fb44c65f0f7af5fa08294)"
- },
- "honest_statement": "NATIVE_PER_PASS: 1536/1536 native ROCm vLLM PER rows on RX 7900 XTX via vLLM 0.36.0+rocm101 (not 0.19.1), Qwen3-ASR-1.7B frozen checkpoint, sdk prompt, greedy 4096, sequential max_num_seqs=1, kv_cache_memory_bytes=2.5e9. Native PER (micro 17.76%) is much lower than the v1.4 transformers-rocm-fallback PER (37.62%) and NOT transcript-equivalent; treat as an independent native PER protocol.",
- "next_steps": [
-  "Lead: recompute selection (selected_192) / candidate_scores from native PER table (F05 did not).",
-  "Report native-vs-fallback PER difference as backend/version effect, not equivalence: native micro 17.755% vs fallback 37.617%; native better 360/384.",
-  "Review anomalies: B_p135_c0 native truncated PER 13.396 (fallback 0.0348), B_p090_c0, 8 all-4-truncated slots, 4 empty slots.",
-  "If 0.19.1 is ever required it needs a ROCm 7.2.1/Py3.12 environment (out of scope); this PASS is for vLLM 0.36.0+rocm101 only."
- ],
- "gate_met": {
-  "native_asr_repeats": "1536/1536",
-  "native_candidate_per": "384/384",
-  "all_rows_complete": true,
-  "errors": 0
- },
- "per_summary": {
-  "method": "canonical best-of-4 per slot: min(per, repeat_index); evaluator historical_per.PerScorer tokens + edit_distance; micro = sum edits / sum reference phonemes",
-  "native": {
-   "micro_per": 0.17755349394949424,
-   "micro_per_percent": 17.755349394949423,
-   "macro_mean_per": 0.18909304565465573,
-   "median_per": 0.06377910506337653,
-   "sum_edits": 55081,
-   "sum_reference_phonemes": 310222,
-   "min_per": 0.0,
-   "max_per": 13.395652173913044
+  "run": {
+    "lock_acquired_utc": "2026-12-26T23:35:27Z",
+    "finished_utc": "2026-12-27T00:54:35Z",
+    "wall_s": 4748,
+    "engine_load_s": 18.05,
+    "generate_sum_elapsed_s": 4568.9,
+    "mean_s_per_call": 2.97,
+    "audio_seconds_total_all_repeats": 346914.1,
+    "generated_tokens_total": 640396,
+    "mean_tokens": 416.9,
+    "rtf": 0.0132,
+    "generate_rc": 0,
+    "score_rc": 0,
+    "mode": "sequential max_num_seqs=1 (batching rejected: batch4 validation failed)"
   },
-  "fallback_v14": {
-   "micro_per": 0.37616932390352714,
-   "micro_per_percent": 37.616932390352716,
-   "macro_mean_per": 0.38068457031493375,
-   "median_per": 0.16498041219553738,
-   "sum_edits": 116696,
-   "sum_reference_phonemes": 310222,
-   "min_per": 0.0020876826722338203,
-   "max_per": 28.381165919282513
-  },
-  "native_counts": {
-   "truncated_repeats": 32,
-   "empty_repeats": 16,
-   "slots_any_truncated": 8,
-   "slots_all_truncated": 8
-  },
-  "fallback_counts": {
-   "truncated_repeats": 80,
-   "empty_repeats": 36,
-   "slots_any_truncated": 20,
-   "slots_all_truncated": 20
-  },
-  "agreement": {
-   "best_text_exact": 4,
-   "best_hyp_phonemes_equal": 27,
-   "best_per_exact": 7,
-   "native_better": 360,
-   "native_worse": 17,
-   "equal": 7
-  },
-  "per_delta_native_minus_fallback": {
-   "mean": -0.19159152466027804,
-   "median": -0.06907969485473138,
-   "min": -28.183856502242154,
-   "max": 13.360869565217392,
-   "abs_gt_0.01": 362
-  },
-  "native_all4_text_identical_slots": 384,
-  "native_best_repeat_hist": {
-   "0": 384,
-   "1": 0,
-   "2": 0,
-   "3": 0
-  }
- },
- "equivalence": {
-  "verdict": "NOT transcript-equivalent to v1.4 transformers-rocm-fallback; native is a new independent PER protocol",
-  "best_text_exact": 4,
-  "best_hyp_phonemes_equal": 27,
-  "best_per_exact": 7,
-  "native_better": 360,
-  "native_worse": 17,
-  "equal": 7,
-  "non_truncated_360_slots": {
-   "native_micro_per": 0.10940427387701701,
-   "fallback_micro_per": 0.1960819886611426
-  },
-  "note": "native micro PER 17.76% vs fallback 37.62% overall; 360/384 slots native better. Native is not equivalent to fallback."
- },
- "run": {
-  "lock_acquired_utc": "2026-12-26T23:35:27Z",
-  "finished_utc": "2026-12-27T00:54:35Z",
-  "wall_s": 4748,
-  "engine_load_s": 18.05,
-  "generate_sum_elapsed_s": 4568.9,
-  "mean_s_per_call": 2.97,
-  "audio_seconds_total_all_repeats": 346914.1,
-  "generated_tokens_total": 640396,
-  "mean_tokens": 416.9,
-  "rtf": 0.0132,
-  "generate_rc": 0,
-  "score_rc": 0,
-  "mode": "sequential max_num_seqs=1 (batching rejected: batch4 validation failed)"
- },
- "deviations": [
-  "vLLM 0.36.0+rocm101 instead of specified 0.19.1 (ROCm 10.1 wheel availability)",
-  "kv_cache_memory_bytes=2500000000 instead of default (fixes audio encoder conv2d hipErrorInvalidValue)",
-  "prompt = qwen_asr SDK chat template (sha256 0f4c636e...); alternative vllm/no-system prompt not tested",
-  "batching rejected after validation (batch4 nondeterministic); sequential max_num_seqs=1 used",
-  "sequential repeat calls reuse vLLM multimodal processor cache for same audio (audio feature preprocessing only; generation fresh per request)"
- ],
- "evidence_files": [
-  "asr_repeats_native_B.jsonl",
-  "asr_native_per_candidates.csv",
-  "NATIVE_PER_RUN_LOG.md",
-  "VLLM_RUNTIME_VERIFICATION.json",
-  "VLLM_ROCM_BUILD.md",
-  "analysis/f05/native_per_report.json",
-  "analysis/f05/native_raw_gen.jsonl",
-  "analysis/f05/native_tasks.jsonl",
-  "analysis/f05/native_engine_info.json",
-  "analysis/f05/native_formal_generate.log",
-  "analysis/f05/native_formal_score.log",
-  "analysis/f05/native_wavs_manifest.json",
-  "analysis/f05/NATIVE_VLLM_PREREG.md",
-  "analysis/f05/NATIVE_VLLM_BATCH_PREREG.md",
-  "analysis/f05/BATCH_VALIDATION_RESULT.md",
-  "analysis/f05/batch_validation.json",
-  "analysis/f05/runtime_verify.json"
- ]
+  "deviations": [
+    "vLLM 0.36.0+rocm101 instead of specified 0.19.1 (ROCm 10.1 wheel availability)",
+    "kv_cache_memory_bytes=2500000000 instead of default (fixes audio encoder conv2d hipErrorInvalidValue)",
+    "prompt = qwen_asr SDK chat template (sha256 0f4c636e...); alternative vllm/no-system prompt not tested",
+    "batching rejected after validation (batch4 nondeterministic); sequential max_num_seqs=1 used",
+    "sequential repeat calls reuse vLLM multimodal processor cache for same audio (audio feature preprocessing only; generation fresh per request)"
+  ],
+  "evidence_files": [
+    "asr_repeats_native_B.jsonl",
+    "asr_native_per_candidates.csv",
+    "NATIVE_PER_RUN_LOG.md",
+    "VLLM_RUNTIME_VERIFICATION.json",
+    "VLLM_ROCM_BUILD.md",
+    "analysis/f05/native_per_report.json",
+    "analysis/f05/native_raw_gen.jsonl",
+    "analysis/f05/native_tasks.jsonl",
+    "analysis/f05/native_engine_info.json",
+    "analysis/f05/native_formal_generate.log",
+    "analysis/f05/native_formal_score.log",
+    "analysis/f05/native_wavs_manifest.json",
+    "analysis/f05/NATIVE_VLLM_PREREG.md",
+    "analysis/f05/NATIVE_VLLM_BATCH_PREREG.md",
+    "analysis/f05/BATCH_VALIDATION_RESULT.md",
+    "analysis/f05/batch_validation.json",
+    "analysis/f05/runtime_verify.json"
+  ]
 }

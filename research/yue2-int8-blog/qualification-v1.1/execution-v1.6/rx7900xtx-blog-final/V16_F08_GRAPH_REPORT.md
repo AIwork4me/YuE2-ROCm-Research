@@ -3,7 +3,7 @@
 Status: **PASS (inherited v1.5 instrumented worker evidence, independently recomputed from raw events)**. No production INT8/VAE/execution change was adopted when this report was written; therefore the v1.5 graph session remains the applicable production-path evidence. If F03/B2 or VAE production changes are adopted, this section must be re-run.
 
 ## Inputs
-- `GRAPH_REPLAY_EVENTS.jsonl`: 45284 lines, sha256 `fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831`
+- [Public graph export](analysis/f02/raw/graph_replay_events_instrumented.jsonl.gz) with 45,284 events. See [field mapping and public digest](PUBLIC_REVIEW_ZH.md). Original capture, sha256 `fd94fa63c88916b1c1cbed42baff2bab1ee2785f3ecfc2dbccb8413a48c67831`
 - `GRAPH_REQUEST_RECONCILIATION.csv`: 19 rows, sha256 `d1cc04a30cfbe7c6354b804ba8397ff2bd432e283440aa1b75cdc8d5f7fa2e5e`
 - Raw hook digest: `c090b684376cacebe5de712f186507e1109d9152eaf111f6a3206725fdb9b7cb`; worker pid 567494 (recorded in events).
 - This is a **source-level in-worker hook**, not a device-side hardware counter and not a rocprof trace.

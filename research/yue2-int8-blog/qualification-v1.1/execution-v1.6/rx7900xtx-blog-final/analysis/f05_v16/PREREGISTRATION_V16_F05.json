@@ -1,872 +1,872 @@
 {
- "schema": "yue2-v16-f05-preregistration/1",
- "status": "FROZEN_BEFORE_NEW_V16_F05_GPU_OUTCOMES",
- "frozen_utc": "2026-12-27T04:05:34Z",
- "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
- "branch": "validation/yue2-int8-v16-blog-final",
- "workstream": "F05",
- "owner": "f05-asr",
- "title": "v1.6 F05 ASR inner-batch 1/2/4/8 causal experiments and environment-variable isolation",
- "relation_to_parent_prereg": "Sub-preregistration required by F/PREREGISTRATION_V16.json::f05; no frozen threshold changed; analysis is descriptive causal evidence, no qualification threshold is redefined.",
- "read_only_inputs": {
-  "E_ASR_CROSS_PLATFORM_AUDIT.csv": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/ASR_CROSS_PLATFORM_AUDIT.csv",
-   "sha256": "6274a5d1a0ca627fa82fdac8952b83880ece7c72c2c0dee00410e60f2e723428"
+  "schema": "yue2-v16-f05-preregistration/1",
+  "status": "FROZEN_BEFORE_NEW_V16_F05_GPU_OUTCOMES",
+  "frozen_utc": "2026-12-27T04:05:34Z",
+  "campaign_id": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
+  "branch": "validation/yue2-int8-v16-blog-final",
+  "workstream": "F05",
+  "owner": "f05-asr",
+  "heading": "v1.6 F05 ASR inner-batch 1/2/4/8 causal experiments and environment-variable isolation",
+  "relation_to_parent_prereg": "Sub-preregistration required by F/PREREGISTRATION_V16.json::f05; no frozen threshold changed; analysis is descriptive causal evidence, no qualification threshold is redefined.",
+  "read_only_inputs": {
+    "E_ASR_CROSS_PLATFORM_AUDIT.csv": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/ASR_CROSS_PLATFORM_AUDIT.csv",
+      "sha256": "6274a5d1a0ca627fa82fdac8952b83880ece7c72c2c0dee00410e60f2e723428"
+    },
+    "E_ASR_DIFFERENCE_RCA.md": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/ASR_DIFFERENCE_RCA.md",
+      "sha256": "3b3aaa4ed11b520514cdfbe4a3f02b593d902587a9f75486127197e33afb7cfd"
+    },
+    "E_PER_REPRODUCIBILITY.md": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/PER_REPRODUCIBILITY.md",
+      "sha256": "cd60210fcce2967be6101e6d1471d442ec32d4c8809190e0f582d38df2b97123"
+    },
+    "E_F06_SUMMARY.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/F06_SUMMARY.json",
+      "sha256": "4690957a3ea9211c4318a8e78717e8f315f48287b0622c9c2e646047ca29e1a7"
+    },
+    "E_e1_trial1.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/e1_v14_repro_batch1_trial1.json",
+      "sha256": "1b3cd076f766db453ac686591e24fa3a5f48c4f34d4f338bb7f4a3ad77da0a01"
+    },
+    "E_d1.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/diag_d1_p065_c1_alone_fullenv.json",
+      "sha256": "75d8590b8fae35165ed86224fc26fff06cddb0b8b46cba2767bfb11a623c6ca6"
+    },
+    "E_d2.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/diag_d2_p065_v14_orig_batch_fullenv.json",
+      "sha256": "e4ab94d2ca8782a783ea97a1339dbc7d9b1854c9e94f1ca3cf4aa30e3a3a18bc"
+    },
+    "F_PREREGISTRATION_V16.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/PREREGISTRATION_V16.json",
+      "sha256": "1bdf8909e9e06bbd63e004d8d28d72f554bc9609aa4c7f18cfb566faf31e7f6c"
+    },
+    "F_ENVIRONMENT_LOCK.json": {
+      "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/ENVIRONMENT_LOCK.json",
+      "sha256": "05a9eb8fadf1b4a5fc329e01d866c959c81f2fe6f7d4d6aeefb8ec457b9f0e15"
+    }
   },
-  "E_ASR_DIFFERENCE_RCA.md": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/ASR_DIFFERENCE_RCA.md",
-   "sha256": "3b3aaa4ed11b520514cdfbe4a3f02b593d902587a9f75486127197e33afb7cfd"
+  "questions": {
+    "Q1_batch": "On the same RX 7900 XTX (gfx1100) and reconstructed full v1.4 worker env, does the inner ASR batch size (WSB_ROCM_ASR_BATCH=1,2,4,8) change greedy Qwen3-ASR transcripts, and does inner batch 8 reproduce the historical v1.3 W7900D (H) values for the 31 PER-different audio-identical slots?",
+    "Q2_env": "Which worker-environment variable(s) explain the v1.5 E1 probe (p065_c1 59.0211%) versus D1 full-env (p065_c1 51.2476%) difference: OMP_NUM_THREADS, FLASH_ATTENTION_TRITON_AMD_ENABLE, the wsb_eval cache/HF paths, attention backend, or torch determinism?",
+    "Q3_minimal": "What is the minimal single-machine condition that stably reproduces the D1/D2 value (and does it generalise to an independent sample)?",
+    "Q4_boundary": "What can be claimed about the historical v1.3(W7900D) vs v1.4(RX7900XTX) difference versus what remains unproven?"
   },
-  "E_PER_REPRODUCIBILITY.md": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/PER_REPRODUCIBILITY.md",
-   "sha256": "cd60210fcce2967be6101e6d1471d442ec32d4c8809190e0f582d38df2b97123"
+  "definitions": {
+    "slot_id": "B_p<NNN>_c<c>; the immutable v1.4 fallback evaluator candidate slot key from state-v14/wsb/scores/B/per_song.jsonl + E/ASR_CROSS_PLATFORM_AUDIT.csv.",
+    "D_reference": "v1.4 RX 7900 XTX fallback ledger: per/edit/hyp_phonemes/generated_tokens/truncated from E/ASR_CROSS_PLATFORM_AUDIT.csv; selected transcript text hash computed from state-v14/wsb/scores/B/receipts/<id>/per.json selected asr repeat. D used inner ASR batch 1, full v1.4 worker env.",
+    "H_reference": "v1.3 W7900D ledger (E/ASR_CROSS_PLATFORM_AUDIT.csv columns *_H). No transcript text is publicly stored for H; H comparison is (per, edits, hyp_phonemes, generated_tokens, truncated) only.",
+    "D_exact": "new result equals D: |per-0.0|<1e-12, edits equal, hyp_phonemes equal, generated_tokens equal, and selected transcript sha256 equals the D receipt text sha256.",
+    "D_metric_exact": "new result equals D on per/edits/hyp_phonemes/generated_tokens only (no text hash).",
+    "H_metric_exact": "new result equals H on per/edits/hyp_phonemes/generated_tokens (text unavailable).",
+    "full_v14_worker_env": "activate_rocm101.sh + env_v14.sh + WSB_ROCM_TORCH_OVERRIDE=1 + OMP_NUM_THREADS=8 + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE + separate F/analysis/f05_v16/env/full_worker cache paths for HF_HOME, XDG_CACHE_HOME, NUMBA_CACHE_DIR, TORCHINDUCTOR_CACHE_DIR, TRITON_CACHE_DIR, TORCH_EXTENSIONS_DIR, VLLM_CACHE_ROOT, CUDA_CACHE_PATH, YUE2_EVAL_CACHE + HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false VLLM_WORKER_MULTIPROC_METHOD=spawn PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 + PYTHONPATH=evalroot/src:evalroot/vendor + PATH evalroot/bin prefix + MOT_BUNDLE/VLLM_HOST_IP/GLOO_SOCKET_IFNAME/NCCL_SOCKET_IFNAME. This is the v1.5 D1/D2 condition with v1.6-owned cache directories.",
+    "probe_e1_env": "v1.5 E1 probe condition: activate_rocm101.sh + env_v14.sh, unset LD_LIBRARY_PATH PYTHONHOME ROCM_PATH HIP_PATH HIP_CLANG_PATH, WSB_ROCM_TORCH_OVERRIDE=1, offline flags, PYTHONPATH=evalroot/src:evalroot/vendor, HF_HOME=F/analysis/f05_v16/env/probe/hf_home, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1; OMP_NUM_THREADS unset, FLASH_ATTENTION_TRITON_AMD_ENABLE unset; WSB_ROCM_ASR_BATCH=1. Identical in substance to v1.5 E1 except cache directory paths are v1.6-owned.",
+    "outer_score_batch": "number of candidate rows handed to PERScorer.score_batch(rows) per call (the outer unit of the evaluator loop).",
+    "inner_asr_batch": "WSB_ROCM_ASR_BATCH -> qwen_asr max_inference_batch_size -> number of chunk prompts per model.generate call inside transcribe().",
+    "batch_membership": "the ordered list of slot_ids whose single chunk is inside one model.generate call.",
+    "padding_length": "for one model.generate call: max prompt length L and per-slot left-pad count L - attention_mask.sum(); also feature_attention_mask valid frame counts and max frame length.",
+    "first_token_divergence": "0-based index of the first continuation token id that differs between two compared conditions for the same slot and repeat (tokens compared exactly; if lengths differ and prefix equal, index=min length).",
+    "top1_top2_margin": "per generated step, margin = top1 logit - top2 logit from the greedy logits (recorded with a stateless LogitsProcessor returning scores unchanged). Reported at first divergence and min over the pre-divergence prefix.",
+    "eos": "finish_reason == stop (model emitted EOS); finish_reason == length means 4096-token cap (truncated).",
+    "transcript_private": "raw transcript text is never written to public result JSON; only sha256(text utf8) and character length; continuation token ids are stored in a separate analysis-only .npz and never rendered as text.",
+    "minimal_condition": "the smallest set of changes from probe_e1_env that yields D1_exact for B_p065_c1 (per, edits, hyp, tokens, text hash), among the pre-registered single-variable and 2x2 interaction conditions.",
+    "validated_on_independent_sample": "the minimal condition yields D_exact for all 8 pre-registered holdout8 slots in a fresh process; holdout8 is disjoint from focus8 and from B_p065_c1."
   },
-  "E_F06_SUMMARY.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/F06_SUMMARY.json",
-   "sha256": "4690957a3ea9211c4318a8e78717e8f315f48287b0622c9c2e646047ca29e1a7"
-  },
-  "E_e1_trial1.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/e1_v14_repro_batch1_trial1.json",
-   "sha256": "1b3cd076f766db453ac686591e24fa3a5f48c4f34d4f338bb7f4a3ad77da0a01"
-  },
-  "E_d1.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/diag_d1_p065_c1_alone_fullenv.json",
-   "sha256": "75d8590b8fae35165ed86224fc26fff06cddb0b8b46cba2767bfb11a623c6ca6"
-  },
-  "E_d2.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f06/experiments/diag_d2_p065_v14_orig_batch_fullenv.json",
-   "sha256": "e4ab94d2ca8782a783ea97a1339dbc7d9b1854c9e94f1ca3cf4aa30e3a3a18bc"
-  },
-  "F_PREREGISTRATION_V16.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/PREREGISTRATION_V16.json",
-   "sha256": "1bdf8909e9e06bbd63e004d8d28d72f554bc9609aa4c7f18cfb566faf31e7f6c"
-  },
-  "F_ENVIRONMENT_LOCK.json": {
-   "path": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/ENVIRONMENT_LOCK.json",
-   "sha256": "05a9eb8fadf1b4a5fc329e01d866c959c81f2fe6f7d4d6aeefb8ec457b9f0e15"
-  }
- },
- "questions": {
-  "Q1_batch": "On the same RX 7900 XTX (gfx1100) and reconstructed full v1.4 worker env, does the inner ASR batch size (WSB_ROCM_ASR_BATCH=1,2,4,8) change greedy Qwen3-ASR transcripts, and does inner batch 8 reproduce the historical v1.3 W7900D (H) values for the 31 PER-different audio-identical slots?",
-  "Q2_env": "Which worker-environment variable(s) explain the v1.5 E1 probe (p065_c1 59.0211%) versus D1 full-env (p065_c1 51.2476%) difference: OMP_NUM_THREADS, FLASH_ATTENTION_TRITON_AMD_ENABLE, the wsb_eval cache/HF paths, attention backend, or torch determinism?",
-  "Q3_minimal": "What is the minimal single-machine condition that stably reproduces the D1/D2 value (and does it generalise to an independent sample)?",
-  "Q4_boundary": "What can be claimed about the historical v1.3(W7900D) vs v1.4(RX7900XTX) difference versus what remains unproven?"
- },
- "definitions": {
-  "slot_id": "B_p<NNN>_c<c>; the immutable v1.4 fallback evaluator candidate slot key from state-v14/wsb/scores/B/per_song.jsonl + E/ASR_CROSS_PLATFORM_AUDIT.csv.",
-  "D_reference": "v1.4 RX 7900 XTX fallback ledger: per/edit/hyp_phonemes/generated_tokens/truncated from E/ASR_CROSS_PLATFORM_AUDIT.csv; selected transcript text hash computed from state-v14/wsb/scores/B/receipts/<id>/per.json selected asr repeat. D used inner ASR batch 1, full v1.4 worker env.",
-  "H_reference": "v1.3 W7900D ledger (E/ASR_CROSS_PLATFORM_AUDIT.csv columns *_H). No transcript text is publicly stored for H; H comparison is (per, edits, hyp_phonemes, generated_tokens, truncated) only.",
-  "D_exact": "new result equals D: |per-0.0|<1e-12, edits equal, hyp_phonemes equal, generated_tokens equal, and selected transcript sha256 equals the D receipt text sha256.",
-  "D_metric_exact": "new result equals D on per/edits/hyp_phonemes/generated_tokens only (no text hash).",
-  "H_metric_exact": "new result equals H on per/edits/hyp_phonemes/generated_tokens (text unavailable).",
-  "full_v14_worker_env": "activate_rocm101.sh + env_v14.sh + WSB_ROCM_TORCH_OVERRIDE=1 + OMP_NUM_THREADS=8 + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE + separate F/analysis/f05_v16/env/full_worker cache paths for HF_HOME, XDG_CACHE_HOME, NUMBA_CACHE_DIR, TORCHINDUCTOR_CACHE_DIR, TRITON_CACHE_DIR, TORCH_EXTENSIONS_DIR, VLLM_CACHE_ROOT, CUDA_CACHE_PATH, YUE2_EVAL_CACHE + HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 TOKENIZERS_PARALLELISM=false VLLM_WORKER_MULTIPROC_METHOD=spawn PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 + PYTHONPATH=evalroot/src:evalroot/vendor + PATH evalroot/bin prefix + MOT_BUNDLE/VLLM_HOST_IP/GLOO_SOCKET_IFNAME/NCCL_SOCKET_IFNAME. This is the v1.5 D1/D2 condition with v1.6-owned cache directories.",
-  "probe_e1_env": "v1.5 E1 probe condition: activate_rocm101.sh + env_v14.sh, unset LD_LIBRARY_PATH PYTHONHOME ROCM_PATH HIP_PATH HIP_CLANG_PATH, WSB_ROCM_TORCH_OVERRIDE=1, offline flags, PYTHONPATH=evalroot/src:evalroot/vendor, HF_HOME=F/analysis/f05_v16/env/probe/hf_home, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1; OMP_NUM_THREADS unset, FLASH_ATTENTION_TRITON_AMD_ENABLE unset; WSB_ROCM_ASR_BATCH=1. Identical in substance to v1.5 E1 except cache directory paths are v1.6-owned.",
-  "outer_score_batch": "number of candidate rows handed to PERScorer.score_batch(rows) per call (the outer unit of the evaluator loop).",
-  "inner_asr_batch": "WSB_ROCM_ASR_BATCH -> qwen_asr max_inference_batch_size -> number of chunk prompts per model.generate call inside transcribe().",
-  "batch_membership": "the ordered list of slot_ids whose single chunk is inside one model.generate call.",
-  "padding_length": "for one model.generate call: max prompt length L and per-slot left-pad count L - attention_mask.sum(); also feature_attention_mask valid frame counts and max frame length.",
-  "first_token_divergence": "0-based index of the first continuation token id that differs between two compared conditions for the same slot and repeat (tokens compared exactly; if lengths differ and prefix equal, index=min length).",
-  "top1_top2_margin": "per generated step, margin = top1 logit - top2 logit from the greedy logits (recorded with a stateless LogitsProcessor returning scores unchanged). Reported at first divergence and min over the pre-divergence prefix.",
-  "eos": "finish_reason == stop (model emitted EOS); finish_reason == length means 4096-token cap (truncated).",
-  "transcript_private": "raw transcript text is never written to public result JSON; only sha256(text utf8) and character length; continuation token ids are stored in a separate analysis-only .npz and never rendered as text.",
-  "minimal_condition": "the smallest set of changes from probe_e1_env that yields D1_exact for B_p065_c1 (per, edits, hyp, tokens, text hash), among the pre-registered single-variable and 2x2 interaction conditions.",
-  "validated_on_independent_sample": "the minimal condition yields D_exact for all 8 pre-registered holdout8 slots in a fresh process; holdout8 is disjoint from focus8 and from B_p065_c1."
- },
- "candidate_sets": {
-  "focus8": [
-   "B_p065_c1",
-   "B_p075_c0",
-   "B_p075_c1",
-   "B_p085_c0",
-   "B_p085_c1",
-   "B_p114_c0",
-   "B_p114_c1",
-   "B_p133_c1"
-  ],
-  "p065_orig8": [
-   "B_p039_c0",
-   "B_p039_c1",
-   "B_p040_c0",
-   "B_p040_c1",
-   "B_p044_c0",
-   "B_p044_c1",
-   "B_p065_c0",
-   "B_p065_c1"
-  ],
-  "anomaly31": [
-   "B_p001_c0",
-   "B_p004_c0",
-   "B_p005_c1",
-   "B_p014_c1",
-   "B_p015_c1",
-   "B_p017_c1",
-   "B_p024_c1",
-   "B_p026_c1",
-   "B_p036_c1",
-   "B_p038_c0",
-   "B_p046_c1",
-   "B_p049_c1",
-   "B_p061_c1",
-   "B_p065_c1",
-   "B_p067_c0",
-   "B_p067_c1",
-   "B_p075_c1",
-   "B_p085_c1",
-   "B_p098_c0",
-   "B_p110_c0",
-   "B_p111_c0",
-   "B_p113_c1",
-   "B_p114_c0",
-   "B_p133_c1",
-   "B_p143_c1",
-   "B_p152_c1",
-   "B_p172_c1",
-   "B_p173_c0",
-   "B_p182_c0",
-   "B_p183_c0",
-   "B_p187_c0"
-  ],
-  "same_per_transcript_phoneme_changed": [
-   "B_p081_c1",
-   "B_p121_c0",
-   "B_p155_c1",
-   "B_p174_c1"
-  ],
-  "truncation_controls": [
-   "B_p012_c1",
-   "B_p045_c0",
-   "B_p066_c0",
-   "B_p088_c1"
-  ],
-  "empty_controls": [
-   "B_p120_c1",
-   "B_p125_c1",
-   "B_p188_c1"
-  ],
-  "normal_controls": [
-   "B_p000_c1",
-   "B_p001_c1",
-   "B_p004_c1",
-   "B_p005_c0"
-  ],
-  "requirement_extras": [
-   "B_p075_c0",
-   "B_p114_c1",
-   "B_p105_c0",
-   "B_p105_c1"
-  ],
-  "formal_anomaly_set_v16": [
-   "B_p000_c1",
-   "B_p001_c0",
-   "B_p001_c1",
-   "B_p004_c0",
-   "B_p004_c1",
-   "B_p005_c0",
-   "B_p005_c1",
-   "B_p012_c1",
-   "B_p014_c1",
-   "B_p015_c1",
-   "B_p017_c1",
-   "B_p024_c1",
-   "B_p026_c1",
-   "B_p036_c1",
-   "B_p038_c0",
-   "B_p045_c0",
-   "B_p046_c1",
-   "B_p049_c1",
-   "B_p061_c1",
-   "B_p065_c1",
-   "B_p066_c0",
-   "B_p067_c0",
-   "B_p067_c1",
-   "B_p075_c0",
-   "B_p075_c1",
-   "B_p081_c1",
-   "B_p085_c1",
-   "B_p088_c1",
-   "B_p098_c0",
-   "B_p105_c0",
-   "B_p105_c1",
-   "B_p110_c0",
-   "B_p111_c0",
-   "B_p113_c1",
-   "B_p114_c0",
-   "B_p114_c1",
-   "B_p120_c1",
-   "B_p121_c0",
-   "B_p125_c1",
-   "B_p133_c1",
-   "B_p143_c1",
-   "B_p152_c1",
-   "B_p155_c1",
-   "B_p172_c1",
-   "B_p173_c0",
-   "B_p174_c1",
-   "B_p182_c0",
-   "B_p183_c0",
-   "B_p187_c0",
-   "B_p188_c1"
-  ],
-  "holdout8": [
-   "B_p001_c0",
-   "B_p015_c1",
-   "B_p036_c1",
-   "B_p061_c1",
-   "B_p098_c0",
-   "B_p113_c1",
-   "B_p143_c1",
-   "B_p183_c0"
-  ],
-  "control_derivation": "sameper: audio_identical_all3 & PER equal & any of edits/hyp_phonemes/generated_tokens differ (exhaustive: 4). truncation_controls: first 4 audio-identical equal-PER 4/4-truncated slots not in anomaly31 by slot order (B_p012_c1,B_p045_c0,B_p066_c0,B_p088_c1). empty_controls: all 3 audio-identical equal-PER empty slots not in anomaly31 (B_p120_c1,B_p125_c1,B_p188_c1). normal_controls: first 4 audio-identical, PER-equal, non-truncated, non-empty slots (prompt order) not otherwise in the set. requirement_extras = p075_c0, p114_c1 (same-PER partners of winner flips), p105_c0, p105_c1 (truncated; equal PER)."
- },
- "stage_R_reproduction": {
-  "purpose": "Reproduce the three historical v1.5 facts in fresh v1.6 processes before any new causal conclusion.",
-  "runs": [
-   {
-    "id": "R_D1",
-    "env": "full_v14_worker_env",
-    "WSB_ROCM_ASR_BATCH": 1,
-    "groups": [
-     {
-      "name": "p065_c1_alone",
-      "slots": [
-       "B_p065_c1"
-      ]
-     }
+  "candidate_sets": {
+    "focus8": [
+      "B_p065_c1",
+      "B_p075_c0",
+      "B_p075_c1",
+      "B_p085_c0",
+      "B_p085_c1",
+      "B_p114_c0",
+      "B_p114_c1",
+      "B_p133_c1"
     ],
-    "expected": "D1_exact: per=0.5124760076775432, edits=534, hyp_phonemes=1111, generated_tokens=590, transcript text sha256 == D receipt"
-   },
-   {
-    "id": "R_D2",
-    "env": "full_v14_worker_env",
-    "WSB_ROCM_ASR_BATCH": 1,
-    "groups": [
-     {
-      "name": "p065_orig8",
-      "slots": [
-       "B_p039_c0",
-       "B_p039_c1",
-       "B_p040_c0",
-       "B_p040_c1",
-       "B_p044_c0",
-       "B_p044_c1",
-       "B_p065_c0",
-       "B_p065_c1"
-      ]
-     }
+    "p065_orig8": [
+      "B_p039_c0",
+      "B_p039_c1",
+      "B_p040_c0",
+      "B_p040_c1",
+      "B_p044_c0",
+      "B_p044_c1",
+      "B_p065_c0",
+      "B_p065_c1"
     ],
-    "expected": "D_exact on 8/8 slots (v1.4 original 8-candidate batch; includes 4 slots where D!=H)"
-   },
-   {
-    "id": "R_E1",
-    "env": "probe_e1_env",
-    "WSB_ROCM_ASR_BATCH": 1,
-    "groups": [
-     {
-      "name": "focus8",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0",
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
+    "anomaly31": [
+      "B_p001_c0",
+      "B_p004_c0",
+      "B_p005_c1",
+      "B_p014_c1",
+      "B_p015_c1",
+      "B_p017_c1",
+      "B_p024_c1",
+      "B_p026_c1",
+      "B_p036_c1",
+      "B_p038_c0",
+      "B_p046_c1",
+      "B_p049_c1",
+      "B_p061_c1",
+      "B_p065_c1",
+      "B_p067_c0",
+      "B_p067_c1",
+      "B_p075_c1",
+      "B_p085_c1",
+      "B_p098_c0",
+      "B_p110_c0",
+      "B_p111_c0",
+      "B_p113_c1",
+      "B_p114_c0",
+      "B_p133_c1",
+      "B_p143_c1",
+      "B_p152_c1",
+      "B_p172_c1",
+      "B_p173_c0",
+      "B_p182_c0",
+      "B_p183_c0",
+      "B_p187_c0"
     ],
-    "expected": "v1.5 E1 trial1 exact on 8/8: p065_c1 59.021113%, p075_c0 36.96%, p075_c1 33.42%, p085_c0 18.06%, p085_c1 100%, p114_c0 20.11%, p114_c1 15.77%, p133_c1 67.31% (per/edits/hyp/tokens/text)"
-   }
+    "same_per_transcript_phoneme_changed": [
+      "B_p081_c1",
+      "B_p121_c0",
+      "B_p155_c1",
+      "B_p174_c1"
+    ],
+    "truncation_controls": [
+      "B_p012_c1",
+      "B_p045_c0",
+      "B_p066_c0",
+      "B_p088_c1"
+    ],
+    "empty_controls": [
+      "B_p120_c1",
+      "B_p125_c1",
+      "B_p188_c1"
+    ],
+    "normal_controls": [
+      "B_p000_c1",
+      "B_p001_c1",
+      "B_p004_c1",
+      "B_p005_c0"
+    ],
+    "requirement_extras": [
+      "B_p075_c0",
+      "B_p114_c1",
+      "B_p105_c0",
+      "B_p105_c1"
+    ],
+    "formal_anomaly_set_v16": [
+      "B_p000_c1",
+      "B_p001_c0",
+      "B_p001_c1",
+      "B_p004_c0",
+      "B_p004_c1",
+      "B_p005_c0",
+      "B_p005_c1",
+      "B_p012_c1",
+      "B_p014_c1",
+      "B_p015_c1",
+      "B_p017_c1",
+      "B_p024_c1",
+      "B_p026_c1",
+      "B_p036_c1",
+      "B_p038_c0",
+      "B_p045_c0",
+      "B_p046_c1",
+      "B_p049_c1",
+      "B_p061_c1",
+      "B_p065_c1",
+      "B_p066_c0",
+      "B_p067_c0",
+      "B_p067_c1",
+      "B_p075_c0",
+      "B_p075_c1",
+      "B_p081_c1",
+      "B_p085_c1",
+      "B_p088_c1",
+      "B_p098_c0",
+      "B_p105_c0",
+      "B_p105_c1",
+      "B_p110_c0",
+      "B_p111_c0",
+      "B_p113_c1",
+      "B_p114_c0",
+      "B_p114_c1",
+      "B_p120_c1",
+      "B_p121_c0",
+      "B_p125_c1",
+      "B_p133_c1",
+      "B_p143_c1",
+      "B_p152_c1",
+      "B_p155_c1",
+      "B_p172_c1",
+      "B_p173_c0",
+      "B_p174_c1",
+      "B_p182_c0",
+      "B_p183_c0",
+      "B_p187_c0",
+      "B_p188_c1"
+    ],
+    "holdout8": [
+      "B_p001_c0",
+      "B_p015_c1",
+      "B_p036_c1",
+      "B_p061_c1",
+      "B_p098_c0",
+      "B_p113_c1",
+      "B_p143_c1",
+      "B_p183_c0"
+    ],
+    "control_derivation": "sameper: audio_identical_all3 & PER equal & any of edits/hyp_phonemes/generated_tokens differ (exhaustive: 4). truncation_controls: first 4 audio-identical equal-PER 4/4-truncated slots not in anomaly31 by slot order (B_p012_c1,B_p045_c0,B_p066_c0,B_p088_c1). empty_controls: all 3 audio-identical equal-PER empty slots not in anomaly31 (B_p120_c1,B_p125_c1,B_p188_c1). normal_controls: first 4 audio-identical, PER-equal, non-truncated, non-empty slots (prompt order) not otherwise in the set. requirement_extras = p075_c0, p114_c1 (same-PER partners of winner flips), p105_c0, p105_c1 (truncated; equal PER)."
+  },
+  "stage_R_reproduction": {
+    "purpose": "Reproduce the three historical v1.5 facts in fresh v1.6 processes before any new causal conclusion.",
+    "runs": [
+      {
+        "id": "R_D1",
+        "env": "full_v14_worker_env",
+        "WSB_ROCM_ASR_BATCH": 1,
+        "groups": [
+          {
+            "name": "p065_c1_alone",
+            "slots": [
+              "B_p065_c1"
+            ]
+          }
+        ],
+        "expected": "D1_exact: per=0.5124760076775432, edits=534, hyp_phonemes=1111, generated_tokens=590, transcript text sha256 == D receipt"
+      },
+      {
+        "id": "R_D2",
+        "env": "full_v14_worker_env",
+        "WSB_ROCM_ASR_BATCH": 1,
+        "groups": [
+          {
+            "name": "p065_orig8",
+            "slots": [
+              "B_p039_c0",
+              "B_p039_c1",
+              "B_p040_c0",
+              "B_p040_c1",
+              "B_p044_c0",
+              "B_p044_c1",
+              "B_p065_c0",
+              "B_p065_c1"
+            ]
+          }
+        ],
+        "expected": "D_exact on 8/8 slots (v1.4 original 8-candidate batch; includes 4 slots where D!=H)"
+      },
+      {
+        "id": "R_E1",
+        "env": "probe_e1_env",
+        "WSB_ROCM_ASR_BATCH": 1,
+        "groups": [
+          {
+            "name": "focus8",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0",
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ],
+        "expected": "v1.5 E1 trial1 exact on 8/8: p065_c1 59.021113%, p075_c0 36.96%, p075_c1 33.42%, p085_c0 18.06%, p085_c1 100%, p114_c0 20.11%, p114_c1 15.77%, p133_c1 67.31% (per/edits/hyp/tokens/text)"
+      }
+    ],
+    "acceptance": "R1 gate: all three expectations met exactly on the pre-registered fields; otherwise investigate before causal attribution (report as unresolved)."
+  },
+  "stage_B_batch_matrix": {
+    "purpose": "Q1: inner ASR batch 1/2/4/8 on the original p065 8-candidate diagnostic set (v1.5 E1 focus8, the set that contains B_p065_c1) under the full v1.4 worker env, plus outer/inner separation.",
+    "conditions": [
+      {
+        "id": "B1_focus8_i1",
+        "env": "full_v14_worker_env",
+        "inner": 1,
+        "groups": [
+          {
+            "name": "focus8",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0",
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B2_focus8_i2",
+        "env": "full_v14_worker_env",
+        "inner": 2,
+        "groups": [
+          {
+            "name": "focus8",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0",
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B4_focus8_i4",
+        "env": "full_v14_worker_env",
+        "inner": 4,
+        "groups": [
+          {
+            "name": "focus8",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0",
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B8_focus8_i8",
+        "env": "full_v14_worker_env",
+        "inner": 8,
+        "groups": [
+          {
+            "name": "focus8",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0",
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "OUTER1_INNER8_focus8",
+        "env": "full_v14_worker_env",
+        "inner": 8,
+        "groups": [
+          {
+            "name": "outer1_B_p065_c1",
+            "slots": [
+              "B_p065_c1"
+            ]
+          },
+          {
+            "name": "outer1_B_p075_c0",
+            "slots": [
+              "B_p075_c0"
+            ]
+          },
+          {
+            "name": "outer1_B_p075_c1",
+            "slots": [
+              "B_p075_c1"
+            ]
+          },
+          {
+            "name": "outer1_B_p085_c0",
+            "slots": [
+              "B_p085_c0"
+            ]
+          },
+          {
+            "name": "outer1_B_p085_c1",
+            "slots": [
+              "B_p085_c1"
+            ]
+          },
+          {
+            "name": "outer1_B_p114_c0",
+            "slots": [
+              "B_p114_c0"
+            ]
+          },
+          {
+            "name": "outer1_B_p114_c1",
+            "slots": [
+              "B_p114_c1"
+            ]
+          },
+          {
+            "name": "outer1_B_p133_c1",
+            "slots": [
+              "B_p133_c1"
+            ]
+          }
+        ],
+        "note": "8 separate score_batch(1-row) calls; each transcribe sees one chunk so inner batch is effectively 1. Tests that inner batch is the active knob and outer alone is not."
+      },
+      {
+        "id": "OUTER4_INNER8_focus8",
+        "env": "full_v14_worker_env",
+        "inner": 8,
+        "groups": [
+          {
+            "name": "outer4_a",
+            "slots": [
+              "B_p065_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p085_c0"
+            ]
+          },
+          {
+            "name": "outer4_b",
+            "slots": [
+              "B_p085_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p133_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "B8_p065_orig8_i8",
+        "env": "full_v14_worker_env",
+        "inner": 8,
+        "groups": [
+          {
+            "name": "p065_orig8",
+            "slots": [
+              "B_p039_c0",
+              "B_p039_c1",
+              "B_p040_c0",
+              "B_p040_c1",
+              "B_p044_c0",
+              "B_p044_c1",
+              "B_p065_c0",
+              "B_p065_c1"
+            ]
+          }
+        ],
+        "note": "required alternative reading of \"original p065 8-candidate set\": the v1.4 D2 batch at inner 8"
+      }
+    ],
+    "batch_membership_rule": "chunks are built in transcribe() in row order (one chunk per audio: MAX_ASR_INPUT_SECONDS=1200s); _infer_asr_transformers slices the chunk list in consecutive blocks of WSB_ROCM_ASR_BATCH. For a group of n rows at inner b: batches = rows[0:b], rows[b:2b], ... in row order, repeated for each of the 4 repeats.",
+    "outcome": "for each condition: complete/OOM/error; per slot+repeat: per, edits, hyp_phonemes, generated_tokens, finish_reason, truncation, eos, transcript sha256/len, continuation token count, first_token_divergence and top1/top2 margin versus B1_focus8_i1; per generate call: membership, padding length, attention mask, feature mask, prompt token hash, feature hash, decoding order."
+  },
+  "stage_E_env_isolation": {
+    "purpose": "Q2: single-variable and 2x2 interaction isolation of the E1 -> D1 difference using B_p065_c1 alone (the smallest system with a known E1 value 59.021113% and known D1 value 51.2476%).",
+    "screen_slot": "B_p065_c1",
+    "conditions": [
+      {
+        "id": "E0_probe_p065",
+        "env": "probe_e1_env",
+        "desc": "fresh v1.6 reproduction of E1 single-candidate value"
+      },
+      {
+        "id": "E_OMP8",
+        "env": "probe_e1_env + OMP_NUM_THREADS=8",
+        "desc": "single variable OMP"
+      },
+      {
+        "id": "E_FLASH",
+        "env": "probe_e1_env + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
+        "desc": "single variable FLASH"
+      },
+      {
+        "id": "E_OMP8_FLASH",
+        "env": "probe_e1_env + OMP_NUM_THREADS=8 + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
+        "desc": "2x2 interaction"
+      },
+      {
+        "id": "E_HF",
+        "env": "probe_e1_env + worker HF_HOME",
+        "desc": "single variable HF_HOME"
+      },
+      {
+        "id": "E_TRITON",
+        "env": "probe_e1_env + worker TRITON_CACHE_DIR",
+        "desc": "single variable TRITON_CACHE_DIR"
+      },
+      {
+        "id": "E_INDUCTOR",
+        "env": "probe_e1_env + worker TORCHINDUCTOR_CACHE_DIR",
+        "desc": "single variable TORCHINDUCTOR_CACHE_DIR"
+      },
+      {
+        "id": "E_MIOPEN",
+        "env": "probe_e1_env + worker MIOPEN_USER_DB_PATH",
+        "desc": "single variable MIOPEN_USER_DB_PATH"
+      },
+      {
+        "id": "E_CACHEGROUP",
+        "env": "probe_e1_env + all wsb_eval worker cache paths (HF/XDG/NUMBA/INDUCTOR/TRITON/EXTENSIONS/VLLM/CUDA/EVAL) only",
+        "desc": "remaining cache path group"
+      },
+      {
+        "id": "E_WORKERVARS",
+        "env": "probe_e1_env + remaining full-env non-OMP/non-FLASH vars (PATH, MOT_BUNDLE, VLLM/GLOO/NCCL host vars, telemetry flags, spawn)",
+        "desc": "remaining non-numeric-looking worker vars"
+      },
+      {
+        "id": "FULL_NO_OMP",
+        "env": "full_v14_worker_env minus OMP_NUM_THREADS (unset)",
+        "desc": "necessity (leave-one-out)"
+      },
+      {
+        "id": "FULL_NO_FLASH",
+        "env": "full_v14_worker_env minus FLASH_ATTENTION_TRITON_AMD_ENABLE (unset)",
+        "desc": "necessity (leave-one-out)"
+      },
+      {
+        "id": "FULL_DET",
+        "env": "full_v14_worker_env + torch.use_deterministic_algorithms(True)",
+        "desc": "torch deterministic effect"
+      },
+      {
+        "id": "PROBE_DET",
+        "env": "probe_e1_env + torch.use_deterministic_algorithms(True)",
+        "desc": "torch deterministic effect in probe env"
+      },
+      {
+        "id": "E_DET_BOTH",
+        "env": "probe_e1_env + OMP8 + FLASH + torch deterministic",
+        "desc": "deterministic plus the surviving minimal env vars"
+      }
+    ],
+    "analysis": "D_exact for B_p065_c1 on each; classify variables sufficient (probe + var alone -> D_exact), necessary (full minus var -> not D_exact), interaction (2x2 table of D_exact and |per|); choose minimal condition per decision rule.",
+    "recorded_attention": "model.config._attn_implementation after load in every process; plus sys.modules presence of flash_attn; torch.get_num_threads(); torch.are_deterministic_algorithms_enabled(); env stamp."
+  },
+  "stage_V_minimal_condition_validation": {
+    "purpose": "Q3: validate the minimal condition on an independent sample, not used by the screen.",
+    "procedure": "After stage E identifies the minimal condition (pre-registered preference: single variable before combination; FLASH before OMP before cache path groups; if tie, all are reported), run it in a fresh process with WSB_ROCM_ASR_BATCH=1 on holdout8 (one score_batch call, slots in this exact order: B_p001_c0,B_p015_c1,B_p036_c1,B_p061_c1,B_p098_c0,B_p113_c1,B_p143_c1,B_p183_c0).",
+    "expected": "If the minimal condition is the sufficient worker environment condition, all 8 holdout8 slots should equal their D reference (D_exact: per/edits/hyp/tokens/text hash). Count 8/8.",
+    "note": "The holdout8 candidates are all 31-anomaly slots (D != H) never used in the single-candidate screen or focus8; this is a true out-of-sample check against the frozen v1.4 D ledger."
+  },
+  "stage_A_formal_anomaly_set": {
+    "purpose": "Extend the causal test from the 8-candidate diagnostic set to the formal anomaly set (50 slots): all 31 PER-different cross-platform candidates + required p075_c0,p114_c1,p105_c0,p105_c1 + same-PER transcript/phoneme-changed controls + truncation/empty/normal controls.",
+    "conditions": [
+      {
+        "id": "A_I1_full",
+        "env": "full_v14_worker_env",
+        "inner": 1,
+        "groups": [
+          {
+            "name": "formal_anomaly_set_v16",
+            "slots": [
+              "B_p000_c1",
+              "B_p001_c0",
+              "B_p001_c1",
+              "B_p004_c0",
+              "B_p004_c1",
+              "B_p005_c0",
+              "B_p005_c1",
+              "B_p012_c1",
+              "B_p014_c1",
+              "B_p015_c1",
+              "B_p017_c1",
+              "B_p024_c1",
+              "B_p026_c1",
+              "B_p036_c1",
+              "B_p038_c0",
+              "B_p045_c0",
+              "B_p046_c1",
+              "B_p049_c1",
+              "B_p061_c1",
+              "B_p065_c1",
+              "B_p066_c0",
+              "B_p067_c0",
+              "B_p067_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p081_c1",
+              "B_p085_c1",
+              "B_p088_c1",
+              "B_p098_c0",
+              "B_p105_c0",
+              "B_p105_c1",
+              "B_p110_c0",
+              "B_p111_c0",
+              "B_p113_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p120_c1",
+              "B_p121_c0",
+              "B_p125_c1",
+              "B_p133_c1",
+              "B_p143_c1",
+              "B_p152_c1",
+              "B_p155_c1",
+              "B_p172_c1",
+              "B_p173_c0",
+              "B_p174_c1",
+              "B_p182_c0",
+              "B_p183_c0",
+              "B_p187_c0",
+              "B_p188_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A_I8_full",
+        "env": "full_v14_worker_env",
+        "inner": 8,
+        "groups": [
+          {
+            "name": "formal_anomaly_set_v16",
+            "slots": [
+              "B_p000_c1",
+              "B_p001_c0",
+              "B_p001_c1",
+              "B_p004_c0",
+              "B_p004_c1",
+              "B_p005_c0",
+              "B_p005_c1",
+              "B_p012_c1",
+              "B_p014_c1",
+              "B_p015_c1",
+              "B_p017_c1",
+              "B_p024_c1",
+              "B_p026_c1",
+              "B_p036_c1",
+              "B_p038_c0",
+              "B_p045_c0",
+              "B_p046_c1",
+              "B_p049_c1",
+              "B_p061_c1",
+              "B_p065_c1",
+              "B_p066_c0",
+              "B_p067_c0",
+              "B_p067_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p081_c1",
+              "B_p085_c1",
+              "B_p088_c1",
+              "B_p098_c0",
+              "B_p105_c0",
+              "B_p105_c1",
+              "B_p110_c0",
+              "B_p111_c0",
+              "B_p113_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p120_c1",
+              "B_p121_c0",
+              "B_p125_c1",
+              "B_p133_c1",
+              "B_p143_c1",
+              "B_p152_c1",
+              "B_p155_c1",
+              "B_p172_c1",
+              "B_p173_c0",
+              "B_p174_c1",
+              "B_p182_c0",
+              "B_p183_c0",
+              "B_p187_c0",
+              "B_p188_c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A_I4_full (exploratory)",
+        "env": "full_v14_worker_env",
+        "inner": 4,
+        "groups": [
+          {
+            "name": "formal_anomaly_set_v16",
+            "slots": [
+              "B_p000_c1",
+              "B_p001_c0",
+              "B_p001_c1",
+              "B_p004_c0",
+              "B_p004_c1",
+              "B_p005_c0",
+              "B_p005_c1",
+              "B_p012_c1",
+              "B_p014_c1",
+              "B_p015_c1",
+              "B_p017_c1",
+              "B_p024_c1",
+              "B_p026_c1",
+              "B_p036_c1",
+              "B_p038_c0",
+              "B_p045_c0",
+              "B_p046_c1",
+              "B_p049_c1",
+              "B_p061_c1",
+              "B_p065_c1",
+              "B_p066_c0",
+              "B_p067_c0",
+              "B_p067_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p081_c1",
+              "B_p085_c1",
+              "B_p088_c1",
+              "B_p098_c0",
+              "B_p105_c0",
+              "B_p105_c1",
+              "B_p110_c0",
+              "B_p111_c0",
+              "B_p113_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p120_c1",
+              "B_p121_c0",
+              "B_p125_c1",
+              "B_p133_c1",
+              "B_p143_c1",
+              "B_p152_c1",
+              "B_p155_c1",
+              "B_p172_c1",
+              "B_p173_c0",
+              "B_p174_c1",
+              "B_p182_c0",
+              "B_p183_c0",
+              "B_p187_c0",
+              "B_p188_c1"
+            ]
+          }
+        ],
+        "conditional": "run only after A_I1/A_I8 complete and GPU budget permits"
+      },
+      {
+        "id": "A_I2_full (exploratory)",
+        "env": "full_v14_worker_env",
+        "inner": 2,
+        "groups": [
+          {
+            "name": "formal_anomaly_set_v16",
+            "slots": [
+              "B_p000_c1",
+              "B_p001_c0",
+              "B_p001_c1",
+              "B_p004_c0",
+              "B_p004_c1",
+              "B_p005_c0",
+              "B_p005_c1",
+              "B_p012_c1",
+              "B_p014_c1",
+              "B_p015_c1",
+              "B_p017_c1",
+              "B_p024_c1",
+              "B_p026_c1",
+              "B_p036_c1",
+              "B_p038_c0",
+              "B_p045_c0",
+              "B_p046_c1",
+              "B_p049_c1",
+              "B_p061_c1",
+              "B_p065_c1",
+              "B_p066_c0",
+              "B_p067_c0",
+              "B_p067_c1",
+              "B_p075_c0",
+              "B_p075_c1",
+              "B_p081_c1",
+              "B_p085_c1",
+              "B_p088_c1",
+              "B_p098_c0",
+              "B_p105_c0",
+              "B_p105_c1",
+              "B_p110_c0",
+              "B_p111_c0",
+              "B_p113_c1",
+              "B_p114_c0",
+              "B_p114_c1",
+              "B_p120_c1",
+              "B_p121_c0",
+              "B_p125_c1",
+              "B_p133_c1",
+              "B_p143_c1",
+              "B_p152_c1",
+              "B_p155_c1",
+              "B_p172_c1",
+              "B_p173_c0",
+              "B_p174_c1",
+              "B_p182_c0",
+              "B_p183_c0",
+              "B_p187_c0",
+              "B_p188_c1"
+            ]
+          }
+        ],
+        "conditional": "same"
+      }
+    ],
+    "primary_analysis": "For the 31 anomaly slots compare A_I8_full to H and to D: H_metric_exact count; D_metric_exact count; |Δper| vs H; how many move toward H; truncation/empty counts. For all 50, compare to A_I1_full baseline: slots changed, exact reproductions. Negative controls check that equal-PER controls remain equal.",
+    "baseline": "A_I1_full expected to reproduce D on all 50 (D_metric_exact 50/50; transcript hash on all where D receipt known)."
+  },
+  "outcome_fields": [
+    "run_success",
+    "per",
+    "edits",
+    "hyp_phonemes",
+    "reference_phonemes",
+    "first_pass_per",
+    "selected_asr_repeat",
+    "generated_tokens",
+    "finish_reasons",
+    "truncated",
+    "empty",
+    "eos",
+    "text_sha256",
+    "text_chars",
+    "continuation_token_sha256",
+    "continuation_token_count",
+    "first_token_divergence",
+    "top1_top2_margin",
+    "batch_membership",
+    "padding_length",
+    "attention_mask",
+    "prompt_token_ids_sha256",
+    "asr_feature_sha256",
+    "decoded_waveform_sha256",
+    "flac_sha256",
+    "pcm24_samples_sha256",
+    "prepared_mp3_sha256"
   ],
-  "acceptance": "R1 gate: all three expectations met exactly on the pre-registered fields; otherwise investigate before causal attribution (report as unresolved)."
- },
- "stage_B_batch_matrix": {
-  "purpose": "Q1: inner ASR batch 1/2/4/8 on the original p065 8-candidate diagnostic set (v1.5 E1 focus8, the set that contains B_p065_c1) under the full v1.4 worker env, plus outer/inner separation.",
-  "conditions": [
-   {
-    "id": "B1_focus8_i1",
-    "env": "full_v14_worker_env",
-    "inner": 1,
-    "groups": [
-     {
-      "name": "focus8",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0",
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B2_focus8_i2",
-    "env": "full_v14_worker_env",
-    "inner": 2,
-    "groups": [
-     {
-      "name": "focus8",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0",
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B4_focus8_i4",
-    "env": "full_v14_worker_env",
-    "inner": 4,
-    "groups": [
-     {
-      "name": "focus8",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0",
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B8_focus8_i8",
-    "env": "full_v14_worker_env",
-    "inner": 8,
-    "groups": [
-     {
-      "name": "focus8",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0",
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "OUTER1_INNER8_focus8",
-    "env": "full_v14_worker_env",
-    "inner": 8,
-    "groups": [
-     {
-      "name": "outer1_B_p065_c1",
-      "slots": [
-       "B_p065_c1"
-      ]
-     },
-     {
-      "name": "outer1_B_p075_c0",
-      "slots": [
-       "B_p075_c0"
-      ]
-     },
-     {
-      "name": "outer1_B_p075_c1",
-      "slots": [
-       "B_p075_c1"
-      ]
-     },
-     {
-      "name": "outer1_B_p085_c0",
-      "slots": [
-       "B_p085_c0"
-      ]
-     },
-     {
-      "name": "outer1_B_p085_c1",
-      "slots": [
-       "B_p085_c1"
-      ]
-     },
-     {
-      "name": "outer1_B_p114_c0",
-      "slots": [
-       "B_p114_c0"
-      ]
-     },
-     {
-      "name": "outer1_B_p114_c1",
-      "slots": [
-       "B_p114_c1"
-      ]
-     },
-     {
-      "name": "outer1_B_p133_c1",
-      "slots": [
-       "B_p133_c1"
-      ]
-     }
-    ],
-    "note": "8 separate score_batch(1-row) calls; each transcribe sees one chunk so inner batch is effectively 1. Tests that inner batch is the active knob and outer alone is not."
-   },
-   {
-    "id": "OUTER4_INNER8_focus8",
-    "env": "full_v14_worker_env",
-    "inner": 8,
-    "groups": [
-     {
-      "name": "outer4_a",
-      "slots": [
-       "B_p065_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p085_c0"
-      ]
-     },
-     {
-      "name": "outer4_b",
-      "slots": [
-       "B_p085_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p133_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "B8_p065_orig8_i8",
-    "env": "full_v14_worker_env",
-    "inner": 8,
-    "groups": [
-     {
-      "name": "p065_orig8",
-      "slots": [
-       "B_p039_c0",
-       "B_p039_c1",
-       "B_p040_c0",
-       "B_p040_c1",
-       "B_p044_c0",
-       "B_p044_c1",
-       "B_p065_c0",
-       "B_p065_c1"
-      ]
-     }
-    ],
-    "note": "required alternative reading of \"original p065 8-candidate set\": the v1.4 D2 batch at inner 8"
-   }
-  ],
-  "batch_membership_rule": "chunks are built in transcribe() in row order (one chunk per audio: MAX_ASR_INPUT_SECONDS=1200s); _infer_asr_transformers slices the chunk list in consecutive blocks of WSB_ROCM_ASR_BATCH. For a group of n rows at inner b: batches = rows[0:b], rows[b:2b], ... in row order, repeated for each of the 4 repeats.",
-  "outcome": "for each condition: complete/OOM/error; per slot+repeat: per, edits, hyp_phonemes, generated_tokens, finish_reason, truncation, eos, transcript sha256/len, continuation token count, first_token_divergence and top1/top2 margin versus B1_focus8_i1; per generate call: membership, padding length, attention mask, feature mask, prompt token hash, feature hash, decoding order."
- },
- "stage_E_env_isolation": {
-  "purpose": "Q2: single-variable and 2x2 interaction isolation of the E1 -> D1 difference using B_p065_c1 alone (the smallest system with a known E1 value 59.021113% and known D1 value 51.2476%).",
-  "screen_slot": "B_p065_c1",
-  "conditions": [
-   {
-    "id": "E0_probe_p065",
-    "env": "probe_e1_env",
-    "desc": "fresh v1.6 reproduction of E1 single-candidate value"
-   },
-   {
-    "id": "E_OMP8",
-    "env": "probe_e1_env + OMP_NUM_THREADS=8",
-    "desc": "single variable OMP"
-   },
-   {
-    "id": "E_FLASH",
-    "env": "probe_e1_env + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
-    "desc": "single variable FLASH"
-   },
-   {
-    "id": "E_OMP8_FLASH",
-    "env": "probe_e1_env + OMP_NUM_THREADS=8 + FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE",
-    "desc": "2x2 interaction"
-   },
-   {
-    "id": "E_HF",
-    "env": "probe_e1_env + worker HF_HOME",
-    "desc": "single variable HF_HOME"
-   },
-   {
-    "id": "E_TRITON",
-    "env": "probe_e1_env + worker TRITON_CACHE_DIR",
-    "desc": "single variable TRITON_CACHE_DIR"
-   },
-   {
-    "id": "E_INDUCTOR",
-    "env": "probe_e1_env + worker TORCHINDUCTOR_CACHE_DIR",
-    "desc": "single variable TORCHINDUCTOR_CACHE_DIR"
-   },
-   {
-    "id": "E_MIOPEN",
-    "env": "probe_e1_env + worker MIOPEN_USER_DB_PATH",
-    "desc": "single variable MIOPEN_USER_DB_PATH"
-   },
-   {
-    "id": "E_CACHEGROUP",
-    "env": "probe_e1_env + all wsb_eval worker cache paths (HF/XDG/NUMBA/INDUCTOR/TRITON/EXTENSIONS/VLLM/CUDA/EVAL) only",
-    "desc": "remaining cache path group"
-   },
-   {
-    "id": "E_WORKERVARS",
-    "env": "probe_e1_env + remaining full-env non-OMP/non-FLASH vars (PATH, MOT_BUNDLE, VLLM/GLOO/NCCL host vars, telemetry flags, spawn)",
-    "desc": "remaining non-numeric-looking worker vars"
-   },
-   {
-    "id": "FULL_NO_OMP",
-    "env": "full_v14_worker_env minus OMP_NUM_THREADS (unset)",
-    "desc": "necessity (leave-one-out)"
-   },
-   {
-    "id": "FULL_NO_FLASH",
-    "env": "full_v14_worker_env minus FLASH_ATTENTION_TRITON_AMD_ENABLE (unset)",
-    "desc": "necessity (leave-one-out)"
-   },
-   {
-    "id": "FULL_DET",
-    "env": "full_v14_worker_env + torch.use_deterministic_algorithms(True)",
-    "desc": "torch deterministic effect"
-   },
-   {
-    "id": "PROBE_DET",
-    "env": "probe_e1_env + torch.use_deterministic_algorithms(True)",
-    "desc": "torch deterministic effect in probe env"
-   },
-   {
-    "id": "E_DET_BOTH",
-    "env": "probe_e1_env + OMP8 + FLASH + torch deterministic",
-    "desc": "deterministic plus the surviving minimal env vars"
-   }
-  ],
-  "analysis": "D_exact for B_p065_c1 on each; classify variables sufficient (probe + var alone -> D_exact), necessary (full minus var -> not D_exact), interaction (2x2 table of D_exact and |per|); choose minimal condition per decision rule.",
-  "recorded_attention": "model.config._attn_implementation after load in every process; plus sys.modules presence of flash_attn; torch.get_num_threads(); torch.are_deterministic_algorithms_enabled(); env stamp."
- },
- "stage_V_minimal_condition_validation": {
-  "purpose": "Q3: validate the minimal condition on an independent sample, not used by the screen.",
-  "procedure": "After stage E identifies the minimal condition (pre-registered preference: single variable before combination; FLASH before OMP before cache path groups; if tie, all are reported), run it in a fresh process with WSB_ROCM_ASR_BATCH=1 on holdout8 (one score_batch call, slots in this exact order: B_p001_c0,B_p015_c1,B_p036_c1,B_p061_c1,B_p098_c0,B_p113_c1,B_p143_c1,B_p183_c0).",
-  "expected": "If the minimal condition is the sufficient worker environment condition, all 8 holdout8 slots should equal their D reference (D_exact: per/edits/hyp/tokens/text hash). Count 8/8.",
-  "note": "The holdout8 candidates are all 31-anomaly slots (D != H) never used in the single-candidate screen or focus8; this is a true out-of-sample check against the frozen v1.4 D ledger."
- },
- "stage_A_formal_anomaly_set": {
-  "purpose": "Extend the causal test from the 8-candidate diagnostic set to the formal anomaly set (50 slots): all 31 PER-different cross-platform candidates + required p075_c0,p114_c1,p105_c0,p105_c1 + same-PER transcript/phoneme-changed controls + truncation/empty/normal controls.",
-  "conditions": [
-   {
-    "id": "A_I1_full",
-    "env": "full_v14_worker_env",
-    "inner": 1,
-    "groups": [
-     {
-      "name": "formal_anomaly_set_v16",
-      "slots": [
-       "B_p000_c1",
-       "B_p001_c0",
-       "B_p001_c1",
-       "B_p004_c0",
-       "B_p004_c1",
-       "B_p005_c0",
-       "B_p005_c1",
-       "B_p012_c1",
-       "B_p014_c1",
-       "B_p015_c1",
-       "B_p017_c1",
-       "B_p024_c1",
-       "B_p026_c1",
-       "B_p036_c1",
-       "B_p038_c0",
-       "B_p045_c0",
-       "B_p046_c1",
-       "B_p049_c1",
-       "B_p061_c1",
-       "B_p065_c1",
-       "B_p066_c0",
-       "B_p067_c0",
-       "B_p067_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p081_c1",
-       "B_p085_c1",
-       "B_p088_c1",
-       "B_p098_c0",
-       "B_p105_c0",
-       "B_p105_c1",
-       "B_p110_c0",
-       "B_p111_c0",
-       "B_p113_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p120_c1",
-       "B_p121_c0",
-       "B_p125_c1",
-       "B_p133_c1",
-       "B_p143_c1",
-       "B_p152_c1",
-       "B_p155_c1",
-       "B_p172_c1",
-       "B_p173_c0",
-       "B_p174_c1",
-       "B_p182_c0",
-       "B_p183_c0",
-       "B_p187_c0",
-       "B_p188_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "A_I8_full",
-    "env": "full_v14_worker_env",
-    "inner": 8,
-    "groups": [
-     {
-      "name": "formal_anomaly_set_v16",
-      "slots": [
-       "B_p000_c1",
-       "B_p001_c0",
-       "B_p001_c1",
-       "B_p004_c0",
-       "B_p004_c1",
-       "B_p005_c0",
-       "B_p005_c1",
-       "B_p012_c1",
-       "B_p014_c1",
-       "B_p015_c1",
-       "B_p017_c1",
-       "B_p024_c1",
-       "B_p026_c1",
-       "B_p036_c1",
-       "B_p038_c0",
-       "B_p045_c0",
-       "B_p046_c1",
-       "B_p049_c1",
-       "B_p061_c1",
-       "B_p065_c1",
-       "B_p066_c0",
-       "B_p067_c0",
-       "B_p067_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p081_c1",
-       "B_p085_c1",
-       "B_p088_c1",
-       "B_p098_c0",
-       "B_p105_c0",
-       "B_p105_c1",
-       "B_p110_c0",
-       "B_p111_c0",
-       "B_p113_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p120_c1",
-       "B_p121_c0",
-       "B_p125_c1",
-       "B_p133_c1",
-       "B_p143_c1",
-       "B_p152_c1",
-       "B_p155_c1",
-       "B_p172_c1",
-       "B_p173_c0",
-       "B_p174_c1",
-       "B_p182_c0",
-       "B_p183_c0",
-       "B_p187_c0",
-       "B_p188_c1"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "A_I4_full (exploratory)",
-    "env": "full_v14_worker_env",
-    "inner": 4,
-    "groups": [
-     {
-      "name": "formal_anomaly_set_v16",
-      "slots": [
-       "B_p000_c1",
-       "B_p001_c0",
-       "B_p001_c1",
-       "B_p004_c0",
-       "B_p004_c1",
-       "B_p005_c0",
-       "B_p005_c1",
-       "B_p012_c1",
-       "B_p014_c1",
-       "B_p015_c1",
-       "B_p017_c1",
-       "B_p024_c1",
-       "B_p026_c1",
-       "B_p036_c1",
-       "B_p038_c0",
-       "B_p045_c0",
-       "B_p046_c1",
-       "B_p049_c1",
-       "B_p061_c1",
-       "B_p065_c1",
-       "B_p066_c0",
-       "B_p067_c0",
-       "B_p067_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p081_c1",
-       "B_p085_c1",
-       "B_p088_c1",
-       "B_p098_c0",
-       "B_p105_c0",
-       "B_p105_c1",
-       "B_p110_c0",
-       "B_p111_c0",
-       "B_p113_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p120_c1",
-       "B_p121_c0",
-       "B_p125_c1",
-       "B_p133_c1",
-       "B_p143_c1",
-       "B_p152_c1",
-       "B_p155_c1",
-       "B_p172_c1",
-       "B_p173_c0",
-       "B_p174_c1",
-       "B_p182_c0",
-       "B_p183_c0",
-       "B_p187_c0",
-       "B_p188_c1"
-      ]
-     }
-    ],
-    "conditional": "run only after A_I1/A_I8 complete and GPU budget permits"
-   },
-   {
-    "id": "A_I2_full (exploratory)",
-    "env": "full_v14_worker_env",
-    "inner": 2,
-    "groups": [
-     {
-      "name": "formal_anomaly_set_v16",
-      "slots": [
-       "B_p000_c1",
-       "B_p001_c0",
-       "B_p001_c1",
-       "B_p004_c0",
-       "B_p004_c1",
-       "B_p005_c0",
-       "B_p005_c1",
-       "B_p012_c1",
-       "B_p014_c1",
-       "B_p015_c1",
-       "B_p017_c1",
-       "B_p024_c1",
-       "B_p026_c1",
-       "B_p036_c1",
-       "B_p038_c0",
-       "B_p045_c0",
-       "B_p046_c1",
-       "B_p049_c1",
-       "B_p061_c1",
-       "B_p065_c1",
-       "B_p066_c0",
-       "B_p067_c0",
-       "B_p067_c1",
-       "B_p075_c0",
-       "B_p075_c1",
-       "B_p081_c1",
-       "B_p085_c1",
-       "B_p088_c1",
-       "B_p098_c0",
-       "B_p105_c0",
-       "B_p105_c1",
-       "B_p110_c0",
-       "B_p111_c0",
-       "B_p113_c1",
-       "B_p114_c0",
-       "B_p114_c1",
-       "B_p120_c1",
-       "B_p121_c0",
-       "B_p125_c1",
-       "B_p133_c1",
-       "B_p143_c1",
-       "B_p152_c1",
-       "B_p155_c1",
-       "B_p172_c1",
-       "B_p173_c0",
-       "B_p174_c1",
-       "B_p182_c0",
-       "B_p183_c0",
-       "B_p187_c0",
-       "B_p188_c1"
-      ]
-     }
-    ],
-    "conditional": "same"
-   }
-  ],
-  "primary_analysis": "For the 31 anomaly slots compare A_I8_full to H and to D: H_metric_exact count; D_metric_exact count; |Δper| vs H; how many move toward H; truncation/empty counts. For all 50, compare to A_I1_full baseline: slots changed, exact reproductions. Negative controls check that equal-PER controls remain equal.",
-  "baseline": "A_I1_full expected to reproduce D on all 50 (D_metric_exact 50/50; transcript hash on all where D receipt known)."
- },
- "outcome_fields": [
-  "run_success",
-  "per",
-  "edits",
-  "hyp_phonemes",
-  "reference_phonemes",
-  "first_pass_per",
-  "selected_asr_repeat",
-  "generated_tokens",
-  "finish_reasons",
-  "truncated",
-  "empty",
-  "eos",
-  "text_sha256",
-  "text_chars",
-  "continuation_token_sha256",
-  "continuation_token_count",
-  "first_token_divergence",
-  "top1_top2_margin",
-  "batch_membership",
-  "padding_length",
-  "attention_mask",
-  "prompt_token_ids_sha256",
-  "asr_feature_sha256",
-  "decoded_waveform_sha256",
-  "flac_sha256",
-  "pcm24_samples_sha256",
-  "prepared_mp3_sha256"
- ],
- "decision_rules": {
-  "reproduction": "Stage R must match exactly; if not, do not make causal claims before resolving or reporting the conflict.",
-  "batch_feasible": "a condition is feasible if the process exits normally and score_batch returns complete for all rows without CUDA OOM. If a batch size raises OOM, record the exception type/message, torch.cuda.max_memory_allocated and continue the feasible sizes; the failed size is reported as NOT_RUNNABLE.",
-  "batch_effect": "For focus8, count slots/repeats whose (per, edits, hyp_phonemes, generated_tokens) differ from B1_focus8_i1 and report sign and |Δper| pp. A batch effect exists if >=1 slot changes. Report which b sizes change results.",
-  "batch8_reproduces_H": "Only call exact reproduction if, for the tested formal anomaly set, all 31 anomaly slots have H_metric_exact at inner 8; otherwise report the count and the mix (H-exact, D-like, other). Do not call \"reproduces H\" from mere movement toward H.",
-  "env_sufficiency": "A single-variable condition is sufficient if B_p065_c1 is D_exact. A variable is necessary if the leave-one-out full env condition is not D_exact.",
-  "minimal_condition": "Choose the pre-registered condition with the fewest changed variables from probe_e1_env that yields D_exact on B_p065_c1. If a single variable is sufficient, do not require a combination. If none of the screens yields D_exact, report no minimal condition found.",
-  "validation": "Validation passes only if the minimal condition yields D_exact on 8/8 holdout8 slots. Report failures as failed validation, no cherry-picking.",
-  "claim_boundary": "Distinguish (i) measured on this RX7900XTX: batch matrix, env isolation, minimal condition; (ii) historical cross-platform difference: only compare against stored H ledger; W7900D host is absent, so a cross-platform causal claim is not allowed unless directly shown; (iii) unproven cause: no claim beyond the measurements."
- },
- "statistics": {
-  "descriptive": true,
-  "counts": "number of slots changed/exact/moved; median and range of |Δper| pp; mean signed Δper; per-repeat agreement; exact transcript hash agreement counts.",
-  "no_significance_tests_required": "n=8 diagnostic and n=50 formal set are complete enumerations of pre-designated sets, not random samples; report counts not p-values.",
-  "effect_size_definition": "delta_pp = 100*(per_new - per_baseline)."
- },
- "privacy": "No raw transcript text, audio, lyrics or tokens are written to public JSON/MD; only sha256 and char length plus numeric counts. Continuation token ids live in analysis-only .npz files; no text is rendered from them.",
- "gpu_budget": {
-  "queue": "/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q",
-  "priority": 600,
-  "expected_wall": "stage R ~15 min; stage B ~1-1.5 h (batch8 may be slow); stage E ~20 min; stage A ~1-1.5 h (batch8 may truncate)",
-  "stop": "do not abort an in-flight scored batch; do not change candidate sets or decision rules after seeing outcomes; exploratory additions must be labelled exploratory."
- },
- "deviations_policy": "Any deviation after freezing (missing data, timeout, OOM, changed condition) is logged in DEVIATIONS_V16_F05.json and in the report; the pre-registered primary analysis is retained and the deviation labelled exploratory."
+  "decision_rules": {
+    "reproduction": "Stage R must match exactly; if not, do not make causal claims before resolving or reporting the conflict.",
+    "batch_feasible": "a condition is feasible if the process exits normally and score_batch returns complete for all rows without CUDA OOM. If a batch size raises OOM, record the exception type/message, torch.cuda.max_memory_allocated and continue the feasible sizes; the failed size is reported as NOT_RUNNABLE.",
+    "batch_effect": "For focus8, count slots/repeats whose (per, edits, hyp_phonemes, generated_tokens) differ from B1_focus8_i1 and report sign and |Δper| pp. A batch effect exists if >=1 slot changes. Report which b sizes change results.",
+    "batch8_reproduces_H": "Only call exact reproduction if, for the tested formal anomaly set, all 31 anomaly slots have H_metric_exact at inner 8; otherwise report the count and the mix (H-exact, D-like, other). Do not call \"reproduces H\" from mere movement toward H.",
+    "env_sufficiency": "A single-variable condition is sufficient if B_p065_c1 is D_exact. A variable is necessary if the leave-one-out full env condition is not D_exact.",
+    "minimal_condition": "Choose the pre-registered condition with the fewest changed variables from probe_e1_env that yields D_exact on B_p065_c1. If a single variable is sufficient, do not require a combination. If none of the screens yields D_exact, report no minimal condition found.",
+    "validation": "Validation passes only if the minimal condition yields D_exact on 8/8 holdout8 slots. Report failures as failed validation, no cherry-picking.",
+    "claim_boundary": "Distinguish (i) measured on this RX7900XTX: batch matrix, env isolation, minimal condition; (ii) historical cross-platform difference: only compare against stored H ledger; W7900D host is absent, so a cross-platform causal claim is not allowed unless directly shown; (iii) unproven cause: no claim beyond the measurements."
+  },
+  "statistics": {
+    "descriptive": true,
+    "counts": "number of slots changed/exact/moved; median and range of |Δper| pp; mean signed Δper; per-repeat agreement; exact transcript hash agreement counts.",
+    "no_significance_tests_required": "n=8 diagnostic and n=50 formal set are complete enumerations of pre-designated sets, not random samples; report counts not p-values.",
+    "effect_size_definition": "delta_pp = 100*(per_new - per_baseline)."
+  },
+  "privacy": "No raw transcript text, audio, lyrics or tokens are written to public JSON/MD; only sha256 and char length plus numeric counts. Continuation token ids live in analysis-only .npz files; no text is rendered from them.",
+  "gpu_budget": {
+    "queue": "/home/rocm/yue2-int8-blog-1.4/state-v16/bin/v16q",
+    "priority": 600,
+    "expected_wall": "stage R ~15 min; stage B ~1-1.5 h (batch8 may be slow); stage E ~20 min; stage A ~1-1.5 h (batch8 may truncate)",
+    "stop": "do not abort an in-flight scored batch; do not change candidate sets or decision rules after seeing outcomes; exploratory additions must be labelled exploratory."
+  },
+  "deviations_policy": "Any deviation after freezing (missing data, timeout, OOM, changed condition) is logged in DEVIATIONS_V16_F05.json and in the report; the pre-registered primary analysis is retained and the deviation labelled exploratory."
 }

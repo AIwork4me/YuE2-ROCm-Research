@@ -214,7 +214,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 ## 4. F09 / F12 finalization — COMPLETE (no new evidence commands)
 
-- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
+- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1395; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
 - `MISSION_STATUS.json` v3 (provisional:false), `SCOREBOARD.md` and `FINAL_ACCEPTANCE.json` agree on the final 23 gates. `BLOG_CLAIMS_AUDITED=PASS`, `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`.
 - Final gate state: 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements: `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`, `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`, `INT8_NUMERICAL_QUALIFICATION=NO_GO`, `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`, `AMD_EDITORIAL_REVIEW_READY=NO`, `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
@@ -233,7 +233,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 - Do not publish raw transcripts, lyrics, audio, weights, tokens, or secrets. Store transcript hash/length and counts; the per-candidate quality values are aggregate numbers only.
 - Public package: reports, summary JSON/CSV, scripts, manifests and sha256 lists. Local-only data is referenced by hash/size, not redistributed.
-- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are rebuilt for v1.6 at the final anchor (manifest entries 1387; `MANIFEST_SHA256` recorded in REMOTE_VERIFICATION.json.manifest_sha256). `REMOTE_VERIFIED=PASS` via `REMOTE_VERIFICATION.json` (expected_sha `REMOTE_VERIFICATION.json.expected_sha`).
+- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are rebuilt for v1.6 at the final anchor (manifest entries 1395; `MANIFEST_SHA256` recorded in REMOTE_VERIFICATION.json.manifest_sha256). `REMOTE_VERIFIED=PASS` via `REMOTE_VERIFICATION.json` (expected_sha `REMOTE_VERIFICATION.json.expected_sha`).
 
 ## 7. Known gotchas from the completed work
 

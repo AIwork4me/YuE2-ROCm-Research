@@ -1,5 +1,8 @@
 # TECHNICAL REPORT (EN) — YuE2 INT8 H128 v1.6 FINAL technical report (F04–F07 integrated; F09/F12 complete)
 
+> [公开复核说明](PUBLIC_REVIEW_ZH.md) · [中文工程稿](BLOG_DRAFT_ZH.md) · [当前验收](FINAL_ACCEPTANCE.json) · [复验回执](REMOTE_VERIFICATION.json)
+> The 2026-12-27 freeze describes the GPU experiment. Public file hashes and CPU verification are versioned separately. Use the linked review for scope and read-only commands.
+
 **Status: FINAL / FROZEN (2026-12-27T21:50:00Z) — F04 (VAE; 11:23:23Z), F05 (ASR; gate verdicts 15:50:00Z), F06 (native anomaly audit; 11:28:14Z) and F07 (R/B ablation; report 21:11:17Z) are integrated; F09/F12 are complete and the final acceptance is `FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z): 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT. Not an AMD- or author-endorsed document; all fields are final, no placeholders remain.**
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
@@ -327,7 +330,7 @@ CIs (20,000 prompt-level language-stratified bootstrap, seed 74074, 95% percenti
 
 - **Final gate count (23 gates): 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT.** `BLOG_CLAIMS_AUDITED=PASS`; `GITHUB_PUBLISHED=PASS`; `REMOTE_VERIFIED=PASS` (`REMOTE_VERIFICATION.json`).
 - **Final six judgements:** `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`; `AMD_EDITORIAL_REVIEW_READY=NO`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. **Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`.
-- **FINAL_COMMIT_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR_URL:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **PR_HEAD_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) · **MANIFEST_ENTRY_COUNT:** 1387 · **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
+- **FINAL_COMMIT_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR_URL:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **PR_HEAD_SHA:** `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) · **MANIFEST_ENTRY_COUNT:** 1395 · **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
 - **FIXED_PATH_PREFIX:** `https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 - **MANIFEST_SHA256:** recorded in REMOTE_VERIFICATION.json.manifest_sha256 · **REMOTE_VERIFICATION_SHA:** REMOTE_VERIFICATION.json.expected_sha · **REMOTE_VERIFICATION:** REMOTE_VERIFICATION.json · **PUBLICATION:** PR #58 + final manifest/REMOTE_VERIFICATION.json.
 
@@ -358,7 +361,7 @@ CIs (20,000 prompt-level language-stratified bootstrap, seed 74074, 95% percenti
 | WINNER_SELECTION_CORRECTNESS | PASS | V16-F10-01/02 |
 | RTF_COHORT_CORRECTNESS | PASS | V16-F10-03/04 |
 | BLOG_CLAIMS_AUDITED | **PASS** | final claim ledger audit accepted; FINAL_ACCEPTANCE |
-| GITHUB_PUBLISHED | **PASS** | PR #58; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; manifest entries 1387 |
+| GITHUB_PUBLISHED | **PASS** | PR #58; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; manifest entries 1395 |
 | REMOTE_VERIFIED | **PASS** | `REMOTE_VERIFICATION.json`; expected_sha `REMOTE_VERIFICATION.json.expected_sha` |
 
 **Final gate count (23 gates): 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT.** `BLOG_CLAIMS_AUDITED=PASS`; `GITHUB_PUBLISHED=PASS`; `REMOTE_VERIFIED=PASS`.
@@ -393,7 +396,7 @@ CIs (20,000 prompt-level language-stratified bootstrap, seed 74074, 95% percenti
 - **Final record is written:** `FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z) is the authoritative 23-gate acceptance; `MISSION_STATUS.json` v3 (`provisional:false`) and `SCOREBOARD.md` agree; `FINAL_FREEZE_DATE=2026-12-27T21:50:00Z`. Statements above about the 05:41:36Z snapshot or F09/F12 being pending are superseded and no longer apply.
 - **Final gate count 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT;** `BLOG_CLAIMS_AUDITED=PASS`, `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`; `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted (a FINAL_ACCEPTANCE gate, not a field of `V16_F07_VERDICT.json`). No IN_PROGRESS/PENDING.
 - **Final six judgements:** `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`; `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`; `INT8_NUMERICAL_QUALIFICATION=NO_GO`; `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`; `AMD_EDITORIAL_REVIEW_READY=NO`; `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`. **Overall:** engineering blog `GO_WITH_SCOPE`; full scientific qualification `NO_GO`.
-- **Anchors / publication:** FINAL_COMMIT_SHA `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387; FINAL_FREEZE_DATE `2026-12-27T21:50:00Z`; MANIFEST_SHA256 is recorded in REMOTE_VERIFICATION.json.manifest_sha256; REMOTE_VERIFICATION_SHA is REMOTE_VERIFICATION.json.expected_sha; PUBLICATION is PR #58 + final manifest/REMOTE_VERIFICATION.json.
+- **Anchors / publication:** FINAL_COMMIT_SHA `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1395; FINAL_FREEZE_DATE `2026-12-27T21:50:00Z`; MANIFEST_SHA256 is recorded in REMOTE_VERIFICATION.json.manifest_sha256; REMOTE_VERIFICATION_SHA is REMOTE_VERIFICATION.json.expected_sha; PUBLICATION is PR #58 + final manifest/REMOTE_VERIFICATION.json.
 - v1.5 and v1.6 gate vocabularies differ; never mix them in one table. `INT8_FORCED_REPLAY=PASS_WITH_SCOPE` is R_exact-vs-B1 only; `INT8_ACTIVATION_NUMERICS` is `FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY`, not a simple PASS/FAIL.
 - `ENVIRONMENT_IDENTITY=PASS` remains based on the inherited v1.5 8/8 identity; `ENVIRONMENT_LOCK.json` says no fresh v1.6 8/8 check.
 - `FIGURES_MANIFEST.json` is 12/12 (15:58Z); `BLOG_CLAIMS_AUDITED=PASS` accepted the final claim ledger (106 claims, 13 families, 45 blocklist). The F06 cap8192/contextfill no-fix note is confirmed (V16-F06-07).

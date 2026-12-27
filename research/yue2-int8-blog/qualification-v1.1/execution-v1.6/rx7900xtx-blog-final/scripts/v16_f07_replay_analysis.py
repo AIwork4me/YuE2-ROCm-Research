@@ -16,7 +16,7 @@ import numpy as np
 F = Path(__file__).resolve().parents[1]
 A = F / "analysis/f07_v16"
 STATE = Path("/home/rocm/yue2-int8-blog-1.4/state-v16/f07")
-REPLAY = STATE / "replay"
+REPLAY = A / "replay" if (A / "replay").is_dir() else STATE / "replay"
 ARMS = ["R_legacy", "B"]
 RESAMPLES = 20000
 SEED = 160726
@@ -68,9 +68,19 @@ def main():
         sc = (R["decode_steps"] == B["decode_steps"] == t["steps"] - 1)
         # top1 agreement (diagnostic)
         tr = R.get("top1_sequence") or []; tb = B.get("top1_sequence") or []
-        n = min(len(tr), len(tb))
-        match = sum(1 for i in range(n) if tr[i] == tb[i])
-        first_div = next((i for i in range(n) if tr[i] != tb[i]), None)
+        if tr and tb:
+            if len(tr) != len(tb):
+                raise ValueError(f"{tid}: mismatched top-1 lengths")
+            n = len(tr)
+            diff = [i for i in range(n) if tr[i] != tb[i]]
+        else:
+            n = R["top1_len"]
+            diff = R["paired_mismatch_positions"]
+            if (n != B["top1_len"] or n != t["steps"] or diff != B["paired_mismatch_positions"]
+                    or diff != sorted(set(diff)) or any(not 0 <= i < n for i in diff)):
+                raise ValueError(f"{tid}: invalid public comparison")
+        match = n - len(diff)
+        first_div = diff[0] if diff else None
         ver["per_trajectory"][tid] = {"complete": True, "sequence_sha_equal": bool(se),
                                        "prefix_sha_equal": bool(pe), "step_counts_equal": bool(sc),
                                        "sequence_sha256": R["sequence_sha256"],
@@ -218,6 +228,15 @@ def main():
         "timed": {"per_trajectory": per, "pooled": pooled},
         "instrumented": ins,
     }
+    import sys
+    if sys.argv[1:] == ["--check"]:
+        recorded = json.loads((A / "V16_F07_REPLAY.json").read_text())
+        recorded.pop("created_utc", None)
+        out.pop("created_utc", None)
+        if recorded != out:
+            raise ValueError("F07 fixed replay does not match the published summary")
+        print("Fixed replay verified")
+        return 0
     (A / "V16_F07_REPLAY.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     if per:
         cols = list(per[0].keys())

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 import json,csv,collections,hashlib,pathlib
-F=pathlib.Path('/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final')
-O=F/'analysis/f08_v16'; O.mkdir(parents=True,exist_ok=True)
-ev=[json.loads(l) for l in (F/'GRAPH_REPLAY_EVENTS.jsonl').read_text().splitlines() if l.strip()]
+import argparse, gzip
+parser = argparse.ArgumentParser(description="Reconcile F08 directly against the exported replay events")
+parser.add_argument("--check", action="store_true", help="compare without overwriting the frozen report")
+args = parser.parse_args()
+O=pathlib.Path(__file__).resolve().parent
+source=O.parents[1]/"analysis/f02/raw/graph_replay_events_instrumented.jsonl.gz"
+raw=gzip.decompress(source.read_bytes())
+ev=[json.loads(line) for line in raw.splitlines() if line.strip()]
 by=collections.Counter(e['event'] for e in ev)
 begin=[e for e in ev if e['event']=='request_begin']; end=[e for e in ev if e['event']=='request_end']; acct=[e for e in ev if e['event']=='ar_accounting']
 warm=lambda e:'warmup' in str(e.get('request_id','')).lower()
@@ -38,6 +43,12 @@ for rid in sorted(reqs):
 sum_ar_obs=sum(e.get('total_replays_observed',0) for e in acct); sum_ar_exp=sum(e.get('total_replays_expected',0) for e in acct)
 # ar replay phase totals
 phase=collections.Counter(e.get('phase') for e in ar); phase_nowarm=collections.Counter(e.get('phase') for e in ar if not warm(e))
-out={'schema':'yue2-v16-f08-graph-recompute/1','event_file_sha256':hashlib.sha256((F/'GRAPH_REPLAY_EVENTS.jsonl').read_bytes()).hexdigest(),'event_count':len(ev),'counts':counts,'captures_by_kind':dict(cap_by),'recapture_captures':recapture,'ar_paths':dict(paths),'cache_acquire_results':dict(cache_res),'graph_evictions':evict,'topk_paths':dict(topk),'topk_scopes':dict(scopes),'ar_phase_all':dict(phase),'ar_phase_excl_warmup':dict(phase_nowarm),'accounting_sum_observed':sum_ar_obs,'accounting_sum_expected':sum_ar_exp,'per_request_end_vs_raw_mismatches':mismatch,'per_request_counts':{rid:dict(reqs[rid]) for rid in sorted(reqs)}}
-(O/'GRAPH_RECOMPUTE_V16.json').write_text(json.dumps(out,indent=1)+'\n')
+out={'schema':'yue2-v16-f08-graph-recompute/1','event_file_sha256':hashlib.sha256(raw).hexdigest(),'event_count':len(ev),'counts':counts,'captures_by_kind':dict(cap_by),'recapture_captures':recapture,'ar_paths':dict(paths),'cache_acquire_results':dict(cache_res),'graph_evictions':evict,'topk_paths':dict(topk),'topk_scopes':dict(scopes),'ar_phase_all':dict(phase),'ar_phase_excl_warmup':dict(phase_nowarm),'accounting_sum_observed':sum_ar_obs,'accounting_sum_expected':sum_ar_exp,'per_request_end_vs_raw_mismatches':mismatch,'per_request_counts':{rid:dict(reqs[rid]) for rid in sorted(reqs)}}
+out["topk_scope_counts"]=dict(collections.Counter("+".join(e.get("scopes", [])) for e in ev if e["event"]=="topk_call"))
+report=O/'GRAPH_RECOMPUTE_V16.json'
+if args.check:
+    if out != json.loads(report.read_text()) or mismatch:
+        raise SystemExit("F08 event reconciliation failed")
+else:
+    report.write_text(json.dumps(out,indent=1)+'\n')
 print(json.dumps({k:out[k] for k in ('counts','captures_by_kind','recapture_captures','ar_paths','cache_acquire_results','graph_evictions','topk_paths','topk_scopes','ar_phase_all','ar_phase_excl_warmup','accounting_sum_observed','accounting_sum_expected','per_request_end_vs_raw_mismatches')},indent=1))

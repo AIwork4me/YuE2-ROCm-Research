@@ -1,793 +1,601 @@
 {
- "stamp": {
-  "phase": "e1_v14_repro_batch1_trial1",
-  "machine": "AMD Radeon RX 7900 XTX (gfx1100), WSL2 Ubuntu-24.04, ROCm 10.1.0",
-  "started_utc": "2026-12-26T22:11:28Z",
-  "python": "3.12.11",
-  "torch": "2.14.0+rocm10.1.0",
-  "transformers": "4.57.6",
-  "gpu": "AMD Radeon RX 7900 XTX",
-  "gcn_arch": "gfx1100",
-  "hip": "7.16.26385",
-  "WSB_ROCM_TORCH_OVERRIDE": "1",
-  "WSB_ROCM_ASR_BATCH": "1",
-  "config_per": {
-   "seed": 0,
-   "asr_repeats": 4,
-   "asr_batch_size": 8,
-   "max_new_tokens": 4096,
-   "gpu_memory_utilization": 0.85,
-   "dtype": "bfloat16",
-   "language": null,
-   "temperature": 0.0,
-   "selection": "minimum PER across ASR repeats of the same audio; also report first-pass PER",
-   "aggregate": "sum edits / sum reference phonemes; report macro separately"
+  "stamp": {
+    "phase": "e1_v14_repro_batch1_trial1",
+    "machine": "AMD Radeon RX 7900 XTX (gfx1100), WSL2 Ubuntu-24.04, ROCm 10.1.0",
+    "started_utc": "2026-12-26T22:11:28Z",
+    "python": "3.12.11",
+    "torch": "2.14.0+rocm10.1.0",
+    "transformers": "4.57.6",
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "hip": "7.16.26385",
+    "WSB_ROCM_TORCH_OVERRIDE": "1",
+    "WSB_ROCM_ASR_BATCH": "1",
+    "config_per": {
+      "seed": 0,
+      "asr_repeats": 4,
+      "asr_batch_size": 8,
+      "max_new_tokens": 4096,
+      "gpu_memory_utilization": 0.85,
+      "dtype": "bfloat16",
+      "language": null,
+      "temperature": 0.0,
+      "selection": "minimum PER across ASR repeats of the same audio; also report first-pass PER",
+      "aggregate": "sum edits / sum reference phonemes; report macro separately"
+    },
+    "evaluator_root": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm",
+    "load_seconds": 13.7,
+    "rocm_asr_internal_batch": 1,
+    "finished_utc": "2026-12-26T22:17:35Z"
   },
-  "evaluator_root": "/home/rocm/yue2-int8-blog-1.4/assets/wsb_eval_rocm",
-  "load_seconds": 13.7,
-  "rocm_asr_internal_batch": 1,
-  "finished_utc": "2026-12-26T22:17:35Z"
- },
- "groups": [
-  {
-   "name": "e1_focus8_batch1_trial1",
-   "slots": [
-    "B_p065_c1",
-    "B_p075_c0",
-    "B_p075_c1",
-    "B_p085_c0",
-    "B_p085_c1",
-    "B_p114_c0",
-    "B_p114_c1",
-    "B_p133_c1"
-   ],
-   "seconds": 353.1,
-   "results": [
+  "groups": [
     {
-     "slot_id": "B_p065_c1",
-     "id": "wsb_065_r1_s831084",
-     "per": 0.5902111324376199,
-     "edits": 615,
-     "reference_phonemes": 1042,
-     "first_pass_edits": 615,
-     "first_pass_per": 0.5902111324376199,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.5902111324376199,
-       "edits": 615,
-       "hyp_phonemes": 1203,
-       "language": "Chinese",
-       "text": "台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-       "raw_chunks": [
+      "name": "e1_focus8_batch1_trial1",
+      "slots": [
+        "B_p065_c1",
+        "B_p075_c0",
+        "B_p075_c1",
+        "B_p085_c0",
+        "B_p085_c1",
+        "B_p114_c0",
+        "B_p114_c1",
+        "B_p133_c1"
+      ],
+      "seconds": 353.1,
+      "results": [
         {
-         "text": "language Chinese<asr_text>台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-         "generated_tokens": 645,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 645,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.5902111324376199,
-       "edits": 615,
-       "hyp_phonemes": 1203,
-       "language": "Chinese",
-       "text": "台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-       "raw_chunks": [
+          "slot_id": "B_p065_c1",
+          "id": "wsb_065_r1_s831084",
+          "per": 0.5902111324376199,
+          "edits": 615,
+          "reference_phonemes": 1042,
+          "first_pass_edits": 615,
+          "first_pass_per": 0.5902111324376199,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.5902111324376199,
+              "edits": 615,
+              "hyp_phonemes": 1203,
+              "language": "Chinese",
+              "text_private_sha256": "c2364ad88d6b683c0bfa504b36ab7a44c7c459633fe27c31b6714c0f3c7e8901",
+              "raw_chunks_private_sha256": "715d5e80518de8a3f4b1ddcef0f9f7f083e138c1b62ccd5790fad4b7b2d37b89",
+              "truncated": false,
+              "generated_tokens": 645,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.5902111324376199,
+              "edits": 615,
+              "hyp_phonemes": 1203,
+              "language": "Chinese",
+              "text_private_sha256": "c2364ad88d6b683c0bfa504b36ab7a44c7c459633fe27c31b6714c0f3c7e8901",
+              "raw_chunks_private_sha256": "715d5e80518de8a3f4b1ddcef0f9f7f083e138c1b62ccd5790fad4b7b2d37b89",
+              "truncated": false,
+              "generated_tokens": 645,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.5902111324376199,
+              "edits": 615,
+              "hyp_phonemes": 1203,
+              "language": "Chinese",
+              "text_private_sha256": "c2364ad88d6b683c0bfa504b36ab7a44c7c459633fe27c31b6714c0f3c7e8901",
+              "raw_chunks_private_sha256": "715d5e80518de8a3f4b1ddcef0f9f7f083e138c1b62ccd5790fad4b7b2d37b89",
+              "truncated": false,
+              "generated_tokens": 645,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.5902111324376199,
+              "edits": 615,
+              "hyp_phonemes": 1203,
+              "language": "Chinese",
+              "text_private_sha256": "c2364ad88d6b683c0bfa504b36ab7a44c7c459633fe27c31b6714c0f3c7e8901",
+              "raw_chunks_private_sha256": "715d5e80518de8a3f4b1ddcef0f9f7f083e138c1b62ccd5790fad4b7b2d37b89",
+              "truncated": false,
+              "generated_tokens": 645,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-         "generated_tokens": 645,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 645,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.5902111324376199,
-       "edits": 615,
-       "hyp_phonemes": 1203,
-       "language": "Chinese",
-       "text": "台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-       "raw_chunks": [
+          "slot_id": "B_p075_c0",
+          "id": "wsb_075_r0_s831076",
+          "per": 0.36959370904325034,
+          "edits": 282,
+          "reference_phonemes": 763,
+          "first_pass_edits": 282,
+          "first_pass_per": 0.36959370904325034,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.36959370904325034,
+              "edits": 282,
+              "hyp_phonemes": 747,
+              "language": "Chinese",
+              "text_private_sha256": "b0e4b6bcf67478a0cd68967b81d52d5b60b9c5d77a9ae6d051e159ece93a86e0",
+              "raw_chunks_private_sha256": "b0e6f0b12b9830e8fbb5b4b57be548127570049a2b67100968971874a9fc1581",
+              "truncated": false,
+              "generated_tokens": 413,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.36959370904325034,
+              "edits": 282,
+              "hyp_phonemes": 747,
+              "language": "Chinese",
+              "text_private_sha256": "b0e4b6bcf67478a0cd68967b81d52d5b60b9c5d77a9ae6d051e159ece93a86e0",
+              "raw_chunks_private_sha256": "b0e6f0b12b9830e8fbb5b4b57be548127570049a2b67100968971874a9fc1581",
+              "truncated": false,
+              "generated_tokens": 413,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.36959370904325034,
+              "edits": 282,
+              "hyp_phonemes": 747,
+              "language": "Chinese",
+              "text_private_sha256": "b0e4b6bcf67478a0cd68967b81d52d5b60b9c5d77a9ae6d051e159ece93a86e0",
+              "raw_chunks_private_sha256": "b0e6f0b12b9830e8fbb5b4b57be548127570049a2b67100968971874a9fc1581",
+              "truncated": false,
+              "generated_tokens": 413,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.36959370904325034,
+              "edits": 282,
+              "hyp_phonemes": 747,
+              "language": "Chinese",
+              "text_private_sha256": "b0e4b6bcf67478a0cd68967b81d52d5b60b9c5d77a9ae6d051e159ece93a86e0",
+              "raw_chunks_private_sha256": "b0e6f0b12b9830e8fbb5b4b57be548127570049a2b67100968971874a9fc1581",
+              "truncated": false,
+              "generated_tokens": 413,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-         "generated_tokens": 645,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 645,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.5902111324376199,
-       "edits": 615,
-       "hyp_phonemes": 1203,
-       "language": "Chinese",
-       "text": "台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-       "raw_chunks": [
+          "slot_id": "B_p075_c1",
+          "id": "wsb_075_r1_s831094",
+          "per": 0.33420707732634336,
+          "edits": 255,
+          "reference_phonemes": 763,
+          "first_pass_edits": 255,
+          "first_pass_per": 0.33420707732634336,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.33420707732634336,
+              "edits": 255,
+              "hyp_phonemes": 737,
+              "language": "Chinese",
+              "text_private_sha256": "cf8ddb4d91b8c1ccb875dd17a8b6cd533cc5deaf7f6b1dae9a40cf9d5b047bd7",
+              "raw_chunks_private_sha256": "4fd06069b0c367641f628cd70c70b9169dddf410b908299117b6a4a6c305c0c9",
+              "truncated": false,
+              "generated_tokens": 392,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.33420707732634336,
+              "edits": 255,
+              "hyp_phonemes": 737,
+              "language": "Chinese",
+              "text_private_sha256": "cf8ddb4d91b8c1ccb875dd17a8b6cd533cc5deaf7f6b1dae9a40cf9d5b047bd7",
+              "raw_chunks_private_sha256": "4fd06069b0c367641f628cd70c70b9169dddf410b908299117b6a4a6c305c0c9",
+              "truncated": false,
+              "generated_tokens": 392,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.33420707732634336,
+              "edits": 255,
+              "hyp_phonemes": 737,
+              "language": "Chinese",
+              "text_private_sha256": "cf8ddb4d91b8c1ccb875dd17a8b6cd533cc5deaf7f6b1dae9a40cf9d5b047bd7",
+              "raw_chunks_private_sha256": "4fd06069b0c367641f628cd70c70b9169dddf410b908299117b6a4a6c305c0c9",
+              "truncated": false,
+              "generated_tokens": 392,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.33420707732634336,
+              "edits": 255,
+              "hyp_phonemes": 737,
+              "language": "Chinese",
+              "text_private_sha256": "cf8ddb4d91b8c1ccb875dd17a8b6cd533cc5deaf7f6b1dae9a40cf9d5b047bd7",
+              "raw_chunks_private_sha256": "4fd06069b0c367641f628cd70c70b9169dddf410b908299117b6a4a6c305c0c9",
+              "truncated": false,
+              "generated_tokens": 392,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>台窗无声，观子观灯声。一花一鸟，万丈悬空上。苍苍遮天，遥遥怅然。同在一息之间，观天之道，始于心明。风起冬夜，心吹大花，我立苍穹之上，听万古回响。欲望浮烟，潮起自由结章。谁能于变化中看见永恒的光？生于高山，海无深而生，死是如来含藏。天地不语，却为万物作证。我于静观之中，我以心真心。观天之道，以自然生于自然，自然有于人而不独足，自然之性。要虚无生，要明于无明。唯有清者清，唯有静者明。万物未尽，心如尘，我静寂于天地，在我身，心与物心之间，死与不灭之间，缘来大道不与不心，只在当下安其境。月照千江，看见一心。浮世如万相，见有心生。若问大道何方？在乎心之间，在念安稳。观天之道，观其自然，心如不动，天地自生。心平常之中，见于无生之法。明者观天，人者观月，生无止步，心无作声。生归生，死归死，生灭如潮来去皆无。天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。同归观天之道，以明之天之性，生无欲无求之中，生繁衍变。若问道，是中言其意。非之心，难悟心。观天之道，心如道明之天之性，得如常生。心亦非有，自之道与我同天，然并非是心归尘土，归土生归尘土上，爱心见无天地悠悠，我心如初，一念放下万法皆除。",
-         "generated_tokens": 645,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 645,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p075_c0",
-     "id": "wsb_075_r0_s831076",
-     "per": 0.36959370904325034,
-     "edits": 282,
-     "reference_phonemes": 763,
-     "first_pass_edits": 282,
-     "first_pass_per": 0.36959370904325034,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.36959370904325034,
-       "edits": 282,
-       "hyp_phonemes": 747,
-       "language": "Chinese",
-       "text": "谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-       "raw_chunks": [
+          "slot_id": "B_p085_c0",
+          "id": "wsb_085_r0_s831086",
+          "per": 0.18061674008810572,
+          "edits": 123,
+          "reference_phonemes": 681,
+          "first_pass_edits": 123,
+          "first_pass_per": 0.18061674008810572,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.18061674008810572,
+              "edits": 123,
+              "hyp_phonemes": 768,
+              "language": "English",
+              "text_private_sha256": "1b69a6c57e24fc497cbdcaa28c013db9c57020312469764276d3357a3e256be2",
+              "raw_chunks_private_sha256": "c04e90afa4cf1fc573994f9c3eebbaa6798a934e7c413aaee4f1b0d48853633d",
+              "truncated": false,
+              "generated_tokens": 289,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.18061674008810572,
+              "edits": 123,
+              "hyp_phonemes": 768,
+              "language": "English",
+              "text_private_sha256": "1b69a6c57e24fc497cbdcaa28c013db9c57020312469764276d3357a3e256be2",
+              "raw_chunks_private_sha256": "c04e90afa4cf1fc573994f9c3eebbaa6798a934e7c413aaee4f1b0d48853633d",
+              "truncated": false,
+              "generated_tokens": 289,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.18061674008810572,
+              "edits": 123,
+              "hyp_phonemes": 768,
+              "language": "English",
+              "text_private_sha256": "1b69a6c57e24fc497cbdcaa28c013db9c57020312469764276d3357a3e256be2",
+              "raw_chunks_private_sha256": "c04e90afa4cf1fc573994f9c3eebbaa6798a934e7c413aaee4f1b0d48853633d",
+              "truncated": false,
+              "generated_tokens": 289,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.18061674008810572,
+              "edits": 123,
+              "hyp_phonemes": 768,
+              "language": "English",
+              "text_private_sha256": "1b69a6c57e24fc497cbdcaa28c013db9c57020312469764276d3357a3e256be2",
+              "raw_chunks_private_sha256": "c04e90afa4cf1fc573994f9c3eebbaa6798a934e7c413aaee4f1b0d48853633d",
+              "truncated": false,
+              "generated_tokens": 289,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-         "generated_tokens": 413,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 413,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.36959370904325034,
-       "edits": 282,
-       "hyp_phonemes": 747,
-       "language": "Chinese",
-       "text": "谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-       "raw_chunks": [
+          "slot_id": "B_p085_c1",
+          "id": "wsb_085_r1_s831104",
+          "per": 1.0,
+          "edits": 681,
+          "reference_phonemes": 681,
+          "first_pass_edits": 681,
+          "first_pass_per": 1.0,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 1.0,
+              "edits": 681,
+              "hyp_phonemes": 0,
+              "language": "",
+              "text_private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "raw_chunks_private_sha256": "30b5cb8627f4aeb7bd704625d80124398f914ddd9f5e70bcea02429540b2fda2",
+              "truncated": false,
+              "generated_tokens": 4,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 1.0,
+              "edits": 681,
+              "hyp_phonemes": 0,
+              "language": "",
+              "text_private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "raw_chunks_private_sha256": "30b5cb8627f4aeb7bd704625d80124398f914ddd9f5e70bcea02429540b2fda2",
+              "truncated": false,
+              "generated_tokens": 4,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 1.0,
+              "edits": 681,
+              "hyp_phonemes": 0,
+              "language": "",
+              "text_private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "raw_chunks_private_sha256": "30b5cb8627f4aeb7bd704625d80124398f914ddd9f5e70bcea02429540b2fda2",
+              "truncated": false,
+              "generated_tokens": 4,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 1.0,
+              "edits": 681,
+              "hyp_phonemes": 0,
+              "language": "",
+              "text_private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "raw_chunks_private_sha256": "30b5cb8627f4aeb7bd704625d80124398f914ddd9f5e70bcea02429540b2fda2",
+              "truncated": false,
+              "generated_tokens": 4,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-         "generated_tokens": 413,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 413,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.36959370904325034,
-       "edits": 282,
-       "hyp_phonemes": 747,
-       "language": "Chinese",
-       "text": "谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-       "raw_chunks": [
+          "slot_id": "B_p114_c0",
+          "id": "wsb_114_r0_s831115",
+          "per": 0.20110192837465565,
+          "edits": 292,
+          "reference_phonemes": 1452,
+          "first_pass_edits": 292,
+          "first_pass_per": 0.20110192837465565,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.20110192837465565,
+              "edits": 292,
+              "hyp_phonemes": 1557,
+              "language": "English",
+              "text_private_sha256": "5929a8a2828f212e81262aacb4cd9b6a1ad91cc7eccd29c99ae083cd19120077",
+              "raw_chunks_private_sha256": "bc3b969079e899a8d7a60b14ef48be7fbe89cedfd466093c15209437d62d7f79",
+              "truncated": false,
+              "generated_tokens": 615,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.20110192837465565,
+              "edits": 292,
+              "hyp_phonemes": 1557,
+              "language": "English",
+              "text_private_sha256": "5929a8a2828f212e81262aacb4cd9b6a1ad91cc7eccd29c99ae083cd19120077",
+              "raw_chunks_private_sha256": "bc3b969079e899a8d7a60b14ef48be7fbe89cedfd466093c15209437d62d7f79",
+              "truncated": false,
+              "generated_tokens": 615,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.20110192837465565,
+              "edits": 292,
+              "hyp_phonemes": 1557,
+              "language": "English",
+              "text_private_sha256": "5929a8a2828f212e81262aacb4cd9b6a1ad91cc7eccd29c99ae083cd19120077",
+              "raw_chunks_private_sha256": "bc3b969079e899a8d7a60b14ef48be7fbe89cedfd466093c15209437d62d7f79",
+              "truncated": false,
+              "generated_tokens": 615,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.20110192837465565,
+              "edits": 292,
+              "hyp_phonemes": 1557,
+              "language": "English",
+              "text_private_sha256": "5929a8a2828f212e81262aacb4cd9b6a1ad91cc7eccd29c99ae083cd19120077",
+              "raw_chunks_private_sha256": "bc3b969079e899a8d7a60b14ef48be7fbe89cedfd466093c15209437d62d7f79",
+              "truncated": false,
+              "generated_tokens": 615,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-         "generated_tokens": 413,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 413,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.36959370904325034,
-       "edits": 282,
-       "hyp_phonemes": 747,
-       "language": "Chinese",
-       "text": "谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-       "raw_chunks": [
+          "slot_id": "B_p114_c1",
+          "id": "wsb_114_r1_s831133",
+          "per": 0.15771349862258954,
+          "edits": 229,
+          "reference_phonemes": 1452,
+          "first_pass_edits": 229,
+          "first_pass_per": 0.15771349862258954,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.15771349862258954,
+              "edits": 229,
+              "hyp_phonemes": 1404,
+              "language": "English",
+              "text_private_sha256": "a5bd8cc101c2d09fdcbd6ef360948c0b8f8c44f09d45a2a79803a828bc694230",
+              "raw_chunks_private_sha256": "b5206b63fdaeb469628fb9f69f4310ab4bda6791168723aec88443535a269786",
+              "truncated": false,
+              "generated_tokens": 539,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.15771349862258954,
+              "edits": 229,
+              "hyp_phonemes": 1404,
+              "language": "English",
+              "text_private_sha256": "a5bd8cc101c2d09fdcbd6ef360948c0b8f8c44f09d45a2a79803a828bc694230",
+              "raw_chunks_private_sha256": "b5206b63fdaeb469628fb9f69f4310ab4bda6791168723aec88443535a269786",
+              "truncated": false,
+              "generated_tokens": 539,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.15771349862258954,
+              "edits": 229,
+              "hyp_phonemes": 1404,
+              "language": "English",
+              "text_private_sha256": "a5bd8cc101c2d09fdcbd6ef360948c0b8f8c44f09d45a2a79803a828bc694230",
+              "raw_chunks_private_sha256": "b5206b63fdaeb469628fb9f69f4310ab4bda6791168723aec88443535a269786",
+              "truncated": false,
+              "generated_tokens": 539,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.15771349862258954,
+              "edits": 229,
+              "hyp_phonemes": 1404,
+              "language": "English",
+              "text_private_sha256": "a5bd8cc101c2d09fdcbd6ef360948c0b8f8c44f09d45a2a79803a828bc694230",
+              "raw_chunks_private_sha256": "b5206b63fdaeb469628fb9f69f4310ab4bda6791168723aec88443535a269786",
+              "truncated": false,
+              "generated_tokens": 539,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
+        },
         {
-         "text": "language Chinese<asr_text>谁扫白岩上旧年霜花？便向东风偷剪新芽。谁经过红树野龙眼屋，转身笑迎岁寒窗花。谁披上一寸天命衫呀，正说着把旧财帛呀。谁将桃符翻旧了多遍，出声等待有我作画。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁捧着一坛年猪脯呀，闻去初放透着焦儿。谁踩着高伞追雾难舍，发梢沾满春光枝桠。谁在暗里藏了眉中天，两处交集笑交集。谁用红包叠上了手绢，说要只放一盒摘颗新芽。且邀上我来安家，新开一卷岁华。几沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。且借银茶送心上，在山间采些桃符，紧碎压心寒山酒下，摘颗新尘在袖中。沉金朝踏歌把腰一销，春风飞燕了。把竹声惊起水鸥不惊，落如万家白楼。沉金朝一心为守山腰，眉弓紧锁，风眠在裁灯里，月心字长上山头。谁出川家，上头为君，你站在水心上，为君风流。",
-         "generated_tokens": 413,
-         "finish_reason": "stop"
+          "slot_id": "B_p133_c1",
+          "id": "wsb_133_r1_s831152",
+          "per": 0.6730769230769231,
+          "edits": 280,
+          "reference_phonemes": 416,
+          "first_pass_edits": 280,
+          "first_pass_per": 0.6730769230769231,
+          "selected_asr_repeat": 0,
+          "truncated_repeats": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "per": 0.6730769230769231,
+              "edits": 280,
+              "hyp_phonemes": 589,
+              "language": "English",
+              "text_private_sha256": "e87ff16b821d49085fd29272999141ea2636ad3b0ac9cdc7403f1dc4e1151292",
+              "raw_chunks_private_sha256": "6c57f431934a2fbe8579febdbe7f9e730660dc78e9787775710993d7e015cb79",
+              "truncated": false,
+              "generated_tokens": 254,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 1,
+              "per": 0.6730769230769231,
+              "edits": 280,
+              "hyp_phonemes": 589,
+              "language": "English",
+              "text_private_sha256": "e87ff16b821d49085fd29272999141ea2636ad3b0ac9cdc7403f1dc4e1151292",
+              "raw_chunks_private_sha256": "6c57f431934a2fbe8579febdbe7f9e730660dc78e9787775710993d7e015cb79",
+              "truncated": false,
+              "generated_tokens": 254,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 2,
+              "per": 0.6730769230769231,
+              "edits": 280,
+              "hyp_phonemes": 589,
+              "language": "English",
+              "text_private_sha256": "e87ff16b821d49085fd29272999141ea2636ad3b0ac9cdc7403f1dc4e1151292",
+              "raw_chunks_private_sha256": "6c57f431934a2fbe8579febdbe7f9e730660dc78e9787775710993d7e015cb79",
+              "truncated": false,
+              "generated_tokens": 254,
+              "finish_reasons": [
+                "stop"
+              ]
+            },
+            {
+              "repeat": 3,
+              "per": 0.6730769230769231,
+              "edits": 280,
+              "hyp_phonemes": 589,
+              "language": "English",
+              "text_private_sha256": "e87ff16b821d49085fd29272999141ea2636ad3b0ac9cdc7403f1dc4e1151292",
+              "raw_chunks_private_sha256": "6c57f431934a2fbe8579febdbe7f9e730660dc78e9787775710993d7e015cb79",
+              "truncated": false,
+              "generated_tokens": 254,
+              "finish_reasons": [
+                "stop"
+              ]
+            }
+          ]
         }
-       ],
-       "truncated": false,
-       "generated_tokens": 413,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p075_c1",
-     "id": "wsb_075_r1_s831094",
-     "per": 0.33420707732634336,
-     "edits": 255,
-     "reference_phonemes": 763,
-     "first_pass_edits": 255,
-     "first_pass_per": 0.33420707732634336,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.33420707732634336,
-       "edits": 255,
-       "hyp_phonemes": 737,
-       "language": "Chinese",
-       "text": "谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-       "raw_chunks": [
-        {
-         "text": "language Chinese<asr_text>谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-         "generated_tokens": 392,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 392,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.33420707732634336,
-       "edits": 255,
-       "hyp_phonemes": 737,
-       "language": "Chinese",
-       "text": "谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-       "raw_chunks": [
-        {
-         "text": "language Chinese<asr_text>谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-         "generated_tokens": 392,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 392,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.33420707732634336,
-       "edits": 255,
-       "hyp_phonemes": 737,
-       "language": "Chinese",
-       "text": "谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-       "raw_chunks": [
-        {
-         "text": "language Chinese<asr_text>谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-         "generated_tokens": 392,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 392,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.33420707732634336,
-       "edits": 255,
-       "hyp_phonemes": 737,
-       "language": "Chinese",
-       "text": "谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-       "raw_chunks": [
-        {
-         "text": "language Chinese<asr_text>谁笑把檐上旧年霜放，冰上东风偷剪新芽。谁见过枫树迎落雁，转身下影随寒窗花。谁听见泥香田里插秧，种出竹白秋菜花。谁将桃符翻旧多遍，树上浓淡有我作画。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。谁捧着一坛年珠胡杨，捻出风头枝长。谁踩着高烧坠入南水，发梢缠满春光夕阳。谁在万里长路通天，两处相惜相照见。谁用红榜点上了首，传说要知芳影和佳客新芽。斜阳向晚来檐下，新开一卷碎花笺。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。浅浅一笑坐心上，在枕江海写桃符。心碎又起何伤愁，下佳客星辰当酒酒。趁今朝踏歌漫游，一笑春风醉眼流。把竹声惊起雪傲，不羡落日万家彩楼。趁今朝一心为守，逍遥美景共我。说风年再等你，月与星自上山头。雪融树春在梢头，明宵再寻今宵美景风流。",
-         "generated_tokens": 392,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 392,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p085_c0",
-     "id": "wsb_085_r0_s831086",
-     "per": 0.18061674008810572,
-     "edits": 123,
-     "reference_phonemes": 681,
-     "first_pass_edits": 123,
-     "first_pass_per": 0.18061674008810572,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.18061674008810572,
-       "edits": 123,
-       "hyp_phonemes": 768,
-       "language": "English",
-       "text": "The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-         "generated_tokens": 289,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 289,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.18061674008810572,
-       "edits": 123,
-       "hyp_phonemes": 768,
-       "language": "English",
-       "text": "The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-         "generated_tokens": 289,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 289,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.18061674008810572,
-       "edits": 123,
-       "hyp_phonemes": 768,
-       "language": "English",
-       "text": "The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-         "generated_tokens": 289,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 289,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.18061674008810572,
-       "edits": 123,
-       "hyp_phonemes": 768,
-       "language": "English",
-       "text": "The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>The world turns in a circle fire. The endless smoke of a human empire. We sing, we dance, we break the vow. The same old walls and now a loose of dust, a cage of ice. With nowhere for the soul to hide. But look, the veil begins to tear. There are voices in the evening air. The awakened ones with eyes of light. Who guide the lost through the velvet night of life of grace? Then a path of peace where all the jagged shadows cease. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. For those who cling to the dark and cold, the story of the glitches told. Judgment sits on the throne of white to weigh the dark against the light. The cycle breaks, the spirit flies, the old world fades before our eyes. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Align your heart to the spinning earth, the sacred labor of a second birth. The universe has a grand design for those who walk the silver line. Synergy in the breath you take. In the light of the soul we find a way. The path is open, choose.",
-         "generated_tokens": 289,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 289,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p085_c1",
-     "id": "wsb_085_r1_s831104",
-     "per": 1.0,
-     "edits": 681,
-     "reference_phonemes": 681,
-     "first_pass_edits": 681,
-     "first_pass_per": 1.0,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 1.0,
-       "edits": 681,
-       "hyp_phonemes": 0,
-       "language": "",
-       "text": "",
-       "raw_chunks": [
-        {
-         "text": "language None<asr_text>",
-         "generated_tokens": 4,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 4,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 1.0,
-       "edits": 681,
-       "hyp_phonemes": 0,
-       "language": "",
-       "text": "",
-       "raw_chunks": [
-        {
-         "text": "language None<asr_text>",
-         "generated_tokens": 4,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 4,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 1.0,
-       "edits": 681,
-       "hyp_phonemes": 0,
-       "language": "",
-       "text": "",
-       "raw_chunks": [
-        {
-         "text": "language None<asr_text>",
-         "generated_tokens": 4,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 4,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 1.0,
-       "edits": 681,
-       "hyp_phonemes": 0,
-       "language": "",
-       "text": "",
-       "raw_chunks": [
-        {
-         "text": "language None<asr_text>",
-         "generated_tokens": 4,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 4,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p114_c0",
-     "id": "wsb_114_r0_s831115",
-     "per": 0.20110192837465565,
-     "edits": 292,
-     "reference_phonemes": 1452,
-     "first_pass_edits": 292,
-     "first_pass_per": 0.20110192837465565,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.20110192837465565,
-       "edits": 292,
-       "hyp_phonemes": 1557,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-         "generated_tokens": 615,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 615,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.20110192837465565,
-       "edits": 292,
-       "hyp_phonemes": 1557,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-         "generated_tokens": 615,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 615,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.20110192837465565,
-       "edits": 292,
-       "hyp_phonemes": 1557,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-         "generated_tokens": 615,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 615,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.20110192837465565,
-       "edits": 292,
-       "hyp_phonemes": 1557,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to moments we chose, moments we chose. A gaze across our coffee haze. It knows the fire in your eyes. If only you'd feel what's burning slow. This need is close. We play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to dreams we from close to close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. Hold me now between your thighs. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it soft like we're not thinking much, but our silent sighs still close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stare, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. But my pulse betrays each show. From sipping to silence, I'm drawn more each hour to all your unspoken cues. A sign I message through your eyes. A wave between these soft replies. If only you'd see how far it flows. My want is close. And warmer than coffee, these looks we keep in our hands. The truth we can't counterman. A gaze across our coffee haze. It's laid entwined inside your eyes. If only you'd feel. We play it cool like it don't mean a thing, but your glance was bound to show. From sipping to silence, I'm drawn more each hour till your glance was bound to show. A sign I message through your eyes. A wave between these soft replies. If only you'd see.",
-         "generated_tokens": 615,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 615,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p114_c1",
-     "id": "wsb_114_r1_s831133",
-     "per": 0.15771349862258954,
-     "edits": 229,
-     "reference_phonemes": 1452,
-     "first_pass_edits": 229,
-     "first_pass_per": 0.15771349862258954,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.15771349862258954,
-       "edits": 229,
-       "hyp_phonemes": 1404,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-         "generated_tokens": 539,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 539,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.15771349862258954,
-       "edits": 229,
-       "hyp_phonemes": 1404,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-         "generated_tokens": 539,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 539,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.15771349862258954,
-       "edits": 229,
-       "hyp_phonemes": 1404,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-         "generated_tokens": 539,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 539,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.15771349862258954,
-       "edits": 229,
-       "hyp_phonemes": 1404,
-       "language": "English",
-       "text": "We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to moments we chose, moments we chose. Again, across our coffee haze, it's the fire in your eyes that only you feel. What's burning slow? This needed grows. We play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to dreams we compose so close. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. Again, across our coffee haze, it's the fire inside your eyes that only you feel. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. Again, across our coffee haze, it's the fire inside your eyes that only you feel. We play it soft like we're not thinking much, but our silence still glows. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold. We met with steam rise from hands that shook. A glance exchange past every look. Each subtle stir, a secret we share. While you pause, while you pause, we play it cool like we're just passing time. The maples betray their shows from sip into silence. I'm drawn more each hour to all your unspoken cues. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? How far it flows, how long it goes. And warmer than coffee these looks we keep in our hands. A truth we can't count on and hold me now between your thighs. As I'm the messes through your eyes, how many in these eyes for eyes that only you see? We play it cool like it don't mean anything, but your glance was bound to show. From sip into silence, I'm drawn more each hour to your glance was bound to show. As I'm the messes through your eyes, how many in these eyes for eyes that only you see.",
-         "generated_tokens": 539,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 539,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
-    },
-    {
-     "slot_id": "B_p133_c1",
-     "id": "wsb_133_r1_s831152",
-     "per": 0.6730769230769231,
-     "edits": 280,
-     "reference_phonemes": 416,
-     "first_pass_edits": 280,
-     "first_pass_per": 0.6730769230769231,
-     "selected_asr_repeat": 0,
-     "truncated_repeats": 0,
-     "repeats": [
-      {
-       "repeat": 0,
-       "per": 0.6730769230769231,
-       "edits": 280,
-       "hyp_phonemes": 589,
-       "language": "English",
-       "text": "Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-         "generated_tokens": 254,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 254,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 1,
-       "per": 0.6730769230769231,
-       "edits": 280,
-       "hyp_phonemes": 589,
-       "language": "English",
-       "text": "Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-         "generated_tokens": 254,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 254,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 2,
-       "per": 0.6730769230769231,
-       "edits": 280,
-       "hyp_phonemes": 589,
-       "language": "English",
-       "text": "Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-         "generated_tokens": 254,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 254,
-       "finish_reasons": [
-        "stop"
-       ]
-      },
-      {
-       "repeat": 3,
-       "per": 0.6730769230769231,
-       "edits": 280,
-       "hyp_phonemes": 589,
-       "language": "English",
-       "text": "Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-       "raw_chunks": [
-        {
-         "text": "language English<asr_text>Light our hearts like cigarette flames, burning slow and forgotten names. Trading truth for a moment's delight, we are the fools of the night of ice. We are the fools of the night. We light our souls on the night tonight. We dance and live the daylight tonight. Chase and echo the neon lights, our shadows spread across our own eyes. We are the fools of the night, and we know the stars won't save us, but we still make our wish. And on every broken sky, we live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. In the night it knows our name. In the night it knows our name. It holds us in its the drifters. We are the dreamers, the drifters. We are the fools of the night of ice. We know the stars won't save us tonight, but we still make our wish. And we know the stars won't save us. We live, we lose, we try. We live, we lose, we try. We live, we lose, we try. And the night knows its stars on glass. Stars on glass.",
-         "generated_tokens": 254,
-         "finish_reason": "stop"
-        }
-       ],
-       "truncated": false,
-       "generated_tokens": 254,
-       "finish_reasons": [
-        "stop"
-       ]
-      }
-     ]
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

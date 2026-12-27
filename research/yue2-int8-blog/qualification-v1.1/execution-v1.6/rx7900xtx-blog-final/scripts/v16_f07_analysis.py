@@ -206,14 +206,20 @@ def pair_draws(TR, TB, rng, B):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="By default, check the exported F07 data without modifying it")
+    parser.add_argument("--export-private", action="store_true", help="rebuild exports from the original local ledger on a private copy")
+    public = not parser.parse_args().export_private
     plan = jload(A / "slot_plan.json")
     pairs_meta = {p["pair_id"]: p for p in plan["pairs"]}
-    runs = read_jsonl(LEDGER / "runs.jsonl")
-    sessions = read_jsonl(LEDGER / "sessions.jsonl")
-    warmups = read_jsonl(LEDGER / "warmups.jsonl")
-    attempts = read_jsonl(LEDGER / "attempts.jsonl")
-    invocations = read_jsonl(LEDGER / "driver_invocations.jsonl")
-    identities = read_jsonl(LEDGER / "identities.jsonl")
+    runs = read_jsonl(A / "V16_F07_RAW.jsonl" if public else LEDGER / "runs.jsonl")
+    if len(runs) < 152:
+        raise ValueError("Missing or incomplete campaign. No outputs have been written.")
+    sessions = [] if public else read_jsonl(LEDGER / "sessions.jsonl")
+    warmups = [] if public else read_jsonl(LEDGER / "warmups.jsonl")
+    attempts = [] if public else read_jsonl(LEDGER / "attempts.jsonl")
+    invocations = [] if public else read_jsonl(LEDGER / "driver_invocations.jsonl")
+    identities = [] if public else read_jsonl(LEDGER / "identities.jsonl")
 
     ok = {}
     for r in runs:
@@ -222,7 +228,10 @@ def main():
     raw_rows = [r for r in ok.values() if r["arm"] in PRIMARY_ARMS]
     raw_rows.sort(key=lambda r: (GROUP_ORDER.index(r["group"]), r["pair_id"], r["arm"]))
     mem = load_mem_samples()
-    attach_memory(raw_rows, mem)
+    if len(raw_rows) != 152 or (public and len(runs) != 152):
+        raise ValueError("Missing or duplicate primary slots")
+    if not public:
+        attach_memory(raw_rows, mem)
 
     ident_by_tag = {i.get("session_tag"): i for i in identities if i.get("validation") == "PASS"}
 
@@ -265,15 +274,23 @@ def main():
             pair_rows.append({"pair_id": pid, "group": pm["group"], "status": "incomplete"})
             continue
         abc_eq = sem_eq = None
-        try:
-            a_r = np.load(R["abc_tokens_path"]).reshape(-1)
-            a_b = np.load(B["abc_tokens_path"]).reshape(-1)
-            s_r = np.load(R["semantic_tokens_path"]).reshape(-1)
-            s_b = np.load(B["semantic_tokens_path"]).reshape(-1)
-            abc_eq = bool(a_r.shape == a_b.shape and np.array_equal(a_r, a_b))
-            sem_eq = bool(s_r.shape == s_b.shape and np.array_equal(s_r, s_b))
-        except Exception:
-            pass
+        if public:
+            def token_equal(field):
+                if not all(len(arm.get(field, "")) == 64 for arm in (R, B)):
+                    raise ValueError("Missing token digest")
+                return R[field] == B[field]
+            abc_eq = token_equal("abc_tokens_sha256")
+            sem_eq = token_equal("semantic_tokens_sha256")
+        else:
+            try:
+                a_r = np.load(R["abc_tokens_path"]).reshape(-1)
+                a_b = np.load(B["abc_tokens_path"]).reshape(-1)
+                s_r = np.load(R["semantic_tokens_path"]).reshape(-1)
+                s_b = np.load(B["semantic_tokens_path"]).reshape(-1)
+                abc_eq = bool(a_r.shape == a_b.shape and np.array_equal(a_r, a_b))
+                sem_eq = bool(s_r.shape == s_b.shape and np.array_equal(s_r, s_b))
+            except Exception:
+                pass
         T_R = R["client_wall_s"]; T_B = B["client_wall_s"]
         s_R = R["server_inference_s"]; s_B = B["server_inference_s"]
         tm_r = R.get("yue2_timing") or {}; tm_b = B.get("yue2_timing") or {}
@@ -338,28 +355,36 @@ def main():
     # ---------- CSV ----------
     cols = list(pair_rows[0].keys()) if pair_rows else []
     csv_path = A / "V16_F07_PAIRS.csv"
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols)
-        w.writeheader()
-        for r in pair_rows:
-            w.writerow({c: ("" if r.get(c) is None else r.get(c)) for c in cols})
-    print("wrote", csv_path, "complete pairs", len(complete), "of", len(pair_rows))
+    if public:
+        with csv_path.open(newline="", encoding="utf-8") as handle:
+            recorded = list(csv.DictReader(handle))
+        derived = [{c: ("" if r.get(c) is None else str(r[c])) for c in cols} for r in pair_rows]
+        if len(complete) != 76 or derived != recorded:
+            differing = sorted({c for x, y in zip(derived, recorded) for c in cols if x[c] != y.get(c)})
+            raise ValueError(f"F07 pair count or columns differ: {differing}")
+    else:
+        with csv_path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            for r in pair_rows:
+                w.writerow({c: ("" if r.get(c) is None else r.get(c)) for c in cols})
+        print("wrote", csv_path, "complete pairs", len(complete), "of", len(pair_rows))
 
-    # ---------- raw jsonl ----------
-    all_rows = list(ok.values())
-    attach_memory(all_rows, mem)
-    for r in all_rows:
-        rid = r.get("runtime_identity")
-        r["runtime_identity_digest"] = hashlib.sha256(
-            json.dumps(rid, sort_keys=True, separators=(",", ":")).encode()).hexdigest() if rid else None
-        r["deliverable_schema"] = "yue2-v16-f07-perf-raw-export/1"
-    all_rows.sort(key=lambda r: (GROUP_ORDER.index(r["group"]), r["pair_id"],
-                                 ["R_legacy", "B"].index(r["arm"]) if r["arm"] in ("R_legacy", "B") else 9))
-    raw_path = A / "V16_F07_RAW.jsonl"
-    with raw_path.open("w", encoding="utf-8") as f:
+        # ---------- raw jsonl ----------
+        all_rows = list(ok.values())
+        attach_memory(all_rows, mem)
         for r in all_rows:
-            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    print("wrote", raw_path, "rows", len(all_rows))
+            rid = r.get("runtime_identity")
+            r["runtime_identity_digest"] = hashlib.sha256(
+                json.dumps(rid, sort_keys=True, separators=(",", ":")).encode()).hexdigest() if rid else None
+            r["deliverable_schema"] = "yue2-v16-f07-perf-raw-export/1"
+        all_rows.sort(key=lambda r: (GROUP_ORDER.index(r["group"]), r["pair_id"],
+                                     ["R_legacy", "B"].index(r["arm"]) if r["arm"] in ("R_legacy", "B") else 9))
+        raw_path = A / "V16_F07_RAW.jsonl"
+        with raw_path.open("w", encoding="utf-8") as f:
+            for r in all_rows:
+                f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+        print("wrote", raw_path, "rows", len(all_rows))
 
     # ---------- bootstrap streams ----------
     B = RESAMPLES
@@ -632,6 +657,26 @@ def main():
         "n_complete_primary_pairs": len(complete),
     }
     ci_path = A / "V16_F07_CI.json"
+    if public:
+        # Private session timing, warmups and cache metadata cannot be reconstructed.
+        recorded = jload(ci_path)
+        keys = ("groups", "by_endpoint_ratio_of_sums", "token_equality", "equal_token_count_subset",
+                "equal_sequence_subset", "dispatch_proof", "n_primary_rows", "n_complete_primary_pairs")
+        if not proof["all_rows_dispatch_proof_ok"]:
+            raise ValueError("F07 dispatch verification failed")
+        def close(x, y):
+            if isinstance(x, dict):
+                return x.keys() == y.keys() and all(close(x[k], y[k]) for k in x)
+            if isinstance(x, list):
+                return len(x) == len(y) and all(close(a, b) for a, b in zip(x, y))
+            if isinstance(x, float):
+                return math.isclose(x, y, abs_tol=1e-10, rel_tol=1e-10)
+            return x == y
+        changed = [key for key in keys if not close(ci_doc[key], recorded[key])]
+        if changed:
+            raise ValueError(f"F07 CI mismatch in {changed}")
+        print("Verified 152 dispatches, 76 pairs, primary and secondary bootstrap summaries")
+        return
     ci_path.write_text(json.dumps(ci_doc, indent=1, ensure_ascii=False) + "\n")
     print("wrote", ci_path)
     for g in GROUP_ORDER + ["overall"]:

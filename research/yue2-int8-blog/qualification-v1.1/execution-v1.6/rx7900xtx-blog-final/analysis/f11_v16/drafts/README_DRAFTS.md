@@ -2,7 +2,7 @@
 
 **Status: FINAL / FROZEN — F04 + F05 + F06 + F07 integrated; F09 final acceptance and F12 publication/remote verification recorded; six final judgements recorded; all placeholders filled. FINAL_ACCEPTANCE.json is the authoritative 23-gate snapshot (SNAPSHOT 2026-12-27T21:22:42Z; FREEZE 2026-12-27T21:50:00Z).**
 
-- **Content anchor:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5` · **Manifest entries:** 1387
+- **Content anchor:** `d8dde012e489b87d26f89a363805cd456e5b61f3` · **PR:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 · **Branch:** `validation/yue2-int8-v16-blog-final` · **Base:** `452b5c3ce5d098576ff98f460c84f54272be03f5` · **Manifest entries:** 1395
 - **Fixed path prefix:** https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
 

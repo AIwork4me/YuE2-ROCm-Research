@@ -1,0 +1,76 @@
+{
+  "scope": "exploratory post hoc, no gate changes",
+  "primary": "elapsed_ratio",
+  "primary_verdict": "INCONCLUSIVE",
+  "comparator": "R_legacy / B (both INT8)",
+  "prompts": 12,
+  "pairs": 24,
+  "seeds_per_prompt": 2,
+  "bootstrap": "20000 paired prompt clusters, percentile 95%, F07 child 12 of 18, seed 160726",
+  "source_sha256": {
+    "V16_F07_RAW.jsonl": "e2ca6c1aaaccac575c927cd2877123df091d93caef25b1cfb34a77d589f0dfb3",
+    "V16_F07_CI.json": "a62fa437c0419c01593395d2db27334751b311d7de5efd66c877f61b799cc54f"
+  },
+  "sums": {
+    "R_wall_s": 4928.460478,
+    "R_audio_s": 4753.608008,
+    "B_wall_s": 4570.320315,
+    "B_audio_s": 4889.728008
+  },
+  "metrics": {
+    "elapsed_ratio": {
+      "estimate": 1.0783621581,
+      "ci95": [
+        0.9403224939,
+        1.1999001663
+      ]
+    },
+    "rtf_R": {
+      "estimate": 1.0367831066,
+      "ci95": [
+        0.9927755671,
+        1.076343141
+      ]
+    },
+    "rtf_B": {
+      "estimate": 0.93467782,
+      "ci95": [
+        0.8769229275,
+        0.9858996697
+      ]
+    },
+    "rtf_ratio": {
+      "estimate": 1.1092411571,
+      "ci95": [
+        1.0545748783,
+        1.1544539815
+      ]
+    },
+    "rtf_reduction": {
+      "estimate": 0.0984827838,
+      "ci95": [
+        0.0517505958,
+        0.133789639
+      ]
+    },
+    "rtf_difference": {
+      "estimate": 0.1021052866,
+      "ci95": [
+        0.0529882109,
+        0.1383827306
+      ]
+    },
+    "audio_change": {
+      "estimate": 0.0286350914,
+      "ci95": [
+        -0.0420341374,
+        0.1238401737
+      ]
+    }
+  },
+  "prompts_lower_B_rtf": 11,
+  "leave_one_prompt_out_ratio_range": [
+    1.100359653,
+    1.137377197
+  ]
+}

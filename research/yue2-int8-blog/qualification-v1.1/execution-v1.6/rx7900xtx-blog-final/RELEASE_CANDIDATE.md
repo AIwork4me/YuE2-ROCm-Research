@@ -1,11 +1,14 @@
 # RELEASE CANDIDATE — YuE2 INT8 H128 v1.6 FINAL (RC STATUS: RC_READY)
 
+> [公开复核说明](PUBLIC_REVIEW_ZH.md) · [中文工程稿](BLOG_DRAFT_ZH.md) · [当前验收](FINAL_ACCEPTANCE.json) · [复验回执](REMOTE_VERIFICATION.json)
+> The 2026-12-27 freeze describes the GPU experiment. Public file hashes and CPU verification are versioned separately. Use the linked review for scope and read-only commands.
+
 **State: FINAL — `RC_READY` / RELEASED. F09 and F12 are complete; all checklist items are closed and all fields are final.**
 
 - **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL`
 - **Branch / base:** `validation/yue2-int8-v16-blog-final` / `452b5c3ce5d098576ff98f460c84f54272be03f5` (PR #57 head)
 - **Evidence root (F):** `/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final`
-- **Final anchor:** `d8dde012e489b87d26f89a363805cd456e5b61f3`; **PR:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58; **manifest entries:** 1387; **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
+- **Final anchor:** `d8dde012e489b87d26f89a363805cd456e5b61f3`; **PR:** https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58; **manifest entries:** 1395; **FINAL_FREEZE_DATE:** 2026-12-27T21:50:00Z.
 - **Authoritative companions:** `FINAL_ACCEPTANCE.json`, `BLOG_EVIDENCE_FREEZE.md`, `EVIDENCE_INDEX.md`, `BLOG_CLAIMS.md`, `analysis/f11_v16/drafts/v16_pending_inputs.md`, `analysis/f11_v16/drafts/v16_drafts_manifest.json`, `REMOTE_VERIFICATION.json`.
 
 ## 0. RC decision record
@@ -17,7 +20,7 @@
 | Final acceptance | **`FINAL_ACCEPTANCE.json`** (snapshot 2026-12-27T21:22:42Z; 23 gates; six judgements) |
 | Final content commit / anchor | **`d8dde012e489b87d26f89a363805cd456e5b61f3`** |
 | Final PR | **https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58**; PR_HEAD_SHA `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) |
-| Final manifest | **`recorded in REMOTE_VERIFICATION.json.manifest_sha256`**; **1387 entries** |
+| Final manifest | **`recorded in REMOTE_VERIFICATION.json.manifest_sha256`**; **1395 entries** |
 | Final remote verification | **`REMOTE_VERIFICATION.json`**; **`REMOTE_VERIFICATION.json.expected_sha`**; `REMOTE_VERIFIED=PASS` |
 | Final publication | **`PR #58 + final manifest/REMOTE_VERIFICATION.json`**; `GITHUB_PUBLISHED=PASS` |
 | Fixed path prefix | **https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final** |
@@ -44,7 +47,7 @@
 | RC-07 | Claim ledger frozen; IDs/statuses/counts match evidence index; no pending claim tokens | **PASS** — 106 claims, 13 families, 0 pending | `BLOG_CLAIMS.md`; `EVIDENCE_INDEX.md` |
 | RC-08 | F11 deliverables complete: reports, 12/12 figures/chart data, claim ledger, limitations, author review, evidence index, freeze record, reproduce guide | **PASS** | final set; `analysis/f11_v16/drafts/v16_drafts_manifest.json`; figures manifest |
 | RC-09 | Final anchor fields set: content commit, PR head, PR URL | **PASS** | `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58 |
-| RC-10 | Manifest rebuilt from final tree; hash/size/entry count recorded | **PASS** — 1387 entries; hash in `REMOTE_VERIFICATION.json.manifest_sha256` | `MANIFEST_SHA256.txt`; `PUBLICATION_MANIFEST.json` |
+| RC-10 | Manifest rebuilt from final tree; hash/size/entry count recorded | **PASS** — 1395 entries; hash in `REMOTE_VERIFICATION.json.manifest_sha256` | `MANIFEST_SHA256.txt`; `PUBLICATION_MANIFEST.json` |
 | RC-11 | Clean clone at fixed SHA; independent CPU recompute; link/secret/duplicate checks; receipt saved | **PASS** | `REMOTE_VERIFICATION.json`; `REMOTE_VERIFICATION.json.expected_sha` |
 | RC-12 | `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`; PUBLICATION record | **PASS** | `FINAL_ACCEPTANCE.json`; `REMOTE_VERIFICATION.json`; PR #58 |
 | RC-13 | Top-level v1.6 docs delivered; stale status refreshed | **PASS** | final top-level docs; `MISSION_STATUS.json` v3 |
@@ -60,7 +63,7 @@
 - [x] Claim counts recomputed; freeze doc and evidence index agree with the ledger; no orphan claim IDs; numeric audit notes dispositioned; `BLOG_CLAIMS_AUDITED=PASS`.
 - [x] Final F11 docs set complete; 12/12 figure manifest accepted; the final-status disclaimer is closed except for residual findings.
 - [x] Final commit / anchor recorded (`d8dde012e489b87d26f89a363805cd456e5b61f3`); PR #58 recorded; no force push or merge.
-- [x] Publication manifest rebuilt from the final tree (1387 entries; manifest SHA recorded in `REMOTE_VERIFICATION.json.manifest_sha256`); old v1.5 manifests not quoted as v1.6.
+- [x] Publication manifest rebuilt from the final tree (1395 entries; manifest SHA recorded in `REMOTE_VERIFICATION.json.manifest_sha256`); old v1.5 manifests not quoted as v1.6.
 - [x] All fixed paths use the final prefix; file existence and SHA-256 checks recorded.
 - [x] Clean-clone / remote verification complete: `REMOTE_VERIFICATION.json`; `expected_sha=REMOTE_VERIFICATION.json.expected_sha`; 0 mismatch/missing/extra.
 - [x] Final `GITHUB_PUBLISHED` and `REMOTE_VERIFIED` verdicts recorded in `FINAL_ACCEPTANCE.json`; publication record `PR #58 + final manifest/REMOTE_VERIFICATION.json`.
@@ -76,7 +79,7 @@
 | PR_HEAD_SHA | `d8dde012e489b87d26f89a363805cd456e5b61f3` (content anchor; manifest/verification commits follow on same branch) | PR record | equals content anchor or recorded PR head; no force push |
 | PR_URL | https://github.com/AIwork4me/YuE2-ROCm-Research/pull/58 | PR record | stacked on branch from PR #57; not merged |
 | MANIFEST_SHA256 | recorded in REMOTE_VERIFICATION.json.manifest_sha256 | `MANIFEST_SHA256.txt` / `PUBLICATION_MANIFEST.json` | matches final tree |
-| MANIFEST_ENTRY_COUNT | 1387 | manifest record | equals entry count; exclusions disclosed |
+| MANIFEST_ENTRY_COUNT | 1395 | manifest record | equals entry count; exclusions disclosed |
 | FIXED_PATH_PREFIX | https://github.com/AIwork4me/YuE2-ROCm-Research/blob/d8dde012e489b87d26f89a363805cd456e5b61f3/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final | F12 anchor | every evidence link resolves; SHA-256 matches local |
 | REMOTE_VERIFICATION | REMOTE_VERIFICATION.json | F12 | clean clone + recompute PASS; 0 mismatch/missing/extra |
 | REMOTE_VERIFICATION_SHA | REMOTE_VERIFICATION.json.expected_sha | remote verification record | equals final content SHA |

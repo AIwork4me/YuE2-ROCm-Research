@@ -2,7 +2,7 @@
   "schema": "yue2-v16-f11-foundational-figures-manifest/1",
   "created_utc": "2026-12-27T15:58:09Z",
   "campaign": "YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL",
-  "scope": "F11 v1.6 data figures: foundational 2,3,4,12; mechanistic/accounting 1,5,6,7,8; F04 VAE 9,10,11 \u2014 12 figures; four-metric WSB scope only; Q3O CANCELLED_BY_USER; no new measurement; no threshold changed.",
+  "scope": "F11 v1.6 data figures: foundational 2,3,4,12; mechanistic/accounting 1,5,6,7,8; F04 VAE 9,10,11 — 12 figures; four-metric WSB scope only; Q3O CANCELLED_BY_USER; no new measurement; no threshold changed.",
   "owner": "F11 data-figures (f10-metrics extension)",
   "root": "/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final",
   "figures_dir": "analysis/f11_v16/figures",
@@ -61,7 +61,7 @@
     {
       "figure_number": 1,
       "id": "fig01_inference_chain_optimization_map",
-      "title": "Figure 1 \u2014 YuE2 ROCm inference chain and optimisation positions",
+      "heading": "Figure 1 — YuE2 ROCm inference chain and optimisation positions",
       "question": "What is the YoUE2 ROCm inference chain and where are the optimisation positions?",
       "png": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.png",
       "svg": "analysis/f11_v16/figures/fig01_inference_chain_optimization_map.svg",
@@ -82,8 +82,8 @@
         "optimisation_positions": 7
       },
       "units": "schematic; time share = % of client wall; seconds",
-      "error_bars": "not applicable \u2014 schematic diagram; time shares are exact ledger sums; no interval",
-      "evaluator_identity": "n/a \u2014 schematic built from F/generation_runs_B.jsonl and F01/F08 v1.6 evidence; no new measurement",
+      "error_bars": "not applicable — schematic diagram; time shares are exact ledger sums; no interval",
+      "evaluator_identity": "n/a — schematic built from F/generation_runs_B.jsonl and F01/F08 v1.6 evidence; no new measurement",
       "sources": [
         "F/generation_runs_B.jsonl",
         "F/analysis/f08_v16/GRAPH_RECOMPUTE_V16.json",
@@ -101,7 +101,7 @@
     {
       "figure_number": 2,
       "id": "fig02_rtf_distribution_384",
-      "title": "Figure 2 \u2014 All 384 candidate songs: real-time factor (RTF) distribution",
+      "heading": "Figure 2 — All 384 candidate songs: real-time factor (RTF) distribution",
       "question": "How is RTF distributed across all 384 candidate generations?",
       "png": "analysis/f11_v16/figures/fig02_rtf_distribution_384.png",
       "svg": "analysis/f11_v16/figures/fig02_rtf_distribution_384.svg",
@@ -134,7 +134,7 @@
     {
       "figure_number": 3,
       "id": "fig03_rtf_by_language",
-      "title": "Figure 3 \u2014 Chinese vs English RTF distribution (all 384 candidates)",
+      "heading": "Figure 3 — Chinese vs English RTF distribution (all 384 candidates)",
       "question": "How does the RTF distribution differ between Chinese and English candidate songs?",
       "png": "analysis/f11_v16/figures/fig03_rtf_by_language.png",
       "svg": "analysis/f11_v16/figures/fig03_rtf_by_language.svg",
@@ -176,7 +176,7 @@
     {
       "figure_number": 4,
       "id": "fig04_stage_time_composition",
-      "title": "Figure 4 \u2014 Time composition across 384 songs: ABC, Semantic, NAR, VAE and other",
+      "heading": "Figure 4 — Time composition across 384 songs: ABC, Semantic, NAR, VAE and other",
       "question": "How is the 384-song client wall time composed across ABC, Semantic, NAR and VAE stages?",
       "png": "analysis/f11_v16/figures/fig04_stage_time_composition.png",
       "svg": "analysis/f11_v16/figures/fig04_stage_time_composition.svg",
@@ -210,7 +210,7 @@
     {
       "figure_number": 5,
       "id": "fig05_graph_capture_replay_accounting",
-      "title": "Figure 5 \u2014 HIP Graph capture / replay accounting: warmup-excluded headline",
+      "heading": "Figure 5 — HIP Graph capture / replay accounting: warmup-excluded headline",
       "question": "How do the 19 graph-audited requests break down into AR/NAR replays, captures and cache events after excluding the warmup?",
       "png": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.png",
       "svg": "analysis/f11_v16/figures/fig05_graph_capture_replay_accounting.svg",
@@ -235,7 +235,7 @@
         "event_count": 45284
       },
       "units": "counts; percentage not used; warmup-inclusive and warmup-excluded labelled",
-      "error_bars": "not applicable \u2014 exact counts from 45,284 hook events; no sampling interval",
+      "error_bars": "not applicable — exact counts from 45,284 hook events; no sampling interval",
       "evaluator_identity": "source-level in-worker graph_audit hook (digest c090b684..., worker pid 567494); recomputed from GRAPH_REPLAY_EVENTS.jsonl (sha256 fd94fa63...); not hardware counters/rocprof",
       "sources": [
         "F/analysis/f08_v16/GRAPH_RECOMPUTE_V16.json",
@@ -253,7 +253,7 @@
     {
       "figure_number": 6,
       "id": "fig06_int8_h128_quantization_flow",
-      "title": "Figure 6 \u2014 INT8 H128 fused activation-quantization flow: B0 / B1 / B2 round-path differences",
+      "heading": "Figure 6 — INT8 H128 fused activation-quantization flow: B0 / B1 / B2 round-path differences",
       "question": "What does the fused INT8 H128 activation-quantization flow look like, and where exactly do the B0/B1/B2 paths round to BF16?",
       "png": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.png",
       "svg": "analysis/f11_v16/figures/fig06_int8_h128_quantization_flow.svg",
@@ -276,7 +276,7 @@
         "replay_steps": 9435
       },
       "units": "diagram + counts; code mismatch (codes); relative L2 (dimensionless)",
-      "error_bars": "not applicable \u2014 diagram; quoted min/max from JSON; dynamic per-instruction v_dot4 count NOT MEASURED",
+      "error_bars": "not applicable — diagram; quoted min/max from JSON; dynamic per-instruction v_dot4 count NOT MEASURED",
       "evaluator_identity": "GPU kernel verification on AMD Radeon RX 7900 XTX (gfx1100), ROCm 10.1.0, torch 2.14.0+rocm10.1.0; independent CPU R_oracle; no LLM/ASR evaluator",
       "sources": [
         "F/analysis/f01_v16/F01_B1_SUMMARY.json",
@@ -297,7 +297,7 @@
     {
       "figure_number": 7,
       "id": "fig07_numeric_performance_comparison",
-      "title": "Figure 7 \u2014 R_legacy / R_exact / R_oracle / B0 / B1 / B2: numeric qualification and performance comparison",
+      "heading": "Figure 7 — R_legacy / R_exact / R_oracle / B0 / B1 / B2: numeric qualification and performance comparison",
       "question": "Which comparisons pass the frozen numeric gates, and are B1/B2 performance regressions?",
       "png": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.png",
       "svg": "analysis/f11_v16/figures/fig07_numeric_performance_comparison.svg",
@@ -327,7 +327,7 @@
         "interleaved_rounds": 45
       },
       "units": "gates: probability/dimensionless; latency: us per quantize_act_h128 launch and ms per AR step",
-      "error_bars": "interleaved microbench: median with p10\u2013p90 error bars over 45 rounds; numeric gates are deterministic (no CI)",
+      "error_bars": "interleaved microbench: median with p10–p90 error bars over 45 rounds; numeric gates are deterministic (no CI)",
       "evaluator_identity": "kernel verification harness on AMD Radeon RX 7900 XTX (gfx1100), ROCm 10.1.0, torch 2.14.0+rocm10.1.0 + independent CPU R_oracle; no LLM/ASR evaluator",
       "sources": [
         "F/analysis/f01_v16/F01_B1_SUMMARY.json",
@@ -354,7 +354,7 @@
     {
       "figure_number": 8,
       "id": "fig08_forced_replay_error_vs_position",
-      "title": "Figure 8 \u2014 Forced replay error vs token position: R_exact vs B0 on the frozen 9,435-step sequence",
+      "heading": "Figure 8 — Forced replay error vs token position: R_exact vs B0 on the frozen 9,435-step sequence",
       "question": "How does the forced-replay logit error grow with token position, and where are the first nonzero logit diff and first strict top1 mismatch?",
       "png": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.png",
       "svg": "analysis/f11_v16/figures/fig08_forced_replay_error_vs_position.svg",
@@ -378,7 +378,7 @@
         "windows_1024": 10
       },
       "units": "relative L2 (dimensionless); strict top1 agreement (%)",
-      "error_bars": "no sampling CI \u2014 deterministic census over 9,435 steps; 1024-step window summaries and frozen threshold lines",
+      "error_bars": "no sampling CI — deterministic census over 9,435 steps; 1024-step window summaries and frozen threshold lines",
       "evaluator_identity": "deterministic logits comparison (strict canonical np.argmax on full 184,704-vocab float32 row); reference R_exact; no LLM/ASR evaluator",
       "sources": [
         "F/analysis/f02_v16/compare_R_B0.csv",
@@ -389,7 +389,7 @@
       "notes": [
         "n=9,435 steps; strict top1 agreement 0.977424 (213 mismatches), first strict mismatch step 728; first nonzero logit diff step 27",
         "210 is a legacy top_rows/argpartition tie-order artifact with agreement 0.961738 (361 mismatches), NOT a strict top1 divergence",
-        "relative L2 mean 0.008169, median 0.006754, P95 0.017641, max 0.059733 at step 1,351; max |\u0394logit| 0.796875",
+        "relative L2 mean 0.008169, median 0.006754, P95 0.017641, max 0.059733 at step 1,351; max |Δlogit| 0.796875",
         "tie audit: max-value equal 5,601/9,435; 105 strict mismatches equal-max; tie-aware 0.988553 still <0.99; R_exact vs B1 = 0/1.0 all steps"
       ],
       "caption": "Figure 8. Forced replay error vs token position (R_exact vs B0, n=9,435 steps): strict top1 0.977424 (213 mismatches), relative L2 mean 0.008169, P95 0.017641, max 0.059733; first nonzero logit diff step 27, first strict top1 mismatch step 728; step 210 is a legacy top_rows tie artifact (0.961738 / 361, NOT strict).",
@@ -398,7 +398,7 @@
     {
       "figure_number": 9,
       "id": "fig09_vae_numerics_thresholds",
-      "title": "Figure 9 \u2014 VAE numerics: V1 vs V0 on the same latent bytes against inherited thresholds \u2014 51/51 PASS",
+      "heading": "Figure 9 — VAE numerics: V1 vs V0 on the same latent bytes against inherited thresholds — 51/51 PASS",
       "question": "Does V1 fast-path VAE reproduce V0 outputs within the inherited numeric thresholds, and is bit-level identity claimed?",
       "png": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.png",
       "svg": "analysis/f11_v16/figures/fig09_vae_numerics_thresholds.svg",
@@ -422,20 +422,20 @@
         "pass": 51,
         "threshold_metrics": 8
       },
-      "units": "8 numeric metric units; worst normalized margin = value/limit or limit/value (\u22641 = PASS)",
-      "error_bars": "not applicable \u2014 deterministic census of 51 inputs; no sampling interval",
-      "evaluator_identity": "deterministic VAE numeric comparison V1 vs V0 on identical latent bytes; no LLM/ASR evaluator; thresholds inherited verbatim from v1.4 vae_tolerance.json sha256 87a29d\u2026",
+      "units": "8 numeric metric units; worst normalized margin = value/limit or limit/value (≤1 = PASS)",
+      "error_bars": "not applicable — deterministic census of 51 inputs; no sampling interval",
+      "evaluator_identity": "deterministic VAE numeric comparison V1 vs V0 on identical latent bytes; no LLM/ASR evaluator; thresholds inherited verbatim from v1.4 vae_tolerance.json sha256 87a29d…",
       "sources": [
         "F/analysis/f04_vae_v16/VAE_NUMERICS_V16.json",
         "F/analysis/f04_vae_v16/VAE_BOUNDARY_TESTS_V16.json",
         "F/analysis/f04_vae_v16/V16_F04_SUMMARY.json",
         "F/V16_F04_VAE_REPORT.md",
-        "v1.4 environment/vae_tolerance.json (sha256 87a29d\u2026)"
+        "v1.4 environment/vae_tolerance.json (sha256 87a29d…)"
       ],
       "notes": [
         "51/51 inputs pass all 8 inherited numeric gates (48 real + 3 boundary 1023/1024/1025)",
-        "worst normalized gate = SNR 0.733 (109.11 dB vs \u226580, B_p092_c1); next max_abs_error 0.382 (1.908e-4 vs \u22645e-4, B_p090_c0)",
-        "PCM24 bit-equal 0/51 and FP32 bit-equal 0/51; PCM24 mismatch fraction median 0.651 (0.457\u20130.742); max |LSB24| 1600",
+        "worst normalized gate = SNR 0.733 (109.11 dB vs ≥80, B_p092_c1); next max_abs_error 0.382 (1.908e-4 vs ≤5e-4, B_p090_c0)",
+        "PCM24 bit-equal 0/51 and FP32 bit-equal 0/51; PCM24 mismatch fraction median 0.651 (0.457–0.742); max |LSB24| 1600",
         "VAE_NUMERICS=PASS but VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN because inherited pcm24_rule is not satisfied"
       ],
       "caption": "Figure 9. VAE numerics: V1 vs V0 on identical latent bytes, n=51 (48 real + boundary 1023/1024/1025). All 51 pass the 8 inherited numeric gates; worst normalized gate SNR 0.733 (109.11 dB vs >=80, B_p092_c1). PCM24 bit-equal 0/51. VAE_NUMERICS=PASS; VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN (inherited pcm24_rule not satisfied).",
@@ -444,7 +444,7 @@
     {
       "figure_number": 10,
       "id": "fig10_vae_timing_speedup",
-      "title": "Figure 10 \u2014 VAE timing and repeatability: V1 fast path vs V0 default on 48 real latents (14.60\u00d7 steady-state speedup)",
+      "heading": "Figure 10 — VAE timing and repeatability: V1 fast path vs V0 default on 48 real latents (14.60× steady-state speedup)",
       "question": "How large is the V1 speedup over V0 across the 48 real latents and boundary cases, and is repeatability established?",
       "png": "analysis/f11_v16/figures/fig10_vae_timing_speedup.png",
       "svg": "analysis/f11_v16/figures/fig10_vae_timing_speedup.svg",
@@ -466,10 +466,10 @@
         "prompts": 24,
         "boundary_cases": 3,
         "repeatability_inputs": 51,
-        "steady_calls_per_latent": "5\u20136"
+        "steady_calls_per_latent": "5–6"
       },
-      "units": "seconds per VAE decode; speedup \u00d7; percent coverage",
-      "error_bars": "no confidence interval \u2014 medians of repeated steady calls; spread shown as min\u2013max and histogram",
+      "units": "seconds per VAE decode; speedup ×; percent coverage",
+      "error_bars": "no confidence interval — medians of repeated steady calls; spread shown as min–max and histogram",
       "evaluator_identity": "VAE GPU decode timing (no LLM/ASR evaluator); V0 default vs V1 fast path; timing from VAE_TIMING_RAW_V16.csv (621 rows)",
       "sources": [
         "F/analysis/f04_vae_v16/VAE_TIMING_RAW_V16.csv",
@@ -479,10 +479,10 @@
         "F/V16_F04_VAE_REPORT.md"
       ],
       "notes": [
-        "48 real latents (24 prompts \u00d7 c0,c1; audio 10,688.7 s): V0 1,644.7 s \u2192 V1 112.6 s, ratio-of-sums 14.60\u00d7; paired median 14.59\u00d7 (14.41\u201315.25\u00d7)",
-        "first-call sums: V0 3,529.3 s \u2192 V1 156.2 s; boundary 1023/1024/1025: 6.17/6.16/6.26 s \u2192 0.414/0.415/0.432 s",
-        "VAE_REPEATABILITY=PASS_WITH_DEVIATION: V1 two-process \u00d7 5 steady 51/51; V0 two-process coverage only 17/51 (34/51 single-process)",
-        "V0 all inputs \u22655 steady; V0 start1 within-rep 43/43; new40 40/40; V1 cold==steady start1 51/51; V0 anchors 8/8"
+        "48 real latents (24 prompts × c0,c1; audio 10,688.7 s): V0 1,644.7 s → V1 112.6 s, ratio-of-sums 14.60×; paired median 14.59× (14.41–15.25×)",
+        "first-call sums: V0 3,529.3 s → V1 156.2 s; boundary 1023/1024/1025: 6.17/6.16/6.26 s → 0.414/0.415/0.432 s",
+        "VAE_REPEATABILITY=PASS_WITH_DEVIATION: V1 two-process × 5 steady 51/51; V0 two-process coverage only 17/51 (34/51 single-process)",
+        "V0 all inputs ≥5 steady; V0 start1 within-rep 43/43; new40 40/40; V1 cold==steady start1 51/51; V0 anchors 8/8"
       ],
       "caption": "Figure 10. VAE timing and repeatability, n=48 real latents (24 prompts x c0,c1; 10,688.7 s audio). V0 1,644.7 s -> V1 112.6 s, ratio-of-sums 14.60x; paired median 14.59x (14.41-15.25x); first-call sums 3,529.3 -> 156.2 s. VAE_REPEATABILITY=PASS_WITH_DEVIATION: V1 two-process 51/51, V0 two-process 17/51.",
       "caveat": "VAE decode timing only (not end-to-end); per-latent steady medians; V0 two-process only 17/51 (34 single-process) is a declared deviation; boundary/cold not in sums; v1.5 14.83x is not this v1.6 estimate."
@@ -490,7 +490,7 @@
     {
       "figure_number": 11,
       "id": "fig11_vae_quality_winner_stability",
-      "title": "Figure 11 \u2014 VAE quality and winner stability: complete 4-arm V0/V1 comparison over 24 prompts (native and fallback PER)",
+      "heading": "Figure 11 — VAE quality and winner stability: complete 4-arm V0/V1 comparison over 24 prompts (native and fallback PER)",
       "question": "Do V1 and V0 produce quality-equivalent candidates and stable winners across the complete 4-arm evaluation?",
       "png": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.png",
       "svg": "analysis/f11_v16/figures/fig11_vae_quality_winner_stability.svg",
@@ -516,7 +516,7 @@
         "fallback_flips": 6
       },
       "units": "PER percentage points (pp); SongBench / MuQ-MuLan / AllMusicCaps deltas; counts",
-      "error_bars": "no sampling CI \u2014 complete 24\u00d74 paired design; 4 ASR repeats per arm; within-arm self-repeat noise 0.00 pp",
+      "error_bars": "no sampling CI — complete 24×4 paired design; 4 ASR repeats per arm; within-arm self-repeat noise 0.00 pp",
       "evaluator_identity": "formal Native ROCm vLLM PER + historical Transformers fallback PER (4 ASR repeats) + SongBench/MuQ-MuLan/AllMusicCaps; no LLM-judge; V1 identity 48/48 against v1.4 formal audio",
       "sources": [
         "F/analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json",
@@ -525,11 +525,11 @@
         "F/V16_F04_VAE_REPORT.md"
       ],
       "notes": [
-        "24 prompts \u00d7 2 candidates \u00d7 2 variants = 96/96 arms complete; VAE_COMPLETE_PAIRING=PASS",
-        "native PER mean \u0394(V0\u2212V1) +0.11 pp (median 0, range \u22121.83\u2026+5.26); 1/24 winner flip (prompt 12; new 4/4 truncation B_p012_c1)",
-        "fallback PER mean \u22124.05 pp (median 0, range \u2212587.32\u2026+401.05); 6/24 flips (71,75,103,105,114,149); new truncation B_p071_c0; resolved B_p105_c0, B_p164_c0",
-        "4-metric mean \u0394: SongBench +0.00059, MuQ-MuLan \u22120.00012, AllMusicCaps \u22120.00008; V1 identity 48/48; self-repeat noise 0.00 pp",
-        "VAE_WINNER_STABILITY=NOT_CLEAN; VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN \u2014 do not claim clean qualification"
+        "24 prompts × 2 candidates × 2 variants = 96/96 arms complete; VAE_COMPLETE_PAIRING=PASS",
+        "native PER mean Δ(V0−V1) +0.11 pp (median 0, range −1.83…+5.26); 1/24 winner flip (prompt 12; new 4/4 truncation B_p012_c1)",
+        "fallback PER mean −4.05 pp (median 0, range −587.32…+401.05); 6/24 flips (71,75,103,105,114,149); new truncation B_p071_c0; resolved B_p105_c0, B_p164_c0",
+        "4-metric mean Δ: SongBench +0.00059, MuQ-MuLan −0.00012, AllMusicCaps −0.00008; V1 identity 48/48; self-repeat noise 0.00 pp",
+        "VAE_WINNER_STABILITY=NOT_CLEAN; VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN — do not claim clean qualification"
       ],
       "caption": "Figure 11. VAE quality and winner stability, 24 prompts x {c0,c1} x {V0,V1} = 96/96 arms. Native PER mean delta(V0-V1) +0.11 pp, 1/24 winner flip (prompt 12); fallback PER mean -4.05 pp, 6/24 flips. VAE_COMPLETE_PAIRING=PASS; VAE_WINNER_STABILITY=NOT_CLEAN; V1 identity to v1.4 formal audio 48/48.",
       "caveat": "Fallback PER is non-deterministic across runs/batches and must not be mixed with native PER; winner flips are beyond 0.00 pp self-noise; VAE_WINNER_STABILITY=NOT_CLEAN (not a pass)."
@@ -537,7 +537,7 @@
     {
       "figure_number": 12,
       "id": "fig12_wsb_four_metric_aggregates",
-      "title": "Figure 12 \u2014 WildSongBench four-metric aggregates with 95% confidence intervals (v1.5 native-PER dataset)",
+      "heading": "Figure 12 — WildSongBench four-metric aggregates with 95% confidence intervals (v1.5 native-PER dataset)",
       "question": "What are the four formal metric aggregates (all 384 candidates and selected 192) and their 95% confidence intervals?",
       "png": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.png",
       "svg": "analysis/f11_v16/figures/fig12_wsb_four_metric_aggregates.svg",

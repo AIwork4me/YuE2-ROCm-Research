@@ -1,5 +1,8 @@
 # REPRODUCE (v1.6 FINAL) — paths, commands, data availability, costs
 
+> [公开复核说明](PUBLIC_REVIEW_ZH.md) · [中文工程稿](BLOG_DRAFT_ZH.md) · [当前验收](FINAL_ACCEPTANCE.json) · [复验回执](REMOTE_VERIFICATION.json)
+> The 2026-12-27 freeze describes the GPU experiment. Public file hashes and CPU verification are versioned separately. Use the linked review for scope and read-only commands.
+
 **Status: FINAL / FROZEN (2026-12-27T21:50:00Z) — F04 (VAE), F05 (ASR), F06 (native anomaly audit) and F07 (R/B ablation) are integrated; F09/F12 finalization is complete.** This guide covers the completed v1.6 evidence (F01/F02/F03/F04/F05/F06/F07/F08/F10/F11 figures), the inherited v1.5 native-PER baseline, and the final acceptance/publication records.
 
 **Final gate state (`FINAL_ACCEPTANCE.json`; 23 gates):** 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT. `BLOG_CLAIMS_AUDITED=PASS`; `GITHUB_PUBLISHED=PASS`; `REMOTE_VERIFIED=PASS`; no IN_PROGRESS/PENDING.
@@ -11,7 +14,7 @@
 - **Final freeze:** 2026-12-27T21:50:00Z; content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387. **Gate source:** `F/FINAL_ACCEPTANCE.json` (snapshot 2026-12-27T21:22:42Z); per-family verdicts: F04 §0, F06 verdict JSON, GATE_VERDICTS_F05.json, V16_F07_VERDICT.json.
 
 ```bash
-Q=/home/rocm/yue2-int8-blog-1.4/repo/research/yue2-int8-blog/qualification-v1.1
+Q="$(git rev-parse --show-toplevel)/research/yue2-int8-blog/qualification-v1.1"
 F=$Q/execution-v1.6/rx7900xtx-blog-final
 E=$Q/execution-v1.5/rx7900xtx-final-qualification
 D=$Q/execution-v1.4/rx7900xtx-wsl2-int8-only
@@ -27,7 +30,9 @@ D/E are read-only history — do not write there. All new outputs belong under F
 - **CPU-only:** F10 repairs/validator/tests, F08 recompute, F01 oracle math (R_oracle/reference validation) on the saved captures, F02 compare scripts, F04 summary/quality analysis (after captures exist), F05 analysis/validation tables and feature test (after raw results exist), F06 frozen-input audit/findings/report (after sensitivity jobs), F07 analysis/replay/report, F11 figures.
 - **GPU required:** B1/B2 build/load/dispatch, quant capture, forced replay, repeatability/diag captures, microbenchmarks, F04 VAE V0/V1 decode + quality evaluation, F05 ASR stages R/E/B/V/A/A8, F06 E0 replay + sensitivity arms, F07 R/B ablation + fixed-trajectory replay.
 
-## 1. Fast CPU checks (no GPU)
+## 1. CPU checks
+
+Run the read-only commands in [the public review](PUBLIC_REVIEW_ZH.md) first. Original repair and regeneration commands below require a disposable private copy and original inputs. They may change files covered by the manifest.
 
 ### 1.1 F10 repair + independent validator + tests (pure Python 3.12)
 
@@ -35,7 +40,7 @@ D/E are read-only history — do not write there. All new outputs belong under F
 cd $F
 python3 scripts/v16_f10_repair_winner_changes.py
 python3 scripts/v16_f10_rtf_recompute.py
-python3 scripts/v16_independent_recompute.py
+python3 scripts/v16_independent_recompute.py --out /tmp/yue2-independent.json
 python3 tests/test_v16_f10_metrics.py -v
 python3 scripts/v16_f10_build_summary.py
 # or: bash scripts/v16_f10_run_all.sh   (idempotent; uses pre-repair backups)
@@ -49,10 +54,10 @@ Inputs (hashes in `V16_F10_REPORT.md` §1): `candidate_scores_B.csv` 58b7a00c…
 
 ```bash
 cd $F
-python3 analysis/f08_v16/f08_recompute.py     # -> analysis/f08_v16/GRAPH_RECOMPUTE_V16.json
+python3 analysis/f08_v16/f08_recompute.py --check
 ```
 
-Expected: warmup-excluded 18 requests / 42,547 AR / 1,152 NAR; all-events 19 / 43,701 / 1,216; topk 51/51; per-request reconciliation 19/19; 0 mismatch. Input `GRAPH_REPLAY_EVENTS.jsonl` sha256 fd94fa63… (45,284 lines), `GRAPH_REQUEST_RECONCILIATION.csv` sha256 d1cc04a3….
+Expected: warmup-excluded 18 requests / 42,547 AR / 1,152 NAR; all-events 19 / 43,701 / 1,216; topk 51/51; per-request reconciliation 19/19; 0 mismatch. See [public gzip export and new SHA](PUBLIC_REVIEW_ZH.md). Original `GRAPH_REPLAY_EVENTS.jsonl` sha256 fd94fa63… (45,284 lines), `GRAPH_REQUEST_RECONCILIATION.csv` sha256 d1cc04a3….
 
 ### 1.3 F01 oracle checks (CPU; saved captures)
 
@@ -127,9 +132,10 @@ See `V16_F05_ASR_REPORT.md` §10. Artifacts: `analysis/f05_v16/ANALYSIS_SUMMARY.
 
 ```bash
 cd $F
-python3 scripts/v16_f07_analysis.py        # V16_F07_PAIRS.csv / V16_F07_CI.json
-python3 scripts/v16_f07_replay_analysis.py # V16_F07_REPLAY.json / csv
-python3 scripts/v16_f07_report.py          # V16_F07_ABLATION_REPORT.md
+python3 scripts/v16_f07_analysis.py        # check 76 pairs and confidence intervals
+python3 scripts/v16_f07_replay_analysis.py --check
+python3 scripts/v16_natural_rtf.py --check
+# Regenerate the report only in a private copy with the original session logs.
 ```
 
 See `V16_F07_ABLATION_REPORT.md` §12. Artifacts: `analysis/f07_v16/V16_F07_RAW.jsonl`, `V16_F07_PAIRS.csv`, `V16_F07_CI.json`, `V16_F07_REPLAY.json/.csv`, `V16_F07_VERDICT.json`, `V16_F07_DEVIATIONS_AND_INCIDENTS.json`, `PREREGISTRATION_V16_F07.json`, `slot_plan.json`, `trajectories.json`. Expected: 76 pairs / 152 rows; fixed 1024/2048/4096 clear, natural includes 1.0, overall 1.1164×, replay 1.2115×; dispatch 152/152; bootstrap seed 160726 deterministic.
@@ -214,7 +220,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 ## 4. F09 / F12 finalization — COMPLETE (no new evidence commands)
 
-- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1387; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
+- All evidence workstreams F00–F07, F08, F10, F11 figures are delivered. F09 `FINAL_ACCEPTANCE.json` and F12 publication/remote verification are complete: content anchor `d8dde012e489b87d26f89a363805cd456e5b61f3`; PR #58; manifest entries 1395; `REMOTE_VERIFICATION.json`; FINAL_FREEZE_DATE 2026-12-27T21:50:00Z.
 - `MISSION_STATUS.json` v3 (provisional:false), `SCOREBOARD.md` and `FINAL_ACCEPTANCE.json` agree on the final 23 gates. `BLOG_CLAIMS_AUDITED=PASS`, `GITHUB_PUBLISHED=PASS`, `REMOTE_VERIFIED=PASS`.
 - Final gate state: 17 PASS / 2 PASS_WITH_SCOPE / 1 PASS_WITH_DEVIATION / 1 FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY / 1 NOT_CLEAN / 1 F06_V16_COMPLETE_NO_EVALUATOR_DEFECT = 23. `INT8_PRODUCTION_PERFORMANCE=PASS_WITH_SCOPE` accepted; six final judgements: `ENGINEERING_BLOG_READY=YES_WITH_SCOPE`, `FOUR_METRIC_SCIENTIFIC_VALIDATION=PASS_WITH_SCOPE`, `INT8_NUMERICAL_QUALIFICATION=NO_GO`, `VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`, `AMD_EDITORIAL_REVIEW_READY=NO`, `FULL_FIVE_METRIC_WSB=NOT_COMPLETED`.
 
@@ -233,7 +239,7 @@ Jobs were submitted through `state-v16/bin/v16q submit --priority 300 --script F
 
 - Do not publish raw transcripts, lyrics, audio, weights, tokens, or secrets. Store transcript hash/length and counts; the per-candidate quality values are aggregate numbers only.
 - Public package: reports, summary JSON/CSV, scripts, manifests and sha256 lists. Local-only data is referenced by hash/size, not redistributed.
-- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are rebuilt for v1.6 at the final anchor (manifest entries 1387; `MANIFEST_SHA256` recorded in REMOTE_VERIFICATION.json.manifest_sha256). `REMOTE_VERIFIED=PASS` via `REMOTE_VERIFICATION.json` (expected_sha `REMOTE_VERIFICATION.json.expected_sha`).
+- `F/MANIFEST_SHA256.txt` and `F/PUBLICATION_MANIFEST.json` are rebuilt for v1.6 at the final anchor (manifest entries 1395; `MANIFEST_SHA256` recorded in REMOTE_VERIFICATION.json.manifest_sha256). `REMOTE_VERIFIED=PASS` via `REMOTE_VERIFICATION.json` (expected_sha `REMOTE_VERIFICATION.json.expected_sha`).
 
 ## 7. Known gotchas from the completed work
 

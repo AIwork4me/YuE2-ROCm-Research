@@ -24,6 +24,7 @@ import json
 import math
 import statistics
 import time
+import argparse
 from pathlib import Path
 
 F_DEFAULT = Path(__file__).resolve().parents[1]
@@ -31,7 +32,7 @@ F_DEFAULT = Path(__file__).resolve().parents[1]
 EXPECTED_INPUT_SHA = {
     "candidate_scores_B.csv": "58b7a00cb9413dc5584d7304a1e4810274475bb4bfc88354e4ff7f458d72f551",
     "selected_192_B.csv": "4a45a0293db63285538235efcc3a5fa473b37507197a3b3fd70ff8cb58235cde",
-    "asr_repeats_native_B.jsonl": "51c00f91c285b3704e799590d06231b11a0408bc7058797de8c7afd1199c8733",
+    "asr_repeats_native_B.jsonl": "2a7c5794822b582bf5699a04906adf4dfd44350baa1120246fc660e7734c9f04",
     "metric_results_B.jsonl": "f466504b32e3591f10cbdcae614052fcc0d42b255991b732679e99c47bb9ae85",
     "generation_runs_B.jsonl": "5d2bfb541f635661349d55c2c0f8bf75c791dc76f9508957b17271c6f2d624c9",
     "v14_fallback_inherited/candidate_scores_B.csv": "70aa37886e1f29818d87732653df99a1e74df5911d6bbceaa4ab85cc30b1b483",
@@ -79,6 +80,9 @@ def close(a, b, tol=1e-12):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, help="Use a temporary destination to keep the frozen tree clean")
+    args = parser.parse_args()
     F = F_DEFAULT
     outdir = F / "analysis" / "f10_v16"
     outdir.mkdir(parents=True, exist_ok=True)
@@ -457,7 +461,7 @@ def main():
         "outputs": {"this_report": "analysis/f10_v16/INDEPENDENT_RECOMPUTE_V16.json"},
         "commands": "python3 F/scripts/v16_independent_recompute.py",
     }
-    out_path = outdir / "INDEPENDENT_RECOMPUTE_V16.json"
+    out_path = args.out or outdir / "INDEPENDENT_RECOMPUTE_V16.json"
     out_path.write_text(json.dumps(doc, indent=2) + chr(10))
 
     print(json.dumps({"verdict": doc["verdict"], "n_errors": n_errors, "errors": errors[:20],
