@@ -1,0 +1,1375 @@
+{
+ "schema": "yue2-r3-windows-platform-baseline/1",
+ "recorded_utc": "2026-12-28T00:05:30Z",
+ "rule": "PASS only if every fresh process passes every check in every repetition (no process selection)",
+ "processes_per_cell": 8,
+ "reps_per_process": 30,
+ "cells": {
+  "win-A-2.12.0-rocm7.14.1/plain": {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "processes": 8,
+   "reps": 30,
+   "processes_all_passed": 8,
+   "verdict": "PASS",
+   "reliable_tests": [
+    "argmax_151936",
+    "argmax_152064",
+    "argmax_f32_exact_151936",
+    "argmax_f32_exact_152064",
+    "cast_bf16_to_f32",
+    "cast_ceil_div_long_chunk_num",
+    "cast_f32_to_bf16",
+    "cast_f32_to_int64",
+    "cast_int32_to_int64",
+    "cast_int64_to_f32",
+    "cast_int64_to_f32_rope_positions",
+    "cast_int64_to_int32",
+    "conv_bf16_aten_native",
+    "conv_bf16_aten_native_480ch",
+    "conv_bf16_miopen",
+    "deterministic_topk_router_3000x128",
+    "device_copy_roundtrip_bfloat16",
+    "device_copy_roundtrip_bool",
+    "device_copy_roundtrip_float16",
+    "device_copy_roundtrip_float32",
+    "device_copy_roundtrip_float64",
+    "device_copy_roundtrip_int16",
+    "device_copy_roundtrip_int32",
+    "device_copy_roundtrip_int64",
+    "device_copy_roundtrip_int8",
+    "device_copy_roundtrip_uint8",
+    "expert_stream_pageable_copy_then_gemm",
+    "expert_stream_stage_bits_exact",
+    "gemm_bf16_1x2048x5120",
+    "gemm_bf16_2078x2048x5120",
+    "gemm_bf16_lmhead_1x2048x151936",
+    "gemm_bf16_lmhead_1x2048x152064",
+    "index_add_8x2048_bf16_300adds_vs_f32acc",
+    "index_add_bf16_moe_pattern_8experts",
+    "index_add_f32_8x512_exact",
+    "lmhead_argmax_greedy_token_151936",
+    "lmhead_argmax_greedy_token_152064",
+    "lmhead_top5_151936",
+    "lmhead_top5_152064",
+    "mean_2048_f32",
+    "moe_deterministic_forward_bf16",
+    "moe_selected_experts_exact",
+    "one_hot_2078x8x128_bool",
+    "one_hot_expert_hit_nonzero",
+    "pad_sequence_bf16_122x100x128",
+    "pad_sequence_bool_122x13",
+    "pinned_copy_bits_exact",
+    "pinned_copy_then_gemm",
+    "rope_cos_bf16",
+    "rope_cos_f32",
+    "rope_sin_bf16",
+    "rope_sin_f32",
+    "sdpa_bf16_MATH_audio_tower_full",
+    "sdpa_bf16_MATH_thinker_decode_kv2078",
+    "sdpa_bf16_MATH_thinker_prefill_causal",
+    "slice_write_bf16_odd_width_101",
+    "slice_write_bf16_odd_width_13",
+    "slice_write_bf16_odd_width_17",
+    "slice_write_bf16_odd_width_3",
+    "slice_write_bf16_odd_width_33",
+    "slice_write_bf16_odd_width_5",
+    "slice_write_bf16_odd_width_7",
+    "softmax_2078x128",
+    "softmax_f32_router_3000x128",
+    "sort_stable_2078x128_indices",
+    "sort_stable_2078x128_values",
+    "sum_12148_f32",
+    "sum_151936_f32",
+    "sum_151936_int64",
+    "sum_152064_f32",
+    "sum_152064_int64",
+    "sum_2078_f32",
+    "sum_448_f32",
+    "sum_64_f32",
+    "sum_bool_12148_feature_attention_mask",
+    "var_2048_f32"
+   ],
+   "unreliable_tests": {},
+   "skipped_tests": [],
+   "n_tests": 76,
+   "total_checks": 20640,
+   "total_failed_checks": 0,
+   "sdpa_backend_probe": {
+    "MATH": {
+     "all_ok": true,
+     "shapes": {
+      "thinker_prefill_causal": {
+       "rel_l2": 0.001597,
+       "ok": true
+      },
+      "audio_tower_full": {
+       "rel_l2": 0.001658,
+       "ok": true
+      },
+      "thinker_decode_kv2078": {
+       "rel_l2": 0.001617,
+       "ok": true
+      }
+     },
+     "error": null
+    },
+    "DEFAULT": {
+     "all_ok": false,
+     "shapes": {
+      "thinker_prefill_causal": {
+       "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+       "ok": false
+      }
+     },
+     "error": null
+    },
+    "FLASH_ATTENTION": {
+     "all_ok": false,
+     "shapes": {
+      "thinker_prefill_causal": {
+       "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+       "ok": false
+      }
+     },
+     "error": null
+    },
+    "EFFICIENT_ATTENTION": {
+     "all_ok": false,
+     "shapes": {
+      "thinker_prefill_causal": {
+       "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+       "ok": false
+      }
+     },
+     "error": null
+    }
+   },
+   "torch": "2.12.0+rocm7.14.1",
+   "hip": "7.14.60850",
+   "python": "3.13.16",
+   "gpu": "AMD Radeon(TM) 8060S Graphics",
+   "gcn_arch": "gfx1151",
+   "per_test": {
+    "argmax_151936": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "argmax_152064": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "argmax_f32_exact_151936": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "argmax_f32_exact_152064": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_bf16_to_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_ceil_div_long_chunk_num": {
+     "pass": 1440,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_f32_to_bf16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_f32_to_int64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_int32_to_int64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_int64_to_f32": {
+     "pass": 1440,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_int64_to_f32_rope_positions": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "cast_int64_to_int32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "conv_bf16_aten_native": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "conv_bf16_aten_native_480ch": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "conv_bf16_miopen": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "deterministic_topk_router_3000x128": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_bfloat16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_bool": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_float16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_float32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_float64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_int16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_int32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_int64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_int8": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "device_copy_roundtrip_uint8": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "expert_stream_pageable_copy_then_gemm": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "expert_stream_stage_bits_exact": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "gemm_bf16_1x2048x5120": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "gemm_bf16_2078x2048x5120": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "gemm_bf16_lmhead_1x2048x151936": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "gemm_bf16_lmhead_1x2048x152064": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "index_add_8x2048_bf16_300adds_vs_f32acc": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "index_add_bf16_moe_pattern_8experts": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "index_add_f32_8x512_exact": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "lmhead_argmax_greedy_token_151936": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "lmhead_argmax_greedy_token_152064": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "lmhead_top5_151936": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "lmhead_top5_152064": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "mean_2048_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "moe_deterministic_forward_bf16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "moe_selected_experts_exact": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "one_hot_2078x8x128_bool": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "one_hot_expert_hit_nonzero": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "pad_sequence_bf16_122x100x128": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "pad_sequence_bool_122x13": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "pinned_copy_bits_exact": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "pinned_copy_then_gemm": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "rope_cos_bf16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "rope_cos_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "rope_sin_bf16": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "rope_sin_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sdpa_bf16_MATH_audio_tower_full": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sdpa_bf16_MATH_thinker_decode_kv2078": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sdpa_bf16_MATH_thinker_prefill_causal": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_101": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_13": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_17": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_3": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_33": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_5": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "slice_write_bf16_odd_width_7": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "softmax_2078x128": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "softmax_f32_router_3000x128": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sort_stable_2078x128_indices": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sort_stable_2078x128_values": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_12148_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_151936_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_151936_int64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_152064_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_152064_int64": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_2078_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_448_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_64_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "sum_bool_12148_feature_attention_mask": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    },
+    "var_2048_f32": {
+     "pass": 240,
+     "fail": 0,
+     "skipped": 0,
+     "procs_failing": 0
+    }
+   }
+  }
+ },
+ "per_test": [
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "argmax_151936",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "argmax_152064",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "argmax_f32_exact_151936",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "argmax_f32_exact_152064",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_bf16_to_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_ceil_div_long_chunk_num",
+   "pass": 1440,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_f32_to_bf16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_f32_to_int64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_int32_to_int64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_int64_to_f32",
+   "pass": 1440,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_int64_to_f32_rope_positions",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "cast_int64_to_int32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "conv_bf16_aten_native",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "conv_bf16_aten_native_480ch",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "conv_bf16_miopen",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "deterministic_topk_router_3000x128",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_bfloat16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_bool",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_float16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_float32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_float64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_int16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_int32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_int64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_int8",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "device_copy_roundtrip_uint8",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "expert_stream_pageable_copy_then_gemm",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "expert_stream_stage_bits_exact",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "gemm_bf16_1x2048x5120",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "gemm_bf16_2078x2048x5120",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "gemm_bf16_lmhead_1x2048x151936",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "gemm_bf16_lmhead_1x2048x152064",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "index_add_8x2048_bf16_300adds_vs_f32acc",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "index_add_bf16_moe_pattern_8experts",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "index_add_f32_8x512_exact",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "lmhead_argmax_greedy_token_151936",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "lmhead_argmax_greedy_token_152064",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "lmhead_top5_151936",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "lmhead_top5_152064",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "mean_2048_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "moe_deterministic_forward_bf16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "moe_selected_experts_exact",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "one_hot_2078x8x128_bool",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "one_hot_expert_hit_nonzero",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "pad_sequence_bf16_122x100x128",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "pad_sequence_bool_122x13",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "pinned_copy_bits_exact",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "pinned_copy_then_gemm",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "rope_cos_bf16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "rope_cos_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "rope_sin_bf16",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "rope_sin_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sdpa_bf16_MATH_audio_tower_full",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sdpa_bf16_MATH_thinker_decode_kv2078",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sdpa_bf16_MATH_thinker_prefill_causal",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_101",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_13",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_17",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_3",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_33",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_5",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "slice_write_bf16_odd_width_7",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "softmax_2078x128",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "softmax_f32_router_3000x128",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sort_stable_2078x128_indices",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sort_stable_2078x128_values",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_12148_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_151936_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_151936_int64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_152064_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_152064_int64",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_2078_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_448_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_64_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "sum_bool_12148_feature_attention_mask",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  },
+  {
+   "env": "win-A-2.12.0-rocm7.14.1",
+   "variant": "plain",
+   "test": "var_2048_f32",
+   "pass": 240,
+   "fail": 0,
+   "skipped": 0,
+   "procs_failing": 0,
+   "status": "PASS"
+  }
+ ]
+}

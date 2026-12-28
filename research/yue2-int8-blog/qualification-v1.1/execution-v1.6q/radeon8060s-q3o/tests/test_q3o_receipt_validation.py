@@ -19,7 +19,18 @@ import q3o_receipt_validation as rv  # noqa: E402
 
 PROTOCOL = {"config": {"seed": 1234, "q3o": {"model": "q3o", "max_tokens": 1024, "temperature": 0.0}},
             "asset_hashes": {"models/q3o/model.safetensors": "de1b1b9f" * 4}, "code_files": {"wsb_eval.py": "efb89042" * 4}}
-ENGINES = {"ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID", "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID_DISK", "ROCM_PORTED_Q3O_SDPA_RESIDENT_V1"}
+ENGINES = {"ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID", "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID_DISK", "ROCM_PORTED_Q3O_SDPA_RESIDENT_V1",
+           "ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK", "ROCM_PORTED_Q3O_SDPA_WIN_R3+RESIDENT"}
+FP = "a" * 64  # runtime fingerprint sha256 of the (single) inference worker
+FULL_SAMPLES = 1943664  # frozen decoder: B_p020_c1 MP3 -> 1 943 664 samples (121.479 s)
+FULL_PCM = "3c08b62cd7fd40b264e7d32e6395c546e52b202d8e1545f0066236806fa0cf4b"
+WEIGHTS = {"vocal_timbre": 2, "vocal_gender": 2, "genre": 2, "mood": 2, "inst": 1, "tempo": 1, "key": 0}
+
+
+def _dimensions(score=4, weights=None):
+    weights = weights or WEIGHTS
+    return {d: {"score": score if weights[d] else None, "score_for_overall": score if weights[d] else 0, "invalid_score": False,
+                "weight": weights[d], "reason": "r", "weight_reason": "w"} for d in rv.DIMENSIONS}
 
 
 def _rows(n=384):
@@ -35,18 +46,26 @@ def _rows(n=384):
     return rows
 
 
-def _registry():
+def _registry(audio_lengths=False):
     rows = _rows()
     flac = {r["id"]: f"{int(r['audio_sha256'], 16) + 10**9:064x}" for r in rows}
-    return rows, flac, rv.build_registry(rows, flac, PROTOCOL)
+    al = None
+    if audio_lengths:
+        al = {rv.slot_id_of(r["prompt_index"], r["candidate_index"]): {"samples": FULL_SAMPLES, "pcm_sha256": FULL_PCM, "mp3_sha256": r["audio_sha256"], "seconds": FULL_SAMPLES / 16000} for r in rows}
+    return rows, flac, rv.build_registry(rows, flac, PROTOCOL, audio_lengths=al)
 
 
 def _receipt(row, **over):
-    q3o = {"overall_0_5": 4.0, "overall_0_1": 0.8, "weight_sum": 10.0, "invalid_score_count": 0, "judgement": {"Melody": {"score": 4}},
-           "engine_variant": "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1+HYBRID", "model_identity": rv.MODEL_IDENTITY,
-           "engine_metrics": {"prompt_tokens": 2078, "generated_tokens": 156, "input_samples": 1943664, "feature_frames": 12148, "input_audio_seconds": 121.479,
+    dims = _dimensions()
+    raw = {d: {"score": 4, "reason": "r"} for d in rv.DIMENSIONS if WEIGHTS[d]}
+    q3o = {"overall_0_5": 4.0, "overall_0_1": 0.8, "weight_sum": 10.0, "invalid_score_count": 0, "judgement": {"vocal_timbre": {"score": 4}},
+           "dimensions": dims, "raw_judgement": raw, "raw_weight_judgement": {d: {"weight": WEIGHTS[d]} for d in rv.DIMENSIONS},
+           "engine_variant": "ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK", "model_identity": rv.MODEL_IDENTITY,
+           "platform_canary_all_ok": True, "platform_canary": {"pre": {"all_ok": True}, "post": {"all_ok": True}, "all_ok": True},
+           "runtime_fingerprint_sha256": FP, "pcm_sha256": [FULL_PCM], "prompt_sha256": "b" * 64, "input_token_ids_sha256": "c" * 64,
+           "engine_metrics": {"prompt_tokens": 2078, "generated_tokens": 156, "input_samples": FULL_SAMPLES, "feature_frames": 12148, "input_audio_seconds": 121.479,
                               "finish_reason": "stop", "truncated": False, "full_audio_no_truncation": True, "seconds": 25.4, "vram_peak_alloc_gib": 43.6},
-           "input_samples": 1943664, "feature_frames": 12148, "input_audio_seconds": 121.479, "generated_tokens": 156, "finish_reason": "stop",
+           "input_samples": FULL_SAMPLES, "feature_frames": 12148, "input_audio_seconds": 121.479, "generated_tokens": 156, "finish_reason": "stop",
            "truncated": False, "full_audio_no_truncation": True, "vram_peak_alloc_gib": 43.6, "prompt_tokens": 2078, "seconds": 25.4}
     q3o.update(over.pop("q3o", {}))
     result = {"status": "complete", "scores": {"q3o": 4.0}, "q3o": q3o, "seconds": 25.5, "raw_decode": [], "weight_judgement": {"judgement": {}}}
@@ -230,6 +249,111 @@ def test_registry_missing_flac_fails_closed():
     flac.pop(rows[5]["id"])
     with pytest.raises(ValueError, match="missing/invalid FLAC"):
         rv.build_registry(rows, flac, PROTOCOL)
+
+
+# --------------------------------------------------------------------------- R3 §8 negatives (mission R3: all five MUST be refused)
+def _rehash(rec):
+    try:
+        rec["result_sha256"] = rv.object_hash(rec["result"])
+    except ValueError:
+        rec["result_sha256"] = "unhashable"
+
+
+def test_r3_missing_input_audio_seconds_is_refused():
+    reg, recs = _all_valid()
+    bad = next(iter(recs))
+    recs[bad]["result"]["q3o"].pop("input_audio_seconds"); _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["coverage_full"] is False and cov["valid_complete"] == 383
+    assert any("input_audio_seconds_missing" in r for r in cov["invalid"][bad])
+
+
+def test_r3_one_second_self_consistent_input_is_refused():
+    rows, flac, reg = _registry(audio_lengths=True)
+    recs = {r["id"]: _receipt(r) for r in rows}
+    bad = rows[9]["id"]
+    # every field is internally consistent for a 1-second excerpt; only the independent full-song length exposes it
+    recs[bad]["result"]["q3o"].update({"input_samples": 16000, "feature_frames": 100, "input_audio_seconds": 1.0, "pcm_sha256": ["d" * 64]})
+    recs[bad]["result"]["q3o"]["engine_metrics"].update({"input_samples": 16000, "feature_frames": 100, "input_audio_seconds": 1.0})
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["coverage_full"] is False and cov["valid_complete"] == 383
+    r = " ".join(cov["invalid"][bad])
+    assert "input_samples_not_full_song:16000" in r and "pcm_sha256_mismatch" in r
+    # without the excerpt trick the same registry accepts 384
+    recs[bad] = _receipt(rows[9])
+    assert _validate(recs, reg)["coverage_full"] is True
+
+
+def test_r3_illegal_dimension_score_minus99_is_refused():
+    reg, recs = _all_valid()
+    bad = next(iter(recs))
+    q = recs[bad]["result"]["q3o"]
+    q["dimensions"]["vocal_timbre"]["score"] = -99; q["dimensions"]["vocal_timbre"]["score_for_overall"] = -99
+    q["raw_judgement"]["vocal_timbre"]["score"] = -99
+    recs[bad]["result"]["scores"]["q3o"] = -99.0
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    r = " ".join(cov["invalid"][bad])
+    assert cov["coverage_full"] is False and "dimension_score_illegal:vocal_timbre:-99" in r and "score_out_of_range" in r
+    # the same -99 hidden behind a plausible total is still refused
+    reg, recs = _all_valid()
+    q = recs[bad]["result"]["q3o"]; q["dimensions"]["vocal_timbre"]["score"] = -99; q["dimensions"]["vocal_timbre"]["score_for_overall"] = 4
+    q["raw_judgement"]["vocal_timbre"]["score"] = -99; _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert "dimension_score_illegal:vocal_timbre:-99" in " ".join(cov["invalid"][bad])
+
+
+def test_r3_empty_judgement_is_refused():
+    reg, recs = _all_valid()
+    bad = next(iter(recs))
+    recs[bad]["result"]["q3o"]["raw_judgement"] = {}
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["coverage_full"] is False and any("judgement_empty_or_missing" in r for r in cov["invalid"][bad])
+    # and a judgement whose scores disagree with the recorded dimensions / total
+    reg, recs = _all_valid()
+    q = recs[bad]["result"]["q3o"]; q["raw_judgement"]["vocal_timbre"]["score"] = 1; _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert any("dimension_score_differs_from_raw_judgement" in r for r in cov["invalid"][bad])
+    reg, recs = _all_valid()
+    recs[bad]["result"]["q3o"]["dimensions"]["genre"]["score"] = 5; recs[bad]["result"]["q3o"]["dimensions"]["genre"]["score_for_overall"] = 5; _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert any("overall_not_reproducible_from_judgement" in r for r in cov["invalid"][bad])
+
+
+def test_r3_mixed_runtime_fingerprints_refuse_the_whole_set():
+    reg, recs = _all_valid()
+    ids = sorted(recs)
+    for i, rid in enumerate(ids):
+        if i % 2:
+            recs[rid]["result"]["q3o"]["runtime_fingerprint_sha256"] = "b" * 64; _rehash(recs[rid])
+    cov = _validate(recs, reg)
+    assert cov["coverage_full"] is False and cov["runtime_fingerprint_mixed"] is True and cov["valid_complete"] == 0
+    assert all("runtime_fingerprint_mixed" in " ".join(v) for v in cov["invalid"].values())
+    assert cov["runtime_fingerprints_seen"] == ["a" * 64, "b" * 64]
+    # a missing fingerprint is refused per receipt
+    reg, recs = _all_valid()
+    recs[ids[3]]["result"]["q3o"].pop("runtime_fingerprint_sha256"); _rehash(recs[ids[3]])
+    cov = _validate(recs, reg)
+    assert cov["valid_complete"] == 383 and any("runtime_fingerprint_sha256_missing" in r for r in cov["invalid"][ids[3]])
+
+
+def test_r3_failed_platform_canary_is_refused():
+    reg, recs = _all_valid()
+    bad = next(iter(recs))
+    recs[bad]["result"]["q3o"]["platform_canary_all_ok"] = False
+    recs[bad]["result"]["q3o"]["platform_canary"]["post"]["all_ok"] = False
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["valid_complete"] == 383 and any("platform_canary_all_ok:False" in r for r in cov["invalid"][bad])
+
+
+def test_r3_registry_requires_audio_lengths_for_every_slot():
+    rows, flac, _ = _registry()
+    al = {rv.slot_id_of(r["prompt_index"], r["candidate_index"]): {"samples": FULL_SAMPLES} for r in rows[:-1]}
+    with pytest.raises(ValueError, match="independent audio length"):
+        rv.build_registry(rows, flac, PROTOCOL, audio_lengths=al)
 
 
 if __name__ == "__main__":

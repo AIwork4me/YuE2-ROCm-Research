@@ -1,0 +1,744 @@
+{
+ "variant": "ROCM_PORTED_Q3O_SDPA_WIN_R3+RESIDENT",
+ "model_path": "C:\\Users\\<user>\\Desktop\\YuE2_AMD\\q3o_win\\model",
+ "dtype": "bfloat16",
+ "attn_implementation": "sdpa",
+ "enable_audio_output": false,
+ "routing_variant": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES",
+ "moe_blocks_patched": 48,
+ "thinker_param_count": 31719205488,
+ "hf_device_map": {
+  "thinker.audio_tower": "0",
+  "thinker.visual": "cpu",
+  "thinker.model.embed_tokens": "0",
+  "thinker.model.layers.0": "0",
+  "thinker.model.layers.1": "0",
+  "thinker.model.layers.2": "0",
+  "thinker.model.layers.3": "0",
+  "thinker.model.layers.4": "0",
+  "thinker.model.layers.5": "0",
+  "thinker.model.layers.6": "0",
+  "thinker.model.layers.7": "0",
+  "thinker.model.layers.8": "0",
+  "thinker.model.layers.9": "0",
+  "thinker.model.layers.10": "0",
+  "thinker.model.layers.11": "0",
+  "thinker.model.layers.12": "0",
+  "thinker.model.layers.13": "0",
+  "thinker.model.layers.14": "0",
+  "thinker.model.layers.15": "0",
+  "thinker.model.layers.16": "0",
+  "thinker.model.layers.17": "0",
+  "thinker.model.layers.18": "0",
+  "thinker.model.layers.19": "0",
+  "thinker.model.layers.20": "0",
+  "thinker.model.layers.21": "0",
+  "thinker.model.layers.22": "0",
+  "thinker.model.layers.23": "0",
+  "thinker.model.layers.24": "0",
+  "thinker.model.layers.25": "0",
+  "thinker.model.layers.26": "0",
+  "thinker.model.layers.27": "0",
+  "thinker.model.layers.28": "0",
+  "thinker.model.layers.29": "0",
+  "thinker.model.layers.30": "0",
+  "thinker.model.layers.31": "0",
+  "thinker.model.layers.32": "0",
+  "thinker.model.layers.33": "0",
+  "thinker.model.layers.34": "0",
+  "thinker.model.layers.35": "0",
+  "thinker.model.layers.36": "0",
+  "thinker.model.layers.37": "0",
+  "thinker.model.layers.38": "0",
+  "thinker.model.layers.39": "0",
+  "thinker.model.layers.40": "0",
+  "thinker.model.layers.41": "0",
+  "thinker.model.layers.42": "0",
+  "thinker.model.layers.43": "0",
+  "thinker.model.layers.44": "0",
+  "thinker.model.layers.45": "0",
+  "thinker.model.layers.46": "0",
+  "thinker.model.layers.47": "0",
+  "thinker.model.rotary_emb": "0",
+  "thinker.model.norm": "0",
+  "thinker.lm_head": "0"
+ },
+ "placement_receipt": {
+  "mode": "resident",
+  "resident_layers": 48,
+  "streamed_layer_count": 0,
+  "reserve_gib": 8.0,
+  "per_layer_expert_bytes": 1207959552,
+  "per_layer_dense_bytes": 38273536,
+  "resident_expert_bytes": 57982058496,
+  "streamed_expert_bytes": 0,
+  "vocab_lm_head_bytes": 1245708288,
+  "audio_tower_bytes": 1259520000,
+  "usable_pool_gib_env": "50 (default)",
+  "source": "explicit --n-resident",
+  "cpu_offload": false,
+  "disk_offload": false,
+  "disk_offload_kind": null
+ },
+ "load_seconds": 97.7,
+ "torch": "2.12.0+rocm7.14.1",
+ "hip": "7.14.60850",
+ "gpu": "AMD Radeon(TM) 8060S Graphics",
+ "vram_free_after_load_bytes": 19409674240,
+ "vram_total_bytes": 83954728960,
+ "moe_forward": {
+  "moe_blocks_patched": 48,
+  "forward": "make_moe_forward_hybrid (frozen ops and order; one host sync per layer)",
+  "expert_call": "F.linear with the expert's own weight tensors (direct)",
+  "routing": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES",
+  "streamed_layers": [],
+  "bit_exact_with_frozen_closure": true,
+  "accelerate_hooks_removed": true,
+  "inputs_on_device_before_generate": true
+ },
+ "moe_forward_selftest": {
+  "decode": {
+   "pipelined_hidden_bit_exact": true,
+   "pipelined_logits_bit_exact": true,
+   "grouped_hidden_bit_exact": true,
+   "grouped_logits_bit_exact": true,
+   "direct_F_linear_hidden_bit_exact": true,
+   "direct_F_linear_logits_bit_exact": true
+  },
+  "prefill": {
+   "pipelined_hidden_bit_exact": true,
+   "pipelined_logits_bit_exact": true,
+   "grouped_hidden_bit_exact": false,
+   "grouped_logits_bit_exact": true,
+   "direct_F_linear_hidden_bit_exact": true,
+   "direct_F_linear_logits_bit_exact": true
+  },
+  "pipelined_all_ok": true,
+  "grouped_all_ok": false,
+  "hybrid_all_ok": true,
+  "direct_all_ok": true
+ },
+ "model_identity": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695",
+ "gcn_arch_name": "gfx1151",
+ "device_name": "AMD Radeon(TM) 8060S Graphics",
+ "sdpa_backend": "MATH (forced; flash/efficient fused kernels unusable on gfx1151 torch 2.12.0+rocm7.14.1)",
+ "miopen_conv_disabled": true,
+ "base_engine": "ROCM_PORTED_Q3O_SDPA_OFFLOAD_V1",
+ "frozen_module": "C:\\Users\\<user>\\Desktop\\YuE2_AMD\\scratch\\v16q_wt\\research\\yue2-int8-blog\\qualification-v1.1\\execution-v1.6q\\radeon8060s-q3o\\scripts\\q3o_rocm_engine_v15.py",
+ "platform": "native Windows (torch 2.12.0+rocm7.14.1, ROCm/HIP 7.14.60850)",
+ "thinker_vocab_size": 152064,
+ "disk_offload": false,
+ "disk_offload_kind": null,
+ "cpu_offload": false,
+ "cpu_offload_kind": null,
+ "resident_layers": 48,
+ "streamed_layer_count": 0,
+ "frozen_v15_sha256": "66f2f32b81fc74fcec79f285293515cf1359f412fd8fae7adc46c6653e43ed9f",
+ "win_worker_sha256": "af440f5250987bf863f49b8cd45af83526fd7a4c44c51969b92eca2e2678ff6f",
+ "runtime_fingerprint": {
+  "schema": "yue2-r3-runtime-fingerprint/1",
+  "recorded_utc": "2026-12-28T01:56:10Z",
+  "os": "Windows 11 10.0.26300",
+  "python": "3.13.16",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "torch_config_sha256": "e62ce02c46e5eb425270f837c71fac28285021e09bc728f4aa50a33de3c3817f",
+  "gpu": "AMD Radeon(TM) 8060S Graphics",
+  "gcn_arch": "gfx1151",
+  "multi_processor_count": 20,
+  "hip_total_memory_bytes": 83954728960,
+  "sdpa_backends_enabled": {
+   "math": true,
+   "flash": false,
+   "mem_efficient": false
+  },
+  "cudnn_miopen_enabled": false,
+  "env": {
+   "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:False"
+  },
+  "fingerprint_sha256": "53b4d5a1c4193ccd82be36904442d56e7b9f6c3b524daff6e55952df08b2eb88"
+ },
+ "startup_canary": {
+  "checks": 15,
+  "failed": [],
+  "all_ok": true,
+  "ms": 1001.2,
+  "utc": "2026-12-28T01:54:25Z"
+ },
+ "component_loading": {
+  "schema": "yue2-r3-q3o-component-loading/1",
+  "enable_audio_output": false,
+  "talker_loaded": false,
+  "code2wav_loaded": false,
+  "visual_loaded": true,
+  "visual_params": 538631408,
+  "visual_device": [
+   "cpu"
+  ],
+  "visual_forward_calls": 0,
+  "audio_tower_params": 647927168,
+  "audio_tower_device": [
+   "cuda:0"
+  ],
+  "text_layers": 48,
+  "expert_modules": 6144,
+  "text_params": 30221219840,
+  "lm_head_tied_to_embeddings": false,
+  "lm_head_vocab_size": 152064,
+  "param_count_total": 31719205488,
+  "param_GiB_bf16": 59.082,
+  "n_moe_layers_all_experts_and_dense_on_gpu": 48,
+  "n_moe_blocks_frozen_deterministic_forward": 48,
+  "parameter_dtypes": [
+   "torch.bfloat16"
+  ],
+  "layers": [
+   {
+    "layer": 0,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 1,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 2,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 3,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 4,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 5,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 6,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 7,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 8,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 9,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 10,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 11,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 12,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 13,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 14,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 15,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 16,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 17,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 18,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 19,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 20,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 21,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 22,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 23,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 24,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 25,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 26,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 27,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 28,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 29,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 30,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 31,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 32,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 33,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 34,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 35,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 36,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 37,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 38,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 39,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 40,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 41,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 42,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 43,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 44,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 45,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 46,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   },
+   {
+    "layer": 47,
+    "expert_devices": [
+     "cuda:0"
+    ],
+    "expert_param_bytes": 1207959552,
+    "dense_devices": [
+     "cuda:0"
+    ],
+    "forward_is_frozen_deterministic": true
+   }
+  ],
+  "note": "talker/code2wav are never instantiated when enable_audio_output=False (official __init__); visual is loaded on CPU and never executed for audio-only input (official forward calls it only for pixel_values / pixel_values_videos)"
+ },
+ "host_mem_after_load": {
+  "proc_rss_gib": 62.25,
+  "proc_private_gib": 65.75,
+  "proc_page_faults": 48330195,
+  "sys_available_gib": 37.89,
+  "sys_percent": 69.4,
+  "uss_gib": 62.35,
+  "peak_wset_gib": 65.47,
+  "pagefile_gib": 65.75,
+  "mapped_error": "AttributeError(\"'pmmap_grouped' object has no attribute 'rsplit'\")"
+ },
+ "gpu_committed_after_load": {
+  "gpu_counter_instance": "luid_0x00000000_0x00011041_phys_0",
+  "gpu_dedicated_bytes": 3431854080,
+  "gpu_shared_bytes": 62417809408,
+  "gpu_total_committed_bytes": 66185187328
+ }
+}

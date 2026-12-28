@@ -1,0 +1,57 @@
+{
+ "placement": {
+  "mode": "resident",
+  "load_layout": "layered",
+  "effective_layout": {
+   "gpu": [
+    "audio_tower",
+    "embed_tokens",
+    "lm_head",
+    "norm",
+    "all dense parts of all layers",
+    "experts of layers 0..47"
+   ],
+   "disk_streamed": [],
+   "cpu_offloaded_unused": [
+    "visual"
+   ]
+  },
+  "resident_layers": 48,
+  "streamed_layers": [],
+  "receipt": {
+   "mode": "resident",
+   "resident_layers": 48,
+   "streamed_layer_count": 0,
+   "reserve_gib": 8.0,
+   "per_layer_expert_bytes": 1207959552,
+   "per_layer_dense_bytes": 38273536,
+   "resident_expert_bytes": 57982058496,
+   "streamed_expert_bytes": 0,
+   "vocab_lm_head_bytes": 1245708288,
+   "audio_tower_bytes": 1259520000,
+   "usable_pool_gib_env": "50 (default)",
+   "source": "explicit --n-resident",
+   "cpu_offload": false,
+   "disk_offload": false,
+   "disk_offload_kind": null
+  }
+ },
+ "gpu_committed_after_load": {
+  "gpu_counter_instance": "luid_0x00000000_0x00011041_phys_0",
+  "gpu_dedicated_bytes": 3431854080,
+  "gpu_shared_bytes": 62417809408,
+  "gpu_total_committed_bytes": 66185187328
+ },
+ "host_mem_after_load": {
+  "proc_rss_gib": 62.25,
+  "proc_private_gib": 65.75,
+  "proc_page_faults": 48330195,
+  "sys_available_gib": 37.89,
+  "sys_percent": 69.4,
+  "uss_gib": 62.35,
+  "peak_wset_gib": 65.47,
+  "pagefile_gib": 65.75,
+  "mapped_error": "AttributeError(\"'pmmap_grouped' object has no attribute 'rsplit'\")"
+ },
+ "vram_free_after_load_bytes": 19409674240
+}

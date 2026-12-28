@@ -1,0 +1,56 @@
+{
+ "schema": "yue2-r3-q3o-repeatability/1",
+ "rule": "within one slot: identical score, generated token count, generated token ids (sha256), prompt sha256, input ids sha256 and finish_reason across all attempts",
+ "slots": [
+  {
+   "slot_id": "B_p014_c1",
+   "n_attempts": 3,
+   "scores": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "generated_tokens": [
+    306,
+    306,
+    306
+   ],
+   "distinct": {
+    "score_0_5": 1,
+    "generated_tokens": 1,
+    "token_ids_sha256": 1,
+    "prompt_sha256": 1,
+    "input_ids_sha256": 1,
+    "finish_reason": 1
+   },
+   "identical": true,
+   "canary_all_ok_all": true
+  },
+  {
+   "slot_id": "B_p020_c1",
+   "n_attempts": 3,
+   "scores": [
+    3.888888888888889,
+    3.888888888888889,
+    3.888888888888889
+   ],
+   "generated_tokens": [
+    130,
+    130,
+    130
+   ],
+   "distinct": {
+    "score_0_5": 1,
+    "generated_tokens": 1,
+    "token_ids_sha256": 1,
+    "prompt_sha256": 1,
+    "input_ids_sha256": 1,
+    "finish_reason": 1
+   },
+   "identical": true,
+   "canary_all_ok_all": true
+  }
+ ],
+ "all_repeats_identical": true,
+ "slots_repeated_3_or_more": 2
+}

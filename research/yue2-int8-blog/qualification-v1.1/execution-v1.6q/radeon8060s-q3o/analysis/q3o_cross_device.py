@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 8: cross-device Q3O consistency (Radeon 8060S gfx1151 WSL2 vs historical W7900D 48 GB gfx1100 v1.3).
+"""Phase 8: cross-device Q3O consistency (Radeon 8060S gfx1151 — R2 WSL2 / R3 Windows-native ROCm — vs historical W7900D 48 GB gfx1100 v1.3).
 
 Comparable set = slots where ALL hold:
   * same original audio identity: FLAC SHA256 equal (v1.3 metric_results audio_sha256 == manifest flac_sha256)
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-DIMS = ("Melody", "Arrangement", "Musicality", "Vocal", "Instrumental", "Mixing", "Structure")
+DIMS = ("vocal_timbre", "vocal_gender", "genre", "mood", "inst", "tempo", "key")  # frozen eval_control.open_format_judge.DIMENSIONS
 
 
 def read_jsonl(p):
@@ -128,7 +128,7 @@ def main():
     anomalies = [r for r in rows if not r["score_exact"]]
     anomalies.sort(key=lambda r: -abs(r["diff"]))
     stats = {
-        "schema": "yue2-v16q-q3o-cross-device/1",
+        "schema": "yue2-r3-q3o-cross-device/2",
         "comparable_set_rule": "same FLAC sha (v1.3 metric_result audio_sha256) AND manifest same_audio_h_ref=1 AND h_ref_slot_id match; MP3 = deterministic frozen-ffmpeg re-encode of identical FLAC; same frozen weights/targets/revision/protocol",
         "local_rows": len(mine), "v13_q3o_rows": len(v13), "comparable_n": n, "excluded": dict(excluded),
         "score_exact_agreement_n": exact, "score_exact_agreement_ratio": (exact / n) if n else None,
@@ -172,7 +172,7 @@ def main():
     rep["n_repeated_slots"] = len(all_rep); rep["n_identical"] = sum(1 for r in all_rep if r["identical_score"] and r["identical_tokens"])
     json.dump(rep, open(out / "Q3O_REPEATABILITY.json", "w", encoding="utf-8"), indent=1, allow_nan=False)
     # report
-    md = [f"# Q3O cross-device consistency — Radeon 8060S (gfx1151, WSL2, resident) vs W7900D 48 GB (gfx1100, v1.3 hybrid)", "",
+    md = [f"# Q3O cross-device consistency — Radeon 8060S (gfx1151; R3: Windows-native ROCm) vs W7900D 48 GB (gfx1100, v1.3 hybrid)", "",
           f"* comparable set: **{n}** slots (of {len(mine)} local / {len(v13)} v1.3); excluded: {dict(excluded)}",
           f"* score exact agreement: **{exact}/{n}** ({(exact/n*100) if n else 0:.2f}%)",
           f"* max |Δ| = {stats['score_max_abs_diff']}, mean |Δ| = {stats['score_mean_abs_diff']}, RMSE = {stats['score_rmse']}",

@@ -1,0 +1,123 @@
+{
+ "schema": "yue2-r3-windows-environment/1",
+ "recorded_utc": "2026-12-28T01:14:27Z",
+ "windows": {
+  "product": "Windows",
+  "release": "11",
+  "version": "10.0.26300",
+  "edition": "26H2",
+  "build": "26300.10251",
+  "last_boot": "2026-12-27 21:58:43",
+  "wsl2_version": "W\u0000S\u0000L\u0000 \u0000Hr,g:\u0000 \u00002\u0000.\u00007\u0000.\u00001\u00000\u0000.\u00000\u0000"
+ },
+ "amd_driver": {
+  "version": "32.0.22032.6002",
+  "date": "2025-12-15",
+  "device": "AMD Radeon(TM) 8060S Graphics",
+  "processor": "AMD Radeon Graphics Processor (0x1586)",
+  "adapter_ram_bytes_reported": 4293918720,
+  "dedicated_memory_bytes_registry": 4294967296
+ },
+ "cpu": {
+  "model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "physical_cores": 16,
+  "logical_processors": 32,
+  "physical_memory_gib": 123.65
+ },
+ "memory": {
+  "total_visible_gib": 123.65,
+  "available_physical_gib_at_record_time": 101.34,
+  "commit_limit_gib": 131.4,
+  "commit_headroom_gib_at_record_time": 98.64,
+  "pagefile_allocated_mib": 7936,
+  "pagefile_automatic_managed": true
+ },
+ "gpu": {
+  "name": "AMD Radeon(TM) 8060S Graphics",
+  "gcn_arch_name": "gfx1151",
+  "multi_processor_count": 20,
+  "warp_size": 32,
+  "is_integrated": true,
+  "hip_total_memory_bytes": 83954728960,
+  "hip_free_bytes_at_record_time": 83786756096,
+  "hip_mem_get_info_total_bytes": 83954728960,
+  "l2_cache_size": 2097152,
+  "wddm_counters_at_record_time_bytes": {
+   "gpu_dedicated_bytes": 2268786688,
+   "gpu_shared_bytes": 734699520,
+   "gpu_total_committed_bytes": 3240423424
+  },
+  "wddm_counter_instance": "luid_0x00000000_0x00011041_phys_0"
+ },
+ "torch": {
+  "torch": "2.12.0+rocm7.14.1",
+  "torch.version.hip": "7.14.60850",
+  "torch.version.cuda": null,
+  "python": "3.13.16",
+  "python_executable_alias": "C:\\Users\\<user>\\miniconda3\\envs\\q3o_win_r3\\python.exe",
+  "torch_config_sha256": "e62ce02c46e5eb425270f837c71fac28285021e09bc728f4aa50a33de3c3817f",
+  "cudnn_miopen_version": 3005002,
+  "build": [
+   "PyTorch built with:",
+   "  - C++ Version: 202002",
+   "  - clang 23.0.0"
+  ],
+  "env_vars": {
+   "PYTHONNOUSERSITE": "1"
+  },
+  "hsa_override_gfx_version_used": false
+ },
+ "disks": [
+  {
+   "drive": "C",
+   "used_gib": 804.5,
+   "free_gib": 118.1
+  }
+ ],
+ "caches": {
+  "model_dir_alias": "<workspace>/q3o_win/model (local NVMe copy of the WSL2 model dir; 23/23 asset sha256 verified against MODEL_IDENTITY.json)",
+  "wsl2_model_dir": "/&lt;wsl-runtime&gt;/model (Ubuntu 22.04 WSL2 ext4)",
+  "huggingface_cache_alias": "C:\\Users\\<user>\\.cache\\huggingface\\hub",
+  "qwen3_omni_in_windows_hf_cache": false
+ },
+ "wsl2_control_plane": {
+  "summary": ""
+ },
+ "conda_envs_scanned": [
+  {
+   "env": "p14_mode_a_dev",
+   "torch": "2.15.0+cpu None 3.13.18"
+  },
+  {
+   "env": "p14_whlnext",
+   "torch": "2.13.0+rocm10.1.0 7.16.26385 3.13.16"
+  },
+  {
+   "env": "pm13437_merged",
+   "torch": "2.12.0+rocm7.14.1 7.14.60850 3.13.16"
+  },
+  {
+   "env": "pm13437_official",
+   "torch": "2.12.0+rocm7.14.1 7.14.60850 3.13.16"
+  },
+  {
+   "env": "q3o_win_r3",
+   "torch": "2.12.0+rocm7.14.1 7.14.60850 3.13.16"
+  },
+  {
+   "env": "r22a_py312",
+   "torch": "ile \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'torch'"
+  },
+  {
+   "env": "yolo_amd",
+   "torch": "2.12.0+rocm7.14.0 7.14.60850 3.13.16"
+  }
+ ],
+ "candidate_matrix": {
+  "A_pytorch_2.12.0_rocm_7.14.1": "available natively (TheRock gfx1151 wheels; env q3o_win_r3) -> SELECTED",
+  "B_pytorch_2.14.0_rocm_10.1.0": "not installed natively",
+  "C_pytorch_2.15.0_rocm_10.2.0": "not installed natively (uv cache holds amd-torch-device-gfx1151 2.14.0+rocm10.2.0 only)",
+  "D_pytorch_2.9.1_rocm_7.2.1": "no Windows gfx1151 wheel known",
+  "python_note": "the gfx1151 Windows wheels are cp313; Python 3.13.16 used instead of 3.12 (no cp312 build of this wheel)"
+ }
+}
