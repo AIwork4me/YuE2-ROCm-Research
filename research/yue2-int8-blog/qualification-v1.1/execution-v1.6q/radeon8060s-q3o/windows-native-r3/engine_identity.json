@@ -80,7 +80,7 @@
   "disk_offload": true,
   "disk_offload_kind": "mmap safetensors expert store (frozen DiskStreamedMoe)"
  },
- "load_seconds": 83.3,
+ "load_seconds": 76.7,
  "torch": "2.12.0+rocm7.14.1",
  "hip": "7.14.60850",
  "gpu": "AMD Radeon(TM) 8060S Graphics",
@@ -181,7 +181,7 @@
  "win_worker_sha256": "8f0f2d8f252608900699fb240bbf973ae1cb512c77fb2807400d3fdc4cef624a",
  "runtime_fingerprint": {
   "schema": "yue2-r3-runtime-fingerprint/1",
-  "recorded_utc": "2026-12-28T03:49:58Z",
+  "recorded_utc": "2026-12-28T07:53:23Z",
   "os": "Windows 11 10.0.26300",
   "python": "3.13.16",
   "torch": "2.12.0+rocm7.14.1",
@@ -206,8 +206,8 @@
   "checks": 15,
   "failed": [],
   "all_ok": true,
-  "ms": 1241.8,
-  "utc": "2026-12-28T03:48:20Z"
+  "ms": 1256.4,
+  "utc": "2026-12-28T07:51:53Z"
  },
  "component_loading": {
   "schema": "yue2-r3-q3o-component-loading/1",
@@ -769,20 +769,20 @@
   "note": "talker/code2wav are never instantiated when enable_audio_output=False (official __init__); visual is loaded on CPU and never executed for audio-only input (official forward calls it only for pixel_values / pixel_values_videos)"
  },
  "host_mem_after_load": {
-  "proc_rss_gib": 1.65,
+  "proc_rss_gib": 1.55,
   "proc_private_gib": 59.23,
-  "proc_page_faults": 45322804,
-  "sys_available_gib": 53.41,
-  "sys_percent": 56.8,
-  "uss_gib": 1.65,
-  "peak_wset_gib": 59.09,
+  "proc_page_faults": 45322491,
+  "sys_available_gib": 52.4,
+  "sys_percent": 57.6,
+  "uss_gib": 1.55,
+  "peak_wset_gib": 59.22,
   "pagefile_gib": 59.23,
   "mapped_error": "AttributeError(\"'pmmap_grouped' object has no attribute 'rsplit'\")"
  },
  "gpu_committed_after_load": {
   "gpu_counter_instance": "luid_0x00000000_0x00011041_phys_0",
-  "gpu_dedicated_bytes": 3848810496,
-  "gpu_shared_bytes": 55846285312,
-  "gpu_total_committed_bytes": 60587913216
+  "gpu_dedicated_bytes": 3548860416,
+  "gpu_shared_bytes": 55988723712,
+  "gpu_total_committed_bytes": 59825651712
  }
 }
