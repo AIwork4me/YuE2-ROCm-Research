@@ -356,5 +356,40 @@ def test_r3_registry_requires_audio_lengths_for_every_slot():
         rv.build_registry(rows, flac, PROTOCOL, audio_lengths=al)
 
 
+def test_r3_mirex_float_key_score_is_legal_but_tampering_is_not():
+    """The paper scorer's traditional-key MIREX override stores float(mirex) * 5 in the key dimension (observed in
+    the formal run: prompt 043, key 0.0 with mirex 0.000). That is the frozen protocol and must be accepted."""
+    reg, recs = _all_valid()
+    bad = next(iter(recs))
+    q = recs[bad]["result"]["q3o"]
+    q["dimensions"]["key"] = {"score": 2.5, "score_for_overall": 2.5, "invalid_score": False, "weight": 2, "mirex_0_1": 0.5, "score_source": "traditional_mirex"}
+    q["dimensions"]["inst"] = {"score": 4, "score_for_overall": 4, "invalid_score": False, "weight": 1}
+    q["weight_sum"] = 12.0
+    recs[bad]["result"]["scores"]["q3o"] = q["overall_0_5"] = (4 * 10 + 2.5 * 2) / 12.0
+    q["raw_judgement"]["inst"]["score"] = 4
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["valid_complete"] == 384 and not any("dimension_score_illegal" in r for r in cov["invalid"].get(bad, []))
+    # key 0.0 with mirex 0.000 (the observed case)
+    q["dimensions"]["key"].update({"score": 0.0, "score_for_overall": 0.0, "mirex_0_1": 0.0})
+    recs[bad]["result"]["scores"]["q3o"] = q["overall_0_5"] = (4 * 10 + 0.0) / 12.0
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["valid_complete"] == 384
+    # the key score must agree with the recorded MIREX value
+    q["dimensions"]["key"].update({"score": 5.0, "score_for_overall": 5.0, "mirex_0_1": 0.0})
+    recs[bad]["result"]["scores"]["q3o"] = q["overall_0_5"] = (4 * 10 + 5.0 * 2) / 12.0
+    _rehash(recs[bad])
+    cov = _validate(recs, reg)
+    assert cov["valid_complete"] == 383 and any("dimension_score_illegal:key:5.0" in r for r in cov["invalid"][bad])
+    # out of range / negative key scores and float non-key scores are still refused
+    for dim, val in (("key", 5.5), ("key", -99.0), ("inst", 4.0)):
+        reg, recs = _all_valid()
+        q = recs[bad]["result"]["q3o"]
+        q["dimensions"][dim]["score"] = val; q["dimensions"][dim]["score_for_overall"] = val; _rehash(recs[bad])
+        cov = _validate(recs, reg)
+        assert any(f"dimension_score_illegal:{dim}:{val}" in r for r in cov["invalid"][bad]), (dim, val)
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))

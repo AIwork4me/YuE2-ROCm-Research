@@ -24,10 +24,11 @@ R3 (mission R3 §8) additions — all required, none relaxes a rule above:
   * full audio is bound to the INDEPENDENTLY DECODED length of that slot's MP3 (registry `expected_samples`,
     built with the frozen decoder) and to the decoded PCM sha256 when the registry carries it; a self-consistent
     receipt for a short excerpt is therefore refused
-  * the seven dimensions are present with legal values (score None or an integer in [0, 5], weight an integer
-    in [0, 5]); the total is RECOMPUTED from the per-dimension scores/weights (frozen weighted mean) and must
-    equal scores.q3o; the judgement must be non-empty; scores of dimensions other than `key` must equal the raw
-    judgement (the paper scorer's traditional-key MIREX override may rewrite `key`)
+  * the seven dimensions are present with legal values (the six judged dimensions: None or an integer in [0, 5],
+    equal to the frozen normalisation of the raw judgement; `key`: the paper scorer's traditional-key MIREX override
+    writes float(mirex) * 5, so any finite number in [0, 5] that agrees with the recorded mirex_0_1); the total is
+    RECOMPUTED from the per-dimension scores/weights (frozen weighted mean) and must equal scores.q3o; the
+    judgement must be non-empty
   * the Windows worker's platform canary passed before and after the generation (platform_canary_all_ok)
   * the runtime fingerprint of the inference worker is recorded (64-hex sha256); a collection that mixes
     fingerprints is rejected in full (validate_receipts)
@@ -104,8 +105,36 @@ def _is_int(x) -> bool:
 
 
 def _legal_score(x) -> bool:
-    """Frozen eval_control._score_or_none accepts an integer 0..5 (or None)."""
+    """Frozen eval_control._score_or_none output: an integer 0..5 (or None)."""
     return x is None or (_is_int(x) and 0 <= x <= 5)
+
+
+def _frozen_score_or_none(value: Any):
+    """Verbatim of the frozen eval_control._score_or_none (any finite number -> clamped rounded int)."""
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(number):
+        return None
+    return max(0, min(5, int(round(number))))
+
+
+def _legal_key_score(block: dict):
+    """The paper scorer's traditional-key MIREX override (merge_open_eval_shards._apply_traditional_key_scores)
+    replaces the key score with float(key_mirex) * 5.0 -> any finite number in [0, 5]; without a numeric MIREX the
+    frozen int/None applies. The score must also agree with the recorded mirex_0_1."""
+    score = block.get("score")
+    mirex = block.get("mirex_0_1")
+    if score is None:
+        return True
+    if not _is_num(score) or not (0 <= score <= 5):
+        return False
+    if _is_num(mirex) and abs(float(score) - float(mirex) * 5.0) > 1e-9:
+        return False
+    return True
 
 
 def dimension_checks(q: dict) -> tuple[list[str], float | None]:
@@ -122,7 +151,8 @@ def dimension_checks(q: dict) -> tuple[list[str], float | None]:
     for name in DIMENSIONS:
         d = dims[name] if isinstance(dims[name], dict) else {}
         score, w = d.get("score"), d.get("weight")
-        if not _legal_score(score):
+        legal = _legal_key_score(d) if name == "key" else _legal_score(score)
+        if not legal:
             reasons.append(f"dimension_score_illegal:{name}:{score!r}")
         if not _is_int(w) or not 0 <= w <= 5:
             reasons.append(f"dimension_weight_illegal:{name}:{w!r}")
@@ -134,7 +164,7 @@ def dimension_checks(q: dict) -> tuple[list[str], float | None]:
         weighted += sfo * (w if _is_int(w) and w > 0 else 0.0); weight_sum += w if _is_int(w) and w > 0 else 0.0
         if name != "key" and isinstance(raw, dict) and name in raw:
             raw_score = raw[name].get("score") if isinstance(raw[name], dict) else None
-            if _legal_score(raw_score) and (raw_score if raw_score is not None else None) != score:
+            if _frozen_score_or_none(raw_score) != score:
                 reasons.append(f"dimension_score_differs_from_raw_judgement:{name}:{raw_score!r}!={score!r}")
     overall = (weighted / weight_sum) if weight_sum else None
     return reasons, overall

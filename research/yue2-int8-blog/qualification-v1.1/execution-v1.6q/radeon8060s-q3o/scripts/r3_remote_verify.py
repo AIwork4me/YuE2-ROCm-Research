@@ -77,7 +77,10 @@ def main() -> int:
         dims = r.get("dimensions") or {}
         ws = sum(d["weight"] for d in dims.values() if isinstance(d.get("weight"), int) and d.get("score") is not None)
         tot = sum(d["weight"] * d["score"] for d in dims.values() if isinstance(d.get("weight"), int) and d.get("score") is not None)
-        legal = set(dims) == set(DIMS) and all((d.get("score") is None) or (isinstance(d["score"], int) and 0 <= d["score"] <= 5) for d in dims.values())
+        legal = set(dims) == set(DIMS) and all(
+            (d.get("score") is None) or ((isinstance(d["score"], (int, float)) and not isinstance(d["score"], bool) and 0 <= d["score"] <= 5) if name == "key"
+                                          else (isinstance(d["score"], int) and 0 <= d["score"] <= 5))  # key: traditional MIREX override stores float(mirex) * 5
+            for name, d in dims.items())
         if not legal or ws == 0 or not close(tot / ws, r["score"], 1e-12) or not (0 <= r["score"] <= 5) or r.get("status") != "complete" or r.get("finish_reason") != "stop" or r.get("truncated") is not False:
             score_bad.append(r.get("slot_id"))
     rec("q3o_score_recompute", not score_bad and len(rows) == 384, rows=len(rows), bad=score_bad[:20])
