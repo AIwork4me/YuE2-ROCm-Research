@@ -68,3 +68,7 @@ the pairing, clustering, repeated-measurement and selection relationships.
 - The frozen remote tree and Git history still contain residual raw text, token sequences
   and text-derived digests not covered by the old guard; see the main report and
   `audit/RESIDUAL_LEAK_INVENTORY.json`. This package excludes all of them.
+
+## Remote delivery
+
+The closeout directory was fast-forwarded to PR #58 branch `validation/yue2-int8-v16-blog-final` for review on 2026-12-28 via the GitHub API (content commits `1e567f30`, `7945b056`, `fba25347`; branch head at closeout push `fba25347` before the documentation-sync commit). Only this closeout directory was published; local-only risk notes and private scanning patterns remain outside the repository. PR #58 remains open and draft.

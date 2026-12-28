@@ -33,7 +33,7 @@
    - **远端回执/清单/PR 文本不同步。** `REMOTE_VERIFICATION.json` 在 5bcc5adb 仍是 `PENDING_PUBLIC_TREE_CHECK`；`PUBLICATION_MANIFEST.json` 的 `commit_sha/head_sha_at_manifest` 仍指 f3e53b9；PR #58 body 仍写 ff65263d/021dc20/1,387；PR 仍是 draft、0 review、0 comment。
    - **作者/AMD 决策未完成。** H128 双重舍入 vs 单次 RNE 规范、B0 披露口径、贡献分工待王翼确认（§7）；AMD editorial review 未通过（`AMD_EDITORIAL_REVIEW_READY=NO`）。
    - **科学验收门本身不是全 PASS。** `INT8_ACTIVATION_NUMERICS=FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY`、`INT8_NUMERICAL_QUALIFICATION=NO_GO`、`VAE_NUMERICAL_QUALIFICATION=NOT_CLEAN`、`VAE_WINNER_STABILITY=NOT_CLEAN`、`VAE_REPEATABILITY=PASS_WITH_DEVIATION`、`FULL_FIVE_METRIC_WSB=NOT_COMPLETED`；`BLOG_CLAIMS.md` 尚无自然长度加权 RTF 的 claim 行。
-   - **本 closeout 提交只在本地隔离分支**（无远端推送授权，本轮不推送、不合并、不重写历史）；`#59` 是 8060S 的独立任务（只读状态：open，checkpoint，Q3O 0/384，平台阻塞），不阻塞也不参与 RX 7900 XTX 资源释放。
+   - **交付资料已提交 GitHub 供审阅。** 按用户 2026-12-28 的指示，closeout 目录通过 GitHub API 以快进方式提交到 PR #58 分支（`5bcc5adb → 1e567f30 → 7945b056 → fba25347`，随后文档同步提交）；未强推、未合并、未重写历史、未删除远端内容，也未提交仓库外的本地风险笔记。`#59` 是 8060S 的独立任务（只读状态：open，checkpoint，Q3O 0/384，平台阻塞），不阻塞也不参与 RX 7900 XTX 资源释放。
 
 ### 状态总表
 
@@ -44,7 +44,8 @@
 | 新脱敏数值证据包 | **PASS** | 19 个数据文件、4.0 MB；MANIFEST 校验通过；严格扫描 0 findings |
 | 冻结远端整树 5bcc5adb | **FAIL** | 旧 guard 0，但严格扫描发现 §2.3 所列原文/序列/摘要 |
 | 历史暴露 | **BLOCKED** | 历史提交与 PR diff 含原始敏感内容；需治理/清理决定与授权 |
-| 远端 CI | **PASS** | 5bcc5adb 的 2 workflows × {push, pull_request} = 4/4 success；历史失败已按 run/job/step 定位 |
+| GitHub 交付（closeout 目录） | **PASS** | PR #58 分支新增 closeout 目录（内容提交 `1e567f30` / 回执 `7945b056` / 验证刷新 `fba25347`，随后文档同步提交）；冻结 E 树未改；仅提交脱敏包与脚本/报告 |
+| 远端 CI | **PASS** | closeout head 的 2 workflows × {push, pull_request} = 4/4 success（run 52209712781 / 52209712795 / 52209726782 / 52209726816，attempt 1）；5bcc5adb 原 4/4 success 亦保持 |
 | 远端验证回执 | **PENDING** | 树内回执仍 PENDING；本地干净重建验证 PASS，但未推送/未重生成回执 |
 | 联合 Blog 起草 | **PASS** | 英文表述、限定、证据路径与复算命令已起草（§6）；未发送，待作者/AMD 审核 |
 | 王翼确认 | **PENDING** | 5 组问题已起草（§7），未发送 |
@@ -325,8 +326,8 @@
 ## 9. 远端最终复核（执行结束前再次查询）
 
 - 2026-12-28T01:08Z（Asia/Shanghai 09:08）复核：`validation/yue2-int8-v16-blog-final` 仍指向 `5bcc5adb363faf54c7cb07c8129e454820169535`；PR #58 open/draft、mergeable、base `452b5c3…`，checks 4/4 pass（run 52190748119 / 52190759002 / 52190748093 / 52190759050，attempt 1）；reviews 0、comments 0。PR #57 open（head 452b5c3…）；PR #59 open（head a642f78…，checkpoint；只读、未干预）。
-- 本地 closeout 变更未推送：无远端更新授权；未强推、未合并、未发布、未删除远端内容、未重写历史。因此“远端回执 PASS”不能标记；当前远端可标 PASS 的只有上述 5bcc5adb 的 CI 与树/清单一致性，严格脱敏与正式发布为 FAIL/BLOCKED。
-- **下一步（发布前按顺序）**：(1) 以本 closeout 数值包/严格清洗规则清理冻结树并扩展 guard 覆盖 CSV/`texts`/`top_rows`/token-ID/NPZ/摘要素性，重生成 manifest；(2) 处理历史暴露与 PR diff 附件政策（不得公开含敏感删除行的 diff）；(3) 作者确认 §7 与 AMD editorial review；(4) 用最终提交重生成并核验 `REMOTE_VERIFICATION.json`、PUBLICATION_MANIFEST 锚点与 PR body；(5) 取得授权后再推送/合并/发布。
+- **closeout 资料已推送（用户授权）**：本机无法直连 github.com 的 git transport，使用 GitHub API 创建与本地完全相同的 commit/tree/blob 对象（`1e567f3050890a2616487ddf2d184ec386b95eb9`、`7945b056548f65b4f5f8f653ee41562596e167dd`、`fba2534762b4e2f3a8f70d08043ad4826ebdf7db`），并以 `force=false` 快进更新 `validation/yue2-int8-v16-blog-final`；新 head 为 `fba2534762b4e2f3a8f70d08043ad4826ebdf7db`。新 head 的 4 个 workflow run（cpu/verify × push/pull_request，run 52209712781 / 52209712795 / 52209726782 / 52209726816）均为 success、attempt 1；PR #58 仍 open/draft、0 review/comment。仅推送 closeout 目录与脱敏数值包；仓库外 `LOCAL_ONLY_HISTORICAL_RISK_NOTES.md` 与敏感扫描模式文件未提交。随后仅追加文档同步提交（报告状态/README/远端交付回执），不再改变数值包或冻结 E 树。
+- **下一步（发布前按顺序）**：(1) 以本 closeout 数值包/严格清洗规则清理冻结树并扩展 guard 覆盖 CSV/`texts`/`top_rows`/token-ID/NPZ/摘要素性，重生成 manifest；(2) 处理历史暴露与 PR diff 附件政策（不得公开含敏感删除行的 diff）；(3) 作者确认 §7 与 AMD editorial review；(4) 用最终提交重生成并核验 `REMOTE_VERIFICATION.json`、PUBLICATION_MANIFEST 锚点与 PR body；(5) 在脱敏、历史处置、作者/AMD 审核与最终回执均关闭后，再由维护者批准合并/发布；closeout 交付已推送供审阅，但不代表正式发布。
 
 ---
 
