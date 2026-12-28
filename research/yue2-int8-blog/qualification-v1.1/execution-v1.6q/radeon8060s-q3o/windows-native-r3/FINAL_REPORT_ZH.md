@@ -1,6 +1,6 @@
 # YuE2 INT8 1.6-Q-R3 最终报告 — Radeon 8060S Windows 原生 ROCm Q3O 全量评分
 
-生成时间 2026-12-28T18:56:37Z。所有数字均来自 `windows-native-r3/` 证据文件（见 EVIDENCE_INDEX.md），缺失项记为 PENDING。
+生成时间 2026-12-28T19:07:00Z。所有数字均来自 `windows-native-r3/` 证据文件（见 EVIDENCE_INDEX.md），缺失项记为 PENDING。
 
 ## 1. Windows 原生 ROCm 是否完成真实推理？
 是。
@@ -64,10 +64,10 @@ PER / SongBench / MuQ-MuLan / AllMusicCaps 复用 v1.5 正式数据并独立复�
 PR #59（https://github.com/AIwork4me/YuE2-ROCm-Research/pull/59），分支 validation/yue2-int8-v16q-8060s-q3o；HEAD SHA 见 REMOTE_VERIFICATION.json 的 `head_sha`；证据入口：research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/EVIDENCE_INDEX.md。
 
 ## 15. 远端独立复算是否通过？
-PENDING（REMOTE_VERIFICATION.json：PENDING）
+PASS（REMOTE_VERIFICATION.json：{"schema": "yue2-r3-remote-verification/1", "head_sha": "2b327712157386c4afc4cd7ad7aac779e07efdf5", "checks": {"sha256_manifest": {"passed": true, "n_listed": 55, "mismatched": [], "unlisted": []}, "q3o_score_recompute": {"passed": true, "rows": 384, "bad": []}, "candidate_identity_384": {"passed": true, "registry": 384, "bad": [], "runtime_fingerprints": ["53b4d5a1c4193ccd82be36904442d56e7b9f6c3b524daff6e55952df08b2eb88"], "engine_variants": ["ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK"], "languages": {"zh": 188, "en": 196}}, "coverage_full": {"passed": true, "valid_complete": 384}, "selection_1）
 
 ## 16. AMD Blog 质量评分引用资格
-尚不具备：仍有未通过的门（见 FINAL_ACCEPTANCE.json）。
+具备：384/384 真实 Q3O 评分、五项 1920/1920 与 960/960、远端 clean-clone 复算通过、证据完整可复算。
 
 ## 校准（§9）
 校准集 8 首 × 重复：全部逐位一致（Q3O_CALIBRATION.csv / Q3O_REPEATABILITY.json）。

@@ -8,8 +8,8 @@
 | engine_identity.json | bca77cf42e7aebe2d734ce30dfeb47605d764a2b2ee4439c1f54f92b87ff5db7 |  |
 | EVIDENCE_ASSEMBLY.json | 23ab6a9216f42d46e02cbf8ec017cf0718fbb005f4811756d7fcb38f3b076f41 |  |
 | EXECUTION_LEDGER.jsonl | 1e252451eba3894426f4e4cd9bb2edc2dacab725e673e6469625e56f1adac7b6 | supervisor ledger |
-| FINAL_ACCEPTANCE.json | 5216a10af16019a19b7797ac3574f32451db712e19361f800196d55167714c98 | gate table |
-| FINAL_REPORT_ZH.md | 27f11f0d1d9fe74e1e44fd67bea88a92b95933bf0a7448f0a497c24bd272ce43 | final report (Chinese) |
+| FINAL_ACCEPTANCE.json | e8cd7694d21d46a1622a93315cf7007aee522d848b8cfbf479d74afa8c350abf | gate table |
+| FINAL_REPORT_ZH.md | 4d180bebe57503e710ffb18586086daedccc5ee61d2ab0936105cf44a93d4478 | final report (Chinese) |
 | fused_sdpa_probe.json | 287bac190234c66ceab4720b31f077804827f323002edd34fa1f37c29afe9973 | SDPA backend probe (MATH / default / flash / efficient, each in its own process) |
 | PROGRESS.json | a7cfcdb84bb6283e2ac967cb30860b8b81323e403e26bca916e2231a19c974b7 | last progress snapshot |
 | protocol.json | 4feb1e7c8409153f06773c4197666b250f09f5d865339643e3a01fd9f1935428 | frozen evaluator protocol written by wsb_eval.py (code_files, asset hashes, config) |
@@ -38,6 +38,7 @@
 | Q3O_WINDOWS_ENGINE.md | 276767e49da09774f0670b6c20e44bd269c3f067f08ccec7d2b478b94ebeeb1c | engine architecture, inherited numbers, platform decisions, equivalence evidence |
 | Q3O_WINDOWS_MEMORY_BUDGET.csv | aa7a57a21482d80844955e9197bc35bded39d7729b7c1951df51d4c7d215590f |  |
 | Q3O_WINDOWS_MEMORY_BUDGET.json | a6c1dda70d392d9a8dbd00ad090c75242b9b615c42f65f6d4818afdf767b4bdd |  |
+| REMOTE_VERIFICATION.json | 7faa405983dbc4b8c4bc99094027db92fe45b4fe09184c7a8f8834393c8d5b8f | clean-clone recompute result |
 | RUN_IDENTITY.json | 9f62aab971169be5cd30f94b0000a30d7b31224c8b7ffb3ceb98c2eeb3c20a13 | run identity (code hashes, protocol sha) |
 | SLOT_REGISTRY.json | 379cd566388e4c23d0ceb1a942c8545a609c290bfb2e43dd784c183158f303d9 | preregistered slots with expected full-audio lengths |
 | WATCHDOG_TIMELINE.csv | 628d2b404198b4e650ec5d5e5b2e8c9f15d7d04485f2f94a23a4fd2ede33890d | Windows memory watchdog timeline |

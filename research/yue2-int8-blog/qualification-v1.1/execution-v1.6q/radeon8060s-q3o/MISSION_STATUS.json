@@ -1,8 +1,8 @@
 {
  "schema": "yue2-v16q-mission-status/4",
  "campaign_id": "MISSION YuE2 INT8 1.6-Q-R3 — Radeon 8060S Windows-native ROCm Q3O 384/384 (PR #59)",
- "updated_utc": "2026-12-28T18:53:32Z",
- "status": "COMPLETE_PENDING_REMOTE_RECOMPUTE",
+ "updated_utc": "2026-12-28T19:07:00Z",
+ "status": "COMPLETE",
  "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
  "review_baseline": "08760040df3b2f32bc17abc6a5adbb3e6e9addb8",
  "branch": "validation/yue2-int8-v16q-8060s-q3o",
@@ -134,18 +134,26 @@
    "note": "20,000 prompt-cluster bootstrap resamples stratified by language; zh/en strata; Q3O distribution with 7 dimensions, quantiles, CIs, anomalies, missing-value check"
   },
   "G17_BLOG_EVIDENCE_READY": {
-   "status": "PENDING"
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/BLOG_CLAIMS.md",
+    "research/yue2-int8-blog/blog/WINDOWS_AMD_395_Q3O_GUIDE_ZH.md"
+   ],
+   "note": "blog claims with per-file evidence; reproduction guide for the 8060S published in research/yue2-int8-blog/blog/"
   },
   "G18_GITHUB_UPLOAD_COMPLETE": {
    "status": "PASS",
-   "note": "branch pushed; Draft PR #59 open; this checkpoint pushed with the platform verdict and evidence"
+   "evidence": [
+    "windows-native-r3/MANIFEST_SHA256.txt"
+   ],
+   "note": "branch pushed; Draft PR #59 open (not merged; owner decides)"
   },
   "G19_CLEAN_CLONE_RECOMPUTE_PASS": {
-   "status": "PENDING",
+   "status": "PASS",
    "evidence": [
     "windows-native-r3/REMOTE_VERIFICATION.json"
    ],
-   "note": "scripts/r3_remote_verify.py from a clean clone: manifest sha256, score recompute, 384 identities, 192 selection, five metrics + CI recompute, document links, privacy scan"
+   "note": "scripts/r3_remote_verify.py from a fresh GitHub clone of 2b327712157386c4afc4cd7ad7aac779e07efdf5 (sparse: dir F, execution-v1.5, v1.3 metric_results): 9/9 checks PASS — manifest sha256 55/55, score recompute, 384 identities, coverage_full, 192 selection, five metrics + bootstrap CI recompute (zero differences), document links, privacy scan"
   },
   "G20_GFX1151_PLATFORM_CORRECTNESS": {
    "status": "PASS",
@@ -186,8 +194,7 @@
   "R9 The external memory watchdog had two bugs (None crash on the first sample; open operator lost between polls) — fixed and unit-tested; the earlier full-model runs therefore have only the in-process timeline."
  ],
  "blockers_next_steps": [
-  "Remote clean-clone recompute (scripts/r3_remote_verify.py) -> REMOTE_VERIFICATION.json",
-  "PR #59 title/body update; the PR stays a draft until the owner merges"
+  "None for the acceptance targets. PR #59 remains a draft until the owner reviews and merges."
  ],
  "resume": {
   "evidence": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/EVIDENCE_INDEX.md",
@@ -203,5 +210,11 @@
   "Cross-device (223 same-audio slots vs W7900D): exact agreement 177/223 (79.4 %), mean |d| 0.0626, max |d| 0.9167, Pearson 0.963, Spearman 0.931; prompt tokens identical 223/223, generated texts differ (token counts equal in 3/223) -> independent runtime protocol, no strict equivalence claimed",
   "Throughput on the 8060S: ~0.3 s/token sustained (power/thermal limited), mean 139 s inference per song, final supervisor attempt 10.9 h wall for 272 songs (114 reused from the earlier attempt), torch peak 62.7 GiB, WDDM committed peak 78.4 GiB",
   "Validator rule corrected during the run to follow the frozen paper scorer: the traditional-key MIREX override stores float(mirex)*5 in the key dimension (prompt 043: 0.0); 41 unit tests + 13 negative scenarios pass"
- ]
+ ],
+ "acceptance": {
+  "Q3O_VALID_SCORES": "384/384",
+  "WSB_ALL": "1920/1920",
+  "WSB_SELECTED": "960/960",
+  "REMOTE_RECOMPUTE": "PASS"
+ }
 }
