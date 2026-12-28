@@ -113,7 +113,7 @@ def main() -> int:
     # ---- Q3O distribution ----
     def dist(rows):
         scores = [r["q3o"] for r in rows]
-        d = {"candidates": len(rows), "q3o_score": describe(scores), "q3o_mean_ci95_prompt_cluster_bootstrap": boot_ci_mean([r for r in rows if r["q3o"] is not None], lang_of),
+        d = {"candidates": len(rows), "q3o_score": describe(scores), "q3o_mean_ci95_prompt_cluster_bootstrap": boot_ci_mean([r for r in rows if r["q3o"] is not None], lang_of, key="q3o"),
              "q3o_status": "COMPLETE" if rows and all(s is not None for s in scores) else ("PENDING" if all(s is None for s in scores) else f"PARTIAL {sum(s is not None for s in scores)}/{len(rows)}"),
              "by_language": {}, "dimensions": {}}
         for lang in ("zh", "en"):

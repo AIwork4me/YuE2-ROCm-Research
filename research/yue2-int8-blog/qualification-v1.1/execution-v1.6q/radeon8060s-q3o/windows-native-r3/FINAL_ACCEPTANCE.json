@@ -1,0 +1,247 @@
+{
+ "schema": "yue2-r3-final-acceptance/1",
+ "recorded_utc": "2026-12-28T18:52:35Z",
+ "overall": "NOT_PASS",
+ "Q3O_VALID_SCORES": "384/384",
+ "WSB_ALL": "1920/1920",
+ "WSB_SELECTED": "960/960",
+ "REMOTE_RECOMPUTE": "PENDING",
+ "gates": {
+  "G01_WINDOWS_NATIVE_ROCM_READY": {
+   "status": "PASS",
+   "evidence": [
+    "WINDOWS_ENVIRONMENT.json",
+    "WINDOWS_PLATFORM_BASELINE.json",
+    "WINDOWS_PLATFORM_MATRIX.csv",
+    "WINDOWS_NUMERICAL_VALIDATION.md"
+   ]
+  },
+  "G02_PLATFORM_MATRIX_8X30": {
+   "status": "PASS",
+   "cells": {
+    "win-A-2.12.0-rocm7.14.1/plain": {
+     "verdict": "PASS",
+     "processes_all_passed": 8
+    }
+   }
+  },
+  "G03_AUDIO_ENCODER_VALIDATED": {
+   "status": "PASS",
+   "songs": [
+    {
+     "file_alias": "B_p020_c1.f32",
+     "feature_frames": 12148,
+     "output_shape": [
+      1579,
+      2048
+     ],
+     "gpu_vs_cpu_rel_l2": 0.016769807785749435
+    },
+    {
+     "file_alias": "B_p112_c1.f32",
+     "feature_frames": 36000,
+     "output_shape": [
+      4680,
+      2048
+     ],
+     "gpu_vs_cpu_rel_l2": 0.01683642342686653
+    }
+   ]
+  },
+  "G04_MODEL_IDENTITY": {
+   "status": "PASS",
+   "model_identity": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695"
+  },
+  "G05_CALIBRATION_REPEATABILITY": {
+   "status": "PASS",
+   "slots": [
+    {
+     "slot_id": "B_p014_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      1.6,
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "slot_id": "B_p020_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      3.888888888888889,
+      3.888888888888889,
+      3.888888888888889
+     ]
+    },
+    {
+     "slot_id": "B_p059_c0",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "slot_id": "B_p080_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "slot_id": "B_p094_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      2.75,
+      2.75,
+      2.75
+     ]
+    },
+    {
+     "slot_id": "B_p112_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "slot_id": "B_p172_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      5.0,
+      5.0,
+      5.0
+     ]
+    },
+    {
+     "slot_id": "B_p189_c1",
+     "n_attempts": 3,
+     "identical": true,
+     "scores": [
+      5.0,
+      5.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  "G06_Q3O_VALID_SCORES_384": {
+   "status": "PASS",
+   "valid_complete": 384,
+   "coverage_full": true,
+   "single_engine_fingerprint": true,
+   "single_runtime_fingerprint": true
+  },
+  "G07_WSB_ALL_1920": {
+   "status": "PASS",
+   "valid_cells": 1920,
+   "expected_cells": 1920
+  },
+  "G08_WSB_SELECTED_960": {
+   "status": "PASS",
+   "valid_cells": 960,
+   "expected_cells": 960
+  },
+  "G09_SELECTION_192_UNCHANGED": {
+   "status": "PASS",
+   "detail": {
+    "schema": "yue2-v16q-wsb-selection-audit/1",
+    "rule": "per candidate: min (PER, edits, |hyp-ref phonemes|, repeat_index); per prompt: min (PER, edits, |hyp-ref|, candidate_index)",
+    "asr_repeats_rows": 1536,
+    "candidates": 384,
+    "prompts": 192,
+    "repeats_complete_all": true,
+    "repeats_truncated_any": 8,
+    "q3o_joined": 384,
+    "q3o_not_joined": [],
+    "q3o_participates_in_selection": false,
+    "selected_ref_rows": 192,
+    "selected_matches_E_selected_192": true,
+    "selected_symmetric_difference": [],
+    "candidate_ledger_rows": 384,
+    "candidate_ledger_matches": true
+   }
+  },
+  "G10_REMOTE_RECOMPUTE": {
+   "status": "PENDING",
+   "evidence": [
+    "REMOTE_VERIFICATION.json"
+   ]
+  },
+  "G11_CROSS_DEVICE_REPORTED": {
+   "status": "PASS",
+   "strict_equivalence_claimed": false,
+   "comparable_n": 223,
+   "score_exact_agreement_n": 177,
+   "mean_abs_diff": 0.06259069058295966
+  }
+ },
+ "five_metrics": {
+  "all_384": {
+   "per_micro_percent": 17.755349394949423,
+   "songbench_mean": 6.709829833003737,
+   "mulan_mean": 0.5011635964813953,
+   "allmusiccaps_mean": 0.40575450029064086,
+   "q3o_mean": 4.702172236036246
+  },
+  "selected_192": {
+   "per_micro_percent": 8.410751010566626,
+   "songbench_mean": 6.720979255224978,
+   "mulan_mean": 0.5037604446988553,
+   "allmusiccaps_mean": 0.4098971752464422,
+   "q3o_mean": 4.709889673394355
+  }
+ },
+ "q3o_dimensions_all_384": {
+  "vocal_timbre": {
+   "mean": 4.824701195219124,
+   "median": 5.0,
+   "std": 0.5666986945093183
+  },
+  "vocal_gender": {
+   "mean": 4.976744186046512,
+   "median": 5.0,
+   "std": 0.21482474185518788
+  },
+  "genre": {
+   "mean": 4.549071618037135,
+   "median": 5.0,
+   "std": 0.8952329054294187
+  },
+  "mood": {
+   "mean": 4.897905759162303,
+   "median": 5.0,
+   "std": 0.519989714736082
+  },
+  "inst": {
+   "mean": 4.661490683229814,
+   "median": 5.0,
+   "std": 0.8897171038229207
+  },
+  "tempo": {
+   "mean": 4.838709677419355,
+   "median": 5.0,
+   "std": 0.5219703107818158
+  },
+  "key": {
+   "mean": 0.65,
+   "median": 0.0,
+   "std": 1.3288301146814103
+  }
+ },
+ "zero_filled": false,
+ "historical_scores_used": false,
+ "not_applicable_counted": false
+}

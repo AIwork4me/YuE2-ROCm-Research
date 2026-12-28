@@ -1,0 +1,84 @@
+{
+ "schema": "yue2-r3-sdpa-backend-probe/1",
+ "recorded_utc": "2026-12-28T00:05:13Z",
+ "runtime_fingerprint": {
+  "schema": "yue2-r3-runtime-fingerprint/1",
+  "recorded_utc": "2026-12-28T00:05:13Z",
+  "python": "3.13.16",
+  "python_impl": "CPython",
+  "os": "Windows 11 10.0.26300",
+  "machine": "AMD64",
+  "torch": "2.12.0+rocm7.14.1",
+  "hip": "7.14.60850",
+  "cuda": null,
+  "torch_config_sha256": "e62ce02c46e5eb425270f837c71fac28285021e09bc728f4aa50a33de3c3817f",
+  "torch_file": "C:\\Users\\rocm\\miniconda3\\envs\\q3o_win_r3\\Lib\\site-packages\\torch",
+  "cudnn_enabled_default": true,
+  "env": {},
+  "cudnn_miopen_version": 3005002,
+  "cudnn_miopen_available": true,
+  "gpu": "AMD Radeon(TM) 8060S Graphics",
+  "gcn_arch": "gfx1151",
+  "total_memory_bytes": 83954728960,
+  "multi_processor_count": 20,
+  "warp_size": 32,
+  "pci_bus_id": 196,
+  "pci_device_id": 0,
+  "major": 11,
+  "minor": 5,
+  "is_integrated": 1,
+  "l2_cache_size": 2097152,
+  "free_memory_bytes": 83786756096,
+  "mem_get_info_total_bytes": 83954728960
+ },
+ "backends": {
+  "MATH": {
+   "backend": "MATH",
+   "shapes": {
+    "thinker_prefill_causal": {
+     "rel_l2": 0.001597,
+     "ok": true
+    },
+    "audio_tower_full": {
+     "rel_l2": 0.001658,
+     "ok": true
+    },
+    "thinker_decode_kv2078": {
+     "rel_l2": 0.001617,
+     "ok": true
+    }
+   },
+   "all_ok": true
+  },
+  "DEFAULT": {
+   "backend": "DEFAULT",
+   "shapes": {
+    "thinker_prefill_causal": {
+     "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+     "ok": false
+    }
+   },
+   "all_ok": false
+  },
+  "FLASH_ATTENTION": {
+   "backend": "FLASH_ATTENTION",
+   "shapes": {
+    "thinker_prefill_causal": {
+     "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+     "ok": false
+    }
+   },
+   "all_ok": false
+  },
+  "EFFICIENT_ATTENTION": {
+   "backend": "EFFICIENT_ATTENTION",
+   "shapes": {
+    "thinker_prefill_causal": {
+     "error": "AcceleratorError(\"CUDA error: invalid argument\\nSearch for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more inform",
+     "ok": false
+    }
+   },
+   "all_ok": false
+  }
+ }
+}

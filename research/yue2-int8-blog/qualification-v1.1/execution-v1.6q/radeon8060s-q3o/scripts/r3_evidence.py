@@ -36,7 +36,7 @@ REQUIRED = ["WINDOWS_ENVIRONMENT.json", "WINDOWS_REQUIREMENTS.lock", "WINDOWS_PL
             "Q3O_AUDIO_ENCODER_VALIDATION.json", "Q3O_CALIBRATION.csv", "Q3O_REPEATABILITY.json", "Q3O_CROSS_DEVICE_COMPARISON.csv", "Q3O_RESULTS_B.jsonl",
             "Q3O_RUNTIME_384.csv", "Q3O_COVERAGE.json", "Q3O_FAILURES_AND_RETRIES.jsonl", "WSB_FIVE_METRICS_SUMMARY.csv", "WSB_BOOTSTRAP_CI.csv",
             "WSB_LANGUAGE_BREAKDOWN.csv", "Q3O_DISTRIBUTION.json", "BLOG_CLAIMS.md", "FINAL_ACCEPTANCE.json", "FINAL_REPORT_ZH.md", "EVIDENCE_INDEX.md",
-            "MANIFEST_SHA256.txt"]
+            "MANIFEST_SHA256.txt", "Q3O_THINKER_GPU_VS_CPU.json", "fused_sdpa_probe.json"]
 USER = os.environ.get("USERNAME", "user")
 PATTERNS = [(re.compile(re.escape(f"C:\\Users\\{USER}"), re.I), "C:\\Users\\<user>"), (re.compile(re.escape(f"C:/Users/{USER}"), re.I), "C:/Users/<user>"),
             (re.compile(re.escape(f"/mnt/c/Users/{USER}")), "/mnt/c/Users/<user>"), (re.compile(r"/root/yue2-q3o-16q"), "/&lt;wsl-runtime&gt;"),
@@ -150,7 +150,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--matrix"); ap.add_argument("--budget"); ap.add_argument("--tower"); ap.add_argument("--worker"); ap.add_argument("--calibration")
-    ap.add_argument("--formal"); ap.add_argument("--analysis"); ap.add_argument("--env"); ap.add_argument("--fingerprint")
+    ap.add_argument("--formal"); ap.add_argument("--final-dir"); ap.add_argument("--analysis"); ap.add_argument("--env"); ap.add_argument("--fingerprint")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     report = {"schema": "yue2-r3-evidence-assembly/1", "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "copied": [], "missing": [], "sanitised": {}, "errors": []}
@@ -161,10 +161,13 @@ def main() -> int:
                        (d(a.worker), ["Q3O_COMPONENT_LOADING.json", "Q3O_MEMORY_PLACEMENT.json", "Q3O_MEMORY_TIMELINE.csv", "WINDOWS_RUNTIME_FINGERPRINT.json", "engine_identity.json",
                                       "WATCHDOG_TIMELINE.csv", "WATCHDOG_TRIP.json", "WINDOWS_MODEL_IDENTITY.json", "BRIDGE_READY.json", "q3o_win_worker_journal.jsonl"]),
                        (d(a.calibration), ["summary_calibration.json", "WINDOWS_BRIDGE_HELLO.json", "engine_identity.json", "BRIDGE_LISTENING.json"]),
-                       (d(a.formal), ["Q3O_RESULTS_B.jsonl", "Q3O_RUNTIME_384.csv", "Q3O_COVERAGE.json", "Q3O_FAILURES_AND_RETRIES.jsonl", "PROGRESS.json", "EXECUTION_LEDGER.jsonl", "RUN_IDENTITY.json",
-                                      "WINDOWS_BRIDGE_HELLO.json", "SLOT_REGISTRY.json"]),
+                       (d(a.formal), ["PROGRESS.json", "EXECUTION_LEDGER.jsonl", "RUN_IDENTITY.json", "WINDOWS_BRIDGE_HELLO.json", "SLOT_REGISTRY.json", "BRIDGE_LISTENING.json",
+                                      "protocol.json", "q3o.environment.json", "q3o_frozen_worker.log", "q3o_control_journal.jsonl"]),
+                       (d(a.final_dir), ["Q3O_RESULTS_B.jsonl", "Q3O_RUNTIME_384.csv", "Q3O_COVERAGE.json", "Q3O_FAILURES_AND_RETRIES.jsonl"]),
                        (d(a.analysis), ["Q3O_CROSS_DEVICE_COMPARISON.csv", "Q3O_CROSS_DEVICE_COMPARISON.json", "Q3O_REPEATABILITY.json", "Q3O_CROSS_DEVICE_REPORT.md", "WSB_SELECTION_AUDIT.json",
-                                        "Q3O_DISTRIBUTION.json", "WSB_LANGUAGE_BREAKDOWN.csv", "Q3O_ANOMALIES.csv", "Q3O_MISSING_VALUE_CHECK.json"]),
+                                        "Q3O_DISTRIBUTION.json", "WSB_LANGUAGE_BREAKDOWN.csv", "Q3O_ANOMALIES.csv", "Q3O_MISSING_VALUE_CHECK.json",
+                                        "WSB_FIVE_METRICS_SUMMARY.csv", "WSB_FIVE_METRICS_SUMMARY.json", "WSB_BOOTSTRAP_CI.csv", "WSB_FIVE_METRICS_ALL_384.csv",
+                                        "WSB_FIVE_METRICS_SELECTED_192.csv", "Q3O_EXPECTED_AUDIO_LENGTHS.json"]),
                        (d(a.env), ["WINDOWS_ENVIRONMENT.json", "WINDOWS_REQUIREMENTS.lock"]), (d(a.fingerprint), ["WINDOWS_RUNTIME_FINGERPRINT.json"])):
         if src is None:
             continue
@@ -184,6 +187,9 @@ def main() -> int:
         for cand in ([Path(a.analysis) / n] if a.analysis else []) + [out / "tables" / n, out / n]:
             if cand.is_file():
                 shutil.copyfile(cand, out / n); break
+    for stale in ("Q3O_RESULTS_B.partial.jsonl", "Q3O_RUNTIME_384.partial.csv"):
+        if (out / stale).is_file() and (out / "Q3O_RESULTS_B.jsonl").is_file():
+            (out / stale).unlink()
     present = sorted(p.name for p in out.iterdir() if p.is_file())
     report["present"] = present
     report["missing_required"] = [n for n in REQUIRED if n not in present]

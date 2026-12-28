@@ -1,36 +1,178 @@
 {
- "schema": "yue2-v16q-mission-status/3",
- "campaign_id": "MISSION YuE2 INT8 1.6-Q-R2 — Radeon 8060S WSL2 Q3O 384/384 (PR #59 critical fixes & audio encoder isolation)",
- "updated_utc": "2026-12-27T13:00:00Z",
- "status": "BLOCKED_PLATFORM",
+ "schema": "yue2-v16q-mission-status/4",
+ "campaign_id": "MISSION YuE2 INT8 1.6-Q-R3 — Radeon 8060S Windows-native ROCm Q3O 384/384 (PR #59)",
+ "updated_utc": "2026-12-28T18:53:32Z",
+ "status": "COMPLETE_PENDING_REMOTE_RECOMPUTE",
  "base_commit": "452b5c3ce5d098576ff98f460c84f54272be03f5",
  "review_baseline": "08760040df3b2f32bc17abc6a5adbb3e6e9addb8",
  "branch": "validation/yue2-int8-v16q-8060s-q3o",
  "pr": "https://github.com/AIwork4me/YuE2-ROCm-Research/pull/59 (Draft until 384/384 + clean-clone remote verification)",
  "worktree": "C:/Users/<user>/Desktop/YuE2_AMD/scratch/v16q_wt (partial clone --filter=blob:none, sparse checkout)",
- "q3o_scores": "0/384 — no valid score produced on this platform; see GFX1151_PLATFORM_VERDICT.md",
+ "q3o_scores": "384/384 — Windows-native ROCm (torch 2.12.0+rocm7.14.1), engine ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK, single runtime fingerprint, canary 384/384; see windows-native-r3/",
  "gates": {
-  "G01_WSL2_ROCM_READY": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json", "ENVIRONMENT.json", "requirements.lock"], "note": "environment installs and runs; the 7/7 preflight checked GPU-vs-GPU self-consistency only (see G20)"},
-  "G02_RADEON_8060S_GPU_EXECUTION_VERIFIED": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json"], "note": "gcnArchName=gfx1151, 20 CUs, no arch override"},
-  "G03_AUDIO_IDENTITY_384_VERIFIED": {"status": "PASS", "evidence": ["AUDIO_HASH_VERIFICATION.json", "Q3O_MP3_RECONSTRUCTION.json"], "note": "384/384 FLAC SHA256 match; 384/384 MP3 rebuilt byte-exact"},
-  "G04_Q3O_MODEL_REVISION_VERIFIED": {"status": "PASS", "evidence": ["MODEL_IDENTITY.json"], "note": "119 files incl. 15 shards vs assets.lock.json; revision 26291f79..."},
-  "G05_Q3O_BF16_PRECISION_VERIFIED": {"status": "PARTIAL", "evidence": ["AUDIO_ENCODER_PRECISION_REPORT.md", "analysis/audio_tower/fixed/"], "note": "isolated audio tower GPU bf16 vs CPU bf16 rel_l2 1.69e-2 with the platform fixes; full judge not verified"},
-  "G06_Q3O_MEMORY_PLACEMENT_VERIFIED": {"status": "PASS_WITH_SCOPE", "evidence": ["analysis/audio_tower/full_model/", "GFX1151_PLATFORM_VERDICT.md §4"], "note": "hybrid_disk (33 resident / 15 mmap-streamed, reserve 8 GiB): GPU committed 44.5 GiB. hybrid(pinned) not viable (pinned buffers count against the GPU budget: 74.7 GiB committed). reserve 4.5/8/12 -> 36/12, 33/15, 30/18 unit-tested"},
-  "G07_Q3O_DETERMINISTIC_ROUTING_VERIFIED": {"status": "PASS", "evidence": ["GPU_PREFLIGHT.json", "analysis/moebench/"], "note": "48/48 MoE blocks carry the frozen make_moe_forward; tie->lowest index"},
-  "G08_Q3O_FULL_AUDIO_NO_TRUNCATION": {"status": "PENDING", "note": "enforced by the validity predicate; per-song receipts pending a working runtime"},
-  "G09_Q3O_LOCAL_REPEATABILITY": {"status": "BLOCKED", "note": "no completed generation on this platform"},
-  "G10_Q3O_FULL_384": {"status": "BLOCKED"},
-  "G11_Q3O_VALID_SCORES_384": {"status": "BLOCKED", "note": "validator ready: only validate_q3o_receipt-valid receipts count; not_applicable never counts (Q3O_COVERAGE_NEGATIVE_TESTS.json)"},
-  "G12_Q3O_CROSS_DEVICE_PARITY": {"status": "BLOCKED", "note": "analysis/q3o_cross_device.py fixed (SyntaxError, flac_sha256 schema, explicit exclusions, NaN-free) and unit-tested"},
-  "G13_NATIVE_PER_SELECTION_REPRODUCED": {"status": "PASS", "evidence": ["analysis/baseline_recompute/WSB_SELECTION_AUDIT.json"], "note": "All-384 micro PER 17.755349%, Selected-192 8.410751%; 192 winners identical to E/selected_192_B.csv"},
-  "G14_WSB_ALL_1920_COMPLETE": {"status": "BLOCKED", "note": "1536/1920 recomputed; Q3O 384 pending"},
-  "G15_WSB_SELECTED_960_COMPLETE": {"status": "BLOCKED", "note": "768/960; Q3O 192 pending"},
-  "G16_BOOTSTRAP_AND_LANGUAGE_ANALYSIS": {"status": "BLOCKED", "note": "implemented; null + PENDING without Q3O data (tests/test_analysis_no_q3o.py)"},
-  "G17_BLOG_EVIDENCE_READY": {"status": "PENDING"},
-  "G18_GITHUB_UPLOAD_COMPLETE": {"status": "PASS", "note": "branch pushed; Draft PR #59 open; this checkpoint pushed with the platform verdict and evidence"},
-  "G19_CLEAN_CLONE_RECOMPUTE_PASS": {"status": "PENDING", "note": "to run when a runtime produces scores"},
-  "G20_GFX1151_PLATFORM_CORRECTNESS": {"status": "FAIL", "evidence": ["GFX1151_PLATFORM_VERDICT.md", "analysis/audio_tower/platform/"], "note": "NEW gate. WSL2 + ROCm 10.1 whl-next + torch 2.14.0+rocm10.1.0 executes a family of standard kernels wrongly in ~5 of 6 processes (int<->float casts, large reductions, argmax over the vocabulary, MIOpen bf16 conv, sub-4-byte unaligned slice writes, pad_sequence(bool)), independent of host-side synchronisation; the frozen judge cannot be scored correctly here. Verified correct: bf16<->f32, hipBLAS bf16 GEMM, sort, softmax, mean/var, index_add, aten native bf16 conv, device copies."},
-  "G21_ACCEPTANCE_INTEGRITY": {"status": "PASS", "evidence": ["Q3O_COVERAGE_NEGATIVE_TESTS.json", "CPU_REGRESSION_TESTS.json"], "note": "one validity predicate; 384 not_applicable / 383+missing / +duplicate / +wrong SHA / +NaN / +truncated / +illegal sub-item / mixed engines all refused; 384 valid accepted; 33 CPU tests"}
+  "G01_WSL2_ROCM_READY": {
+   "status": "PASS",
+   "evidence": [
+    "GPU_PREFLIGHT.json",
+    "ENVIRONMENT.json",
+    "requirements.lock"
+   ],
+   "note": "environment installs and runs; the 7/7 preflight checked GPU-vs-GPU self-consistency only (see G20)"
+  },
+  "G02_RADEON_8060S_GPU_EXECUTION_VERIFIED": {
+   "status": "PASS",
+   "evidence": [
+    "GPU_PREFLIGHT.json"
+   ],
+   "note": "gcnArchName=gfx1151, 20 CUs, no arch override"
+  },
+  "G03_AUDIO_IDENTITY_384_VERIFIED": {
+   "status": "PASS",
+   "evidence": [
+    "AUDIO_HASH_VERIFICATION.json",
+    "Q3O_MP3_RECONSTRUCTION.json"
+   ],
+   "note": "384/384 FLAC SHA256 match; 384/384 MP3 rebuilt byte-exact"
+  },
+  "G04_Q3O_MODEL_REVISION_VERIFIED": {
+   "status": "PASS",
+   "evidence": [
+    "MODEL_IDENTITY.json"
+   ],
+   "note": "119 files incl. 15 shards vs assets.lock.json; revision 26291f79..."
+  },
+  "G05_Q3O_BF16_PRECISION_VERIFIED": {
+   "status": "PARTIAL",
+   "evidence": [
+    "AUDIO_ENCODER_PRECISION_REPORT.md",
+    "analysis/audio_tower/fixed/"
+   ],
+   "note": "isolated audio tower GPU bf16 vs CPU bf16 rel_l2 1.69e-2 with the platform fixes; full judge not verified"
+  },
+  "G06_Q3O_MEMORY_PLACEMENT_VERIFIED": {
+   "status": "PASS_WITH_SCOPE",
+   "evidence": [
+    "analysis/audio_tower/full_model/",
+    "GFX1151_PLATFORM_VERDICT.md §4"
+   ],
+   "note": "hybrid_disk (33 resident / 15 mmap-streamed, reserve 8 GiB): GPU committed 44.5 GiB. hybrid(pinned) not viable (pinned buffers count against the GPU budget: 74.7 GiB committed). reserve 4.5/8/12 -> 36/12, 33/15, 30/18 unit-tested"
+  },
+  "G07_Q3O_DETERMINISTIC_ROUTING_VERIFIED": {
+   "status": "PASS",
+   "evidence": [
+    "GPU_PREFLIGHT.json",
+    "analysis/moebench/"
+   ],
+   "note": "48/48 MoE blocks carry the frozen make_moe_forward; tie->lowest index"
+  },
+  "G08_Q3O_FULL_AUDIO_NO_TRUNCATION": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/Q3O_MISSING_VALUE_CHECK.json",
+    "windows-native-r3/Q3O_COVERAGE.json"
+   ],
+   "note": "every receipt bound to the independently decoded full-audio length and PCM sha256; truncated_any=0, finish_reason=stop 384/384"
+  },
+  "G09_Q3O_LOCAL_REPEATABILITY": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/Q3O_REPEATABILITY.json",
+    "windows-native-r3/Q3O_CALIBRATION.csv"
+   ],
+   "note": "8 calibration slots x 3 repeats bit-identical (score, tokens, token ids, prompt/input ids sha256)"
+  },
+  "G10_Q3O_FULL_384": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/Q3O_RESULTS_B.jsonl",
+    "windows-native-r3/Q3O_RUNTIME_384.csv"
+   ],
+   "note": "384 unique candidates scored on the 8060S (Windows native), 0 failures, 0 retries in the final attempt"
+  },
+  "G11_Q3O_VALID_SCORES_384": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/Q3O_COVERAGE.json"
+   ],
+   "note": "validate_q3o_receipt (R3 rules: canary, fingerprint, full-audio length, dimensions with MIREX key rule, recomputed total): coverage_full=true"
+  },
+  "G12_Q3O_CROSS_DEVICE_PARITY": {
+   "status": "PASS_WITH_SCOPE",
+   "evidence": [
+    "windows-native-r3/Q3O_CROSS_DEVICE_COMPARISON.csv"
+   ],
+   "note": "223 same-audio slots vs W7900D v1.3: exact agreement 177/223, mean |d| 0.0626, Pearson 0.963, paired mean diff +0.0171 (95% CI [-0.0038889181057375983, 0.03818635869550472]), prompt tokens identical 223/223; strict equivalence NOT claimed (free-text divergence under bf16 kernel differences); results reported as an independent runtime protocol, never mixed with historical scores"
+  },
+  "G13_NATIVE_PER_SELECTION_REPRODUCED": {
+   "status": "PASS",
+   "evidence": [
+    "analysis/baseline_recompute/WSB_SELECTION_AUDIT.json"
+   ],
+   "note": "All-384 micro PER 17.755349%, Selected-192 8.410751%; 192 winners identical to E/selected_192_B.csv"
+  },
+  "G14_WSB_ALL_1920_COMPLETE": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/WSB_FIVE_METRICS_SUMMARY.json"
+   ],
+   "note": "1920/1920 cells; PER/SongBench/MuLan/AllMusicCaps recomputed from the v1.5 ledgers (identical to the v1.5 numbers), Q3O from this run"
+  },
+  "G15_WSB_SELECTED_960_COMPLETE": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/WSB_FIVE_METRICS_SUMMARY.json"
+   ],
+   "note": "960/960 cells; Native-PER selection 192/192 unchanged"
+  },
+  "G16_BOOTSTRAP_AND_LANGUAGE_ANALYSIS": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/WSB_BOOTSTRAP_CI.csv",
+    "windows-native-r3/WSB_LANGUAGE_BREAKDOWN.csv",
+    "windows-native-r3/Q3O_DISTRIBUTION.json"
+   ],
+   "note": "20,000 prompt-cluster bootstrap resamples stratified by language; zh/en strata; Q3O distribution with 7 dimensions, quantiles, CIs, anomalies, missing-value check"
+  },
+  "G17_BLOG_EVIDENCE_READY": {
+   "status": "PENDING"
+  },
+  "G18_GITHUB_UPLOAD_COMPLETE": {
+   "status": "PASS",
+   "note": "branch pushed; Draft PR #59 open; this checkpoint pushed with the platform verdict and evidence"
+  },
+  "G19_CLEAN_CLONE_RECOMPUTE_PASS": {
+   "status": "PENDING",
+   "evidence": [
+    "windows-native-r3/REMOTE_VERIFICATION.json"
+   ],
+   "note": "scripts/r3_remote_verify.py from a clean clone: manifest sha256, score recompute, 384 identities, 192 selection, five metrics + CI recompute, document links, privacy scan"
+  },
+  "G20_GFX1151_PLATFORM_CORRECTNESS": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/WINDOWS_PLATFORM_BASELINE.json",
+    "windows-native-r3/WINDOWS_NUMERICAL_VALIDATION.md"
+   ],
+   "note": "R3: native Windows torch 2.12.0+rocm7.14.1, 8 fresh processes x 30 reps x 76 CPU-referenced checks pass after the 2026-12-27 reboot; the R2 failure family reproduced before the reboot (platform-state dependent); per-request canary bound into every receipt (384/384 passed); SDPA forced to MATH"
+  },
+  "G21_ACCEPTANCE_INTEGRITY": {
+   "status": "PASS",
+   "evidence": [
+    "Q3O_COVERAGE_NEGATIVE_TESTS.json",
+    "CPU_REGRESSION_TESTS.json"
+   ],
+   "note": "one validity predicate; 384 not_applicable / 383+missing / +duplicate / +wrong SHA / +NaN / +truncated / +illegal sub-item / mixed engines all refused; 384 valid accepted; 33 CPU tests"
+  },
+  "G22_R3_WINDOWS_NATIVE_ENGINE": {
+   "status": "PASS",
+   "evidence": [
+    "windows-native-r3/Q3O_WINDOWS_ENGINE.md",
+    "windows-native-r3/Q3O_COMPONENT_LOADING.json",
+    "windows-native-r3/Q3O_AUDIO_ENCODER_VALIDATION.json",
+    "windows-native-r3/Q3O_THINKER_GPU_VS_CPU.json"
+   ],
+   "note": "WSL2 frozen evaluator (byte-identical) + Windows GPU worker over a reverse TCP bridge; 42 resident / 6 mmap-streamed layers (bit-exact prefetch self-test); audio tower GPU vs CPU bf16 rel_l2 0.0168; full thinker greedy token identical at every step (7/7) vs CPU bf16"
+  }
  },
  "key_findings": [
   "R1 The original audio-tower blocker is the platform: torch.ceil(feature_lens/100).long() returned 1,123,218,688 instead of 122 -> [100] * chunk_num.sum() built a 1.1-billion-element Python list -> 59 GiB host memory in 140 s with only the 1.21 GiB tower loaded (RssAnon 2.3->59.5, MemAvailable 50.7 MiB, watchdog SIGTERM). Not MIOpen workspace, not whole-model memory pressure.",
@@ -44,22 +186,22 @@
   "R9 The external memory watchdog had two bugs (None crash on the first sample; open operator lost between polls) — fixed and unit-tested; the earlier full-model runs therefore have only the in-process timeline."
  ],
  "blockers_next_steps": [
-  "BLOCKER: no numerically reliable runtime for the 30B judge on this machine's WSL2 stack.",
-  "Next: feasibility of llama.cpp / Ollama natively on Windows (Qwen3-Omni GGUF with audio projector; BF16/F16 GGUF of the frozen revision; exact frozen feature extraction + chat template; equivalence vs the W7900D reference).",
-  "Alternatives: multi-arch torch wheel with gfx1100 code objects + HSA override under WSL2; native Linux; another device."
+  "Remote clean-clone recompute (scripts/r3_remote_verify.py) -> REMOTE_VERIFICATION.json",
+  "PR #59 title/body update; the PR stays a draft until the owner merges"
  ],
  "resume": {
-  "wsl_root": "/root/yue2-q3o-16q",
-  "activate": "source /root/yue2-q3o-16q/F_scripts/activate_q3o_8060s.sh",
-  "sync_scripts": "sed 's/\\r$//' each file of <worktree>/scripts/*.py,*.sh -> /root/yue2-q3o-16q/F_scripts/ (LF)",
-  "platform_baseline_cmd": "wsl --shutdown; python F_scripts/q3o_platform_baseline.py --out PLATFORM_BASELINE_nobarrier.json --reps 30  (run several fresh processes: ~1 in 6 is 'good')",
-  "isolated_tower_probe_cmd": "bash /root/yue2-q3o-16q/F_scripts/run_audio_tower_probe.sh /root/yue2-q3o-16q/F/audio_tower/b020c1 500 --cpu-reference  (works: rel_l2 1.69e-2 vs CPU bf16)",
-  "evaluator_root": "/root/yue2-q3o-16q/wsb_eval_rocm (v14 identity: wsb_eval.py efb89042..., eval_worker.py 8482d261...)",
-  "model": "/root/yue2-q3o-16q/model",
-  "state": "/root/yue2-q3o-16q/state (evaluation_inputs_B.jsonl, scores/B/audio_manifest.jsonl + 384 MP3 + protocol.json + encoding.json)",
-  "placement_if_a_runtime_works": "Q3O_PLACEMENT_MODE=hybrid_disk Q3O_RESERVE_GIB=8.0 -> 33 resident / 15 mmap-streamed (the only placement under the GPU budget)",
-  "supervisor_cmd": "python F_scripts/q3o_supervisor_v16q.py --eval-root /root/yue2-q3o-16q/wsb_eval_rocm --scripts /root/yue2-q3o-16q/F_scripts --state /root/yue2-q3o-16q/state --out /root/yue2-q3o-16q/F/run --final-dir /root/yue2-q3o-16q/F --manifest /root/yue2-q3o-16q/state/scores/B/audio_manifest.jsonl --reserve-gib 8 --stall-min 12",
-  "cpu_tests_cmd": "python tests/run_cpu_regressions.py --out CPU_REGRESSION_TESTS.json && python tests/gen_coverage_negative_tests.py",
-  "note": "WSL VM auto-stops when idle; the first wsl.exe call revives it. Launch long jobs with setsid nohup and keep the launching session alive a few seconds."
- }
+  "evidence": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/EVIDENCE_INDEX.md",
+  "blog_guide": "research/yue2-int8-blog/blog/WINDOWS_AMD_395_Q3O_GUIDE_ZH.md",
+  "finalise": "bash scratch/r3/finalize.sh",
+  "remote_verify": "python <dirF>/scripts/r3_remote_verify.py --head-sha <sha> (from a clean clone)",
+  "run_again": "babysitter scripts/q3o_win_babysitter.ps1 (Windows) + q3o_supervisor_win.py (WSL2); receipts are cached by the frozen worker"
+ },
+ "evidence_entry_r3": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/EVIDENCE_INDEX.md",
+ "key_findings_r3": [
+  "Q3O (All 384) mean 4.702172, 95% prompt-cluster bootstrap CI [4.6213, 4.7745]; Selected 192 mean 4.709890 [4.6285, 4.7836]",
+  "Five metrics All 384: PER 17.755349 %, SongBench 6.709830, MuQ-MuLan 0.501164, AllMusicCaps 0.405755, Q3O 4.702172 (1920/1920); Selected 192: PER 8.410751 %, SongBench 6.720979, MuQ-MuLan 0.503760, AllMusicCaps 0.409897, Q3O 4.709890 (960/960)",
+  "Cross-device (223 same-audio slots vs W7900D): exact agreement 177/223 (79.4 %), mean |d| 0.0626, max |d| 0.9167, Pearson 0.963, Spearman 0.931; prompt tokens identical 223/223, generated texts differ (token counts equal in 3/223) -> independent runtime protocol, no strict equivalence claimed",
+  "Throughput on the 8060S: ~0.3 s/token sustained (power/thermal limited), mean 139 s inference per song, final supervisor attempt 10.9 h wall for 272 songs (114 reused from the earlier attempt), torch peak 62.7 GiB, WDDM committed peak 78.4 GiB",
+  "Validator rule corrected during the run to follow the frozen paper scorer: the traditional-key MIREX override stores float(mirex)*5 in the key dimension (prompt 043: 0.0); 41 unit tests + 13 negative scenarios pass"
+ ]
 }
