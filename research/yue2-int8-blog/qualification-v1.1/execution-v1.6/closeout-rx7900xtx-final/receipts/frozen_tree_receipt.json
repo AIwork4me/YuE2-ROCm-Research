@@ -1,0 +1,22 @@
+{
+  "schema": "yue2-rx7900xtx-closeout-anchor-receipt/1",
+  "content_commit_sha": "1e567f3050890a2616487ddf2d184ec386b95eb9",
+  "content_commit_subject": "closeout: add strict numeric evidence package, one-command CPU verification and RX 7900 XTX final report",
+  "frozen_evidence_base_commit": "5bcc5adb363faf54c7cb07c8129e454820169535",
+  "remote_head_at_closeout": "5bcc5adb363faf54c7cb07c8129e454820169535",
+  "remote_ci_status": "4/4 checks success at 5bcc5adb (runs 52190748119, 52190759002, 52190748093, 52190759050; attempt 1)",
+  "remote_verification_file_status": "PENDING_PUBLIC_TREE_CHECK (not updated; no push authorization at content-freeze time)",
+  "package_manifest_sha256": "5093e7138342270a100f8690459073ef84b15ee813e16410d71cc22054f7237d",
+  "local_cleanroom_verification": {
+    "exit_code": 0,
+    "checks_passed": 350,
+    "tests_run": 9,
+    "files_in_package": 19,
+    "strict_scan_findings": 0,
+    "python": "3.12.3",
+    "numpy": "2.3.5"
+  },
+  "verification_command": "python3 verify_closeout.py --receipt /tmp/yue2-closeout-receipt.json",
+  "note": "This receipt is committed after the content commit and references its full SHA; it does not require the content tree to contain its own commit hash.",
+  "verified_utc": "2026-12-28T02:25:37Z"
+}
