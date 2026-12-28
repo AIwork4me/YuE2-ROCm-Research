@@ -174,6 +174,9 @@ def main() -> int:
         for n in names:
             if not copy_if(src / n, out, report):
                 report["missing"].append(n)
+    if a.matrix:  # the SDPA backend probe lives under <matrix>/<env>/<variant>/; publish the plain variant
+        for cand in sorted(Path(a.matrix).glob("*/plain/fused_sdpa_probe.json")):
+            copy_sanitised(cand, out / "fused_sdpa_probe.json", report); report["copied"].append("fused_sdpa_probe.json"); break
     cal_dirs = [Path(x) for x in (a.calibration or "").split(",") if x] if a.calibration else []
     if cal_dirs and calibration_csv(cal_dirs, out, report):
         report["copied"] += ["Q3O_CALIBRATION.csv", "Q3O_REPEATABILITY.json"]

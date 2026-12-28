@@ -11,3 +11,8 @@ research/windows_gfx1151/yr_perf_1_1/PATCH_MANIFEST.json -text !eol whitespace=c
 research/windows_gfx1151/yr_perf_1_1/PATCH_MANIFEST_OPERATOR_STAGE.json -text !eol whitespace=cr-at-eol
 patches/yr_perf_1_3/*.patch text eol=lf whitespace=-blank-at-eol
 scripts/yr_perf_1_3/*.sh text eol=lf
+# R3 evidence (mission 1.6-Q-R3): hashed bytes must survive checkout verbatim
+research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/** -text
+research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3/** whitespace=-cr-at-eol
+research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/MISSION_STATUS.json -text
+research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/Q3O_COVERAGE_NEGATIVE_TESTS.json -text

@@ -1,6 +1,6 @@
 # YuE2 INT8 1.6-Q-R3 最终报告 — Radeon 8060S Windows 原生 ROCm Q3O 全量评分
 
-生成时间 2026-12-28T18:52:35Z。所有数字均来自 `windows-native-r3/` 证据文件（见 EVIDENCE_INDEX.md），缺失项记为 PENDING。
+生成时间 2026-12-28T18:56:37Z。所有数字均来自 `windows-native-r3/` 证据文件（见 EVIDENCE_INDEX.md），缺失项记为 PENDING。
 
 ## 1. Windows 原生 ROCm 是否完成真实推理？
 是。

@@ -32,7 +32,9 @@ DIMS = ("vocal_timbre", "vocal_gender", "genre", "mood", "inst", "tempo", "key")
 V1_5 = "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification"
 V1_3 = "research/yue2-int8-blog/qualification-v1.1/execution-v1.3/rocm101-int8-only/metric_results_B.jsonl"
 EV_REL = "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/windows-native-r3"
-SCRIPTS = "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o/scripts"
+DIRF = "research/yue2-int8-blog/qualification-v1.1/execution-v1.6q/radeon8060s-q3o"
+SCRIPTS = DIRF + "/scripts"
+RUNTIME_ONLY = {"LAUNCH_request.json", "LAUNCH_result.json", "release.json", "WINDOWS_WORKER_STATE.json"}  # runtime files named in prose, not evidence
 
 
 def sha(p: Path) -> str:
@@ -121,7 +123,7 @@ def main() -> int:
 
     # 5. five metrics recompute
     with tempfile.TemporaryDirectory() as td:
-        r5 = subprocess.run([sys.executable, str(root / SCRIPTS.replace("/", str(Path("/")) if False else "/") / "analysis" / "wsb_five_metrics.py"), "--e", str(root / V1_5), "--manifest", str(root / V1_5 / "Q3O_AUDIO_TRANSFER_MANIFEST.csv"),
+        r5 = subprocess.run([sys.executable, str(root / DIRF / "analysis" / "wsb_five_metrics.py"), "--e", str(root / V1_5), "--manifest", str(root / V1_5 / "Q3O_AUDIO_TRANSFER_MANIFEST.csv"),
                              "--q3o-results", str(ev / "Q3O_RESULTS_B.jsonl"), "--selected-ref", str(root / V1_5 / "selected_192_B.csv"), "--out", td], capture_output=True, text=True)
         recomputed = Path(td) / "WSB_FIVE_METRICS_SUMMARY.json"
         if r5.returncode != 0 or not recomputed.is_file():
@@ -143,6 +145,8 @@ def main() -> int:
         if not (ev / doc).is_file():
             missing.append(doc); continue
         for m in re.findall(r"`([A-Za-z0-9_\-]+\.(?:json|csv|md|jsonl|lock|txt))`", (ev / doc).read_text(encoding="utf-8")):
+            if m in RUNTIME_ONLY:
+                continue
             if not (ev / m).is_file() and not (root / SCRIPTS / m).is_file() and not (root / V1_5 / m).is_file():
                 missing.append(f"{doc}->{m}")
     rec("document_links", not missing, missing=sorted(set(missing))[:30])

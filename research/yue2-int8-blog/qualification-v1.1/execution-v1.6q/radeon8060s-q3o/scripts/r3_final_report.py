@@ -14,7 +14,9 @@ import math
 import time
 from pathlib import Path
 
-V13_MEAN = None  # filled from the cross-device file when present
+TEXT_SUFFIXES = {".json", ".jsonl", ".csv", ".md", ".txt", ".lock", ".log"}
+CRLF = bytes([13, 10])
+LF = bytes([10])
 
 
 def jload(p: Path, default=None):
@@ -168,6 +170,12 @@ def main() -> int:
               f"* Throughput: mean {fmt(sum(secs) / len(secs) if secs else None, 1)} s inference per song (greedy, up to 1024 tokens, full audio) — Q3O_RUNTIME_384.csv", ""]
     (out / "BLOG_CLAIMS.md").write_text("\n".join(claims) + "\n", encoding="utf-8")
 
+    # ---- normalise text files to LF (git checkouts must not change the hashed bytes) ----
+    for p_ in out.iterdir():
+        if p_.is_file() and p_.suffix.lower() in TEXT_SUFFIXES:
+            b_ = p_.read_bytes()
+            if CRLF in b_:
+                p_.write_bytes(b_.replace(CRLF, LF))
     # ---- EVIDENCE_INDEX.md + MANIFEST_SHA256.txt ----
     desc = {"WINDOWS_ENVIRONMENT.json": "measured Windows / driver / CPU / GPU / memory / disk / env identity", "WINDOWS_REQUIREMENTS.lock": "pip freeze of the q3o_win_r3 interpreter",
             "WINDOWS_PLATFORM_MATRIX.csv": "per-test pass/fail of the 8x30 numerical audit", "WINDOWS_PLATFORM_BASELINE.json": "aggregated verdicts + per-test statistics + SDPA backend probe", "WINDOWS_PLATFORM_PROCESSES.csv": "one row per fresh process of the audit",
@@ -183,13 +191,24 @@ def main() -> int:
             "FINAL_REPORT_ZH.md": "final report (Chinese)", "EVIDENCE_INDEX.md": "this index", "MANIFEST_SHA256.txt": "sha256 of every file here", "REMOTE_VERIFICATION.json": "clean-clone recompute result",
             "EXECUTION_LEDGER.jsonl": "supervisor ledger", "PROGRESS.json": "last progress snapshot", "RUN_IDENTITY.json": "run identity (code hashes, protocol sha)", "SLOT_REGISTRY.json": "preregistered slots with expected full-audio lengths",
             "WATCHDOG_TIMELINE.csv": "Windows memory watchdog timeline", "fused_sdpa_probe.json": "SDPA backend probe (MATH / default / flash / efficient, each in its own process)", "Q3O_THINKER_GPU_VS_CPU.json": "full 30B thinker GPU bf16 vs CPU bf16, 7 teacher-forced steps on B_p020_c1", "protocol.json": "frozen evaluator protocol written by wsb_eval.py (code_files, asset hashes, config)", "q3o.environment.json": "frozen verify_environment receipt of the control-plane worker", "q3o_frozen_worker.log": "frozen worker log", "q3o_control_journal.jsonl": "control-plane journal (headless shims, bridge events, exits)", "Q3O_EXPECTED_AUDIO_LENGTHS.json": "independent full-audio decode: samples, PCM sha256 per slot", "WSB_FIVE_METRICS_ALL_384.csv": "per-candidate five metrics (All 384)", "WSB_FIVE_METRICS_SELECTED_192.csv": "per-candidate five metrics (Selected 192)", "WATCHDOG_TRIP.json": "watchdog end state", "q3o_win_worker_journal.jsonl": "worker journal (canaries, guards, decode progress)", "WINDOWS_MODEL_IDENTITY.json": "23/23 asset sha256 verification"}
-    files = sorted(p for p in out.iterdir() if p.is_file() and p.name != "MANIFEST_SHA256.txt")
-    lines = ["# Evidence index — windows-native-r3", "", "| file | sha256 | description |", "|---|---|---|"]
-    man = []
+    # The index cannot contain its own hash: it lists every file with its sha256 EXCEPT itself and the
+    # manifest; the manifest (written last) covers every file including the index.
+    SELF = {"MANIFEST_SHA256.txt", "EVIDENCE_INDEX.md"}
+    files = sorted(p for p in out.iterdir() if p.is_file() and p.name not in SELF)
+    lines = ["# Evidence index — windows-native-r3", "",
+             "| file | sha256 | description |", "|---|---|---|"]
     for p in files:
-        h = sha(p); man.append(f"{h}  {p.name}"); lines.append(f"| {p.name} | {h} | {desc.get(p.name, '')} |")
-    (out / "MANIFEST_SHA256.txt").write_text("\n".join(man) + "\n", encoding="utf-8")
-    (out / "EVIDENCE_INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        h = sha(p)
+        lines.append(f"| {p.name} | {h} | {desc.get(p.name, '')} |")
+    lines += ["", "`EVIDENCE_INDEX.md` and `MANIFEST_SHA256.txt` are covered by the manifest itself (a file cannot contain its own hash).", ""]
+    (out / "EVIDENCE_INDEX.md").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+    for p_ in out.iterdir():  # the normalisation above ran before this index existed; keep everything LF
+        if p_.is_file() and p_.suffix.lower() in TEXT_SUFFIXES:
+            b_ = p_.read_bytes()
+            if CRLF in b_:
+                p_.write_bytes(b_.replace(CRLF, LF))
+    man = [f"{sha(p)}  {p.name}" for p in sorted(out.iterdir()) if p.is_file() and p.name != "MANIFEST_SHA256.txt"]
+    (out / "MANIFEST_SHA256.txt").write_bytes(("\n".join(man) + "\n").encode("utf-8"))
     print(json.dumps({"overall": acc["overall"], "Q3O_VALID_SCORES": acc["Q3O_VALID_SCORES"], "WSB_ALL": acc["WSB_ALL"], "WSB_SELECTED": acc["WSB_SELECTED"], "REMOTE": acc["REMOTE_RECOMPUTE"],
                       "gates": {k: v["status"] for k, v in gates.items()}}, indent=1, ensure_ascii=False))
     return 0
