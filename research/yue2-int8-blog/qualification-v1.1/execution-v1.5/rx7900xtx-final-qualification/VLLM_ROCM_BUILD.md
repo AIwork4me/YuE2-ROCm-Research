@@ -186,7 +186,7 @@ $R/venv/bin/python E/analysis/f05/f05_engine_probe.py --out E/analysis/f05/probe
 3. Retry with **kv_cache_memory_bytes=2,500,000,000** (2.5e9): engine loaded 77.9 s; KV cache 21,760 tokens
    (1.33x concurrency for 16,384-token requests); **first audio SUCCESS** (B_p108_c1, 132.24 s):
    generated 215 tokens, finish_reason stop, 5.037 s, prompt_tokens 1734;
-   transcript begins `language English<asr_text>I walked the shore with empty hands, ...`.
+   The transcript excerpt is omitted from this public copy.
    → root cause = memory pressure at default KV allocation; capped KV leaves room for the audio encoder conv.
 4. Note: actual audio feature length for B_p075_c0 was 22451 frames → 225 chunks (not 224) → prompt 2934 tokens.
 

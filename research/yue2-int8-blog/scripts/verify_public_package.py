@@ -16,7 +16,7 @@ FORBIDDEN = {
     "asr_text", "generation_prompt", "prompt_text", "title",
     "text_raw", "raw_text", "raw_lyrics", "asr_transcript",
     "llm_token_ids", "token_ids", "fallback_raw0", "fallback_text", "fallback_texts",
-    "first_text", "text_head", "loop_block_text", "loop_block_tokens", "abc_ids", "tokens_fed",
+    "first_text", "text_head", "text_tail", "first_ids", "last_ids", "loop_block_text", "loop_block_tokens", "abc_ids", "tokens_fed",
     "reference_text", "transcription", "raw_transcript",
 }
 

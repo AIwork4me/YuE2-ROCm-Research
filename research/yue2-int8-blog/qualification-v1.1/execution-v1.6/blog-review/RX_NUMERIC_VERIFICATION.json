@@ -1,0 +1,150 @@
+{
+  "schema": "yue2-rx7900xtx-closeout-local-verification/1",
+  "verdict": "PASS",
+  "checks_passed": 350,
+  "files_in_package": 19,
+  "manifest_sha256": "3dc4d597ca3fd3cc8ab105f5dfb0fc1521ce73b390a0bcde443eb08853edd1eb",
+  "strict_scan": {
+    "findings_total": 0,
+    "files_scanned": 20
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "tests": {
+    "tests_run": 9,
+    "failures": 0,
+    "errors": 0
+  },
+  "generation": {
+    "weighted_rtf": 0.9381519529537039,
+    "sum_audio_s": 86728.52799999999,
+    "sum_wall_s": 81364.53791999999,
+    "rtf_lt_1": 308
+  },
+  "f07": {
+    "groups": {
+      "fixed_1024": {
+        "n_pairs": 20,
+        "ratio": 1.1632224827498447,
+        "ci95": [
+          1.1305472250328326,
+          1.1806839682232961
+        ]
+      },
+      "fixed_2048": {
+        "n_pairs": 20,
+        "ratio": 1.181736295972034,
+        "ci95": [
+          1.1608139115748999,
+          1.2224555482508248
+        ]
+      },
+      "fixed_4096": {
+        "n_pairs": 12,
+        "ratio": 1.2005582603745573,
+        "ci95": [
+          1.1258763968657877,
+          1.3237806898026137
+        ]
+      },
+      "natural": {
+        "n_pairs": 24,
+        "ratio": 1.0783621580799418,
+        "ci95": [
+          0.9403224938942252,
+          1.1999001662714674
+        ]
+      },
+      "overall": {
+        "n_pairs": 76,
+        "ratio": 1.1164317011814562,
+        "ci95": [
+          1.0190250830449794,
+          1.1967211543527132
+        ]
+      }
+    }
+  },
+  "natural_rtf": {
+    "metrics": {
+      "elapsed_ratio": {
+        "estimate": 1.0783621580799418,
+        "ci95": [
+          0.9403224938942252,
+          1.1999001662714674
+        ]
+      },
+      "rtf_R": {
+        "estimate": 1.0367831065804618,
+        "ci95": [
+          0.9927755670812993,
+          1.0763431410200806
+        ]
+      },
+      "rtf_B": {
+        "estimate": 0.9346778200183279,
+        "ci95": [
+          0.8769229274973781,
+          0.9858996696575901
+        ]
+      },
+      "rtf_ratio": {
+        "estimate": 1.1092411570867615,
+        "ci95": [
+          1.0545748782501405,
+          1.1544539814642902
+        ]
+      },
+      "rtf_reduction": {
+        "estimate": 0.09848278382823916,
+        "ci95": [
+          0.05175059577782227,
+          0.1337896390361063
+        ]
+      },
+      "rtf_difference": {
+        "estimate": 0.10210528656213391,
+        "ci95": [
+          0.052988210882452494,
+          0.13838273062698653
+        ]
+      },
+      "audio_change": {
+        "estimate": 0.028635091444418448,
+        "ci95": [
+          -0.042034137397107325,
+          0.12384017366839882
+        ]
+      }
+    },
+    "sums": {
+      "R_wall_s": 4928.460478,
+      "R_audio_s": 4753.608007999999,
+      "B_wall_s": 4570.320315,
+      "B_audio_s": 4889.728007999999
+    }
+  },
+  "replay_instrumented": {
+    "replay_ratio": 1.2115120797921581,
+    "quant_ratio": 6.656704274606666,
+    "gemv_ratio": 1.0271037990561311
+  },
+  "graph": {
+    "requests_excl_warmup": 18,
+    "ar_excl_warmup": 42547,
+    "nar_excl_warmup": 1152,
+    "eager_fallback_events": 0,
+    "eager_decode_steps": 35
+  },
+  "vae": {
+    "speedup": 14.603919649975651,
+    "n_pass": 51,
+    "min_snr": 109.11268399745525,
+    "pcm24_bit_equal": 0
+  },
+  "isa_hardware": {
+    "gpu": "AMD Radeon RX 7900 XTX",
+    "sessions": 38
+  },
+  "verified_utc": "2026-12-28T23:50:45Z"
+}

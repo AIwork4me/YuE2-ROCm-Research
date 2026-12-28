@@ -1,6 +1,6 @@
 {
   "schema": "yue2-v15-publication-manifest/1",
-  "generated_utc": "2026-12-27T23:50:52Z",
+  "generated_utc": "2026-12-28T23:44:39Z",
   "campaign_id": "YUE2-INT8-1.5-RX7900XTX-FINAL-QUALIFICATION",
   "branch": "validation/yue2-int8-v15-final-qualification",
   "repo": "https://github.com/AIwork4me/YuE2-ROCm-Research",
@@ -8,7 +8,7 @@
   "commit_sha": "f3e53b90f7a5350ce46adf1db0200e234e84d93b",
   "head_sha_at_manifest": "f3e53b90f7a5350ce46adf1db0200e234e84d93b",
   "n_files_public": 467,
-  "n_bytes_public": 37474457,
+  "n_bytes_public": 32371903,
   "files": [
     {
       "path": "ASR_CROSS_PLATFORM_AUDIT.csv",
@@ -207,8 +207,8 @@
     },
     {
       "path": "Q3O_AUDIO_TRANSFER_MANIFEST.csv",
-      "sha256": "16671f965ee77382c18574a3b91de71d9b7794e3a7da22fcf2794f9e5e1dd2bb",
-      "bytes": 159821
+      "sha256": "9388e09e67df0ce5d0425a6f5f6c551ea187d723a0f4dd258916522dd975baaa",
+      "bytes": 95667
     },
     {
       "path": "Q3O_CAPACITY_RCA.md",
@@ -297,8 +297,8 @@
     },
     {
       "path": "VLLM_ROCM_BUILD.md",
-      "sha256": "79a0d2d4d1c3859ffef6b8c0f4b761bce1eb08b6165ca098c3b92985b102a34b",
-      "bytes": 15196
+      "sha256": "232ce629ee3a995b56079bc3ad46f5436843c4e05b9efc17d08061ed2d9d46b9",
+      "bytes": 15165
     },
     {
       "path": "VLLM_RUNTIME_VERIFICATION.json",
@@ -1477,18 +1477,18 @@
     },
     {
       "path": "analysis/f04/forced_replay/B/worker_result.json",
-      "sha256": "6ba3e30cbee9ab1fc0edd0cd2c99734a6feb8e38e7fa2c2d357d3b123872f93a",
-      "bytes": 1764057
+      "sha256": "91f05433d1bf58daa58e9047fc37fe9110d2c3cefb63d5e11dd620d0db1dd4d8",
+      "bytes": 84607
     },
     {
       "path": "analysis/f04/forced_replay/R/worker_result.json",
-      "sha256": "1b62b223cb0d9268d40021c75aec5de27c930231703f9c71775e910bbfbcf5f0",
-      "bytes": 1763952
+      "sha256": "10e2d7f88c26c7381365ccd11f82f225c127f4593063cce389da0cd631b94be4",
+      "bytes": 84647
     },
     {
       "path": "analysis/f04/forced_replay/R_old/worker_result.json",
-      "sha256": "319e4a38ee79e4ccf1d8a925b90db4da2a064f60ff8ad670064e24948f6ed034",
-      "bytes": 1764259
+      "sha256": "f3ae91c5b5e667757817df519d7a64bbaf2eafe912c03db4ba75d11e39689607",
+      "bytes": 84645
     },
     {
       "path": "analysis/f04/forced_replay/compare_R_B.json",
@@ -4115,5 +4115,6 @@
   "local_only_note": "These files stay local (not uploaded). Their sha256 is recorded here; REPRODUCE.md gives the recipe. No secret, audio, lyrics or model weights are included.",
   "excluded_scan": "Original local exclusion entries describe the GPU host. Public files are verified by path, size and digest. See PR #58 for the current review.",
   "source_snapshot": "ff65263d7e70bc29c63c59181a0d2020bc87a3ed",
-  "anchor_scope": "commit_sha pins exported measurement data. The verified tree including updated documentation is recorded in the v1.6 receipt."
+  "anchor_scope": "commit_sha pins exported measurement data. The verified tree including updated documentation is recorded in the v1.6 receipt.",
+  "projection_revision": "Review 2 removes residual raw text, transcript arrays and reversible sequences from the public copies. Historical hashes identify the original GPU inputs."
 }

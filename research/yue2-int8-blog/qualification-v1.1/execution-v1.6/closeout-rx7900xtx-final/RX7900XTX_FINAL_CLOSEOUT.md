@@ -1,5 +1,9 @@
 # RX7900XTX_FINAL_CLOSEOUT — YuE2 INT8 1.6 最后一次收尾
 
+> **联合评测更新**　[RX 7900 XTX 生成与 8060S 评分的五项结果](../blog-review/README.md)已覆盖 384 个候选和 192 个选优。下文的四项范围与 Q3O 取消状态仅指 RX 单机任务。
+> The [joint review](../blog-review/README.md) adds Windows-native R3 Q3O scores. The original RX-only acceptance decisions below remain unchanged.
+> Historical audit findings below refer to the checked snapshot. [Current verification](../blog-review/RX_NUMERIC_VERIFICATION.json) covers the rebuilt numeric release. The receipt for the main tree is [here](../rx7900xtx-blog-final/REMOTE_VERIFICATION.json).
+
 > 执行时间：2026-12-28（Asia/Shanghai）·仓库：`AIwork4me/YuE2-ROCm-Research` · PR #58 · 本轮新增 GPU 实验：**0 GPU-hours**。
 > 本报告所有数字均由本轮在隔离副本上重新读取原始账本并独立复算；历史审阅值仅作对照。差异保留实测值并追溯来源。
 

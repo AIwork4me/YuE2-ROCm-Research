@@ -1,5 +1,8 @@
 # SCOREBOARD — YuE2 INT8 v1.6 (FINAL)
 
+> **联合评测更新**　[RX 7900 XTX 生成与 8060S 评分的五项结果](../blog-review/README.md)已覆盖 384 个候选和 192 个选优。下文的四项范围与 Q3O 取消状态仅指 RX 单机任务。
+> The [joint review](../blog-review/README.md) adds Windows-native R3 Q3O scores. The original RX-only acceptance decisions below remain unchanged.
+
 **Campaign:** `YUE2-INT8-1.6-RX7900XTX-BLOG-FINAL` · **Snapshot:** 2026-12-27T21:22:42Z · **Branch:** `validation/yue2-int8-v16-blog-final` · **PR:** #58
 
 **Final gate counts:** {"PASS": 17, "FAIL_UNRESOLVED_REFERENCE_INCONSISTENCY": 1, "PASS_WITH_SCOPE": 2, "PASS_WITH_DEVIATION": 1, "NOT_CLEAN": 1, "F06_V16_COMPLETE_NO_EVALUATOR_DEFECT": 1}
