@@ -69,7 +69,9 @@ def main() -> int:
     # 1. manifest integrity
     man = [l.split("  ", 1) for l in (ev / "MANIFEST_SHA256.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
     bad = [n for h, n in man if not (ev / n).is_file() or sha(ev / n) != h]
-    listed = {n for _, n in man}; present = {p.name for p in ev.iterdir() if p.is_file()} - {"MANIFEST_SHA256.txt", "REMOTE_VERIFICATION.json"}
+    listed = {n for _, n in man}; present = {p.name for p in ev.iterdir() if p.is_file()} - {"MANIFEST_SHA256.txt"}
+    if "REMOTE_VERIFICATION.json" not in listed:  # heads before the record was added did not cover it
+        present.discard("REMOTE_VERIFICATION.json")
     rec("sha256_manifest", not bad and listed == present, n_listed=len(man), mismatched=bad, unlisted=sorted(present - listed))
 
     # 2. Q3O score recompute
