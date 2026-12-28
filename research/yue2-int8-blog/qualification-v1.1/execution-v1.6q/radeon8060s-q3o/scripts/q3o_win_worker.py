@@ -83,7 +83,7 @@ def variant_for(placement) -> str:
 # the hit-expert list is read back once per layer (one D2H sync) instead of once per expert (8 syncs), so the CPU
 # can enqueue every expert's kernels back to back. Verified bit-exact against the frozen closure at every start.
 # --------------------------------------------------------------------------- #
-def make_moe_forward_pipelined(block, expert_fn, stats=None):
+def make_moe_forward_pipelined(block, expert_fn, stats=None, prefetch_fn=None):
     import torch
     import torch.nn.functional as F
 
@@ -99,9 +99,11 @@ def make_moe_forward_pipelined(block, expert_fn, stats=None):
         final_hidden_states = torch.zeros((batch_size * sequence_length, hidden_dim), dtype=flat.dtype, device=flat.device)
         expert_mask = F.one_hot(selected_experts, num_classes=block.num_experts).permute(2, 1, 0)
         expert_hit = torch.greater(expert_mask.sum(dim=(-1, -2)), 0).nonzero().reshape(-1).tolist()  # ascending expert ids, one sync
-        for expert_idx in expert_hit:
+        for j, expert_idx in enumerate(expert_hit):
             idx, top_x = torch.where(expert_mask[expert_idx].squeeze(0))
             current_state = flat[top_x].reshape(-1, hidden_dim)
+            if prefetch_fn is not None and j + 1 < len(expert_hit):
+                prefetch_fn(expert_hit[j + 1])
             current_hidden_states = expert_fn(expert_idx, current_state) * routing_weights[top_x, idx, None]
             final_hidden_states.index_add_(0, top_x, current_hidden_states.to(flat.dtype))
         if stats is not None:
@@ -131,6 +133,62 @@ def expert_fn_direct(experts_module):
     return expert_fn
 
 
+class PrefetchDiskStreamedMoe(frozen.DiskStreamedMoe):
+    """Frozen DiskStreamedMoe semantics (the expert's three bf16 tensors are copied from the mmap store into a GPU
+    staging buffer and the stage MLP runs on them) with DOUBLE BUFFERING: while expert e computes, expert e+1 is
+    copied into the second buffer on a dedicated copy stream. Same bytes, same kernels -> bit-exact; verified at
+    start against the frozen sequential DiskStreamedMoe on the real streamed layers."""
+
+    def __init__(self, block, cfg, stage_module, store, layer_idx):
+        super().__init__(block, cfg, stage_module, store, layer_idx)
+        import torch
+        self.buffers = [self.stage_buf, torch.empty_like(self.stage_buf)]
+        self.cur = 0                      # buffer currently bound to the stage module
+        self.prefetched = None            # expert id whose weights sit in buffers[1 - self.cur]
+        self.copy_stream = torch.cuda.Stream()
+        self.copy_done = [torch.cuda.Event(), torch.cuda.Event()]   # copy into buffer i has completed
+        self.in_use = [torch.cuda.Event(), torch.cuda.Event()]      # compute reading buffer i has completed
+        for ev in self.copy_done + self.in_use:
+            ev.record()
+        self.stats["prefetch_hits"] = 0
+        self.stats["prefetch_misses"] = 0
+
+    def _bind(self, buf):
+        n = self.inter * self.hidden
+        self.stage.gate_proj.weight.data = self.buffers[buf][:n].view(self.inter, self.hidden)
+        self.stage.up_proj.weight.data = self.buffers[buf][n:2 * n].view(self.inter, self.hidden)
+        self.stage.down_proj.weight.data = self.buffers[buf][2 * n:].view(self.hidden, self.inter)
+
+    def prefetch(self, idx):
+        """Asynchronously copy expert `idx` into the buffer that is not bound right now."""
+        import torch
+        if self.prefetched == idx:
+            self.stats["prefetch_hits"] += 1
+            return
+        buf = 1 - self.cur
+        self.copy_stream.wait_event(self.in_use[buf])   # the last compute that read this buffer is done
+        with torch.cuda.stream(self.copy_stream):
+            self.store.load_into(self.layer_idx, idx, self.buffers[buf])
+        self.copy_done[buf].record(self.copy_stream)
+        self.prefetched = idx
+
+    def load_expert(self, idx):
+        """Bind the stage MLP to expert `idx` (prefetched if available, else copied now); the current stream
+        waits for the copy to complete before any kernel reads the buffer."""
+        import torch
+        if self.prefetched != idx:
+            self.stats["prefetch_misses"] += 1
+            self.prefetch(idx)
+        buf = 1 - self.cur
+        torch.cuda.current_stream().wait_event(self.copy_done[buf])
+        self.in_use[self.cur].record(torch.cuda.current_stream())  # the buffer we leave is free from here on
+        self._bind(buf)
+        self.cur = buf
+        self.prefetched = None
+        self.stats["expert_copies"] += 1
+        self.stats["bytes_streamed"] += self.stage_buf.numel() * self.stage_buf.element_size()
+
+
 class _GpuProcessorProxy:
     """Wraps the HF processor so that its tensor outputs land on the GPU: with the accelerate hooks removed
     (resident placement, every parameter on cuda:0) the model needs its inputs on the device. Attribute access is
@@ -154,7 +212,7 @@ class _GpuProcessorProxy:
         return getattr(self._p, name)
 
 
-def make_moe_forward_grouped(block, expert_fn, stats=None):
+def make_moe_forward_grouped(block, expert_fn, stats=None, prefetch_fn=None):
     """Same arithmetic as the frozen closure; the token->expert assignment is obtained with ONE stable sort of the
     flattened (token, slot) expert ids plus ONE host sync per layer (bincount offsets), replacing the per-expert
     `torch.where` syncs. Within an expert the rows are the same (token, slot) pairs; a token appears at most once
@@ -176,14 +234,16 @@ def make_moe_forward_grouped(block, expert_fn, stats=None):
         sorted_experts, perm = torch.sort(selected_experts.reshape(-1), stable=True)
         counts = torch.bincount(sorted_experts, minlength=E).tolist()  # the single host sync of this layer
         start = 0
-        for e, c in enumerate(counts):
-            if c == 0:
-                continue
+        order = [e for e, c in enumerate(counts) if c]
+        for j, e in enumerate(order):
+            c = counts[e]
             pm = perm[start:start + c]
             start += c
             top_x = pm // k
             idx = pm - top_x * k
             current_state = flat[top_x].reshape(-1, hidden_dim)
+            if prefetch_fn is not None and j + 1 < len(order):
+                prefetch_fn(order[j + 1])  # streamed layers: next expert's weights copy while this one computes
             current_hidden_states = expert_fn(e, current_state) * routing_weights[top_x, idx, None]
             final_hidden_states.index_add_(0, top_x, current_hidden_states.to(flat.dtype))
         if stats is not None:
@@ -193,12 +253,12 @@ def make_moe_forward_grouped(block, expert_fn, stats=None):
     return forward
 
 
-def make_moe_forward_hybrid(block, expert_fn, stats=None):
+def make_moe_forward_hybrid(block, expert_fn, stats=None, prefetch_fn=None):
     """Decode steps (sequence_length == 1: every hit expert receives exactly one row, so the grouped path has the
     same operands as the frozen loop and is bit-exact) use the grouped path; multi-token forwards (prefill) use
     the pipelined path, which keeps the frozen row order and is bit-exact for any shape."""
-    grouped = make_moe_forward_grouped(block, expert_fn, stats)
-    pipelined = make_moe_forward_pipelined(block, expert_fn, stats)
+    grouped = make_moe_forward_grouped(block, expert_fn, stats, prefetch_fn)
+    pipelined = make_moe_forward_pipelined(block, expert_fn, stats, prefetch_fn)
 
     def forward(self, hidden_states):
         if hidden_states.shape[1] == 1:
@@ -228,7 +288,7 @@ def install_deterministic_routing_win(model, streamed: dict | None = None, impl:
                 state.load_expert(idx)
                 return state.stage(x)
 
-            block.forward = types.MethodType(make(block, expert_fn, state.stats), block)
+            block.forward = types.MethodType(make(block, expert_fn, state.stats, prefetch_fn=getattr(state, "prefetch", None)), block)
         elif direct_experts:
             block.forward = types.MethodType(make(block, expert_fn_direct(block.experts)), block)
         else:
@@ -586,6 +646,11 @@ class WinJudgeCore(frozen.RocmJudgeCore):
         if not self.startup_canary["all_ok"]:
             raise CanaryFailure(f"platform canary failed at start: {self.startup_canary['failed']}")
         super().__init__(config, placement=placement, journal=journal)
+        # release the streamed layers' materialised CPU expert copies BEFORE the placement census below
+        self.host_hygiene = None
+        if placement and placement.get("mode") == "hybrid_disk":
+            self.host_hygiene = self._release_redundant_host_copies(placement)
+            self._log({"event": "host_memory_hygiene", **self.host_hygiene})
         # frozen routing is installed by the frozen core; re-install the pipelined variant (same ops/order, one
         # host sync per layer) only after a bit-exact self-test against the frozen closure
         self.moe_selftest = moe_pipelined_selftest()
@@ -596,23 +661,29 @@ class WinJudgeCore(frozen.RocmJudgeCore):
             impl = "pipelined"
         else:
             raise CanaryFailure(f"no MoE forward variant is bit-exact with the frozen closure: {self.moe_selftest}")
-        # resident placement: every parameter is on cuda:0 -> drop the accelerate dispatch hooks (they re-"move"
-        # every tensor on every module call) and hand the model its inputs on the device; experts are called through
-        # F.linear with their own weights (bit-exact, verified above). Not done for streamed placements.
-        resident = not self.streamed
-        self.direct_experts = bool(resident and self.moe_selftest.get("direct_all_ok"))
-        if resident and self.direct_experts:
+        # every parameter except the (never executed) vision encoder is on cuda:0 (resident or hybrid_disk: the
+        # streamed layers' dense parts were moved to the GPU and their expert parameters released) -> drop the
+        # accelerate dispatch hooks (they re-"move" every tensor on every module call) and hand the model its inputs
+        # on the device; resident experts are called through F.linear with their own weights (bit-exact, verified).
+        import torch as _t
+        non_visual = [(n, p) for n, p in self.model.named_parameters() if not n.startswith("thinker.visual") and p.numel() > 0]  # released streamed experts are empty
+        all_on_gpu = bool(non_visual) and all(p.device.type == "cuda" for _, p in non_visual)
+        self.direct_experts = bool(all_on_gpu and self.moe_selftest.get("direct_all_ok"))
+        if self.direct_experts:
             from accelerate.hooks import remove_hook_from_module
             remove_hook_from_module(self.model, recurse=True)
             self.llm.processor = _GpuProcessorProxy(self.llm.processor, "cuda")
         self.moe_receipt = install_deterministic_routing_win(self.model, self.streamed, impl, direct_experts=self.direct_experts)
-        self.moe_receipt.update({"accelerate_hooks_removed": bool(resident and self.direct_experts), "inputs_on_device_before_generate": bool(resident and self.direct_experts)})
+        self.moe_receipt.update({"accelerate_hooks_removed": self.direct_experts, "inputs_on_device_before_generate": self.direct_experts,
+                                 "all_non_visual_parameters_on_gpu": all_on_gpu, "streamed_layers_use_stage_modules": bool(self.streamed)})
         self.engine_identity["moe_forward"] = self.moe_receipt
         self.engine_identity["moe_forward_selftest"] = self.moe_selftest
-        self.host_hygiene = None
-        if placement and placement.get("mode") == "hybrid_disk":
-            self.host_hygiene = self._release_redundant_host_copies(placement)
-            self._log({"event": "host_memory_hygiene", **self.host_hygiene})
+        if self.streamed:
+            self.streamed_selftest = self._streamed_prefetch_selftest()
+            self._log({"event": "streamed_prefetch_selftest", **self.streamed_selftest})
+            self.engine_identity["streamed_prefetch_selftest"] = self.streamed_selftest
+            if not self.streamed_selftest["all_ok"]:
+                raise CanaryFailure(f"prefetching streamed MoE is not bit-exact with the frozen sequential path: {self.streamed_selftest}")
         self.engine_identity.update({
             "variant": variant_for(placement), "routing_variant": ROUTING_VARIANT, "model_identity": MODEL_IDENTITY,
             "gcn_arch_name": _gcn_arch(), "device_name": self.engine_identity.get("gpu"),
@@ -657,6 +728,40 @@ class WinJudgeCore(frozen.RocmJudgeCore):
         if hasattr(b, "enable_cudnn_sdp"):
             b.enable_cudnn_sdp(False)
 
+    def _streamed_prefetch_selftest(self) -> dict:
+        """Real streamed layers, random inputs (decode and short prefill shapes): prefetching double buffer vs the
+        frozen sequential DiskStreamedMoe on a fresh stage module, same store -> must be bit-exact."""
+        import torch
+        from transformers.models.qwen3_omni_moe.modeling_qwen3_omni_moe import Qwen3OmniMoeThinkerTextMLP
+        cfg = self.placement["cfg"]
+        res = {}
+        g = torch.Generator(device="cpu").manual_seed(4242)
+        layers_to_test = sorted(self.streamed)[:2] + sorted(self.streamed)[-1:]
+        for i in layers_to_test:
+            block = self.model.thinker.model.layers[i].mlp
+            state = self.streamed[i]
+            stage = Qwen3OmniMoeThinkerTextMLP(self.model.config.thinker_config.text_config, intermediate_size=cfg["moe_intermediate_size"]).to("cuda", dtype=torch.bfloat16)
+            seq = frozen.DiskStreamedMoe(block, cfg, stage, self.expert_store, i)
+
+            def seq_fn(idx, y, seq=seq):
+                seq.load_expert(idx)
+                return seq.stage(y)
+
+            def pf_fn(idx, y, state=state):
+                state.load_expert(idx)
+                return state.stage(y)
+
+            for n_tok in (1, 5):
+                x = torch.randn(1, n_tok, cfg["hidden_size"], generator=g).to("cuda", torch.bfloat16)
+                with torch.inference_mode():
+                    a = frozen.make_moe_forward(block, seq_fn)(block, x)
+                    b = make_moe_forward_hybrid(block, pf_fn, None, state.prefetch)(block, x)
+                    torch.cuda.synchronize()
+                res[f"layer{i}_tokens{n_tok}"] = {"hidden_bit_exact": bool(torch.equal(a[0], b[0])), "logits_bit_exact": bool(torch.equal(a[1], b[1]))}
+            del stage, seq
+        res["all_ok"] = all(v["hidden_bit_exact"] and v["logits_bit_exact"] for v in res.values() if isinstance(v, dict))
+        return res
+
     def _install_hybrid(self, placement):  # pinned hybrid is not used on this device (R2 §7.1: pinned buffers count against the GPU budget)
         raise RuntimeError("pinned 'hybrid' placement is not supported by the Windows R3 worker; use hybrid_disk or resident")
 
@@ -696,7 +801,7 @@ class WinJudgeCore(frozen.RocmJudgeCore):
                     full = f"{prefix}.{name}.{pname}" if name else f"{prefix}.{pname}"
                     param.data = get(full).to("cuda", dtype=torch.bfloat16)
                     dense_bytes += param.data.numel() * 2; loaded_tensors += 1
-            self.streamed[i] = frozen.DiskStreamedMoe(block, cfg, stage, store, i)
+            self.streamed[i] = PrefetchDiskStreamedMoe(block, cfg, stage, store, i)
         torch.cuda.synchronize()
         print(f"[q3o-win] hybrid_disk installed on layers {placement['streamed_layers']} ({loaded_tensors} dense tensors, {dense_bytes / 2**20:.0f} MiB)", flush=True)
 

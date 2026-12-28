@@ -1,5 +1,5 @@
 {
- "variant": "ROCM_PORTED_Q3O_SDPA_WIN_R3+RESIDENT",
+ "variant": "ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK",
  "model_path": "C:\\Users\\<user>\\Desktop\\YuE2_AMD\\q3o_win\\model",
  "dtype": "bfloat16",
  "attn_implementation": "sdpa",
@@ -53,48 +53,66 @@
   "thinker.model.layers.39": "0",
   "thinker.model.layers.40": "0",
   "thinker.model.layers.41": "0",
-  "thinker.model.layers.42": "0",
-  "thinker.model.layers.43": "0",
-  "thinker.model.layers.44": "0",
-  "thinker.model.layers.45": "0",
-  "thinker.model.layers.46": "0",
-  "thinker.model.layers.47": "0",
+  "thinker.model.layers.42": "cpu",
+  "thinker.model.layers.43": "cpu",
+  "thinker.model.layers.44": "cpu",
+  "thinker.model.layers.45": "cpu",
+  "thinker.model.layers.46": "cpu",
+  "thinker.model.layers.47": "cpu",
   "thinker.model.rotary_emb": "0",
   "thinker.model.norm": "0",
   "thinker.lm_head": "0"
  },
  "placement_receipt": {
-  "mode": "resident",
-  "resident_layers": 48,
-  "streamed_layer_count": 0,
+  "mode": "hybrid_disk",
+  "resident_layers": 42,
+  "streamed_layer_count": 6,
   "reserve_gib": 8.0,
   "per_layer_expert_bytes": 1207959552,
   "per_layer_dense_bytes": 38273536,
-  "resident_expert_bytes": 57982058496,
-  "streamed_expert_bytes": 0,
+  "resident_expert_bytes": 50734301184,
+  "streamed_expert_bytes": 7247757312,
   "vocab_lm_head_bytes": 1245708288,
   "audio_tower_bytes": 1259520000,
   "usable_pool_gib_env": "50 (default)",
   "source": "explicit --n-resident",
   "cpu_offload": false,
-  "disk_offload": false,
-  "disk_offload_kind": null
+  "disk_offload": true,
+  "disk_offload_kind": "mmap safetensors expert store (frozen DiskStreamedMoe)"
  },
- "load_seconds": 97.7,
+ "load_seconds": 83.3,
  "torch": "2.12.0+rocm7.14.1",
  "hip": "7.14.60850",
  "gpu": "AMD Radeon(TM) 8060S Graphics",
- "vram_free_after_load_bytes": 19409674240,
+ "vram_free_after_load_bytes": 26086588416,
  "vram_total_bytes": 83954728960,
+ "hybrid_streamed_layers": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "streamed_layer_count": 6,
  "moe_forward": {
   "moe_blocks_patched": 48,
   "forward": "make_moe_forward_hybrid (frozen ops and order; one host sync per layer)",
   "expert_call": "F.linear with the expert's own weight tensors (direct)",
   "routing": "STABLE_SORT_TOPK_LOWEST_INDEX_TIES",
-  "streamed_layers": [],
+  "streamed_layers": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
   "bit_exact_with_frozen_closure": true,
   "accelerate_hooks_removed": true,
-  "inputs_on_device_before_generate": true
+  "inputs_on_device_before_generate": true,
+  "all_non_visual_parameters_on_gpu": true,
+  "streamed_layers_use_stage_modules": true
  },
  "moe_forward_selftest": {
   "decode": {
@@ -118,6 +136,33 @@
   "hybrid_all_ok": true,
   "direct_all_ok": true
  },
+ "streamed_prefetch_selftest": {
+  "layer42_tokens1": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "layer42_tokens5": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "layer43_tokens1": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "layer43_tokens5": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "layer47_tokens1": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "layer47_tokens5": {
+   "hidden_bit_exact": true,
+   "logits_bit_exact": true
+  },
+  "all_ok": true
+ },
  "model_identity": "Qwen/Qwen3-Omni-30B-A3B-Instruct@26291f793822fb6be9555850f06dfe95f2d7e695",
  "gcn_arch_name": "gfx1151",
  "device_name": "AMD Radeon(TM) 8060S Graphics",
@@ -127,17 +172,16 @@
  "frozen_module": "C:\\Users\\<user>\\Desktop\\YuE2_AMD\\scratch\\v16q_wt\\research\\yue2-int8-blog\\qualification-v1.1\\execution-v1.6q\\radeon8060s-q3o\\scripts\\q3o_rocm_engine_v15.py",
  "platform": "native Windows (torch 2.12.0+rocm7.14.1, ROCm/HIP 7.14.60850)",
  "thinker_vocab_size": 152064,
- "disk_offload": false,
- "disk_offload_kind": null,
+ "disk_offload": true,
+ "disk_offload_kind": "mmap safetensors expert store (frozen DiskStreamedMoe, Windows mmap ACCESS_READ)",
  "cpu_offload": false,
  "cpu_offload_kind": null,
- "resident_layers": 48,
- "streamed_layer_count": 0,
+ "resident_layers": 42,
  "frozen_v15_sha256": "66f2f32b81fc74fcec79f285293515cf1359f412fd8fae7adc46c6653e43ed9f",
- "win_worker_sha256": "af440f5250987bf863f49b8cd45af83526fd7a4c44c51969b92eca2e2678ff6f",
+ "win_worker_sha256": "8f0f2d8f252608900699fb240bbf973ae1cb512c77fb2807400d3fdc4cef624a",
  "runtime_fingerprint": {
   "schema": "yue2-r3-runtime-fingerprint/1",
-  "recorded_utc": "2026-12-28T01:56:10Z",
+  "recorded_utc": "2026-12-28T03:49:58Z",
   "os": "Windows 11 10.0.26300",
   "python": "3.13.16",
   "torch": "2.12.0+rocm7.14.1",
@@ -162,8 +206,8 @@
   "checks": 15,
   "failed": [],
   "all_ok": true,
-  "ms": 1001.2,
-  "utc": "2026-12-28T01:54:25Z"
+  "ms": 1241.8,
+  "utc": "2026-12-28T03:48:20Z"
  },
  "component_loading": {
   "schema": "yue2-r3-q3o-component-loading/1",
@@ -182,12 +226,12 @@
   ],
   "text_layers": 48,
   "expert_modules": 6144,
-  "text_params": 30221219840,
+  "text_params": 26597341184,
   "lm_head_tied_to_embeddings": false,
   "lm_head_vocab_size": 152064,
-  "param_count_total": 31719205488,
-  "param_GiB_bf16": 59.082,
-  "n_moe_layers_all_experts_and_dense_on_gpu": 48,
+  "param_count_total": 28095326832,
+  "param_GiB_bf16": 52.332,
+  "n_moe_layers_all_experts_and_dense_on_gpu": 42,
   "n_moe_blocks_frozen_deterministic_forward": 48,
   "parameter_dtypes": [
    "torch.bfloat16"
@@ -658,9 +702,9 @@
    {
     "layer": 42,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -669,9 +713,9 @@
    {
     "layer": 43,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -680,9 +724,9 @@
    {
     "layer": 44,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -691,9 +735,9 @@
    {
     "layer": 45,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -702,9 +746,9 @@
    {
     "layer": 46,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -713,9 +757,9 @@
    {
     "layer": 47,
     "expert_devices": [
-     "cuda:0"
+     "cpu"
     ],
-    "expert_param_bytes": 1207959552,
+    "expert_param_bytes": 0,
     "dense_devices": [
      "cuda:0"
     ],
@@ -725,20 +769,20 @@
   "note": "talker/code2wav are never instantiated when enable_audio_output=False (official __init__); visual is loaded on CPU and never executed for audio-only input (official forward calls it only for pixel_values / pixel_values_videos)"
  },
  "host_mem_after_load": {
-  "proc_rss_gib": 62.25,
-  "proc_private_gib": 65.75,
-  "proc_page_faults": 48330195,
-  "sys_available_gib": 37.89,
-  "sys_percent": 69.4,
-  "uss_gib": 62.35,
-  "peak_wset_gib": 65.47,
-  "pagefile_gib": 65.75,
+  "proc_rss_gib": 1.65,
+  "proc_private_gib": 59.23,
+  "proc_page_faults": 45322804,
+  "sys_available_gib": 53.41,
+  "sys_percent": 56.8,
+  "uss_gib": 1.65,
+  "peak_wset_gib": 59.09,
+  "pagefile_gib": 59.23,
   "mapped_error": "AttributeError(\"'pmmap_grouped' object has no attribute 'rsplit'\")"
  },
  "gpu_committed_after_load": {
   "gpu_counter_instance": "luid_0x00000000_0x00011041_phys_0",
-  "gpu_dedicated_bytes": 3431854080,
-  "gpu_shared_bytes": 62417809408,
-  "gpu_total_committed_bytes": 66185187328
+  "gpu_dedicated_bytes": 3848810496,
+  "gpu_shared_bytes": 55846285312,
+  "gpu_total_committed_bytes": 60587913216
  }
 }

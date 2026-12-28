@@ -101,40 +101,57 @@ fi
 
 def _ps(cmd: str) -> str:
     try:
-        return subprocess.run(["powershell.exe", "-NoProfile", "-Command", cmd], capture_output=True, text=True, timeout=120).stdout.strip()
+        r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; " + cmd], capture_output=True, timeout=120)
+        return r.stdout.decode("utf-8", errors="replace").strip()
     except Exception as exc:  # noqa: BLE001
         return f"POWERSHELL_ERROR {exc!r}"
 
 
-def launch_windows_worker(args: dict, log_dir_win: str) -> int | None:
-    """Detached Start-Process; returns the Windows PID."""
-    def q(p):
-        return str(p).replace("/", "\\")
-    argl = " ".join([f'"{q(args["script"])}"', "--model-dir", f'"{q(args["model_dir"])}"', "--out-dir", f'"{q(args["out_dir"])}"', "--mode", "serve",
-                     "--placement", args["placement"], "--n-resident", str(args["n_resident"]), "--port", str(args["port"]),
-                     "--token-file", f'"{q(args["token_file"])}"', "--verify-sha256", f'"{q(args["identity"])}"'])
-    cmd = (f"$p = Start-Process -FilePath '{q(args['python'])}' -ArgumentList @('-I', {argl}) -WorkingDirectory '{q(args['workdir'])}' "
-           f"-RedirectStandardOutput '{q(log_dir_win)}\\win_worker_stdout.log' -RedirectStandardError '{q(log_dir_win)}\\win_worker_stderr.log' "
-           f"-WindowStyle Hidden -PassThru; $p.Id")
-    out = _ps(cmd)
-    try:
-        return int(out.splitlines()[-1])
-    except Exception:  # noqa: BLE001
-        return None
+def _ps_args(items: list[str]) -> str:
+    """PowerShell array literal of single-quoted arguments. Start-Process joins the array with spaces without
+    quoting, so an argument that contains whitespace is wrapped in embedded double quotes; single quotes doubled."""
+    def one(x):
+        x = str(x).replace("/", "\\")
+        if " " in x:
+            x = '"' + x.replace('"', '\\"') + '"'
+        return "'" + x.replace("'", "''") + "'"
+    return "@(" + ", ".join(one(x) for x in items) + ")"
 
 
-def launch_windows_watchdog(args: dict, pid: int, log_dir_win: str) -> int | None:
-    def q(p):
-        return str(p).replace("/", "\\")
-    argl = " ".join(["-I", f'"{q(args["watchdog_script"])}"', "--pid", str(pid), "--out-dir", f'"{q(args["out_dir"])}"', "--min-available-gib", str(args["min_available_gib"]),
-                     "--max-committed-gib", str(args["max_committed_gib"]), "--wall-min", str(args["wall_min"])])
-    cmd = (f"$p = Start-Process -FilePath '{q(args['python'])}' -ArgumentList @({argl}) -WorkingDirectory '{q(args['workdir'])}' "
-           f"-RedirectStandardOutput '{q(log_dir_win)}\\win_watchdog_stdout.log' -RedirectStandardError '{q(log_dir_win)}\\win_watchdog_stderr.log' -WindowStyle Hidden -PassThru; $p.Id")
-    out = _ps(cmd)
-    try:
-        return int(out.splitlines()[-1])
-    except Exception:  # noqa: BLE001
-        return None
+def launch_windows_worker(args: dict, log_dir_win: str) -> tuple[int | None, int | None]:
+    """Ask the Windows-side babysitter (scratch/r3/win_babysitter.ps1, started once from Windows) to launch
+    q3o_win_worker.py --mode serve plus its memory watchdog, through a request / result file pair in the bridge
+    dir. A process started from inside WSL keeps the interop console alive for its whole lifetime (observed: the
+    PowerShell call blocks until the worker exits), so the worker must be started from the Windows side.
+    Returns (worker_pid, watchdog_pid)."""
+    import secrets
+    bridge = Path(args["bridge_dir_wsl"])  # file I/O from WSL; the Windows path goes into the request for the babysitter
+    req_id = secrets.token_hex(8)
+    result = bridge / "LAUNCH_result.json"
+    if result.is_file():
+        result.unlink()
+    request = {"req_id": req_id, "python": args["python"], "script": args["script"], "watchdog_script": args["watchdog_script"], "model_dir": args["model_dir"],
+               "out_dir": args["out_dir"], "placement": args["placement"], "n_resident": args["n_resident"], "port": args["port"], "token_file": args["token_file"],
+               "identity": args["identity"], "workdir": args["workdir"], "min_available_gib": args["min_available_gib"],
+               "max_committed_gib": args["max_committed_gib"], "wall_min": args["wall_min"]}
+    tmp = bridge / "LAUNCH_request.tmp.json"
+    tmp.write_text(json.dumps(request), encoding="ascii")
+    tmp.replace(bridge / "LAUNCH_request.json")  # atomic publish
+    t0 = time.time()
+    while time.time() - t0 < 120:
+        if result.is_file():
+            try:
+                r = json.loads(result.read_text(encoding="ascii"))
+                if r.get("req_id") == req_id:
+                    return r.get("worker_pid"), r.get("watchdog_pid")
+            except Exception:  # noqa: BLE001
+                pass
+        time.sleep(1)
+    return None, None
+
+
+def launch_windows_watchdog(args: dict, pid: int, log_dir_win: str) -> int | None:  # started together with the worker by the babysitter
+    return None
 
 
 def kill_windows(pid: int | None):
@@ -208,13 +225,13 @@ def main():
     # (identity binding) is therefore built right after that file appears (see wait_for_protocol below)
     registry: dict | None = None
     sha = lambda p: __import__("hashlib").sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
-    wargs = {"python": a.win_python, "script": os.path.join(a.win_scripts, "q3o_win_worker.py"), "watchdog_script": os.path.join(a.win_scripts, "q3o_mem_watchdog_win.py"),
+    wargs = {"bridge_dir": a.bridge_dir_win, "bridge_dir_wsl": str(bridge), "python": a.win_python, "script": os.path.join(a.win_scripts, "q3o_win_worker.py"), "watchdog_script": os.path.join(a.win_scripts, "q3o_mem_watchdog_win.py"),
              "model_dir": a.win_model_dir, "out_dir": a.win_out_dir, "placement": a.placement, "n_resident": a.n_resident, "port": a.port,
              "token_file": os.path.join(a.bridge_dir_win, "token"), "identity": a.win_identity, "workdir": a.win_scripts,
              "min_available_gib": a.min_available_gib, "max_committed_gib": a.max_committed_gib, "wall_min": a.wall_min}
     identity = {"evaluator_id": "wsb_metrics-2026.09.09.2-rocm101-patched-v14",
                 "evaluation_device": "AMD Radeon 8060S (gfx1151) Windows native ROCm, R3 bridge (control plane WSL2 CPU, frozen evaluator byte-identical)",
-                "evaluator_root_sha": {p.name: sha(eval_root / p) for p in ("wsb_eval.py", "src/mot_infer/eval_worker.py", "vendor/wsb_q3o.py", "assets.lock.json")},
+                "evaluator_root_sha": {p: sha(eval_root / p) for p in ("wsb_eval.py", "src/mot_infer/eval_worker.py", "vendor/wsb_q3o.py", "assets.lock.json")},
                 "frozen_engine_v15_sha256": sha(scripts / "q3o_rocm_engine_v15.py"), "win_worker_sha256": sha(Path(a.win_scripts) / "q3o_win_worker.py") if Path(a.win_scripts).is_file() else None,
                 "bridge_sha256": sha(scripts / "q3o_win_bridge.py"), "runner_sha256": sha(scripts / "q3o_rocm_runner_win.py"),
                 "receipt_validation_sha256": sha(scripts / "q3o_receipt_validation.py"), "supervisor_sha256": sha(__file__),
@@ -300,10 +317,9 @@ def main():
             build_registry_when_ready()
         win_pid = wd_pid = None
         if marker.is_file():
-            win_pid = launch_windows_worker(wargs, a.bridge_dir_win)
-            if win_pid is not None:
-                wd_pid = launch_windows_watchdog(wargs, win_pid, a.bridge_dir_win)
-            log({"event": "windows_worker_launched", "pid": win_pid, "watchdog_pid": wd_pid, "placement": a.placement, "n_resident": a.n_resident})
+            win_pid, wd_pid = launch_windows_worker(wargs, a.bridge_dir_win)
+            log({"event": "windows_worker_launched", "pid": win_pid, "watchdog_pid": wd_pid, "placement": a.placement, "n_resident": a.n_resident,
+                 "babysitter_state": (json.loads((bridge / "WINDOWS_WORKER_STATE.json").read_text(encoding="ascii")) if (bridge / "WINDOWS_WORKER_STATE.json").is_file() else None)})
         else:
             log({"event": "bridge_marker_missing", "rc": p.poll()})
         last_n, last_t = n, time.time() + a.load_grace_min * 60

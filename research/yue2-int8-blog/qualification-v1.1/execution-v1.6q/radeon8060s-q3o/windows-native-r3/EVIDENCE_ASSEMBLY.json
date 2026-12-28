@@ -1,36 +1,53 @@
 {
  "schema": "yue2-r3-evidence-assembly/1",
- "recorded_utc": "2026-12-28T02:03:52Z",
+ "recorded_utc": "2026-12-28T03:55:20Z",
  "copied": [
   "Q3O_CALIBRATION.csv",
   "Q3O_REPEATABILITY.json",
   "WINDOWS_NUMERICAL_VALIDATION.md"
  ],
  "missing": [
+  "WATCHDOG_TRIP.json",
   "summary_calibration.json",
   "WINDOWS_BRIDGE_HELLO.json",
   "engine_identity.json",
-  "BRIDGE_LISTENING.json"
+  "BRIDGE_LISTENING.json",
+  "Q3O_RESULTS_B.jsonl",
+  "Q3O_RUNTIME_384.csv",
+  "Q3O_COVERAGE.json",
+  "Q3O_FAILURES_AND_RETRIES.jsonl"
  ],
  "sanitised": {
   "engine_identity.json": 2,
   "q3o_win_worker_journal.jsonl": 6,
+  "EXECUTION_LEDGER.jsonl": 45,
+  "WINDOWS_BRIDGE_HELLO.json": 2,
   "WINDOWS_ENVIRONMENT.json": 1
  },
  "errors": [],
+ "redacted_bridge_token": [
+  "WINDOWS_BRIDGE_HELLO.json"
+ ],
  "present": [
   "BRIDGE_READY.json",
+  "EVIDENCE_ASSEMBLY.json",
+  "EXECUTION_LEDGER.jsonl",
+  "PROGRESS.json",
   "Q3O_AUDIO_ENCODER_VALIDATION.json",
   "Q3O_CALIBRATION.csv",
   "Q3O_COMPONENT_LOADING.json",
   "Q3O_MEMORY_PLACEMENT.json",
   "Q3O_MEMORY_TIMELINE.csv",
   "Q3O_REPEATABILITY.json",
+  "Q3O_RUNTIME_384_partial.csv",
   "Q3O_WINDOWS_ENGINE.md",
   "Q3O_WINDOWS_MEMORY_BUDGET.csv",
   "Q3O_WINDOWS_MEMORY_BUDGET.json",
+  "RUN_IDENTITY.json",
+  "SLOT_REGISTRY.json",
   "WATCHDOG_TIMELINE.csv",
   "WATCHDOG_TRIP.json",
+  "WINDOWS_BRIDGE_HELLO.json",
   "WINDOWS_ENVIRONMENT.json",
   "WINDOWS_MODEL_IDENTITY.json",
   "WINDOWS_NUMERICAL_VALIDATION.md",
