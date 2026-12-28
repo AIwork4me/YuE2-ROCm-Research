@@ -19,6 +19,20 @@ CRLF = bytes([13, 10])
 LF = bytes([10])
 
 
+def thinker_claim(data):
+    steps = data.get("steps_detail", [])
+    if not steps or len(steps) != data.get("steps"):
+        return "* Full 30B thinker comparison incomplete."
+    n = len(steps)
+    best = sum(s["gpu_argmax"] == s["cpu_argmax"] for s in steps)
+    ordered = sum(s["gpu_top5"] == s["cpu_top5"] for s in steps)
+    same_set = sum(sorted(s["gpu_top5"]) == sorted(s["cpu_top5"]) for s in steps)
+    low = min(s["cosine"] for s in steps)
+    return (f"* Full 30B thinker, GPU vs CPU BF16, one teacher-forced clip. "
+            f"Argmax {best}/{n}, ordered top-5 {ordered}/{n}, unordered top-5 {same_set}/{n}, "
+            f"minimum logit cosine {low:.7f}. See Q3O_THINKER_GPU_VS_CPU.json.")
+
+
 def jload(p: Path, default=None):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -166,7 +180,7 @@ def main() -> int:
               f"* Audio tower on real songs vs CPU bf16: rel_l2 {', '.join(fmt((s.get('gpu_vs_cpu_bf16') or {}).get('rel_l2'), 4) for s in tower.get('songs', []))} — Q3O_AUDIO_ENCODER_VALIDATION.json",
               f"* WildSongBench on YuE2 INT8 (All 384): PER {fmt(all384.get('per_micro_percent'))} %, SongBench {fmt(all384.get('songbench_mean'))}, MuQ-MuLan {fmt(all384.get('mulan_mean'))}, AllMusicCaps {fmt(all384.get('allmusiccaps_mean'))}, Q3O {fmt(all384.get('q3o_mean'))}; Selected 192: PER {fmt(sel192.get('per_micro_percent'))} %, SongBench {fmt(sel192.get('songbench_mean'))}, MuQ-MuLan {fmt(sel192.get('mulan_mean'))}, AllMusicCaps {fmt(sel192.get('allmusiccaps_mean'))}, Q3O {fmt(sel192.get('q3o_mean'))} — WSB_FIVE_METRICS_SUMMARY.json",
               f"* Cross-device (same audio, W7900D v1.3 vs 8060S R3): n={xdm.get('comparable_n', cross.get('n'))}, exact agreement {xdm.get('score_exact_agreement_n', cross.get('score_exact_agreement_n'))}, mean |d| {fmt(xdm.get('score_mean_abs_diff', cross.get('mean_abs_diff')))}; strict equivalence NOT claimed — Q3O_CROSS_DEVICE_COMPARISON.csv",
-              f"* Full 30B thinker, GPU bf16 vs CPU bf16 on the frozen B_p020_c1 inputs (7 teacher-forced steps): greedy token identical at every step, top-5 identical in {jload(ev / 'Q3O_THINKER_GPU_VS_CPU.json', {}).get('top5_identical_steps', 'PENDING')}/7 steps, logit cosine >= {fmt(jload(ev / 'Q3O_THINKER_GPU_VS_CPU.json', {}).get('min_cosine'), 4)} — Q3O_THINKER_GPU_VS_CPU.json",
+              thinker_claim(jload(ev / 'Q3O_THINKER_GPU_VS_CPU.json', {})),
               f"* Throughput: mean {fmt(sum(secs) / len(secs) if secs else None, 1)} s inference per song (greedy, up to 1024 tokens, full audio) — Q3O_RUNTIME_384.csv", ""]
     (out / "BLOG_CLAIMS.md").write_text("\n".join(claims) + "\n", encoding="utf-8")
 

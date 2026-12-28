@@ -53,6 +53,24 @@ def sanitise_text(s: str) -> tuple[str, int]:
     return s, n
 
 
+PRIVATE_FIELDS = {"text_head", "text_tail", "first_ids", "last_ids", "raw_text", "transcript", "token_ids"}
+
+
+def public_fields(value):
+    """Keep decode progress numeric. Drop text fragments and reversible ID sequences."""
+    if isinstance(value, dict):
+        return {k: public_fields(v) for k, v in value.items() if k.casefold() not in PRIVATE_FIELDS}
+    if isinstance(value, list):
+        return [public_fields(v) for v in value]
+    return value
+
+
+def public_journal(raw):
+    return "".join(json.dumps(public_fields(json.loads(line)), ensure_ascii=False,
+                              separators=(",", ":"), allow_nan=False) + "\n"
+                   for line in raw.splitlines() if line.strip())
+
+
 def copy_sanitised(src: Path, dst: Path, report: dict):
     dst.parent.mkdir(parents=True, exist_ok=True)
     if src.suffix.lower() in TEXT_EXT or src.name.endswith(".lock"):
@@ -60,6 +78,8 @@ def copy_sanitised(src: Path, dst: Path, report: dict):
             s = src.read_text(encoding="utf-8", errors="replace")
         except Exception as exc:  # noqa: BLE001
             report.setdefault("errors", []).append(f"{src}: {exc!r}"); return
+        if src.name in {"q3o_win_worker_journal.jsonl", "q3o_control_journal.jsonl"}:
+            s = public_journal(s)
         s2, n = sanitise_text(s)
         s2, ntok = BRIDGE_TOKEN.subn(lambda m: m.group(1) + "<redacted>" + m.group(2), s2)  # bridge token (local secret)
         if ntok:

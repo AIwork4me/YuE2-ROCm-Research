@@ -5,7 +5,7 @@
 
 ## Contents
 
-- `prompt_original_en.json` — our own original lyrics + style (not from WildSongBench; no third-party lyric text).
+- `prompt_original_en.json` — public metadata and digests for the original non-WSB prompt.
 - `listening1_excerpt_30s.mp3` — 30 s preview excerpt from the generated FLOAT WAV; local only in this bundle.
 - `listening1_full.flac` — full PCM24 FLAC if included (size may be large; see manifest).
 - `listening_manifest.json` — seed, budgets, hashes, duration, stop reason, source path, v1.4 runtime fingerprint, disclaimer.

@@ -76,7 +76,7 @@ prompt_tokens vllm 11
 prompt_tokens vllm_nl 12
 sampling_params SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0, temperature=0.0, watermarking=None, top_p=1.0, top_k=0, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=4096, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)
 (EngineCore pid=573760) WARNING 12-27 07:17:30 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
-GEN sdk B_p108_c1 tokens 215 stop s 5.04 text 'language English<asr_text>I walked the shore with empty hand'
+[private ASR line removed. sha256=a6cd71296d632c85f7f94b1e80acaad86b42d6e1f4d1e179f997c9e2286f9c18]
 DONE
 (MainProcess pid=573579) INFO 12-27 07:17:32 [utils.py:753] [shutdown] Process manager: send sigterm to process EngineCore
 (EngineCore pid=573760) INFO 12-27 07:17:32 [core.py:1752] [shutdown] EngineCore: trigger received signal=SIGTERM

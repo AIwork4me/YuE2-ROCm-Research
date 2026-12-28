@@ -1,34 +1,34 @@
 {
- "schema": "yue2-v15-f05-conv-debug-outcome/1",
- "steps": [
-  {
-   "step": "conv_debug"
+  "schema": "yue2-v15-f05-conv-debug-outcome/1",
+  "steps": [
+    {
+      "step": "conv_debug"
+    },
+    {
+      "step": "retry_kv_cache_cap_2.5GB"
+    },
+    {
+      "step": "engine_retry",
+      "rc": 0
+    }
+  ],
+  "conv_debug_rc": 0,
+  "noncontig_fail": false,
+  "contig_full_ok": true,
+  "contig_after_transpose_ok": true,
+  "small_ok": true,
+  "fp32_ok": true,
+  "patch_applied": false,
+  "engine_retry_rc": 0,
+  "retry_rows": 1,
+  "retry_ok": 1,
+  "first": {
+    "slot_id": "B_p108_c1",
+    "variant": "sdk",
+    "generated_tokens": 215,
+    "finish_reason": "stop",
+    "elapsed_s": 5.037,
+    "prompt_tokens": 1734
   },
-  {
-   "step": "retry_kv_cache_cap_2.5GB"
-  },
-  {
-   "step": "engine_retry",
-   "rc": 0
-  }
- ],
- "conv_debug_rc": 0,
- "noncontig_fail": false,
- "contig_full_ok": true,
- "contig_after_transpose_ok": true,
- "small_ok": true,
- "fp32_ok": true,
- "patch_applied": false,
- "engine_retry_rc": 0,
- "retry_rows": 1,
- "retry_ok": 1,
- "first": {
-  "slot_id": "B_p108_c1",
-  "variant": "sdk",
-  "generated_tokens": 215,
-  "finish_reason": "stop",
-  "elapsed_s": 5.037,
-  "prompt_tokens": 1734
- },
- "first_text": "language English<asr_text>I walked the shore with empty hands, picked up dreams like broken bends. The ocean laughed at every step, a secret kept, a secret kept. The waves they tease, they pull me near, but I held tight to souvenirs. A pocket full of sand slipping through my hands. I tried to hold the world, but it won't understand. A pocket full of sand running like the time. I grab a grain and lose the rhyme. Sun went down, it burned the sky. A tangerine goodbye, goodbye. I drew a map, but it "
+  "first_text_private_sha256": "1ba6fb21d9eaaf961e2ebde17d4bc5d323fac5b152942d02919c852d5893fd3a"
 }

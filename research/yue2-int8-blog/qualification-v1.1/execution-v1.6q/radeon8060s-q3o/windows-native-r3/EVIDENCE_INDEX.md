@@ -2,7 +2,7 @@
 
 | file | sha256 | description |
 |---|---|---|
-| BLOG_CLAIMS.md | bc0921cd705b8683fd99c55084503148d0809524067062ac231416ad45d72b5e | blog-ready claims |
+| BLOG_CLAIMS.md | b81ffb39907ec4b82bf1e5efbcd0f87bbcb990b470b0af105d19ca0d86eda34d | blog-ready claims |
 | BRIDGE_LISTENING.json | 68d84032b7f6002c3f13c81f26e151632af09d25a0c55694dd979f35236c6411 |  |
 | BRIDGE_READY.json | 272a9a515cdf19a63ee252175212aec0f14af0074cfea325046678c810e849a5 |  |
 | engine_identity.json | bca77cf42e7aebe2d734ce30dfeb47605d764a2b2ee4439c1f54f92b87ff5db7 |  |
@@ -18,7 +18,7 @@
 | Q3O_AUDIO_ENCODER_VALIDATION.json | da79c7346b3da336b145e9f415363ddead8fd38ecdfc6a9deef0085057712e5d | real songs through the GPU audio tower vs CPU bf16 |
 | Q3O_CALIBRATION.csv | fb51f3d878538f48ce153b63bbba43a2fabf8edfde5b8b1b1d9125988a650f09 | 8 slots x 3 repeats: scores, dims, tokens, hashes, canary |
 | Q3O_COMPONENT_LOADING.json | 16782bf872dc3f0adacdc0a5e35f08e99009ed1c1703f8210673be86b25e7f14 | what is loaded where (talker/code2wav absent, visual on CPU, 48 MoE blocks) |
-| q3o_control_journal.jsonl | 68a75b734698709522794bdd50a0e4d04838eadceccfcb40da9c638f4288d27c | control-plane journal (headless shims, bridge events, exits) |
+| q3o_control_journal.jsonl | ce1af81a30ab8a0c4d829957544601ef3a98d7496eac4d1a58a4d505348362c1 | control-plane journal (headless shims, bridge events, exits) |
 | Q3O_COVERAGE.json | dc738474a8ccd186f60ae3bb46969376b7615c3b7d729c60fe054b300a648155 | collection-level validation (384/384, single engine, single fingerprint) |
 | Q3O_CROSS_DEVICE_COMPARISON.csv | f8c9ba1afef1c7915524ee90d54e3c0a8d15850307873e979b7eae41ab156966 | same-audio comparison with the W7900D v1.3 reference |
 | Q3O_CROSS_DEVICE_COMPARISON.json | 92b1ecbb7a6ca19a412280e99b674a7e6fdd62c01fa44b47ee666cc6c325fb44 |  |
@@ -34,7 +34,7 @@
 | Q3O_RESULTS_B.jsonl | 9334a2ec9f46182a854d8dbeb61be5454024c303ad7fe23b905dae7ed54b3a9a | 384 valid Q3O rows (projected receipts) |
 | Q3O_RUNTIME_384.csv | 58f085a5fe9797fb13f8a93e9adb4045158886692dc46dcdcceea77329c949f4 | per-song runtime: tokens, frames, seconds, memory, fingerprint, canary |
 | Q3O_THINKER_GPU_VS_CPU.json | 35f229cab7b63c8b1c43ff36648911102ba92071ee2d9907baea4be1865f665f | full 30B thinker GPU bf16 vs CPU bf16, 7 teacher-forced steps on B_p020_c1 |
-| q3o_win_worker_journal.jsonl | 168a9c7d1187af45492fe7b854a7e1b19d3552912b24b9b6cea0a2377710fc6c | worker journal (canaries, guards, decode progress) |
+| q3o_win_worker_journal.jsonl | 021b835f026d7ac93273cad9a4435e272b1d3db92843d104a04fddb1c6422ca7 | worker journal (canaries, guards, decode progress) |
 | Q3O_WINDOWS_ENGINE.md | 276767e49da09774f0670b6c20e44bd269c3f067f08ccec7d2b478b94ebeeb1c | engine architecture, inherited numbers, platform decisions, equivalence evidence |
 | Q3O_WINDOWS_MEMORY_BUDGET.csv | aa7a57a21482d80844955e9197bc35bded39d7729b7c1951df51d4c7d215590f |  |
 | Q3O_WINDOWS_MEMORY_BUDGET.json | a6c1dda70d392d9a8dbd00ad090c75242b9b615c42f65f6d4818afdf767b4bdd |  |
@@ -58,5 +58,5 @@
 | WSB_LANGUAGE_BREAKDOWN.csv | bc7114fb4b3e1178d0c621774fa82fc3a9eeeec0a4a9e26b0a5baa27d6b8d085 | zh / en strata |
 | WSB_SELECTION_AUDIT.json | 029a3f5d589dc07870c8a8d85ccc0e2b913e3cf09a4ebb51b374d07205acc0da |  |
 
-`EVIDENCE_INDEX.md` and `MANIFEST_SHA256.txt` are covered by the manifest itself (a file cannot contain its own hash).
+The manifest covers all other files, including this index. The checked-in remote receipt identifies its original input commit. See PR #59 for the latest verification.
 
