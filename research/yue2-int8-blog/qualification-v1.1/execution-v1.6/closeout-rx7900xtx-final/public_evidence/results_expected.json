@@ -1,0 +1,385 @@
+{
+  "schema": "yue2-rx7900xtx-closeout-expected/1",
+  "generation": {
+    "n": 384,
+    "sum_audio_seconds": 86728.52799999999,
+    "sum_client_wall_s": 81364.53791999999,
+    "weighted_rtf": 0.9381519529537039,
+    "rtf_lt_1": 308,
+    "rtf_lt_1_fraction": 0.8020833333333334,
+    "median_rtf": 0.9108821046629908,
+    "p95_rtf": 1.1061659318802115,
+    "rtf_min": 0.7265594793490994,
+    "rtf_max": 1.2235395621835634,
+    "attempts_all_1": true,
+    "status_success": 384,
+    "abc_truncated": 8,
+    "semantic_truncated": 6,
+    "any_truncated": 10
+  },
+  "quality": {
+    "candidate_rows": 384,
+    "asr_repeats": 1536,
+    "metric_rows": 1536,
+    "selected_rows": 192,
+    "asr_slots": 384,
+    "metric_counts": {
+      "AllMusicCaps": 384,
+      "MuQ-MuLan": 384,
+      "PER": 384,
+      "SongBench": 384
+    },
+    "full": {
+      "n": 384,
+      "per_micro": 0.17755349394949424,
+      "per_edits": 55081,
+      "per_ref_phonemes": 310222,
+      "songbench_mean": 6.709829833003735,
+      "mulan_mean": 0.5011635964813953,
+      "allmusiccaps_mean": 0.40575450029064086
+    },
+    "selected": {
+      "n": 192,
+      "per_micro": 0.08410751010566626,
+      "per_edits": 13046,
+      "per_ref_phonemes": 155111,
+      "songbench_mean": 6.720979255224978,
+      "mulan_mean": 0.5037604446988553,
+      "allmusiccaps_mean": 0.4098971752464422
+    },
+    "best_repeat_indices_all_zero": true,
+    "every4_repeats_per_slot": true,
+    "all4_repeats_identical_numeric": true,
+    "selected_ids_match_winner_tuple": true
+  },
+  "f07": {
+    "fixed_1024": {
+      "n_pairs": 20,
+      "n_prompts": 10,
+      "n_blocks": 4,
+      "n_seeds": 20,
+      "n_languages": 2,
+      "sum_T_R_s": 544.960446,
+      "sum_T_B_s": 468.49201600000004,
+      "speedup_ratio_of_sums": 1.1632224827498447,
+      "time_reduction": 0.14031922970057176,
+      "saved_seconds": 76.46843000000001,
+      "paired_median_ratio": 1.179293855254629,
+      "n_pairs_ratio_gt_1": 19,
+      "ci95_ratio_of_sums": [
+        1.1305472250328326,
+        1.1806839682232961
+      ]
+    },
+    "fixed_2048": {
+      "n_pairs": 20,
+      "n_prompts": 10,
+      "n_blocks": 4,
+      "n_seeds": 20,
+      "n_languages": 2,
+      "sum_T_R_s": 1130.525028,
+      "sum_T_B_s": 956.664386,
+      "speedup_ratio_of_sums": 1.181736295972034,
+      "time_reduction": 0.1537875214559159,
+      "saved_seconds": 173.86064199999998,
+      "paired_median_ratio": 1.1643474984231483,
+      "n_pairs_ratio_gt_1": 20,
+      "ci95_ratio_of_sums": [
+        1.1608139115748999,
+        1.2224555482508248
+      ]
+    },
+    "fixed_4096": {
+      "n_pairs": 12,
+      "n_prompts": 10,
+      "n_blocks": 3,
+      "n_seeds": 12,
+      "n_languages": 2,
+      "sum_T_R_s": 1278.587883,
+      "sum_T_B_s": 1064.9944489999998,
+      "speedup_ratio_of_sums": 1.2005582603745573,
+      "time_reduction": 0.16705416721049915,
+      "saved_seconds": 213.59343400000012,
+      "paired_median_ratio": 1.15382119284008,
+      "n_pairs_ratio_gt_1": 11,
+      "ci95_ratio_of_sums": [
+        1.1258763968657877,
+        1.3237806898026137
+      ]
+    },
+    "natural": {
+      "n_pairs": 24,
+      "n_prompts": 12,
+      "n_blocks": 8,
+      "n_seeds": 24,
+      "n_languages": 2,
+      "sum_T_R_s": 4928.460478,
+      "sum_T_B_s": 4570.320315,
+      "speedup_ratio_of_sums": 1.0783621580799418,
+      "time_reduction": 0.0726677559044433,
+      "saved_seconds": 358.14016300000003,
+      "paired_median_ratio": 1.12676614953694,
+      "n_pairs_ratio_gt_1": 19,
+      "ci95_ratio_of_sums": [
+        0.9403224938942252,
+        1.1999001662714674
+      ]
+    },
+    "overall": {
+      "n_pairs": 76,
+      "n_prompts": 42,
+      "sum_T_R_s": 7882.533835,
+      "sum_T_B_s": 7060.471166,
+      "speedup_ratio_of_sums": 1.1164317011814562,
+      "time_reduction": 0.10428913928030092,
+      "saved_seconds": 822.0626689999999,
+      "paired_median_ratio": 1.1680674254664618,
+      "n_pairs_ratio_gt_1": 69,
+      "ci95_ratio_of_sums": [
+        1.0190250830449794,
+        1.1967211543527132
+      ]
+    }
+  },
+  "natural_rtf": {
+    "pairs": 24,
+    "n_prompts": 12,
+    "seeds_per_prompt": 2,
+    "bootstrap": "20000 paired prompt clusters, percentile 95%, spawn(18)[12], seed 160726",
+    "sums": {
+      "R_wall_s": 4928.460478,
+      "R_audio_s": 4753.608007999999,
+      "B_wall_s": 4570.320315,
+      "B_audio_s": 4889.728007999999
+    },
+    "metrics": {
+      "elapsed_ratio": {
+        "estimate": 1.0783621580799418,
+        "ci95": [
+          0.9403224938942252,
+          1.1999001662714674
+        ]
+      },
+      "rtf_R": {
+        "estimate": 1.0367831065804618,
+        "ci95": [
+          0.9927755670812993,
+          1.0763431410200806
+        ]
+      },
+      "rtf_B": {
+        "estimate": 0.9346778200183279,
+        "ci95": [
+          0.8769229274973781,
+          0.9858996696575901
+        ]
+      },
+      "rtf_ratio": {
+        "estimate": 1.1092411570867615,
+        "ci95": [
+          1.0545748782501405,
+          1.1544539814642902
+        ]
+      },
+      "rtf_reduction": {
+        "estimate": 0.09848278382823916,
+        "ci95": [
+          0.05175059577782227,
+          0.1337896390361063
+        ]
+      },
+      "rtf_difference": {
+        "estimate": 0.10210528656213391,
+        "ci95": [
+          0.052988210882452494,
+          0.13838273062698653
+        ]
+      },
+      "audio_change": {
+        "estimate": 0.028635091444418448,
+        "ci95": [
+          -0.042034137397107325,
+          0.12384017366839882
+        ]
+      }
+    },
+    "prompts_lower_B_rtf": 11,
+    "leave_one_prompt_out_ratio_range": [
+      1.1003596530055155,
+      1.1373771969804733
+    ],
+    "fraction_boot_ratio_gt_1": 0.87765,
+    "fraction_boot_rtf_B_lt_1": 0.9934,
+    "fraction_boot_rtf_R_lt_1": 0.0508,
+    "cluster_pair_counts": {
+      "20": 2,
+      "32": 2,
+      "54": 2,
+      "58": 2,
+      "64": 2,
+      "71": 2,
+      "79": 2,
+      "81": 2,
+      "90": 2,
+      "115": 2,
+      "163": 2,
+      "176": 2
+    }
+  },
+  "f07_replay": {
+    "steps": {
+      "R_legacy": {
+        "n": 48888,
+        "sum_s": 1018.761087
+      },
+      "B": {
+        "n": 48888,
+        "sum_s": 840.900478
+      },
+      "ratio_R_over_B": 1.2115120797921581,
+      "time_reduction": 0.1745852008577944,
+      "saved_s": 177.86060899999995
+    },
+    "trajectories": 8,
+    "timed_steps_per_arm": 48888,
+    "all_pairs_sequence_equal": true,
+    "all_pairs_prefix_equal": true,
+    "all_pairs_top1_sequence_equal": false,
+    "total_sequence_tokens": 49024
+  },
+  "f07_instrumented": {
+    "steps_per_arm": 256,
+    "quant_mean_ms_R": 11.803618562499999,
+    "quant_mean_ms_B": 1.7731925703125,
+    "gemv_mean_ms_R": 5.9591299765625,
+    "gemv_mean_ms_B": 5.80187706640625,
+    "quant_ratio_unrounded": 6.656704274606666,
+    "gemv_ratio_unrounded": 1.0271037990561311,
+    "quant_ratio_round4_means": 6.65666591473043,
+    "gemv_ratio_round4_means": 1.02709457246764
+  },
+  "graph": {
+    "summary": {
+      "event_count": 45284,
+      "counts": {
+        "request_begin_all": 19,
+        "request_begin_excl_warmup": 18,
+        "warmup_request_ids": [
+          "f02_warmup.wav"
+        ],
+        "ar_replays_all": 43701,
+        "ar_replays_warmup": 1154,
+        "ar_replays_excl_warmup": 42547,
+        "nar_replays_all": 1216,
+        "nar_replays_warmup": 64,
+        "nar_replays_excl_warmup": 1152,
+        "ar_accounting_rows": 19,
+        "ar_accounting_reconciled": 19
+      },
+      "captures_by_kind": {
+        "ar_step_graph": 8,
+        "nar_velocity_graph": 9
+      },
+      "recapture_captures": 0,
+      "ar_paths": {
+        "step_graph": 19
+      },
+      "cache_acquire_results": {
+        "miss": 8,
+        "capture": 9,
+        "hit": 21
+      },
+      "graph_evictions": 15,
+      "topk_paths": {
+        "fused_small_k": 51
+      },
+      "topk_scope_counts": {
+        "capture_warmup+graph_sampler": 24,
+        "capture_body+graph_sampler": 8,
+        "eager_first_sample+graph_sampler": 19
+      },
+      "ar_phase_all": {
+        "abc": 9814,
+        "transition": 53,
+        "semantic": 33834
+      },
+      "ar_phase_excl_warmup": {
+        "abc": 9687,
+        "transition": 50,
+        "semantic": 32810
+      },
+      "accounting_sum_observed": 43701,
+      "accounting_sum_expected": 43701,
+      "per_request_end_vs_raw_mismatches": 0,
+      "eager_fallback_events_sum": 0,
+      "eager_decode_steps_sum": 35
+    },
+    "requests_all": 19,
+    "requests_excl_warmup": 18,
+    "ar_all": 43701,
+    "nar_all": 1216,
+    "ar_excl_warmup": 42547,
+    "nar_excl_warmup": 1152,
+    "eager_fallback_events": 0,
+    "eager_decode_steps": 35,
+    "ar_accounting_ok": 19,
+    "nar_reconciliation_ok": 19,
+    "topk_reconciliation_ok": 19,
+    "topk_calls_all": 51
+  },
+  "vae": {
+    "timing": {
+      "n_V0": 48,
+      "n_V1": 48,
+      "sum_median_s_V0": 1644.6774835,
+      "sum_median_s_V1": 112.618908,
+      "speedup_sum_medians": 14.603919649975651
+    },
+    "numerics": {
+      "n": 51,
+      "n_real": 48,
+      "n_boundary": 3,
+      "n_pass_recomputed": 51,
+      "n_pass_flag": 51,
+      "min_snr_db_real": 109.11268399745525,
+      "min_snr_db_all": 109.11268399745525,
+      "worst_max_abs_real": 0.0001907944679260254,
+      "pcm24_bit_equal_true": 0
+    },
+    "quality": {
+      "native": {
+        "flips": [
+          12
+        ],
+        "flip_count": 1,
+        "trunc_arms_v0": 7,
+        "trunc_arms_v1": 6
+      },
+      "fallback": {
+        "flips": [
+          71,
+          75,
+          103,
+          105,
+          114,
+          149
+        ],
+        "flip_count": 6,
+        "trunc_arms_v0": 8,
+        "trunc_arms_v1": 9
+      }
+    }
+  },
+  "isa": {
+    "production_b0_dot4_total": 16,
+    "b1_clean_dot4_total": 16,
+    "b1_audit_dot4_total": 16,
+    "v_wmma_total": 0
+  },
+  "hardware": {
+    "gpu_name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "total_memory_bytes": 25728102400,
+    "f07_session_count": 38
+  }
+}

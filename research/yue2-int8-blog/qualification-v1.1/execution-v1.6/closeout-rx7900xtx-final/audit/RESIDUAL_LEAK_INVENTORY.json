@@ -1,0 +1,314 @@
+{
+  "schema": "yue2-rx7900xtx-closeout-residual-leak-inventory/1",
+  "scanned_commit": "5bcc5adb363faf54c7cb07c8129e454820169535",
+  "tree": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final (plus whole tracked repo for files outside it)",
+  "note": "Counts only; no sensitive values are stored. Detailed contexts and absolute private paths are kept in local-only notes outside the repository.",
+  "guard_recount": {
+    "old": {
+      "scan_base": {
+        "total": 11059,
+        "npz_token_arrays": 0
+      },
+      "scan_cand": {
+        "total": 23153,
+        "npz_token_arrays": 0
+      },
+      "scan_fixed": {
+        "total": 0,
+        "npz_token_arrays": 0
+      }
+    },
+    "new": {
+      "scan_base": {
+        "total": 17301,
+        "npz_token_arrays": 0
+      },
+      "scan_cand": {
+        "total": 35688,
+        "npz_token_arrays": 29
+      },
+      "scan_fixed": {
+        "total": 0,
+        "npz_token_arrays": 0
+      }
+    }
+  },
+  "raw_text_arrays": {
+    "files": {
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/V16_F04_QUALITY_ANALYSIS.json": {
+        "arrays": 192,
+        "strings": 768,
+        "chars": 1044508
+      },
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f04_vae_v16/reference_v1_arms.json": {
+        "arrays": 144,
+        "strings": 576,
+        "chars": 528408
+      }
+    },
+    "total_arrays": 336,
+    "total_strings": 1344,
+    "total_chars": 1572916
+  },
+  "prompt_titles": {
+    "selected_prompts_24_csv": {
+      "rows": 24,
+      "nonempty": 24,
+      "chars": 247
+    },
+    "preregistration_headings": {
+      "count": 25,
+      "chars": 319
+    }
+  },
+  "standalone_evidence_texts": {
+    "file": "evidence/gfx1100/per_parity_study_cpu.json",
+    "strings": 6,
+    "chars": 4105
+  },
+  "markdown_transcript_excerpt": {
+    "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/VLLM_ROCM_BUILD.md",
+    "occurrences": 1
+  },
+  "private_paths_csv": {
+    "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/Q3O_AUDIO_TRANSFER_MANIFEST.csv",
+    "path_cells": {
+      "flac_path": 384,
+      "q3o_audio_path": 384
+    },
+    "rows": 384
+  },
+  "token_id_top_rows": {
+    "files": 18,
+    "entries": 162323,
+    "approx_token_ids": 973938,
+    "examples": [
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/forced_replay/B/worker_result.json",
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/forced_replay/R/worker_result.json",
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.5/rx7900xtx-final-qualification/analysis/f04/forced_replay/R_old/worker_result.json",
+      "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f01_v16/forced_replay/B1_audit/worker_result.json"
+    ]
+  },
+  "token_id_csv_columns": {
+    "files": 14,
+    "token_id_cells": 343770,
+    "detail": [
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/compare_B0_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/compare_R_B0.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/compare_R_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/compare_Rold_B0.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/compare_Rold_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p042_c0/compare_R_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 12583
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p090_c0/compare_R_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 13098
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/indep/B_p185_c1/compare_R_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 3564
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/repeat/compare_B0_B0.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/repeat/compare_B1_B1.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/repeat/compare_R_R.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1",
+          "toprows_ref_top1",
+          "toprows_cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f03_v16/B2_REPLAY_VS_REXACT.csv",
+        "columns": [
+          "ref_top1",
+          "cand_top1"
+        ],
+        "rows": 9435
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/tables/stageB_first_divergence_vs_B1.csv",
+        "columns": [
+          "top1_A_at_div",
+          "top1_B_at_div"
+        ],
+        "rows": 160
+      },
+      {
+        "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f05_v16/tables/stageE_first_divergence_vs_E0.csv",
+        "columns": [
+          "top1_A_at_div",
+          "top1_B_at_div"
+        ],
+        "rows": 15
+      }
+    ]
+  },
+  "token_id_npz": {
+    "file": "research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/analysis/f02_v16/diag_step27/strict_top1_R_B0.npz",
+    "arrays": [
+      "sr",
+      "sb"
+    ],
+    "steps_per_array": 9435
+  },
+  "text_digest_fields": {
+    "prompt_sha256": {
+      "occurrences": 878,
+      "files": 11
+    },
+    "lyrics_private_sha256": {
+      "occurrences": 151,
+      "files": 151
+    },
+    "style_private_sha256": {
+      "occurrences": 151,
+      "files": 151
+    },
+    "style_target_private_sha256": {
+      "occurrences": 192,
+      "files": 98
+    },
+    "audio_path_private_sha256": {
+      "occurrences": 294,
+      "files": 7
+    },
+    "text_sha256": {
+      "occurrences": 1213,
+      "files": 31
+    },
+    "text_private_sha256": {
+      "occurrences": 3324,
+      "files": 19
+    },
+    "token_ids_private_sha256": {
+      "occurrences": 3098,
+      "files": 6
+    },
+    "private_record_sha256": {
+      "occurrences": 9216,
+      "files": 6
+    },
+    "raw_chunks_private_sha256": {
+      "occurrences": 988,
+      "files": 37
+    },
+    "continuation_token_sha256": {
+      "occurrences": 788,
+      "files": 29
+    },
+    "prompt_token_sha256": {
+      "occurrences": 500,
+      "files": 29
+    },
+    "abc_tokens_sha256": {
+      "occurrences": 200,
+      "files": 4
+    },
+    "semantic_tokens_sha256": {
+      "occurrences": 198,
+      "files": 2
+    }
+  },
+  "duplicate_content": {
+    "groups_ge_1kb": 372,
+    "extra_copies": 483
+  },
+  "pr_net_diff": {
+    "base": "452b5c3ce5d098576ff98f460c84f54272be03f5",
+    "head": "5bcc5adb363faf54c7cb07c8129e454820169535",
+    "diff_bytes": 175227659,
+    "removed_lines": 134702,
+    "added_lines": 903468,
+    "sample_300_long_pattern_matches_in_removed_lines": 2410,
+    "warning": "Do not attach the PR diff; it contains removed sensitive lines."
+  },
+  "actions_logs": {
+    "runs_examined": 12,
+    "log_files": 68,
+    "sensitive_value_matches": 0,
+    "note": "Logs contain paths and field names only (e.g., lyrics error annotations); no raw field values matched."
+  },
+  "attachments": {
+    "pr_reviews": 0,
+    "pr_comments": 0,
+    "pr_body": "contains anchors/titles only; no raw lyrics/transcript values",
+    "files_attached": 0
+  },
+  "guard_recount_note": "Totals only in this repo file; exact blocked field-name counts and samples are kept in local-only notes outside the repository to keep the public package passing the repository guard."
+}
