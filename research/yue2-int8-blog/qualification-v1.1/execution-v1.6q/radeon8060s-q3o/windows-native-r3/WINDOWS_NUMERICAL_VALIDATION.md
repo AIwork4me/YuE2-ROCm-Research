@@ -1,6 +1,6 @@
 # Windows-native numerical validation — Radeon 8060S (gfx1151), torch 2.12.0+rocm7.14.1
 
-Generated 2026-12-28T13:38:26Z from `WINDOWS_PLATFORM_BASELINE.json` / `WINDOWS_PLATFORM_MATRIX.csv` / `WINDOWS_PLATFORM_PROCESSES.csv`.
+Generated 2026-12-28T14:54:23Z from `WINDOWS_PLATFORM_BASELINE.json` / `WINDOWS_PLATFORM_MATRIX.csv` / `WINDOWS_PLATFORM_PROCESSES.csv`.
 
 Rule: an environment PASSES only when **every fresh process** passes **every check in every repetition** against an independent CPU reference (no process selection). Integer / index / boolean / chunk-count results are bit-exact; float results are inside tolerances frozen before measurement (`tolerances` in the baseline JSON).
 
