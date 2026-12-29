@@ -1,0 +1,55 @@
+{
+  "event_count": 45284,
+  "counts": {
+    "request_begin_all": 19,
+    "request_begin_excl_warmup": 18,
+    "warmup_request_ids": [
+      "f02_warmup.wav"
+    ],
+    "ar_replays_all": 43701,
+    "ar_replays_warmup": 1154,
+    "ar_replays_excl_warmup": 42547,
+    "nar_replays_all": 1216,
+    "nar_replays_warmup": 64,
+    "nar_replays_excl_warmup": 1152,
+    "ar_accounting_rows": 19,
+    "ar_accounting_reconciled": 19
+  },
+  "captures_by_kind": {
+    "ar_step_graph": 8,
+    "nar_velocity_graph": 9
+  },
+  "recapture_captures": 0,
+  "ar_paths": {
+    "step_graph": 19
+  },
+  "cache_acquire_results": {
+    "miss": 8,
+    "capture": 9,
+    "hit": 21
+  },
+  "graph_evictions": 15,
+  "topk_paths": {
+    "fused_small_k": 51
+  },
+  "topk_scope_counts": {
+    "capture_warmup+graph_sampler": 24,
+    "capture_body+graph_sampler": 8,
+    "eager_first_sample+graph_sampler": 19
+  },
+  "ar_phase_all": {
+    "abc": 9814,
+    "transition": 53,
+    "semantic": 33834
+  },
+  "ar_phase_excl_warmup": {
+    "abc": 9687,
+    "transition": 50,
+    "semantic": 32810
+  },
+  "accounting_sum_observed": 43701,
+  "accounting_sum_expected": 43701,
+  "per_request_end_vs_raw_mismatches": 0,
+  "eager_fallback_events_sum": 0,
+  "eager_decode_steps_sum": 35
+}

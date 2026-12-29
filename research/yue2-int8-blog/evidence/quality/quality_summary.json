@@ -1,0 +1,67 @@
+{
+  "paired": {
+    "metrics": {
+      "rms": {
+        "ratio_int8_over_bf16": {
+          "median": 1.054953
+        }
+      }
+    }
+  },
+  "variants": {
+    "bf16": {
+      "asr": {
+        "asr_error_rate": {
+          "median": 0.693333
+        },
+        "lyric_coverage": {
+          "median": 0.306667
+        },
+        "token_recall": {
+          "median": 0.36
+        }
+      },
+      "objective": {
+        "onset_density_per_s": {
+          "mean": 4.209552
+        },
+        "rms": {
+          "mean": 0.141789
+        },
+        "spectral_centroid_hz": {
+          "mean": 3390.117581
+        },
+        "spectral_flatness": {
+          "mean": 0.000702
+        }
+      }
+    },
+    "int8": {
+      "asr": {
+        "asr_error_rate": {
+          "median": 0.706667
+        },
+        "lyric_coverage": {
+          "median": 0.293333
+        },
+        "token_recall": {
+          "median": 0.378378
+        }
+      },
+      "objective": {
+        "onset_density_per_s": {
+          "mean": 4.1987
+        },
+        "rms": {
+          "mean": 0.149826
+        },
+        "spectral_centroid_hz": {
+          "mean": 3340.346774
+        },
+        "spectral_flatness": {
+          "mean": 0.000719
+        }
+      }
+    }
+  }
+}

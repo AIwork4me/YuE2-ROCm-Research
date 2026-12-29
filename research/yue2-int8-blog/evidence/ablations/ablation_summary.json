@@ -1,0 +1,52 @@
+{
+  "comparisons": {
+    "bf16_jit_gemv": {
+      "server_inference_s_ratio_bf16_nojit_ode2_over_bf16_jit_ode2": 0.996057
+    },
+    "int8_quant_kernel": {
+      "server_inference_s_ratio_int8_ref_ode2_over_int8_fused_ode2": 1.276811
+    }
+  },
+  "labels": {
+    "bf16_jit_ode2": {
+      "metrics": {
+        "server_inference_s": {
+          "mean": 22.085407
+        }
+      }
+    },
+    "bf16_nojit_ode2": {
+      "metrics": {
+        "server_inference_s": {
+          "mean": 21.998319
+        }
+      }
+    },
+    "int8_fused_ode2": {
+      "metrics": {
+        "ar_total_seconds": {
+          "mean": 18.619354
+        },
+        "semantic_seconds": {
+          "mean": 16.629042
+        },
+        "server_inference_s": {
+          "mean": 19.761845
+        }
+      }
+    },
+    "int8_ref_ode2": {
+      "metrics": {
+        "ar_total_seconds": {
+          "mean": 24.16123
+        },
+        "semantic_seconds": {
+          "mean": 21.553291
+        },
+        "server_inference_s": {
+          "mean": 25.232144
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "calls": 2310,
+  "codes": 6164480,
+  "pairs": {
+    "B0 vs B1": {
+      "code_exact_agreement": 1.0,
+      "code_max_abs_diff": 0,
+      "code_mismatch": 0,
+      "codes": 6164480,
+      "dequant_relative_l2_max": 0.0,
+      "scale_max_rel_diff": 0.0,
+      "thresholds": {
+        "dequant_relative_l2": {
+          "pass": true,
+          "threshold_le": 0.0001,
+          "value": 0.0
+        },
+        "quant_code_exact_agreement": {
+          "pass": true,
+          "threshold_ge": 0.999,
+          "value": 1.0
+        },
+        "quant_code_max_abs_diff": {
+          "pass": true,
+          "threshold_le": 1,
+          "value": 0
+        },
+        "scale_relative_diff": {
+          "pass": true,
+          "threshold_le": 1e-06,
+          "value": 0.0
+        }
+      }
+    },
+    "R_oracle vs B0": {
+      "code_exact_agreement": 0.9999959445078903,
+      "code_max_abs_diff": 1,
+      "code_mismatch": 25,
+      "codes": 6164480,
+      "dequant_relative_l2_max": 0.0007685080576960181,
+      "scale_max_rel_diff": 0.005347590985230409,
+      "thresholds": {
+        "dequant_relative_l2": {
+          "pass": false,
+          "threshold_le": 0.0001,
+          "value": 0.0007685080576960181
+        },
+        "quant_code_exact_agreement": {
+          "pass": true,
+          "threshold_ge": 0.999,
+          "value": 0.9999959445078903
+        },
+        "quant_code_max_abs_diff": {
+          "pass": true,
+          "threshold_le": 1,
+          "value": 1
+        },
+        "scale_relative_diff": {
+          "pass": false,
+          "threshold_le": 1e-06,
+          "value": 0.005347590985230409
+        }
+      }
+    },
+    "R_oracle vs B1": {
+      "code_exact_agreement": 0.9999959445078903,
+      "code_max_abs_diff": 1,
+      "code_mismatch": 25,
+      "codes": 6164480,
+      "dequant_relative_l2_max": 0.0007685080576960181,
+      "scale_max_rel_diff": 0.005347590985230409,
+      "thresholds": {
+        "dequant_relative_l2": {
+          "pass": false,
+          "threshold_le": 0.0001,
+          "value": 0.0007685080576960181
+        },
+        "quant_code_exact_agreement": {
+          "pass": true,
+          "threshold_ge": 0.999,
+          "value": 0.9999959445078903
+        },
+        "quant_code_max_abs_diff": {
+          "pass": true,
+          "threshold_le": 1,
+          "value": 1
+        },
+        "scale_relative_diff": {
+          "pass": false,
+          "threshold_le": 1e-06,
+          "value": 0.005347590985230409
+        }
+      }
+    }
+  }
+}

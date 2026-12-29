@@ -3,7 +3,13 @@
 
 **Research repository — not a stable end-user release.** This repository preserves experimental code, benchmark methodology, negative results and evidence. The former names were YuE2-SGLang-ROCm and YuE2-ROCm; use the current repository URL for new clones and links. Historical commit identities remain unchanged.
 
-**Current research closure (2026-12-03):** [RC7.2 evidence / PR #22](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/22), [RC7.3-A CPU reconciliation / PR #23](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/23), and [RC800–RC803 governance audit](docs/RESEARCH_CLOSURE_RC800_803.md). These draft research branches have not been merged into main. The RC7.3-A source head is `5d59f5b3d969eb57ea74da7d949dd088d6755836`; RC7.3-B physical/evidence closure remains pending remote verification. No stable product release, independent qualification or publication approval is claimed.
+## YuE2 INT8 1.7 · AMD blog release candidate
+
+[English engineering draft](research/yue2-int8-blog/BLOG_DRAFT_EN.md) · [中文工程稿](research/yue2-int8-blog/qualification-v1.1/execution-v1.6/rx7900xtx-blog-final/BLOG_DRAFT_ZH.md) · [Reproduce the evidence](research/yue2-int8-blog/README.md) · [Review limits](research/yue2-int8-blog/RELEASE_REVIEW.md)
+
+The RX 7900 XTX generated 24.09 hours of audio in 22.60 cumulative client hours across 384 offline requests. Radeon 8060S scored Q3O separately. This candidate preserves the failed numerical gates and the limits of the speed comparisons. Author and AMD editorial approval remain open.
+
+**Earlier research closure (2026-12-03)** [RC7.2 evidence / PR #22](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/22), [RC7.3-A CPU reconciliation / PR #23](https://github.com/AIwork4me/YuE2-ROCm-Research/pull/23), and [RC800–RC803 governance audit](docs/RESEARCH_CLOSURE_RC800_803.md). These draft research branches have not been merged into main. The RC7.3-A source head is `5d59f5b3d969eb57ea74da7d949dd088d6755836`; RC7.3-B physical/evidence closure remains pending remote verification. No stable product release, independent qualification or publication approval is claimed.
 
 The reproduction overview below is the historical 2026-10-17 snapshot, not the latest runtime or evaluator claim.
 

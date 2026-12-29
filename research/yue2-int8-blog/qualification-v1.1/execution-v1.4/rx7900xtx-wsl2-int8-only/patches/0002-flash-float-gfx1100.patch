@@ -1,0 +1,101 @@
+diff --git a/jit_kernel/helper_rocm.py b/jit_kernel/helper_rocm.py
+index 828cc6a..3db8370 100644
+--- a/jit_kernel/helper_rocm.py
++++ b/jit_kernel/helper_rocm.py
+@@ -15,6 +15,7 @@
+ 
+ import os
+ import re
++import shutil
+ import subprocess
+ 
+ import torch
+@@ -30,33 +31,38 @@ HIP_VERSION_PAT = r"HIP version: (\S+)"
+ HIP_SDK_ROOT = "/opt/rocm"
+ 
+ 
+-def is_hip(hip_sdk_root=None) -> bool:
+-    SDK_ROOT = f"{hip_sdk_root or HIP_SDK_ROOT}"
++def _sdk_root(hip_sdk_root=None) -> str:
++    for root in (hip_sdk_root, os.environ.get("ROCM_HOME"), HIP_SDK_ROOT):
++        if root and os.path.isdir(root):
++            return str(root)
++    return str(hip_sdk_root or HIP_SDK_ROOT)
+ 
+-    def _check_sdk_installed() -> bool:
+-        # return True if this dir points to a directory or symbolic link
+-        return os.path.isdir(SDK_ROOT)
+ 
+-    if not _check_sdk_installed():
++def is_hip(hip_sdk_root=None) -> bool:
++    SDK_ROOT = _sdk_root(hip_sdk_root)
++    rocminfo = os.path.join(SDK_ROOT, "bin", "rocminfo")
++    if not os.path.isfile(rocminfo):
++        rocminfo = shutil.which("rocminfo") or ""
++    if not os.path.isfile(rocminfo):
+         return False, None
+ 
+-    # we provide torch for the base env, check whether it is valid installation
+-    #
+     # NOTE (yiakwy) : on AIPC 395 MAX (WSL GPU-PV) ROCm loads librocdxg.so, 
+     # whose init and teardown banners go to stderr. Keep stderr out of the pipe.
+     result = subprocess.run(
+-        [f"{SDK_ROOT}/bin/rocminfo | grep -o -m1 'gfx.*'"],
++        [rocminfo],
+         stdout=subprocess.PIPE,
+         stderr=subprocess.DEVNULL,
+         text=True,
+-        shell=True,
+     )
+-
+     if result.returncode != 0:
+         print("Use AMD pytorch, but no devices found!")
+         return False, None
++    match = re.search(r"\bgfx[0-9a-f]+\b", result.stdout)
++    if not match:
++        print("Use AMD pytorch, but no gfx target found!")
++        return False, None
+ 
+-    target_amdgpu_arch = result.stdout.strip()
++    target_amdgpu_arch = match.group(0)
+     print(f"target AMD gpu arch {target_amdgpu_arch}")
+     return True, [target_amdgpu_arch]
+ 
+@@ -73,10 +79,13 @@ if _is_hip:
+ def get_hipcc_rocm_version(hip_sdk_root=None):
+     assert _is_hip
+ 
+-    SDK_ROOT = f"{hip_sdk_root or HIP_SDK_ROOT}"
++    SDK_ROOT = _sdk_root(hip_sdk_root)
++    hipcc = os.path.join(SDK_ROOT, "bin", "hipcc")
++    if not os.path.isfile(hipcc):
++        hipcc = shutil.which("hipcc") or hipcc
+ 
+     result = subprocess.run(
+-        [f"{SDK_ROOT}/bin/hipcc", "--version"],
++        [hipcc, "--version"],
+         stdout=subprocess.PIPE,
+         stderr=subprocess.STDOUT,
+         text=True,
+diff --git a/jit_kernel/topk_indexer.py b/jit_kernel/topk_indexer.py
+index 31395a1..12c8b63 100644
+--- a/jit_kernel/topk_indexer.py
++++ b/jit_kernel/topk_indexer.py
+@@ -239,7 +239,7 @@ def _hip_flags():
+     
+     MAX_CANDIDATES is fits gfx1151's 64 KiB LDS.
+     """
+-    flags = ["-O3", "-std=c++17", f"-I{KERNEL_PATH / 'csrc' / 'topk_indexer'}"]
++    flags = ["-O3", "-std=c++20", f"-I{KERNEL_PATH / 'csrc' / 'topk_indexer'}"]
+ 
+     rocm_dev_include = os.environ.get(
+         "FLASH_FLOAT_ROCM_DEV_INCLUDE", "/opt/rocm/include"
+@@ -257,7 +257,7 @@ def _tvm_ffi_flags():
+     # `#include "top_small_k.cuh"` / `"topk_harnessed.cuh"` need the kernel
+     # directory on the include path.
+     flags = (
+-        ["-O2", _COMPAT_FLAG, "-std=c++17"]
++        ["-O2", _COMPAT_FLAG, "-std=c++20"]
+         + _CAND_FLAGS
+         + _SPLIT_FLAGS
+         + _SMALL_K_FLAGS

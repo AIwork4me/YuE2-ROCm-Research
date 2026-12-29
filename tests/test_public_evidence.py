@@ -262,3 +262,32 @@ def test_rc807r_historical_science_and_engineering_projection():
     ledger = json.loads((directory/"RC807_R_GATE_LEDGER.json").read_text())
     assert len(ledger["original_prs"]) == 8 and not any(r["close_authorized"] for r in ledger["original_prs"])
     assert ledger["RC75"] == "NOT_READY" and ledger["G57"] == "BLOCKED"
+
+
+def test_public_projection_aliases_and_binary_tokens(tmp_path):
+    import gzip
+    import zipfile
+    for field in ("token_ids", "llm_token_ids", "text_tail", "first_ids", "last_ids", "fallback_texts", "loop_block_text", "tokens_fed"):
+        assert list(guard.sensitive_paths({field: [31, 32]})) == [field]
+    compressed = tmp_path / "events.jsonl.gz"
+    with gzip.open(compressed, "wt", encoding="utf-8") as handle:
+        handle.write('{"asr_text":"DO_NOT_PRINT"}\n')
+    issues = list(guard.inspect_file(compressed))
+    assert issues and "DO_NOT_PRINT" not in repr(issues)
+    archive = tmp_path / "tokens.npz"
+    with zipfile.ZipFile(archive, "w") as handle:
+        handle.writestr("tokens::private.npy", b"no payload inspection needed")
+    assert list(guard.inspect_file(archive)) == ["private ASR token array"]
+
+
+def test_transcripts_and_rank_columns_do_not_reappear(tmp_path):
+    import zipfile
+    for field in ("texts", "top_rows", "top5_ids", "top1_sequence"):
+        assert list(guard.sensitive_paths({field: [1, 2]})) == [field]
+    p = tmp_path / "ranks.csv"
+    p.write_text("row,REF_TOP1,cand_top1\n1,123,456\n")
+    assert list(guard.inspect_file(p)) == ["private CSV column ref_top1", "private CSV column cand_top1"]
+    z = tmp_path / "ranks.npz"
+    with zipfile.ZipFile(z, "w") as archive:
+        archive.writestr("sr.npy", b"fixture")
+    assert list(guard.inspect_file(z)) == ["private ASR token array"]
