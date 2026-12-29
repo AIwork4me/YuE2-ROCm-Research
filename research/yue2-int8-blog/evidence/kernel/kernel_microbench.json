@@ -1,0 +1,30 @@
+{
+  "activation_quant": {
+    "0": {
+      "fused_kernel_us": 6.688,
+      "int8_elements_equal_fraction": 1.0,
+      "speedup": 11.9109
+    },
+    "1": {
+      "int8_elements_equal_fraction": 0.9996745
+    }
+  },
+  "gemv_shapes": {
+    "0": {
+      "dequant_ref_rel_l2": 0.003254,
+      "speedup_int8_vs_f_linear": 2.7691,
+      "speedup_int8_vs_jit_gemv": 2.3142
+    },
+    "4": {
+      "speedup_int8_vs_f_linear": 2.4156,
+      "speedup_int8_vs_jit_gemv": 1.5166
+    }
+  },
+  "kernel_profile": {
+    "quantize_act_h128_kernel_avg_us": 3.664
+  },
+  "topk": {
+    "indices_exact_match": true,
+    "speedup": 2.4658
+  }
+}

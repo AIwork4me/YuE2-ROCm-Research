@@ -1,0 +1,36 @@
+--- a/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
++++ b/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
+@@ -107,24 +107,28 @@
+     int8_t* __restrict__ q,
+     float* __restrict__ scale_out,
+     int K, float hcoeff) {
+-  __shared__ float buf[2][kBlock];
++  // B1 (F04): accumulate the exact Hadamard transform in double; the fp32
++  // butterfly can round differently from the exact transform at a bf16
++  // boundary (7 of 6,164,480 elements on the standard capture).
++  __shared__ double buf[2][kBlock];
+   __shared__ float warp_maxes[kWarps];
+   const int b = blockIdx.x;
+   const int t = threadIdx.x;
+   const int base = b * kBlock;
+-  buf[0][t] = static_cast<float>(x[base + t]);
++  buf[0][t] = static_cast<double>(x[base + t]);
+   int cur = 0;
+   for (int stride = 1; stride < kBlock; stride <<= 1) {
+     __syncthreads();
+-    const float self = buf[cur][t];
+-    const float partner = buf[cur][t ^ stride];
++    const double self = buf[cur][t];
++    const double partner = buf[cur][t ^ stride];
+     const int nxt = cur ^ 1;
+     buf[nxt][t] = (t & stride) ? (partner - self) : (self + partner);
+     cur = nxt;
+   }
+   __syncthreads();
+   const float rotated_bf16 = static_cast<float>(
+-      static_cast<__nv_bfloat16>(buf[cur][t] * hcoeff));
++      static_cast<__nv_bfloat16>(static_cast<float>(
++          buf[cur][t] * static_cast<double>(hcoeff))));
+   float av = fabsf(rotated_bf16);
+   av = warp_max(av);
+   const int warp = t >> 5;

@@ -1,0 +1,1240 @@
+diff --git a/experimental/yue2/http_api.py b/experimental/yue2/http_api.py
+--- a/experimental/yue2/http_api.py
++++ b/experimental/yue2/http_api.py
+@@ -164,6 +164,12 @@
+             int8_info["worker"] = worker_runtime.get("runtime")
+         except Exception as exc:  # noqa: BLE001
+             worker_runtime = {"error": f"{type(exc).__name__}: {exc}"}
++    worker_ga = None
++    if isinstance(worker_runtime, dict):
++        worker_ga = worker_runtime.get("graph_audit")
++    if os.environ.get("SGLANG_YUE2_GRAPH_AUDIT_LOG", "").strip():
++        if not (isinstance(worker_ga, dict) and worker_ga.get("graph_audit_hook") is True):
++            raise RuntimeError("graph audit enabled but worker identity lacks graph_audit_hook=true")
+     env_keys = sorted(
+         {k for k in os.environ if k.startswith("SGLANG_YUE2_")}
+         | {"MIOPEN_FIND_MODE", "SGLANG_USE_ROCM_CUDNN_BENCHMARK",
+@@ -209,6 +215,9 @@
+         },
+         "vae": _vae_entry(vae_dir),
+         "worker_runtime": worker_runtime,
++        "graph_audit_hook": bool(worker_ga and worker_ga.get("graph_audit_hook")),
++        "graph_audit_digest": (worker_ga or {}).get("digest"),
++        "graph_audit": worker_ga,
+         "runtime_source": _runtime_source_digest(),
+         "torch_runtime": {
+             "num_threads": torch.get_num_threads(),
+@@ -363,6 +372,9 @@
+         "yue2_vae_write_seconds": extra.get("yue2_vae_write_seconds"),
+         "yue2_request_id": extra.get("yue2_request_id"),
+         "yue2_runtime_identity": extra.get("yue2_runtime_identity"),
++        "yue2_graph_audit": extra.get("yue2_graph_audit"),
++        "graph_audit_hook": (extra.get("yue2_graph_audit") or {}).get("graph_audit_hook"),
++        "graph_audit_digest": (extra.get("yue2_graph_audit") or {}).get("digest"),
+         "yue2_effective_request": effective_request,
+         "yue2_trace": trace_info,
+     }
+diff --git a/python/sglang/kernels/ops/fast_topk_amdgpu.py b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+--- a/python/sglang/kernels/ops/fast_topk_amdgpu.py
++++ b/python/sglang/kernels/ops/fast_topk_amdgpu.py
+@@ -34,6 +34,10 @@
+ from typing import Optional
+ 
+ import torch
++
++from sglang.srt.models.yue2 import graph_audit as _graph_audit
++
++_graph_audit.register_sites(("fast_topk_amdgpu.topk",))
+ 
+ _K_BUCKETS = (512, 1024, 2048)
+ # Keep in sync with can_use_small_k_fb / kSmallKMaxB in flash-float.
+@@ -146,6 +150,10 @@
+         # k < k_pad must still return the exact top-k, so the padded selection
+         # has to be ordered before slicing even when the caller asked unsorted.
+         kernel_sorted = bool(sorted) or k < k_pad
++        _graph_audit.note_topk_call(
++            rows=rows, width=width, k=k, k_pad=k_pad, path="fused_small_k",
++            sorted=bool(sorted), return_value=bool(return_value),
++            kernel_sorted=bool(kernel_sorted))
+         _kernel()(
+             input,
+             b["lengths"],
+@@ -168,6 +176,9 @@
+ 
+     # Fallback: shift-only normalization into the kernel's int(x) key domain,
+     # the 3-stage distributed radix, then gather/sort in torch.
++    _graph_audit.note_topk_call(
++        rows=rows, width=width, k=k, k_pad=k_pad, path="fallback_radix_sort",
++        sorted=bool(sorted), return_value=bool(return_value))
+     torch.max(input, dim=-1, keepdim=True, out=(b["hi"], b["hi_idx"]))
+     torch.sub(input, b["hi"], out=b["norm"])
+     b["norm"].add_(255.0).clamp_(0.0, 255.0)
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py b/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py
+--- a/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines/yue2_pipeline.py
+@@ -47,22 +47,30 @@
+         from sglang.multimodal_gen.runtime.platforms import current_platform
+ 
+         runtime.vae = current_platform.optimize_vae(runtime.vae)
++        from sglang.srt.models.yue2 import graph_audit as _graph_audit
++
++        _graph_audit.ensure_installed()
+         identity_path = os.environ.get("SGLANG_YUE2_WORKER_IDENTITY_FILE", "")
+         if identity_path:
+             try:
+                 import json
+                 from sglang.srt.models.yue2.int8_h128 import runtime_identity
+ 
++                _ga = _graph_audit.worker_identity()
+                 Path(identity_path).parent.mkdir(parents=True, exist_ok=True)
+                 tmp = f"{identity_path}.{os.getpid()}.tmp"
+                 Path(tmp).write_text(json.dumps({
+                     "pid": os.getpid(),
+                     "runtime": runtime_identity(),
+                     "vae_release_variant": getattr(runtime.vae.config, "release_variant", None),
++                    "graph_audit_hook": _ga.get("graph_audit_hook"),
++                    "graph_audit_digest": _ga.get("digest"),
++                    "graph_audit": _ga,
+                 }, indent=2) + "\n")
+                 os.replace(tmp, identity_path)
+             except Exception as exc:  # noqa: BLE001
+                 logger.warning("Failed to write worker identity %s: %s", identity_path, exc)
++            _graph_audit.assert_identity_file(identity_path)
+         return {
+             "mot": runtime.model,
+             "vae": runtime.vae,
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py
+@@ -19,6 +19,10 @@
+ from sglang.srt.models.yue2.capacity_24gb import log_memory
+ from sglang.srt.models.yue2.sampling import generate_tokens
+ 
++from sglang.srt.models.yue2 import graph_audit as _graph_audit
++
++_graph_audit.register_sites(("ar.stage_request",))
++
+ 
+ logger = init_logger(__name__)
+ 
+@@ -49,6 +53,18 @@
+             if cfg_scale != 1.0:
+                 negative = negative_prefix(request, tokenizer)
+             from sglang.srt.models.yue2.song import song_token_budget
++
++            _graph_audit.begin_request(
++                request.id,
++                seed=int(request.seed), cot=str(request.cot),
++                cfg_scale=float(cfg_scale),
++                abc_max_tokens=int(generation_config.abc.max_tokens),
++                semantic_max_tokens=int(generation_config.semantic.max_tokens),
++                ode_steps=int(generation_config.ode_steps),
++                prefix_tokens=len(batch.extra.get("yue2_prefix") or []),
++                has_external_abc=request.abc is not None,
++                request_text_sha256=None,
++            )
+ 
+             session = default_session_pool.acquire(
+                 model, [token_prefixes(request, tokenizer)] if cfg_scale == 1
+@@ -103,6 +119,7 @@
+                 }
+             )
+             batch.extra["yue2_timing"]["total_seconds"] = time.perf_counter() - started
++            batch.extra["yue2_graph_audit"] = _graph_audit.summary()
+             return batch
+ 
+         prefix = list(batch.extra["yue2_prefix"])
+diff --git a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
+--- a/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
++++ b/python/sglang/multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py
+@@ -15,6 +15,9 @@
+ logger = init_logger(__name__)
+ 
+ from sglang.srt.models.yue2.capacity_24gb import log_memory
++from sglang.srt.models.yue2 import graph_audit as _graph_audit
++
++_graph_audit.register_sites(("vae.stage_request_end",))
+ 
+ 
+ class Yue2VAEDecodeStage(PipelineStage):
+@@ -87,6 +90,13 @@
+                 "yue2_runtime_identity": runtime_info,
+             }
+         )
++        if _graph_audit.enabled():
++            _graph_audit.end_request(
++                expected_request_id=batch.extra.get("yue2_request_id"),
++                audio_seconds=float(audio.shape[-1] / sample_rate),
++                vae_decode_seconds=float(decode_seconds),
++                vae_write_seconds=float(write_seconds),
++                yue2_request_id=batch.extra.get("yue2_request_id"))
+         return OutputBatch(
+             output=None,
+             audio=audio,
+diff --git a/python/sglang/srt/models/yue2/cuda_graph.py b/python/sglang/srt/models/yue2/cuda_graph.py
+--- a/python/sglang/srt/models/yue2/cuda_graph.py
++++ b/python/sglang/srt/models/yue2/cuda_graph.py
+@@ -12,6 +12,7 @@
+ from __future__ import annotations
+ import os
+ import threading
++import time
+ from numbers import Integral
+ 
+ import torch
+@@ -24,6 +25,17 @@
+     log_memory,
+ )
+ from .fa3 import varlen_attention
++
++from . import graph_audit as _graph_audit
++
++_graph_audit.ensure_installed()
++_graph_audit.register_sites((
++    "cuda_graph.capture",
++    "cuda_graph.replay_step",
++    "cuda_graph.step_eager",
++    "cuda_graph.pool",
++    "cuda_graph.graphar_step",
++))
+ 
+ 
+ # NOTE (yiakwy) : same to 
+@@ -186,6 +198,9 @@
+         self._fused_layer_weights = model_fused_weights(model) if self.use_fused_kernels else None
+         self.sampler = sampler
+         self.step_mode = sampler is not None
++        self.audit_uid = _graph_audit.new_uid("ar_session")
++        self.graph_uid = None
++        self.audit_capture_count = 0
+ 
+     def _decode_used(self):
+         """KV slice lengths for the next eager decode, or None for the mask."""
+@@ -365,39 +380,73 @@
+ 
+     @torch.inference_mode()
+     def _capture(self):
+-        with torch.cuda.device(self.device):
+-            current = torch.cuda.current_stream(self.device)
+-            warmup = torch.cuda.Stream(device=self.device)
+-            warmup.wait_stream(current)
+-            with torch.cuda.stream(warmup):
+-                for _ in range(3):
++        audit_on = _graph_audit.enabled()
++        graph_uid = _graph_audit.new_uid("ar_graph")
++        audit_t0 = time.perf_counter()
++        recapture = self.audit_capture_count > 0
++        if audit_on:
++            _graph_audit.emit(
++                "graph_capture_start", graph_kind="ar_step_graph",
++                graph_uid=graph_uid, session_uid=self.audit_uid,
++                capacity=int(self.capacity), branches=int(self.branches),
++                max_tokens=int(self.max_tokens), step_mode=bool(self.step_mode),
++                warmup_iters=3, recapture=bool(recapture),
++                capture_count_this_session=self.audit_capture_count + 1)
++        try:
++            with torch.cuda.device(self.device):
++                current = torch.cuda.current_stream(self.device)
++                warmup = torch.cuda.Stream(device=self.device)
++                warmup.wait_stream(current)
++                with torch.cuda.stream(warmup):
++                    with _graph_audit.scope("capture_warmup"):
++                        for _ in range(3):
++                            self.positions.copy_(self.initial_positions)
++                            if self.step_mode:
++                                self._step_once()
++                            else:
++                                self._decode()
+                     self.positions.copy_(self.initial_positions)
+                     if self.step_mode:
+-                        self._step_once()
+-                    else:
+-                        self._decode()
++                        self.sampler.reset_state()
++                current.wait_stream(warmup)
++                torch.cuda.synchronize(self.device)
++                self.graph = torch.cuda.CUDAGraph()
++                if self.step_mode:
++                    # The in-graph multinomial draws from this generator; torch
++                    # requires its RNG state registered before capture_begin.
++                    self.graph.register_generator_state(self.sampler.generator)
++                with torch.cuda.graph(self.graph):
++                    with _graph_audit.scope("capture_body"):
++                        if self.step_mode:
++                            self.output = self._step_once()
++                        else:
++                            self.output = self._decode()
++                # Warmup/capture wrote one future slot. The first real step
++                # overwrites that slot in every layer before making it visible.
+                 self.positions.copy_(self.initial_positions)
++                self.positions_i32.copy_(self.initial_positions)
+                 if self.step_mode:
+                     self.sampler.reset_state()
+-            current.wait_stream(warmup)
+-            torch.cuda.synchronize(self.device)
+-            self.graph = torch.cuda.CUDAGraph()
+-            if self.step_mode:
+-                # The in-graph multinomial draws from this generator; torch
+-                # requires its RNG state registered before capture_begin.
+-                self.graph.register_generator_state(self.sampler.generator)
+-            with torch.cuda.graph(self.graph):
+-                if self.step_mode:
+-                    self.output = self._step_once()
+-                else:
+-                    self.output = self._decode()
+-            # Warmup/capture wrote one future slot. The first real step
+-            # overwrites that slot in every layer before making it visible.
+-            self.positions.copy_(self.initial_positions)
+-            self.positions_i32.copy_(self.initial_positions)
+-            if self.step_mode:
+-                self.sampler.reset_state()
+-
++        except BaseException as exc:
++            if audit_on:
++                _graph_audit.emit(
++                    "graph_capture_end", graph_kind="ar_step_graph",
++                    graph_uid=graph_uid, session_uid=self.audit_uid, ok=False,
++                    seconds=round(time.perf_counter() - audit_t0, 6),
++                    error="%s: %s" % (type(exc).__name__, exc))
++            raise
++        self.graph_uid = graph_uid
++        self.audit_capture_count += 1
++        if audit_on:
++            _graph_audit.emit(
++                "graph_capture_end", graph_kind="ar_step_graph",
++                graph_uid=graph_uid, session_uid=self.audit_uid, ok=True,
++                seconds=round(time.perf_counter() - audit_t0, 6),
++                step_mode=bool(self.step_mode), recapture=bool(recapture),
++                memory=_graph_audit.snapshot_memory())
++            _graph_audit.bump("ar_capture_end")
++            if recapture:
++                _graph_audit.bump("ar_recapture")
+     @torch.inference_mode()
+     def replay_step(self):
+         """One fused decode+sample replay; returns (token_buf, done_buf)."""
+@@ -406,6 +455,10 @@
+         if self.graph is None or not self.step_mode:
+             raise RuntimeError("replay_step requires a captured step graph")
+         self.graph.replay()
++        if _graph_audit.enabled():
++            _graph_audit.note_ar_replay(
++                "replay_step", self.steps + 1, graph_uid=self.graph_uid,
++                session_uid=self.audit_uid)
+         return self.sampler.token_buf, self.sampler.done_buf
+ 
+     @torch.inference_mode()
+@@ -422,6 +475,12 @@
+                                            dtype=torch.long))
+         result = self._decode(used=self._decode_used())
+         self.steps += 1
++        if _graph_audit.enabled():
++            _graph_audit.emit(
++                "eager_decode_step", graph_kind="ar_eager_step",
++                session_uid=self.audit_uid, steps=int(self.steps),
++                reason="step_eager")
++            _graph_audit.bump("eager_decode_steps")
+         return result
+ 
+     @torch.inference_mode()
+@@ -465,6 +524,10 @@
+         if self.graph is not None:
+             self.graph.replay()
+             result = self.output
++            if _graph_audit.enabled():
++                _graph_audit.note_ar_replay(
++                    "decode_step", self.steps + 1, graph_uid=self.graph_uid,
++                    session_uid=self.audit_uid, graph_kind="ar_decode_graph")
+         else:
+             result = self._decode(used=self._decode_used())
+         self.steps += 1
+@@ -513,7 +576,7 @@
+             self.positions_i32.copy_(self.positions)
+ 
+ 
+-def _dispose_graph_session(session) -> None:
++def _dispose_graph_session(session, reason: str = "dispose") -> None:
+     """Safely drop one GraphAR session's KV and captured decode graph.
+ 
+     Called only for a session that is idle (never for a borrowed session) and
+@@ -522,6 +585,14 @@
+     """
+     capacity = getattr(session, "capacity", None)
+     branches = getattr(session, "branches", None)
++    if _graph_audit.enabled():
++        _graph_audit.emit(
++            "graph_eviction", graph_kind="ar_session",
++            session_uid=getattr(session, "audit_uid", None),
++            graph_uid=getattr(session, "graph_uid", None),
++            capacity=capacity, branches=branches, reason=str(reason),
++            graph_was_captured=bool(getattr(session, "graph", None) is not None))
++        _graph_audit.bump("ar_session_evictions")
+     cuda_synchronize()
+     log_memory("graph_session_evicted", capacity=capacity, branches=branches)
+     try:
+@@ -590,6 +661,7 @@
+         session = None
+         victims = []
+         with self._lock:
++            idle_before = self._idle_total_locked()
+             idle = self._idle.get(key)
+             if idle:
+                 session = idle.pop()
+@@ -602,12 +674,26 @@
+                 victims = self._pop_all_idle_locked()
+         if session is not None:
+             session.reopen(prefixes, budget)
++            if _graph_audit.enabled():
++                _graph_audit.emit(
++                    "graph_cache_acquire", pool="ar_session", result="hit",
++                    key=[key[0], key[1]], session_uid=getattr(session, "audit_uid", None),
++                    graph_uid=getattr(session, "graph_uid", None),
++                    idle_before=idle_before, idle_after=self._idle_total_locked())
++                _graph_audit.bump("ar_session_acquire_hit")
+             return session
+         for victim in victims:
+-            _dispose_graph_session(victim)
++            _dispose_graph_session(victim, reason="pool_capacity_evict")
+         session = GraphAR(model, prefixes, budget)
+         with self._lock:
+             self._live += 1
++        if _graph_audit.enabled():
++            _graph_audit.emit(
++                "graph_cache_acquire", pool="ar_session", result="miss",
++                key=[key[0], key[1]], session_uid=getattr(session, "audit_uid", None),
++                graph_uid=None, idle_before=idle_before, evicted=len(victims),
++                idle_after=self._idle_total_locked())
++            _graph_audit.bump("ar_session_acquire_miss")
+         return session
+ 
+     def release(self, session):
+@@ -632,11 +718,17 @@
+                 drop_session = True
+                 if not idle:
+                     del self._idle[key]
++        if _graph_audit.enabled():
++            _graph_audit.emit(
++                "graph_cache_release", pool="ar_session",
++                session_uid=getattr(session, "audit_uid", None), key=list(key),
++                evicted=len(victims), dropped=bool(drop_session),
++                idle_after=self._idle_total_locked())
+         for victim in victims:
+-            _dispose_graph_session(victim)
++            _dispose_graph_session(victim, reason="pool_release_evict")
+         if drop_session:
+             if self.total_idle_limit is not None:
+-                _dispose_graph_session(session)
++                _dispose_graph_session(session, reason="pool_release_drop")
+             else:
+                 # Legacy per-key overflow path: keep the historical close().
+                 session.close()
+diff --git a/python/sglang/srt/models/yue2/fastpath.py b/python/sglang/srt/models/yue2/fastpath.py
+--- a/python/sglang/srt/models/yue2/fastpath.py
++++ b/python/sglang/srt/models/yue2/fastpath.py
+@@ -21,6 +21,11 @@
+ import torch
+ 
+ from .protocol import ABC_END, CODEC_OFFSET, CODEC_SIZE, EOD, MUSIC_END
++
++from . import graph_audit as _graph_audit
++
++_graph_audit.ensure_installed()
++_graph_audit.register_sites(("fastpath.graph_sampler", "fastpath.fast_sampler"))
+ 
+ _IN_TREE = None
+ _PIP = None
+@@ -164,8 +169,9 @@
+             self.scores.div_(temperature)
+         k = min(int(top_k), self.vocab)
+ 
+-        values, idx = self.backend.topk(self.scores, k, sorted=True,
+-                                        indices_type=torch.int64, return_value=True)
++        with _graph_audit.scope("fast_sampler"):
++            values, idx = self.backend.topk(self.scores, k, sorted=True,
++                                            indices_type=torch.int64, return_value=True)
+         if top_p < 1:
+             probabilities = values.softmax(-1)
+             removed = probabilities.cumsum(-1) - probabilities > top_p
+@@ -307,8 +313,9 @@
+         scores = torch.where(self.scores < 0, self.scores * alpha, self.scores / alpha)
+         scores.div_(self.temp_buf)
+ 
+-        values, idx = self.backend.topk(scores, self._k, sorted=True,
+-                                        indices_type=torch.int64, return_value=True)
++        with _graph_audit.scope("graph_sampler"):
++            values, idx = self.backend.topk(scores, self._k, sorted=True,
++                                            indices_type=torch.int64, return_value=True)
+         
+         self.values_buf, self.idx_buf = values, idx
+         probabilities = values.softmax(-1)
+diff --git a/python/sglang/srt/models/yue2/nar_fast.py b/python/sglang/srt/models/yue2/nar_fast.py
+--- a/python/sglang/srt/models/yue2/nar_fast.py
++++ b/python/sglang/srt/models/yue2/nar_fast.py
+@@ -26,6 +26,11 @@
+ )
+ from .fa3 import varlen_attention
+ from .protocol import MUSIC_END, chunk_ranges
++
++from . import graph_audit as _graph_audit
++
++_graph_audit.ensure_installed()
++_graph_audit.register_sites(("nar_fast.velocity_capture", "nar_fast.velocity_replay", "nar_fast.velocity_pool"))
+ 
+ 
+ _SGL_KERNEL = None
+@@ -502,23 +507,49 @@
+                          query_chunk_size=query_chunk_size)
+         self.state_buf = self.noise.to(device=self.device, dtype=self.dtype).clone()
+         self.shifted_buf = torch.zeros(1, device=self.device, dtype=self.dtype)
+-
+-        # TODO (yiakwy) : remove warmup
+-        warmup = torch.cuda.Stream(device=self.device)
+-        warmup.wait_stream(torch.cuda.current_stream(self.device))
+-        with torch.cuda.stream(warmup):
+-            for _ in range(2):
+-                self._velocity_impl(self.state_buf)
+-        torch.cuda.current_stream(self.device).wait_stream(warmup)
+-        torch.cuda.synchronize(self.device)
+-
+-        self.graph = torch.cuda.CUDAGraph()
+-        with torch.cuda.graph(self.graph):
+-            self.output_buf = self._velocity_impl(self.state_buf)
++        self.audit_uid = _graph_audit.new_uid("nar_velocity_graph")
++        audit_t0 = time.perf_counter()
++        _graph_audit.emit(
++            "graph_capture_start", graph_kind="nar_velocity_graph",
++            graph_uid=self.audit_uid,
++            session_uid=getattr(session, "audit_uid", None),
++            ar_length=int(ar_length), latent_frames=int(noise.shape[0]),
++            query_chunk_size=query_chunk_size, warmup_iters=2)
++        try:
++            # TODO (yiakwy) : remove warmup
++            warmup = torch.cuda.Stream(device=self.device)
++            warmup.wait_stream(torch.cuda.current_stream(self.device))
++            with torch.cuda.stream(warmup):
++                with _graph_audit.scope("nar_capture_warmup"):
++                    for _ in range(2):
++                        self._velocity_impl(self.state_buf)
++            torch.cuda.current_stream(self.device).wait_stream(warmup)
++            torch.cuda.synchronize(self.device)
++
++            self.graph = torch.cuda.CUDAGraph()
++            with torch.cuda.graph(self.graph):
++                with _graph_audit.scope("nar_capture_body"):
++                    self.output_buf = self._velocity_impl(self.state_buf)
++        except BaseException as exc:
++            _graph_audit.emit(
++                "graph_capture_end", graph_kind="nar_velocity_graph",
++                graph_uid=self.audit_uid, ok=False,
++                seconds=round(time.perf_counter() - audit_t0, 6),
++                error="%s: %s" % (type(exc).__name__, exc))
++            raise
++        _graph_audit.emit(
++            "graph_capture_end", graph_kind="nar_velocity_graph",
++            graph_uid=self.audit_uid, ok=True,
++            seconds=round(time.perf_counter() - audit_t0, 6),
++            ar_length=int(ar_length), latent_frames=int(noise.shape[0]),
++            query_chunk_size=query_chunk_size,
++            memory=_graph_audit.snapshot_memory())
++        _graph_audit.bump("nar_velocity_captures")
+ 
+         # The captured kernels read the fused QKV / gate-up weight addresses
+         # directly.  self.fused (and the model-level cache) must outlive the
+         # graph; release_fused_nar_weights evicts graphs before freeing them.
++
+ 
+     def load(self, session, ar_length, noise, branch=0):
+         """Refresh the borrowed AR KV and the noise buffer for a new request."""
+@@ -540,6 +571,7 @@
+         self.shifted_buf.copy_(self.model._shift_t_value(raw_t, self.device, self.dtype))
+         self.graph.replay()
+         self.replay_count += 1
++        _graph_audit.note_nar_velocity_replay(self.audit_uid, self.replay_count)
+         return self.output_buf
+ 
+     @torch.inference_mode()
+@@ -580,6 +612,14 @@
+     garbage and ask the caching allocator to return the blocks.  A later
+     capture allocates a fresh graph and fresh buffers.
+     """
++    if _graph_audit.enabled():
++        _graph_audit.emit(
++            "graph_eviction", graph_kind="nar_velocity_graph",
++            graph_uid=getattr(graph, "audit_uid", None),
++            ar_length=getattr(graph, "ar_length", None),
++            nar_length=getattr(graph, "nar_length", None),
++            replays=int(getattr(graph, "replay_count", 0)))
++        _graph_audit.bump("nar_velocity_evictions")
+     cuda_synchronize()
+     log_memory(
+         "velocity_graph_evicted",
+@@ -627,13 +667,47 @@
+                 query_chunk_size=None):
+         key = (int(ar_length), int(noise.shape[0]),
+                None if query_chunk_size is None else int(query_chunk_size))
++        audit_on = _graph_audit.enabled()
++        before = self.stats() if audit_on else None
+         if capacity_24gb_enabled():
+-            return self._acquire_capacity(
++            engine = self._acquire_capacity(
+                 key, model, session, ar_length, noise, branch, query_chunk_size
+             )
+-        return self._acquire_legacy(
+-            key, model, session, ar_length, noise, branch, query_chunk_size
+-        )
++        else:
++            engine = self._acquire_legacy(
++                key, model, session, ar_length, noise, branch, query_chunk_size
++            )
++        if audit_on:
++            after = self.stats()
++            delta = {k: int(after.get(k, 0)) - int(before.get(k, 0))
++                     for k in ("hits", "captures", "capture_failures", "evictions",
++                               "evicted_replays", "busy_fallbacks", "full_fallbacks",
++                               "fallbacks")}
++            is_graph = isinstance(engine, _VelocityGraph)
++            if delta["hits"] > 0:
++                result = "hit"
++            elif delta["captures"] > 0:
++                result = "capture"
++            elif delta["capture_failures"] > 0:
++                result = "capture_failure"
++            elif delta["busy_fallbacks"] > 0:
++                result = "busy_fallback"
++            elif delta["full_fallbacks"] > 0:
++                result = "full_fallback"
++            else:
++                result = "miss"
++            _graph_audit.emit(
++                "graph_cache_acquire", pool="nar_velocity_graph", result=result,
++                key=[key[0], key[1], key[2]],
++                graph_uid=(getattr(engine, "audit_uid", None) if is_graph else None),
++                engine=("velocity_graph" if is_graph else "eager_session_nar"),
++                deltas=delta, shapes_after=int(after.get("shape_count", 0)),
++                replays_after=int(after.get("replays", 0)))
++            _graph_audit.bump("nar_velocity_hits", delta["hits"])
++            _graph_audit.bump("nar_velocity_evictions", delta["evictions"])
++            if not is_graph:
++                _graph_audit.bump("nar_velocity_fallbacks")
++        return engine
+ 
+     def _acquire_legacy(self, key, model, session, ar_length, noise, branch,
+                         query_chunk_size):
+@@ -824,9 +898,16 @@
+         raise ValueError("fast NAR path requires full codec coverage")
+  
+     
++    feed_steps = 0
+     if feed_tail:
+         for value in [value + CODEC_OFFSET for value in codec[fed_codec:]] + [MUSIC_END]:
+             session.step(torch.tensor([[value]], dtype=torch.long, device=session.device))
++            feed_steps += 1
++    if _graph_audit.enabled():
++        _graph_audit.emit(
++            "nar_feed_tail", feed_tail=bool(feed_tail),
++            fed_codec=int(fed_codec), codec_len=int(len(codec)),
++            eager_decode_steps=int(feed_steps))
+ 
+     # TODO (yiakwy) : move to setup
+     generator = torch.Generator(device="cpu").manual_seed(int(seed))
+@@ -839,6 +920,10 @@
+     else:
+         engine = SessionNAR(model, session, prefix_len + len(codec) + 1, noise,
+                             branch=branch, query_chunk_size=query_chunk_size)
++    if not isinstance(engine, _VelocityGraph):
++        _graph_audit.emit("eager_fallback", stage="nar",
++                          reason="nar_velocity_graph_unavailable")
++        _graph_audit.bump("eager_fallback")
+     try:
+         return engine.solve(steps)
+     finally:
+diff --git a/python/sglang/srt/models/yue2/song.py b/python/sglang/srt/models/yue2/song.py
+--- a/python/sglang/srt/models/yue2/song.py
++++ b/python/sglang/srt/models/yue2/song.py
+@@ -22,6 +22,11 @@
+ from .fastpath import GraphSampler, _load_topk_backend, deepselect_runnable
+ 
+ from .protocol import ABC_END, MUSIC_END
++
++from . import graph_audit as _graph_audit
++
++_graph_audit.ensure_installed()
++_graph_audit.register_sites(("song.step_graph", "song.looped_fallback"))
+ 
+ @torch.inference_mode()
+ def generate_song_tokens(model, session, tokenizer, request: SongRequest, *,
+@@ -37,17 +42,31 @@
+     """
+     import logging
+ 
+-    if (cfg_scale == 1.0 and request.cot != "off"
+-            and os.environ.get("SGLANG_YUE2_STEP_GRAPH", "1") == "1"
+-            and not getattr(session, "eager_decode", False)
+-            and session.device.type == "cuda"):
++    _step_graph_reason = None
++    if cfg_scale != 1.0:
++        _step_graph_reason = "cfg_scale!=1.0"
++    elif request.cot == "off":
++        _step_graph_reason = "cot=off"
++    elif os.environ.get("SGLANG_YUE2_STEP_GRAPH", "1") != "1":
++        _step_graph_reason = "SGLANG_YUE2_STEP_GRAPH!=1"
++    elif getattr(session, "eager_decode", False):
++        _step_graph_reason = "eager_decode"
++    elif session.device.type != "cuda":
++        _step_graph_reason = "device_not_cuda"
++    if _step_graph_reason is None:
++        _graph_audit.emit("ar_path", path="step_graph")
+         try:
+             return _generate_song_tokens_step_graph(
+                 model, session, tokenizer, request,
+                 abc_sampling=abc_sampling, semantic_sampling=semantic_sampling,
+                 cancelled=cancelled, on_token=on_token)
+         except _StepGraphUnavailable as exc:
++            _graph_audit.emit("eager_fallback", stage="ar", reason=str(exc),
++                              fallback="looped")
++            _graph_audit.bump("eager_fallback")
+             logging.getLogger(__name__).info("YuE2 step graph unavailable: %s", exc)
++    else:
++        _graph_audit.emit("ar_path", path="looped", reason=_step_graph_reason)
+ 
+     logging.getLogger(__name__).info(
+         "YuE2 AR path=looped fast_sampler=%s available=%s",
+@@ -88,6 +107,7 @@
+         raise _StepGraphUnavailable("DeepSelect backend missing")
+     if not deepselect_runnable():
+         raise _StepGraphUnavailable("DeepSelect kernel unsupported on this device")
++    _graph_audit.assert_ready()
+ 
+     device = session.device
+     
+@@ -112,6 +132,20 @@
+     start = time.perf_counter()
+     logits = session.prefill()
+     execution, attention = "cuda_graph", session.attention_backend
++    _graph_audit.emit(
++        "stage_prefill_done", stage="ar_step_graph",
++        session_uid=getattr(session, "audit_uid", None),
++        graph_uid=getattr(session, "graph_uid", None),
++        capacity=int(session.capacity), branches=int(session.branches),
++        prefix_tokens=len(prefix), budget=int(budget),
++        abc_max_tokens=int(abc_sampling.max_tokens),
++        semantic_max_tokens=int(semantic_sampling.max_tokens),
++        abc_min_tokens=int(abc_sampling.min_tokens),
++        semantic_min_tokens=int(semantic_sampling.min_tokens),
++        seed=int(request.seed), attention=attention,
++        graph_already_captured=session.graph is not None,
++        prefill_seconds=round(time.perf_counter() - start, 6),
++    )
+ 
+     def sample_phase(phase, sampling, end, eager_logits):
+         """One sampling phase: optional eager first sample, then replay loop.
+@@ -120,6 +154,7 @@
+         ``replays`` equals the number of tokens the graph decoded in this
+         phase (the semantic phase's first replay decodes MUSIC_START).
+         """
++        phase_t0 = time.perf_counter()
+         sampler.configure_phase(phase, sampling.temperature, sampling.top_p,
+                                 sampling.top_k, sampling.repetition_penalty,
+                                 sampling.penalty_window, end, sampling.min_tokens)
+@@ -129,11 +164,18 @@
+         tokens = []
+         if eager_logits is not None:
+             # First sample (step 0) runs eagerly on the provided logits.
+-            sampler.sample_in_graph(eager_logits)
++            with _graph_audit.scope("eager_first_sample"):
++                sampler.sample_in_graph(eager_logits)
+             token = int(sampler.token_buf.item())
+             if on_token is not None:
+                 on_token(phase, token)
+             if token == end:
++                _graph_audit.emit(
++                    "stage_end", phase=str(phase), replays=0, tokens=0,
++                    truncated=False, eager_first_sample=True,
++                    seconds=round(time.perf_counter() - phase_t0, 6),
++                    graph_uid=getattr(session, "graph_uid", None),
++                    session_uid=getattr(session, "audit_uid", None))
+                 return [], False, 0
+             tokens.append(token)
+             sampler.advance_eager()
+@@ -150,6 +192,10 @@
+                 blocked = False
+             session.graph.replay()
+             replays += 1
++            _graph_audit.note_ar_replay(
++                phase, replays,
++                graph_uid=getattr(session, "graph_uid", None),
++                session_uid=getattr(session, "audit_uid", None))
+             token = int(sampler.token_buf.item())
+             if on_token is not None:
+                 on_token(phase, token)
+@@ -157,8 +203,16 @@
+                 open_ = False
+                 break
+             tokens.append(token)
++        _graph_audit.emit(
++            "stage_end", phase=str(phase), replays=int(replays), tokens=len(tokens),
++            truncated=bool(open_), eager_first_sample=eager_logits is not None,
++            seconds=round(time.perf_counter() - phase_t0, 6),
++            graph_uid=getattr(session, "graph_uid", None),
++            session_uid=getattr(session, "audit_uid", None))
+         return tokens, open_, replays
+ 
++    abc_replays = 0
++    transition_replays = 0
+     if request.abc is not None:
+         # Skip ABC generation entirely
+         abc_ids = tokenizer.encode(request.abc)
+@@ -187,7 +241,18 @@
+             sampler.force_token(token)
+             sampler.done_buf.zero_()
+             session.graph.replay()
++            transition_replays += 1
++            _graph_audit.note_ar_replay(
++                "transition", transition_replays,
++                graph_uid=getattr(session, "graph_uid", None),
++                session_uid=getattr(session, "audit_uid", None))
+         transition_seconds = time.perf_counter() - transition_start
++        _graph_audit.emit(
++            "stage_end", phase="transition", replays=int(transition_replays),
++            tokens=int(transition_replays), truncated=False,
++            seconds=round(transition_seconds, 6),
++            graph_uid=getattr(session, "graph_uid", None),
++            session_uid=getattr(session, "audit_uid", None))
+ 
+     # Phase 3: semantic codec tokens.
+     t0 = time.perf_counter()
+@@ -196,6 +261,34 @@
+         logits[:1] if request.abc is not None else None)
+     fed_codec = max(semantic_replays - (0 if request.abc is not None else 1), 0)
+     log_memory("after_semantic", path="step_graph", output_tokens=len(codec_ids))
++    if request.abc is None:
++        exp_abc = int(len(abc_ids) if not abc_open else max(0, len(abc_ids) - 1))
++        exp_transition = 1 if not abc_open else 3
++        exp_semantic = int(len(codec_ids) + (0 if semantic_open else 1))
++        obs_abc, obs_transition, obs_semantic = int(abc_replays), int(transition_replays), int(semantic_replays)
++        reconciliation_ok = (obs_abc == exp_abc and obs_transition == exp_transition
++                             and obs_semantic == exp_semantic)
++    else:
++        exp_abc = exp_transition = exp_semantic = None
++        obs_abc, obs_transition, obs_semantic = int(abc_replays), int(transition_replays), int(semantic_replays)
++        reconciliation_ok = None
++    _graph_audit.emit(
++        "ar_accounting", stage="ar_step_graph",
++        abc_tokens=int(len(abc_ids)), abc_truncated=bool(abc_open),
++        semantic_tokens=int(len(codec_ids)), semantic_truncated=bool(semantic_open),
++        abc_replays_observed=obs_abc, abc_replays_expected=exp_abc,
++        transition_replays_observed=obs_transition, transition_replays_expected=exp_transition,
++        semantic_replays_observed=obs_semantic, semantic_replays_expected=exp_semantic,
++        total_replays_observed=obs_abc + obs_transition + obs_semantic,
++        total_replays_expected=(None if exp_abc is None else exp_abc + exp_transition + exp_semantic),
++        reconciliation_ok=reconciliation_ok,
++        fed_abc=(int(fed_abc) if request.abc is None else None),
++        fed_codec=int(fed_codec),
++        abc_max_tokens=int(abc_sampling.max_tokens),
++        semantic_max_tokens=int(semantic_sampling.max_tokens),
++        graph_uid=getattr(session, "graph_uid", None),
++        session_uid=getattr(session, "audit_uid", None),
++    )
+ 
+     semantic_timing = {"seconds": time.perf_counter() - t0, "prefill_seconds": 0.0,
+                        "output_tokens": len(codec_ids), "content_tokens": len(codec_ids),
+diff --git a/python/sglang/srt/models/yue2/graph_audit.py b/python/sglang/srt/models/yue2/graph_audit.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/srt/models/yue2/graph_audit.py
+@@ -0,0 +1,396 @@
++# SPDX-License-Identifier: Apache-2.0
++"""F02 HIP graph audit hook (YuE2 INT8 1.5 qualification).
++
++Additive, environment-gated instrumentation of the *real* YuE2 generation
++worker.  Enabled only when ``SGLANG_YUE2_GRAPH_AUDIT_LOG`` is set to a JSONL
++path.  When unset every helper is a cheap no-op.
++
++Hook installation is fail-loud: a missing instrumented site, an unwritable
++log, a digest mismatch or a worker-identity file without the audit
++descriptor raises RuntimeError instead of being silently swallowed.
++
++Every event carries the active ``request_id`` (set by begin_request).
++"""
++from __future__ import annotations
++
++import contextlib
++import hashlib
++import json
++import os
++import threading
++import time
++from datetime import datetime, timezone
++from pathlib import Path
++
++SCHEMA = "yue2-graph-audit-event/1"
++HOOK_VERSION = "graph-audit-v15-1"
++
++# Instrumented sites in the worker process; asserted before the first replay.
++REQUIRED_SITES = (
++    "cuda_graph.capture",
++    "cuda_graph.replay_step",
++    "cuda_graph.step_eager",
++    "cuda_graph.pool",
++    "cuda_graph.graphar_step",
++    "song.step_graph",
++    "song.looped_fallback",
++    "nar_fast.velocity_capture",
++    "nar_fast.velocity_replay",
++    "nar_fast.velocity_pool",
++    "fastpath.graph_sampler",
++    "fastpath.fast_sampler",
++    "fast_topk_amdgpu.topk",
++    "ar.stage_request",
++    "vae.stage_request_end",
++)
++
++_DIGEST_REL = (
++    "srt/models/yue2/graph_audit.py",
++    "srt/models/yue2/cuda_graph.py",
++    "srt/models/yue2/song.py",
++    "srt/models/yue2/nar_fast.py",
++    "srt/models/yue2/fastpath.py",
++    "multimodal_gen/runtime/pipelines/yue2_pipeline.py",
++    "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/ar.py",
++    "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/nar.py",
++    "multimodal_gen/runtime/pipelines_core/stages/model_specific_stages/yue2/vae.py",
++    "kernels/ops/fast_topk_amdgpu.py",
++)
++
++_LOCK = threading.RLock()
++_VERIFIED = False
++_SEQ = 0
++_UID = 0
++_OUT = None
++_OUT_PATH = None
++_INSTALLED = False
++_SITES = set()
++_DIGEST_INFO = None
++_TLS = threading.local()
++
++
++def enabled() -> bool:
++    return bool(os.environ.get("SGLANG_YUE2_GRAPH_AUDIT_LOG", "").strip())
++
++
++def _now() -> str:
++    return datetime.now(timezone.utc).isoformat()
++
++
++def _pkg_root() -> Path:
++    return Path(__file__).resolve().parents[3]
++
++
++def _digest_files():
++    root = _pkg_root()
++    out = [(rel, root / rel) for rel in _DIGEST_REL]
++    out.append(("experimental/yue2/http_api.py",
++                root.parent.parent / "experimental" / "yue2" / "http_api.py"))
++    return out
++
++
++def digest_info() -> dict:
++    global _DIGEST_INFO
++    if _DIGEST_INFO is None:
++        files = {}
++        h = hashlib.sha256()
++        missing = []
++        for rel, path in _digest_files():
++            if not path.is_file():
++                missing.append(rel)
++                continue
++            d = hashlib.sha256(path.read_bytes()).hexdigest()
++            files[rel] = d
++            h.update(rel.encode())
++            h.update(d.encode())
++        if missing:
++            raise RuntimeError("graph audit digest: missing source files %s" % missing)
++        _DIGEST_INFO = {"digest": h.hexdigest(), "n_files": len(files), "files": files}
++    return _DIGEST_INFO
++
++
++def _ctx():
++    return getattr(_TLS, "ctx", None)
++
++
++def current_request_id():
++    c = _ctx()
++    return None if c is None else c.get("request_id")
++
++
++def new_uid(prefix: str) -> str:
++    global _UID
++    with _LOCK:
++        _UID += 1
++        n = _UID
++    return "%s-%d-%06d" % (str(prefix), os.getpid(), n)
++
++
++def register_sites(names):
++    with _LOCK:
++        _SITES.update(str(n) for n in names)
++
++
++def install() -> bool:
++    global _OUT, _OUT_PATH, _INSTALLED
++    if not enabled():
++        return False
++    with _LOCK:
++        if _INSTALLED:
++            return True
++        path = os.environ["SGLANG_YUE2_GRAPH_AUDIT_LOG"]
++        Path(path).parent.mkdir(parents=True, exist_ok=True)
++        fh = open(path, "a", encoding="utf-8")
++        info = digest_info()
++        _OUT = fh
++        _OUT_PATH = os.path.abspath(path)
++        _INSTALLED = True
++        _emit("hook_installed", graph_audit_hook=True,
++              digest=info["digest"], hook_version=HOOK_VERSION,
++              sites=sorted(_SITES), out_path=_OUT_PATH, pid=os.getpid(),
++              worker_pid=os.getpid())
++        return True
++
++
++def ensure_installed() -> bool:
++    if not enabled():
++        return False
++    if not _INSTALLED:
++        return install()
++    return True
++
++
++def assert_ready():
++    if not enabled():
++        return
++    ensure_installed()
++    missing = sorted(set(REQUIRED_SITES) - _SITES)
++    if missing:
++        raise RuntimeError("graph audit hook incomplete: missing sites %s" % (missing,))
++    if _OUT is None or _OUT.closed:
++        raise RuntimeError("graph audit hook log is not open")
++    global _VERIFIED
++    if not _VERIFIED:
++        _emit("hook_verified", graph_audit_hook=True,
++              digest=digest_info()["digest"], sites=sorted(_SITES),
++              required=list(REQUIRED_SITES), pid=os.getpid())
++        _VERIFIED = True
++
++
++def _emit(event: str, **fields):
++    global _SEQ
++    if not enabled():
++        return None
++    if _OUT is None:
++        ensure_installed()
++    ctx = _ctx()
++    rec = {"schema": SCHEMA, "event": event, "ts_utc": _now(),
++           "pid": os.getpid(), "hook_version": HOOK_VERSION}
++    if ctx is not None:
++        rec["request_id"] = ctx.get("request_id")
++    with _LOCK:
++        _SEQ += 1
++        rec["seq"] = _SEQ
++        rec.update(fields)
++        _OUT.write(json.dumps(rec, ensure_ascii=False, sort_keys=True, default=str) + "\n")
++        _OUT.flush()
++        if _SEQ % 64 == 0:
++            os.fsync(_OUT.fileno())
++    return rec
++
++
++def emit(event: str, **fields):
++    return _emit(event, **fields)
++
++
++def bump(key: str, n: int = 1):
++    c = _ctx()
++    if c is not None:
++        counts = c["counts"]
++        counts[key] = counts.get(key, 0) + int(n)
++
++
++@contextlib.contextmanager
++def scope(name: str):
++    if not enabled():
++        yield
++        return
++    stack = getattr(_TLS, "scopes", None)
++    if stack is None:
++        stack = []
++        _TLS.scopes = stack
++    stack.append(str(name))
++    try:
++        yield
++    finally:
++        stack.pop()
++
++
++def current_scopes():
++    return list(getattr(_TLS, "scopes", None) or [])
++
++
++def snapshot_memory() -> dict:
++    out = {"captured_utc": _now()}
++    try:
++        import torch
++        if torch.cuda.is_available():
++            out["allocated_bytes"] = int(torch.cuda.memory_allocated())
++            out["reserved_bytes"] = int(torch.cuda.memory_reserved())
++            out["max_allocated_bytes"] = int(torch.cuda.max_memory_allocated())
++            out["max_reserved_bytes"] = int(torch.cuda.max_memory_reserved())
++            free, total = torch.cuda.mem_get_info()
++            out["mem_free_bytes"] = int(free)
++            out["mem_total_bytes"] = int(total)
++            props = torch.cuda.get_device_properties(0)
++            out["device_total_memory_bytes"] = int(props.total_memory)
++            out["device_name"] = str(props.name)
++    except Exception as exc:  # memory probing is diagnostic only
++        out["error"] = "%s: %s" % (type(exc).__name__, exc)
++    return out
++
++
++def _profile_begin(ctx):
++    target = os.environ.get("SGLANG_YUE2_GRAPH_AUDIT_PROFILE_REQ", "").strip()
++    if not target or target != ctx["request_id"]:
++        return
++    import torch
++    prof = torch.profiler.profile(
++        activities=[torch.profiler.ProfilerActivity.CPU,
++                    torch.profiler.ProfilerActivity.CUDA],
++        record_shapes=False, profile_memory=False)
++    prof.start()
++    ctx["_profiler"] = prof
++    _emit("profile_started", target=target)
++
++
++def _profile_end(ctx):
++    prof = ctx.pop("_profiler", None)
++    if prof is None:
++        return
++    prof.stop()
++    out = os.environ.get("SGLANG_YUE2_GRAPH_AUDIT_PROFILE_OUT", "")
++    if not out:
++        out = str(_OUT_PATH) + ".trace.json"
++    Path(out).parent.mkdir(parents=True, exist_ok=True)
++    prof.export_chrome_trace(out)
++    _emit("profile_exported", path=out, bytes=os.path.getsize(out))
++
++
++def begin_request(request_id, **meta) -> bool:
++    if not enabled():
++        return False
++    ensure_installed()
++    old = _ctx()
++    if old is not None:
++        _emit("request_abandoned", previous_request_id=old.get("request_id"),
++              reason="new request began before previous end_request")
++    ctx = {"request_id": str(request_id), "counts": {},
++           "t0": time.perf_counter(), "started_utc": _now(),
++           "t0_wall": time.time()}
++    _TLS.ctx = ctx
++    fields = dict(meta)
++    fields["memory"] = snapshot_memory()
++    _emit("request_begin", **fields)
++    _profile_begin(ctx)
++    return True
++
++
++def end_request(expected_request_id=None, **extra):
++    if not enabled():
++        return None
++    ctx = _ctx()
++    if ctx is None:
++        return None
++    if expected_request_id is not None and str(expected_request_id) != ctx["request_id"]:
++        _emit("request_end_mismatch", expected=str(expected_request_id),
++              active=ctx["request_id"])
++        return None
++    counts = dict(ctx["counts"])
++    _profile_end(ctx)
++    rec = _emit("request_end", counts=counts,
++                duration_seconds=round(time.perf_counter() - ctx["t0"], 6),
++                memory=snapshot_memory(), **extra)
++    _TLS.ctx = None
++    if _OUT is not None:
++        os.fsync(_OUT.fileno())
++    return rec
++
++
++def summary():
++    if not enabled():
++        return None
++    ctx = _ctx()
++    info = digest_info()
++    return {
++        "graph_audit_hook": True,
++        "digest": info["digest"],
++        "hook_version": HOOK_VERSION,
++        "request_id": None if ctx is None else ctx.get("request_id"),
++        "counts": {} if ctx is None else dict(ctx["counts"]),
++        "events_log": _OUT_PATH,
++    }
++
++
++def note_ar_replay(phase, index, graph_uid=None, session_uid=None,
++                   graph_kind="ar_step_graph"):
++    if not enabled():
++        return
++    bump("ar_replays_" + str(phase))
++    bump("ar_replays_total")
++    _emit("ar_replay", phase=str(phase), replay_index=int(index),
++          graph_kind=graph_kind, graph_uid=graph_uid, session_uid=session_uid)
++
++
++def note_topk_call(rows, width, k, k_pad, path, **extra):
++    if not enabled():
++        return
++    sc = current_scopes()
++    bump("topk_calls")
++    for s in sc:
++        bump("topk_calls_scope_" + s)
++    _emit("topk_call", rows=int(rows), width=int(width), k=int(k),
++          k_pad=int(k_pad), path=str(path), scopes=sc, **extra)
++
++
++def note_nar_velocity_replay(graph_uid, graph_replay_count):
++    if not enabled():
++        return
++    c = _ctx()
++    n = 0
++    if c is not None:
++        n = c["counts"].get("nar_velocity_replays", 0) + 1
++        c["counts"]["nar_velocity_replays"] = n
++    _emit("nar_velocity_replay", graph_kind="nar_velocity_graph",
++          graph_uid=graph_uid, replay_index=n,
++          graph_replay_count=int(graph_replay_count))
++
++
++def worker_identity() -> dict:
++    info = digest_info()
++    return {
++        "graph_audit_hook": bool(enabled() and _INSTALLED),
++        "digest": info["digest"],
++        "hook_version": HOOK_VERSION,
++        "schema": SCHEMA,
++        "installed": bool(_INSTALLED),
++        "pid": os.getpid(),
++        "sites": sorted(_SITES),
++        "events_log": _OUT_PATH,
++    }
++
++
++def assert_identity_file(path: str) -> dict:
++    if not enabled():
++        return {}
++    p = Path(path)
++    if not p.is_file():
++        raise RuntimeError("graph audit: worker identity file missing: %s" % p)
++    obj = json.loads(p.read_text())
++    if obj.get("graph_audit_hook") is not True:
++        raise RuntimeError("graph audit: worker identity lacks graph_audit_hook=true: %s" % p)
++    want = digest_info()["digest"]
++    if obj.get("graph_audit_digest") != want:
++        raise RuntimeError("graph audit: worker identity digest mismatch: %s != %s" %
++                           (obj.get("graph_audit_digest"), want))
++    return obj

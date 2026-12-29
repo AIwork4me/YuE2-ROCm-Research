@@ -1,0 +1,139 @@
+{
+ "schema": "yue2-r3-q3o-audio-encoder-validation/1",
+ "recorded_utc": "2026-12-28T00:29:37Z",
+ "engine_variant": "ROCM_PORTED_Q3O_SDPA_WIN_R3+HYBRID_DISK",
+ "runtime_fingerprint_sha256": "53b4d5a1c4193ccd82be36904442d56e7b9f6c3b524daff6e55952df08b2eb88",
+ "cpu_reference": true,
+ "reps": 3,
+ "pass_band_rel_l2_max": 0.05,
+ "passed": true,
+ "songs": [
+  {
+   "file_alias": "B_p020_c1.f32",
+   "input_samples": 1943659,
+   "audio_seconds": 121.479,
+   "pcm_sha256": "3c08b62cd7fd40b264e7d32e6395c546e52b202d8e1545f0066236806fa0cf4b",
+   "feature_frames": 12148,
+   "expected_chunks": 122,
+   "output_shape": [
+    1579,
+    2048
+   ],
+   "expected_rows_from_cpu_integer_reference": 1579,
+   "guard": {
+    "feature_lens": [
+     12148
+    ],
+    "frames": 12148,
+    "chunk_num_gpu": [
+     122
+    ],
+    "chunk_num_expected": [
+     122
+    ],
+    "chunk_count": 122,
+    "chunk_lengths_sum": 12148,
+    "after_cnn_expected": [
+     1579
+    ],
+    "after_cnn_gpu": [
+     1579
+    ],
+    "ok": true,
+    "output_shape": [
+     1579,
+     2048
+    ]
+   },
+   "gpu_reps": [
+    {
+     "rep": 0,
+     "repeat_rel_l2_vs_rep0": 0.0
+    },
+    {
+     "rep": 1,
+     "repeat_rel_l2_vs_rep0": 0.0
+    },
+    {
+     "rep": 2,
+     "repeat_rel_l2_vs_rep0": 0.0
+    }
+   ],
+   "gpu_vs_cpu_bf16": {
+    "rel_l2": 0.016769807785749435,
+    "max_abs": 0.01953125,
+    "snr_db": 35.509437561035156,
+    "cosine": 0.9997714757919312,
+    "cpu_seconds": 14.15,
+    "cpu_output_shape": [
+     1579,
+     2048
+    ]
+   }
+  },
+  {
+   "file_alias": "B_p112_c1.f32",
+   "input_samples": 5759979,
+   "audio_seconds": 359.999,
+   "pcm_sha256": "3354993ae65376aa79c096a162872ba8d9d0879ee0a09aad061a2c0386322add",
+   "feature_frames": 36000,
+   "expected_chunks": 360,
+   "output_shape": [
+    4680,
+    2048
+   ],
+   "expected_rows_from_cpu_integer_reference": 4680,
+   "guard": {
+    "feature_lens": [
+     36000
+    ],
+    "frames": 36000,
+    "chunk_num_gpu": [
+     360
+    ],
+    "chunk_num_expected": [
+     360
+    ],
+    "chunk_count": 360,
+    "chunk_lengths_sum": 36000,
+    "after_cnn_expected": [
+     4680
+    ],
+    "after_cnn_gpu": [
+     4680
+    ],
+    "ok": true,
+    "output_shape": [
+     4680,
+     2048
+    ]
+   },
+   "gpu_reps": [
+    {
+     "rep": 0,
+     "repeat_rel_l2_vs_rep0": 0.0
+    },
+    {
+     "rep": 1,
+     "repeat_rel_l2_vs_rep0": 0.0
+    },
+    {
+     "rep": 2,
+     "repeat_rel_l2_vs_rep0": 0.0
+    }
+   ],
+   "gpu_vs_cpu_bf16": {
+    "rel_l2": 0.01683642342686653,
+    "max_abs": 0.078125,
+    "snr_db": 35.47500228881836,
+    "cosine": 1.0002529621124268,
+    "cpu_seconds": 68.07,
+    "cpu_output_shape": [
+     4680,
+     2048
+    ]
+   }
+  }
+ ],
+ "note": "GPU bf16 tower (MATH SDPA, MIOpen off) vs CPU bf16 tower on the same bf16 input features from the frozen WhisperFeatureExtractor; rel_l2 at bf16 precision (~1e-2, R2 measured 1.69e-2) is the pass band; chunk / frame arithmetic is checked against a CPU integer reference before the official forward."
+}

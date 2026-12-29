@@ -1,0 +1,25 @@
+{
+  "production_b0": {
+    "kernel": "gemv_int8_block_kernel",
+    "quantize_kernel_present": true,
+    "device_code_sha256": "62b4d39cd42a4741f95e1ebe5c0bb10346351e1009d798a8dac7926f7c0c142b",
+    "object_sha256": "7289797ee114f3b5852761708e1ac1b96b81a7cab81315e8135d3325c4dfdd20",
+    "shared_library_sha256": "37dacb4bc4c345754d175af375fcc2f125370a7f6dbaed28563a42d75b90452a",
+    "v_dot4_i32_i8_total": 16,
+    "v_dot4_i32_i8_in_gemv": 16,
+    "v_wmma_total": 0
+  },
+  "b1_clean": {
+    "device_code_sha256": "bfa419f8b600c3029d0ac556140bad50350788d5257550502bdda292608bc26c",
+    "v_dot4_i32_i8_total": 16,
+    "v_dot4_i32_i8_in_gemv": 16,
+    "v_wmma_total": 0
+  },
+  "b1_audit": {
+    "device_code_sha256": "d6effd9f1647a41c44d2f5bfaeac2727fb3108658464b7f71f444b0bfb15a0bd",
+    "v_dot4_i32_i8_total": 16,
+    "v_dot4_i32_i8_in_gemv": 16,
+    "v_wmma_total": 0
+  },
+  "method": "static gfx1100 device-code disassembly with ROCm 10.1 LLVM 24.0.0git llvm-objdump; counts attributed per kernel symbol; dynamic per-instruction DOT4 count not measured; not WMMA"
+}

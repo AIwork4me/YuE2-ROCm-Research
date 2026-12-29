@@ -1,0 +1,317 @@
+{
+  "eos": {
+    "early_eos_total": 9
+  },
+  "formal_success_count": 62,
+  "full_40s": {
+    "paired": {
+      "metrics": {
+        "abc_seconds": {
+          "ratio_bf16_over_int8": {
+            "median": 1.134211
+          }
+        },
+        "ar_total_seconds": {
+          "ratio_bf16_over_int8": {
+            "median": 1.128256
+          }
+        },
+        "client_wall_s": {
+          "ratio_bf16_over_int8": {
+            "median": 1.103746
+          }
+        },
+        "nar_seconds": {
+          "ratio_bf16_over_int8": {
+            "median": 1.004145
+          }
+        },
+        "rtf_server": {
+          "ratio_bf16_over_int8": {
+            "median": 1.103725
+          }
+        },
+        "semantic_seconds": {
+          "ratio_bf16_over_int8": {
+            "median": 1.127594
+          }
+        },
+        "server_inference_s": {
+          "ratio_bf16_over_int8": {
+            "median": 1.103725
+          }
+        },
+        "vae_seconds": {
+          "ratio_bf16_over_int8": {
+            "median": 1.014259
+          }
+        }
+      }
+    },
+    "short_ode2": {
+      "bf16": {
+        "metrics": {
+          "abc_seconds": {
+            "mean": 2.223406
+          },
+          "ar_total_seconds": {
+            "mean": 21.020145
+          },
+          "client_wall_s": {
+            "mean": 22.085375
+          },
+          "nar_seconds": {
+            "mean": 0.468413
+          },
+          "rtf_server": {
+            "mean": 0.538961
+          },
+          "semantic_seconds": {
+            "mean": 18.758993
+          },
+          "server_inference_s": {
+            "mean": 22.075113
+          },
+          "vae_seconds": {
+            "mean": 0.552101
+          }
+        },
+        "n": 11
+      },
+      "int8": {
+        "metrics": {
+          "abc_seconds": {
+            "mean": 1.960699
+          },
+          "ar_total_seconds": {
+            "mean": 18.628363
+          },
+          "client_wall_s": {
+            "mean": 19.757901
+          },
+          "nar_seconds": {
+            "mean": 0.463946
+          },
+          "rtf_server": {
+            "mean": 0.482167
+          },
+          "semantic_seconds": {
+            "mean": 16.634044
+          },
+          "server_inference_s": {
+            "mean": 19.748936
+          },
+          "vae_seconds": {
+            "mean": 0.55945
+          }
+        },
+        "n": 12
+      },
+      "ratio_bf16_mean_over_int8_mean": {
+        "server_inference_s": 1.117787
+      }
+    },
+    "short_ode32": {
+      "bf16": {
+        "metrics": {
+          "ar_total_seconds": {
+            "mean": 21.015725
+          },
+          "client_wall_s": {
+            "mean": 28.554615
+          },
+          "nar_seconds": {
+            "mean": 6.843862
+          },
+          "rtf_server": {
+            "mean": 0.696903
+          },
+          "server_inference_s": {
+            "mean": 28.544197
+          },
+          "vae_seconds": {
+            "mean": 0.579226
+          }
+        }
+      },
+      "int8": {
+        "metrics": {
+          "ar_total_seconds": {
+            "mean": 18.62851
+          },
+          "client_wall_s": {
+            "mean": 26.083706
+          },
+          "nar_seconds": {
+            "mean": 6.831064
+          },
+          "rtf_server": {
+            "mean": 0.636608
+          },
+          "server_inference_s": {
+            "mean": 26.074629
+          },
+          "vae_seconds": {
+            "mean": 0.554115
+          }
+        }
+      },
+      "ratio_bf16_mean_over_int8_mean": {
+        "server_inference_s": 1.094712
+      }
+    },
+    "variants": {
+      "bf16": {
+        "n": 22
+      },
+      "int8": {
+        "n": 23
+      }
+    }
+  },
+  "groups": {
+    "full_ode32_en": {
+      "bf16": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 49.438667
+          },
+          "rtf_server": {
+            "mean": 0.880546
+          }
+        }
+      },
+      "int8": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 125.898667
+          },
+          "rtf_server": {
+            "mean": 0.770355
+          }
+        }
+      }
+    },
+    "full_ode32_zh": {
+      "bf16": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 53.838667
+          },
+          "rtf_server": {
+            "mean": 0.855838
+          }
+        }
+      },
+      "int8": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 144.338667
+          },
+          "rtf_server": {
+            "mean": 0.771677
+          }
+        }
+      }
+    },
+    "long2048_ode32_en": {
+      "bf16": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 81.918667
+          },
+          "server_inference_s": {
+            "mean": 59.430228
+          }
+        }
+      },
+      "int8": {
+        "metrics": {
+          "audio_duration_s": {
+            "mean": 81.918667
+          },
+          "server_inference_s": {
+            "mean": 55.103185
+          }
+        }
+      }
+    },
+    "long2048_ode32_zh": {
+      "bf16": {
+        "metrics": {
+          "server_inference_s": {
+            "mean": 59.656336
+          }
+        }
+      },
+      "int8": {
+        "metrics": {
+          "server_inference_s": {
+            "mean": 55.036658
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "metrics": {
+      "ar_ms_per_token": {
+        "ratio_bf16_over_int8": {
+          "median": 1.128262
+        }
+      }
+    }
+  },
+  "variants": {
+    "bf16": {
+      "metrics": {
+        "ar_total_seconds": {
+          "mean": 25.34378
+        },
+        "client_wall_s": {
+          "mean": 32.037394
+        },
+        "nar_seconds": {
+          "mean": 5.922747
+        },
+        "rtf_server": {
+          "mean": 0.662324
+        },
+        "server_inference_s": {
+          "mean": 32.026539
+        },
+        "torch_peak_memory_mb": {
+          "mean": 22729.483871
+        },
+        "vae_seconds": {
+          "mean": 0.694661
+        }
+      }
+    },
+    "int8": {
+      "metrics": {
+        "ar_total_seconds": {
+          "mean": 28.035398
+        },
+        "client_wall_s": {
+          "mean": 37.486202
+        },
+        "nar_seconds": {
+          "mean": 8.52451
+        },
+        "rtf_server": {
+          "mean": 0.598767
+        },
+        "server_inference_s": {
+          "mean": 37.475907
+        },
+        "torch_peak_memory_mb": {
+          "mean": 23828.83871
+        },
+        "vae_seconds": {
+          "mean": 0.837684
+        }
+      }
+    }
+  }
+}

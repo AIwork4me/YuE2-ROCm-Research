@@ -1,0 +1,97 @@
+{
+  "gpu": {
+    "name": "AMD Radeon RX 7900 XTX",
+    "gcn_arch": "gfx1100",
+    "total_memory_bytes": 25728102400,
+    "total_memory_gib": 23.96,
+    "multi_processor_count": 48
+  },
+  "host": {
+    "os": "Windows 11 Pro 10.0.26300 (Chinese) + WSL2 Ubuntu 24.04.3",
+    "cpu": "13th Gen Intel Core i7-13700K",
+    "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "amd_gpu_driver": "32.0.32029.2010"
+  },
+  "runtime": {
+    "rocm": "10.1.0",
+    "torch": "2.14.0+rocm10.1.0",
+    "hip_runtime": "7.16.26385",
+    "python": "3.12.3 (runtime-rocm101 venv)"
+  },
+  "models": {
+    "base_model_repo": "m-a-p/YuE2-3B",
+    "base_model_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+    "base_model_sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+    "int8_delta_repo": "yiakwy-xpu-team/YuE2-3B-INT8-H128",
+    "int8_delta_revision": "039ec60a5fafdef914b47962234648cc12e81611",
+    "int8_delta_sha256": "20a95c25c4d0ebdeea164661adcfb8a6677b2a0a208e58634aabedd40fd5086d",
+    "vae_legacy_revision": "b54118f0fc462f08999d1ec07e88817f4ee3f770",
+    "vae_legacy_sha256": "b6d283628913bb41145ba99e2314eef613905ee95f690eb70e8212d5f4965044"
+  },
+  "int8": {
+    "activation_quant_symbol": "quantize_act_h128",
+    "extension_name": "yue2_int8_block_gemv_12c4e7fc6b19df56",
+    "extension_version": "12c4e7fc6b19df56",
+    "format": "int8_h128",
+    "fused": true,
+    "gemv_kernel": "gemv_int8_block_kernel",
+    "keep_bf16": [
+      "*.v",
+      "16.down",
+      "17.down",
+      "9.down"
+    ],
+    "lm_head": "bf16",
+    "mode": "fused",
+    "patched_modules": 165
+  },
+  "campaigns": {
+    "generation_v1_4": "YUE2-INT8-1.4-RX7900XTX-WSL2-B",
+    "f07_v1_6": "YUE2-INT8-1.6-F07-PERF-RB"
+  },
+  "f07_sessions": [
+    "F07_S001_fixed_1024_B0_R_legacy",
+    "F07_S002_fixed_1024_B0_B",
+    "F07_S003_fixed_1024_B1_R_legacy",
+    "F07_S004_fixed_1024_B1_B",
+    "F07_S005_fixed_1024_B2_B",
+    "F07_S006_fixed_1024_B2_R_legacy",
+    "F07_S007_fixed_1024_B3_B",
+    "F07_S008_fixed_1024_B3_R_legacy",
+    "F07_S009_fixed_2048_B0_B",
+    "F07_S010_fixed_2048_B0_R_legacy",
+    "F07_S011_fixed_2048_B1_B",
+    "F07_S012_fixed_2048_B1_R_legacy",
+    "F07_S013_fixed_2048_B2_R_legacy",
+    "F07_S014_fixed_2048_B2_B",
+    "F07_S015_fixed_2048_B3_R_legacy",
+    "F07_S016_fixed_2048_B3_B",
+    "F07_S017_fixed_4096_B0_B",
+    "F07_S018_fixed_4096_B0_R_legacy",
+    "F07_S019_fixed_4096_B1_R_legacy",
+    "F07_S020_fixed_4096_B1_B",
+    "F07_S021_fixed_4096_B2_R_legacy",
+    "F07_S022_fixed_4096_B2_B",
+    "F07_S023_natural_B0_B",
+    "F07_S024_natural_B0_R_legacy",
+    "F07_S025_natural_B1_R_legacy",
+    "F07_S026_natural_B1_B",
+    "F07_S027_natural_B2_R_legacy",
+    "F07_S028_natural_B2_B",
+    "F07_S029_natural_B3_B",
+    "F07_S030_natural_B3_R_legacy",
+    "F07_S031_natural_B4_R_legacy",
+    "F07_S032_natural_B4_B",
+    "F07_S033_natural_B5_R_legacy",
+    "F07_S034_natural_B5_B",
+    "F07_S035_natural_B6_B",
+    "F07_S036_natural_B6_R_legacy",
+    "F07_S037_natural_B7_B",
+    "F07_S038_natural_B7_R_legacy"
+  ],
+  "f07_session_count": 38,
+  "f07_identity_pass_sessions": 38,
+  "f07_runs": 152,
+  "f07_pairs": 76,
+  "generation_rows": 384
+}

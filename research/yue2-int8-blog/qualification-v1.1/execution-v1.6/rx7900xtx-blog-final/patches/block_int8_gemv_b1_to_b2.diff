@@ -1,0 +1,142 @@
+--- a/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
++++ b/python/sglang/srt/models/yue2/csrc/block_int8_gemv.cu
+@@ -1,5 +1,7 @@
+ // SPDX-License-Identifier: Apache-2.0
+-// int8 dp4a GEMV with per-128-block activation scales.
++// B2 (F03 v1.6): int8 dp4a GEMV with per-128-block activation scales.
++// B1 fp64 butterfly + TRUE single-RNE float64->bfloat16 rounding.
++// Only the rotated bf16 rounding statement differs from block_int8_gemv_b1.cu.
+ #include <torch/extension.h>
+ #include <c10/cuda/CUDAStream.h>
+ 
+@@ -15,6 +17,78 @@
+ constexpr int kVec = 16;       // 16 int8 per vector
+ constexpr int kBlock = 128;    // activation scale block
+ constexpr int kVecPerBlock = kBlock / kVec;  // 8
++
++union B2DoubleBits {
++  double d;
++  unsigned long long u;
++};
++union B2FloatBits {
++  unsigned int u;
++  float f;
++};
++
++// Direct single-RNE binary64 -> bfloat16 bit pattern (never goes through float32).
++// Same rounding rule as F01 R_oracle: keep the top 8 significant bits of the
++// binary64 significand and round-to-nearest-even at bit 45.  Handles bf16
++// subnormal/underflow (units of 2^-133), signed zero, overflow to +-inf and
++// inf/NaN.
++__device__ __forceinline__ unsigned short f64_to_bf16_rne_bits(double v) {
++  B2DoubleBits db;
++  db.d = v;
++  const unsigned long long u = db.u;
++  const unsigned short sign = (unsigned short)((u >> 63) & 1ULL);
++  const int exp = (int)((u >> 52) & 0x7FFULL);
++  const unsigned long long frac = u & 0x000FFFFFFFFFFFFFULL;
++
++  if (exp == 0x7FF) {  // infinity or NaN
++    if (frac == 0) return (unsigned short)((sign << 15) | 0x7F80u);
++    return (unsigned short)((sign << 15) | 0x7FC0u);
++  }
++  if (exp == 0 && frac == 0) return (unsigned short)(sign << 15);  // signed zero
++
++  int E;
++  unsigned long long sig;
++  if (exp == 0) {  // subnormal double (unreachable from bf16 exact dyadic values)
++    E = -1022;
++    sig = frac;
++  } else {
++    E = exp - 1023;
++    sig = frac | 0x0010000000000000ULL;
++  }
++
++  if (E >= -126) {  // bf16 normal result (top 8 significant bits)
++    const unsigned long long q0 = sig >> 45;
++    const unsigned long long rem = sig & ((1ULL << 45) - 1ULL);
++    const unsigned long long half = 1ULL << 44;
++    unsigned long long q = q0;
++    if (rem > half || (rem == half && (q & 1ULL))) q += 1;
++    int E2 = E;
++    if (q == 256) { q = 128; E2 += 1; }
++    if (E2 > 127) return (unsigned short)((sign << 15) | 0x7F80u);  // overflow
++    return (unsigned short)((sign << 15) | ((unsigned int)(E2 + 127) << 7) |
++                            (unsigned int)(q - 128));
++  }
++
++  // bf16 subnormal: value = sig * 2^(E-52), units of 2^-133 = sig * 2^(E+81).
++  const int sh = -(E + 81);
++  unsigned long long q;
++  if (sh >= 64) {
++    q = 0;
++  } else {
++    q = sig >> sh;
++    const unsigned long long rem = sig & ((1ULL << sh) - 1ULL);
++    const unsigned long long half = 1ULL << (sh - 1);
++    if (rem > half || (rem == half && (q & 1ULL))) q += 1;
++  }
++  if (q >= 128) return (unsigned short)((sign << 15) | 0x0080u);  // min normal
++  return (unsigned short)((sign << 15) | (unsigned short)q);
++}
++
++__device__ __forceinline__ float bf16_bits_to_float(unsigned short bits) {
++  B2FloatBits fb;
++  fb.u = (unsigned int)bits << 16;
++  return fb.f;
++}
+ 
+ __device__ __forceinline__ float warp_sum(float v) {
+ #pragma unroll
+@@ -98,18 +172,14 @@
+ 
+ // Fused normalized-Hadamard-128 rotation + per-128-block int8 activation
+ // quantization.  One 128-thread CTA handles one 128-element channel block.
+-// The butterfly reproduces the exact real-valued Sylvester transform; the
+-// kernel multiplies by the bf16-rounded 1/sqrt(128) coefficient used by the
+-// Python reference and rounds the rotated values to bf16 before absmax/quant,
+-// matching the exported checkpoint's arithmetic contract.
++// B2 (F03): the fp64 butterfly result is rounded to bf16 with ONE true RNE
++// rounding directly from binary64 (B1 went float64 -> float32 -> bf16).
+ __global__ __launch_bounds__(kThreads) void quantize_act_h128_kernel(
+     const __nv_bfloat16* __restrict__ x,
+     int8_t* __restrict__ q,
+     float* __restrict__ scale_out,
++    unsigned short* __restrict__ rot_u16_out,
+     int K, float hcoeff) {
+-  // B1 (F04): accumulate the exact Hadamard transform in double; the fp32
+-  // butterfly can round differently from the exact transform at a bf16
+-  // boundary (7 of 6,164,480 elements on the standard capture).
+   __shared__ double buf[2][kBlock];
+   __shared__ float warp_maxes[kWarps];
+   const int b = blockIdx.x;
+@@ -126,9 +196,10 @@
+     cur = nxt;
+   }
+   __syncthreads();
+-  const float rotated_bf16 = static_cast<float>(
+-      static_cast<__nv_bfloat16>(static_cast<float>(
+-          buf[cur][t] * static_cast<double>(hcoeff))));
++  const double rot64 = buf[cur][t] * static_cast<double>(hcoeff);
++  const unsigned short rot_bits = f64_to_bf16_rne_bits(rot64);
++  if (rot_u16_out != nullptr) rot_u16_out[base + t] = rot_bits;
++  const float rotated_bf16 = bf16_bits_to_float(rot_bits);
+   float av = fabsf(rotated_bf16);
+   av = warp_max(av);
+   const int warp = t >> 5;
+@@ -159,6 +230,7 @@
+       reinterpret_cast<const __nv_bfloat16*>(x.data_ptr()),
+       reinterpret_cast<int8_t*>(q.data_ptr()),
+       reinterpret_cast<float*>(scale.data_ptr()),
++      nullptr,
+       K, static_cast<float>(hcoeff));
+   const auto rc = cudaGetLastError();
+   TORCH_CHECK(rc == cudaSuccess, "quantize_act_h128 launch failed: ", cudaGetErrorString(rc));
+@@ -168,5 +240,5 @@
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+   m.def("linear", &gemv_int8_block, "int8 dp4a block-scale GEMV");
+   m.def("quantize_act_h128", &quantize_act_h128,
+-        "fused H128 rotation + block int8 activation quantization");
+-}
++        "B2: fused H128 rotation + block int8 activation quantization (true single-RNE bf16)");
++}
